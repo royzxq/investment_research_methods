@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -76,16 +77,29 @@ class EarningsFlowTests(unittest.TestCase):
         self.publish('2026-10-06', 'b')
         receipt = self.f.run/'execution'/self.task['task_id']/'codex/entry.json'
         receipt.unlink()
+        accepted = receipt.with_name('accepted.json')
+        saved = accepted.read_bytes()
+        review = self.prepare('2027-02-28', 'd', earnings=True)
+        _, snap = runner.snapshot_hashes(review)
+        self.assertEqual(len(runner.scorecard_input(review, snap, self.task, 'codex')['due']), 2)
+        accepted.unlink()
         run = self.prepare('2027-03-01', 'c', earnings=True)
         _, snap = runner.snapshot_hashes(run)
         context = runner.scorecard_input(run, snap, self.task, 'codex')
-        self.assertTrue(context['due'])
-        self.assertTrue(all(r['available_at'] is None for r in context['due'].values()))
+        self.assertEqual(context['due'], {})
+        self.assertEqual(len(context['unverified_reports']), 1)
+        self.assertTrue(context['unverified_reports'][0].endswith('-research-codex.md'))
+        other = runner.scorecard_input(run, snap, self.task, 'dsh')
+        self.assertEqual((len(other['due']), other['unverified_reports']), (2, []))
+        accepted.write_bytes(saved)
+        retry = self.prepare('2027-03-02', 'e', earnings=True)
+        _, newer = runner.snapshot_hashes(retry)
+        self.assertEqual(len(runner.scorecard_input(retry, newer, self.task, 'codex')['due']), 2)
         path = run/'framework-snapshot'/runner.scorecard_path(self.task, 'codex')
         path.chmod(0o600)
         path.write_text('{}')
         with self.assertRaisesRegex(ValueError, 'file mismatch'):
-            runner.verify_prepared(run, self.f.request_path.read_bytes(), self.f.methods)
+            runner.verify_prepared(run, (run/'request.json').read_bytes(), self.f.methods)
 
 
 class EarningsScoringTests(unittest.TestCase):
@@ -94,7 +108,7 @@ class EarningsScoringTests(unittest.TestCase):
                       period_end='2026-12-31', value=0, benchmark=-1.5, benchmark_source='FY25 table 2',
                       benchmark_as_of='2026-03-20', valuation_driver='operating earnings')
         self.context = dict(schema=scores.SCHEMA, generator='dsh', code='00700.HK', valuation_date='2027-03-15',
-                            cutoff='2027-03-15T12:00:00+08:00', earnings_trigger=True, due={
+                            cutoff='2027-03-15T12:00:00+08:00', earnings_trigger=True, timing_policy=scores.TIMING_POLICY, due={
                                 'a/margin': dict(forecast=self.f, available_at='2027-01-01T08:00:00+08:00', report='prior.md')})
         self.card = {k:self.context[k] for k in ('schema','generator','code','valuation_date')}
         self.card.update(batch_id='b'*32, forecasts=[{**self.f,'period_end':'2027-06-30'},
@@ -133,6 +147,62 @@ class EarningsScoringTests(unittest.TestCase):
         card['forecasts'][0] = self.f
         with self.assertRaisesRegex(ValueError, 'already disclosed'):
             scores.complete(card, context, card['batch_id'])
+
+    def test_same_day_disclosure_keeps_uncertain_order_open(self):
+        card, context = deepcopy(self.card), deepcopy(self.context)
+        context['due']['a/margin']['available_at'] = '2027-03-14T10:00:00+08:00'
+        row = card['reviews'][0]
+        with self.assertRaisesRegex(ValueError, 'precede public disclosure'):
+            scores.complete(card, context, card['batch_id'])
+        row['status'] = 'timing_unknown'
+        for k in ('actual', 'valuation_changed', 'holding_changed', 'valuation_effect', 'holding_effect'):
+            row[k] = None
+        scores.complete(card, context, card['batch_id'])
+        row['status'] = 'not_ex_ante'
+        with self.assertRaisesRegex(ValueError, 'not proven'):
+            scores.complete(card, context, card['batch_id'])
+        row['published_at'] = '2027-03-14T02:00:00Z'  # exactly simultaneous
+        self.assertIn('非事前预测，免评', scores.render(card, context, card['batch_id']))
+        row['status'] = 'timing_unknown'
+        with self.assertRaisesRegex(ValueError, 'already known'):
+            scores.complete(card, context, card['batch_id'])
+        later = deepcopy(self.card)
+        later['reviews'][0]['published_at'] = '2027-03-14T10:00:01+08:00'
+        scores.complete(later, context, later['batch_id'])
+        # Previously frozen v11 inputs still accept their original authored format.
+        context.pop('timing_policy')
+        row.update(status='not_ex_ante', actual_basis=None, published_at='2027-03-14')
+        scores.validate_report(scores.render(card, context, card['batch_id']), context, card['batch_id'],
+                               {'price_map': {'mode': 'tracking'}})
+
+    def test_freeze_reopens_legacy_exclusion_until_order_and_basis_are_known(self):
+        request = dict(valuation_date='2027-03-16', created_at='2027-03-16T12:00:00+08:00')
+        task = dict(code='00700.HK', sources=['earnings_disclosure'], data_pack_meta={})
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write_report(day, forecasts, reviews):
+                path = root/day/'HK-00700'/'company-research-dsh.md'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                block = dict(self.card, valuation_date=day, forecasts=forecasts, reviews=reviews)
+                path.write_text(scores.START + '\n```json\n' + json.dumps(block) + '\n```\n' + scores.END)
+                return path
+            first = write_report('2027-03-14', [self.f], [])
+            ref = runner.sha(first.read_bytes()) + '/margin'
+            row = dict(self.card['reviews'][0], ref=ref, status='not_ex_ante', actual_basis=None)
+            second = write_report('2027-03-15', [], [row])
+            history = [p.with_name('company-price-map-dsh.json') for p in (first, second)]
+            def published(root, path, digest, card):
+                return card['valuation_date'] + 'T10:00:00+08:00'
+            with patch.object(scores, 'completion', side_effect=published):
+                def outstanding():
+                    return scores.freeze(request, task, 'dsh', history, root)['due']
+                self.assertIn(ref, outstanding())
+                row['actual_basis'] = self.card['reviews'][0]['actual_basis']
+                write_report('2027-03-15', [], [row])
+                self.assertIn(ref, outstanding())
+                row['published_at'] = '2027-03-14T08:00:00+08:00'
+                write_report('2027-03-15', [], [row])
+                self.assertNotIn(ref, outstanding())
 
     def test_count_duplicates_and_unavailable_exception(self):
         for forecasts in ([], [self.f], [self.f]*2, [self.f]*4):

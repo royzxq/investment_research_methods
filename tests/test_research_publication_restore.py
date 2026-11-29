@@ -1,5 +1,6 @@
 """Restore a completed staged delivery without relaunching or rewriting history."""
 import errno
+from datetime import timedelta
 import os
 from pathlib import Path
 import sys
@@ -10,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
 import test_research_runner as fixture
 import test_research_dsh as dsh_fixture
-from scripts import research_runner as runner, research_recovery as recovery
+from scripts import research_runner as runner, research_recovery as recovery, earnings_scorecard as scores
 from scripts import research_runtime as runtime, research_coze as coze
 
 
@@ -161,6 +162,23 @@ class PublicationRestoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'hash|sha256'):
             self.restore()
         self.assertFalse((self.f.methods/candidate['report']['path']).exists())
+
+    def test_forecast_receipt_dates_restored_bytes_at_publication(self):
+        candidate = recovery.read(self.folder/'candidate-result.json')['results'][0]
+        later = scores.cutoff(candidate['completed_at']) + timedelta(days=2)
+        with patch.object(runner, 'stamp', return_value=later.isoformat()):
+            wrapper = self.restore()
+        report = self.f.methods/candidate['report']['path']
+        card = scores.extract(report.read_text())
+        digest = candidate['report']['sha256']
+        self.assertEqual(scores.completion(self.f.methods, report, digest, card), later.isoformat())
+        self.assertIsNone(scores.completion(self.f.methods, report, '0'*64, card))
+        _, _, _, result = recovery.publication_seals(wrapper, self.f.methods)
+        doc = recovery.read(result)
+        doc['created_at'] = candidate['completed_at']
+        result.write_bytes(runner.encode(doc))
+        with self.assertRaisesRegex(ValueError, 'result binding'):
+            scores.completion(self.f.methods, report, digest, card)
 
     def test_changed_native_runtime_or_occupied_target_is_rejected(self):
         runtime_path=self.folder/'jev-runtime-prompt.txt';original=runtime_path.read_bytes()
