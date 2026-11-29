@@ -7,7 +7,7 @@ description: 按本仓股票框架研究或复评单只 A 股、港股，优先�
 
 **两价已本地采纳（2026-10-18）**：保留原本地正式流程及 latest 规则；隔离复评不提升正式结果。旧冻结批次按下文版本路由恢复，不重写历史、不补造旧控制，未经授权不推送或外发。
 
-新准备批次使用 `two-price-controls/v10`（价格v4 / audit-v7），增加所有已采纳V50的中性校准，接续有依据假设、留空前可用性复核与报告可见条件结果；继续保留v8输入依据/现金税/生产性资本、v7中性基准/DCF/反向估值、v6经济损失去重/三值条件/资本桥，及 v5 财务定义/监控质量、v4 公开监控、v3 证据验收与 v2 控制语义。具体见[估值与轻量输出契约](references/valuation-and-output.md)、[研究一致性](references/research-consistency.md)和[共享证据与恢复验收](references/acceptance-gates.md)。已冻结 v1–v9 按原 prompt/input/hash 和各自门禁恢复，不追补新字段、不据版本升级解除旧限制。2026-11-17用户授权本次中性校准修改；实际本地采纳以匹配正文指纹的adopted handoff为准，隔离估值不提升正式报价。
+新准备批次使用 `two-price-controls/v11`（价格v4 / audit-v7）。Codex 和 DSH 按冻结任务提示将本端财报预测、比较基准与到期对账写入正式报告，详见[财报评分交付](../../../research/README.md#自动研报的财报评分)。已冻结 v10 仍按原交付。v10 起增加所有已采纳V50的中性校准，接续有依据假设、留空前可用性复核与报告可见条件结果；继续保留v8输入依据/现金税/生产性资本、v7中性基准/DCF/反向估值、v6经济损失去重/三值条件/资本桥，及 v5 财务定义/监控质量、v4 公开监控、v3 证据验收与 v2 控制语义。具体见[估值与轻量输出契约](references/valuation-and-output.md)、[研究一致性](references/research-consistency.md)和[共享证据与恢复验收](references/acceptance-gates.md)。已冻结 v1–v9 按原 prompt/input/hash 和各自门禁恢复，不追补新字段、不据版本升级解除旧限制。2026-11-17用户授权本次中性校准修改；实际本地采纳以匹配正文指纹的adopted handoff为准，隔离估值不提升正式报价。
 
 输出目录、通用技能映射与发现命令统一见仓库 `research/README.md`；正式产物不写 `research/` 根目录。
 
@@ -15,7 +15,7 @@ description: 按本仓股票框架研究或复评单只 A 股、港股，优先�
 
 新自动任务先遵循经校验并冻结的data_pack_meta.research_route：dividend执行红利技能/模板，non_dividend执行本框架；TTM税前股息率减同日中国人民币十年期国债到期收益率，默认A股严格>2个百分点、港股严格>3.5个百分点才进红利，阈值与观测以批次为准，细则见共享C0。pending不得冒充普通任务，报告§0披露规则与输入；不因质量不足改选轨，不按最新行情重算。旧冻结无此元数据不追补；无自动路由的手工研究先判主持有逻辑，不能按是否分红或股息率自动分类。以长期可持续现金分配为主时，读取并执行同仓 [dividend-research](../dividend-research/SKILL.md) 的红利方法和模板；本技能仍提供共同取证、历史接续、审计及输出流程，不来回递归调用。非红利继续本框架，报告 §0 写主策略与理由。策略切换逐条核旧控制，不自动解除冻结。
 
-新方法使用 `stock_research_common.md` + 适用策略 canonical/compact；读取文件前先定位快照。runner 的 `stock-framework-snapshot/v4` 冻结八份方法文件。普通策略仅当 AI 业务成败足以改变利润、现金流或对现价的解释时选读同批 `ai_business_supplement.md`；仅当少数核心管线的成败会明显改变公司整体估值时选读同批 `drug_pipeline_supplement.md`。分别判断适用性，结果并回原九节报告的一套估值。手工研究按所用框架正文的同一入口执行。旧 v3 只读原七份，含 AI 模板；旧 v2 仍只使用其六份冻结文件。旧 v1 快照仍仅原两份，不能套本次红利例外或现场补新依赖。依赖更改先审查并运行 `python3 scripts/stock_framework_bundle.py --sync`，再治理检查；研究运行器不会自动重签哈希。轻量 JSON v4、当前新交付为audit-v7、controls-v10，旧冻结仍按各自合同。
+新方法使用 `stock_research_common.md` + 适用策略 canonical/compact；读取文件前先定位快照。runner 的 `stock-framework-snapshot/v4` 冻结八份方法文件。普通策略仅当 AI 业务成败足以改变利润、现金流或对现价的解释时选读同批 `ai_business_supplement.md`；仅当少数核心管线的成败会明显改变公司整体估值时选读同批 `drug_pipeline_supplement.md`。分别判断适用性，结果并回原九节报告的一套估值。手工研究按所用框架正文的同一入口执行。旧 v3 只读原七份，含 AI 模板；旧 v2 仍只使用其六份冻结文件。旧 v1 快照仍仅原两份，不能套本次红利例外或现场补新依赖。依赖更改先审查并运行 `python3 scripts/stock_framework_bundle.py --sync`，再治理检查；研究运行器不会自动重签哈希。轻量 JSON v4、当前新交付为audit-v7、controls-v11，旧冻结仍按各自合同。
 
 确定主策略后按[AI 业务重点核验名单](../../../research/investment/tracking/ai-business/README.md)核验。手工任务用证券代码和估值证据截止时点查询；批次仅用任务提示中的冻结名单，历史批次不追补。名单内在 §0 写明 AI专项启用或跳过及具体理由；名单外也可根据实质暴露当次启用，并将新增线索留给周更。
 

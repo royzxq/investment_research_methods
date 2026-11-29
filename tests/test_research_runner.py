@@ -188,6 +188,24 @@ if '本批验收语义two-price-controls/v3' in payload.decode() and doc['meta']
    lambda _: '<!-- research-acceptance:start -->\n```json\n'+json.dumps(acceptance)+'\n```\n<!-- research-acceptance:end -->',acceptance_block,flags=re.S)
  block+='\n\n'+acceptance_block
  if mode=='recovery_prose_majority': body+='\n恢复新增和追加时，现价≤P1且以上约束大部分解除即可恢复。\n'
+if b'two-price-controls/v11' in payload and mode != 'missing_scorecard':
+ from scripts import earnings_scorecard as scores
+ context=json.loads(Path(re.search(r'仅使用本生成端的冻结预测输入：(.*?)（SHA256',payload.decode())[1]).read_text())
+ draft={k:context[k] for k in ('schema','code','generator','valuation_date')}
+ draft.update(batch_id=batch,forecast_gap=None,forecasts=[],reviews=[])
+ for key in ('sales','profit'):
+  draft['forecasts'].append(dict(id=key,metric=key,basis='FY consolidated',unit='CNY million',period_start=day[:4]+'-01-01',period_end=day[:4]+'-12-31',
+    value=110 if generator=='codex' else 112,benchmark=100,benchmark_source='issuer prior FY p1',benchmark_as_of=day,valuation_driver='earnings input'))
+ if context['earnings_trigger'] and mode!='skip_earnings_review':
+  for ref in context['due']:
+   observed=mode=='score_actual'
+   draft['reviews'].append(dict(ref=ref,status='scored' if observed else 'unavailable',actual=108 if observed else None,
+    actual_basis={k:context['due'][ref]['forecast'][k] for k in ('metric','basis','unit','period_start','period_end')} if observed else None,
+    published_at=day+'T07:00:00+08:00' if observed else None,source='https://issuer.example/annual' if observed else None,filing_kind='periodic_report' if observed else None,
+    locator='p4' if observed else None,reason='comparable fiscal year' if observed else 'no audited table yet',
+    valuation_changed=observed if observed else None,valuation_effect='revise earnings' if observed else None,
+    holding_changed=False if observed else None,holding_effect='within original thesis' if observed else None))
+ block+='\n'+scores.render(draft,context,batch)
 report_file.write_text(body+'\n\n'+block)
 if mode=='agent_validation_collision':
  execution=staged.parents[2]/'execution'/get('task_id')/generator
@@ -485,7 +503,7 @@ class ResearchRunnerTests(unittest.TestCase):
                     other.doCleanups()
 
     def test_new_v10_requires_v7_audit_not_merely_availability_v6(self):
-        self.assertEqual(runner.NEW_CONTRACT['prompt_template'], 'two-price-controls/v10')
+        self.assertEqual(runner.NEW_CONTRACT['prompt_template'], 'two-price-controls/v11')
         run = prepare_request(self.request_path, self.methods)
         payload = next(run.glob('execution/*/*/prompt.txt')).read_text()
         self.assertIn('dcf_fcff', payload)

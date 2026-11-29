@@ -38,7 +38,7 @@ try:
     from .research_paths import company_path, company_runs
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_jev, stock_ai_watchlist, stock_framework_bundle
-    from . import research_consistency, stock_disclosure_evidence
+    from . import earnings_scorecard, research_consistency, stock_disclosure_evidence
     from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics
 except ImportError:
     from dividend_data import validate_route
@@ -50,7 +50,7 @@ except ImportError:
     from research_paths import company_path, company_runs
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_jev, stock_ai_watchlist, stock_framework_bundle
-    import research_consistency, stock_disclosure_evidence
+    import earnings_scorecard, research_consistency, stock_disclosure_evidence
     import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,10 +74,10 @@ VALUATION_CONTROLS_CONTRACT = dict(CAPITAL_CONTROLS_CONTRACT, audit_schema='stoc
 INPUT_BRIDGES_CONTRACT = dict(VALUATION_CONTROLS_CONTRACT, audit_schema='stock-research-audit/v5', prompt_template='two-price-controls/v8')
 AVAILABILITY_CONTRACT = dict(INPUT_BRIDGES_CONTRACT, audit_schema='stock-research-audit/v6', prompt_template='two-price-controls/v9')
 NEUTRAL_CONTRACT = dict(AVAILABILITY_CONTRACT, audit_schema='stock-research-audit/v7', prompt_template='two-price-controls/v10')
-NEW_CONTRACT = NEUTRAL_CONTRACT
+FORECAST_CONTRACT = dict(NEUTRAL_CONTRACT, prompt_template='two-price-controls/v11')
+NEW_CONTRACT = FORECAST_CONTRACT
 
-# Accept existing v9 bundles as well as freshly prepared v10 bundles.
-BUNDLE_CONTRACTS = (AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT)
+BUNDLE_CONTRACTS = (AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT, FORECAST_CONTRACT)
 
 
 def delivery_contract(snapshot):
@@ -86,14 +86,49 @@ def delivery_contract(snapshot):
         if snapshot.get('research_validation') not in (None, research_consistency.LEGACY_SCHEMA):
             raise ValueError('new audit requires a frozen delivery contract')
         return dict(price_schema='stock-research/v3', audit_schema=snapshot.get('research_validation'), prompt_template='report-quotes/v3')
-    if contract not in (NEUTRAL_CONTRACT, AVAILABILITY_CONTRACT, INPUT_BRIDGES_CONTRACT, VALUATION_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, QUALITY_CONTROLS_CONTRACT, PUBLIC_MONITORING_CONTRACT, ACCEPTANCE_CONTROLS_CONTRACT, SCOPED_CONTROLS_CONTRACT, OLD_TWO_PRICE_CONTRACT) or snapshot.get('research_validation') != contract['audit_schema']:
+    if contract not in (FORECAST_CONTRACT, NEUTRAL_CONTRACT, AVAILABILITY_CONTRACT, INPUT_BRIDGES_CONTRACT, VALUATION_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, QUALITY_CONTROLS_CONTRACT, PUBLIC_MONITORING_CONTRACT, ACCEPTANCE_CONTROLS_CONTRACT, SCOPED_CONTROLS_CONTRACT, OLD_TWO_PRICE_CONTRACT) or snapshot.get('research_validation') != contract['audit_schema']:
         raise ValueError('unsupported frozen delivery contract')
     return dict(contract)
 
 
 def validate_delivery_monitoring(document, contract):
+    if contract == FORECAST_CONTRACT:
+        contract = NEUTRAL_CONTRACT
     if contract in (PUBLIC_MONITORING_CONTRACT, QUALITY_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, VALUATION_CONTROLS_CONTRACT, INPUT_BRIDGES_CONTRACT, AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT):
         validate_monitoring_delivery(document, quality=contract in (QUALITY_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, VALUATION_CONTROLS_CONTRACT, INPUT_BRIDGES_CONTRACT, AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT))
+
+
+def scorecard_path(task, generator):
+    return f"earnings-forecasts/{task['task_id']}-{generator}.json"
+
+
+def scorecard_enabled(contract, generator):
+    return contract == FORECAST_CONTRACT and generator in earnings_scorecard.PRODUCERS
+
+
+def scorecard_input(run, snapshot, task, generator):
+    if not scorecard_enabled(delivery_contract(snapshot), generator):
+        return None
+    relative = scorecard_path(task, generator)
+    descriptor = snapshot.get('earnings_inputs', {}).get(relative)
+    if not isinstance(descriptor, dict) or descriptor.get('path') != relative:
+        raise ValueError('missing frozen earnings forecast input')
+    _, raw = _artifact(descriptor, run/'framework-snapshot', 'earnings forecast input')
+    context = _strict_json(raw, 'earnings forecast input')
+    if (context['schema'], context['code'], context['generator']) != (earnings_scorecard.SCHEMA, task['code'], generator):
+        raise ValueError('wrong frozen earnings forecast input')
+    return context
+
+
+def validate_research_report(report, price, frozen, request, root, *, new_delivery=True):
+    if frozen['earnings_input'] is not None:
+        earnings_scorecard.validate_report(report, frozen['earnings_input'], request['batch_id'], price)
+    contract = frozen['delivery']
+    return research_consistency.validate_report(report, price, root=root, new_delivery=new_delivery,
+        expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
+        require_lifecycle=contract['price_schema'] == 'stock-research/v4' and contract != OLD_TWO_PRICE_CONTRACT,
+        require_acceptance=contract['price_schema'] == 'stock-research/v4' and contract not in (
+            OLD_TWO_PRICE_CONTRACT, SCOPED_CONTROLS_CONTRACT))
 
 
 def verified_legacy_writer(manifest, *, meta, output):
@@ -337,7 +372,8 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
                 delivery=None, evidence_workflow=None, ai_watchlist=None):
-    contract = NEW_CONTRACT if delivery is None else delivery
+    delivery = NEW_CONTRACT if delivery is None else delivery
+    contract = NEUTRAL_CONTRACT if delivery == FORECAST_CONTRACT else delivery
     payload = make_legacy_prompt(request, task, generator, pack, root, frameworks, targets, attempt,
         snapshot=snapshot, maintenance=maintenance, research_validation=research_validation,
         research_baseline=research_baseline)
@@ -506,6 +542,10 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix += ('仅普通策略中少数核心管线的成败会明显改变公司整体估值时，读取本批 drug_pipeline_supplement.md，'
                    '将可归属的管线增量并回原报告的一套公司估值。其余任务跳过。\n\n')
     prefix += stock_ai_watchlist.instructions(ai_watchlist, route.get('strategy'))
+    if scorecard_enabled(delivery, generator):
+        input_path = (Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']
+                      /'framework-snapshot'/scorecard_path(task, generator))
+        prefix += earnings_scorecard.instructions(input_path)
     result = (prefix + '<research_data_pack>\n' + pack_text).encode('utf-8')
     if research_shared_evidence.enabled(dict(evidence_workflow=evidence_workflow)):
         result += b'\n</research_data_pack>\n' + research_shared_evidence.frozen_instructions(generator)
@@ -705,6 +745,16 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
             for generator in research_request['generators']:
                 key = task['task_id'] + '/' + generator
                 history = [] if generator in specified else company_runs(market, code, as_of, root, generator=generator)
+                if scorecard_enabled(delivery, generator):
+                    relative = scorecard_path(task, generator)
+                    # Historical valuation revisions may only use contemporaneous formal history.
+                    forecast_history = (company_runs(market, code, as_of, root, generator=generator)
+                                        if generator in specified else history)
+                    context = earnings_scorecard.freeze(research_request, task, generator, forecast_history, Path(root))
+                    data = encode(context)
+                    write_new(folder/relative, data)
+                    (folder/relative).chmod(0o444)
+                    document.setdefault('earnings_inputs', {})[relative] = dict(path=relative, sha256=sha(data))
                 baselines[key] = None
                 if generator in specified or history:
                     if generator in specified:
@@ -866,6 +916,7 @@ def verify_prepared(run, original_raw, root):
                     raise ValueError('migrated legacy input history mismatch')
                 input_folder = run / 'framework-snapshot/legacy-inputs' / task['task_id'] / generator
             ai_watchlist = (snapshot.get('ai_watchlists') or {}).get(task['task_id'])
+            earnings_input = scorecard_input(run, snapshot, task, generator)
             prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                                  frameworks, targets, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
@@ -877,7 +928,7 @@ def verify_prepared(run, original_raw, root):
                 raise ValueError('prepared input record mismatch')
             if _strict_json((folder / 'receipt-schema.json').read_bytes(), 'receipt schema') != receipt_schema(request, task, generator, targets):
                 raise ValueError('prepared receipt schema mismatch')
-            verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks,
+            verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
                                                          targets=targets, input_folder=input_folder,
                                                          maintenance=snapshot.get('maintenance'),
                                                          research_validation=snapshot.get('research_validation'),
@@ -996,6 +1047,15 @@ def _recovery_inputs(request, raw, packs, parent_run, root):
         if relative in files and files[relative] != body:
             raise ValueError('recovery snapshot dependency path collision')
         files[relative] = body
+
+    if scorecard_enabled(delivery_contract(snapshot), 'dsh'):
+        references = {}
+        for task in request['tasks']:
+            relative = scorecard_path(task, 'dsh')
+            descriptor = snapshot['earnings_inputs'][relative]
+            copy_artifact(descriptor, 'recovery parent DSH earnings input')
+            references[relative] = descriptor
+        inherited['earnings_inputs'] = references
 
     for name in snapshot['frameworks']:
         copy_artifact(snapshot['frameworks'][name], 'recovery parent framework')
@@ -1714,11 +1774,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 validate_delivery_monitoring(document, frozen['delivery'])
                 if frozen['research_validation']:
                     _, report_raw = _artifact(entry['report'], staged, 'report')
-                    audit_result = research_consistency.validate_report(
-                        report_raw.decode('utf-8'), document, root=root,
-                        new_delivery=True, expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
-                        require_lifecycle=frozen['delivery'] in (SCOPED_CONTROLS_CONTRACT, ACCEPTANCE_CONTROLS_CONTRACT, PUBLIC_MONITORING_CONTRACT, QUALITY_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, VALUATION_CONTROLS_CONTRACT, INPUT_BRIDGES_CONTRACT, AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT),
-                        require_acceptance=frozen['delivery'] in (ACCEPTANCE_CONTROLS_CONTRACT, PUBLIC_MONITORING_CONTRACT, QUALITY_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, VALUATION_CONTROLS_CONTRACT, INPUT_BRIDGES_CONTRACT, AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT))
+                    audit_result = validate_research_report(report_raw.decode('utf-8'), document, frozen, request, root)
                 if frozen['evidence_workflow'] is not None:
                     if generator == 'codex':
                         process['shared_evidence'] = research_shared_evidence.freeze(folder, request, task)
@@ -1734,6 +1790,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 # after research, before anything can reach company discovery.
                 _, _, _, rechecked = verify_prepared(run, request_raw, root)
                 final_profile = rechecked[(task['task_id'], generator)]
+                if final_profile['earnings_input'] != frozen['earnings_input']:
+                    raise ValueError('frozen earnings input changed during research')
                 if (final_profile['execution_profile'] != profile
                         or final_profile['execution_plan_sha256'] != process['execution_plan_sha256']):
                     raise ValueError('executed profile changed during research')
@@ -1772,10 +1830,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     _, price_raw = _artifact(entry['price_map'], staged, 'price map')
                     document = _strict_json(price_raw, 'price map')
                     validate_delivery_monitoring(document, frozen['delivery'])
-                    audit_result = research_consistency.validate_report(report_raw.decode('utf-8'),
-                        document, root=root, new_delivery=True, expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
-                        require_lifecycle=frozen['delivery'] in (SCOPED_CONTROLS_CONTRACT, ACCEPTANCE_CONTROLS_CONTRACT, PUBLIC_MONITORING_CONTRACT, QUALITY_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, VALUATION_CONTROLS_CONTRACT, INPUT_BRIDGES_CONTRACT, AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT),
-                        require_acceptance=frozen['delivery'] in (ACCEPTANCE_CONTROLS_CONTRACT, PUBLIC_MONITORING_CONTRACT, QUALITY_CONTROLS_CONTRACT, CAPITAL_CONTROLS_CONTRACT, VALUATION_CONTROLS_CONTRACT, INPUT_BRIDGES_CONTRACT, AVAILABILITY_CONTRACT, NEUTRAL_CONTRACT))
+                    audit_result = validate_research_report(report_raw.decode('utf-8'), document, frozen, request, root)
                     audit_result.update(report_sha256=sha(report_raw), price_map_sha256=sha(price_raw))
                     write_new(folder / 'runner/research-validation.json', encode(audit_result))
                 if generator == 'dsh' and profile.get('tools', {}).get('evidence_context'):
