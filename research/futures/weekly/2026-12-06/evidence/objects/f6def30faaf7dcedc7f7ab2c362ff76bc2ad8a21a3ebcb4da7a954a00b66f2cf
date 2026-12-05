@@ -1,0 +1,885 @@
+{
+  "anchors": "research/futures/anchors/2026-11-29/2026-11-29-anchors.json",
+  "as_of_date": "2026-11-29",
+  "captured_at": "2026-12-06T01:00:38.234392+08:00",
+  "effective_at": "2026-11-29T01:15:35.877740+08:00",
+  "entry_id": "b5e8f7f9da62c7ec40b53551b880f6eb3ecacc3552ce9a53df4bbce9f1071fd7",
+  "files": {
+    "framework/futures_framework.md": {
+      "bytes": 31346,
+      "object": "objects/954ce34d09f3d9c063a607f55a0c9ef6f9d8ec61cf5273f61665405881c39610",
+      "sha256": "954ce34d09f3d9c063a607f55a0c9ef6f9d8ec61cf5273f61665405881c39610"
+    },
+    "research/futures/anchors/2026-11-29/2026-11-29-anchors.json": {
+      "bytes": 4425,
+      "object": "objects/c96d6c8f2f8666071d422dceebfaa8f0db814b59de100514919879f291496c52",
+      "sha256": "c96d6c8f2f8666071d422dceebfaa8f0db814b59de100514919879f291496c52"
+    },
+    "research/futures/refresh/2026-11-29/2026-11-29-signal-refresh.json": {
+      "bytes": 14534,
+      "object": "objects/ea3be64b261d37d7076e9a243db9749e11b6b3254efdd3b2d38ef68d03042642",
+      "sha256": "ea3be64b261d37d7076e9a243db9749e11b6b3254efdd3b2d38ef68d03042642"
+    },
+    "research/futures/refresh/2026-11-29/evidence/2026-11-29-signal-refresh/data-snapshot.txt": {
+      "bytes": 16256,
+      "object": "objects/e44d142bbd218555c1001e0795875e0b3d39216a40a7ae05bc2d5627f9dce9c0",
+      "sha256": "e44d142bbd218555c1001e0795875e0b3d39216a40a7ae05bc2d5627f9dce9c0"
+    },
+    "research/futures/refresh/2026-11-29/evidence/2026-11-29-signal-refresh/frozen-anchors.json": {
+      "bytes": 70,
+      "object": "objects/519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+      "sha256": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd"
+    },
+    "research/futures/refresh/2026-11-29/evidence/2026-11-29-signal-refresh/market-inputs.json": {
+      "bytes": 815270,
+      "object": "objects/9aaa95e907d0b0643b4111876bcea4875786735eece38d1bbc4df9d4749a7273",
+      "sha256": "9aaa95e907d0b0643b4111876bcea4875786735eece38d1bbc4df9d4749a7273"
+    },
+    "research/futures/refresh/2026-11-29/evidence/2026-11-29-signal-refresh/registered-plans.json": {
+      "bytes": 9439,
+      "object": "objects/5b05aa35681e919796899e9c5a5a61c7434d47bccdaaab57851aab5c60985ee1",
+      "sha256": "5b05aa35681e919796899e9c5a5a61c7434d47bccdaaab57851aab5c60985ee1"
+    },
+    "research/futures/weekly/2026-10-25/evidence/shared-sources/objects/9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae.blob": {
+      "bytes": 7133,
+      "object": "objects/9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae",
+      "sha256": "9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae"
+    },
+    "research/futures/weekly/2026-11-01/evidence/used-source-objects/519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd.blob": {
+      "bytes": 70,
+      "object": "objects/519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+      "sha256": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6.blob": {
+      "bytes": 62201,
+      "object": "objects/068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6",
+      "sha256": "068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587.blob": {
+      "bytes": 41487,
+      "object": "objects/29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587",
+      "sha256": "29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310.blob": {
+      "bytes": 79130,
+      "object": "objects/3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310",
+      "sha256": "3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811.blob": {
+      "bytes": 5345,
+      "object": "objects/45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811",
+      "sha256": "45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1.blob": {
+      "bytes": 6953,
+      "object": "objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1",
+      "sha256": "60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95.blob": {
+      "bytes": 21061,
+      "object": "objects/6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95",
+      "sha256": "6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec.blob": {
+      "bytes": 4432,
+      "object": "objects/8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec",
+      "sha256": "8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6.blob": {
+      "bytes": 5030,
+      "object": "objects/93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6",
+      "sha256": "93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e.blob": {
+      "bytes": 4562,
+      "object": "objects/a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e",
+      "sha256": "a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f.blob": {
+      "bytes": 20878,
+      "object": "objects/a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f",
+      "sha256": "a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f.blob": {
+      "bytes": 4544,
+      "object": "objects/b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f",
+      "sha256": "b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32.blob": {
+      "bytes": 5001,
+      "object": "objects/c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32",
+      "sha256": "c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484.blob": {
+      "bytes": 67644,
+      "object": "objects/c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484",
+      "sha256": "c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563.blob": {
+      "bytes": 4542,
+      "object": "objects/cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563",
+      "sha256": "cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c.blob": {
+      "bytes": 80920,
+      "object": "objects/d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c",
+      "sha256": "d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127.blob": {
+      "bytes": 14811,
+      "object": "objects/dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127",
+      "sha256": "dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c.blob": {
+      "bytes": 66438,
+      "object": "objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+      "sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c"
+    },
+    "research/futures/weekly/2026-11-15/evidence/continuity-objects/f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422.blob": {
+      "bytes": 5699,
+      "object": "objects/f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422",
+      "sha256": "f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/07d4817a8ba723aa3ffc39ade8f3d4dfd733753861393097e8c0c28ade76b7a3.blob": {
+      "bytes": 376,
+      "object": "objects/07d4817a8ba723aa3ffc39ade8f3d4dfd733753861393097e8c0c28ade76b7a3",
+      "sha256": "07d4817a8ba723aa3ffc39ade8f3d4dfd733753861393097e8c0c28ade76b7a3"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591.blob": {
+      "bytes": 6413,
+      "object": "objects/09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591",
+      "sha256": "09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617.blob": {
+      "bytes": 4423,
+      "object": "objects/160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617",
+      "sha256": "160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/16af6eabdcef9339c540b5a699335a4232a23c7018677aa3b218aae1ff29a6b3.blob": {
+      "bytes": 391,
+      "object": "objects/16af6eabdcef9339c540b5a699335a4232a23c7018677aa3b218aae1ff29a6b3",
+      "sha256": "16af6eabdcef9339c540b5a699335a4232a23c7018677aa3b218aae1ff29a6b3"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/17db71b09ecf46b2d6c111a39d3c424fed2dd4adabb4ff21cbef9515a360add7.blob": {
+      "bytes": 313,
+      "object": "objects/17db71b09ecf46b2d6c111a39d3c424fed2dd4adabb4ff21cbef9515a360add7",
+      "sha256": "17db71b09ecf46b2d6c111a39d3c424fed2dd4adabb4ff21cbef9515a360add7"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/2c1ff4da7efda99beb581872e08bddec5c05b754840067508704cf54e1961f75.blob": {
+      "bytes": 892,
+      "object": "objects/2c1ff4da7efda99beb581872e08bddec5c05b754840067508704cf54e1961f75",
+      "sha256": "2c1ff4da7efda99beb581872e08bddec5c05b754840067508704cf54e1961f75"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/34e7b9fe1a6e862791763961540d5a376bc99c2afad616a517e235d21465f3d6.blob": {
+      "bytes": 710,
+      "object": "objects/34e7b9fe1a6e862791763961540d5a376bc99c2afad616a517e235d21465f3d6",
+      "sha256": "34e7b9fe1a6e862791763961540d5a376bc99c2afad616a517e235d21465f3d6"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/3faec54d563524efb793c78e71a82345869f055cbd17022465c7d328acd3597d.blob": {
+      "bytes": 346,
+      "object": "objects/3faec54d563524efb793c78e71a82345869f055cbd17022465c7d328acd3597d",
+      "sha256": "3faec54d563524efb793c78e71a82345869f055cbd17022465c7d328acd3597d"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/5573d72baa7e3bbbf476ee167562ca6f7c546cd8c1e4d3658fcac70b0f5033f8.blob": {
+      "bytes": 592,
+      "object": "objects/5573d72baa7e3bbbf476ee167562ca6f7c546cd8c1e4d3658fcac70b0f5033f8",
+      "sha256": "5573d72baa7e3bbbf476ee167562ca6f7c546cd8c1e4d3658fcac70b0f5033f8"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/55fffb6c5e9c4a6c8e4d27d07a3891711883b12135ffc307e247f959f057802e.blob": {
+      "bytes": 1237,
+      "object": "objects/55fffb6c5e9c4a6c8e4d27d07a3891711883b12135ffc307e247f959f057802e",
+      "sha256": "55fffb6c5e9c4a6c8e4d27d07a3891711883b12135ffc307e247f959f057802e"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/6a544459dbfbbca05dd52ee034b1a8d702182d28ed6664d27a37a7ad7c64cd02.blob": {
+      "bytes": 687738,
+      "object": "objects/6a544459dbfbbca05dd52ee034b1a8d702182d28ed6664d27a37a7ad7c64cd02",
+      "sha256": "6a544459dbfbbca05dd52ee034b1a8d702182d28ed6664d27a37a7ad7c64cd02"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/6ca87128d419da2caa2d8fffbe00a8786b7a827ae6fc322a0e5a8cf603baeb57.blob": {
+      "bytes": 279,
+      "object": "objects/6ca87128d419da2caa2d8fffbe00a8786b7a827ae6fc322a0e5a8cf603baeb57",
+      "sha256": "6ca87128d419da2caa2d8fffbe00a8786b7a827ae6fc322a0e5a8cf603baeb57"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9.blob": {
+      "bytes": 9113,
+      "object": "objects/6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9",
+      "sha256": "6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/6f680d9d2ee6b796bc07b85abf720ca70de91ddfb71dc3006349f513728893a6.blob": {
+      "bytes": 9193,
+      "object": "objects/6f680d9d2ee6b796bc07b85abf720ca70de91ddfb71dc3006349f513728893a6",
+      "sha256": "6f680d9d2ee6b796bc07b85abf720ca70de91ddfb71dc3006349f513728893a6"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404.blob": {
+      "bytes": 63812,
+      "object": "objects/77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404",
+      "sha256": "77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/95577fe5e23d08f98663223d7b4078e7ce46a336e13b35093b74084697ee2a7b.blob": {
+      "bytes": 61727,
+      "object": "objects/95577fe5e23d08f98663223d7b4078e7ce46a336e13b35093b74084697ee2a7b",
+      "sha256": "95577fe5e23d08f98663223d7b4078e7ce46a336e13b35093b74084697ee2a7b"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/a0c47028c329b8d5bda7e51295a7df549efd3431eb0f7cff0681d99fd2327596.blob": {
+      "bytes": 598,
+      "object": "objects/a0c47028c329b8d5bda7e51295a7df549efd3431eb0f7cff0681d99fd2327596",
+      "sha256": "a0c47028c329b8d5bda7e51295a7df549efd3431eb0f7cff0681d99fd2327596"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/ab2e6bf0c7a9833f52f759d6bb0a31caeee24c61b5543bfc91c65760730a1a10.blob": {
+      "bytes": 605,
+      "object": "objects/ab2e6bf0c7a9833f52f759d6bb0a31caeee24c61b5543bfc91c65760730a1a10",
+      "sha256": "ab2e6bf0c7a9833f52f759d6bb0a31caeee24c61b5543bfc91c65760730a1a10"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa.blob": {
+      "bytes": 12842,
+      "object": "objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa",
+      "sha256": "ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/b0c5e077d21689a8b0541ea56d25fba558186a04d0fe36d29eedf20c6feedef1.blob": {
+      "bytes": 395,
+      "object": "objects/b0c5e077d21689a8b0541ea56d25fba558186a04d0fe36d29eedf20c6feedef1",
+      "sha256": "b0c5e077d21689a8b0541ea56d25fba558186a04d0fe36d29eedf20c6feedef1"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/b65769413ae4d97cf497adce075ef4b56449fccf99dfa727e0253e005a1d2c9f.blob": {
+      "bytes": 231,
+      "object": "objects/b65769413ae4d97cf497adce075ef4b56449fccf99dfa727e0253e005a1d2c9f",
+      "sha256": "b65769413ae4d97cf497adce075ef4b56449fccf99dfa727e0253e005a1d2c9f"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313.blob": {
+      "bytes": 3190,
+      "object": "objects/ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313",
+      "sha256": "ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/d5907e83ecae1c184d8b087c8fcbbbcc59076f493e61c53f37193bf1570705e6.blob": {
+      "bytes": 130016,
+      "object": "objects/d5907e83ecae1c184d8b087c8fcbbbcc59076f493e61c53f37193bf1570705e6",
+      "sha256": "d5907e83ecae1c184d8b087c8fcbbbcc59076f493e61c53f37193bf1570705e6"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/d7c87b4eb0beb52563b7241819397dbe6f0c827d80e0b1f95ae397aa7f05a24e.blob": {
+      "bytes": 6342,
+      "object": "objects/d7c87b4eb0beb52563b7241819397dbe6f0c827d80e0b1f95ae397aa7f05a24e",
+      "sha256": "d7c87b4eb0beb52563b7241819397dbe6f0c827d80e0b1f95ae397aa7f05a24e"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/df45617085eed0b0f198f9211c662e3376226c8b71f29aa58dca4f4c2c9c6322.blob": {
+      "bytes": 4371,
+      "object": "objects/df45617085eed0b0f198f9211c662e3376226c8b71f29aa58dca4f4c2c9c6322",
+      "sha256": "df45617085eed0b0f198f9211c662e3376226c8b71f29aa58dca4f4c2c9c6322"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-objects/edbb7709ba48e3645c915dc343cb48cec7144494ecf57999c921dfa72ba526c4.blob": {
+      "bytes": 310,
+      "object": "objects/edbb7709ba48e3645c915dc343cb48cec7144494ecf57999c921dfa72ba526c4",
+      "sha256": "edbb7709ba48e3645c915dc343cb48cec7144494ecf57999c921dfa72ba526c4"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-reconciliation.json": {
+      "bytes": 97836,
+      "object": "objects/607855310c0fb24763c7a4e45e446bf435e4d71c2e6f063c80f95fda85dba5ba",
+      "sha256": "607855310c0fb24763c7a4e45e446bf435e4d71c2e6f063c80f95fda85dba5ba"
+    },
+    "research/futures/weekly/2026-11-22/evidence/continuity-source-index.json": {
+      "bytes": 42615,
+      "object": "objects/0b9255a22e4e56a550069e5b1145a1921ee575ac1432673ca94471507d144aec",
+      "sha256": "0b9255a22e4e56a550069e5b1145a1921ee575ac1432673ca94471507d144aec"
+    },
+    "research/futures/weekly/2026-11-29/2026-11-29-change-decision-r2.md": {
+      "bytes": 2371,
+      "object": "objects/4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7",
+      "sha256": "4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7"
+    },
+    "research/futures/weekly/2026-11-29/2026-11-29-execution-audit-r2.md": {
+      "bytes": 68386,
+      "object": "objects/38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+      "sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6"
+    },
+    "research/futures/weekly/2026-11-29/2026-11-29-handoff.json": {
+      "bytes": 4432,
+      "object": "objects/404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003",
+      "sha256": "404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003"
+    },
+    "research/futures/weekly/2026-11-29/2026-11-29-market-research-r2.md": {
+      "bytes": 8849,
+      "object": "objects/d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210",
+      "sha256": "d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210"
+    },
+    "research/futures/weekly/2026-11-29/2026-11-29-market-research.md": {
+      "bytes": 8425,
+      "object": "objects/95ab6cb13059603086ac39ca2a9c4c63b903e2f1da6e38394a2eb6a81a76e9cb",
+      "sha256": "95ab6cb13059603086ac39ca2a9c4c63b903e2f1da6e38394a2eb6a81a76e9cb"
+    },
+    "research/futures/weekly/2026-11-29/evidence/continuity-review.json": {
+      "bytes": 41364,
+      "object": "objects/6d4dae885c79f60cbae84562e40124365f2a58adf3c497421d4f26022a2a79ba",
+      "sha256": "6d4dae885c79f60cbae84562e40124365f2a58adf3c497421d4f26022a2a79ba"
+    },
+    "research/futures/weekly/2026-11-29/evidence/daily-screens.json": {
+      "bytes": 5661,
+      "object": "objects/2189271f3d20644f61d5c5e90cd2ee2a2e81dd14855c4f029ecd200efc17aa08",
+      "sha256": "2189271f3d20644f61d5c5e90cd2ee2a2e81dd14855c4f029ecd200efc17aa08"
+    },
+    "research/futures/weekly/2026-11-29/evidence/historical-path-source.json": {
+      "bytes": 304,
+      "object": "objects/44baa83be9cd89a137ada4ded99749be4ad4c11bd97d1b316672edb147bebe65",
+      "sha256": "44baa83be9cd89a137ada4ded99749be4ad4c11bd97d1b316672edb147bebe65"
+    },
+    "research/futures/weekly/2026-11-29/evidence/industry-http.json": {
+      "bytes": 618,
+      "object": "objects/f1235287b3fd591e9489dce8e2a2a7b5a1ebbee0436c60ef88c9e16fcf07b64e",
+      "sha256": "f1235287b3fd591e9489dce8e2a2a7b5a1ebbee0436c60ef88c9e16fcf07b64e"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/0427898f4bca07362df367ca59d8de3755abf7f9fdf37e31cbf9f1e02373584f": {
+      "bytes": 109804,
+      "object": "objects/0427898f4bca07362df367ca59d8de3755abf7f9fdf37e31cbf9f1e02373584f",
+      "sha256": "0427898f4bca07362df367ca59d8de3755abf7f9fdf37e31cbf9f1e02373584f"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/04394f237be8e529f2dcae7a6d8654201c4e2ea38780a8a04311c6e4d3f4c287": {
+      "bytes": 11186,
+      "object": "objects/04394f237be8e529f2dcae7a6d8654201c4e2ea38780a8a04311c6e4d3f4c287",
+      "sha256": "04394f237be8e529f2dcae7a6d8654201c4e2ea38780a8a04311c6e4d3f4c287"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/04a2b2bcf7db82d3ee1d9a53ec9e915b2536ce60a0451782bc8aa9010e0c6cbe": {
+      "bytes": 122973,
+      "object": "objects/04a2b2bcf7db82d3ee1d9a53ec9e915b2536ce60a0451782bc8aa9010e0c6cbe",
+      "sha256": "04a2b2bcf7db82d3ee1d9a53ec9e915b2536ce60a0451782bc8aa9010e0c6cbe"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6": {
+      "bytes": 62201,
+      "object": "objects/068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6",
+      "sha256": "068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591": {
+      "bytes": 6413,
+      "object": "objects/09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591",
+      "sha256": "09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/11539c05993c733f500303f0660504f40e91dad22f97227604f051d79e9b12cd": {
+      "bytes": 59104,
+      "object": "objects/11539c05993c733f500303f0660504f40e91dad22f97227604f051d79e9b12cd",
+      "sha256": "11539c05993c733f500303f0660504f40e91dad22f97227604f051d79e9b12cd"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/1607d6456e30b746893e1337299abfe1407f4f20c45eb36bb263ab19f980fd30": {
+      "bytes": 46347,
+      "object": "objects/1607d6456e30b746893e1337299abfe1407f4f20c45eb36bb263ab19f980fd30",
+      "sha256": "1607d6456e30b746893e1337299abfe1407f4f20c45eb36bb263ab19f980fd30"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617": {
+      "bytes": 4423,
+      "object": "objects/160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617",
+      "sha256": "160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/1803fadf00b89b98c17923285375a2817a275efc9135c0fa2fe8094a82d80934": {
+      "bytes": 18801,
+      "object": "objects/1803fadf00b89b98c17923285375a2817a275efc9135c0fa2fe8094a82d80934",
+      "sha256": "1803fadf00b89b98c17923285375a2817a275efc9135c0fa2fe8094a82d80934"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c": {
+      "bytes": 4005,
+      "object": "objects/18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c",
+      "sha256": "18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/1ece1d318a97bcd470e22b6bc734facd1f906b685d46ee4abf255a0550eefb50": {
+      "bytes": 70321,
+      "object": "objects/1ece1d318a97bcd470e22b6bc734facd1f906b685d46ee4abf255a0550eefb50",
+      "sha256": "1ece1d318a97bcd470e22b6bc734facd1f906b685d46ee4abf255a0550eefb50"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/1f8c098ef07c9abf5248039dae6fafa61ae71ac6921250c1e3e2f0ddd6fbfc68": {
+      "bytes": 52430,
+      "object": "objects/1f8c098ef07c9abf5248039dae6fafa61ae71ac6921250c1e3e2f0ddd6fbfc68",
+      "sha256": "1f8c098ef07c9abf5248039dae6fafa61ae71ac6921250c1e3e2f0ddd6fbfc68"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/207f2771d0aaab218e45dd146c1f5733a92e7c6d6ade052d70dff32bf66d5534": {
+      "bytes": 78453,
+      "object": "objects/207f2771d0aaab218e45dd146c1f5733a92e7c6d6ade052d70dff32bf66d5534",
+      "sha256": "207f2771d0aaab218e45dd146c1f5733a92e7c6d6ade052d70dff32bf66d5534"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587": {
+      "bytes": 41487,
+      "object": "objects/29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587",
+      "sha256": "29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/2f8c3cb37f482d77cd4111ddc5fa358bcaae560f8dea6dfce61c78181f793ff6": {
+      "bytes": 40046,
+      "object": "objects/2f8c3cb37f482d77cd4111ddc5fa358bcaae560f8dea6dfce61c78181f793ff6",
+      "sha256": "2f8c3cb37f482d77cd4111ddc5fa358bcaae560f8dea6dfce61c78181f793ff6"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6": {
+      "bytes": 7490,
+      "object": "objects/30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6",
+      "sha256": "30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/387a150d19a88e9b32ff2e4ed6e82352494f0433486ad562959b95246d928a18": {
+      "bytes": 169285,
+      "object": "objects/387a150d19a88e9b32ff2e4ed6e82352494f0433486ad562959b95246d928a18",
+      "sha256": "387a150d19a88e9b32ff2e4ed6e82352494f0433486ad562959b95246d928a18"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64": {
+      "bytes": 66347,
+      "object": "objects/39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+      "sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310": {
+      "bytes": 79130,
+      "object": "objects/3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310",
+      "sha256": "3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200": {
+      "bytes": 10131,
+      "object": "objects/3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200",
+      "sha256": "3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811": {
+      "bytes": 5345,
+      "object": "objects/45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811",
+      "sha256": "45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/4e7c5c0ab89d66d513749b34d7089077af99d36fe85033ce9891946f3f4980cb": {
+      "bytes": 122713,
+      "object": "objects/4e7c5c0ab89d66d513749b34d7089077af99d36fe85033ce9891946f3f4980cb",
+      "sha256": "4e7c5c0ab89d66d513749b34d7089077af99d36fe85033ce9891946f3f4980cb"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/501a65ad53742e998e03cd93a63a905d6517865ec3d91b4cd278c18e3c0cecd0": {
+      "bytes": 79421,
+      "object": "objects/501a65ad53742e998e03cd93a63a905d6517865ec3d91b4cd278c18e3c0cecd0",
+      "sha256": "501a65ad53742e998e03cd93a63a905d6517865ec3d91b4cd278c18e3c0cecd0"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f": {
+      "bytes": 3791,
+      "object": "objects/52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f",
+      "sha256": "52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758": {
+      "bytes": 5719,
+      "object": "objects/5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758",
+      "sha256": "5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/534e40a962fdf3e92c94f4f2dfedb00bbd563d69f316841bc5dfce49ea708961": {
+      "bytes": 11180,
+      "object": "objects/534e40a962fdf3e92c94f4f2dfedb00bbd563d69f316841bc5dfce49ea708961",
+      "sha256": "534e40a962fdf3e92c94f4f2dfedb00bbd563d69f316841bc5dfce49ea708961"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/53cc6de3068c5c61b8f87d46883e8519296ff4a9da6359ef0d773d7f30dafe45": {
+      "bytes": 18178,
+      "object": "objects/53cc6de3068c5c61b8f87d46883e8519296ff4a9da6359ef0d773d7f30dafe45",
+      "sha256": "53cc6de3068c5c61b8f87d46883e8519296ff4a9da6359ef0d773d7f30dafe45"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/5ea1f5fd1c82d5546dde6cae8183e49a68b891f2c3dc22ada7122bb1ed640942": {
+      "bytes": 122896,
+      "object": "objects/5ea1f5fd1c82d5546dde6cae8183e49a68b891f2c3dc22ada7122bb1ed640942",
+      "sha256": "5ea1f5fd1c82d5546dde6cae8183e49a68b891f2c3dc22ada7122bb1ed640942"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1": {
+      "bytes": 6953,
+      "object": "objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1",
+      "sha256": "60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/66e1c30e841d2633f379c4489dc20be950b9710bbc8047b14f2de87cd00872f7": {
+      "bytes": 15552,
+      "object": "objects/66e1c30e841d2633f379c4489dc20be950b9710bbc8047b14f2de87cd00872f7",
+      "sha256": "66e1c30e841d2633f379c4489dc20be950b9710bbc8047b14f2de87cd00872f7"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/6814a6fcca601bd106f44a3f415ab12f0f4318a493314d204a8eb31ab3a3be1b": {
+      "bytes": 361991,
+      "object": "objects/6814a6fcca601bd106f44a3f415ab12f0f4318a493314d204a8eb31ab3a3be1b",
+      "sha256": "6814a6fcca601bd106f44a3f415ab12f0f4318a493314d204a8eb31ab3a3be1b"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/6a20c946f74319b8e72d03adefda4ad852f2317e8a5286a74e254548a9d3cb32": {
+      "bytes": 15867,
+      "object": "objects/6a20c946f74319b8e72d03adefda4ad852f2317e8a5286a74e254548a9d3cb32",
+      "sha256": "6a20c946f74319b8e72d03adefda4ad852f2317e8a5286a74e254548a9d3cb32"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/6bdbae6e3a4de3d0e117b6d8113a1f6fde3a6d0a8256f3e97c4e2ffdd5b3831b": {
+      "bytes": 40046,
+      "object": "objects/6bdbae6e3a4de3d0e117b6d8113a1f6fde3a6d0a8256f3e97c4e2ffdd5b3831b",
+      "sha256": "6bdbae6e3a4de3d0e117b6d8113a1f6fde3a6d0a8256f3e97c4e2ffdd5b3831b"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/6c2123bda30f38b71d875281a169d26d4191478d5a10d4d3f7f088322da275f2": {
+      "bytes": 109823,
+      "object": "objects/6c2123bda30f38b71d875281a169d26d4191478d5a10d4d3f7f088322da275f2",
+      "sha256": "6c2123bda30f38b71d875281a169d26d4191478d5a10d4d3f7f088322da275f2"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9": {
+      "bytes": 9113,
+      "object": "objects/6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9",
+      "sha256": "6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95": {
+      "bytes": 21061,
+      "object": "objects/6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95",
+      "sha256": "6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/72d108b0171a52db2037dfaa38ea30d2b3dd0e9074a1838166a45d8c905ad61d": {
+      "bytes": 1918,
+      "object": "objects/72d108b0171a52db2037dfaa38ea30d2b3dd0e9074a1838166a45d8c905ad61d",
+      "sha256": "72d108b0171a52db2037dfaa38ea30d2b3dd0e9074a1838166a45d8c905ad61d"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/732798343d0948826f73faf64b3b97cc8c8430f422c180fa6a25df9fd6bf0474": {
+      "bytes": 122776,
+      "object": "objects/732798343d0948826f73faf64b3b97cc8c8430f422c180fa6a25df9fd6bf0474",
+      "sha256": "732798343d0948826f73faf64b3b97cc8c8430f422c180fa6a25df9fd6bf0474"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404": {
+      "bytes": 63812,
+      "object": "objects/77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404",
+      "sha256": "77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e": {
+      "bytes": 4343,
+      "object": "objects/794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e",
+      "sha256": "794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/7b2d7df0473434f8adb386f56068174682f2c16ea66d2384aa6d34e036fc97d1": {
+      "bytes": 40046,
+      "object": "objects/7b2d7df0473434f8adb386f56068174682f2c16ea66d2384aa6d34e036fc97d1",
+      "sha256": "7b2d7df0473434f8adb386f56068174682f2c16ea66d2384aa6d34e036fc97d1"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/7faeb96a6162f942f620d9699320b6b83f7593cf9ead4e77bc4dc5fec1199c25": {
+      "bytes": 70321,
+      "object": "objects/7faeb96a6162f942f620d9699320b6b83f7593cf9ead4e77bc4dc5fec1199c25",
+      "sha256": "7faeb96a6162f942f620d9699320b6b83f7593cf9ead4e77bc4dc5fec1199c25"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4": {
+      "bytes": 11287,
+      "object": "objects/7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4",
+      "sha256": "7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/834f138af52d0131e677ff734e23d04ba1773519b535b3861bb734c946fbd65c": {
+      "bytes": 22470,
+      "object": "objects/834f138af52d0131e677ff734e23d04ba1773519b535b3861bb734c946fbd65c",
+      "sha256": "834f138af52d0131e677ff734e23d04ba1773519b535b3861bb734c946fbd65c"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/845d956e2b9adb44d8ccf2a8a50fbf1ba0ac1f189b7c579374a6ed40484db494": {
+      "bytes": 109807,
+      "object": "objects/845d956e2b9adb44d8ccf2a8a50fbf1ba0ac1f189b7c579374a6ed40484db494",
+      "sha256": "845d956e2b9adb44d8ccf2a8a50fbf1ba0ac1f189b7c579374a6ed40484db494"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/8534a2fce630b6b9aa2c2efe6a8161ed22c2651fd7b04058f469bd61685a9e57": {
+      "bytes": 856557,
+      "object": "objects/8534a2fce630b6b9aa2c2efe6a8161ed22c2651fd7b04058f469bd61685a9e57",
+      "sha256": "8534a2fce630b6b9aa2c2efe6a8161ed22c2651fd7b04058f469bd61685a9e57"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/89e824cd7145cca31b92989ccdc6e17c4bb74dfbb11dfc47f24a3d6ab1c15a02": {
+      "bytes": 70315,
+      "object": "objects/89e824cd7145cca31b92989ccdc6e17c4bb74dfbb11dfc47f24a3d6ab1c15a02",
+      "sha256": "89e824cd7145cca31b92989ccdc6e17c4bb74dfbb11dfc47f24a3d6ab1c15a02"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0": {
+      "bytes": 4432,
+      "object": "objects/8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0",
+      "sha256": "8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec": {
+      "bytes": 4432,
+      "object": "objects/8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec",
+      "sha256": "8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/910f59ec6dc19f8e7caf7abc41b0cd1fa36b7e0b2979cdc9c8b52911c572fded": {
+      "bytes": 6188,
+      "object": "objects/910f59ec6dc19f8e7caf7abc41b0cd1fa36b7e0b2979cdc9c8b52911c572fded",
+      "sha256": "910f59ec6dc19f8e7caf7abc41b0cd1fa36b7e0b2979cdc9c8b52911c572fded"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4": {
+      "bytes": 12063,
+      "object": "objects/917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4",
+      "sha256": "917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/92c73d161440fd08d5971354ccae8c77995d4b877f44d1e0ef03e9d989c86c71": {
+      "bytes": 123059,
+      "object": "objects/92c73d161440fd08d5971354ccae8c77995d4b877f44d1e0ef03e9d989c86c71",
+      "sha256": "92c73d161440fd08d5971354ccae8c77995d4b877f44d1e0ef03e9d989c86c71"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6": {
+      "bytes": 5030,
+      "object": "objects/93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6",
+      "sha256": "93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/95577fe5e23d08f98663223d7b4078e7ce46a336e13b35093b74084697ee2a7b": {
+      "bytes": 61727,
+      "object": "objects/95577fe5e23d08f98663223d7b4078e7ce46a336e13b35093b74084697ee2a7b",
+      "sha256": "95577fe5e23d08f98663223d7b4078e7ce46a336e13b35093b74084697ee2a7b"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae": {
+      "bytes": 7133,
+      "object": "objects/9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae",
+      "sha256": "9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/9daea7e05edd5dffad0a0eb3c8cc2f3ac9e2696364debea06d336e412607bf60": {
+      "bytes": 40046,
+      "object": "objects/9daea7e05edd5dffad0a0eb3c8cc2f3ac9e2696364debea06d336e412607bf60",
+      "sha256": "9daea7e05edd5dffad0a0eb3c8cc2f3ac9e2696364debea06d336e412607bf60"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/9f8a7a8d03977bf4d8b1618b5e555718678b82c7c50ca32c97f4b7cf96fd0f43": {
+      "bytes": 12973,
+      "object": "objects/9f8a7a8d03977bf4d8b1618b5e555718678b82c7c50ca32c97f4b7cf96fd0f43",
+      "sha256": "9f8a7a8d03977bf4d8b1618b5e555718678b82c7c50ca32c97f4b7cf96fd0f43"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e": {
+      "bytes": 4562,
+      "object": "objects/a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e",
+      "sha256": "a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a": {
+      "bytes": 4038,
+      "object": "objects/a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a",
+      "sha256": "a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f": {
+      "bytes": 20878,
+      "object": "objects/a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f",
+      "sha256": "a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa": {
+      "bytes": 12842,
+      "object": "objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa",
+      "sha256": "ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/aebbd86204c3d2edeb70d3b04b6b6f777bd4c40d44ef583be26b56400010d671": {
+      "bytes": 59111,
+      "object": "objects/aebbd86204c3d2edeb70d3b04b6b6f777bd4c40d44ef583be26b56400010d671",
+      "sha256": "aebbd86204c3d2edeb70d3b04b6b6f777bd4c40d44ef583be26b56400010d671"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/afb8f947a3ad079409a106e1329ab174ecab97a67e6c069ef38a5d2c17f44062": {
+      "bytes": 70315,
+      "object": "objects/afb8f947a3ad079409a106e1329ab174ecab97a67e6c069ef38a5d2c17f44062",
+      "sha256": "afb8f947a3ad079409a106e1329ab174ecab97a67e6c069ef38a5d2c17f44062"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/b00d7582b7ca0bba319c7f110c28cf2df77fd5aa0a92850a7d71d1f5d84fdff3": {
+      "bytes": 2931,
+      "object": "objects/b00d7582b7ca0bba319c7f110c28cf2df77fd5aa0a92850a7d71d1f5d84fdff3",
+      "sha256": "b00d7582b7ca0bba319c7f110c28cf2df77fd5aa0a92850a7d71d1f5d84fdff3"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/b5043443fa690087e2629fbfb39b44a6cdec47aa78529ac824836635e441100b": {
+      "bytes": 109812,
+      "object": "objects/b5043443fa690087e2629fbfb39b44a6cdec47aa78529ac824836635e441100b",
+      "sha256": "b5043443fa690087e2629fbfb39b44a6cdec47aa78529ac824836635e441100b"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f": {
+      "bytes": 4544,
+      "object": "objects/b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f",
+      "sha256": "b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/b53c7fd6edb02837c85bbce11dd15ca73292f53164a364177ba0e196da593ce3": {
+      "bytes": 23661,
+      "object": "objects/b53c7fd6edb02837c85bbce11dd15ca73292f53164a364177ba0e196da593ce3",
+      "sha256": "b53c7fd6edb02837c85bbce11dd15ca73292f53164a364177ba0e196da593ce3"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/bda1b10eb79d103dad45c629c72ea21b426a40de9e778c11d4d34c692b6440c2": {
+      "bytes": 70319,
+      "object": "objects/bda1b10eb79d103dad45c629c72ea21b426a40de9e778c11d4d34c692b6440c2",
+      "sha256": "bda1b10eb79d103dad45c629c72ea21b426a40de9e778c11d4d34c692b6440c2"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/be62c246e5bd3bf1c09a776cd61fb65be0b3dd089ff56fdb2c2a0e2360ddd06a": {
+      "bytes": 354643,
+      "object": "objects/be62c246e5bd3bf1c09a776cd61fb65be0b3dd089ff56fdb2c2a0e2360ddd06a",
+      "sha256": "be62c246e5bd3bf1c09a776cd61fb65be0b3dd089ff56fdb2c2a0e2360ddd06a"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32": {
+      "bytes": 5001,
+      "object": "objects/c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32",
+      "sha256": "c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/c1ce900124d5b59c58220e741fd7c3e21df2215f1d6d70fc13c798968d583d01": {
+      "bytes": 79490,
+      "object": "objects/c1ce900124d5b59c58220e741fd7c3e21df2215f1d6d70fc13c798968d583d01",
+      "sha256": "c1ce900124d5b59c58220e741fd7c3e21df2215f1d6d70fc13c798968d583d01"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484": {
+      "bytes": 67644,
+      "object": "objects/c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484",
+      "sha256": "c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313": {
+      "bytes": 3190,
+      "object": "objects/ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313",
+      "sha256": "ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563": {
+      "bytes": 4542,
+      "object": "objects/cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563",
+      "sha256": "cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c": {
+      "bytes": 80920,
+      "object": "objects/d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c",
+      "sha256": "d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/d6645a0c2cdcc752e53a7dc741511826b0e15cb2f5b1c1861461fe2fa3bc579e": {
+      "bytes": 102935,
+      "object": "objects/d6645a0c2cdcc752e53a7dc741511826b0e15cb2f5b1c1861461fe2fa3bc579e",
+      "sha256": "d6645a0c2cdcc752e53a7dc741511826b0e15cb2f5b1c1861461fe2fa3bc579e"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/d889eb5c1bcc9d921e8dadb82ad3992020f7dbdbe424d33ae2c34987b8d081f9": {
+      "bytes": 40046,
+      "object": "objects/d889eb5c1bcc9d921e8dadb82ad3992020f7dbdbe424d33ae2c34987b8d081f9",
+      "sha256": "d889eb5c1bcc9d921e8dadb82ad3992020f7dbdbe424d33ae2c34987b8d081f9"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/d9a9becfad5a58a16098bba7fb31d80aa028da8719d1d92157dbdcc0c39b7165": {
+      "bytes": 109819,
+      "object": "objects/d9a9becfad5a58a16098bba7fb31d80aa028da8719d1d92157dbdcc0c39b7165",
+      "sha256": "d9a9becfad5a58a16098bba7fb31d80aa028da8719d1d92157dbdcc0c39b7165"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135": {
+      "bytes": 10605,
+      "object": "objects/db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135",
+      "sha256": "db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127": {
+      "bytes": 14811,
+      "object": "objects/dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127",
+      "sha256": "dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/e2d73acfff752d0ba7c758880cf3796eedfa2cf0b421d3914257681a2ab40dfc": {
+      "bytes": 109812,
+      "object": "objects/e2d73acfff752d0ba7c758880cf3796eedfa2cf0b421d3914257681a2ab40dfc",
+      "sha256": "e2d73acfff752d0ba7c758880cf3796eedfa2cf0b421d3914257681a2ab40dfc"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/e415925eded98bffd26ec32e48b7ff4ac431e6b03d66b51724f2943bcd46f662": {
+      "bytes": 211434,
+      "object": "objects/e415925eded98bffd26ec32e48b7ff4ac431e6b03d66b51724f2943bcd46f662",
+      "sha256": "e415925eded98bffd26ec32e48b7ff4ac431e6b03d66b51724f2943bcd46f662"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/e4955a345da5c9756b3455c7323c8a85992c4e96069dce926e2ab6088f706840": {
+      "bytes": 169332,
+      "object": "objects/e4955a345da5c9756b3455c7323c8a85992c4e96069dce926e2ab6088f706840",
+      "sha256": "e4955a345da5c9756b3455c7323c8a85992c4e96069dce926e2ab6088f706840"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c": {
+      "bytes": 66438,
+      "object": "objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+      "sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/e76f0433c9c8cf00f5a83ad5187c6032f877680248628cb4b6f0fae7ad48720d": {
+      "bytes": 154043,
+      "object": "objects/e76f0433c9c8cf00f5a83ad5187c6032f877680248628cb4b6f0fae7ad48720d",
+      "sha256": "e76f0433c9c8cf00f5a83ad5187c6032f877680248628cb4b6f0fae7ad48720d"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924": {
+      "bytes": 7521,
+      "object": "objects/e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924",
+      "sha256": "e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/ea827a6c5f1307e17e11aaff082ad98a5b922c605c03e1a3c6e37427c977dc28": {
+      "bytes": 70321,
+      "object": "objects/ea827a6c5f1307e17e11aaff082ad98a5b922c605c03e1a3c6e37427c977dc28",
+      "sha256": "ea827a6c5f1307e17e11aaff082ad98a5b922c605c03e1a3c6e37427c977dc28"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/f02fc600227fd746210af63d3473c4a65090eb0f7fdeca98f297683c085e49b8": {
+      "bytes": 40046,
+      "object": "objects/f02fc600227fd746210af63d3473c4a65090eb0f7fdeca98f297683c085e49b8",
+      "sha256": "f02fc600227fd746210af63d3473c4a65090eb0f7fdeca98f297683c085e49b8"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422": {
+      "bytes": 5699,
+      "object": "objects/f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422",
+      "sha256": "f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/f54c6a3aaca464809d45da4ede81f7471408938a6a698707921925d330ad30d8": {
+      "bytes": 122819,
+      "object": "objects/f54c6a3aaca464809d45da4ede81f7471408938a6a698707921925d330ad30d8",
+      "sha256": "f54c6a3aaca464809d45da4ede81f7471408938a6a698707921925d330ad30d8"
+    },
+    "research/futures/weekly/2026-11-29/evidence/objects/f8dc84828f327fb552d7e9b8a975c50917fca9f96e43346fc4beb22ae26bccdb": {
+      "bytes": 59111,
+      "object": "objects/f8dc84828f327fb552d7e9b8a975c50917fca9f96e43346fc4beb22ae26bccdb",
+      "sha256": "f8dc84828f327fb552d7e9b8a975c50917fca9f96e43346fc4beb22ae26bccdb"
+    },
+    "research/futures/weekly/2026-11-29/evidence/ordered-pairs.json": {
+      "bytes": 5803,
+      "object": "objects/d7cd7cdb20e0fb5ec093a1d860254b87d39a7768a684c6416a562d5f72b42185",
+      "sha256": "d7cd7cdb20e0fb5ec093a1d860254b87d39a7768a684c6416a562d5f72b42185"
+    },
+    "research/futures/weekly/2026-11-29/evidence/public-readings.md": {
+      "bytes": 2923,
+      "object": "objects/bb57176415d652a0a91c10f804c49ce4d545b02f57a7fe9e14c1be2b1cca8364",
+      "sha256": "bb57176415d652a0a91c10f804c49ce4d545b02f57a7fe9e14c1be2b1cca8364"
+    },
+    "research/futures/weekly/2026-11-29/evidence/rb-contract-calendar.json": {
+      "bytes": 14151,
+      "object": "objects/9ee433ccd93bfb874331f9fd49c6347afae981d43313a68aa6fe57b7e0a8307c",
+      "sha256": "9ee433ccd93bfb874331f9fd49c6347afae981d43313a68aa6fe57b7e0a8307c"
+    },
+    "research/futures/weekly/2026-11-29/evidence/rb-observation.json": {
+      "bytes": 3178,
+      "object": "objects/2f20325cf25a22160acaf6044d521f9c2225214522d6538c7e69ecb1d1bd4020",
+      "sha256": "2f20325cf25a22160acaf6044d521f9c2225214522d6538c7e69ecb1d1bd4020"
+    },
+    "research/futures/weekly/2026-11-29/evidence/validation.json": {
+      "bytes": 718,
+      "object": "objects/6da2dd22677e6947160c2c232753411fb24055be05cc4f7b96ac1d7f6337cd10",
+      "sha256": "6da2dd22677e6947160c2c232753411fb24055be05cc4f7b96ac1d7f6337cd10"
+    },
+    "research/futures/weekly/2026-11-29/evidence/venue-checks.json": {
+      "bytes": 38238,
+      "object": "objects/68e5b4b814ed4db30b2d68b24c664d2843778950471b0b6ec1da9828aa87ea12",
+      "sha256": "68e5b4b814ed4db30b2d68b24c664d2843778950471b0b6ec1da9828aa87ea12"
+    },
+    "research/futures/weekly/2026-11-29/evidence/venue-sources.json": {
+      "bytes": 8955,
+      "object": "objects/53d1e81918de2e097043e7eaccbbe1b0f29f8f530922c34e48780eade711d797",
+      "sha256": "53d1e81918de2e097043e7eaccbbe1b0f29f8f530922c34e48780eade711d797"
+    },
+    "scripts/future_data.py": {
+      "bytes": 97482,
+      "object": "objects/9ba83512d29768b54aa35f37ceacd6175acca9df99b1eb624e43a3933636db73",
+      "sha256": "9ba83512d29768b54aa35f37ceacd6175acca9df99b1eb624e43a3933636db73"
+    },
+    "scripts/futures_risk.py": {
+      "bytes": 26245,
+      "object": "objects/9c10a5aa2f668d15b91b0e2b92bbb2b0c3d1f4ebcae4866034658d66077e99f8",
+      "sha256": "9c10a5aa2f668d15b91b0e2b92bbb2b0c3d1f4ebcae4866034658d66077e99f8"
+    },
+    "scripts/futures_strategy.py": {
+      "bytes": 22672,
+      "object": "objects/24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444",
+      "sha256": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444"
+    }
+  },
+  "handoff": "research/futures/weekly/2026-11-29/2026-11-29-handoff.json",
+  "method": {
+    "canonical_full_sha256": "e19cff518151b4701899d9c8079fb329c17ffbf9123946c569723f9afa7e8e44",
+    "dependencies": {
+      "scripts/futures_risk.py": "881d0638174179a0f3517f3dd9f5c143a01e860bd11d15a76cde743a0fd26f19",
+      "scripts/futures_strategy.py": "093a6194c435e99d5c4247530ec61171b18b146fe1735c8bd05280fa342b7ac5"
+    },
+    "fingerprint_schema": "futures-effective-rules/v1",
+    "path": "framework/futures_framework.md",
+    "revision": "e54d933c1197c0ee2324087defab402df38dc231",
+    "rule_sections": {
+      "r-v3-account": "e2913a4f75177eceeab4c856a633d197d4925c5c3b63c8bdcef4113b61c2b97d",
+      "r-v3-audit": "741675242b5e8bd9616d1cc365962b64e04d9556b0b11898c8625ce88d3f1a9d",
+      "r-v3-budget": "91d5981c97fc8d079f80fb93659531ad6606b77b836f77438d79ccf7a064fc42",
+      "r-v3-calendar": "de876d0c34b7ebc5e04fd339b3774fee2bdf63d9d02ed83c8a0e70ca6af2fb61",
+      "r-v3-data": "7f50bbd5f7d46519d6328db564b83f5dbead890b2610ec1f6985cc847d88acf1",
+      "r-v3-economics": "a28ec6fa1cc4cd46cdde6a8c6d1c110820fd6b710eba61c6c4adb04a66428434",
+      "r-v3-event": "e92033b6762bd9a2b60434ed399ea67d6c0b1e7e2abb86d710f970f6bdfa0e02",
+      "r-v3-expiry": "4a2574c2b4bdf57788539848ae02734d5642b5005c7f8061c029ce3d8aabae51",
+      "r-v3-factors": "ae6a7d2d50725136a874e8ac16db70d1fdb7f63d0f3cc55282e9f72da2a0d736",
+      "r-v3-gap": "57793d9c1dfc9e84874e49bc7dc39ccfc0d843aaa993cab03f6993c4680ded8e",
+      "r-v3-liquidity": "86806e831b97ab3c81a67020589a9ef7b0d9f7382d09dbe779490ac5e9f688db",
+      "r-v3-manage": "e2beb1ceaf330ea2e6dede59209f3d68aeadfacb75c95f3980f49bb1967d6bda",
+      "r-v3-margin": "90b57870c9e5a039ec8dc5538ecb3a1f38c760e5b750c568ab50c74bccaf11b6",
+      "r-v3-pair": "ef20a22534a928e247ab4c7e6ab44bf91ddcf54ca9254f45d09f7aa0bd2b60ee",
+      "r-v3-plan-t": "5315eb7516730fbd8e05e54a40deb78ec95065e8548c7f4a03fe1fb4b80a058f",
+      "r-v3-plan-v": "7896ee1e7f62c74943b2dd060bd12b5d8cfa01cedaa3dccd8711e1ae65c665a6",
+      "r-v3-pool": "4685daa7ee7da441b33ddd53d74973f9d3135e17e8f5a795f46ead7304fe070d",
+      "r-v3-quality": "c03221c9598a7f72297ed018286a35de6aa1ad195a189cf24f415cb8bd2329fc",
+      "r-v3-retirement": "e52a13bcc08b45c4197ca08d1438506bca9f3c7e02610b2622a589505227e19a",
+      "r-v3-roll": "247f63376cf69c340ba472e880f7e38012b0b2a3966ec25294302bf7d81299f9",
+      "r-v3-scope": "5b81af28271d88744c25d02d644a11a1f11ea503795a2725d2cd8a8f6320f712",
+      "r-v3-shadow": "8004a466099a2f4891e61a0ce4f07bc03e7e4ec9a4a91d88d11f51d262731302",
+      "r-v3-signal-t": "2bba1ec2abad37b6fbf38771d178801908e6aa4f2d649112cd97825029f69ba9",
+      "r-v3-signal-v": "73837a3e9d75da928ab23c19864db2d7a066b08a76d5828ae06a79e3f4d56330",
+      "r-v3-status": "4df254ab718d3b7df4aefd8113c59761821d786691e0828ccdc27c3f5bf7066e",
+      "r-v3-stop": "30bcc722990fdf8381dbade33c0c5f4e726fd74c62e4a9336bf9e7938acfd719",
+      "r-v3-validation": "04733e6117c79567975f740b60da79227dec3c3abb14b6e76dadfc9f7252272b",
+      "r-v3-workflow": "ac406122dda886b8c2569f0173b6b2cdd0f8126dd0e4d14156347f47f82ac897"
+    },
+    "sha256": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "source_dependencies": {
+      "scripts/future_data.py": "9ba83512d29768b54aa35f37ceacd6175acca9df99b1eb624e43a3933636db73",
+      "scripts/futures_risk.py": "9c10a5aa2f668d15b91b0e2b92bbb2b0c3d1f4ebcae4866034658d66077e99f8",
+      "scripts/futures_strategy.py": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444"
+    },
+    "version": "v3.0"
+  },
+  "producer": "weekly",
+  "schema": "futures-local-continuity/v1",
+  "source_root": "/private/tmp/futures-weekly-automation-2026-12-06"
+}

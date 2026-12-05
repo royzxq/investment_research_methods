@@ -1,0 +1,246 @@
+[
+  {
+    "near_contract": "MA2701",
+    "far_contract": "MA2705",
+    "configured_stage": "current",
+    "source_identities": {
+      "MA2701": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "MA2701",
+        "ts_code": "MA2701.ZCE",
+        "exchange": "CZCE",
+        "requested_ts_code": "MA2701.ZCE",
+        "requested_ts_code_raw": "MA2701.ZCE",
+        "response_ts_code_values": [
+          "MA2701.ZCE"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:01.440384+08:00"
+      },
+      "MA2705": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "MA2705",
+        "ts_code": "MA2705.ZCE",
+        "exchange": "CZCE",
+        "requested_ts_code": "MA2705.ZCE",
+        "requested_ts_code_raw": "MA2705.ZCE",
+        "response_ts_code_values": [
+          "MA2705.ZCE"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:05.036397+08:00"
+      }
+    },
+    "latest": {
+      "trade_date": "20261204",
+      "near_contract": "MA2701",
+      "far_contract": "MA2705",
+      "near_settle": 3387.0,
+      "far_settle": 2913.0
+    },
+    "spread": 474.0,
+    "prior_spread": 392.0,
+    "nonmissing": 61,
+    "missing_dates": [],
+    "price_calendar": "61 dated exchange sessions cross-checked",
+    "frozen_economic_anchor": null,
+    "signal": "not_evaluated"
+  },
+  {
+    "near_contract": "RB2701",
+    "far_contract": "RB2703",
+    "configured_stage": "current",
+    "source_identities": {
+      "RB2701": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "RB2701",
+        "ts_code": "RB2701.SHF",
+        "exchange": "SHFE",
+        "requested_ts_code": "RB2701.SHF",
+        "requested_ts_code_raw": "RB2701.SHF",
+        "response_ts_code_values": [
+          "RB2701.SHF"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:02.124534+08:00"
+      },
+      "RB2703": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "RB2703",
+        "ts_code": "RB2703.SHF",
+        "exchange": "SHFE",
+        "requested_ts_code": "RB2703.SHF",
+        "requested_ts_code_raw": "RB2703.SHF",
+        "response_ts_code_values": [
+          "RB2703.SHF"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:05.825946+08:00"
+      }
+    },
+    "latest": {
+      "trade_date": "20261204",
+      "near_contract": "RB2701",
+      "far_contract": "RB2703",
+      "near_settle": 3086.0,
+      "far_settle": 3039.0
+    },
+    "spread": 47.0,
+    "prior_spread": 62.0,
+    "nonmissing": 61,
+    "missing_dates": [],
+    "price_calendar": "61 dated exchange sessions cross-checked",
+    "frozen_economic_anchor": null,
+    "signal": "not_evaluated"
+  },
+  {
+    "near_contract": "SR2701",
+    "far_contract": "SR2705",
+    "configured_stage": "current",
+    "source_identities": {
+      "SR2701": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "SR2701",
+        "ts_code": "SR2701.ZCE",
+        "exchange": "CZCE",
+        "requested_ts_code": "SR2701.ZCE",
+        "requested_ts_code_raw": "SR2701.ZCE",
+        "response_ts_code_values": [
+          "SR2701.ZCE"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:03.756872+08:00"
+      },
+      "SR2705": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "SR2705",
+        "ts_code": "SR2705.ZCE",
+        "exchange": "CZCE",
+        "requested_ts_code": "SR2705.ZCE",
+        "requested_ts_code_raw": "SR2705.ZCE",
+        "response_ts_code_values": [
+          "SR2705.ZCE"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:06.422699+08:00"
+      }
+    },
+    "latest": {
+      "trade_date": "20261204",
+      "near_contract": "SR2701",
+      "far_contract": "SR2705",
+      "near_settle": 5179.0,
+      "far_settle": 5238.0
+    },
+    "spread": -59.0,
+    "prior_spread": -33.0,
+    "nonmissing": 61,
+    "missing_dates": [],
+    "price_calendar": "61 dated exchange sessions cross-checked",
+    "frozen_economic_anchor": null,
+    "signal": "not_evaluated"
+  },
+  {
+    "near_contract": "MA2705",
+    "far_contract": "MA2709",
+    "configured_stage": "roll_preparation",
+    "source_identities": {
+      "MA2705": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "MA2705",
+        "ts_code": "MA2705.ZCE",
+        "exchange": "CZCE",
+        "requested_ts_code": "MA2705.ZCE",
+        "requested_ts_code_raw": "MA2705.ZCE",
+        "response_ts_code_values": [
+          "MA2705.ZCE"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:05.036397+08:00"
+      },
+      "MA2709": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "MA2709",
+        "ts_code": "MA2709.ZCE",
+        "exchange": "CZCE",
+        "requested_ts_code": "MA2709.ZCE",
+        "requested_ts_code_raw": "MA2709.ZCE",
+        "response_ts_code_values": [
+          "MA2709.ZCE"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:07.018895+08:00"
+      }
+    },
+    "latest": {
+      "trade_date": "20261204",
+      "near_contract": "MA2705",
+      "far_contract": "MA2709",
+      "near_settle": 2913.0,
+      "far_settle": 2689.0
+    },
+    "spread": 224.0,
+    "prior_spread": 155.0,
+    "nonmissing": 53,
+    "missing_dates": [
+      "20260903",
+      "20260904",
+      "20260907",
+      "20260908",
+      "20260909",
+      "20260910",
+      "20260911",
+      "20260914"
+    ],
+    "price_calendar": "61 dated exchange sessions cross-checked",
+    "frozen_economic_anchor": null,
+    "signal": "not_evaluated"
+  },
+  {
+    "near_contract": "RB2703",
+    "far_contract": "RB2705",
+    "configured_stage": "roll_preparation",
+    "source_identities": {
+      "RB2703": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "RB2703",
+        "ts_code": "RB2703.SHF",
+        "exchange": "SHFE",
+        "requested_ts_code": "RB2703.SHF",
+        "requested_ts_code_raw": "RB2703.SHF",
+        "response_ts_code_values": [
+          "RB2703.SHF"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:05.825946+08:00"
+      },
+      "RB2705": {
+        "source": "Tushare Pro fut_daily",
+        "contract": "RB2705",
+        "ts_code": "RB2705.SHF",
+        "exchange": "SHFE",
+        "requested_ts_code": "RB2705.SHF",
+        "requested_ts_code_raw": "RB2705.SHF",
+        "response_ts_code_values": [
+          "RB2705.SHF"
+        ],
+        "identity_basis": "fut_daily_response_ts_code",
+        "fetched_at": "2026-12-06T01:01:07.656127+08:00"
+      }
+    },
+    "latest": {
+      "trade_date": "20261204",
+      "near_contract": "RB2703",
+      "far_contract": "RB2705",
+      "near_settle": 3039.0,
+      "far_settle": 3059.0
+    },
+    "spread": -20.0,
+    "prior_spread": -18.0,
+    "nonmissing": 61,
+    "missing_dates": [],
+    "price_calendar": "61 dated exchange sessions cross-checked",
+    "frozen_economic_anchor": null,
+    "signal": "not_evaluated"
+  }
+]

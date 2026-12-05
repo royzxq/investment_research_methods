@@ -1,0 +1,77 @@
+{
+  "official_reference": {
+    "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261204/FutureDataReferenceData.xml",
+    "path": "research/futures/weekly/2026-12-06/evidence/objects/c38cd9e9b89b62d25e96b76dd50fcb5908fd3a9086cb2188156fc13a8a8ee1bd",
+    "sha256": "c38cd9e9b89b62d25e96b76dd50fcb5908fd3a9086cb2188156fc13a8a8ee1bd"
+  },
+  "calendar_source": "research/futures/weekly/2026-12-06/evidence/contract-mapping.json",
+  "contracts": {
+    "CF701": {
+      "CtrCd": "CF701",
+      "ExpiryTime": "2027-01-14 15:00 北京时间",
+      "LstTrdDt": "2027-01-14",
+      "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+      "PxLim": "±6%",
+      "Margin": "7.00%",
+      "MnthPosLmt": "非期货公司会员和客户49990手",
+      "TradingLimit": "10000",
+      "last_session_at_least20": "20261216",
+      "first_session_under20": "20261217"
+    },
+    "MA701": {
+      "CtrCd": "MA701",
+      "ExpiryTime": "2027-01-14 15:00 北京时间",
+      "LstTrdDt": "2027-01-14",
+      "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+      "PxLim": "±8%",
+      "Margin": "9.00%",
+      "MnthPosLmt": "非期货公司会员和客户75956手",
+      "TradingLimit": "25000",
+      "last_session_at_least20": "20261216",
+      "first_session_under20": "20261217"
+    },
+    "MA705": {
+      "CtrCd": "MA705",
+      "ExpiryTime": "2027-05-14 15:00 北京时间",
+      "LstTrdDt": "2027-05-14",
+      "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+      "PxLim": "±6%",
+      "Margin": "7.00%",
+      "MnthPosLmt": "非期货公司会员和客户36062手",
+      "TradingLimit": "25000"
+    },
+    "MA709": {
+      "CtrCd": "MA709",
+      "ExpiryTime": "2027-09-14 15:00 北京时间",
+      "LstTrdDt": "2027-09-14",
+      "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+      "PxLim": "±6%",
+      "Margin": "7.00%",
+      "MnthPosLmt": "非期货公司会员和客户30000手",
+      "TradingLimit": "25000"
+    },
+    "SR701": {
+      "CtrCd": "SR701",
+      "ExpiryTime": "2027-01-14 15:00 北京时间",
+      "LstTrdDt": "2027-01-14",
+      "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+      "PxLim": "±5%",
+      "Margin": "6.00%",
+      "MnthPosLmt": "非期货公司会员和客户39781手",
+      "TradingLimit": "10000",
+      "last_session_at_least20": "20261216",
+      "first_session_under20": "20261217"
+    },
+    "SR705": {
+      "CtrCd": "SR705",
+      "ExpiryTime": "2027-05-14 15:00 北京时间",
+      "LstTrdDt": "2027-05-14",
+      "TrdHrs": "21:00-23:00|09:00-11:30|13:30-15:00",
+      "PxLim": "±5%",
+      "Margin": "6.00%",
+      "MnthPosLmt": "非期货公司会员和客户30000手",
+      "TradingLimit": "10000"
+    }
+  },
+  "application": "使用逐合约最后交易日和真实日历，个人/经纪商更早边界另核。"
+}

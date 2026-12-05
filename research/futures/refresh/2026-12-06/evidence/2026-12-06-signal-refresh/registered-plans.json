@@ -1,0 +1,358 @@
+{
+  "as_of_date": "2026-12-06",
+  "candidates": [
+    {
+      "all_blockers": [
+        "G3"
+      ],
+      "candidate_id": "20261009-MA2701-trend-long-v3",
+      "continuity_source": {
+        "as_of_date": "2026-11-29",
+        "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "execution_reuse": false,
+        "materialized_root": "sources/ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "method_compatible": true,
+        "producer": "weekly",
+        "scope": "local",
+        "source_root": "/Users/xinquanzhou/Workspace/investment_research_methods/output/worktrees/futures-monday-catchup-2026-12-01"
+      },
+      "contracts": [
+        "MA2701"
+      ],
+      "data_feasibility": "temporary_gap",
+      "data_feasibility_reason": "Original entry disposition is settled; actual holding/fill/effective stop unknown, current public gaps remain.",
+      "direction": "long",
+      "entry_window_state": "expired",
+      "evaluated_at": "2026-11-29T01:10:52.509006+08:00",
+      "evaluation_order": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "evidence_quality": "weak",
+      "evidence_refs": [
+        "SHARED",
+        "OLDPATH",
+        "CAL",
+        "EVENT",
+        "OTHER"
+      ],
+      "execution_permission": "not_evaluated",
+      "final_lots": null,
+      "first_blocker": "G3",
+      "holding_review": "10/13截止。10/13最高3278低于原带下沿3289；若10/12依原案入场，10/20已触及止损边界，11/06及备选11/09时间界均已过。港库续增与需求开工回升方向相反，原G2撤回继续。",
+      "not_evaluated_after_no_signal": [],
+      "only_blocker": null,
+      "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+      "plan": {
+        "alternate_entry": {
+          "availability": "outside_original_entry_range",
+          "entry_date": "2026-10-13",
+          "latest_exit_date": "2026-11-09",
+          "same_signal_valid_until": "2026-10-13"
+        },
+        "arithmetic_ref": "research/futures/weekly/2026-10-18/evidence/shared-sources/objects/ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a",
+        "cost_basis": "研究预算，非用户实收；实际费用/滑点变化后必须重算",
+        "earliest_future_execution_at": "2026-10-12T09:00:00+08:00",
+        "entry": 3338,
+        "entry_date": "2026-10-12",
+        "entry_quote_status": "historical_only",
+        "entry_range": [
+          3289,
+          3387
+        ],
+        "entry_window_state": "expired",
+        "evaluated_at": "2026-10-11T18:14:54+08:00",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": "2026-11-06",
+        "registered_at": "2026-10-11T18:14:54+08:00",
+        "round_trip_fee_budget": 20,
+        "round_trip_slippage_budget": 20,
+        "signal_date": "2026-10-09",
+        "stop": 3139,
+        "targets": null,
+        "valid_until": "2026-10-13"
+      },
+      "registered_at": "2026-10-11T18:14:54+08:00",
+      "signal": "triggered",
+      "signal_evidence_refs": [
+        "SHARED"
+      ],
+      "source_status": "incomplete",
+      "status": "incomplete",
+      "strategy": "trend",
+      "trade_date": "2026-11-27",
+      "unknown_checks": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6"
+      ]
+    },
+    {
+      "all_blockers": [
+        "G3"
+      ],
+      "candidate_id": "20261023-RB2701-trend-short-v3",
+      "continuity_source": {
+        "as_of_date": "2026-11-29",
+        "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "execution_reuse": false,
+        "materialized_root": "sources/ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "method_compatible": true,
+        "producer": "weekly",
+        "scope": "local",
+        "source_root": "/Users/xinquanzhou/Workspace/investment_research_methods/output/worktrees/futures-monday-catchup-2026-12-01"
+      },
+      "contracts": [
+        "RB2701"
+      ],
+      "data_feasibility": "temporary_gap",
+      "data_feasibility_reason": "Original entry disposition is settled; actual holding/fill/effective stop unknown, current public gaps remain.",
+      "direction": "short",
+      "entry_window_state": "expired",
+      "evaluated_at": "2026-11-29T01:10:52.509006+08:00",
+      "evaluation_order": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "evidence_quality": "weak",
+      "evidence_refs": [
+        "SHARED",
+        "OLDPATH",
+        "CAL",
+        "EVENT",
+        "MRB",
+        "RBPATH"
+      ],
+      "execution_permission": "not_evaluated",
+      "final_lots": null,
+      "first_blocker": "G3",
+      "holding_review": "10/26假设路径的第20日为11/20。10/27备选入场只有3034–3044可达，第20日11/23：当日高3008低2980收3004，低于上场收盘确定的短仓参考止损3051；即使此前始终未触真实止损，也应在11/23收盘前依时退出。无真实成交回单。",
+      "not_evaluated_after_no_signal": [],
+      "only_blocker": null,
+      "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+      "plan": {
+        "alternate_entry": {
+          "daily_range_intersection": [
+            3034,
+            3044
+          ],
+          "entry_date": "2026-10-27",
+          "latest_exit_date": "2026-11-23",
+          "original_reference_quote_reachable": false,
+          "same_signal_valid_until": "2026-10-27"
+        },
+        "arithmetic_ref": "research/futures/weekly/2026-11-01/evidence/shared-sources/objects/5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297.blob",
+        "cost_basis": "research cost budget, not actual broker fee; revalidate actual fill and costs",
+        "earliest_future_execution_at": "2026-10-26T09:00:00+08:00",
+        "entry": 3047,
+        "entry_date": "2026-10-26",
+        "entry_quote_status": "historical_only",
+        "entry_range": [
+          3034,
+          3050
+        ],
+        "entry_window_state": "expired",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": "2026-11-20",
+        "registered_at": "2026-10-25T01:06:50.045735+08:00",
+        "round_trip_fee_budget": 20,
+        "round_trip_slippage_budget": 20,
+        "signal_date": "2026-10-23",
+        "stop": 3103,
+        "targets": null,
+        "valid_until": "2026-10-27"
+      },
+      "registered_at": "2026-10-25T01:06:50.045735+08:00",
+      "signal": "triggered",
+      "signal_evidence_refs": [
+        "SHARED"
+      ],
+      "source_status": "incomplete",
+      "status": "incomplete",
+      "strategy": "trend",
+      "trade_date": "2026-11-27",
+      "unknown_checks": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6"
+      ]
+    },
+    {
+      "all_blockers": [
+        "G3"
+      ],
+      "candidate_id": "20261113-SR2701-trend-short-v3",
+      "continuity_source": {
+        "as_of_date": "2026-11-29",
+        "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "execution_reuse": false,
+        "materialized_root": "sources/ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "method_compatible": true,
+        "producer": "weekly",
+        "scope": "local",
+        "source_root": "/Users/xinquanzhou/Workspace/investment_research_methods/output/worktrees/futures-monday-catchup-2026-12-01"
+      },
+      "contracts": [
+        "SR2701"
+      ],
+      "data_feasibility": "temporary_gap",
+      "data_feasibility_reason": "Original entry disposition is settled; actual holding/fill/effective stop unknown, current public gaps remain.",
+      "direction": "short",
+      "entry_window_state": "cancelled_quote_lost_breakout_and_expired",
+      "evaluated_at": "2026-11-29T01:10:52.509006+08:00",
+      "evaluation_order": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "evidence_quality": "weak",
+      "evidence_refs": [
+        "SHARED",
+        "OLDPATH",
+        "CAL",
+        "EVENT",
+        "OTHER"
+      ],
+      "execution_permission": "not_evaluated",
+      "final_lots": null,
+      "first_blocker": "G3",
+      "holding_review": "报价已失去原严格突破，原11/17截止。新糖开榨、陈糖出库与11/30旧年度仓单到期均不能恢复原入场；当时未登记可执行Entry/SL。",
+      "not_evaluated_after_no_signal": [],
+      "only_blocker": null,
+      "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+      "plan": {
+        "entry": null,
+        "entry_range": null,
+        "entry_window_state": "cancelled_quote_lost_breakout_and_expired",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": null,
+        "registered_at": "2026-11-15T01:17:47.773776+08:00",
+        "registration_scope": "research_observation_and_entry_disposition_only_no_execution_plan",
+        "signal_date": "2026-11-13",
+        "stop": null,
+        "targets": null,
+        "valid_until": "2026-11-17"
+      },
+      "registered_at": "2026-11-15T01:17:47.773776+08:00",
+      "signal": "triggered",
+      "signal_evidence_refs": [
+        "SHARED"
+      ],
+      "source_status": "incomplete",
+      "status": "incomplete",
+      "strategy": "trend",
+      "trade_date": "2026-11-27",
+      "unknown_checks": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6"
+      ]
+    },
+    {
+      "all_blockers": [
+        "G4"
+      ],
+      "candidate_id": "20261127-RB2701-trend-long-v3",
+      "continuity_source": {
+        "as_of_date": "2026-11-29",
+        "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "execution_reuse": false,
+        "materialized_root": "sources/ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+        "method_compatible": true,
+        "producer": "weekly",
+        "scope": "local",
+        "source_root": "/Users/xinquanzhou/Workspace/investment_research_methods/output/worktrees/futures-monday-catchup-2026-12-01"
+      },
+      "contracts": [
+        "RB2701"
+      ],
+      "data_feasibility": "temporary_gap",
+      "data_feasibility_reason": "已冻结公开诊断；压力情景超过淘汰线，账户与未来盘口未知。",
+      "diagnostic_plan_ref": "research/futures/weekly/2026-11-29/evidence/rb-observation.json",
+      "direction": "long",
+      "entry_window_state": "do_not_enter_stress_limit",
+      "evaluated_at": "2026-11-29T01:10:52.509006+08:00",
+      "evaluation_order": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "evidence_quality": "weak",
+      "evidence_refs": [
+        "CAL",
+        "MRB",
+        "PRICE-RB2701",
+        "STRESS",
+        "EVENT"
+      ],
+      "execution_permission": "not_evaluated",
+      "final_lots": null,
+      "first_blocker": "G4",
+      "holding_review": "新信号仅登记研究观察。",
+      "not_evaluated_after_no_signal": [],
+      "only_blocker": null,
+      "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+      "plan": {
+        "alternate_entry": {
+          "entry_date": "2026-12-01",
+          "latest_exit_date": "2026-12-17"
+        },
+        "entry": 3083,
+        "entry_date": "2026-11-30",
+        "entry_range": [
+          3076,
+          3092
+        ],
+        "entry_window_state": "do_not_enter_stress_limit",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": "2026-12-17",
+        "registered_at": "2026-11-29T01:10:52.509006+08:00",
+        "registration_scope": "frozen_research_arithmetic_only_stress_failure_no_execution",
+        "round_trip_fee_budget": 20,
+        "round_trip_slippage_budget": 20,
+        "signal_date": "2026-11-27",
+        "stop": 3020,
+        "targets": null,
+        "unit_risk": 670,
+        "valid_until": "2026-12-01"
+      },
+      "registered_at": "2026-11-29T01:10:52.509006+08:00",
+      "signal": "triggered",
+      "signal_evidence_refs": [
+        "PRICE-RB2701"
+      ],
+      "source_status": "incomplete",
+      "status": "incomplete",
+      "strategy": "trend",
+      "trade_date": "2026-11-27",
+      "unknown_checks": [
+        "G5",
+        "G6"
+      ]
+    }
+  ],
+  "execution_permission": "not_evaluated",
+  "final_lots": null,
+  "schema": "futures-local-continuity/v1",
+  "scope": "candidate_continuity_only"
+}

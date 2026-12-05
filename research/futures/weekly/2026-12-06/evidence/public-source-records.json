@@ -1,0 +1,100 @@
+{
+  "lift": {
+    "url": "https://ncp.mysteel.com/a/26120418/C021A5743B79E749.html",
+    "observed_at": "2026-12-06T01:05:24.737970+08:00",
+    "http_status": 200,
+    "sha256": "d8c899274112e99c030e6292cde095778dfab5d1471c3f2c886321f86eceb2b9",
+    "limitation": "公共正文的表未完整展示。AI摘要中的全国周提货数不作为已核数值。"
+  },
+  "arrive": {
+    "url": "https://nenghua.mysteel.com/a/26120214/A816F01DE4C6D8E2.html",
+    "observed_at": "2026-12-06T01:05:24.738226+08:00",
+    "http_status": 200,
+    "sha256": "cf503237c688284f05a7e68bc7962317d3eacbc93e55196fad170d4c45b12971"
+  },
+  "warehouse": {
+    "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261204/FutureDataWhsheet.xlsx",
+    "observed_at": "2026-12-06T01:05:24.738293+08:00",
+    "http_status": 200,
+    "sha256": "46605827341c6230cbc40e95eab960e623028e896f77694ef25f36beb03a22da",
+    "source_document": {
+      "path": "research/futures/weekly/2026-12-06/evidence/objects/46605827341c6230cbc40e95eab960e623028e896f77694ef25f36beb03a22da",
+      "sha256": "46605827341c6230cbc40e95eab960e623028e896f77694ef25f36beb03a22da"
+    },
+    "observations": {
+      "SR": {
+        "registered": 0,
+        "forecast": 0
+      },
+      "CF": {
+        "registered": 78,
+        "forecast": 651
+      },
+      "MA": {
+        "duty_paid": 3433,
+        "bonded": 0,
+        "daily_change": -65,
+        "forecast": 0
+      }
+    }
+  },
+  "cotton": {
+    "url": "https://m.sinotex.cn/news/read.asp?id=269480",
+    "observed_at": "2026-12-06T01:05:24.738449+08:00",
+    "http_status": 200,
+    "sha256": "a9455cc9a2203ebe04554f3597639ad358a7ed66d18c3c1c1412fae1883ec9be"
+  },
+  "soy": {
+    "url": "https://qhweb.eastmoney.com/news/202612053948158149.html",
+    "observed_at": "2026-12-06T01:05:24.738600+08:00",
+    "http_status": 200,
+    "sha256": "a87db24edca8c2ef124afaa96ed6242e8dd557352df7fa1b05380c15d177d8ae"
+  },
+  "steel": {
+    "url": "https://www.cnfin.com/dz-lb/detail/20261203/4503867_1.html",
+    "observed_at": "2026-12-06T01:05:24.738741+08:00",
+    "http_status": 200,
+    "sha256": "c1d615db2c202ed0837b23fafafd3409be2dfd1a40ba87610a91e3feb8228689"
+  },
+  "methanol": {
+    "url": "https://finance.sina.com.cn/money/future/roll/2026-12-04/doc-inkayize9737886.shtml",
+    "observed_at": "2026-12-06T01:05:25.341247+08:00",
+    "http_status": 200,
+    "sha256": "ce82006bb41e5700d6aabeb9f2691362725cbbeda4ca23843e91425128a6cd80"
+  },
+  "sugar": {
+    "url": "https://www.hisugar.com/home/articleContent?id=2026120419054597881052",
+    "observed_at": "2026-12-06T01:05:25.351874+08:00",
+    "http_status": 200,
+    "sha256": "e1ea52b67d9e35479262a68066eedd5a03066359665818dd48f6d1ffc651226f"
+  },
+  "feed": {
+    "url": "https://www.chinafeedm.com/h-nd-32903.html",
+    "error": "SSLError"
+  },
+  "east": {
+    "url": "https://www.mysteel.com/hot/476141.html",
+    "http_status": 200,
+    "sha256": "32b54e1833b6f0f69ae2355150795fab86e36dd785d6e2cb689a3426720e26a7",
+    "located": true
+  },
+  "pickup2": {
+    "url": "https://www.oilchem.net/26-1204-18-b009dcb72eaecf72.html",
+    "http_status": 200,
+    "sha256": "90c1902e3f9e07ab5a47aa006f5322061248ec60a8c3b7221cab609f06084e0a",
+    "located": true,
+    "limitation": "公共正文的表未完整展示。AI摘要中的全国周提货数不作为已核数值。"
+  },
+  "sd": {
+    "url": "https://list1.m.mysteel.com/zhishi/shandongdoupo.html",
+    "http_status": 200,
+    "sha256": "fb4cae96e72691b8a726fef71552b292cec54c652b51259797d8ed3778291968",
+    "located": false
+  },
+  "usda": {
+    "url": "https://www.usda.gov/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report",
+    "http_status": 200,
+    "sha256": "5d6afce06ee573f4f7f8f5724148fb07fb7659d1cad196543fec6f7a900649fb",
+    "located": true
+  }
+}

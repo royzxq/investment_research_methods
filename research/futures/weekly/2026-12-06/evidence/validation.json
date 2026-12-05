@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-06",
+  "verified_at": "2026-12-06T01:16:12.624438+08:00",
+  "baseline": "64059fffaa8d3822b3346f963051d4d50e423e2c",
+  "audit": {
+    "status": "valid",
+    "scope": "structure_validation_only",
+    "execution_permission": "not_evaluated",
+    "errors": []
+  },
+  "offline": {
+    "interpreter": "/Users/xinquanzhou/miniconda3/bin/python3",
+    "command": "-m unittest discover -s tests -v",
+    "exit_code": 0,
+    "total": 1553,
+    "seconds": 301.15,
+    "log_digest": "4ba3eefe44e2b345e5ea20eeb9ba9dbedffcea731430f0189d42ce785409153f"
+  },
+  "governance": [
+    "framework/futures_framework.md: 31,346 UTF-8 bytes, 247 lines, 30 explicit anchors",
+    "framework/futures_framework_compact.md: 21,064 UTF-8 bytes, 184 lines, 30 explicit anchors",
+    "framework/FUTURES_DATA_PROTOCOL.md: 17,400 UTF-8 bytes, 115 lines, 0 explicit anchors",
+    "Structural checks passed; semantic equivalence and investment validity are not verified."
+  ],
+  "independent_comparison": {
+    "configured_contract_days": 25,
+    "historical_breakout_bars": 4,
+    "prior_identity_plans": 5,
+    "friday_distinct_single_contracts": 6,
+    "venue_contract_days": 50,
+    "V_pair_count": 5,
+    "two_leg_history_counts": [
+      61,
+      61,
+      61,
+      53,
+      61
+    ]
+  },
+  "public_api": "Tushare actual responses; CZCE/SHFE dated tables verified, DCE daily official table missing",
+  "research_source_files_before_validation_receipt": 125,
+  "inherited_plan_arithmetic": [
+    {
+      "path": "research/futures/weekly/2026-10-18/evidence/shared-sources/objects/ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a",
+      "sha256": "ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a"
+    },
+    {
+      "path": "research/futures/weekly/2026-11-01/evidence/shared-sources/objects/5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297.blob",
+      "sha256": "5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297"
+    }
+  ],
+  "execution_permission": "not_evaluated",
+  "realized_performance": null
+}
