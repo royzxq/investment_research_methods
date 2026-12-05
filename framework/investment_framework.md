@@ -32,9 +32,9 @@
 ```json
 {
   "schema": "investment-state/v1",
-  "as_of": "2026-11-29",
-  "evidence_cutoff": "2026-11-29",
-  "source_report": "research/investment/weekly/2026-11-29/investment-2026-11-29-market-research.md",
+  "as_of": "2026-12-06",
+  "evidence_cutoff": "2026-12-06",
+  "source_report": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
   "observations": [
     {
       "id": "us_cpi_yoy",
@@ -78,82 +78,82 @@
     },
     {
       "id": "ust_cmt_10y",
-      "value": 4.94,
+      "value": 5.08,
       "unit": "percent; US Treasury daily CMT",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/market-inputs.json",
+      "observed_at": "2026-12-03",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "ust_cmt_30y",
-      "value": 5.33,
+      "value": 5.42,
       "unit": "percent; US Treasury daily CMT",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/market-inputs.json",
+      "observed_at": "2026-12-03",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "star50_provider_close",
-      "value": 1346.2544,
+      "value": 1361.0836,
       "unit": "index_points; Tushare",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/tushare.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "shsz_turnover",
-      "value": 19997.94449,
+      "value": 20232.222923675297,
       "unit": "100m CNY; SSE and SZSE all share indices",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/market-inputs.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "a_margin_complete_balance",
-      "value": 21346.42216632,
+      "value": 22381.00809936,
       "unit": "100m CNY; latest complete SSE/SZSE/BSE",
-      "observed_at": "2026-11-26",
-      "source": "research/investment/weekly/2026-11-29/evidence/market-inputs.json",
+      "observed_at": "2026-12-03",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "a_margin_complete_daily_change",
-      "value": -157.73665658,
+      "value": 52.36112886999763,
       "unit": "100m CNY; latest complete day pair",
-      "observed_at": "2026-11-26",
-      "source": "research/investment/weekly/2026-11-29/evidence/market-inputs.json",
+      "observed_at": "2026-12-03",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "hsi_close",
-      "value": 22694.77,
+      "value": 22272.52,
       "unit": "points; Tushare price index",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/tushare.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "hk_mainboard_turnover",
-      "value": 2571.40494366,
+      "value": 2554.31414983,
       "unit": "100m HKD; HKEX main board and trading only stocks",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/r22.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "a_margin_complete_balance_latest",
       "value": null,
       "unit": "100m CNY; only SSE returned",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/tushare.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "unknown"
     },
     {
       "id": "star50_official_close",
-      "value": 1346.25,
+      "value": 1361.08,
       "unit": "index_points; CSI daily official",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/market-inputs.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
@@ -198,19 +198,19 @@
     },
     {
       "id": "cn_manufacturing_pmi",
-      "value": 49.3,
-      "observed_at": "2026-10-31",
+      "value": 49.4,
+      "observed_at": "2026-11-30",
       "unit": "diffusion_index",
       "status": "verified",
-      "source": "research/investment/weekly/2026-11-01/evidence/source-ledger.md"
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md"
     },
     {
       "id": "cn_pmi_new_orders",
       "value": 49.4,
-      "observed_at": "2026-10-31",
+      "observed_at": "2026-11-30",
       "unit": "diffusion_index",
       "status": "verified",
-      "source": "research/investment/weekly/2026-11-01/evidence/source-ledger.md"
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md"
     },
     {
       "id": "fed_funds_lower",
@@ -230,34 +230,34 @@
     },
     {
       "id": "star50_official_rounded_close",
-      "value": 1346,
+      "value": 1361,
       "unit": "integer points; SSE weekly rounded",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/investment-2026-11-29-market-research.md",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "sse_etf_weekly_turnover",
-      "value": 20547,
+      "value": 22733,
       "unit": "100m CNY; includes money market ETFs",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/r22.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "sse_etf_shares",
-      "value": 23344,
+      "value": 23293,
       "unit": "100m units; includes money market ETFs",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/r22.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "sse_etf_market_value",
-      "value": 37631,
+      "value": 37396,
       "unit": "100m CNY; includes money market ETFs",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/r22.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
@@ -278,18 +278,18 @@
     },
     {
       "id": "us_nonfarm_payroll_change",
-      "value": 165000,
+      "value": -6000,
       "unit": "persons; October period",
-      "observed_at": "2026-11-06",
-      "source": "research/investment/weekly/2026-11-08/evidence/source-ledger.md",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
       "id": "us_unemployment_rate",
-      "value": 4.1,
+      "value": 4.0,
       "unit": "percent; October period",
-      "observed_at": "2026-11-06",
-      "source": "research/investment/weekly/2026-11-08/evidence/source-ledger.md",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
@@ -328,16 +328,16 @@
       "id": "a_margin_complete_daily_change_latest",
       "value": null,
       "unit": "100m CNY; only SSE returned",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/tushare.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "unknown"
     },
     {
       "id": "hk_mainboard_turnover_latest",
-      "value": 2571.40494366,
+      "value": 2554.31414983,
       "unit": "100m HKD; HKEX main board and trading only stocks",
-      "observed_at": "2026-11-27",
-      "source": "research/investment/weekly/2026-11-29/evidence/r22.json",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     },
     {
@@ -450,6 +450,38 @@
       "unit": "percent; October nominal merchandise export value YoY",
       "observed_at": "2026-10-31",
       "source": "research/investment/weekly/2026-11-29/investment-2026-11-29-market-research.md",
+      "status": "verified"
+    },
+    {
+      "id": "cn_pmi_production",
+      "value": 50.5,
+      "unit": "index",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
+      "status": "verified"
+    },
+    {
+      "id": "cn_nonmanufacturing_pmi",
+      "value": 49.7,
+      "unit": "index",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
+      "status": "verified"
+    },
+    {
+      "id": "hk_retail_value_yoy",
+      "value": 0.3,
+      "unit": "%",
+      "observed_at": "2026-10-31",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
+      "status": "verified"
+    },
+    {
+      "id": "hk_retail_volume_yoy",
+      "value": -1.7,
+      "unit": "%",
+      "observed_at": "2026-10-31",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
       "status": "verified"
     }
   ]
