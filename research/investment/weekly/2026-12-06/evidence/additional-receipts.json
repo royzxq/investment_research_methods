@@ -1,0 +1,26 @@
+{
+  "hengrui-register.pdf": {
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401998.pdf",
+    "status": 200,
+    "sha256": "69441ad39e3f251e36d48673378f2e1e6fa8a5f2febd4eabed07fec6e28e8705",
+    "size": 207674
+  },
+  "huagong-fx.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699584.PDF",
+    "status": 200,
+    "sha256": "2f0402b2a6df794700098a59c5186ff77498d24e32fad91cffc77a8538e82204",
+    "size": 158340
+  },
+  "huagong-guarantee.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699586.PDF",
+    "status": 200,
+    "sha256": "0b8d8a3e89036e09145376268bfd623f7e83cea0e98fdf6eaa3db98f2e682d27",
+    "size": 288965
+  },
+  "haiguang-buyback.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225699501.PDF",
+    "status": 200,
+    "sha256": "de75ac84c68c5c7ef36bc7dca791f75d0452d0c50fe60443af853d5f6fd22dcc",
+    "size": 106969
+  }
+}

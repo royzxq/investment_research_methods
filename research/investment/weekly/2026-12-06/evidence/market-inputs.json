@@ -1,0 +1,139 @@
+{
+  "as_of": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "observations": [
+    {
+      "date": "2026-11-27",
+      "turnover_trillion": 1.99972467300495,
+      "star50_close": 1346.25,
+      "index_basis": "official_close",
+      "margin_balance_yi": 21437.35547745,
+      "margin_change_yi": null,
+      "margin_basis": "complete_daily_change",
+      "margin_exchanges": [
+        "BSE",
+        "SSE",
+        "SZSE"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "turnover_trillion": 2.32367859561835,
+      "star50_close": 1422.0,
+      "index_basis": "official_close",
+      "margin_balance_yi": 22015.14910285,
+      "margin_change_yi": 577.7936253999978,
+      "margin_basis": "complete_daily_change",
+      "margin_exchanges": [
+        "BSE",
+        "SSE",
+        "SZSE"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "turnover_trillion": 1.89950515627987,
+      "star50_close": 1371.68,
+      "index_basis": "official_close",
+      "margin_balance_yi": 22171.78207051,
+      "margin_change_yi": 156.63296765999985,
+      "margin_basis": "complete_daily_change",
+      "margin_exchanges": [
+        "BSE",
+        "SSE",
+        "SZSE"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "turnover_trillion": 1.81822415129688,
+      "star50_close": 1397.74,
+      "index_basis": "official_close",
+      "margin_balance_yi": 22328.64697049,
+      "margin_change_yi": 156.86489998000252,
+      "margin_basis": "complete_daily_change",
+      "margin_exchanges": [
+        "BSE",
+        "SSE",
+        "SZSE"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "turnover_trillion": 1.6282427796325998,
+      "star50_close": 1383.2,
+      "index_basis": "official_close",
+      "margin_balance_yi": 22381.00809936,
+      "margin_change_yi": 52.36112886999763,
+      "margin_basis": "complete_daily_change",
+      "margin_exchanges": [
+        "BSE",
+        "SSE",
+        "SZSE"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "turnover_trillion": 2.02322229236753,
+      "star50_close": 1361.08,
+      "index_basis": "official_close",
+      "margin_balance_yi": null,
+      "margin_change_yi": null,
+      "margin_basis": "complete_daily_change",
+      "margin_exchanges": [
+        "SSE"
+      ]
+    }
+  ],
+  "calendar": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "r21": "not_met",
+  "treasury": [
+    {
+      "date": "2026-11-27",
+      "ten_year": 4.94,
+      "thirty_year": 5.33
+    },
+    {
+      "date": "2026-11-30",
+      "ten_year": 4.93,
+      "thirty_year": 5.31
+    },
+    {
+      "date": "2026-12-01",
+      "ten_year": 5.06,
+      "thirty_year": 5.41
+    },
+    {
+      "date": "2026-12-02",
+      "ten_year": 5.07,
+      "thirty_year": 5.42
+    },
+    {
+      "date": "2026-12-03",
+      "ten_year": 5.08,
+      "thirty_year": 5.42
+    }
+  ],
+  "treasury_20261204": null,
+  "hsi_close": 22272.52,
+  "hk_mainboard_turnover_hkd": 255431414983,
+  "hk_source": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+  "macro": {
+    "cn_pmi": 49.4,
+    "cn_production": 50.5,
+    "cn_orders": 49.4,
+    "cn_nonmanufacturing": 49.7,
+    "us_payroll_nov": -6000,
+    "us_unemployment_nov": 4.0,
+    "hk_retail_oct_nominal_yoy": 0.3,
+    "hk_retail_oct_volume_yoy": -1.7
+  },
+  "account_execution": null
+}

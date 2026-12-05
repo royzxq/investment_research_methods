@@ -1,0 +1,86 @@
+{
+  "treasury11.xml": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+    "status": 200,
+    "size": 30007,
+    "sha256": "0e2748b81fb46e046e9aae1cb0b7c266894e953fec46d89d2142783b7ad7da1b"
+  },
+  "treasury12.xml": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+    "status": 200,
+    "size": 5304,
+    "sha256": "6a58e46ffa4f4e6ebc9c7c2d1c93d7de32c8f29c8864857da2d88e25ad1e3cbf"
+  },
+  "csi-star.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000688&startDate=20261127&endDate=20261204",
+    "status": 200,
+    "size": 2367,
+    "sha256": "9d4262dd250b8fa93307497820fe074039c1783ffe3693a200608d0a42a487e0"
+  },
+  "csi300.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20261127&endDate=20261204",
+    "status": 200,
+    "size": 2080,
+    "sha256": "9e38578573328b208b32d8ce9b7d874499c9cf77d8f2160915f7ef69093e6c40"
+  },
+  "csi300tr.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20261127&endDate=20261204",
+    "status": 200,
+    "size": 2196,
+    "sha256": "dcfbf739d5ff27961fcd8925243ba577fcd8b575ba413144352c45b7c99fc8e3"
+  },
+  "hk-1204.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261204e.htm",
+    "status": 200,
+    "size": 28097985,
+    "sha256": "969abcdc4c37b667c51ce61f1e958ac4048f9691485a7e09ba81640064d2b11d"
+  },
+  "sse-week.pdf": {
+    "url": "https://www.sse.com.cn/aboutus/mediacenter/conference/c/10839963/files/c39ac233f4ad456389dc48990d0c25fb.pdf",
+    "status": 200,
+    "size": 139087,
+    "sha256": "2845364141abfa71a7885864263c71be5f63dc0c89e02293e3967fc80e0fd3cf"
+  },
+  "alibaba-interim.pdf": {
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103239.pdf",
+    "status": 200,
+    "size": 1230096,
+    "sha256": "95c156f41fd6658d6381f980b802c9fb20c9a36fdb64e0e28267fbddcc18af12"
+  },
+  "sse-2026-11-27.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-11-27",
+    "status": 200,
+    "size": 232295,
+    "sha256": "0bd9d9b230f88032aac913541a3c43b52e9bb003783e8a3b80db282bf3503c17"
+  },
+  "sse-2026-11-30.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-11-30",
+    "status": 200,
+    "size": 232303,
+    "sha256": "e9d7b02d28d97969a2f38cd31c24a3bbea5d9add905326924d992141f8b4f69e"
+  },
+  "sse-2026-12-01.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-01",
+    "status": 200,
+    "size": 232541,
+    "sha256": "63f1648755f1dd1205818e3b520359e900e9194b8aabe82d8a6ba0b3988ad2e5"
+  },
+  "sse-2026-12-02.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-02",
+    "status": 200,
+    "size": 232555,
+    "sha256": "c1a3ee2049088e12fb4c9882dc3a9e2ca97dbfe7eeec2f925ebf5afe312a448e"
+  },
+  "sse-2026-12-03.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-03",
+    "status": 200,
+    "size": 232799,
+    "sha256": "8ce303349f3c170fe069e99b25ff82ff53c6b66e40e523e8bdbfe3fbbd28fe9f"
+  },
+  "sse-2026-12-04.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-04",
+    "status": 200,
+    "size": 233043,
+    "sha256": "6b2370cf5871fb537d17237b114d3af25c8c4daee3d87c1bb2a5b4f73ab807a9"
+  }
+}

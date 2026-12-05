@@ -1,0 +1,261 @@
+{
+  "as_of": "2026-12-06",
+  "query_start": "2026-11-29",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "688256",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688256\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "688041",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688041\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 1, \"announcements\": [{\"title\": \"海光信息技术股份有限公司关于以集中竞价交易方式回购公司股份的进展公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225699501.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "688825",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688825\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 1, \"announcements\": [{\"title\": \"关于回购股份事项前十名股东和前十名无限售条件股东持股情况公告\", \"date\": \"2026-12-05\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-05/1225709719.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "000988",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"000988\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 5, \"announcements\": [{\"title\": \"第九届董事会第二十九次会议决议公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225699582.PDF\"}, {\"title\": \"关于召开2026年第四次临时股东会的公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225699583.PDF\"}, {\"title\": \"关于继续开展外汇衍生品套期保值交易业务的公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225699584.PDF\"}, {\"title\": \"关于开展外汇衍生品套期保值交易业务的可行性分析报告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225699585.PDF\"}, {\"title\": \"关于为控股子公司提供担保的公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225699586.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "002475",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"002475\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 4, \"announcements\": [{\"title\": \"H股公告-截至2026年11月30日止月份之股份发行人的证券变动月报表\", \"date\": \"2026-12-05\", \"category\": \"issuance\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-05/1225709879.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-03/1225704522.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225701479.PDF\"}, {\"title\": \"关于股份回购进展情况的公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225700830.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "688099",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688099\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "688018",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688018\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "688981",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688981\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 2, \"announcements\": [{\"title\": \"港股公告：证券变动月报表\", \"date\": \"2026-12-05\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-05/1225710222.PDF\"}, {\"title\": \"港股公告：翌日披露报表\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-01/1225698282.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "002371",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"002371\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "02513.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"02513.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 1, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"Monthly Return of Equity Issuer on Movements in Securities for November 2026\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401151.pdf\", \"type\": \"Monthly Returns\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "02158.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"02158.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 1, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"Monthly Return of Equity Issuer on Movements in Securities for the month ended 30 November 2026\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301666.pdf\", \"type\": \"Monthly Returns\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "600276",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600276\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 14, \"announcements\": [{\"title\": \"恒瑞医药关于获得药物临床试验批准通知书的公告\", \"date\": \"2026-12-05\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-05/1225708208.PDF\"}, {\"title\": \"恒瑞医药关于获得药品注册批准的公告\", \"date\": \"2026-12-05\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-05/1225708217.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-05\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-05/1225709394.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-03/1225702921.PDF\"}, {\"title\": \"恒瑞医药关于获得药物临床试验批准通知书的公告\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-03/1225702839.PDF\"}, {\"title\": \"恒瑞医药关于药品上市许可申请获受理的提示性公告\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-03/1225702859.PDF\"}, {\"title\": \"恒瑞医药关于获得药物临床试验批准通知书的公告\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-03/1225702842.PDF\"}, {\"title\": \"恒瑞医药关于回购公司A股股份的进展公告\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225700039.PDF\"}, {\"title\": \"H股公告-证券变动月报表\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225700254.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-02/1225701318.PDF\"}, {\"title\": \"恒瑞医药2026年A股员工持股计划第一次持有人会议决议公告\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-01/1225696146.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-01/1225697450.PDF\"}, {\"title\": \"恒瑞医药关于药品上市许可申请获受理的提示性公告\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-01/1225696130.PDF\"}, {\"title\": \"恒瑞医药关于2026年A股员工持股计划非交易过户完成的公告\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-01/1225696136.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "01276.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"01276.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 14, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402019.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"Overseas Regulatory Announcement - Announcement in Relation to the Approval for Drug Registration\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401998.pdf\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401662.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201879.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201845.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201807.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200972.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102940.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102925.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"Monthly Return of Equity Issuer on Movements in Securities for the month ended November 30, 2026\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120101806.pdf\", \"type\": \"Monthly Returns\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-11-30\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001128.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-11-30\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001081.pdf\", \"type\": \"Next Day Disclosure Returns - [Others]\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-11-30\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001052.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}, {\"title\": \"An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section\", \"date\": \"2026-11-30\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001002.htm\", \"type\": \"Announcements and Notices - [Overseas Regulatory Announcement - Other]\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "09926.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"09926.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 2, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"Monthly Return of Equity Issuer on Movements in Securities for November 2026\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400147.pdf\", \"type\": \"Monthly Returns\"}, {\"title\": \"OVERSEAS BUSINESS UPDATE RELATING TO SUMMIT,\\nTHE COLLABORATION AND LICENSING PARTNER FOR IVONESCIMAB\", \"date\": \"2026-11-30\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001984.pdf\", \"type\": \"Announcements and Notices - [Other - Business Update]\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "01810.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"01810.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 5, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"Monthly Return of Equity Issuer on Movements in Securities for the month ended 30 November 2026\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401850.pdf\", \"type\": \"Monthly Returns\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-03\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301897.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-02\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201502.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-01\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102964.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-11-30\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001289.pdf\", \"type\": \"Next Day Disclosure Returns - [Share Buyback]\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "00700.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"00700.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 2, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"Monthly Return of Equity Issuer on Movements in Securities for November 2026\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401692.pdf\", \"type\": \"Monthly Returns\"}, {\"title\": \"Next Day Disclosure Return\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401690.pdf\", \"type\": \"Next Day Disclosure Returns - [Others]\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "symbol": "09988.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"09988.HK\", \"market\": \"HK\", \"source\": \"hkexnews\", \"start_date\": \"2026-11-29\", \"end_date\": \"2026-12-06\", \"total\": 2, \"total_basis\": \"provider_record_count\", \"announcements\": [{\"title\": \"Monthly Return for Equity Issuer on Movements in Securities for the Month Ended 30 November 2026\", \"date\": \"2026-12-04\", \"category\": \"other\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401546.pdf\", \"type\": \"Monthly Returns\"}, {\"title\": \"FISCAL YEAR 2027 INTERIM REPORT\", \"date\": \"2026-12-01\", \"category\": \"interim\", \"pdf_url\": \"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103239.pdf\", \"type\": \"Financial Statements/ESG Information - [Interim/Half-Year Report]\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ]
+}

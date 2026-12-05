@@ -1,0 +1,672 @@
+{
+  "sh": {
+    "api": "index_daily",
+    "params": {
+      "ts_code": "000001.SH",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close,amount",
+    "rows": [
+      {
+        "ts_code": "000001.SH",
+        "trade_date": "20261204",
+        "close": 3618.689,
+        "amount": 934160268.1995
+      },
+      {
+        "ts_code": "000001.SH",
+        "trade_date": "20261203",
+        "close": 3664.0214,
+        "amount": 728719919.0266
+      },
+      {
+        "ts_code": "000001.SH",
+        "trade_date": "20261202",
+        "close": 3667.7551,
+        "amount": 835437352.0732
+      },
+      {
+        "ts_code": "000001.SH",
+        "trade_date": "20261201",
+        "close": 3653.2225,
+        "amount": 887296263.0005
+      },
+      {
+        "ts_code": "000001.SH",
+        "trade_date": "20261130",
+        "close": 3674.4922,
+        "amount": 1094820262.2343
+      },
+      {
+        "ts_code": "000001.SH",
+        "trade_date": "20261127",
+        "close": 3606.4868,
+        "amount": 929777242.1442
+      }
+    ]
+  },
+  "sz": {
+    "api": "index_daily",
+    "params": {
+      "ts_code": "399107.SZ",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close,amount",
+    "rows": [
+      {
+        "ts_code": "399107.SZ",
+        "trade_date": "20261204",
+        "close": 2113.4206,
+        "amount": 1089062024.16803
+      },
+      {
+        "ts_code": "399107.SZ",
+        "trade_date": "20261203",
+        "close": 2186.6569,
+        "amount": 899522860.606
+      },
+      {
+        "ts_code": "399107.SZ",
+        "trade_date": "20261202",
+        "close": 2187.0449,
+        "amount": 982786799.22368
+      },
+      {
+        "ts_code": "399107.SZ",
+        "trade_date": "20261201",
+        "close": 2169.3061,
+        "amount": 1012208893.27937
+      },
+      {
+        "ts_code": "399107.SZ",
+        "trade_date": "20261130",
+        "close": 2196.997,
+        "amount": 1228858333.38405
+      },
+      {
+        "ts_code": "399107.SZ",
+        "trade_date": "20261127",
+        "close": 2123.7207,
+        "amount": 1069947430.86075
+      }
+    ]
+  },
+  "star": {
+    "api": "index_daily",
+    "params": {
+      "ts_code": "000688.SH",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close,amount",
+    "rows": [
+      {
+        "ts_code": "000688.SH",
+        "trade_date": "20261204",
+        "close": 1361.0836,
+        "amount": 125706831.999
+      },
+      {
+        "ts_code": "000688.SH",
+        "trade_date": "20261203",
+        "close": 1383.2032,
+        "amount": 87249402.3674
+      },
+      {
+        "ts_code": "000688.SH",
+        "trade_date": "20261202",
+        "close": 1397.7426,
+        "amount": 116803601.3226
+      },
+      {
+        "ts_code": "000688.SH",
+        "trade_date": "20261201",
+        "close": 1371.6805,
+        "amount": 115045499.9442
+      },
+      {
+        "ts_code": "000688.SH",
+        "trade_date": "20261130",
+        "close": 1422.0011,
+        "amount": 167405514.6302
+      },
+      {
+        "ts_code": "000688.SH",
+        "trade_date": "20261127",
+        "close": 1346.2544,
+        "amount": 131589966.2519
+      }
+    ]
+  },
+  "csi300": {
+    "api": "index_daily",
+    "params": {
+      "ts_code": "000300.SH",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close,amount",
+    "rows": [
+      {
+        "ts_code": "000300.SH",
+        "trade_date": "20261204",
+        "close": 4005.7912,
+        "amount": 530201972.3175
+      },
+      {
+        "ts_code": "000300.SH",
+        "trade_date": "20261203",
+        "close": 4059.9323,
+        "amount": 375097697.005
+      },
+      {
+        "ts_code": "000300.SH",
+        "trade_date": "20261202",
+        "close": 4076.0921,
+        "amount": 482426181.9042
+      },
+      {
+        "ts_code": "000300.SH",
+        "trade_date": "20261201",
+        "close": 4082.2679,
+        "amount": 507622034.9654
+      },
+      {
+        "ts_code": "000300.SH",
+        "trade_date": "20261130",
+        "close": 4114.3166,
+        "amount": 703119399.4654
+      },
+      {
+        "ts_code": "000300.SH",
+        "trade_date": "20261127",
+        "close": 4063.064,
+        "amount": 614337436.1303
+      }
+    ]
+  },
+  "tr": {
+    "api": "index_daily",
+    "params": {
+      "ts_code": "H00300.CSI",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close,amount",
+    "rows": [
+      {
+        "ts_code": "H00300.CSI",
+        "trade_date": "20261204",
+        "close": 6035.3391,
+        "amount": null
+      },
+      {
+        "ts_code": "H00300.CSI",
+        "trade_date": "20261203",
+        "close": 6116.9109,
+        "amount": null
+      },
+      {
+        "ts_code": "H00300.CSI",
+        "trade_date": "20261202",
+        "close": 6140.6363,
+        "amount": null
+      },
+      {
+        "ts_code": "H00300.CSI",
+        "trade_date": "20261201",
+        "close": 6149.9403,
+        "amount": null
+      },
+      {
+        "ts_code": "H00300.CSI",
+        "trade_date": "20261130",
+        "close": 6198.2217,
+        "amount": null
+      },
+      {
+        "ts_code": "H00300.CSI",
+        "trade_date": "20261127",
+        "close": 6120.3916,
+        "amount": null
+      }
+    ]
+  },
+  "it": {
+    "api": "index_daily",
+    "params": {
+      "ts_code": "000993.SH",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close,amount",
+    "rows": [
+      {
+        "ts_code": "000993.SH",
+        "trade_date": "20261204",
+        "close": 8022.8308,
+        "amount": 373262946.0449
+      },
+      {
+        "ts_code": "000993.SH",
+        "trade_date": "20261203",
+        "close": 8276.8186,
+        "amount": 273635584.2431
+      },
+      {
+        "ts_code": "000993.SH",
+        "trade_date": "20261202",
+        "close": 8350.5534,
+        "amount": 343190710.9735
+      },
+      {
+        "ts_code": "000993.SH",
+        "trade_date": "20261201",
+        "close": 8176.9229,
+        "amount": 344148651.2294
+      },
+      {
+        "ts_code": "000993.SH",
+        "trade_date": "20261130",
+        "close": 8390.1529,
+        "amount": 463536500.0689
+      },
+      {
+        "ts_code": "000993.SH",
+        "trade_date": "20261127",
+        "close": 7923.1011,
+        "amount": 355819999.4251
+      }
+    ]
+  },
+  "calendar": {
+    "api": "trade_cal",
+    "params": {
+      "exchange": "SSE",
+      "start_date": "20261127",
+      "end_date": "20261206"
+    },
+    "fields": "exchange,cal_date,is_open",
+    "rows": [
+      {
+        "exchange": "SSE",
+        "cal_date": "20261206",
+        "is_open": 0
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261205",
+        "is_open": 0
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261204",
+        "is_open": 1
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261203",
+        "is_open": 1
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261202",
+        "is_open": 1
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261201",
+        "is_open": 1
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261130",
+        "is_open": 1
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261129",
+        "is_open": 0
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261128",
+        "is_open": 0
+      },
+      {
+        "exchange": "SSE",
+        "cal_date": "20261127",
+        "is_open": 1
+      }
+    ]
+  },
+  "margin": {
+    "api": "margin",
+    "params": {
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "trade_date,exchange_id,rzye,rqye,rzrqye",
+    "rows": [
+      {
+        "trade_date": "20261204",
+        "exchange_id": "SSE",
+        "rzye": 1145659482939.0,
+        "rqye": 19250715338.0,
+        "rzrqye": 1164910198277.0
+      },
+      {
+        "trade_date": "20261203",
+        "exchange_id": "SZSE",
+        "rzye": 1047966577156.0,
+        "rqye": 11159070573.0,
+        "rzrqye": 1059125647729.0
+      },
+      {
+        "trade_date": "20261203",
+        "exchange_id": "SSE",
+        "rzye": 1151998431006.0,
+        "rqye": 19454622668.0,
+        "rzrqye": 1171453053674.0
+      },
+      {
+        "trade_date": "20261203",
+        "exchange_id": "BSE",
+        "rzye": 7521740581.0,
+        "rqye": 367952.0,
+        "rzrqye": 7522108533.0
+      },
+      {
+        "trade_date": "20261202",
+        "exchange_id": "SZSE",
+        "rzye": 1044547524073.0,
+        "rqye": 11169052648.0,
+        "rzrqye": 1055716576721.0
+      },
+      {
+        "trade_date": "20261202",
+        "exchange_id": "SSE",
+        "rzye": 1150243340497.0,
+        "rqye": 19418639427.0,
+        "rzrqye": 1169661979924.0
+      },
+      {
+        "trade_date": "20261202",
+        "exchange_id": "BSE",
+        "rzye": 7485785580.0,
+        "rqye": 354824.0,
+        "rzrqye": 7486140404.0
+      },
+      {
+        "trade_date": "20261201",
+        "exchange_id": "SZSE",
+        "rzye": 1036290307702.0,
+        "rqye": 10940277744.0,
+        "rzrqye": 1047230585446.0
+      },
+      {
+        "trade_date": "20261201",
+        "exchange_id": "SSE",
+        "rzye": 1143336209939.0,
+        "rqye": 19207925682.0,
+        "rzrqye": 1162544135621.0
+      },
+      {
+        "trade_date": "20261201",
+        "exchange_id": "BSE",
+        "rzye": 7403165782.0,
+        "rqye": 320202.0,
+        "rzrqye": 7403485984.0
+      },
+      {
+        "trade_date": "20261130",
+        "exchange_id": "SZSE",
+        "rzye": 1028296886016.0,
+        "rqye": 10985432526.0,
+        "rzrqye": 1039282318542.0
+      },
+      {
+        "trade_date": "20261130",
+        "exchange_id": "SSE",
+        "rzye": 1135798371219.0,
+        "rqye": 19012161721.0,
+        "rzrqye": 1154810532940.0
+      },
+      {
+        "trade_date": "20261130",
+        "exchange_id": "BSE",
+        "rzye": 7421565071.0,
+        "rqye": 493732.0,
+        "rzrqye": 7422058803.0
+      },
+      {
+        "trade_date": "20261127",
+        "exchange_id": "SZSE",
+        "rzye": 1000924218485.0,
+        "rqye": 10784729648.0,
+        "rzrqye": 1011708948133.0
+      },
+      {
+        "trade_date": "20261127",
+        "exchange_id": "SSE",
+        "rzye": 1106187770027.0,
+        "rqye": 18698655372.0,
+        "rzrqye": 1124886425399.0
+      },
+      {
+        "trade_date": "20261127",
+        "exchange_id": "BSE",
+        "rzye": 7139911244.0,
+        "rqye": 262969.0,
+        "rzrqye": 7140174213.0
+      }
+    ]
+  },
+  "hsi": {
+    "api": "index_global",
+    "params": {
+      "ts_code": "HSI",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close",
+    "rows": [
+      {
+        "ts_code": "HSI",
+        "trade_date": "20261204",
+        "close": 22272.52
+      },
+      {
+        "ts_code": "HSI",
+        "trade_date": "20261203",
+        "close": 22536.62
+      },
+      {
+        "ts_code": "HSI",
+        "trade_date": "20261202",
+        "close": 22663.35
+      },
+      {
+        "ts_code": "HSI",
+        "trade_date": "20261201",
+        "close": 22800.89
+      },
+      {
+        "ts_code": "HSI",
+        "trade_date": "20261130",
+        "close": 22902.43
+      },
+      {
+        "ts_code": "HSI",
+        "trade_date": "20261127",
+        "close": 22694.77
+      }
+    ]
+  },
+  "daily300308.SZ": {
+    "api": "daily",
+    "params": {
+      "ts_code": "300308.SZ",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close",
+    "rows": [
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261204",
+        "close": 440.0
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261203",
+        "close": 484.13
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261202",
+        "close": 494.61
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261201",
+        "close": 494.81
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261130",
+        "close": 532.19
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261127",
+        "close": 516.15
+      }
+    ]
+  },
+  "adj_factor300308.SZ": {
+    "api": "adj_factor",
+    "params": {
+      "ts_code": "300308.SZ",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,adj_factor",
+    "rows": [
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261204",
+        "adj_factor": 6.6136
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261203",
+        "adj_factor": 6.6136
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261202",
+        "adj_factor": 6.6136
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261201",
+        "adj_factor": 6.6136
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261130",
+        "adj_factor": 6.6136
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261127",
+        "adj_factor": 6.6136
+      }
+    ]
+  },
+  "daily300502.SZ": {
+    "api": "daily",
+    "params": {
+      "ts_code": "300502.SZ",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,close",
+    "rows": [
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261204",
+        "close": 196.5
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261203",
+        "close": 214.14
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261202",
+        "close": 221.98
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261201",
+        "close": 220.92
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261130",
+        "close": 240.4
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261127",
+        "close": 226.84
+      }
+    ]
+  },
+  "adj_factor300502.SZ": {
+    "api": "adj_factor",
+    "params": {
+      "ts_code": "300502.SZ",
+      "start_date": "20261127",
+      "end_date": "20261204"
+    },
+    "fields": "ts_code,trade_date,adj_factor",
+    "rows": [
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261204",
+        "adj_factor": 16.7445
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261203",
+        "adj_factor": 16.7445
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261202",
+        "adj_factor": 16.7445
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261201",
+        "adj_factor": 16.7445
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261130",
+        "adj_factor": 16.7445
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261127",
+        "adj_factor": 16.7445
+      }
+    ]
+  }
+}

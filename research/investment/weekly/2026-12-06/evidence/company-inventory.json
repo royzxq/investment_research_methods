@@ -1,0 +1,137 @@
+[
+  {
+    "company": "SZ-300308",
+    "latest_local_report": null,
+    "status": "not_found"
+  },
+  {
+    "company": "SZ-300502",
+    "latest_local_report": null,
+    "status": "not_found"
+  },
+  {
+    "company": "SH-600276",
+    "report_local_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-19/SH-600276/investment-600276-2026-11-19-research-codex.md",
+    "report_sha256": "538f388dc8302da2bc908713c033aa78dcaa6766d4c7207fcddf133210c2b09e",
+    "report_date": "2026-11-19",
+    "pair_exists": true,
+    "completion_registered": false,
+    "price_map_sha256": "8c6f9a090af5db64ef3d7dcffa2443b40318901896bbfa5d4c9afda87b611aac",
+    "meta": {
+      "code": "600276.SH",
+      "name": "恒瑞医药-A",
+      "valuation_date": "2026-11-19",
+      "currency": "CNY",
+      "generator": "codex",
+      "report_path": "research/investment/companies/2026-11-19/SH-600276/investment-600276-2026-11-19-research-codex.md",
+      "schema_version": "stock-research/v4"
+    },
+    "strict_audit": "passed",
+    "limitation": "Local pair inventory is not a published completion receipt for the exact trigger; preserve pending until trigger scope, cutoff, method and accessible pair evidence all validated."
+  },
+  {
+    "company": "HK-01276",
+    "report_local_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-24/HK-01276/investment-01276-2026-11-24-research-codex.md",
+    "report_sha256": "7a2e83b6be0e1a96a191200227db7a404a8bbd05fa7ea868a608b6a575351a64",
+    "report_date": "2026-11-24",
+    "pair_exists": true,
+    "completion_registered": false,
+    "price_map_sha256": "1da52005abf86a69e182dbf71f77437d77b3382e4c45582f78998bf62a9b4e57",
+    "meta": {
+      "code": "01276.HK",
+      "generator": "codex",
+      "valuation_date": "2026-11-24",
+      "currency": "HKD",
+      "name": "恒瑞医药-H",
+      "report_path": "research/investment/companies/2026-11-24/HK-01276/investment-01276-2026-11-24-research-codex.md",
+      "schema_version": "stock-research/v4"
+    },
+    "strict_audit": "passed",
+    "limitation": "Local pair inventory is not a published completion receipt for the exact trigger; preserve pending until trigger scope, cutoff, method and accessible pair evidence all validated."
+  },
+  {
+    "company": "HK-09926",
+    "latest_local_report": null,
+    "status": "not_found"
+  },
+  {
+    "company": "HK-00700",
+    "report_local_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-22/HK-00700/investment-00700-2026-11-22-research-codex.md",
+    "report_sha256": "854e38cc762b8453f19e9e69c5679872c54ca09cc460f3086ac55694c22c95c0",
+    "report_date": "2026-11-22",
+    "pair_exists": true,
+    "completion_registered": false,
+    "price_map_sha256": "9c9e4b4840c5fde387a9e98765e56e8a438699e0cca58272626da9601f8a07c3",
+    "meta": {
+      "code": "00700.HK",
+      "generator": "codex",
+      "valuation_date": "2026-11-22",
+      "currency": "HKD",
+      "name": "腾讯控股",
+      "report_path": "research/investment/companies/2026-11-22/HK-00700/investment-00700-2026-11-22-research-codex.md",
+      "schema_version": "stock-research/v4"
+    },
+    "strict_audit": "passed",
+    "limitation": "Local pair inventory is not a published completion receipt for the exact trigger; preserve pending until trigger scope, cutoff, method and accessible pair evidence all validated."
+  },
+  {
+    "company": "HK-09988",
+    "report_local_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-12-01/HK-09988/investment-09988-2026-12-01-research-codex.md",
+    "report_sha256": "d2526d8f3abcf65922a80146285625acf4bc48ba9044402a4ba0a9292db97be0",
+    "report_date": "2026-12-01",
+    "pair_exists": true,
+    "completion_registered": false,
+    "price_map_sha256": "7ce16b2292eb056d5c4345047e033805f09f4bd37246ca315c3e8c093e6d2bf3",
+    "meta": {
+      "code": "09988.HK",
+      "name": "阿里巴巴-W",
+      "generator": "codex",
+      "valuation_date": "2026-12-01",
+      "currency": "HKD",
+      "report_path": "research/investment/companies/2026-12-01/HK-09988/investment-09988-2026-12-01-research-codex.md",
+      "schema_version": "stock-research/v4"
+    },
+    "strict_audit": "passed",
+    "limitation": "Local pair inventory is not a published completion receipt for the exact trigger; preserve pending until trigger scope, cutoff, method and accessible pair evidence all validated."
+  },
+  {
+    "company": "HK-01810",
+    "report_local_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-24/HK-01810/investment-01810-2026-11-24-research-codex.md",
+    "report_sha256": "cb35a4e900d7a16e1a34583460469af098e623dbe73eb9e211f3ac70ab14f7bc",
+    "report_date": "2026-11-24",
+    "pair_exists": true,
+    "completion_registered": false,
+    "price_map_sha256": "ab519b403950d7139a51f0bdf69864f7ac79c4f9245f8a30867a40a9a94a7a38",
+    "meta": {
+      "code": "01810.HK",
+      "generator": "codex",
+      "valuation_date": "2026-11-24",
+      "currency": "HKD",
+      "name": "小米集团-W",
+      "report_path": "research/investment/companies/2026-11-24/HK-01810/investment-01810-2026-11-24-research-codex.md",
+      "schema_version": "stock-research/v4"
+    },
+    "strict_audit": "passed",
+    "limitation": "Local pair inventory is not a published completion receipt for the exact trigger; preserve pending until trigger scope, cutoff, method and accessible pair evidence all validated."
+  },
+  {
+    "company": "HK-02158",
+    "report_local_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-12-05/HK-02158/investment-02158-2026-12-05-research-codex.md",
+    "report_sha256": "b54cbb4ef5c62458f5871c00d405bdd033cdd866b9d9e9fb0d74bb98cd796c97",
+    "report_date": "2026-12-05",
+    "pair_exists": true,
+    "completion_registered": false,
+    "price_map_sha256": "3000c84931fc8cf2f046516f84e0d6080f3a1dd39236c907fb625bba101e4245",
+    "meta": {
+      "name": "医渡科技",
+      "code": "02158.HK",
+      "valuation_date": "2026-12-05",
+      "currency": "HKD",
+      "generator": "codex",
+      "report_path": "research/investment/companies/2026-12-05/HK-02158/investment-02158-2026-12-05-research-codex.md",
+      "schema_version": "stock-research/v4"
+    },
+    "strict_audit": "passed",
+    "limitation": "Local pair inventory is not a published completion receipt for the exact trigger; preserve pending until trigger scope, cutoff, method and accessible pair evidence all validated."
+  }
+]

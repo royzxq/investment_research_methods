@@ -1,0 +1,822 @@
+{
+  "schema": "listed-etf-week/v1",
+  "cutoff": "20261206",
+  "sessions": [
+    "20261127",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204"
+  ],
+  "funds": {
+    "510300.SH": {
+      "name": "沪深300ETF华泰柏瑞",
+      "summary": {
+        "sessions": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204"
+        ],
+        "shares_wan": [
+          5763738.77,
+          5566368.77,
+          5610288.77,
+          5562408.77,
+          5573118.77,
+          5793438.77
+        ],
+        "close_cny": [
+          4.162,
+          4.183,
+          4.159,
+          4.151,
+          4.129,
+          4.08
+        ],
+        "unit_nav_cny": [
+          4.1397,
+          4.192,
+          4.1591,
+          4.1529,
+          4.1366,
+          4.0814
+        ],
+        "amount_thousand_cny": [
+          12369926.692,
+          13217874.188,
+          7519285.589,
+          4301998.201,
+          2455745.821,
+          15892235.848
+        ],
+        "adjustment_factors": [
+          1.2671,
+          1.2671,
+          1.2671,
+          1.2671,
+          1.2671,
+          1.2671
+        ],
+        "delta_yi_shares": 2.97,
+        "price_change_pct": -1.970206631427196,
+        "factor_stable": true,
+        "share_change_at_nav_yi_cny": 9.996881400000014,
+        "nav_effect_yi_cny": -31.477720429100014,
+        "weekly_turnover_yi_cny": 433.87139647
+      },
+      "errors": {},
+      "inputs": {
+        "fund_share": [
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261204",
+            "fd_share": 5793438.77
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261203",
+            "fd_share": 5573118.77
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261202",
+            "fd_share": 5562408.77
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261201",
+            "fd_share": 5610288.77
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261130",
+            "fd_share": 5566368.77
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261127",
+            "fd_share": 5763738.77
+          }
+        ],
+        "fund_daily": [
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261204",
+            "close": 4.08,
+            "amount": 15892235.848
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261203",
+            "close": 4.129,
+            "amount": 2455745.821
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261202",
+            "close": 4.151,
+            "amount": 4301998.201
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261201",
+            "close": 4.159,
+            "amount": 7519285.589
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261130",
+            "close": 4.183,
+            "amount": 13217874.188
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261127",
+            "close": 4.162,
+            "amount": 12369926.692
+          }
+        ],
+        "fund_nav": [
+          {
+            "ts_code": "510300.SH",
+            "nav_date": "20261204",
+            "ann_date": "20261204",
+            "unit_nav": 4.0814
+          },
+          {
+            "ts_code": "510300.SH",
+            "nav_date": "20261203",
+            "ann_date": "20261203",
+            "unit_nav": 4.1366
+          },
+          {
+            "ts_code": "510300.SH",
+            "nav_date": "20261202",
+            "ann_date": "20261202",
+            "unit_nav": 4.1529
+          },
+          {
+            "ts_code": "510300.SH",
+            "nav_date": "20261201",
+            "ann_date": "20261201",
+            "unit_nav": 4.1591
+          },
+          {
+            "ts_code": "510300.SH",
+            "nav_date": "20261130",
+            "ann_date": "20261130",
+            "unit_nav": 4.192
+          },
+          {
+            "ts_code": "510300.SH",
+            "nav_date": "20261127",
+            "ann_date": "20261127",
+            "unit_nav": 4.1397
+          }
+        ],
+        "fund_adj": [
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261204",
+            "adj_factor": 1.2671
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261203",
+            "adj_factor": 1.2671
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261202",
+            "adj_factor": 1.2671
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261201",
+            "adj_factor": 1.2671
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261130",
+            "adj_factor": 1.2671
+          },
+          {
+            "ts_code": "510300.SH",
+            "trade_date": "20261127",
+            "adj_factor": 1.2671
+          }
+        ]
+      }
+    },
+    "159915.SZ": {
+      "name": "创业板ETF易方达",
+      "summary": {
+        "sessions": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204"
+        ],
+        "shares_wan": [
+          5774745.4936,
+          5772845.4936,
+          5793445.4936,
+          5860545.4936,
+          5781745.4936,
+          5849345.4936
+        ],
+        "close_cny": [
+          2.471,
+          2.557,
+          2.486,
+          2.5,
+          2.479,
+          2.37
+        ],
+        "unit_nav_cny": [
+          2.4607,
+          2.5596,
+          2.486,
+          2.5013,
+          2.4813,
+          2.3701
+        ],
+        "amount_thousand_cny": [
+          22087273.8272,
+          22564396.8119,
+          12939163.4558,
+          15588315.3676,
+          10252903.7521,
+          19024241.8807
+        ],
+        "adjustment_factors": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "delta_yi_shares": 7.46,
+        "price_change_pct": -4.087414002428169,
+        "factor_stable": true,
+        "share_change_at_nav_yi_cny": 17.887791,
+        "nav_effect_yi_cny": -52.526039172016134,
+        "weekly_turnover_yi_cny": 803.6902126809999
+      },
+      "errors": {},
+      "inputs": {
+        "fund_share": [
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261204",
+            "fd_share": 5849345.4936
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261203",
+            "fd_share": 5781745.4936
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261202",
+            "fd_share": 5860545.4936
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261201",
+            "fd_share": 5793445.4936
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261130",
+            "fd_share": 5772845.4936
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261127",
+            "fd_share": 5774745.4936
+          }
+        ],
+        "fund_daily": [
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261204",
+            "close": 2.37,
+            "amount": 19024241.8807
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261203",
+            "close": 2.479,
+            "amount": 10252903.7521
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261202",
+            "close": 2.5,
+            "amount": 15588315.3676
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261201",
+            "close": 2.486,
+            "amount": 12939163.4558
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261130",
+            "close": 2.557,
+            "amount": 22564396.8119
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261127",
+            "close": 2.471,
+            "amount": 22087273.8272
+          }
+        ],
+        "fund_nav": [
+          {
+            "ts_code": "159915.SZ",
+            "nav_date": "20261204",
+            "ann_date": "20261204",
+            "unit_nav": 2.3701
+          },
+          {
+            "ts_code": "159915.SZ",
+            "nav_date": "20261203",
+            "ann_date": "20261203",
+            "unit_nav": 2.4813
+          },
+          {
+            "ts_code": "159915.SZ",
+            "nav_date": "20261202",
+            "ann_date": "20261202",
+            "unit_nav": 2.5013
+          },
+          {
+            "ts_code": "159915.SZ",
+            "nav_date": "20261201",
+            "ann_date": "20261201",
+            "unit_nav": 2.486
+          },
+          {
+            "ts_code": "159915.SZ",
+            "nav_date": "20261130",
+            "ann_date": "20261130",
+            "unit_nav": 2.5596
+          },
+          {
+            "ts_code": "159915.SZ",
+            "nav_date": "20261127",
+            "ann_date": "20261127",
+            "unit_nav": 2.4607
+          }
+        ],
+        "fund_adj": [
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261204",
+            "adj_factor": 1.0
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261203",
+            "adj_factor": 1.0
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261202",
+            "adj_factor": 1.0
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261201",
+            "adj_factor": 1.0
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261130",
+            "adj_factor": 1.0
+          },
+          {
+            "ts_code": "159915.SZ",
+            "trade_date": "20261127",
+            "adj_factor": 1.0
+          }
+        ]
+      }
+    },
+    "512480.SH": {
+      "name": "半导体ETF国联安",
+      "summary": {
+        "sessions": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204"
+        ],
+        "shares_wan": [
+          2110600.72,
+          2007800.72,
+          2003800.72,
+          2020600.72,
+          2034600.72,
+          2047800.72
+        ],
+        "close_cny": [
+          0.766,
+          0.843,
+          0.837,
+          0.853,
+          0.841,
+          0.821
+        ],
+        "unit_nav_cny": [
+          0.804,
+          0.8618,
+          0.8358,
+          0.8531,
+          0.8425,
+          0.8228
+        ],
+        "amount_thousand_cny": [
+          1296854.316,
+          2283690.301,
+          1365624.797,
+          1312460.27,
+          848316.452,
+          1432554.072
+        ],
+        "adjustment_factors": [
+          3.9276,
+          3.9276,
+          3.9276,
+          3.9276,
+          3.9276,
+          3.9276
+        ],
+        "delta_yi_shares": -6.280000000000023,
+        "price_change_pct": 7.180156657963432,
+        "factor_stable": true,
+        "share_change_at_nav_yi_cny": -5.494820000000019,
+        "nav_effect_yi_cny": 4.295565353599986,
+        "weekly_turnover_yi_cny": 72.42645892
+      },
+      "errors": {},
+      "inputs": {
+        "fund_share": [
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261204",
+            "fd_share": 2047800.72
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261203",
+            "fd_share": 2034600.72
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261202",
+            "fd_share": 2020600.72
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261201",
+            "fd_share": 2003800.72
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261130",
+            "fd_share": 2007800.72
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261127",
+            "fd_share": 2110600.72
+          }
+        ],
+        "fund_daily": [
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261204",
+            "close": 0.821,
+            "amount": 1432554.072
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261203",
+            "close": 0.841,
+            "amount": 848316.452
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261202",
+            "close": 0.853,
+            "amount": 1312460.27
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261201",
+            "close": 0.837,
+            "amount": 1365624.797
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261130",
+            "close": 0.843,
+            "amount": 2283690.301
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261127",
+            "close": 0.766,
+            "amount": 1296854.316
+          }
+        ],
+        "fund_nav": [
+          {
+            "ts_code": "512480.SH",
+            "nav_date": "20261204",
+            "ann_date": "20261204",
+            "unit_nav": 0.8228
+          },
+          {
+            "ts_code": "512480.SH",
+            "nav_date": "20261203",
+            "ann_date": "20261203",
+            "unit_nav": 0.8425
+          },
+          {
+            "ts_code": "512480.SH",
+            "nav_date": "20261202",
+            "ann_date": "20261202",
+            "unit_nav": 0.8531
+          },
+          {
+            "ts_code": "512480.SH",
+            "nav_date": "20261201",
+            "ann_date": "20261201",
+            "unit_nav": 0.8358
+          },
+          {
+            "ts_code": "512480.SH",
+            "nav_date": "20261130",
+            "ann_date": "20261130",
+            "unit_nav": 0.8618
+          },
+          {
+            "ts_code": "512480.SH",
+            "nav_date": "20261127",
+            "ann_date": "20261127",
+            "unit_nav": 0.804
+          }
+        ],
+        "fund_adj": [
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261204",
+            "adj_factor": 3.9276
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261203",
+            "adj_factor": 3.9276
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261202",
+            "adj_factor": 3.9276
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261201",
+            "adj_factor": 3.9276
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261130",
+            "adj_factor": 3.9276
+          },
+          {
+            "ts_code": "512480.SH",
+            "trade_date": "20261127",
+            "adj_factor": 3.9276
+          }
+        ]
+      }
+    },
+    "512170.SH": {
+      "name": "医疗ETF华宝",
+      "summary": {
+        "sessions": [
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204"
+        ],
+        "shares_wan": [
+          6787982.05,
+          6749182.05,
+          6758182.05,
+          6759682.05,
+          6761682.05,
+          6755582.05
+        ],
+        "close_cny": [
+          0.334,
+          0.337,
+          0.331,
+          0.33,
+          0.331,
+          0.328
+        ],
+        "unit_nav_cny": [
+          0.3346,
+          0.338,
+          0.3315,
+          0.3308,
+          0.3304,
+          0.3286
+        ],
+        "amount_thousand_cny": [
+          591911.72,
+          416631.04,
+          293316.591,
+          221350.62,
+          252207.69,
+          333399.018
+        ],
+        "adjustment_factors": [
+          3.1192,
+          3.1192,
+          3.1192,
+          3.1192,
+          3.1192,
+          3.1192
+        ],
+        "delta_yi_shares": -3.24,
+        "price_change_pct": -1.7964071856287456,
+        "factor_stable": true,
+        "share_change_at_nav_yi_cny": -1.097836,
+        "nav_effect_yi_cny": -4.039617230000004,
+        "weekly_turnover_yi_cny": 15.16904959
+      },
+      "errors": {},
+      "inputs": {
+        "fund_share": [
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261204",
+            "fd_share": 6755582.05
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261203",
+            "fd_share": 6761682.05
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261202",
+            "fd_share": 6759682.05
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261201",
+            "fd_share": 6758182.05
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261130",
+            "fd_share": 6749182.05
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261127",
+            "fd_share": 6787982.05
+          }
+        ],
+        "fund_daily": [
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261204",
+            "close": 0.328,
+            "amount": 333399.018
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261203",
+            "close": 0.331,
+            "amount": 252207.69
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261202",
+            "close": 0.33,
+            "amount": 221350.62
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261201",
+            "close": 0.331,
+            "amount": 293316.591
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261130",
+            "close": 0.337,
+            "amount": 416631.04
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261127",
+            "close": 0.334,
+            "amount": 591911.72
+          }
+        ],
+        "fund_nav": [
+          {
+            "ts_code": "512170.SH",
+            "nav_date": "20261204",
+            "ann_date": "20261204",
+            "unit_nav": 0.3286
+          },
+          {
+            "ts_code": "512170.SH",
+            "nav_date": "20261203",
+            "ann_date": "20261203",
+            "unit_nav": 0.3304
+          },
+          {
+            "ts_code": "512170.SH",
+            "nav_date": "20261202",
+            "ann_date": "20261202",
+            "unit_nav": 0.3308
+          },
+          {
+            "ts_code": "512170.SH",
+            "nav_date": "20261201",
+            "ann_date": "20261201",
+            "unit_nav": 0.3315
+          },
+          {
+            "ts_code": "512170.SH",
+            "nav_date": "20261130",
+            "ann_date": "20261130",
+            "unit_nav": 0.338
+          },
+          {
+            "ts_code": "512170.SH",
+            "nav_date": "20261127",
+            "ann_date": "20261127",
+            "unit_nav": 0.3346
+          }
+        ],
+        "fund_adj": [
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261204",
+            "adj_factor": 3.1192
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261203",
+            "adj_factor": 3.1192
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261202",
+            "adj_factor": 3.1192
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261201",
+            "adj_factor": 3.1192
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261130",
+            "adj_factor": 3.1192
+          },
+          {
+            "ts_code": "512170.SH",
+            "trade_date": "20261127",
+            "adj_factor": 3.1192
+          }
+        ]
+      }
+    }
+  }
+}
