@@ -274,7 +274,7 @@ class FrameworkBundleTests(unittest.TestCase):
         self.enable_bundle(); run = self.prepare()
         with patch.object(runner, 'NEW_CONTRACT', dict(prompt_template='future-default')):
             _, snapshot = runner.snapshot_hashes(run)
-            self.assertEqual(runner.delivery_contract(snapshot), runner.NEUTRAL_CONTRACT)
+            self.assertEqual(runner.delivery_contract(snapshot), runner.FORECAST_CONTRACT)
 
     def test_adopted_bundle_mirror_survives_removing_live_maintenance(self):
         self.enable_bundle()

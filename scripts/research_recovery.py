@@ -211,13 +211,7 @@ def validate_completed(context, methods, folder, *, new_delivery=True):
         report = _contained_path(methods, entry['report']['path'], 'recovery report').read_bytes()
         price = read(_contained_path(methods, entry['price_map']['path'], 'recovery price'))
         runner.validate_delivery_monitoring(price, frozen['delivery'])
-        runner.research_consistency.validate_report(report.decode(), price, root=methods,
-            new_delivery=new_delivery, expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
-            require_lifecycle=frozen['delivery'] in (runner.SCOPED_CONTROLS_CONTRACT,
-                runner.ACCEPTANCE_CONTROLS_CONTRACT, runner.PUBLIC_MONITORING_CONTRACT, runner.QUALITY_CONTROLS_CONTRACT,
-                runner.CAPITAL_CONTROLS_CONTRACT, runner.VALUATION_CONTROLS_CONTRACT, runner.INPUT_BRIDGES_CONTRACT, runner.AVAILABILITY_CONTRACT, runner.NEUTRAL_CONTRACT),
-            require_acceptance=frozen['delivery'] in (runner.ACCEPTANCE_CONTROLS_CONTRACT, runner.PUBLIC_MONITORING_CONTRACT,
-                runner.QUALITY_CONTROLS_CONTRACT, runner.CAPITAL_CONTROLS_CONTRACT, runner.VALUATION_CONTROLS_CONTRACT, runner.INPUT_BRIDGES_CONTRACT, runner.AVAILABILITY_CONTRACT, runner.NEUTRAL_CONTRACT))
+        runner.validate_research_report(report.decode(), price, frozen, request, methods, new_delivery=new_delivery)
 
 
 def intent_claim(root, parent_descriptor):
@@ -378,27 +372,42 @@ def staged_publication(context, methods, *, check_stopped=True, new_delivery=Tru
     runner.validate_price_references(document)
     runner.validate_t1_delivery(document)
     runner.validate_delivery_monitoring(document, frozen['delivery'])
-    audit = runner.research_consistency.validate_report(report_raw.decode(), document, root=methods,
-        new_delivery=new_delivery, expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
-        require_lifecycle=frozen['delivery'] in (runner.SCOPED_CONTROLS_CONTRACT,
-            runner.ACCEPTANCE_CONTROLS_CONTRACT, runner.PUBLIC_MONITORING_CONTRACT, runner.QUALITY_CONTROLS_CONTRACT,
-            runner.CAPITAL_CONTROLS_CONTRACT, runner.VALUATION_CONTROLS_CONTRACT, runner.INPUT_BRIDGES_CONTRACT, runner.AVAILABILITY_CONTRACT, runner.NEUTRAL_CONTRACT),
-        require_acceptance=frozen['delivery'] in (runner.ACCEPTANCE_CONTROLS_CONTRACT, runner.PUBLIC_MONITORING_CONTRACT,
-            runner.QUALITY_CONTROLS_CONTRACT, runner.CAPITAL_CONTROLS_CONTRACT, runner.VALUATION_CONTROLS_CONTRACT, runner.INPUT_BRIDGES_CONTRACT, runner.AVAILABILITY_CONTRACT, runner.NEUTRAL_CONTRACT))
+    audit = runner.validate_research_report(report_raw.decode(), document, frozen, request, methods, new_delivery=new_delivery)
     audit.update(report_sha256=runner.sha(report_raw), price_map_sha256=runner.sha(price_raw))
     return folder, staged, candidate, frozen, audit
+
+
+def publication_seals(path, methods):
+    """Resolve the sealed, post-publication result without depending on the exchange archive."""
+    methods = Path(methods).resolve()
+    wrapper = read(path)
+    base_path = bound(wrapper['base_seal'], methods)
+    base = read(base_path)
+    require(set(base) == BASE_KEYS and sorted(row['generator'] for row in base['results']) == ['codex', 'dsh'],
+            'publication restore requires both original producer records')
+    sealed = methods / 'output/research_queue/sealed'
+    require(base_path.is_relative_to(sealed)
+            and Path(path).resolve() == sealed / (base_path.stem + '-publication-restore.json'),
+            'publication supplement location mismatch')
+    require(set(wrapper) == BASE_KEYS | EXTRA_KEYS and wrapper['recovered_generators'] == ['codex']
+            and wrapper['schema_version'] == SEAL_SCHEMA
+            and all(wrapper[k] == base[k] for k in BASE_KEYS - {'schema_version'}),
+            'publication supplement changed original seal')
+    output = methods / 'output/research_recovery' / ('publication-' + wrapper['base_seal']['sha256'] + '-codex')
+    private = bound(wrapper['recovery_seal'], methods)
+    require(private == output / 'seals' / (base['task_id'] + '.json'), 'publication private seal location mismatch')
+    result = output / 'result.json'
+    expected = [dict(row, manifest=result.relative_to(methods).as_posix(), manifest_sha256=sha(result))
+                if row['generator'] == 'codex' else row for row in base['results']]
+    require(read(private) == dict(base, results=expected), 'publication supplement changed result binding')
+    return base_path, private, wrapper, result
 
 
 def load_publication_restore(path, methods, exchange):
     """Validate the immutable supplement without rewriting its failed parent."""
     methods = Path(methods).resolve()
-    wrapper = read(path)
-    base_path = bound(wrapper['base_seal'], methods)
+    base_path, recovery_path, wrapper, _ = publication_seals(path, methods)
     base = load_base(base_path, methods, exchange)
-    require(wrapper.get('recovered_generators') == ['codex']
-            and wrapper['schema_version'] == SEAL_SCHEMA
-            and all(wrapper[k] == base['seal'][k] for k in BASE_KEYS - {'schema_version'}),
-            'publication supplement changed original seal')
     intent_path = bound(wrapper['recovery_intent'], methods)
     intent = read(intent_path)
     require(set(intent) == {'schema_version', 'created_at', 'authorization', 'base_seal', 'inputs'}
@@ -411,23 +420,14 @@ def load_publication_restore(path, methods, exchange):
     folder, staged, candidate, frozen, audit = staged_publication(base, methods, check_stopped=False, new_delivery=False)
     require(intent['inputs'] == publication_inputs(folder, parent_run(base, methods), methods),
             'publication restore original evidence changed')
-    recovery_path = bound(wrapper['recovery_seal'], methods)
-    require(recovery_path == intent_path.parent / 'seals' / (base['task']['task_id'] + '.json'),
-            'publication private seal location mismatch')
     restored = load_base(recovery_path, methods, exchange, private=True)
-    result = intent_path.parent / 'result.json'
-    expected = [dict(row, manifest=result.relative_to(methods).as_posix(), manifest_sha256=sha(result))
-                if row['generator'] == 'codex' else row for row in base['seal']['results']]
-    require(restored['seal'] == dict(base['seal'], results=expected)
-            and restored['entries']['codex'] == candidate,
+    require(restored['entries']['codex'] == candidate,
             'publication supplement changed candidate or another generator')
     require(read(intent_path.parent / 'research-validation.json') == audit,
             'publication independent acceptance changed')
     compatibility = read(intent_path.parent / 'framework-compatibility.json')
     require(compatibility.get('snapshot_sha256') == frozen['frameworks']
             and compatibility.get('needs_review') is False, 'publication compatibility unverified')
-    require(Path(path).resolve() == methods / 'output/research_queue/sealed' /
-            (base_path.stem + '-publication-restore.json'), 'publication supplement location mismatch')
     return base_path, recovery_path, wrapper
 
 
