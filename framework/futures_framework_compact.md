@@ -174,9 +174,9 @@ future_data取候选行情；futures_strategy算T/V与计划；futures_risk size
 ## 5. 当前状态与迁移
 
 <a id="r-v3-state"></a>
-2026-11-29 周更采用 origin/main `e54d933` 的 v3.0，已发布[市场研究](../research/futures/weekly/2026-11-29/2026-11-29-market-research-r2.md)、[变化判定](../research/futures/weekly/2026-11-29/2026-11-29-change-decision-r2.md)及[执行审计](../research/futures/weekly/2026-11-29/2026-11-29-execution-audit-r2.md)。状态刷新，有效方法未变，本期无新增已采纳证据纠错。11/23–27逐日复算25个品种日，唯一趋势突破为11/27 RB2701 收3077，高于上沿3075。表需与厂库同增。按夜盘末价3083研究，SL3020，单位计划风险670元；下板2919情景为2.51倍，超过2.0淘汰线。仅登记不新开处置，保留原截止12/01。其他四T当根未触发，实际账户、手数和收益未知。
+2026-12-06 周更采用 origin/main `64059ff` 的 v3.0，行情截至 12/04。五品种当日主力均未触发 T。M2701、CF2701 在 12/01、02 各有收盘突破，两日入场窗分别在 12/03、04 结束。RB 自 12/02 映射到 2705，新合约以自身收盘 3043 对前 20 日区间 2954–3064；旧 RB2701 多头观察的下板压力为 2.51 倍，原 12/01 截止已过。五项旧登记均保留原时钟；实仓、成交、手数与收益未知。[市场研究](../research/futures/weekly/2026-12-06/2026-12-06-market-research.md) · [执行审计](../research/futures/weekly/2026-12-06/2026-12-06-execution-audit.md)
 
-四个存量机会保留原ID和时钟。MA历史条件止损和时间界已过，M与SR先取消后到期。旧RB空头两条时间上限11/20、11/23均已过；11/23最高3008未触及备选路径的参考SL3051，真实成交与退出未知。三当前V缺事前经济锚，未评估；MA05–09准备对两腿48/61日齐。见[锚维护](../research/futures/anchors/2026-11-29/2026-11-29-anchors.json)、[行情刷新](../research/futures/refresh/2026-11-29/2026-11-29-signal-refresh.json)和[采纳交接](../research/futures/weekly/2026-11-29/2026-11-29-handoff.json)。覆盖10张合约、50个合约日的公开风控，大商所逐日原表仍缺；实际研究、交接已进入main并交付共享存储。
+郑商所逐合约原表核定 MA/SR/CF2701 最后交易日为 2027/01/14，按本期日历 12/16 尚余 20 个交易日，撤回 MA/SR 旧 01/15 推算依据。三类 V 缺事前经济锚；RB03–05 随换月另评，MA05–09 两腿有结算 53/61 日。M/CF 的 WASDE 国内事件日为 12/11。状态与证据已更新，方法维持 v3.0。研究与交接已进入 main，并交付本地共享存储。[变化判定](../research/futures/weekly/2026-12-06/2026-12-06-change-decision.md) · [刷新](../research/futures/refresh/2026-12-06/2026-12-06-signal-refresh.json) · [锚维护](../research/futures/anchors/2026-12-06/2026-12-06-anchors.json) · [采纳交接](../research/futures/weekly/2026-12-06/2026-12-06-handoff.json)
 
 <a id="r-v3-retirement"></a>
 本次用户授权方法重构：退役A–H、加权分/隔夜门、D8高位禁入、D11/D12重复处罚、固定季节窗、③全局方向冻结、M无模型/RB单边冻结/MA永久方向禁令、旧追涨冷却/原油百分比门；经济事实可作当期反证/风险，旧编号无隐含否决权。旧休眠模型不再是有效备用规则，扩池另修订。
