@@ -99,7 +99,8 @@ class FrameworkBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'pending research_route'):
             self.prepare()
 
-        route.update(rule=dd.NO_CASH_RULE, status='classified', strategy='non_dividend', gaps=[])
+        route.update(rule=dd.NO_CASH_RULE, status='classified', strategy='non_dividend', gaps=[],
+                     no_cash_evidence=dict(start_exclusive='2025-10-06', end_inclusive='2026-10-06', cash_events=0))
         self.fixture.write_request()
         with self.assertRaisesRegex(ValueError, 'historical'):
             self.prepare()
@@ -117,6 +118,29 @@ class FrameworkBundleTests(unittest.TestCase):
         self.assertIn('股息率和利差留空'.encode(), prompt)
         runner.verify_prepared(run, (run/'request.json').read_bytes(), self.root)
         self.assertEqual(self.prepare(), run)
+
+    def test_verified_zero_cash_route_prepares_ordinary_research(self):
+        from scripts import dividend_data as dd
+        self.enable_bundle()
+        code = '600066.SH'
+
+        def call(endpoint, params):
+            if endpoint == 'daily_basic':
+                return [dict(ts_code=code, trade_date='20261006', dv_ttm=None, close=20)]
+            if endpoint == 'dividend':
+                return [dict(ts_code=code, ann_date='20260829', div_proc='不分配', cash_div_tax=0)]
+            return [{'trade_date': '20261006', 'yield': 1.558}]
+
+        route = dd.classify(code, '20261006', self.root/'cache', call)
+        self.fixture.request['tasks'][0]['data_pack_meta']['research_route'] = route
+        self.fixture.write_request()
+        run = self.prepare()
+        prompt = (run/'execution/SH-600066/codex/prompt.txt').read_text()
+        self.assertIn('使用 stock-research 技能', prompt)
+        self.assertIn('"spread_pp": -1.558', prompt)
+        self.assertIn('披露股息率、国债利率、利差', prompt)
+        self.assertNotIn('股息率和利差留空', prompt)
+        runner.verify_prepared(run, (run/'request.json').read_bytes(), self.root)
 
     def test_automatic_route_refuses_legacy_two_file_bundle(self):
         self.fixture.request['tasks'][0]['data_pack_meta']['research_route'] = self.route()

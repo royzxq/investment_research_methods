@@ -115,7 +115,115 @@ class RouteTests(unittest.TestCase):
             self.assertEqual(self.classify(value)['status'], 'pending')
         self.assertEqual(self.classify(code='00700.HK')['status'], 'pending')
 
-    def test_no_cash_search_keeps_missing_yield_pending_in_both_markets(self):
+    def test_verified_zero_cash_uses_same_day_bond_and_validates_evidence(self):
+        for code in ('600001.SH', '00941.HK'):
+            for bond_date in ('20261113', '20261112', None):
+                with self.subTest(code=code, bond=bond_date), tempfile.TemporaryDirectory() as cache:
+                    def call(endpoint, params):
+                        if endpoint == 'chinabond_10y':
+                            self.assertEqual(params, {'trade_date': '20261113'})
+                            return [] if bond_date is None else [{'trade_date': bond_date, 'yield': 1.558}]
+                        if endpoint == 'dividend':
+                            return [dict(ts_code=code, ann_date='20260829', div_proc='不分配', cash_div_tax=0)]
+                        row = dict(ts_code=code, trade_date='20261113', dv_ttm=None, close=25)
+                        if endpoint == 'hk_cash_ttm':
+                            row.update(evidence_version=2, source=dd.SOURCES[endpoint], dividend_events=[],
+                                       coverage=dict(start_exclusive='2025-11-13', end_inclusive='2026-11-13',
+                                                     anchor_session='20251113', listing_date=None,
+                                                     factor_sessions=249, factor_changes=0))
+                        return [row]
+
+                    route = dd.classify(code, '20261116', cache, call)
+                    self.assertEqual(route['trailing_yield']['value'], 0)
+                    self.assertEqual(route['trailing_yield']['as_of'], '2026-11-13')
+                    self.assertEqual(route['no_cash_evidence']['unadjusted_close'], 25)
+                    if bond_date != '20261113':
+                        self.assertEqual(route['status'], 'pending')
+                        self.assertIsNone(route['spread_pp'])
+                        continue
+
+                    self.assertEqual(route['rule'], dd.CN_RULE)
+                    self.assertEqual((route['status'], route['strategy'], route['spread_pp']),
+                                     ('classified', 'non_dividend', -1.558))
+                    dd.validate_route(route, code, '2026-11-16')
+                    for field, value in [('end_inclusive', '2026-11-12'), ('unadjusted_close', 0),
+                                         ('cash_events', 1), ('factor_changes', 1), ('anchor_session', '20251114')]:
+                        if field not in route['no_cash_evidence']:
+                            continue
+                        damaged = copy.deepcopy(route)
+                        damaged['no_cash_evidence'][field] = value
+                        with self.assertRaises(ValueError):
+                            dd.validate_route(damaged, code, '2026-11-16')
+                    damaged = {k:v for k,v in route.items() if k != 'no_cash_evidence'}
+                    with self.assertRaises(ValueError):
+                        dd.validate_route(damaged, code, '2026-11-16')
+                    damaged = copy.deepcopy(route)
+                    del damaged['sources']['chinabond_10y']
+                    with self.assertRaises(ValueError):
+                        dd.validate_route(damaged, code, '2026-11-16')
+
+    def test_a_frozen_zero_yield_is_available_to_dividend_addon(self):
+        code = '600001.SH'
+
+        def call(endpoint, params):
+            if endpoint == 'dividend':
+                return [dict(ts_code=code, ann_date='20260829', div_proc='不分配', cash_div_tax=0)]
+            if endpoint == 'daily_basic':
+                return [dict(ts_code=code, trade_date='20261113', dv_ttm=None, close=25)]
+            return [{'trade_date': '20261113', 'yield': -3}]
+
+        with tempfile.TemporaryDirectory() as cache:
+            route = dd.classify(code, '20261116', cache, call)
+            self.assertEqual(route['strategy'], 'dividend')
+            addon = dd.build(code, '20261116', cache, call, market_as_of='20261113', route=route)
+            self.assertEqual(addon['trailing_yield'], route['trailing_yield'])
+            self.assertEqual(addon['trailing_spread_pp'], route['spread_pp'])
+
+    def test_a_old_positive_plans_require_unique_matching_execution_outside_window(self):
+        code = '002439.SZ'
+        proposal = dict(ts_code=code, end_date='20231231', ann_date='20240413',
+                        div_proc='预案', cash_div=0, cash_div_tax=0.27)
+        execution = dict(ts_code=code, end_date='20231231', ann_date='20240507', imp_ann_date='20240625',
+                         div_proc='实施', cash_div_tax=0.27, ex_date='20240702')
+        zero = dict(ts_code=code, end_date='20260630', ann_date='20260822', div_proc='不分配', cash_div_tax=0)
+        for executions, expected in [
+            ([execution], 'classified'),
+            ([], 'pending'),
+            ([execution, execution], 'pending'),
+            ([{**execution, 'ex_date':'20260601'}], 'pending'),
+            ([{**execution, 'end_date':'20241231'}], 'pending'),
+            ([{**execution, 'cash_div_tax':0.2}], 'pending'),
+            ([{**execution, 'imp_ann_date':'20261117'}], 'pending'),
+            ([execution, dict(ts_code=code, end_date='20251231', ann_date='20260512',
+                             div_proc='股东大会通过')], 'pending'),
+        ]:
+            with self.subTest(executions=executions), tempfile.TemporaryDirectory() as cache:
+                def call(endpoint, params):
+                    if endpoint == 'daily_basic':
+                        return [dict(ts_code=code, trade_date='20261113', dv_ttm=None, close=25)]
+                    if endpoint == 'dividend':
+                        return [zero, proposal, *executions]
+                    return [{'trade_date': '20261113', 'yield': 1.558}]
+
+                self.assertEqual(dd.classify(code, '20261116', cache, call)['status'], expected)
+
+    def test_a_net_cash_zero_does_not_prove_gross_zero(self):
+        code = '600001.SH'
+        zero = dict(ts_code=code, ann_date='20260829', div_proc='不分配', cash_div_tax=0)
+        net_only = dict(ts_code=code, end_date='20251231', ann_date='20260301', cash_div=0, cash_div_tax=None)
+        for update in (dict(div_proc='实施', imp_ann_date='20260501', ex_date='20260601'),
+                       dict(div_proc='股东大会通过')):
+            with self.subTest(update=update), tempfile.TemporaryDirectory() as cache:
+                def call(endpoint, params):
+                    if endpoint == 'daily_basic':
+                        return [dict(ts_code=code, trade_date='20261113', dv_ttm=None, close=25)]
+                    if endpoint == 'dividend':
+                        return [zero, {**net_only, **update}]
+                    return [{'trade_date': '20261113', 'yield': 1.558}]
+
+                self.assertEqual(dd.classify(code, '20261116', cache, call)['status'], 'pending')
+
+    def test_no_cash_route_without_numeric_observations_is_historical(self):
         for code, endpoint in [('600001.SH', 'daily_basic'), ('00941.HK', 'hk_cash_ttm')]:
             with self.subTest(code=code), tempfile.TemporaryDirectory() as tmp:
                 calls = []
@@ -125,27 +233,32 @@ class RouteTests(unittest.TestCase):
                     if name == 'dividend':
                         return [dict(ts_code=code, ann_date='20260829', div_proc='预案',
                                      cash_div_tax=0, ex_date=None)]
+                    if name == 'chinabond_10y':
+                        return []
                     self.assertEqual(name, endpoint)
                     quote = dict(ts_code=code, trade_date='20261113', dv_ttm=None, close=25)
                     if code.endswith('.HK'):
                         quote.update(evidence_version=2, source=dd.SOURCES[name], dividend_events=[],
                                      coverage=dict(start_exclusive='2025-11-13', end_inclusive='2026-11-13',
+                                                   anchor_session='20251113', listing_date=None,
                                                    factor_sessions=249, factor_changes=0))
                     return [quote]
 
                 route = dd.classify(code, '20261116', tmp, call)
                 self.assertEqual(route['status'], 'pending')
                 self.assertEqual(route['rule'], dd.CN_RULE)
-                for key in ('strategy', 'trailing_yield', 'government_10y', 'spread_pp'):
-                    self.assertIsNone(route[key])
-                self.assertIn('yield unavailable', route['gaps'][0])
+                self.assertIn('missing same-day', route['gaps'][0])
                 self.assertEqual(route['no_cash_evidence']['cash_events'], 0)
-                self.assertEqual(calls, [endpoint] if code.endswith('.HK') else [endpoint, 'dividend'])
+                expected_calls = [endpoint] if code.endswith('.HK') else [endpoint, 'dividend']
+                self.assertEqual(calls, [*expected_calls, 'chinabond_10y'])
                 with self.assertRaisesRegex(ValueError, 'pending research_route'):
                     dd.validate_route(route, code, '2026-11-16')
 
                 legacy = {**route, 'rule': dd.NO_CASH_RULE, 'status': 'classified',
-                          'strategy': 'non_dividend', 'gaps': []}
+                          'strategy': 'non_dividend', 'gaps': [], 'trailing_yield': None}
+                legacy['sources'] = {key: route['sources'][key] for key in ('quote_search', 'cash_search')
+                                     if key in route['sources']}
+                del legacy['no_cash_evidence']['unadjusted_close']
                 with self.assertRaisesRegex(ValueError, 'historical'):
                     dd.validate_route(legacy, code, '2026-11-16')
                 self.assertEqual(dd.validate_route(legacy, code, '2026-11-16',
@@ -194,7 +307,7 @@ class RouteTests(unittest.TestCase):
                 route = dd.classify('600001.SH', '20261116', tmp, call)
                 self.assertEqual(route['status'], 'pending')
                 self.assertIsNone(route['strategy'])
-                self.assertEqual('no_cash_evidence' in route, case == 'empty')
+                self.assertNotIn('no_cash_evidence', route)
 
     def test_frozen_route_validates_identity_dates_values(self):
         route = self.classify(4.01)
