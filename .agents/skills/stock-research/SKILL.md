@@ -1,13 +1,13 @@
 ---
 name: stock-research
-description: 按本仓股票框架研究或复评单只 A 股、港股，优先接续适用历史做增量调研，按缺口组织取证、论证估值及价格地图，保存完整报告并忠实提取按 Codex/Claude 区分的轻量 JSON。用户说“使用进行股票投研”并附股票信息，或要求个股调研、价格地图、持有逻辑复评时使用；不用于市场元研究或框架更新。
+description: 按本仓股票框架研究或复评单只 A 股、港股，优先接续适用历史做增量调研，按缺口组织取证、论证估值及价格地图，保存完整报告并忠实提取按实际生成端区分的轻量 JSON。用户说“使用进行股票投研”并附股票信息，或要求个股调研、价格地图、持有逻辑复评时使用；不用于市场元研究或框架更新。
 ---
 
 # 个股调研与价格地图
 
 **两价已本地采纳（2026-10-18）**：保留原本地正式流程及 latest 规则；隔离复评不提升正式结果。旧冻结批次按下文版本路由恢复，不重写历史、不补造旧控制，未经授权不推送或外发。
 
-新准备批次使用 `two-price-controls/v11`（价格v4 / audit-v7）。Codex 和 DSH 按冻结任务提示将本端财报预测、比较基准与到期对账写入正式报告，详见[财报评分交付](../../../research/README.md#自动研报的财报评分)。已冻结 v10 仍按原交付。v10 起增加所有已采纳V50的中性校准，接续有依据假设、留空前可用性复核与报告可见条件结果；继续保留v8输入依据/现金税/生产性资本、v7中性基准/DCF/反向估值、v6经济损失去重/三值条件/资本桥，及 v5 财务定义/监控质量、v4 公开监控、v3 证据验收与 v2 控制语义。具体见[估值与轻量输出契约](references/valuation-and-output.md)、[研究一致性](references/research-consistency.md)和[共享证据与恢复验收](references/acceptance-gates.md)。已冻结 v1–v9 按原 prompt/input/hash 和各自门禁恢复，不追补新字段、不据版本升级解除旧限制。2026-11-17用户授权本次中性校准修改；实际本地采纳以匹配正文指纹的adopted handoff为准，隔离估值不提升正式报价。
+新准备批次使用 `two-price-controls/v11`（价格v4 / audit-v7）。Codex、DSH 和已启用的 Grok Build 按冻结任务提示将本端财报预测、比较基准与到期对账写入正式报告，详见[财报评分交付](../../../research/README.md#自动研报的财报评分)。已冻结 v10 仍按原交付。v10 起增加所有已采纳V50的中性校准，接续有依据假设、留空前可用性复核与报告可见条件结果；继续保留v8输入依据/现金税/生产性资本、v7中性基准/DCF/反向估值、v6经济损失去重/三值条件/资本桥，及 v5 财务定义/监控质量、v4 公开监控、v3 证据验收与 v2 控制语义。具体见[估值与轻量输出契约](references/valuation-and-output.md)、[研究一致性](references/research-consistency.md)和[共享证据与恢复验收](references/acceptance-gates.md)。已冻结 v1–v9 按原 prompt/input/hash 和各自门禁恢复，不追补新字段、不据版本升级解除旧限制。2026-11-17用户授权本次中性校准修改；实际本地采纳以匹配正文指纹的adopted handoff为准，隔离估值不提升正式报价。
 
 输出目录、通用技能映射与发现命令统一见仓库 `research/README.md`；正式产物不写 `research/` 根目录。
 
@@ -24,7 +24,7 @@ R9迁出和红利专题分流以冻结正文的 `stock-strategy-scope: non_divid
 ## 入口与边界
 
 - 自然语言“使用进行股票投研：<股票信息>”“使用 stock-research 进行股票投研：<股票信息>”或显式 `$stock-research` 都进入本流程；解析股票信息后直接执行研究并本地保存，不只给操作说明。
-- 生成端按实际宿主固定：Codex 使用 `generator=codex`，Claude Code 使用 `generator=claude`，DeepSeek Harness 使用 `generator=dsh`。它表示本次研究的生成端，不是行情来源或引用报告作者；不从旧文件或所读技能目录推断。新报告、JSON、scratch 和 latest 均按生成端隔离，具体命名见输出契约。
+- 生成端按实际宿主固定：Codex 使用 `generator=codex`，Claude Code 使用 `generator=claude`，DeepSeek Harness 使用 `generator=dsh`，Grok Build 使用 `generator=grok`。它表示本次研究的生成端，不是行情来源或引用报告作者；不从旧文件或所读技能目录推断。新报告、JSON、scratch 和 latest 均按生成端隔离，具体命名见输出契约。自动 Grok 补充研究与 DSH 分别接续本轮已验收的 Codex 事实包，独立回查原文、补证和估值；§0 记录事实包哈希和增量，完整交付九节报告。正式价格先取双端基础共识。冻结 `triggered-quotes/v1` 的计划仅用已验收的 Grok 报价重算触发项，三价取中位数，两价取均值。发布和回退规则见[研究输出契约](../../../research/README.md#grok-build-自动补充报告)。
 - 从技能目录向上定位包含 `framework/`、`research/` 的仓库根，主代理先读根 `AGENTS.md`、`docs/context/project-state.md`，按上述策略与冻结版本读取完整适用 compact 和共享规则；同一版本已读内容不重复整篇加载，子代理上下文按研究后端契约裁剪。方法和歧义以 `framework/investment_framework.md` 对应原文裁决。下列仓库路径相对根目录。
 - 非红利按 compact §10、红利按冻结 dividend_report_template.md 输出 0–8 九节报告；最终 JSON 仅含必要标识、P1/T1 价格地图、研究控制摘要和重点监控变量。完整证据、参数论证、Gate 判定及缺口留在 Markdown。
 - 日期采用 `Asia/Shanghai`。估值日默认当天；历史研究按**公开披露日**限制证据，不只比较财报期末日。D1–D8 按已采纳方法结合截止日内最新兼容观测重新判断，旧段落中的“当前”只代表原观测日；按原规则刷新受影响状态不等于修改宏观方法、阈值或权重。缺证保持 unknown，未采纳方法不作生产有效规则；本工作区的已授权影子任务明确绑定候选版本，不冒充已采纳。

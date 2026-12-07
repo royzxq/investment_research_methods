@@ -16,7 +16,7 @@
 
 按请求读取对应入口及需要的阶段 reference；用户只要求单阶段时仅执行该阶段。阶段方法继续使用 `projects/*/INSTRUCTIONS.md`，不假定存在专用 skill 调用 API。
 
-自然语言“使用进行股票投研：<股票信息>”路由到 `stock-research`，默认按北京时间当天估值并本地保存。Codex 运行标记 `generator=codex`；报告、JSON 和 latest 与 Claude/DSH 按真实生成端隔离，遵循 `research/README.md`，不改写未标注来源的历史文件。
+自然语言“使用进行股票投研：<股票信息>”路由到 `stock-research`，默认按北京时间当天估值并本地保存。Codex 运行标记 `generator=codex`；报告、JSON 和 latest 与 Claude/DSH/Grok Build 按真实生成端隔离，遵循 `research/README.md`，不改写未标注来源的历史文件。
 
 - 方法、参数及歧义裁决以现行 canonical 为准：`framework/investment_framework.md`、`framework/futures_framework.md`、`framework/etf_framework.md`。compact 是同一框架的执行导航，保留数值、逻辑、例外与解除条件。
 - 每次修改股票投研框架（含普通、红利、共享规则和补充模板），均按[股票框架适配流程](projects/investment_adaption/INSTRUCTIONS.md)判断是否需要同步调整周度元研究。在适配报告或 PR 中写明结论和理由。

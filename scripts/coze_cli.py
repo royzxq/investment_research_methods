@@ -1,8 +1,4 @@
-"""Durable, at-most-once local Coze CLI transport. Never publishes prices.
-
-Only submit() can send, with two explicit gates. History/artifact operations are
-read-only remotely. No login, token handling, SMTP or production writer lives here.
-"""
+"""Historical Coze ledger and evidence formats. The production transport is retired."""
 from __future__ import annotations
 
 from contextlib import contextmanager, nullcontext
@@ -14,10 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
 import tempfile
-import urllib.parse
-import urllib.request
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,7 +191,7 @@ def serialized(method):
 
 
 class Client:
-    def __init__(self, config, *, run=subprocess.run, clock=now, downloader=None):
+    def __init__(self, config, *, run=None, clock=now, downloader=None):
         self.config, self.run, self.clock = dict(config), run, clock
         self.root = Path(config['state_dir']).resolve()
         self.downloader = downloader or self.download
@@ -230,6 +223,7 @@ class Client:
         return request
 
     def call(self, args, *, payload=None, receipt=None):
+        require(self.run is not None, 'Coze stock research transport retired')
         result = self.run([self.config['executable'], *args, '--format', 'json'],
                           input=payload, capture_output=True, text=True, timeout=45,
                           env={**os.environ, 'COZE_CLI_NO_UPDATE_NOTIFIER':'1',
@@ -373,24 +367,7 @@ class Client:
         raise ValueError('history pagination limit; do not expire')
 
     def download(self, url, target):
-        hosts = set(self.config['attachment_hosts'])
-        def check(value):
-            u = urllib.parse.urlsplit(value)
-            require(u.scheme == 'https' and u.hostname in hosts and not u.username and not u.password
-                    and u.port in (None, 443), 'untrusted attachment URL')
-        check(url)
-        class Redirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self, req, fp, code, msg, headers, newurl):
-                check(newurl)
-                return super().redirect_request(req, fp, code, msg, headers, newurl)
-        opener = urllib.request.build_opener(Redirect())
-        with opener.open(url, timeout=45) as source:
-            raw = source.read(25*1024*1024+1)
-            declared = source.headers.get('Content-Length')
-            if declared is not None:
-                require(declared.isdigit() and int(declared) == len(raw), 'truncated or invalid attachment length')
-        require(0 < len(raw) <= 25*1024*1024, 'empty or oversized attachment')
-        immutable(target, raw)
+        raise ValueError('Coze stock research attachment transport retired')
 
     @serialized
     def collect(self, rid):

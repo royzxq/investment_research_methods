@@ -1,16 +1,10 @@
-"""Sealed research -> durable event outbox -> isolated CLI worker.
-
-No live dispatch without activation, transport enablement and per-pack review.
-Only reconcile scans seals; the primary path is an O(1) post-seal notification.
-"""
+"""Historical Coze outbox format and fixtures. Stock scheduling and the worker CLI are retired."""
 from __future__ import annotations
-import argparse
 from contextlib import contextmanager
 from datetime import timezone
 import fcntl
 import json
 from pathlib import Path
-import plistlib
 import sys
 import time
 
@@ -356,19 +350,5 @@ def launchd_plan(methods=ROOT, python=sys.executable):
     return worker, recovery
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--methods',type=Path,default=ROOT)
-    parser.add_argument('--exchange',type=Path)
-    sub=parser.add_subparsers(dest='command',required=True)
-    sub.add_parser('worker');sub.add_parser('reconcile');sub.add_parser('plan-launchd')
-    p=sub.add_parser('approve');p.add_argument('--key',required=True);p.add_argument('--public-input-reviewed',action='store_true')
-    args=parser.parse_args()
-    if args.command=='worker':result=drain(args.methods,args.exchange)
-    elif args.command=='reconcile':result=reconcile(args.methods)
-    elif args.command=='approve':result=approve(args.key,args.methods,public_input_reviewed=args.public_input_reviewed)
-    else:result=[plistlib.dumps(p).decode() for p in launchd_plan(args.methods)]
-    print(json.dumps(result,ensure_ascii=False))
-
-
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    raise SystemExit('Coze stock research event dispatch retired.')

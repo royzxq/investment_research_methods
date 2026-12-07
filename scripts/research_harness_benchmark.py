@@ -28,6 +28,7 @@ ACCEPTANCE_CONTRACT = 'stock-research-acceptance/v1'
 ACCEPTANCE_EXECUTION_FILES = (
     'scripts/research_experiment_contract.py',
     'scripts/research_consistency.py',
+    'scripts/research_control_links.py',
     'scripts/stock_price_map.py',
     'scripts/research_acceptance.py',
     '.agents/skills/stock-research/references/acceptance-gates.md',
@@ -35,7 +36,7 @@ ACCEPTANCE_EXECUTION_FILES = (
 ACCEPTANCE_SOURCE_FILES = (
     'research_harness_benchmark.py','research_harness_trial.py',
     'research_experiment_proxy.py','research_experiment_contract.py',
-    'research_consistency.py','stock_price_map.py','research_acceptance.py',
+    'research_consistency.py','research_control_links.py','stock_price_map.py','research_acceptance.py',
 )
 INITIAL_DELIVERY_ADDENDUM = '''# 隔离交付与共享验收
 研究方法、适用性、处置和数值仍按本次冻结 canonical。请先读 acceptance-gates.md，再读 research_experiment_contract.py 中 validate_review 的字段约束。

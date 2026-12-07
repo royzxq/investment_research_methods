@@ -393,7 +393,7 @@ class ResearchHarnessTests(unittest.TestCase):
 
     def test_adapter_metadata_is_read_only(self):
         metadata = harness.adapter_metadata()
-        self.assertEqual(set(metadata), {'codex-cli', 'claude-code-cli', 'dsh-cli'})
+        self.assertEqual(set(metadata), {'codex-cli', 'claude-code-cli', 'dsh-cli', 'grok-build-cli'})
         self.assertEqual(dict(metadata['codex-cli']),
                          dict(harness_id='codex-cli', producer='codex', executable='codex'))
         with self.assertRaises(TypeError):

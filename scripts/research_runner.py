@@ -2,7 +2,7 @@
 
 No scheduler, production CSV/Feishu writes or latest promotion. The scheduler
 may request one isolated retry of an explicitly retryable failed endpoint.
-Both providers receive the exact, complete data pack through standard input.
+All planned providers receive the exact, complete data pack through standard input.
 """
 from __future__ import annotations
 
@@ -32,26 +32,26 @@ try:
     from .dividend_data import validate_route
     from .investment_maintenance import check_adoption_lifecycle, method_fingerprint, select_adopted, validate_handoff
     from .research_exchange import (
-        RESULT_SCHEMA, GENERATORS, result_schema, _artifact, _contained_path, _report_sections,
+        RESULT_SCHEMA, GENERATORS, SUPPLEMENT_RESULT_SCHEMA, result_schema, _artifact, _contained_path, _report_sections,
         _strict_json, _validate_request, load_results,
     )
-    from .research_paths import company_path, company_runs
+    from .research_paths import company_path, company_runs, refresh_company_index
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_jev, stock_ai_watchlist, stock_framework_bundle
     from . import earnings_scorecard, research_consistency, stock_disclosure_evidence
-    from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics
+    from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
     from dividend_data import validate_route
     from investment_maintenance import check_adoption_lifecycle, method_fingerprint, select_adopted, validate_handoff
     from research_exchange import (
-        RESULT_SCHEMA, GENERATORS, result_schema, _artifact, _contained_path, _report_sections,
+        RESULT_SCHEMA, GENERATORS, SUPPLEMENT_RESULT_SCHEMA, result_schema, _artifact, _contained_path, _report_sections,
         _strict_json, _validate_request, load_results,
     )
-    from research_paths import company_path, company_runs
+    from research_paths import company_path, company_runs, refresh_company_index
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_jev, stock_ai_watchlist, stock_framework_bundle
     import earnings_scorecard, research_consistency, stock_disclosure_evidence
-    import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics
+    import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_INPUT_BYTES = 10_000_000  # Below Claude Code's documented 10MB stdin limit.
@@ -183,10 +183,10 @@ def verified_delivery_name(folder, *, meta, output):
     if not (run/'framework-snapshot/manifest.json').is_file():
         raise ValueError('delivery identity requires an existing frozen snapshot')
     raw = (run/'request.json').read_bytes()
-    request, _, _, verified = verify_prepared(run, raw, root)
-    task = next((item for item in request['tasks'] if item['task_id'] == first.parent.name), None)
     generator = first.name
-    if task is None or generator not in request['generators']:
+    request, _, _, verified = verify_prepared(run, raw, root, include_supplement=generator == 'grok')
+    task = next((item for item in request['tasks'] if item['task_id'] == first.parent.name), None)
+    if task is None or (task['task_id'], generator) not in verified:
         raise ValueError('delivery identity task/provider is not in frozen request')
     if run != root/'output/runs/investment'/request['valuation_date']/request['batch_id']:
         raise ValueError('delivery identity batch location mismatch')
@@ -742,7 +742,7 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
                     if sha(raw) != reference['sha256']:
                         raise ValueError('historical revision baseline hash mismatch')
                     specified[producer] = (source.relative_to(Path(root).resolve()).as_posix(), raw)
-            for generator in research_request['generators']:
+            for generator in planned_generators(research_request, runtime_plan):
                 key = task['task_id'] + '/' + generator
                 history = [] if generator in specified else company_runs(market, code, as_of, root, generator=generator)
                 if scorecard_enabled(delivery, generator):
@@ -884,7 +884,11 @@ def snapshot_hashes(run):
     return frameworks, document
 
 
-def verify_prepared(run, original_raw, root):
+def planned_generators(request, plan):
+    return list(plan['profiles']) if plan is not None else request['generators']
+
+
+def verify_prepared(run, original_raw, root, *, include_supplement=False):
     request, raw, packs = read_request(run / 'request.json')
     if raw != original_raw:
         raise ValueError('prepared request differs from original immutable request')
@@ -898,8 +902,11 @@ def verify_prepared(run, original_raw, root):
     if snapshot['origin'] == 'legacy_exact_hash_migration' and not isinstance(legacy, dict):
         raise ValueError('framework snapshot missing legacy inputs')
     verified = {}
+    generators = planned_generators(request, runtime_plan) if include_supplement else request['generators']
+    if 'grok' in generators and not research_shared_evidence.enabled(snapshot):
+        raise ValueError('Grok supplement requires the frozen Codex evidence workflow')
     for task in request['tasks']:
-        for generator in request['generators']:
+        for generator in generators:
             folder = run / 'execution' / task['task_id'] / generator
             targets = _strict_json((folder / 'targets.json').read_bytes(), 'targets')
             validate_targets(targets, root, request, task, generator)
@@ -957,7 +964,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
     frameworks = {name: sha(body) for name, body in contents.items()}
     prepared = []
     for task in request['tasks']:
-        for generator in request['generators']:
+        for generator in planned_generators(request, runtime_plan):
             with stock_lock(root, task['task_id'], generator):
                 targets = unoccupied_targets(root, request, task, generator)
             prepared.append((task, generator, targets))
@@ -985,7 +992,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
         write_new(folder / 'input.json', encode(input_record(request, raw, task, generator, prompt, frameworks, targets)))
         write_new(folder / 'receipt-schema.json', encode(receipt_schema(request, task, generator, targets)))
     write_new(run / 'request.json', raw)  # Last: a partial prepare is never runnable.
-    verify_prepared(run, raw, root)
+    verify_prepared(run, raw, root, include_supplement=True)
     return run
 
 
@@ -1185,7 +1192,10 @@ def command(cli, generator, folder, root, profile=None):
     adapter = research_harness.get_adapter(profile['harness'])
     adapter.validate_profile(profile)
     delivery = None
-    if adapter.requires_delivery_instruction:
+    if research_grok_draft.enabled(profile):
+        target = research_grok_draft.scoped_folders(folder)[1] if research_grok_draft.scoped(profile) else folder
+        delivery = research_grok_draft.submission_rules(target)
+    elif adapter.requires_delivery_instruction:
         targets = _strict_json((folder / 'targets.json').read_bytes(), 'targets')
         first = folder.parent if folder.name == 'retry-1' else folder
         staged = first.parents[2] / 'staged' / first.parent.name / generator
@@ -1208,12 +1218,21 @@ def command(cli, generator, folder, root, profile=None):
                     'build核对证券/日期/生成端/路径后从冻结任务填充name，check和最终验收严格核对name。')
     context = research_harness.LaunchContext(folder, root, generator,
                                             research_jev.registration(folder), delivery)
-    return adapter.command(cli, context, profile)
+    args = adapter.command(cli, context, profile)
+    if research_grok_draft.enabled(profile):
+        if folder.name == 'retry-1':
+            session = research_grok_draft.previous_session(folder.parent)
+            args.extend(['--resume' if session else '--session-id', session or research_grok_draft.session_id(folder.parent)])
+        else:
+            args.extend(['--session-id', research_grok_draft.session_id(folder)])
+    return args
 
 
 def provider_receipt(folder, generator, profile=None):
     profile = research_runtime.default_profile(generator) if profile is None else profile
     adapter = research_harness.get_adapter(profile['harness'])
+    if research_grok_draft.enabled(profile):
+        return research_grok_draft.draft_receipt(folder, write_new, encode)
     return adapter.receipt(folder, _strict_json, write_new, encode)
 
 
@@ -1500,14 +1519,14 @@ def upstream_evidence(run, request, raw, task, root):
         entry = _strict_json(research_shared_evidence.regular_bytes(folder, 'entry.json'), 'upstream entry')
         accepted_raw = research_shared_evidence.regular_bytes(folder, 'accepted.json')
     except (OSError, ValueError) as exc:
-        raise ValueError('Codex dependency not successfully completed; DSH remains unlaunched') from exc
+        raise ValueError('Codex dependency not successfully completed; dependent research remains unlaunched') from exc
     if (process.get('status') != 'completed' or entry.get('status') != 'completed'
             or process.get('task_id') != task['task_id'] or process.get('generator') != 'codex'
             or process.get('evidence_workflow') != research_shared_evidence.WORKFLOW
             or process.get('exit_code') != 0
             or type(process.get('pid')) is not int or process['pid'] <= 0
             or group_alive(process['pid'])):
-        raise ValueError('Codex dependency not successfully completed/stopped; DSH remains unlaunched')
+        raise ValueError('Codex dependency not successfully completed/stopped; dependent research remains unlaunched')
     accepted = _strict_json(accepted_raw, 'upstream accepted')
     load_results(folder / 'accepted.json', run / 'request.json', root)
     if accepted.get('results') != [entry]:
@@ -1524,10 +1543,10 @@ def upstream_evidence(run, request, raw, task, root):
     return binding, bundle_path
 
 
-def bind_upstream_evidence(run, request, raw, task, root):
+def bind_upstream_evidence(run, request, raw, task, root, generator='dsh'):
     binding, path = upstream_evidence(run, request, raw, task, root)
     # Both attempts use one immutable dependency; retry never picks up new facts.
-    record = execution_folder(run, task, 'dsh') / 'runner/evidence-dependency.json'
+    record = execution_folder(run, task, generator) / 'runner/evidence-dependency.json'
     if record.exists() or record.is_symlink():
         original = research_shared_evidence.regular_bytes(record.parent, record.name)
         if original != encode(binding):
@@ -1548,8 +1567,12 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
     _, snapshot = snapshot_hashes(run)
     plan = research_runtime.load_plan(run, request, request_raw, snapshot)
     profile = research_runtime.profile_for_plan(plan, generator)
-    if generator == 'dsh' and research_shared_evidence.enabled(snapshot):
+    if generator == 'grok' and not research_shared_evidence.enabled(snapshot):
+        raise ValueError('Grok supplement requires the frozen Codex evidence workflow')
+    if generator in ('dsh', 'grok') and research_shared_evidence.enabled(snapshot):
         upstream_evidence(run, request, request_raw, task, root)  # Before durable claim/CLI launch.
+    if generator == 'grok':
+        research_grok_review.verify_trigger(run, request, task['task_id'], root)
     plan_hash = (snapshot.get('execution_plan') or {}).get('sha256')
     preflight_profile(cli, profile, root)
     folder = execution_folder(run, task, generator, attempt)
@@ -1575,7 +1598,9 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
 
 
 def manifest(request, request_raw, entries):
-    return dict(schema_version=result_schema(request), batch_id=request['batch_id'],
+    schema = (SUPPLEMENT_RESULT_SCHEMA if entries and all(e['generator'] == 'grok' for e in entries)
+              else result_schema(request))
+    return dict(schema_version=schema, batch_id=request['batch_id'],
                 request_sha256=sha(request_raw), created_at=stamp(), results=entries)
 
 
@@ -1593,7 +1618,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
         with stock_lock(root, task['task_id'], generator):
             if cancelled.is_set():
                 raise ValueError('research runner cancelled before launch')
-            _, _, packs, verified = verify_prepared(run, request_raw, root)
+            _, _, packs, verified = verify_prepared(run, request_raw, root, include_supplement=generator == 'grok')
             frozen = verified[(task['task_id'], generator)]
             profile = frozen['execution_profile']
             if expected_runtime is not None and expected_runtime != (profile, frozen['execution_plan_sha256']):
@@ -1663,8 +1688,10 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             staged = staging_root(root, request, task, generator, attempt)
             staged.mkdir(parents=True, exist_ok=False)
             original_payload = payload
+            scoped_grok = research_grok_draft.scoped(profile)
+            workdir = root
             process.update(research_jev.prepare(folder, root, task_id=task['task_id'],
-                           day=request['valuation_date'], generator=generator, mode=jev_mode))
+                           day=request['valuation_date'], generator=generator, mode='off' if scoped_grok else jev_mode))
             if frozen['delivery']['price_schema'] == 'stock-research/v3':
                 payload += (f'\n冻结旧批次交付例外（优先于当前skill的v4要求）：本批保持v3及冻结audit协议；'
                     '读取 .agents/skills/stock-research/references/legacy-v3-output.md 与legacy-audit-v1.md。'
@@ -1698,11 +1725,31 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 process['evidence_workflow'] = frozen['evidence_workflow']
                 if generator == 'codex':
                     payload += research_shared_evidence.codex_instructions(folder, request, task).encode()
-                elif generator == 'dsh':
-                    dependency, bundle_path = bind_upstream_evidence(run, request, request_raw, task, root)
+                elif generator in ('dsh', 'grok'):
+                    dependency, bundle_path = bind_upstream_evidence(run, request, request_raw, task, root, generator)
                     process['shared_evidence_dependency_sha256'] = sha(encode(dependency))
-                    payload += research_shared_evidence.dsh_instructions(bundle_path, dependency['bundle']).encode()
+                    payload += research_shared_evidence.consumer_instructions(bundle_path, dependency['bundle']).encode()
 
+            if research_grok_draft.enabled(profile):
+                (folder / 'agent').mkdir(exist_ok=True)
+                resumed = attempt == 2 and research_grok_draft.previous_session(folder.parent) is not None
+                prompt_run, prompt_folder, prompt_bundle = run, folder, bundle_path
+                questions = ()
+                if scoped_grok:
+                    route = research_grok_review.verify_trigger(run, request, task['task_id'], root)
+                    questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                    workdir, prompt_folder, input_hashes = research_grok_draft.stock_workspace(
+                        run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new)
+                    prompt_run, prompt_bundle = workdir, workdir/'evidence/bundle.json'
+                    process['grok_route_seal_sha256'] = route['seal_sha256']
+                    write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
+                payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
+                    dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,
+                    resumed=resumed, limit=MAX_INPUT_BYTES - 16384, questions=questions)
+                if not scoped_grok:
+                    payload += research_jev.instructions(folder).encode()
+                process['grok_context_resumed'] = bool(resumed)
+                process['grok_session_id'] = research_grok_draft.session_id(folder.parent if attempt == 2 else folder)
             if len(payload) > MAX_INPUT_BYTES:
                 raise ValueError('complete research input plus Jev routing exceeds CLI stdin limit')
             write_new(folder / 'jev-runtime-prompt.txt', payload)
@@ -1711,6 +1758,9 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             for key in list(env):
                 if key.startswith(('FEISHU_', 'CANDIDATE_REVIEW_', 'STOCK_SCREEN_', 'COZE_', 'LARK_')):
                     env.pop(key)
+            if scoped_grok:
+                env = {k:v for k,v in env.items() if k in ('HOME','PATH','USER','LOGNAME','LANG','TMPDIR',
+                       'SHELL','TERM','XAI_API_KEY','GROK_API_KEY') or k.startswith('LC_')}
             env['PYTHONDONTWRITEBYTECODE'] = '1'
             env = adapter.launch_environment(env, profile, research_harness.LaunchContext(
                 folder, root, generator, research_jev.registration(folder), None))
@@ -1737,7 +1787,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     raise ValueError('frozen runtime stdin does not match the complete payload')
                 stdin.seek(0)
                 check_launch_day(run, request, task, launch_date)
-                proc = subprocess.Popen(args, cwd=root, env=env, stdin=stdin,
+                proc = subprocess.Popen(args, cwd=workdir, env=env, stdin=stdin,
                                         stdout=stdout, stderr=stderr, start_new_session=True)
                 try:
                     # Popen returned successfully: preflight/lock waits must not
@@ -1758,12 +1808,24 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 raise ValueError(f'research CLI exit {proc.returncode}; inspect local events/stderr')
             if dsh_runtime is not None and (folder/'dsh-runtime.json').read_bytes() != dsh_runtime:
                 raise ValueError('DSH frozen runtime changed during research')
+            if scoped_grok:
+                research_grok_draft.check_workspace(workdir, input_hashes)
+                write_new(folder/research_grok_draft.DRAFT,
+                          research_shared_evidence.regular_bytes(prompt_folder, research_grok_draft.DRAFT))
             receipt = provider_receipt(folder, generator, profile)
+            if research_grok_draft.enabled(profile) and receipt.get('status') == 'completed':
+                assembled_at = time.monotonic()
+                process['grok_draft_sha256'] = sha(research_shared_evidence.regular_bytes(folder, research_grok_draft.SUBMITTED))
+                report, price = research_grok_draft.assemble(folder, root, request, task, frozen,
+                                                             bundle_path, dependency['bundle']['sha256'])
+                write_new(owned_path(staged, targets['report_path']), report)
+                write_new(owned_path(staged, targets['price_map_path']), price)
+                process['grok_assembly_seconds'] = round(time.monotonic() - assembled_at, 3)
             completed = stamp()
             entry = accepted_entry(receipt, request, task, generator, started, completed, staged, frozen['frameworks'], targets, frozen['ai_watchlist'])
             check_path = folder / 'candidate-result.json'
             save(check_path, manifest(request, request_raw, [entry]))
-            load_results(check_path, run / 'request.json', staged)
+            load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
             if entry['status'] == 'completed':
                 _, price_raw = _artifact(entry['price_map'], staged, 'price map')
                 document = _strict_json(price_raw, 'price map')
@@ -1778,17 +1840,17 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if frozen['evidence_workflow'] is not None:
                     if generator == 'codex':
                         process['shared_evidence'] = research_shared_evidence.freeze(folder, request, task)
-                    elif generator == 'dsh':
-                        confirmed, _ = bind_upstream_evidence(run, request, request_raw, task, root)
+                    elif generator in ('dsh', 'grok'):
+                        confirmed, _ = bind_upstream_evidence(run, request, request_raw, task, root, generator)
                         if confirmed != dependency:
                             raise ValueError('shared evidence dependency changed during research')
                         _, report_raw = _artifact(entry['report'], staged, 'report')
                         if dependency['bundle']['sha256'] not in _report_sections(report_raw)[0]:
-                            raise ValueError('DSH report section 0 must visibly bind the shared evidence SHA256')
+                            raise ValueError(f'{generator.upper()} report section 0 must visibly bind the shared evidence SHA256')
                 retryable = False  # Publication must never be retried over possibly visible files.
                 # Recheck actual snapshot bytes and request/pack/prompt bindings
                 # after research, before anything can reach company discovery.
-                _, _, _, rechecked = verify_prepared(run, request_raw, root)
+                _, _, _, rechecked = verify_prepared(run, request_raw, root, include_supplement=generator == 'grok')
                 final_profile = rechecked[(task['task_id'], generator)]
                 if final_profile['earnings_input'] != frozen['earnings_input']:
                     raise ValueError('frozen earnings input changed during research')
@@ -1824,7 +1886,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if compatibility['needs_review']:
                     entry, staged = isolate_pair(entry, staged, root, request, task, generator, compatibility)
                     save(check_path, manifest(request, request_raw, [entry]))
-                    load_results(check_path, run / 'request.json', staged)
+                    load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
                 if frozen['research_validation']:
                     _, report_raw = _artifact(entry['report'], staged, 'report')
                     _, price_raw = _artifact(entry['price_map'], staged, 'price map')
@@ -1846,11 +1908,25 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             completed = stamp()
             entry['completed_at'] = completed
             save(check_path, manifest(request, request_raw, [entry]))
-            load_results(check_path, run / 'request.json', root)
+            load_results(check_path, run / 'request.json', root, grok_supplement=generator == 'grok')
             check_path.rename(folder / 'accepted.json')
+            if (generator == 'grok' and entry['status'] == 'completed'
+                    and entry['price_map']['path'].endswith('-grok.json')):
+                # Keep the per-generator research index independent of formal price publication.
+                code, market = task['code'].split('.')
+                try:
+                    refresh_company_index(market, code, completed[:10], Path(root), generator)
+                except OSError as exc:
+                    process['latest_index_error'] = str(exc)
     except (ValueError, OSError) as exc:
         completed = stamp()
-        entry = dict(task_id=task['task_id'], generator=generator, status='failed', reason=str(exc),
+        reason = str(exc)
+        if (generator == 'grok' and retryable and not cancelled.is_set()
+                and research_grok_draft.quota_exhausted(folder, process['exit_code'])):
+            process['failure_kind'] = research_grok_draft.QUOTA_EXHAUSTED
+            reason = 'grok_quota_exhausted: Grok Build reported exhausted account quota or credits'
+            retryable = False
+        entry = dict(task_id=task['task_id'], generator=generator, status='failed', reason=reason,
                      started_at=started, completed_at=completed, report=None, price_map=None)
     process.update(status=entry['status'], completed_at=completed, reason=entry['reason'],
                    retryable=attempt == 1 and entry['status'] == 'failed' and retryable and not cancelled.is_set())
@@ -1906,7 +1982,7 @@ def _run_batch(request_path, root=ROOT, *, generator, cli=None, workers=1, timeo
         if not task_ids or len(set(task_ids)) != len(task_ids) or not set(task_ids) <= {t['task_id'] for t in tasks}:
             raise ValueError('task selection is empty, duplicated or outside request')
         tasks = [t for t in tasks if t['task_id'] in task_ids]
-    if generator not in request['generators']:
+    if generator not in request['generators'] and generator != 'grok':
         raise ValueError('generator not planned in request')
     existing = owned_path(root, f"output/runs/investment/{request['valuation_date']}/{request['batch_id']}")
     for task in tasks:
@@ -1915,14 +1991,17 @@ def _run_batch(request_path, root=ROOT, *, generator, cli=None, workers=1, timeo
             # A repeat launch is rejected before any migration writes occur.
             raise ValueError(f"task already launched: {task['task_id']} {generator}; retry requires a new batch")
     run = prepare_request(request_path, root, runtime_config=runtime_config)
-    _, _, _, prepared = verify_prepared(run, request_raw, root)
+    _, _, _, prepared = verify_prepared(run, request_raw, root, include_supplement=generator == 'grok')
+    if (tasks[0]['task_id'], generator) not in prepared:
+        raise ValueError('generator not planned in frozen batch')
     profile = prepared[(tasks[0]['task_id'], generator)]['execution_profile']
     cli = default_cli(generator, profile) if cli is None else cli
     for task in tasks:
         claim = run / 'execution' / task['task_id'] / generator / 'launched.json'
         if claim.exists():
             raise ValueError(f"task already launched: {task['task_id']} {generator}; retry requires a new batch")
-    preflight_profile(cli, profile, root)
+    if generator != 'grok':  # Per-task routing gate precedes even Grok CLI preflight.
+        preflight_profile(cli, profile, root)
     for task in tasks:
         check_launch_day(run, request, task, launch_date)
     with (nullcontext(cancelled) if cancelled is not None else cancellation_scope()) as cancelled:
@@ -1948,7 +2027,7 @@ def _run_batch(request_path, root=ROOT, *, generator, cli=None, workers=1, timeo
             entries.append(_strict_json(previous.read_bytes(), 'previous result'))
     target = run / f'results-{generator}.json'
     save(target, manifest(request, request_raw, entries))
-    load_results(target, run / 'request.json', root)
+    load_results(target, run / 'request.json', root, grok_supplement=generator == 'grok')
     return target
 
 
@@ -1961,7 +2040,7 @@ def main(argv=None):
         action.add_argument('--runtime-config', type=Path,
                             help='Explicit nonsecret profiles; existing batches keep their frozen plan')
         if name == 'run':
-            action.add_argument('--generator', required=True, choices=sorted(GENERATORS))
+            action.add_argument('--generator', required=True, choices=sorted(research_runtime.RUNTIME_PRODUCERS))
             action.add_argument('--cli')
             action.add_argument('--workers', type=int, default=1)
             action.add_argument('--timeout-seconds', type=float, default=3600)

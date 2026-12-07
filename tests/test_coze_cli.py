@@ -232,15 +232,12 @@ class TransportTests(unittest.TestCase):
         self.client.collect(rid)
         with self.assertRaises(ValueError):self.client.complete(rid,'answer',verified_identity=True)
 
-    def test_declared_length_mismatch_rejects_truncated_download(self):
-        from unittest.mock import patch, MagicMock
-        source=MagicMock();source.read.return_value=b'short';source.headers={'Content-Length':'100'}
-        source.__enter__.return_value=source
-        opener=MagicMock();opener.open.return_value=source
-        with patch.object(cli.urllib.request,'build_opener',return_value=opener):
-            with self.assertRaisesRegex(ValueError,'truncated'):
-                self.client.download('https://static.coze.site/r',self.root/'truncated')
-        self.assertFalse((self.root/'truncated').exists())
+    def test_retired_live_transports(self):
+        live = cli.Client(self.config)
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            live.call(['history'])
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            live.download('https://static.coze.site/r', self.root/'unused')
 
     def test_binary_digest_survives_repeated_failed_polls(self):
         rid=self.send();self.messages.insert(0,self.reply(files=[dict(file_name='r.pdf',file_url='https://static.coze.site/r')]))

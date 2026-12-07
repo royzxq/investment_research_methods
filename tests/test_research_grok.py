@@ -1,0 +1,474 @@
+"""Grok is a local supplement to a sealed Codex/DSH round."""
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import time
+import unittest
+from unittest.mock import patch
+
+import test_research_shared_evidence as fixtures
+from scripts import research_exchange as exchange, research_paths, research_runner as runner
+from scripts import research_runtime as runtime, research_scheduler as scheduler, research_recovery as recovery
+from scripts import earnings_scorecard, research_acceptance, research_consistency, research_grok_draft
+from scripts import research_control_links, research_grok_review as review
+
+
+class GrokSupplementTests(unittest.TestCase):
+    def setUp(self):
+        fixtures.SharedEvidenceTests.setUp(self)
+        self.task, self.control_task = self.request['tasks']
+        self.task_id = self.task['task_id']
+        pack = self.request_path.parent/self.task['data_pack']['path']
+        pack.write_text(pack.read_text().replace('最新收盘: 25.30', f'最新收盘: 25.30 ({self.day})'))
+        self.task['data_pack']['sha256'] = hashlib.sha256(pack.read_bytes()).hexdigest()
+        # 25.30 crosses only Codex's T1 (24); DSH independently selects 30.
+        self.agreeing_dsh = self.dsh_cli.read_text()
+        self.dsh_cli.write_text(self.agreeing_dsh.replace('接近V50基准时复核','接近V50上沿时复核'))
+        self.request['tasks'] = [self.task]
+        self.request_path.write_bytes(runner.encode(self.request))
+        self.run = self.methods/'output/runs/investment'/self.day/self.request['batch_id']
+        self.execution = self.run/'execution'/self.task_id
+        self.seal = self.methods/'output/research_queue/sealed'/f"{self.request['batch_id']}-{self.task_id}.json"
+        profile = runtime.default_profile('grok')
+        self.config['profiles'].append(profile)
+        self.config['active']['grok'] = profile['profile_id']
+        flags = ('--single', '--permission-mode', '--no-memory', '--no-plan', '--output-format',
+                 '--rules', '--json-schema', '--sandbox')
+        source = fixtures.parallel.FAKE_CLI.replace(
+            "print('  --no-daemon')", "print(" + repr('\n'.join('  ' + f for f in flags)) + ")"
+        ).replace("if generator=='dsh' and b'codex-then-dsh-evidence/v1' in payload",
+                  "if generator=='grok' and b'Grok Build' in payload")
+        self.grok_cli = self.root/'fake-grok'
+        self.grok_cli.write_text(source)
+        self.grok_cli.chmod(0o700)
+        self.clis = dict(codex=str(self.fake), dsh=str(self.dsh_cli), grok=str(self.grok_cli))
+
+    def tick(self):
+        return scheduler.tick(self.exchange, self.methods, execute=True, clis=self.clis,
+                              timeout=15, runtime_config=self.config, max_concurrency=2)
+
+    def read(self, path):
+        return json.loads(path.read_bytes())
+
+    def test_base_seal_arrives_while_grok_runs_then_publishes_separate_validated_pair(self):
+        release = Path(os.environ['MOCK_PARALLEL_RELEASE'])
+        with patch.dict(os.environ, {'MOCK_PARALLEL_HOLD': self.task_id + ':grok'}), ThreadPoolExecutor(1) as pool:
+            future = pool.submit(self.tick)
+            try:
+                deadline = time.monotonic() + 12
+                while not (self.seal.exists() and (self.execution/'grok/launched.json').exists()):
+                    if future.done():
+                        self.fail(f'early scheduler exit: {future.result()}')
+                    self.assertLess(time.monotonic(), deadline)
+                    time.sleep(.05)
+                seal_bytes = self.seal.read_bytes()
+                self.assertFalse((self.execution/'grok/accepted.json').exists())
+            finally:
+                release.touch()
+            result = future.result()
+        self.assertEqual((result['used'], result['failures'], result['supplement_failures']), (1, [], []))
+        self.assertEqual(seal_bytes, self.seal.read_bytes())
+        self.assertEqual([e['generator'] for e in json.loads(seal_bytes)['results']], ['codex', 'dsh'])
+        folder = self.execution/'grok'
+        self.assertEqual(self.read(folder/'runner/evidence-dependency.json'),
+                         self.read(self.execution/'dsh/runner/evidence-dependency.json'))
+        prompt = (folder/'jev-runtime-prompt.txt').read_text()
+        self.assertIn('research_mode=incremental', prompt)
+        self.assertNotIn('-research-codex.md', prompt)
+        receipt = folder/'queue-result.json'
+        local = exchange.load_results(receipt, self.request_path, self.methods, grok_supplement=True)
+        with self.assertRaisesRegex(ValueError, 'schema_version'):
+            exchange.load_results(receipt, self.request_path, self.methods)
+        self.assertEqual(local['results'][0]['status'], 'completed')
+        price_path = self.methods/local['results'][0]['price_map']['path']
+        self.assertEqual(self.read(price_path)['meta']['generator'], 'grok')
+        self.assertEqual(research_paths.company_runs('SH', '600066', self.day, self.methods, generator='grok'), [price_path])
+        latest = self.methods/'output/indexes/investment'/self.task_id/'investment-600066-latest-grok.json'
+        self.assertEqual(latest.read_bytes(), price_path.read_bytes())
+        trace = self.read(self.trace)
+        self.assertLessEqual(trace['maximum'], 2)
+        self.assertEqual(len(trace['events']), 6)
+        self.assertEqual(self.tick()['used'], 1)
+        self.assertEqual(trace, self.read(self.trace))
+
+    def test_frozen_v1_plan_keeps_its_verified_route_after_upgrade(self):
+        self.config['profiles'][-1]['tools'] = {'assembly': 'local-draft/v1', 'routing':review.LEGACY_POLICY}
+        # Simulate upgrading production config after this batch was prepared.
+        runner.prepare_request(self.request_path, self.methods, runtime_config=self.config)
+        self.config['profiles'][-1]['tools']['routing'] = review.POLICY
+        self.clis['grok'] = str(self.root/'missing')
+        self.tick()
+        route = review.verify_trigger(self.run, self.request, self.task_id, self.methods)
+        self.assertEqual((route['policy'], route['reasons']), (review.LEGACY_POLICY, ['t1_cross']))
+
+    def test_frozen_v2_keeps_ten_percent_threshold_after_upgrade(self):
+        self.dsh_cli.write_text(self.agreeing_dsh.replace('接近V50基准时复核', '股价≥28元/股'))
+        self.config['profiles'][-1]['tools'] = {'assembly': research_grok_draft.CONTRACT, 'routing': review.PRICE_POLICY_V2}
+        runner.prepare_request(self.request_path, self.methods, runtime_config=self.config)
+        self.config['profiles'][-1]['tools']['routing'] = review.POLICY
+        self.clis['grok'] = str(self.root/'missing')
+        self.tick()
+        route = review.verify_trigger(self.run, self.request, self.task_id, self.methods)
+        self.assertEqual((route['policy'], route['reasons']), (review.PRICE_POLICY_V2, ['t1_gap_gt_10pct']))
+        self.assertEqual(review.decide(route['opinions'])['status'], 'skipped')
+
+    def test_agreement_skips_cli_and_direct_entry(self):
+        self.config['profiles'][-1]['tools'] = {'assembly': research_grok_draft.CONTRACT, 'routing': review.POLICY}
+        self.dsh_cli.write_text(self.agreeing_dsh.replace('接近V50基准时复核', '股价≥28元/股'))
+        self.clis['grok'] = str(self.root/'missing')
+        result = self.tick()
+        self.assertEqual(result['supplement_failures'], [])
+        route = self.read(self.execution/'grok-review-route.json')
+        self.assertEqual((route['policy'], route['status'], route['reasons']), (review.POLICY, 'skipped', []))
+        self.assertAlmostEqual(route['t1_spread_pct'], 100 * (28 / 24 - 1))
+        self.assertFalse((self.execution/'grok/entry.json').exists())
+        result = runner.run_batch(self.request_path, self.methods, generator='grok', cli=self.clis['grok'])
+        self.assertIn('divergent', self.read(result)['results'][0]['reason'])
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+
+        path = self.execution/'grok-review-route.json'
+        forged = dict(self.read(path), status='triggered', reasons=['p1_gap_gt_15pct'])
+        path.write_bytes(runner.encode(forged))
+        result = runner.run_batch(self.request_path, self.methods, generator='grok', cli=self.clis['grok'])
+        self.assertIn('divergent', self.read(result)['results'][0]['reason'])
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+
+    def test_missing_grok_leaves_dual_seal_and_no_grok_launch(self):
+        self.clis['grok'] = str(self.root/'missing')
+        result = self.tick()
+        self.assertEqual(result['failures'], [])
+        self.assertEqual(result['supplement_failures'][0]['task_id'], self.task_id)
+        self.assertEqual(len(self.read(self.seal)['results']), 2)
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+        self.assertEqual(self.read(self.execution/'grok/entry.json')['status'], 'failed')
+
+    def test_native_quota_exhaustion_keeps_both_seals_and_skips_remaining_grok(self):
+        self.request['tasks'].append(self.control_task)
+        self.request_path.write_bytes(runner.encode(self.request))
+        needle = "mode=os.environ.get('MOCK_MODE','success')"
+        native_error = dict(type='result', subtype='error_during_execution', is_error=True,
+                            errors=[{'code':'insufficient_quota'}])
+        self.assertIn(needle, self.grok_cli.read_text())
+        self.grok_cli.write_text(self.grok_cli.read_text().replace(needle, f'print({json.dumps(native_error)!r}); sys.exit(1)'))
+        result = scheduler.tick(self.exchange, self.methods, execute=True, clis=self.clis,
+                                timeout=15, runtime_config=self.config, max_concurrency=1)
+        self.assertEqual(result['failures'], [])
+        failed, skipped = result['supplement_failures']
+        self.assertEqual((failed['status'], skipped['status']), ('failed', 'skipped_quota_exhausted'))
+        for row in (failed, skipped):
+            self.assertEqual(row['failure_kind'], 'grok_quota_exhausted')
+            seal = self.seal.with_name(self.request['batch_id'] + '-' + row['task_id'] + '.json')
+            self.assertEqual([r['generator'] for r in self.read(seal)['results']], ['codex','dsh'])
+            self.assertFalse((self.run/'execution'/row['task_id']/'grok-review-comparison.json').exists())
+        attempt = self.run/'execution'/failed['task_id']/'grok'
+        self.assertTrue((attempt/'launched.json').is_file())
+        self.assertFalse(self.read(attempt/'process.json')['retryable'])
+        self.assertFalse((attempt/'retry-1').exists())
+        self.assertFalse((self.run/'execution'/skipped['task_id']/'grok/launched.json').exists())
+        receipt = self.read(self.methods/failed['manifest'])['results'][0]
+        self.assertEqual((receipt['status'], receipt['report'], receipt['price_map']), ('failed', None, None))
+        self.assertIn('grok_quota_exhausted', receipt['reason'])
+        self.assertEqual(self.tick()['supplement_failures'], [])
+
+    def test_quota_on_correction_preserves_failed_first_attempt(self):
+        needle = "mode=os.environ.get('MOCK_MODE','success')"
+        first_failure = "mode='missing_evidence_binding'"
+        respond = ("if 'retry-1' in str(Path.cwd()) or any('retry-1' in arg for arg in sys.argv):\n"
+                   " print(json.dumps({'type':'result','is_error':True,'errors':['usage_pool_exhausted']})); sys.exit(1)\n"
+                   + first_failure)
+        self.grok_cli.write_text(self.grok_cli.read_text().replace(needle, respond))
+        result = self.tick()
+        self.assertEqual(result['failures'], [])
+        self.assertEqual(result['supplement_failures'][0]['failure_kind'], 'grok_quota_exhausted')
+        first = self.execution/'grok'
+        self.assertIn('shared evidence SHA256', self.read(first/'entry.json')['reason'])
+        retry = self.read(first/'retry-1/process.json')
+        self.assertEqual((retry['attempt'], retry['failure_kind'], retry['retryable']), (2, 'grok_quota_exhausted', False))
+        self.assertFalse((first/'retry-1/accepted.json').exists())
+        self.assertEqual([r['generator'] for r in self.read(self.seal)['results']], ['codex', 'dsh'])
+
+    def test_quota_classification_uses_provider_errors(self):
+        folder = self.root/'grok-error'
+        folder.mkdir()
+        stream = folder/'events.jsonl'
+        stderr = folder/'stderr.log'
+        for ev, message, code, expected in (
+                ({'type':'result','is_error':True,'errors':[{'error':{'code':'insufficient_credits'}}]}, '', 0, True),
+                ({'type':'error','error':{'message':"You've reached your weekly usage limit"}}, '', 1, True),
+                ({'type':'result','is_error':True,'result':'429 rate limit exceeded; retry after 5s'}, '', 1, False),
+                ({'type':'result','is_error':True,'result':'tokens per minute quota exhausted'}, '', 1, False),
+                ({'type':'system','subtype':'api_error','error':{'type':'usage_pool_exhausted'}}, '', 1, True),
+                ({'type':'result','is_error':True,'result':'You hit your free usage limit.'}, '', 0, True),
+                ({'type':'assistant','error':'free_usage_exhausted'}, '', 1, True),
+                ({'type':'assistant','message':'insufficient_quota'}, '', 1, False),
+                ({'type':'user','content':'account is out of credits'}, '', 1, False),
+                ({}, 'API error: the team has no credits left', 1, True),
+                ({'type':'result','is_error':True}, 'Grok: usage balance exhausted', 0, True),
+                ({'type':'result','is_error':False,'subtype':'success','result':'quota exhausted'}, 'no credits left', 1, False)):
+            with self.subTest(ev=ev, stderr=message):
+                stream.write_text(json.dumps(ev))
+                stderr.write_text(message)
+                self.assertEqual(research_grok_draft.quota_exhausted(folder, code), expected)
+
+    def test_failed_dsh_skips_supplement(self):
+        with patch.dict(os.environ, {'MOCK_PARALLEL_FAIL':self.task_id + ':dsh'}):
+            self.tick()
+        self.assertEqual(self.read(self.execution/'dsh/retry-1/entry.json')['status'], 'failed')
+        self.assertEqual(self.read(self.execution/'grok-review-route.json')['status'], 'incomplete_pair')
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+
+    def test_recovered_dsh_can_trigger_once_after_incomplete_pair(self):
+        with patch.dict(os.environ, {'MOCK_PARALLEL_FAIL':self.task_id + ':dsh'}):
+            self.tick()
+        initial = (self.execution/'grok-review-route.json').read_bytes()
+        base = self.seal.read_bytes()
+        intent = recovery.prepare([self.seal], self.exchange, self.methods, authorization='offline recovery',
+                                  authorized_at=runner.stamp(), max_attempts=1, timeout_seconds=10)
+        recovery.execute(intent, self.exchange, self.methods, cli=self.clis['dsh'])
+        result = self.tick()
+        self.assertEqual(result['supplement_failures'], [])
+        updated = self.read(self.execution/'grok-review-recovered-route.json')
+        self.assertEqual((updated['policy'], updated['reasons']), (review.PRICE_POLICY_V2, ['t1_gap_gt_10pct']))
+        compare = self.read(self.execution/'grok-review-comparison.json')
+        self.assertEqual(compare['seal_sha256'], updated['seal_sha256'])
+        self.assertEqual(compare['formal_seats'], ['codex','dsh'])
+        self.assertEqual(base, self.seal.read_bytes())
+        self.assertEqual(initial, (self.execution/'grok-review-route.json').read_bytes())
+        trace = self.read(self.trace)
+        self.tick()
+        self.assertEqual(trace, self.read(self.trace))
+
+    def test_failed_codex_never_launches_grok(self):
+        with patch.dict(os.environ, {'MOCK_PARALLEL_FAIL':self.task_id + ':codex'}):
+            self.tick()
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+        self.assertEqual(self.read(self.execution/'grok-review-route.json')['status'], 'incomplete_pair')
+
+    def test_frozen_pair_does_not_gain_supplement_after_config_change(self):
+        old = dict(self.config, active={k:v for k,v in self.config['active'].items() if k != 'grok'})
+        runner.prepare_request(self.request_path, self.methods, runtime_config=old)
+        self.tick()
+        self.assertFalse((self.execution/'grok').exists())
+        with self.assertRaisesRegex(ValueError, 'not planned'):
+            runner.run_batch(self.request_path, self.methods, generator='grok', cli=str(self.grok_cli),
+                             runtime_config=self.config)
+        with self.assertRaisesRegex(ValueError, 'unsupported generator'):
+            exchange.validate_generators(['codex','dsh','grok'], exchange.REQUEST_SCHEMA_V2)
+
+    def test_changed_codex_source_blocks_manual_grok_before_claim(self):
+        runner.prepare_request(self.request_path, self.methods, runtime_config=self.config)
+        runner.run_batch(self.request_path, self.methods, generator='codex', cli=self.clis['codex'], timeout=10)
+        source = self.execution/'codex/runner/shared-evidence/sources/original.txt'
+        source.chmod(0o644)
+        source.write_text('changed after Codex acceptance')
+        result = runner.run_batch(self.request_path, self.methods, generator='grok', cli=self.clis['grok'], timeout=10)
+        row = self.read(result)['results'][0]
+        self.assertEqual(row['status'], 'failed')
+        self.assertIn('hash mismatch', row['reason'])
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+
+    def test_invalid_grok_report_retries_with_same_dependency_and_preserves_seats(self):
+        self.grok_cli.write_text(self.grok_cli.read_text().replace(
+            "mode=os.environ.get('MOCK_MODE','success')", "mode='missing_evidence_binding'"))
+        result = self.tick()
+        self.assertEqual(result['failures'], [])
+        self.assertEqual(len(result['supplement_failures']), 1)
+        for attempt in (self.execution/'grok', self.execution/'grok/retry-1'):
+            entry = self.read(attempt/'entry.json')
+            self.assertEqual((entry['status'], entry['price_map']), ('failed', None))
+            self.assertIn('shared evidence SHA256', entry['reason'])
+        first = self.read(self.execution/'grok/process.json')
+        retry = self.read(self.execution/'grok/retry-1/process.json')
+        self.assertEqual(first['shared_evidence_dependency_sha256'], retry['shared_evidence_dependency_sha256'])
+        self.assertEqual({r['generator'] for r in self.read(self.seal)['results']}, {'codex', 'dsh'})
+
+    def test_scope_and_monitoring_diagnostics_cover_each_affected_row(self):
+        constraints = [
+            dict(id='both', action='freeze', scope=['add'], status='blocking', lifecycle='runtime'),
+            dict(id='credit', action='eligibility', scope=['entry'], status='unknown', lifecycle='persistent'),
+        ]
+        monitoring = [
+            dict(id='credit', kind='add_constraint', state='triggered'),
+            dict(id='loss', kind='add_constraint', state='triggered'),
+            dict(id='ratio', kind='thesis_invalidation', state='watching'),
+            dict(id='news', kind='general', state='unknown'),
+        ]
+        issues = research_control_links.draft_errors(constraints, monitoring)
+        self.assertEqual(len(issues), 5)
+        for marker in ('both): global', 'both): active research restrictions', 'credit): monitoring state', 'credit): monitoring kind', 'loss'):
+            self.assertTrue(any(marker in issue for issue in issues), issues)
+        constraints[0]['scope'].append('entry')
+        constraints[0]['lifecycle'] = 'persistent'
+        constraints[1].update(scope=['add'], status='blocking')
+        constraints.append(dict(id='loss', action='eligibility', scope=['add'], status='blocking', lifecycle='persistent'))
+        self.assertEqual(research_control_links.draft_errors(constraints, monitoring), [])
+        monitoring[0]['state'] = 'cleared'
+        constraints[1]['status'] = 'clear'
+        self.assertIn('cleared monitoring requires evidence', research_control_links.draft_errors(constraints, monitoring)[0])
+
+    def test_grok_rejects_unsuccessful_or_nonterminal_receipts(self):
+        folder = self.root
+        args = dict(type='result', subtype='success', is_error=False, structured_output={'status':'completed'})
+        for stream in ([dict(type='system')], [dict(args, is_error=True)], [dict(args, structured_output=None)],
+                       [args, dict(type='assistant')]):
+            (folder/'events.jsonl').write_bytes(b''.join(json.dumps(e).encode()+b'\n' for e in stream))
+            with self.subTest(stream=stream), self.assertRaises(ValueError):
+                runner.provider_receipt(folder, 'grok')
+
+    def test_local_assembly_and_scoped_correction_through_scheduler(self):
+        production = runtime.load_config(Path(__file__).resolve().parents[1]/'config/research_runtime.production.json')
+        profile_id = production['active']['grok']
+        self.config['profiles'][-1] = next(p for p in production['profiles'] if p['profile_id'] == profile_id)
+        self.config['active']['grok'] = profile_id
+        self.grok_cli.write_text(r"""#!/usr/bin/env python3
+import hashlib, json, re, sys
+from pathlib import Path
+if '--help' in sys.argv:
+    for flag in '--single --permission-mode --sandbox --no-memory --no-plan --rules --output-format --session-id --resume'.split():
+        print('  ' + flag)
+    sys.exit()
+path = Path(re.search(r'写入 (.*?)。', sys.argv[sys.argv.index('--rules') + 1])[1])
+retry = '--resume' in sys.argv
+session = sys.argv[sys.argv.index('--resume' if retry else '--session-id') + 1]
+prompt = sys.stdin.read()
+assert Path.cwd().name == 'stock-workspace'
+assert not (Path.cwd()/'execution').exists()
+assert not list(Path.cwd().rglob('*-dsh.*'))
+assert 'research_trigger' not in prompt and 't1_gap_gt_20pct' not in prompt
+assert (Path.cwd()/'evidence/bundle.json').is_file()
+assert 'python3 research_control_links.py' in prompt
+import time
+fixture = Path(__file__).parent/'draft-fixture.json'
+for _ in range(200):
+    if fixture.is_file():
+        break
+    time.sleep(.025)
+draft = json.loads(fixture.read_text())
+excerpt = b'Independent offline primary excerpt'
+Path('new-source.txt').write_bytes(excerpt)
+source = dict(path='new-source.txt', sha256=hashlib.sha256(excerpt).hexdigest(),
+              quote=excerpt.decode(), as_of='2000-01-01')
+draft['r14']['inputs']['exposure']['sources'] = [source]
+if retry:
+    assert '接续同股原会话' in prompt
+    assert all(msg in prompt for msg in ('global restriction must cover entry and add', 'missing_credit', 'missing_loss'))
+    assert (path.parents[2]/'agent/grok-draft.json').is_file()
+else:
+    draft['audit']['constraints'].append(dict(id='scope_test', action='freeze', status='blocking',
+                                             scope=['add'], lifecycle='persistent'))
+    for ident in ('missing_credit','missing_loss'):
+        draft['quote']['monitoring'].append(dict(id=ident, kind='add_constraint', state='triggered'))
+
+path.write_text(json.dumps(draft))
+import subprocess
+checked = subprocess.run([sys.executable, 'research_control_links.py', str(path)], capture_output=True, text=True)
+if retry:
+    assert checked.returncode == 0, checked.stderr
+else:
+    assert checked.returncode and all(ident in checked.stderr for ident in ('scope_test', 'missing_credit', 'missing_loss'))
+print(json.dumps(dict(type='system', subtype='init', session_id=session, model='offline')))
+print(json.dumps(dict(type='result', subtype='success', is_error=False, session_id=session,
+                      result='GROK_DRAFT_READY ' + hashlib.sha256(path.read_bytes()).hexdigest())))
+""")
+        with ThreadPoolExecutor(1) as pool:
+            future = pool.submit(self.tick)
+            accepted_path = self.execution/'codex/accepted.json'
+            deadline = time.monotonic() + 10
+            while not accepted_path.is_file():
+                if future.done():
+                    self.fail(str(future.result()))
+                self.assertLess(time.monotonic(), deadline)
+                time.sleep(.025)
+            # Use the existing synthetic, validated fixture as the offline provider's numeric input.
+            accepted = self.read(self.execution/'codex/accepted.json')['results'][0]
+            doc = self.read(self.methods/accepted['price_map']['path'])
+            report = (self.methods/accepted['report']['path']).read_text()
+            audit = research_consistency.extract_audit(report)
+            card = earnings_scorecard.extract(report)
+            shared = self.execution/'codex/runner/shared-evidence/bundle.json'
+            draft = dict(bundle_sha256=hashlib.sha256(shared.read_bytes()).hexdigest(),
+                         sections=['Offline test evidence'] * 9,
+                         quote={k: doc['price_map'][k] for k in ('mode', 'reason', 'p1', 't1')},
+                         audit={k: v for k, v in audit.items() if k not in ('schema_version', 'release_all_of', 'identity')},
+                         earnings={k: card[k] for k in ('forecasts', 'forecast_gap', 'reviews')},
+                         r14=research_acceptance.extract(report)['r14'])
+            draft['quote'].update(monitoring=doc['monitoring'],
+                                  statuses={k: v['status'] for k, v in doc['research_controls'].items()})
+            fixture = self.root/'draft-fixture.json'
+            fixture.write_text(json.dumps(draft, default=research_grok_draft.stock_price_map.json_number))
+            result = future.result()
+        self.assertEqual(result['supplement_failures'], [])
+        first = self.execution/'grok'
+        retry = first/'retry-1'
+        before, after = self.read(first/'process.json'), self.read(retry/'process.json')
+        for ident in ('scope_test', 'missing_credit', 'missing_loss'):
+            self.assertIn(ident, before['reason'])
+        self.assertFalse(before['grok_context_resumed'])
+        self.assertTrue(after['grok_context_resumed'])
+        self.assertEqual(before['grok_session_id'], after['grok_session_id'])
+        self.assertEqual(before['shared_evidence_dependency_sha256'], after['shared_evidence_dependency_sha256'])
+        self.assertNotEqual(before['grok_draft_sha256'], after['grok_draft_sha256'])
+        self.assertGreaterEqual(after['grok_assembly_seconds'], 0)
+        self.assertEqual(self.read(retry/'accepted.json')['results'][0]['status'], 'completed')
+        self.assertEqual([x['generator'] for x in self.read(self.seal)['results']], ['codex', 'dsh'])
+        comparison = self.read(self.execution/'grok-review-comparison.json')
+        self.assertEqual((comparison['policy'], comparison['reasons']), ('base-divergence/v3', ['t1_gap_gt_20pct']))
+        self.assertEqual(comparison['base_seats'], ['codex', 'dsh'])
+        wrapper = Path(comparison['pricing_seal'])
+        parent, pricing = review.load_pricing(wrapper, self.methods, self.exchange)
+        self.assertEqual(parent, self.seal.resolve())
+        self.assertEqual(pricing['fields'], {'t1': dict(reason='t1_gap_gt_20pct', method='median',
+            quotes=dict(codex=24, dsh=30, grok=24), value=24)})
+        compatibility_path = retry/'runner/framework-compatibility.json'
+        previous_check = compatibility_path.read_bytes()
+        previous_process = (retry/'process.json').read_bytes()
+        held = dict(self.read(compatibility_path), classification='needs_review', needs_review=True)
+        compatibility_path.write_bytes(runner.encode(held))
+        (retry/'process.json').write_bytes(runner.encode(dict(after, framework_compatibility='needs_review', needs_review=True)))
+        route = review.verify_trigger(self.run, self.request, self.task_id, self.methods)
+        self.assertIsNone(review.pricing_record(self.run.resolve(), self.methods.resolve(), route,
+                                                 self.request_path, pricing['manifest']))
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            review.load_pricing(wrapper, self.methods, self.exchange)
+        compatibility_path.write_bytes(previous_check)
+        (retry/'process.json').write_bytes(previous_process)
+        wrapper.write_bytes(runner.encode(dict(pricing, fields={})))
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            review.load_pricing(wrapper, self.methods, self.exchange)
+
+        # A syntactically valid document can still cite another day's market.
+        _, _, _, prepared = runner.verify_prepared(
+            self.run, self.request_path.read_bytes(), self.methods, include_supplement=True)
+        market = dict(trade_date=self.day.replace('-', ''), latest={'close': 1000})
+        wrong_anchor = dict(self.task, data_pack_meta=dict(self.task['data_pack_meta'], market_data=market))
+        frozen = prepared[self.task_id, 'grok']
+        with self.assertRaisesRegex(ValueError, 'frozen market anchor'):
+            research_grok_draft.assemble(retry, self.methods, self.request, wrong_anchor, frozen, shared, draft['bundle_sha256'])
+
+    def test_local_receipt_rejects_missing_draft_mismatched_digest_and_foreign_session(self):
+        folder = self.root/'receipt'
+        folder.mkdir()
+        (folder/'input.json').write_text('{}')
+        session = research_grok_draft.session_id(folder)
+        def events(observed, digest):
+            entries = [dict(type='system', subtype='init', session_id=observed),
+                       dict(type='result', subtype='success', is_error=False, session_id=observed,
+                            result='GROK_DRAFT_READY ' + digest)]
+            (folder/'events.jsonl').write_bytes(b''.join(runner.encode(x).replace(b'\n', b'') + b'\n' for x in entries))
+        def submit():
+            return research_grok_draft.draft_receipt(folder, runner.write_new, runner.encode)
+        events('wrong-session', '0' * 64)
+        with self.assertRaisesRegex(ValueError, 'session mismatch'):
+            submit()
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            research_grok_draft.previous_session(folder)
+        events(session, '0' * 64)
+        with self.assertRaises(FileNotFoundError):
+            submit()
+        (folder/'agent').mkdir()
+        (folder/research_grok_draft.DRAFT).write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'checksum differs'):
+            submit()
+        self.assertFalse((folder/research_grok_draft.SUBMITTED).exists())

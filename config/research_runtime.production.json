@@ -2,6 +2,17 @@
   "schema_version": "research-runtime-config/v1",
   "profiles": [
     {
+      "profile_id": "grok-build-triggered-pricing-v1",
+      "revision": 1,
+      "producer": "grok",
+      "harness": "grok-build-cli",
+      "tools": {"assembly": "local-draft/v1", "routing": "base-divergence/v3", "pricing": "triggered-quotes/v1"},
+      "models": {
+        "main": {"model": null, "effort": null},
+        "subagent": {"model": null}
+      }
+    },
+    {
       "profile_id": "codex-astra-xhigh",
       "revision": 1,
       "producer": "codex",
@@ -164,6 +175,7 @@
     }
   ],
   "active": {
+    "grok": "grok-build-triggered-pricing-v1",
     "codex": "codex-6-2-astra-xhigh-disclosures-v1",
     "claude": "claude-inherited",
     "dsh": "dsh-deepseek-flash-high-tushare-v1"

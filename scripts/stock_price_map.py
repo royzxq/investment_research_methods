@@ -18,6 +18,7 @@ import unicodedata
 SCHEMA = "stock-research/v4"
 LEGACY_SCHEMA = "stock-research/v3"
 SUPPORTED_SCHEMAS = {"stock-research/v2", LEGACY_SCHEMA, SCHEMA}
+REPORT_GENERATORS = ("codex", "claude", "dsh", "grok")
 RANGE_KEYS = {"low", "base", "high"}
 PRICED_MODES = {"buy_candidate", "tracking", "observation"}
 MODES = PRICED_MODES | {"frozen", "rejected", "unavailable"}
@@ -87,7 +88,9 @@ def validate_meta(meta, exported=False, schema=SCHEMA):
     fields(meta, META_KEYS | ({"schema_version"} if exported else set()), "meta",
            optional={"generator"} if exported else {"schema_version", "generator"})
     if "generator" in meta:
-        require(meta["generator"] in ("codex", "claude", "dsh"), "meta.generator: expected codex, claude or dsh")
+        require(meta["generator"] in REPORT_GENERATORS, "meta.generator: expected codex, claude, dsh or grok")
+        if meta["generator"] == "grok":
+            require(meta.get("schema_version", schema) == SCHEMA, "Grok Build reports require stock-research/v4")
     for k in META_KEYS:
         string(meta[k], f"meta.{k}")
     require(re.fullmatch(r"(?:\d{6}\.(?:SH|SZ|BJ)|\d{5}\.HK)", meta["code"]), "meta.code: unsupported code")
@@ -340,7 +343,7 @@ def validate_document(document):
         return
     fields(document, {'meta', 'price_map', 'research_controls', 'monitoring'}, 'document')
     validate_meta(document['meta'], exported=True)
-    require(document['meta'].get('generator') in ('codex', 'claude', 'dsh'), 'v4 requires declared generator')
+    require(document['meta'].get('generator') in REPORT_GENERATORS, 'v4 requires declared generator')
     p = document['price_map']
     fields(p, {'mode', 'reason', 'v50', 'p1', 't1'}, 'price_map')
     validate_mode(p['mode'], p['reason'])
@@ -441,7 +444,7 @@ def main(argv=None):
     build.add_argument("--input", required=True)
     build.add_argument("--output", required=True)
     build.add_argument("--legacy-snapshot", help="Verified frozen batch manifest requiring the v3 writer")
-    build.add_argument("--generator", required=True, choices=["codex", "claude", "dsh"],
+    build.add_argument("--generator", required=True, choices=REPORT_GENERATORS,
                        help="Actual host producing the research, not the source of cited material")
     check = sub.add_parser("check", help="validate v4/v3/v2 quotes and states, not report semantics")
     check.add_argument("file")
