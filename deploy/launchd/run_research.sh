@@ -12,7 +12,7 @@ if [ -f "$HOME/.zshrc" ]; then
   set -u
 fi
 # launchd's default PATH omits Homebrew, which provides Node.js for DSH citation audits.
-export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin"
 cd "$PROJECT_DIR"
 scheduler_args=("$1" scripts/research_scheduler.py run --scheduled --codex-cli "$2" --claude-cli "$3")
 if [[ -n "${4:-}" ]]; then

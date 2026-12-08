@@ -38,9 +38,9 @@
 
 公司研究示例：`investment/companies/2026-10-06/SH-601919/`。同一天不同公司并列，同一公司不同日期分别归档；附件跟随当期公司目录。报告索引按日期倒序列出公司名称、代码及报告/价格地图链接；跨日期复评继续由 `latest-company` 查找。
 
-个股新产物按实际生成端区分：Codex 为 `codex`，Claude Code 为 `claude`，DeepSeek Harness 为 `dsh`。例如同一公司同日分别生成 `investment-601919-2026-10-06-price-map-codex.json` 与 `investment-601919-2026-10-06-price-map-claude.json`，报告对应 `-research-codex.md` / `-research-claude.md`；JSON 的 `meta.generator` 同步标注。同端重复运行追加 `-r2/-r3`（如 `-price-map-codex-r2.json`），不同端互不占用版本号；附件使用本期公司目录内的 `evidence/<生成端>/`。
+个股新产物按实际生成端区分：Codex 为 `codex`，Claude Code 为 `claude`，DeepSeek Harness 为 `dsh`，Grok Build 为 `grok`。例如同一公司同日分别生成 `investment-601919-2026-10-06-price-map-codex.json` 与 `investment-601919-2026-10-06-price-map-claude.json`，报告对应 `-research-codex.md` / `-research-claude.md`；JSON 的 `meta.generator` 同步标注。同端重复运行追加 `-r2/-r3`（如 `-price-map-codex-r2.json`），不同端互不占用版本号；附件使用本期公司目录内的 `evidence/<生成端>/`。
 
-历史无生成端后缀、无 generator 字段的产物继续原样保留，视为“来源未标注”，不自动归类为 Claude。`latest-company --generator codex|claude|dsh` 只查本端，缺少结果不会回退到另一端；省略参数或使用 `--generator unattributed` 只查无来源历史。跨端报告可明确作为研究材料引用，不能冒充本端结果。latest 分别为 `output/indexes/investment/<市场>-<代码>/investment-<代码>-latest-codex.json` 、`-latest-claude.json` 和 `-latest-dsh.json`；旧无后缀缓存只对应未标注来源的历史。
+历史无生成端后缀、无 generator 字段的产物继续原样保留，视为“来源未标注”，不自动归类为 Claude。`latest-company --generator codex|claude|dsh|grok` 只查本端，缺少结果不会回退到另一端；省略参数或使用 `--generator unattributed` 只查无来源历史。跨端报告可明确作为研究材料引用，不能冒充本端结果。latest 分别为 `output/indexes/investment/<市场>-<代码>/investment-<代码>-latest-codex.json`、`-latest-claude.json`、`-latest-dsh.json` 和 `-latest-grok.json`；旧无后缀缓存只对应未标注来源的历史。
 
 基线只放各轨 `baselines/`。普通旧报告留在原日期目录；`archive/` 仅存退出现行流程的类型，如 ETF 旧卡片、monthly-review、task-spec。旧 v1 卡片层级保留，不能据旧状态推定当前账户。历史审计 JSON 包含人工核对、豁免和原哈希，不能作为可重建日志批量删除。
 
@@ -110,15 +110,25 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 成功回执只接受日期优先目录内同生成端、同修订后缀的正式 v4/v3/v2 报告/JSON 配对，验证证券身份、名称、估值日、真实 `meta.generator`、`meta.report_path`、九节可见且非空的报告及时间顺序；HTML 注释和代码块内的标题不计章节。冻结/否决/不可估仍可以是成功研究交付，结构验收不增加执行许可。`-rN` 可作为本轮精确交付读取，不因此提升 latest。失败回执必须有理由且产物为 null；任务/端重复、错批次、错请求哈希或跨端配对均拒绝。
 
+### Grok Build 自动补充报告
+
+使用生产配置新准备 Codex＋DSH 双端请求时，本地执行计划另冻结 Grok Build。DSH 先基于同股 Codex 验收事实包完成独立估值。双端正式封口后，以同一指标的较低报价为分母，P1 价差严格超过 15%、T1 价差严格超过 20%，或同一指标一端有报价而另一端明确无报价，任一条件成立时，Grok 读取同一份事实包进行补证和估值。Grok 报告第 0 节记录事实包哈希、沿用与纠错范围，正文和价格地图以 `-research-grok.md` 和 `-price-map-grok.json` 单独归档。正式配对可用 `latest-company --generator grok` 查询。
+
+生产 Grok 在每次执行目录的 `agent/grok-draft.json` 写入证据、估值、预测与控制判断。运行器核对同一会话返回的草稿指纹，把验收输入保存为 `runner/grok-draft.json`，用共享脚本装配报告与价格地图。需要纠错时，原会话收到本地反馈并向 `retry-1/` 提交修订稿。
+
+双端封口只引用请求中的 Codex、DSH。Grok 回执使用单独的 `stock-research-supplement/v1`，自动任务保存在本批 `execution/<task_id>/grok/[retry-1/]queue-result.json`；队列条目的 `grok_supplement` 记录终态和凭证。用 `research_exchange.py check-results <回执> --request <原请求> --artifact-root . --grok-supplement` 可核对本地补充回执。双端封口先发布，调度在 `grok-review-route.json` 记录判定。完成时 `grok-review-comparison.json` 汇总补证和报价差额，失败单独记录。冻结 `triggered-quotes/v1` 的计划另在原封口旁生成 `*-grok-pricing.json`，将验收回执与逐项报价绑定。写回程序在双端发布后，仅重算已触发并取得有效 Grok 报价的项目，三价取中位数、两价取均值，并保留原研究限制。
+
+新计划 `reviewed-quotes/v2` 在三份研究验收后分别汇总 P1、T1。三份点报价取中位数，区间无基准只披露。遇明确拒报或不可估，按三份报告原文逐字段裁决，保留两份有据报价取均值，只剩一份标单家参考，共同基础存疑则该项暂缓。证据裁决和引用保存在本次 Grok 交付的 `runner/field-review.json`，封口和写回预演保留原始意见与逐项结果。正式 CSV 仍需完整有效两价；暂缓时发布原有价格不可用控制，独立成立的一项保留在逐项记录。框架接续标为 `needs_review` 的 Grok 报告归档供复核，正式价格继续采用双端结果。生产启用条件和 CLI 配置见[部署说明](../deploy/README.md#自动生成-grok-build-补充报告)。
+
 ### 明确授权的失败席位补充
 
 `scripts/research_recovery.py` 只恢复原 `codex/dsh` 配对中明确失败且无交付的 DSH 席位。先 `prepare` 绑定授权、原封口及方法快照的 SHA，创建 exchange/recoveries 下的独立 DSH-only 请求；`execute` 复用原模型、方法、数据包和同端基线及标准共享门禁，每席最多两次。成功研究中的拒绝、冻结或无报价不能据此重跑。原 Codex、全部失败及原封口保持不变，不重置普通调度额度或冷却。
 
-只有验收成功的私有恢复封口才能发布 `research-sealed-recovery/v1`，分别绑定原封口、新 DSH 封口和唯一 intent。正常消费者先消费原封口再合并补充；报价库精确复用旧 Codex 来源，只登记新 DSH；同日目标行或报价来源冲突在 CSV 前 held，不覆盖人工改价。原共识与控制规则、条件 Coze 规则均不变；恢复入口不手工调用写回或激活邮件。协议及失败边界见 [恢复 ADR](../docs/adr/ADR-20261024-research-seat-recovery.md)。
+只有验收成功的私有恢复封口才能发布 `research-sealed-recovery/v1`，分别绑定原封口、新 DSH 封口和唯一 intent。正常消费者先消费原封口再合并补充；报价库精确复用旧 Codex 来源，只登记新 DSH；同日目标行或报价来源冲突在 CSV 前 held，不覆盖人工改价。恢复后的双端报价先发布。已冻结 Grok 逐项定价的批次按同一规则复核分歧项。协议及失败边界见 [恢复 ADR](../docs/adr/ADR-20261024-research-seat-recovery.md)。
 
 ## 个股研究 CLI 执行（2026-10-07）
 
-`scripts/research_runner.py` 在本仓准备并执行已验收请求，复用 stock-research 技能。必须使用请求中已计划的真实生成端；不要只给股票代码就启动研究。
+`scripts/research_runner.py` 在本仓准备并执行已验收请求，复用 stock-research 技能。基础端须由原请求指定，Grok 补充端须由冻结执行计划指定；不要只给股票代码就启动研究。
 
 ```sh
 python3 scripts/research_runner.py prepare --request /absolute/path/to/request.json --runtime-config /absolute/path/to/research_runtime.production.json
@@ -126,7 +136,7 @@ python3 scripts/research_runner.py run --request /absolute/path/to/request.json 
 python3 scripts/research_runner.py run --request /absolute/path/to/request.json --generator codex --workers 1
 ```
 
-默认使用 PATH 中对应 CLI；可用 `--cli /absolute/path/to/cli` 指定安装位置。Codex/CC未显式选模型时继承既有配置，DSH使用显式模型配置与workspace-write/approval never，无需人工确认，不宣称与CC自动审批审查等价。运行需要实际凭据/网络；拒绝权限或模型失败会留失败回执，不跳过适配器的沙箱检查。`--timeout-seconds` 默认3600，超时终止本次进程组。该入口不安装定时任务、不写飞书/CSV、不提交Git，也不更新 INDEX/latest；自动扫描、预算和失败恢复由 `research_scheduler.py` 管理。
+默认使用 PATH 中对应 CLI；可用 `--cli /absolute/path/to/cli` 指定安装位置。Codex/CC未显式选模型时继承既有配置，DSH使用显式模型配置与workspace-write/approval never，无需人工确认，不宣称与CC自动审批审查等价。运行需要实际凭据/网络；拒绝权限或模型失败会留失败回执，不跳过适配器的沙箱检查。`--timeout-seconds` 默认3600，超时终止本次进程组。该入口不安装定时任务、不写飞书/CSV、不提交Git。基础端的索引由原流程管理，Grok 正式配对另刷新本地 latest-grok 缓存；自动扫描、预算和失败恢复由 `research_scheduler.py` 管理。
 
 本仓 Codex 适配器通过会话参数 `-c skills.config=...` 按名称禁用指定的 34 个技能，定时调度与手工 runner 均适用；根目录 `codex.sh` 读取同一份名单。名单维护在 `scripts/research_harness.py`，未列入的项目技能和通用投研技能不加入禁用规则，不写全局配置；Claude/DSH 沿用各自适配器。这是当前 Codex 进程的技能加载设置，不卸载插件、不禁用对应 MCP 工具，也不追改其他已运行会话。配置语义见 [官方技能配置说明](https://developers.openai.com/codex/build-skills)。
 
@@ -150,7 +160,7 @@ Codex 运行要求 CLI 支持顶层 `--no-daemon` 和 `exec --approve-for-me`，
 
 `process.json` 的 PID/状态证明实际进程启动，`events.jsonl`/`stderr.log` 保存执行原文；`cli-receipt.json` 是模型回执，不能代替正式价格JSON。正式产物仍位于日期优先公司目录；同日同端已有文件写配对隔离版本。模型只写本批 staged/<task_id>/<generator>/ 内的同结构暂存文件，JSON meta.report_path和回执使用确切最终相对路径；runner先读全并验证两份暂存字节，再复制成独立inode、以只创建的原子链接发布，拒绝覆盖旧文件。完成回执reason必须null、结论写summary；失败则reason有说明、两个路径null。报告第0节正文须绑定本批ID、包与框架指纹；输入匹配且九节/该批次冻结交付版本/配对验收通过才产生完成回执，不能把连接成功、文件准备或退出码0等同于完整研究交付。
 
-每端生成独立 `results-<generator>.json`，使用与本轮请求绑定的 `stock-research-result/v1|v2` 协议，不相互覆盖；缺席生成端不记失败。任务失败会留原因和 null 产物，同一批次同任务同端拒绝再次启动；修复后显式发布新批次重试，保留旧尝试。跨批同证券同端使用进程锁，执行前再次检查准备时目标未被占用。超时与SIGTERM/SIGINT统一清理进程组（含忽略SIGTERM的同组后代），清理完成后才释放证券锁；SIGKILL、断电或刻意脱离组的守护进程不作恢复保证。部分准备目录没有 request.json 则不可执行，不自动修补或覆盖。
+基础端手工批次分别生成 `results-<generator>.json`，使用与本轮请求绑定的 `stock-research-result/v1|v2` 协议，不相互覆盖；缺席生成端不记失败。任务失败会留原因和 null 产物，同一批次同任务同端拒绝再次启动；修复后显式发布新批次重试，保留旧尝试。跨批同证券同端使用进程锁，执行前再次检查准备时目标未被占用。超时与SIGTERM/SIGINT统一清理进程组（含忽略SIGTERM的同组后代），清理完成后才释放证券锁；SIGKILL、断电或刻意脱离组的守护进程不作恢复保证。部分准备目录没有 request.json 则不可执行，不自动修补或覆盖。
 
 ### 两价正式交付（2026-10-18，已本地采纳）
 
@@ -164,7 +174,7 @@ Codex 运行要求 CLI 支持顶层 `--no-daemon` 和 `exec --approve-for-me`，
 
 ### 自动研报的财报评分
 
-新准备的 `two-price-controls/v11` 批次在 Codex 和 DSH 各自的正式 Markdown 研报中保存财报预测表与 `earnings-scorecard/v1` 数据块。每份选 2–3 项决定估值的预测，写明口径、期间、单位及当时可取得的同口径基准。正式估值不可用且无足够可辩护预测时列明缺口。普通和红利研究沿用各自的估值方法，周度元研究继续按现有条件触发个股复评。
+新准备的 `two-price-controls/v11` 批次在 Codex、DSH 以及计划内 Grok 各自的正式 Markdown 研报中保存财报预测表与 `earnings-scorecard/v1` 数据块。每份选 2–3 项决定估值的预测，写明口径、期间、单位及当时可取得的同口径基准。正式估值不可用且无足够可辩护预测时列明缺口。普通和红利研究沿用各自的估值方法，周度元研究继续按现有条件触发个股复评。
 
 每端单独冻结本证券历次正式报告中已到期且尚待核验的预测。收到 `earnings_disclosure` 任务时，对照发行人正式披露逐项核验。研究者记录实绩、来源、首次公开时间及该项偏差对估值、持有逻辑各自的影响。程序复算预测减实绩、绝对误差、基准绝对误差及相对基准减少的误差，生成并验收研报中的表与数据块。预告、缺披露、不可比或无法核实事前发布时间均写具体原因。未决项可在以后的正式披露继续核验。正式报告的历史版本分别保留；同一次预测已结算后不再作为未决项。评价不同模型时使用相同指标口径和预测时点。
 
@@ -178,6 +188,6 @@ Codex 运行要求 CLI 支持顶层 `--no-daemon` 和 `exec --approve-for-me`，
 
 本地备份位于被忽略的 `output/layout-migration/2026-10-05/`。迁移本身不授权 commit/push/PR。两个周更自动化通过根 AGENTS 和 skill 读取本契约；远端基线需包含完整迁移才能使用新规则，未提交新路径不能冒充已提交证据。
 
-## Coze 条件补充（2026-10-14）
+## 历史 Coze 补充
 
-仅沪深A股同批Claude/Codex P1.base相对较低值的差异严格超过10%时启用。Coze以 `coze` 单独归档原文和`stock-research-coze/v2` JSON（历史v1仍可读），最低要求明确P1/T1；不同报告章节不套本仓九节，缺其他字段不补造。发送后15分钟无可确认归属的回复即终止失败，不重试，不接受迟到结果发布。原两模型封口及回写继续，成功Coze补充封口由原共识与写回入口消费。完整规则、证据、持续heartbeat见 [Coze接入契约](../docs/context/coze-research-automation.md)。
+2026-12-06 起股票流程已移除 Coze 调用。已有 `research-sealed-coze/v1`、`v2` 及其证据可按历史格式读取。[历史契约](../docs/context/coze-research-automation.md)

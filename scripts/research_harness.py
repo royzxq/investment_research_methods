@@ -288,10 +288,71 @@ class ClaudeCodeCLIAdapter(CLIAdapter):
         return event.get('type') == 'system' and event.get('subtype') == 'init'
 
 
+class GrokBuildAdapter(CLIAdapter):
+    harness_id = 'grok-build-cli'
+    producer = 'grok'
+    executable = 'grok'
+    requires_delivery_instruction = True
+
+    def preflight(self, cli, root, profile, codex_check=None):
+        super().preflight(cli, root, profile, codex_check)
+        required = ['--single', '--sandbox', '--permission-mode', '--no-memory', '--no-plan',
+                    '--rules', '--output-format']
+        if profile.get('tools', {}).get('assembly'):
+            required.extend(['--session-id', '--resume'])
+        else:
+            required.append('--json-schema')
+        main = profile['models']['main']
+        if main['model'] is not None:
+            required.append('--model')
+        if main['effort'] is not None:
+            required.append('--reasoning-effort')
+        _check_options(cli, root, ['--help'], required, 'Grok Build')
+
+    def command(self, cli, context, profile):
+        self._validate_context(context, profile)
+        if not context.delivery_instruction:
+            raise ValueError('Grok Build requires a delivery instruction')
+        args = [cli, '--single', '--no-memory', '--no-plan', '--sandbox', 'workspace',
+                '--permission-mode', 'auto', '--output-format', 'streaming-messages-json',
+                '--rules', context.delivery_instruction]
+        if not profile.get('tools', {}).get('assembly'):
+            args.extend(['--json-schema', (context.folder / 'receipt-schema.json').read_text()])
+        main = profile['models']['main']
+        for key, flag in (('model', '--model'), ('effort', '--reasoning-effort')):
+            if main[key] is not None:
+                args.extend((flag, main[key]))
+        return args
+
+    def instruction_from_command(self, args):
+        return args[args.index('--rules') + 1]
+
+    def receipt(self, folder, strict_json, write_new, encode):
+        terminal = None
+        with (folder / 'events.jsonl').open('rb') as stream:
+            for line in stream:
+                event = strict_json(line, 'Grok Build event')
+                if terminal is not None or not isinstance(event, dict):
+                    raise ValueError('invalid Grok Build event stream')
+                if event.get('type') == 'result':
+                    terminal = event
+        if (terminal is None or terminal.get('is_error') is not False
+                or terminal.get('subtype') != 'success'
+                or not isinstance(terminal.get('structured_output'), dict)):
+            raise ValueError('Grok Build returned no successful structured receipt')
+        receipt = terminal['structured_output']
+        write_new(folder / 'cli-receipt.json', encode(receipt))
+        return receipt
+
+    def _model_event(self, event):
+        return (event.get('type') == 'system' and event.get('subtype') == 'init'
+                and event.get('model') != 'unknown')
+
+
 _ADAPTERS = {}
 _ADAPTER_LOCK = threading.RLock()
 _DEFAULT_HARNESSES = MappingProxyType({'codex': 'codex-cli', 'claude': 'claude-code-cli',
-                                     'dsh': 'dsh-cli'})
+                                     'dsh': 'dsh-cli', 'grok': 'grok-build-cli'})
 
 
 def register_adapter(adapter):
@@ -336,6 +397,7 @@ def adapter_metadata():
 
 register_adapter(CodexCLIAdapter())
 register_adapter(ClaudeCodeCLIAdapter())
+register_adapter(GrokBuildAdapter())
 
 def _register_dsh():
     """Load only the fixed trusted module, also permitting direct helper imports."""

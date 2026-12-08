@@ -1,4 +1,4 @@
-"""Versioned, facts-only handoff for sequential Codex -> DSH research.
+"""Versioned, facts-only handoff from Codex to dependent research reports.
 
 File/quote binding is mechanical validation, not a guarantee of factual truth
 or semantic blindness. Both researchers still verify material claims.
@@ -46,6 +46,10 @@ def enabled(snapshot):
 
 
 def frozen_instructions(generator):
+    if generator == 'grok':
+        return ('\n本端为 Grok Build 补充研究。仅从本轮已验收 Codex 共享事实包出发，'
+                '独立回查原文、补证、估值并交付完整报告。不得读取 Codex 或 DSH 的报告、'
+                '摘要、预测或价格地图。第0节披露共享证据范围及本端判断。\n').encode()
     # Immutable v1 bytes. A future instruction change requires a new version.
     return ('\n本批研究顺序codex-then-dsh-evidence/v1：先Codex完成并通过验收，再DSH基于本轮事实证据增量研究。'
             'Codex须交付独立事实包；DSH只复用事实和原始来源，独立补证、判断和估值，'
@@ -194,7 +198,7 @@ def codex_instructions(folder, request, task):
             + json.dumps(sample, ensure_ascii=False) + '\n')
 
 
-def dsh_instructions(bundle_path, descriptor):
+def consumer_instructions(bundle_path, descriptor):
     return (f'\n本轮Codex已完成并通过验收。仅共享事实包：{bundle_path}\n'
             f'事实包SHA256：{descriptor["sha256"]}\n'
             'research_mode=incremental；本轮跨端证据是取证起点，不是本端历史折扣基线。'

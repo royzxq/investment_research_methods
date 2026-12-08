@@ -248,7 +248,17 @@ def build(code, as_of, cache, call, *, include_dividends=True, market_as_of=None
         doc = result['sources'][endpoint]
         return doc['rows'] if doc['status'] == 'ok' else []
     quotes = [r for r in usable('daily_basic') if r.get('ts_code') == code and r.get('trade_date') == market_date]
-    if len(quotes) == 1 and number(quotes[0].get('dv_ttm')) is not None and number(quotes[0]['dv_ttm']) >= 0:
+    if route is not None and route['trailing_yield']['source'] == VERIFIED_ZERO_SOURCE:
+        expected = route['no_cash_evidence']
+        if (len(quotes) != 1 or number(quotes[0].get('close')) != expected['unadjusted_close']
+                or 'dv_ttm' not in quotes[0]
+                or (quotes[0]['dv_ttm'] is not None and number(quotes[0]['dv_ttm']) != 0)
+                or (include_dividends and result['sources']['dividend'].get('rows_sha256') !=
+                    route['sources']['cash_search']['rows_sha256'])):
+            raise ValueError('A-share cash dividend evidence differs from frozen route')
+        result['trailing_yield'] = route['trailing_yield'].copy()
+        result['no_cash_evidence'] = expected.copy()
+    elif len(quotes) == 1 and number(quotes[0].get('dv_ttm')) is not None and number(quotes[0]['dv_ttm']) >= 0:
         result['trailing_yield'] = dict(value=number(quotes[0]['dv_ttm']), unit='percent', currency='CNY',
             as_of=market_day.isoformat(), basis='Tushare dv_ttm; provider historical gross convention; not sustainable ordinary yield',
             source=SOURCES['daily_basic'])
@@ -312,6 +322,7 @@ ROUTE_RULE = 'dividend-spread/v1'
 CN_RULE = 'dividend-spread/cn10y-v2'
 NO_CASH_RULE = 'dividend-spread/no-cash-found-v1'
 MAX_ROUTE_AGE_DAYS = 7
+VERIFIED_ZERO_SOURCE = 'verified gross cash dividends / unadjusted close'
 
 
 def public_bond(effective, cache, call, sources):
@@ -344,7 +355,32 @@ def _previous_year(day):
         return day.replace(year=day.year - 1, day=28)
 
 
+def _a_implemented_before_window(rows, proposal, notice, start):
+    period = proposal.get('end_date')
+    gross = number(proposal.get('cash_div_tax'))
+    if period is None or gross is None or gross <= 0:
+        return False
+    matches = [row for row in rows if row.get('ts_code') == proposal['ts_code']
+               and row.get('div_proc') == '实施' and row.get('end_date') == period
+               and number(row.get('cash_div_tax')) == gross]
+    if len(matches) != 1:
+        return False
+    event = matches[0]
+    try:
+        return (day(period) <= notice <= day(event.get('ann_date'))
+                <= day(event.get('imp_ann_date')) <= day(event.get('ex_date')) <= start)
+    except ValueError:
+        return False
+
+
 def _a_no_cash_found(rows, code, start, end, cutoff):
+    zero_plans = {}
+    for row in rows:
+        period, notice = row.get('end_date'), row.get('ann_date')
+        if (isinstance(period, str) and isinstance(notice, str) and number(row.get('cash_div_tax')) == 0
+                and row.get('div_proc') in ('预案', '股东大会通过', '不分配')):
+            zero_plans[period] = min(notice, zero_plans.get(period, notice))
+    confirmed_zero = False
     for row in rows:
         if row.get('ts_code') != code:
             return False
@@ -358,32 +394,65 @@ def _a_no_cash_found(rows, code, start, end, cutoff):
                     return False
                 continue
             if ex_day is None and row.get('pay_date'):
-                if notice <= day(row['pay_date']) <= start:
+                if row.get('div_proc') == '实施' and notice <= day(row['pay_date']) <= start:
                     continue
                 return False
         except ValueError:
             return False
         raw_amounts = [row.get(key) for key in ('cash_div_tax', 'cash_div')]
         amounts = [number(value) for value in raw_amounts if value is not None]
-        if any(amount is None or amount != 0 for amount in amounts):
+        if any(amount is None or amount < 0 for amount in amounts):
             return False
+        if any(amount > 0 for amount in amounts):
+            if (ex_day is not None or row.get('record_date') or row.get('imp_ann_date')
+                    or row.get('div_proc') not in ('预案', '股东大会通过')
+                    or not _a_implemented_before_window(rows, row, notice, start)):
+                return False
+            continue
+        gross = number(row.get('cash_div_tax'))
         if ex_day is not None:
-            if not amounts:
+            if gross != 0:
                 return False
         elif row.get('div_proc') not in ('预案', '股东大会通过', '停止实施', '不分配'):
             return False
-    return True
+        elif start < notice:
+            period = row.get('end_date')
+            if gross is None and row.get('div_proc') != '停止实施':
+                if not isinstance(period, str) or period not in zero_plans or zero_plans[period] > row['ann_date']:
+                    return False
+            if notice <= end and row.get('div_proc') != '停止实施' and gross == 0:
+                confirmed_zero = True
+    return confirmed_zero
+
+
+def _hk_zero_coverage(coverage, start, end):
+    if (coverage.get('start_exclusive') != start.isoformat() or coverage.get('end_inclusive') != end.isoformat()
+            or type(coverage.get('factor_sessions')) is not int or coverage['factor_sessions'] <= 0
+            or type(coverage.get('factor_changes')) is not int or coverage['factor_changes'] != 0):
+        return False
+    try:
+        anchor = day(coverage.get('anchor_session'))
+        listing = coverage.get('listing_date')
+        return anchor <= start if listing is None else start < anchor <= end and listing == anchor.isoformat()
+    except ValueError:
+        return False
 
 
 def _validate_no_cash_route(route, code, valuation_date):
-    evidence = route.get('no_cash_evidence')
-    sources = route.get('sources')
-    if (route.get('strategy') != 'non_dividend' or not isinstance(evidence, dict)
-            or not isinstance(sources, dict) or type(evidence.get('cash_events')) is not int
-            or evidence['cash_events'] != 0
+    if (route.get('strategy') != 'non_dividend'
             or any(key not in route or route[key] is not None
                    for key in ('trailing_yield', 'government_10y', 'spread_pp'))):
         raise ValueError('invalid no-cash research route')
+    _validate_no_cash_evidence(route, code, valuation_date, legacy=True)
+    return route
+
+
+def _validate_no_cash_evidence(route, code, valuation_date, *, legacy=False):
+    evidence = route.get('no_cash_evidence')
+    sources = route.get('sources')
+    if (not isinstance(evidence, dict) or not isinstance(sources, dict)
+            or type(evidence.get('cash_events')) is not int or evidence['cash_events'] != 0):
+        raise ValueError('invalid no-cash evidence')
     try:
         end = date.fromisoformat(evidence['end_inclusive'])
         cutoff = date.fromisoformat(valuation_date)
@@ -400,7 +469,9 @@ def _validate_no_cash_route(route, code, valuation_date):
         quote_params['evidence_version'] = 2
     required = [('quote_search', 'hk_cash_ttm' if hk else 'daily_basic', quote_params, ('ok',))]
     if not hk:
-        required.append(('cash_search', 'dividend', {'ts_code': code}, ('ok', 'empty')))
+        required.append(('cash_search', 'dividend', {'ts_code': code}, ('ok', 'empty') if legacy else ('ok',)))
+    if not legacy:
+        required.append(('chinabond_10y', 'chinabond_10y', {'trade_date': end.strftime('%Y%m%d')}, ('ok',)))
     for key, endpoint, params, statuses in required:
         source = sources.get(key)
         identity = dict(endpoint=endpoint, params=params, fields=FIELDS[endpoint])
@@ -408,11 +479,15 @@ def _validate_no_cash_route(route, code, valuation_date):
                 or source.get('identity') != identity or source.get('source') != SOURCES[endpoint]
                 or not re.fullmatch(r'[0-9a-f]{64}', str(source.get('rows_sha256', '')))
                 or (source['status'] == 'empty' and source['rows_sha256'] != hashlib.sha256(canonical([])).hexdigest())):
-            raise ValueError('missing successful cash search')
-    if hk and (type(evidence.get('factor_sessions')) is not int or evidence['factor_sessions'] <= 0
-               or type(evidence.get('factor_changes')) is not int or evidence['factor_changes'] != 0):
-        raise ValueError('invalid no-cash factor coverage')
-    return route
+            raise ValueError('missing successful no-cash route source: ' + key)
+    if legacy:
+        if hk and (type(evidence.get('factor_sessions')) is not int or evidence['factor_sessions'] <= 0
+                   or type(evidence.get('factor_changes')) is not int or evidence['factor_changes'] != 0):
+            raise ValueError('invalid no-cash factor coverage')
+    elif ((number(evidence.get('unadjusted_close')) or 0) <= 0
+          or end.isoformat() != route['trailing_yield']['as_of']
+          or (hk and not _hk_zero_coverage(evidence, start, end))):
+        raise ValueError('invalid verified zero-yield coverage')
 
 
 def validate_route(route, code, valuation_date, *, allow_legacy_no_cash=False):
@@ -442,6 +517,11 @@ def validate_route(route, code, valuation_date, *, allow_legacy_no_cash=False):
             or not 0 <= (date.fromisoformat(valuation_date) - date.fromisoformat(stock['as_of'])).days <= MAX_ROUTE_AGE_DAYS
             or route.get('strategy') != ('dividend' if spread > threshold else 'non_dividend')):
         raise ValueError('research_route inconsistent observations or decision')
+    if stock['source'] == VERIFIED_ZERO_SOURCE or 'no_cash_evidence' in route:
+        if (route['rule'] != CN_RULE or stock['source'] != VERIFIED_ZERO_SOURCE
+                or number(stock.get('value')) != 0 or bond['source'] != SOURCES['chinabond_10y']):
+            raise ValueError('invalid verified zero-yield observations')
+        _validate_no_cash_evidence(route, code, valuation_date)
     return route
 
 
@@ -487,30 +567,32 @@ def classify(code, as_of, cache, call, *, threshold_pp=None):
         evidence = None
         if hk:
             coverage = latest[0]['coverage']
-            if (not latest[0]['dividend_events'] and type(coverage.get('factor_changes')) is int
-                    and coverage['factor_changes'] == 0 and type(coverage.get('factor_sessions')) is int
-                    and coverage.get('start_exclusive') == window.isoformat()
-                    and coverage.get('end_inclusive') == day_end.isoformat()):
+            if not latest[0]['dividend_events'] and _hk_zero_coverage(coverage, window, day_end):
                 evidence = coverage
             else:
                 result['gaps'] = ['HK payout or factor evidence does not cover the observed quote window']
         else:
             search = fetch('dividend', {'ts_code': code}, Path(cache) / ('dividend-asof-' + as_of), call)
             result['sources']['cash_search'] = {k: v for k, v in search.items() if k != 'rows'}
-            if search['status'] not in ('ok', 'empty'):
+            if search['status'] != 'ok':
                 result['gaps'] = ['cash dividend search: ' + search['status']]
             elif _a_no_cash_found(search['rows'], code, window, day_end, cutoff):
                 evidence = dict(start_exclusive=window.isoformat(), end_inclusive=day_end.isoformat())
             else:
                 result['gaps'] = ['dividend history contains a payout or unresolved event']
-        if evidence is not None:
-            result['no_cash_evidence'] = {**evidence, 'cash_events': 0}
-            result['gaps'] = ['no cash payout found in the checked window; TTM yield unavailable']
-        return result
-    if len(latest) != 1 or number(latest[0].get('dv_ttm')) is None or number(latest[0]['dv_ttm']) < 0:
+        if evidence is None:
+            return result
+        result['no_cash_evidence'] = {**evidence, 'cash_events': 0,
+                                      'unadjusted_close': number(latest[0]['close'])}
+        result['trailing_yield'] = dict(value=0.0, unit='percent', currency='HKD' if hk else 'CNY',
+                                        as_of=day_end.isoformat(), source=VERIFIED_ZERO_SOURCE)
+        result['government_10y'] = public_bond(effective, cache, call, result['sources'])
+        if not result['government_10y']:
+            result['gaps'].append('missing same-day ChinaBond CNY 10Y')
+    elif len(latest) != 1 or number(latest[0].get('dv_ttm')) is None or number(latest[0]['dv_ttm']) < 0:
         result['gaps'] = ['latest observation lacks unique valid dv_ttm; older yield not substituted']
         return result
-    if hk:
+    elif hk:
         result['trailing_yield'] = dict(value=number(latest[0]['dv_ttm']), unit='percent', currency='HKD',
             as_of=day(effective).isoformat(), source=quotes['source'])
         result['government_10y'] = public_bond(effective, cache, call, result['sources'])

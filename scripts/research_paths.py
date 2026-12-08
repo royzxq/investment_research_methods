@@ -13,19 +13,19 @@ import sys
 import tempfile
 
 try:
-    from .stock_price_map import SUPPORTED_SCHEMAS, validate_document
+    from .stock_price_map import REPORT_GENERATORS, SUPPORTED_SCHEMAS, validate_document
 except ImportError:
-    from stock_price_map import SUPPORTED_SCHEMAS, validate_document
+    from stock_price_map import REPORT_GENERATORS, SUPPORTED_SCHEMAS, validate_document
 
 ROOT = Path(__file__).resolve().parents[1]
 AI_WATCHLIST_DIR = Path("research/investment/tracking/ai-business")
 WEEKLY_KINDS = {"market-research", "change-decision", "adaption-report", "execution-audit"}
-GENERATORS = ("codex", "claude", "dsh", "coze")
+GENERATORS = (*REPORT_GENERATORS, "coze")
 
 
 def generator_suffix(generator):
     if generator is not None and generator not in GENERATORS:
-        raise ValueError("Generator must be codex, claude, dsh or coze; None is unattributed history")
+        raise ValueError("Generator must be codex, claude, dsh, grok or coze; None is unattributed history")
     return f"-{generator}" if generator else ""
 
 
@@ -247,23 +247,27 @@ def company_identities(root=ROOT):
     return sorted(identities)
 
 
+def refresh_company_index(market, code, as_of, root, generator):
+    runs = company_runs(market, code, as_of, root, generator=generator)
+    suffix = generator_suffix(generator)
+    target = root / "output/indexes/investment" / f"{market}-{code}" / f"investment-{code}-latest{suffix}.json"
+    if runs:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, suffix=".partial", delete=False) as sink:
+            sink.write(runs[-1].read_bytes())
+            partial = Path(sink.name)
+        os.replace(partial, target)
+    elif target.is_file():
+        # Never substitute another generator or legacy schema for a missing pair.
+        target.unlink()
+
+
 def rebuild_indexes(as_of, root=ROOT):
     """Optional local copies; no research state is stored only in these indexes."""
     root = Path(root)
     for market, code in company_identities(root):
         for generator in (None, *GENERATORS):
-            runs = company_runs(market, code, as_of, root, generator=generator)
-            suffix = generator_suffix(generator)
-            target = root / "output/indexes/investment" / f"{market}-{code}" / f"investment-{code}-latest{suffix}.json"
-            if runs:
-                target.parent.mkdir(parents=True, exist_ok=True)
-                with tempfile.NamedTemporaryFile(dir=target.parent, suffix=".partial", delete=False) as sink:
-                    sink.write(runs[-1].read_bytes())
-                    partial = Path(sink.name)
-                os.replace(partial, target)
-            elif target.is_file():
-                # Never substitute another generator or legacy schema for a missing pair.
-                target.unlink()
+            refresh_company_index(market, code, as_of, root, generator)
     paths = discover("etf", "drawdown", as_of, root)
     for path in reversed(paths):
         try:

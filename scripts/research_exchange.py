@@ -30,6 +30,7 @@ REQUEST_SCHEMA = "stock-research-request/v1"
 RESULT_SCHEMA = "stock-research-result/v1"
 REQUEST_SCHEMA_V2 = "stock-research-request/v2"
 RESULT_SCHEMA_V2 = "stock-research-result/v2"
+SUPPLEMENT_RESULT_SCHEMA = "stock-research-supplement/v1"
 REQUEST_SCHEMAS = frozenset((REQUEST_SCHEMA, REQUEST_SCHEMA_V2))
 LEGACY_GENERATORS = frozenset(("codex", "claude"))
 GENERATORS = frozenset((*LEGACY_GENERATORS, "dsh"))
@@ -256,14 +257,20 @@ def _validate_pair(entry, task, request, artifact_root):
     _report_sections(report_raw)
 
 
-def load_results(result_path, request_path, artifact_root):
+def load_results(result_path, request_path, artifact_root, *, grok_supplement=False):
     """Return a validated manifest; omitted providers remain absent, never failed."""
     request_path = Path(request_path)
     request_raw = request_path.read_bytes()
     request = _validate_request(_strict_json(request_raw, "request"), request_path.parent)
     result = _strict_json(Path(result_path).read_bytes(), "results")
     fields(result, RESULT_KEYS, "results")
-    require(result["schema_version"] == result_schema(request),
+    expected_schema = result_schema(request)
+    generators = request['generators']
+    if grok_supplement:
+        require(set(generators) == {'codex', 'dsh'}, 'Grok supplement requires a Codex/DSH request')
+        expected_schema = SUPPLEMENT_RESULT_SCHEMA
+        generators = ['grok']
+    require(result["schema_version"] == expected_schema,
             "results.schema_version: inconsistent with request version")
     _batch_id(result["batch_id"])
     require(result["batch_id"] == request["batch_id"], "results.batch_id: inconsistent with request")
@@ -280,7 +287,7 @@ def load_results(result_path, request_path, artifact_root):
         fields(entry, ENTRY_KEYS, label)
         string(entry["task_id"], f"{label}.task_id")
         require(entry["task_id"] in tasks, f"{label}.task_id: not in request")
-        require(isinstance(entry["generator"], str) and entry["generator"] in request["generators"],
+        require(isinstance(entry["generator"], str) and entry["generator"] in generators,
                 f"{label}.generator: not planned in request")
         identity = (entry["task_id"], entry["generator"])
         require(identity not in seen, f"{label}: duplicate task/generator")
@@ -307,13 +314,15 @@ def main(argv=None):
     result_parser.add_argument("path")
     result_parser.add_argument("--request", required=True)
     result_parser.add_argument("--artifact-root", required=True)
+    result_parser.add_argument("--grok-supplement", action="store_true",
+                               help="Check a local Grok supplemental receipt against its Codex/DSH request")
     args = parser.parse_args(argv)
     try:
         if args.command == "check-request":
             manifest = load_request(args.path)
             summary = {"batch_id": manifest["batch_id"], "tasks": len(manifest["tasks"]), "generators": len(manifest["generators"])}
         else:
-            manifest = load_results(args.path, args.request, args.artifact_root)
+            manifest = load_results(args.path, args.request, args.artifact_root, grok_supplement=args.grok_supplement)
             summary = {"batch_id": manifest["batch_id"], "results": len(manifest["results"]),
                        "completed": sum(entry["status"] == "completed" for entry in manifest["results"]),
                        "failed": sum(entry["status"] == "failed" for entry in manifest["results"])}

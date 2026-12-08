@@ -15,9 +15,11 @@ from pathlib import Path
 import re
 
 try:
-    from .stock_price_map import fields, json_number, load_json, number, require, string, validate_document
+    from . import research_control_links
+    from .stock_price_map import REPORT_GENERATORS, fields, json_number, load_json, number, require, string, validate_document
 except ImportError:
-    from stock_price_map import fields, json_number, load_json, number, require, string, validate_document
+    import research_control_links
+    from stock_price_map import REPORT_GENERATORS, fields, json_number, load_json, number, require, string, validate_document
 
 SCHEMA = 'stock-research-audit/v7'
 AVAILABILITY_SCHEMA = 'stock-research-audit/v6'
@@ -267,7 +269,7 @@ def validate_valuation_review(audit, document):
 
 def validate_audit(audit, document, *, root=None):
     validate_document(document)
-    require(document['meta'].get('generator') in ('codex', 'claude', 'dsh'), 'research audit requires declared generator')
+    require(document['meta'].get('generator') in REPORT_GENERATORS, 'research audit requires declared generator')
     fields(audit, {'schema_version', 'identity', 'valuation', 'discounts', 'risks',
                    'constraints', 'release_all_of', 'baseline', 'p1_basis'}
            | ({'valuation_review'} if audit.get('schema_version') in VALUATION_SCHEMAS else set()), 'research audit')
@@ -539,16 +541,9 @@ def validate_scoped_controls(audit, document, *, root=None):
         require(not active or rule.get('lifecycle', 'persistent') == 'persistent',
                 'only persistent research restrictions enter unresolved controls')
         text_list(rule['release_conditions'], 'release_conditions', empty=not active)
-        if action in {'freeze', 'reject', 'unavailable'}:
-            require({'entry', 'add'} <= set(targets), 'global restriction must cover entry and add')
-        if action in {'review_holding', 'invalidated', 'exit_required'}:
-            require('holding' in targets, 'holding action must include holding scope')
-        if action in {'invalidated', 'exit_required'} and status == 'blocking':
-            require(scopes <= set(targets), 'confirmed invalidation/exit must block entry and add')
-        if action == 'review_holding':
-            require(set(targets) == {'holding'}, 'holding review does not silently restrict exposure')
-        if action == 'eligibility':
-            require(set(targets) <= {'entry', 'add'}, 'eligibility restriction has exposure scope')
+        issues = research_control_links.scope_errors(rule)
+        if issues:
+            raise ValueError(ident + ': ' + ' | '.join(issues))
         if active:
             for scope in targets:
                 unresolved[scope].append(ident)
@@ -626,18 +621,9 @@ def validate_scoped_controls(audit, document, *, root=None):
     require(controls['holding']['status'] in allowed, 'holding summary differs from audit')
     require(set(controls['holding']['refs']) == set(unresolved['holding']), 'holding refs differ from audit')
     for item in document['monitoring']:
-        if item['kind'] == 'general':
-            continue
-        if item['state'] == 'watching' and item['id'] not in rules:
-            continue
-        require(item['id'] in rules, 'control monitoring requires audit ID: ' + item['id'])
-        rule = rules[item['id']]
-        allowed_states = {'triggered': {'blocking'}, 'unknown': {'unknown'}, 'cleared': {'clear', 'not_applicable'}, 'watching': {'clear', 'not_applicable'}}
-        require(rule['status'] in allowed_states[item['state']], 'monitoring state differs from audit')
-        if item['state'] == 'cleared':
-            require(bool((rule.get('clearance') or {}).get('evidence')), 'cleared monitoring requires evidence')
-        target = {'entry_constraint': 'entry', 'add_constraint': 'add', 'thesis_invalidation': 'holding', 'exit_condition': 'holding'}[item['kind']]
-        require(target in rule['scope'], 'monitoring kind differs from audit scope')
+        issues = research_control_links.monitoring_errors(item, rules)
+        if issues:
+            raise ValueError(item['id'] + ': ' + ' | '.join(issues))
     return {scope: sorted(ids) for scope, ids in unresolved.items()}
 
 

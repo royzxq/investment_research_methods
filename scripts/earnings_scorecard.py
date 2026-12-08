@@ -18,7 +18,7 @@ except ImportError:
     from stock_ai_watchlist import cutoff
 
 SCHEMA = 'earnings-scorecard/v1'
-PRODUCERS = ('codex', 'dsh')
+PRODUCERS = ('codex', 'dsh', 'grok')
 START = '<!-- earnings-scorecard:start -->'
 END = '<!-- earnings-scorecard:end -->'
 BLOCK = re.compile(re.escape(START) + r'\s*```json\s*\n(.*?)\n```\s*' + re.escape(END), re.S)
@@ -73,7 +73,8 @@ def completion(root, report_path, report_hash, card):
                 return _timestamp(entry['completed_at'], 'forecast completion').isoformat()
         elif (attempt/'accepted.json').is_file() and (run/'request.json').is_file():
             try:
-                accepted = load_results(attempt/'accepted.json', run/'request.json', root)
+                accepted = load_results(attempt/'accepted.json', run/'request.json', root,
+                                        grok_supplement=card['generator'] == 'grok')
             except FileNotFoundError:
                 continue
             for entry in accepted['results']:

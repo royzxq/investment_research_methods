@@ -1,11 +1,6 @@
-"""Methods-owned conditional Coze CLI adapter, with historical email replay.
-
-Scan current sealed pairs; attach only verified research as an immutable
-supplement. A pending/held Coze opinion never changes the original pair seal.
-"""
+"""Read and validate archived Coze stock supplements. The stock research command line is retired."""
 from __future__ import annotations
 
-import argparse
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -20,13 +15,15 @@ import tempfile
 
 try:
     from .research_exchange import (_artifact, _contained_path, _strict_json, _timestamp,
-                                    _report_sections, load_request, load_results, business_seat, seal_schema)
+                                    business_seat)
+    from .research_base_seal import load_base
     from .research_paths import company_path
     from .stock_price_map import (fields, require, number, p1_quotes,
                                   validate_monitoring, validate_p2, string, iso_date)
 except ImportError:
     from research_exchange import (_artifact, _contained_path, _strict_json, _timestamp,
-                                   _report_sections, load_request, load_results, business_seat, seal_schema)
+                                   business_seat)
+    from research_base_seal import load_base
     from research_paths import company_path
     from stock_price_map import (fields, require, number, p1_quotes,
                                  validate_monitoring, validate_p2, string, iso_date)
@@ -113,70 +110,6 @@ def divergent(a, b):
         return False
     low, high = sorted(Decimal(str(v)) for v in (a, b))
     return high > low * Decimal('1.10')
-
-
-def load_base(path, methods, exchange):
-    methods, exchange = Path(methods).resolve(), Path(exchange).resolve()
-    path = Path(path).resolve(strict=True)
-    require(path.is_relative_to(methods/'output/research_queue/sealed'), 'base seal outside research queue')
-    seal = read(path)
-    if seal.get('schema_version') == 'research-sealed-recovery/v1':
-        # Only the recovery validator may authorize the private single-seat
-        # seal. Each report remains bound to its own request and batch.
-        try:
-            from .research_recovery import load_supplement as load_recovery
-        except ImportError:
-            from research_recovery import load_supplement as load_recovery
-        base_path, recovery_path, verified = load_recovery(path, methods, exchange)
-        base = _load_original_base(base_path, methods, exchange)
-        recovered = _load_original_base(recovery_path, methods, exchange)
-        generators = verified['recovered_generators']
-        require(set(generators) <= set(recovered['documents']), 'recovery opinions incomplete')
-        require(not set(base['documents']) & set(generators), 'recovery replaced a completed opinion')
-        return dict(base, seal=verified, path=path, base_sha256=sha(path.read_bytes()),
-                    round_path=base_path, documents=dict(base['documents'], **{
-                        g:recovered['documents'][g] for g in generators}),
-                    entries=dict(base['entries'], **{g:recovered['entries'][g] for g in generators}))
-    return _load_original_base(path, methods, exchange)
-
-
-def _load_original_base(path, methods, exchange):
-    """Read an original-format seal after the caller verifies its location."""
-    seal = read(path)
-    fields(seal, BASE_KEYS, 'base seal')
-    require(seal['schema_version'] in {'research-sealed/v1', 'research-sealed/v2'}, 'expected original two-model seal')
-    request_path = Path(seal['request']).resolve(strict=True)
-    require(request_path.is_relative_to(exchange), 'request outside exchange')
-    require(sha(request_path.read_bytes()) == seal['request_sha256'], 'request hash mismatch')
-    request = load_request(request_path)
-    require(seal['schema_version'] == seal_schema(request), 'base seal/request version mismatch')
-    require(request['batch_id'] == seal['batch_id'], 'batch mismatch')
-    task = next((t for t in request['tasks'] if t['task_id'] == seal['task_id']), None)
-    require(task is not None, 'task not in request')
-    require(task['data_pack_meta'].get('research_trigger', {}).get('event_key') == seal['event_key'],
-            'trigger mismatch')
-    require(sorted(item['generator'] for item in seal['results']) == sorted(request['generators']),
-            'provider set mismatch')
-    documents, provider_entries = {}, {}
-    for item in seal['results']:
-        fields(item, {'generator', 'manifest', 'manifest_sha256', 'actual_model'}, 'provider')
-        manifest = _contained_path(methods, item['manifest'], 'manifest')
-        require(sha(manifest.read_bytes()) == item['manifest_sha256'], 'manifest hash mismatch')
-        entries = [e for e in load_results(manifest, request_path, methods)['results']
-                   if e['task_id'] == task['task_id'] and e['generator'] == item['generator']]
-        require(len(entries) == 1, 'provider entry missing or duplicated')
-        entry = entries[0]
-        provider_entries[item['generator']] = entry
-        if entry['status'] == 'completed':
-            _, report = _artifact(entry['report'], methods, 'report')
-            zero = _report_sections(report)[0]
-            require(request['batch_id'] in zero and task['data_pack']['sha256'] in zero,
-                    'report input binding missing')
-            _, price = _artifact(entry['price_map'], methods, 'price map')
-            documents[item['generator']] = _strict_json(price, 'price map')
-    return dict(seal=seal, request=request, task=task, documents=documents, path=path,
-                entries=provider_entries, base_sha256=sha(path.read_bytes()), request_path=request_path,
-                round_path=path)
 
 
 def pair_generators(documents):
@@ -804,76 +737,5 @@ def load_supplement(path, methods, exchange):
     return base_path, doc, third
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--methods', type=Path, default=ROOT)
-    parser.add_argument('--exchange', type=Path, default=ROOT.parent/'ai_investment/investment_rawdata/data_packs/research_exchange')
-    parser.add_argument('--cli-config', type=Path)
-    sub = parser.add_subparsers(dest='command', required=True)
-    p = sub.add_parser('scan')
-    p.add_argument('--not-before', required=True)
-    p = sub.add_parser('expire'); p.add_argument('--mail-root', type=Path, default=DEFAULT_MAIL_ROOT)
-    p = sub.add_parser('bind'); p.add_argument('--intent', required=True); p.add_argument('--request-id', required=True)
-    p = sub.add_parser('hold'); p.add_argument('--intent', required=True); p.add_argument('--reason', required=True)
-    p = sub.add_parser('publish'); p.add_argument('--intent', required=True); p.add_argument('--extraction', required=True)
-    for command in ('prepare','submit','collect','review','extract-attachment','fail'):
-        p = sub.add_parser(command); p.add_argument('--intent', required=True)
-        if command == 'prepare': p.add_argument('--public-input-reviewed', action='store_true')
-        if command == 'submit': p.add_argument('--allow-submit', action='store_true')
-        if command == 'fail': p.add_argument('--reason', required=True)
-        if command in {'review','extract-attachment'}: p.add_argument('--reply-id', required=True)
-        if command == 'review':
-            p.add_argument('--extraction', required=True); p.add_argument('--verified-result', action='store_true')
-        if command == 'extract-attachment':
-            p.add_argument('--key', required=True); p.add_argument('--text-file', required=True)
-            p.add_argument('--raw-sha256', required=True); p.add_argument('--verified-fulltext', action='store_true')
-    args = parser.parse_args()
-    if args.command == 'scan':
-        cfg = cli_module().load_config(args.cli_config, methods=args.methods)
-        result = scan(args.methods, args.exchange, DEFAULT_MAIL_ROOT, args.not_before, cli_config=cfg)
-    elif args.command in {'prepare','submit','collect','review','extract-attachment','fail'}:
-        intent = read(args.intent)
-        client = cli_client(intent, args.cli_config, methods=args.methods)
-        if args.command == 'prepare':
-            with current_cli_intent(args.intent, args.methods, args.exchange, client.config) as intent:
-                result = client.prepare(intent, public_input_reviewed=args.public_input_reviewed)
-            bind(args.intent, result['request_id'])
-        elif args.command == 'submit':
-            result = client.submit(intent['request_id'], allow_submit=args.allow_submit,
-                claim_guard=lambda: current_cli_intent(args.intent, args.methods, args.exchange, client.config))
-        elif args.command == 'collect':
-            result = client.get(intent['request_id'])
-            if not failed_request(result): result = client.collect(intent['request_id'])
-            if failed_request(result):
-                with locked(Path(args.intent).parent.parent):
-                    intent.update(status='failed', retry_allowed=False, reason=result.get('reason'))
-                    atomic(Path(args.intent), intent)
-        elif args.command == 'fail':
-            result = client.fail(intent['request_id'], args.reason)
-            with locked(Path(args.intent).parent.parent):
-                intent.update(status='failed', retry_allowed=False, reason=result['reason'])
-                atomic(Path(args.intent), intent)
-        elif args.command == 'extract-attachment':
-            client.record_extraction(intent['request_id'], args.reply_id, args.key,
-                args.text_file, args.raw_sha256, verified_fulltext=args.verified_fulltext)
-            result = dict(status='extraction_recorded')
-        else:
-            extracted = read(args.extraction)
-            def validate(text):
-                validate_extraction(extracted, text)
-                if extracted['monitoring']: validate_monitoring(extracted['monitoring'], intent['valuation_date'])
-            result = client.complete(intent['request_id'], args.reply_id,
-                verified_identity=args.verified_result, validator=validate)
-    elif args.command == 'expire':
-        result = expire(args.methods, args.mail_root)
-    elif args.command == 'bind':
-        result = bind(args.intent, args.request_id)
-    elif args.command == 'hold':
-        result = hold(args.intent, args.reason)
-    else:
-        result = publish(args.intent, args.extraction, args.methods, args.exchange)
-    print(json.dumps(result, ensure_ascii=False, allow_nan=False))
-
-
 if __name__ == '__main__':
-    main()
+    raise SystemExit('Coze stock research retired; historical supplements are read through load_supplement.')

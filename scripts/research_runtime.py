@@ -25,8 +25,10 @@ except ImportError:
     from research_harness import default_harness, get_adapter
 
 
+RUNTIME_PRODUCERS = GENERATORS | {'grok'}
 CONFIG_SCHEMA = 'research-runtime-config/v1'
 PLAN_SCHEMA = 'research-execution-plan/v1'
+SUPPLEMENT_PLAN_SCHEMA = 'research-execution-plan/v2'
 PLAN_FILENAME = 'execution-plan.json'
 PROFILE_KEYS = {'profile_id', 'revision', 'producer', 'harness', 'models'}
 CONFIG_KEYS = {'schema_version', 'profiles', 'active'}
@@ -83,7 +85,7 @@ def _fields(value: Any, expected: set[str], label: str) -> None:
 
 
 def _producer(value: Any, label: str) -> None:
-    _require(isinstance(value, str) and value in GENERATORS,
+    _require(isinstance(value, str) and value in RUNTIME_PRODUCERS,
              label + ': unsupported production identity')
 
 
@@ -106,6 +108,16 @@ def _validate_profile(value: Any) -> Profile:
     if optional and value.get('producer') == 'codex' and value.get('harness') == 'codex-cli':
         _require(value['tools'] == {'stock_disclosures': 'stock-analysis-v1'},
                  'profile.tools: unsupported Codex disclosure workflow')
+    elif optional and value.get('producer') == 'grok' and value.get('harness') == 'grok-build-cli':
+        _require(value['tools'] in ({'assembly': 'local-draft/v1'},
+                                    {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v1'},
+                                    {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v2'},
+                                    {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3'},
+                                    {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3',
+                                     'pricing': 'triggered-quotes/v1'},
+                                    {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3',
+                                     'pricing': 'reviewed-quotes/v2'}),
+                 'profile.tools: unsupported Grok assembly contract')
     elif optional:
         _require(value.get('harness') == 'dsh-cli' and value.get('producer') == 'dsh',
                  'profile.tools: unsupported producer or harness')
@@ -234,7 +246,11 @@ def build_plan(request: dict, request_raw: bytes,
     for producer in generators:
         _require(producer in current['active'], 'execution plan: requested producer has no active profile')
         selected[producer] = deepcopy(by_id[current['active'][producer]])
-    return validate_plan(dict(schema_version=PLAN_SCHEMA, batch_id=batch_id,
+    schema = PLAN_SCHEMA
+    if set(generators) == {'codex', 'dsh'} and 'grok' in current['active']:
+        selected['grok'] = deepcopy(by_id[current['active']['grok']])
+        schema = SUPPLEMENT_PLAN_SCHEMA
+    return validate_plan(dict(schema_version=schema, batch_id=batch_id,
                               request_sha256=request_hash, profiles=selected), request, request_raw)
 
 
@@ -242,7 +258,12 @@ def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan
     """Verify a frozen plan without consulting today's runtime configuration."""
     batch_id, generators, request_hash = _request_binding(request, request_raw)
     _fields(plan, PLAN_KEYS, 'execution plan')
-    _require(plan['schema_version'] == PLAN_SCHEMA, 'execution plan: unsupported schema')
+    schema = plan['schema_version']
+    if schema == SUPPLEMENT_PLAN_SCHEMA:
+        _require(set(generators) == {'codex', 'dsh'}, 'supplement requires the Codex/DSH pair')
+        generators = [*generators, 'grok']
+    else:
+        _require(schema == PLAN_SCHEMA, 'execution plan: unsupported schema')
     _require(plan['batch_id'] == batch_id, 'execution plan: request batch identifier mismatch')
     _require(isinstance(plan['request_sha256'], str)
              and _SHA256.fullmatch(plan['request_sha256']) is not None
@@ -257,7 +278,7 @@ def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan
         profiles[producer] = profile
     _require(len({profile['profile_id'] for profile in profiles.values()}) == len(profiles),
              'execution plan.profiles: duplicate profile identifier')
-    return dict(schema_version=PLAN_SCHEMA, batch_id=batch_id,
+    return dict(schema_version=schema, batch_id=batch_id,
                 request_sha256=request_hash, profiles=profiles)
 
 
@@ -321,6 +342,7 @@ def profile_for_plan(plan: dict | None, producer: str) -> Profile:
     """Use a frozen profile, or inherited defaults for a legacy batch only."""
     _producer(producer, 'execution profile.producer')
     if plan is None:
+        _require(producer != 'grok', 'Grok supplement requires a frozen execution plan')
         return default_profile(producer)
     _require(type(plan) is dict and type(plan.get('profiles')) is dict
              and producer in plan['profiles'], 'execution profile: missing frozen producer profile')
