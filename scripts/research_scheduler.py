@@ -680,6 +680,10 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
             receipt.update(failure_kind=process['failure_kind'], reason=result['reason'])
             if grok_quota is not None:
                 grok_quota.set()
+        if generator == 'grok' and result['status'] == 'completed':
+            receipt['comparison'] = research_grok_review.comparison(
+                run, task['task_id'], methods, receipt, Path(entry['request']),
+                reviewer=((clis or {}).get('codex') or 'codex', min(timeout, 300), cancelled))
         return result['status'], receipt
 
 
@@ -743,9 +747,6 @@ def review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                 status, receipt = run_provider_entry(entry, 'grok', request, raw, run, methods, clis,
                                                      timeout, cancelled, event_log, run_id, grok_quota=grok_quota)
                 supplement = dict(status=status, **receipt)
-                if status == 'completed':
-                    supplement['comparison'] = research_grok_review.comparison(
-                        run, task_id, methods, receipt, Path(entry['request']))
         except (ValueError, OSError) as exc:
             supplement = dict(status='failed', reason=str(exc))
         entry['grok_supplement'] = supplement
@@ -968,12 +969,6 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                             if results['grok'] is not None:
                                 status, receipt = results['grok']
                                 entry['grok_supplement'] = dict(status=status, **receipt)
-                                if status == 'completed':
-                                    try:
-                                        entry['grok_supplement']['comparison'] = research_grok_review.comparison(
-                                            run, task_id, methods, receipt, Path(entry['request']))
-                                    except (ValueError, OSError) as exc:
-                                        entry['grok_supplement'].update(status='failed', reason=str(exc))
                             if entry['grok_supplement']['status'] in ('failed', 'skipped_quota_exhausted'):
                                 supplement_failures.append(dict(task_id=task_id, **entry['grok_supplement']))
                         try:

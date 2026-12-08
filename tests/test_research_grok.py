@@ -419,8 +419,25 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         wrapper = Path(comparison['pricing_seal'])
         parent, pricing = review.load_pricing(wrapper, self.methods, self.exchange)
         self.assertEqual(parent, self.seal.resolve())
-        self.assertEqual(pricing['fields'], {'t1': dict(reason='t1_gap_gt_20pct', method='median',
-            quotes=dict(codex=24, dsh=30, grok=24), value=24)})
+        self.assertEqual(pricing['pricing'], 'reviewed-quotes/v2')
+        self.assertEqual(set(pricing['fields']), {'p1', 't1'})
+        for update in pricing['fields'].values():
+            self.assertEqual(update['method'], 'median')
+            self.assertEqual(update['value'], sorted(update['quotes'].values())[1])
+        self.assertEqual(pricing['fields']['t1']['value'], 24)
+        # A directed historical replay binds both the old, published prices
+        # and the underlying three reports; it lives outside the watched queue.
+        overlay = review.replay_record(parent, self.methods, self.exchange)
+        directory = self.methods/'output/price-map-replay'
+        directory.mkdir()
+        overlay_path = directory/(parent.stem + '-reviewed-replay.json')
+        review.record(overlay_path, overlay)
+        self.assertEqual(review.load_replay(overlay_path, self.methods, self.exchange)[0], wrapper)
+        overlay['fields']['t1']['value'] += 1
+        overlay_path.write_bytes(runner.encode(overlay))
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            review.load_replay(overlay_path, self.methods, self.exchange)
+
         compatibility_path = retry/'runner/framework-compatibility.json'
         previous_check = compatibility_path.read_bytes()
         previous_process = (retry/'process.json').read_bytes()

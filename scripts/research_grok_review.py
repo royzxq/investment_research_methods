@@ -10,10 +10,12 @@ from pathlib import Path
 import re
 
 try:
+    from . import research_quote_review
     from . import research_base_seal as seals
     from .research_exchange import _artifact, _contained_path, _strict_json, _report_sections, load_results
     from .stock_price_map import validate_t1_delivery
 except ImportError:
+    import research_quote_review
     import research_base_seal as seals
     from research_exchange import _artifact, _contained_path, _strict_json, _report_sections, load_results
     from stock_price_map import validate_t1_delivery
@@ -301,7 +303,44 @@ def field_prices(route, supplement):
     return updates
 
 
-def pricing_record(run, methods, route, request_path, descriptor):
+def reviewed_prices(route, entry, supplement, parent, methods, request_path, folder, reviewer, model_options=None):
+    sides = dict(route['opinions'], grok=supplement)
+    fields = {f: research_quote_review.observations(sides, f) for f in ('p1', 't1')}
+    disputed = {f: rows for f, rows in fields.items() if research_quote_review.needs_review(rows)}
+    if not disputed:
+        return research_quote_review.aggregate(fields, {})
+    if seals.read(parent)['schema_version'] == 'research-sealed-recovery/v1':
+        base = seals.load_base(parent, methods, request_path.parents[2])
+    else:
+        base = seals.load_original_base(parent, methods, request_path.parent)
+    entries = dict(base['entries'], grok=entry)
+    reports = {}
+    for seat, item in entries.items():
+        _, raw = _artifact(item['report'], methods, seat + ' review source')
+        reports[seat] = '\n'.join(_report_sections(raw).values())
+    binding = dict(base=route['seal_sha256'], reports={s: item['report']['sha256'] for s, item in entries.items()},
+                   reviewer=dict(generator='codex', main=model_options), fields=disputed)
+    path = folder / 'runner' / 'field-review.json'
+    if reviewer and not path.exists():
+        reviews = research_quote_review.adjudicate(disputed, reports, *reviewer, model_options=model_options)
+        record(path, dict(binding=binding, reviews=reviews))
+    if path.is_symlink():
+        raise ValueError('invalid field review path')
+    result = seals.read(path)
+    if result.get('binding') != binding:
+        raise ValueError('field review input mismatch')
+    reviews = result.get('reviews')
+    if not isinstance(reviews, dict) or reviews.keys() != disputed.keys():
+        raise ValueError('field review coverage mismatch')
+    for field, decision in reviews.items():
+        if (isinstance(decision, dict) and set(decision) == {'supported', 'error'}
+                and decision['supported'] == [] and isinstance(decision['error'], str) and decision['error']):
+            continue
+        research_quote_review.validate_review({field: decision}, {field: disputed[field]}, reports)
+    return research_quote_review.aggregate(fields, reviews)
+
+
+def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False):
     """Build the same publication proof on dispatch and consumption."""
     if __package__:
         from .research_runner import execution_profile, snapshot_hashes
@@ -311,7 +350,11 @@ def pricing_record(run, methods, route, request_path, descriptor):
         from research_shared_evidence import regular_bytes
     request = seals.read(request_path)
     profile = execution_profile(run, request, request_path.read_bytes(), 'grok')
-    if profile.get('tools', {}).get('pricing') != PRICING:
+    pricing = profile.get('tools', {}).get('pricing')
+    if replay:
+        # Only the explicit, separately stored historical overlay calls this path.
+        pricing = research_quote_review.POLICY
+    if pricing not in (PRICING, research_quote_review.POLICY):
         return None
     parent = Path(route['seal_path'])
     if parent.parent not in (methods/'output/research_queue/sealed', methods/'output/research_queue/candidate-sealed'):
@@ -363,10 +406,19 @@ def pricing_record(run, methods, route, request_path, descriptor):
         raise ValueError('Grok facts do not match the accepted base Codex delivery')
     entry = entries[0]
     _, raw = _artifact(entry['price_map'], methods, 'accepted Grok prices')
-    fields = field_prices(route, opinion(_strict_json(raw, 'accepted Grok prices')))
+    supplement = opinion(_strict_json(raw, 'accepted Grok prices'))
+    if replay and any(price(side[f]) is None for side in (*route['opinions'].values(), supplement)
+                      for f in ('p1', 't1')):
+        raise ValueError('historical median replay requires three accepted points per field')
+    if pricing == PRICING:
+        fields = field_prices(route, supplement)
+    else:
+        model_options = execution_profile(run, request, request_path.read_bytes(), 'codex')['models']['main']
+        fields = reviewed_prices(route, entry, supplement, parent, methods, request_path, manifest.parent,
+                                 reviewer, model_options=model_options)
     if not fields:
         return None
-    return dict(schema_version=PRICING_SEAL, pricing=PRICING,
+    return dict(schema_version=PRICING_SEAL, pricing=pricing,
                 **{key: seal[key] for key in ('task_id', 'batch_id', 'event_key', 'request', 'request_sha256', 'budget_date')},
                 base_seal=dict(path=str(parent.relative_to(methods)), sha256=route['seal_sha256']),
                 route_sha256=seals.sha(current_route_file(run, task_id).read_bytes()),
@@ -397,7 +449,47 @@ def load_pricing(path, methods, exchange):
     return parent, wrapper
 
 
-def comparison(run, task_id, methods, receipt, request_path):
+def replay_record(base_path, methods, exchange):
+    """Reprice same-batch accepted point quotes, without altering the frozen plan."""
+    methods = Path(methods).resolve(strict=True)
+    base_path = Path(base_path).resolve(strict=True)
+    if base_path.parent != methods/'output/research_queue/sealed':
+        raise ValueError('historical repricing requires a formal base seal')
+    base = seals.load_base(base_path, methods, exchange)
+    request, task_id = base['request'], base['task']['task_id']
+    run = methods/'output/runs/investment'/request['valuation_date']/request['batch_id']
+    route = verify_trigger(run, request, task_id, methods)
+    if Path(route['seal_path']) != base_path:
+        raise ValueError('historical route does not bind this base')
+    comparison_path = route_file(run, task_id).with_name('grok-review-comparison.json')
+    comparison = seals.read(comparison_path)
+    proof = pricing_record(run, methods, route, base['request_path'], comparison['manifest'], replay=True)
+    if not proof or any(v['method'] != 'median' for v in proof['fields'].values()):
+        raise ValueError('historical median replay requires three accepted points per field')
+    parent = base_path
+    previous = base_path.with_stem(base_path.stem + '-grok-pricing')
+    if previous.exists():
+        load_pricing(previous, methods, exchange)
+        parent = previous
+    return dict(proof, schema_version='research-price-replay/v1',
+                research_base=proof['base_seal'],
+                base_seal=dict(path=parent.relative_to(methods).as_posix(), sha256=seals.sha(parent.read_bytes())))
+
+
+def load_replay(path, methods, exchange):
+    methods = Path(methods).resolve(strict=True)
+    path = Path(path).resolve(strict=True)
+    if path.parent != methods/'output/price-map-replay':
+        raise ValueError('historical replay is only for explicit directed publication')
+    wrapper = seals.read(path)
+    base, _ = _artifact(wrapper['research_base'], methods, 'original research seal')
+    if path.stem != base.stem + '-reviewed-replay' or replay_record(base, methods, exchange) != wrapper:
+        raise ValueError('historical replay differs from accepted reports')
+    parent, _ = _artifact(wrapper['base_seal'], methods, 'previous price publication')
+    return parent, wrapper
+
+
+def comparison(run, task_id, methods, receipt, request_path, *, reviewer=('codex', 300)):
     route = verify_trigger(run, seals.read(request_path), task_id, methods)
     descriptor = dict(path=receipt['manifest'], sha256=receipt['manifest_sha256'])
     manifest, _ = _artifact(descriptor, methods, 'Grok result manifest')
@@ -417,7 +509,7 @@ def comparison(run, task_id, methods, receipt, request_path):
     _, report = _artifact(entry['report'], methods, 'Grok report')
     result['evidence_section'] = _report_sections(report)[0]
     path = route_file(run, task_id).with_name('grok-review-comparison.json')
-    pricing = pricing_record(run, methods, route, request_path, descriptor)
+    pricing = pricing_record(run, methods, route, request_path, descriptor, reviewer=reviewer)
     if pricing:
         parent = Path(route['seal_path'])
         wrapper = parent.with_stem(parent.stem + '-grok-pricing')

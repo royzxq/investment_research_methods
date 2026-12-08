@@ -114,7 +114,9 @@ def _validate_profile(value: Any) -> Profile:
                                     {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v2'},
                                     {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3'},
                                     {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3',
-                                     'pricing': 'triggered-quotes/v1'}),
+                                     'pricing': 'triggered-quotes/v1'},
+                                    {'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3',
+                                     'pricing': 'reviewed-quotes/v2'}),
                  'profile.tools: unsupported Grok assembly contract')
     elif optional:
         _require(value.get('harness') == 'dsh-cli' and value.get('producer') == 'dsh',

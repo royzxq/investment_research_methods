@@ -2,11 +2,11 @@
   "schema_version": "research-runtime-config/v1",
   "profiles": [
     {
-      "profile_id": "grok-build-triggered-pricing-v1",
+      "profile_id": "grok-build-reviewed-pricing-v2",
       "revision": 1,
       "producer": "grok",
       "harness": "grok-build-cli",
-      "tools": {"assembly": "local-draft/v1", "routing": "base-divergence/v3", "pricing": "triggered-quotes/v1"},
+      "tools": {"assembly": "local-draft/v1", "routing": "base-divergence/v3", "pricing": "reviewed-quotes/v2"},
       "models": {
         "main": {"model": null, "effort": null},
         "subagent": {"model": null}
@@ -175,7 +175,7 @@
     }
   ],
   "active": {
-    "grok": "grok-build-triggered-pricing-v1",
+    "grok": "grok-build-reviewed-pricing-v2",
     "codex": "codex-6-2-astra-xhigh-disclosures-v1",
     "claude": "claude-inherited",
     "dsh": "dsh-deepseek-flash-high-tushare-v1"

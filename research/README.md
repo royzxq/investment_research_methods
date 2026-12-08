@@ -116,7 +116,9 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 生产 Grok 在每次执行目录的 `agent/grok-draft.json` 写入证据、估值、预测与控制判断。运行器核对同一会话返回的草稿指纹，把验收输入保存为 `runner/grok-draft.json`，用共享脚本装配报告与价格地图。需要纠错时，原会话收到本地反馈并向 `retry-1/` 提交修订稿。
 
-双端封口只引用请求中的 Codex、DSH。Grok 回执使用单独的 `stock-research-supplement/v1`，自动任务保存在本批 `execution/<task_id>/grok/[retry-1/]queue-result.json`；队列条目的 `grok_supplement` 记录终态和凭证。用 `research_exchange.py check-results <回执> --request <原请求> --artifact-root . --grok-supplement` 可核对本地补充回执。双端封口先发布，调度在 `grok-review-route.json` 记录判定。完成时 `grok-review-comparison.json` 汇总补证和报价差额，失败单独记录。冻结 `triggered-quotes/v1` 的计划另在原封口旁生成 `*-grok-pricing.json`，将验收回执与逐项报价绑定。写回程序在双端发布后，仅重算已触发并取得有效 Grok 报价的项目，三价取中位数、两价取均值，并保留原研究限制。框架接续标为 `needs_review` 的 Grok 报告归档供复核，正式价格继续采用双端结果。生产启用条件和 CLI 配置见[部署说明](../deploy/README.md#自动生成-grok-build-补充报告)。
+双端封口只引用请求中的 Codex、DSH。Grok 回执使用单独的 `stock-research-supplement/v1`，自动任务保存在本批 `execution/<task_id>/grok/[retry-1/]queue-result.json`；队列条目的 `grok_supplement` 记录终态和凭证。用 `research_exchange.py check-results <回执> --request <原请求> --artifact-root . --grok-supplement` 可核对本地补充回执。双端封口先发布，调度在 `grok-review-route.json` 记录判定。完成时 `grok-review-comparison.json` 汇总补证和报价差额，失败单独记录。冻结 `triggered-quotes/v1` 的计划另在原封口旁生成 `*-grok-pricing.json`，将验收回执与逐项报价绑定。写回程序在双端发布后，仅重算已触发并取得有效 Grok 报价的项目，三价取中位数、两价取均值，并保留原研究限制。
+
+新计划 `reviewed-quotes/v2` 在三份研究验收后分别汇总 P1、T1。三份点报价取中位数，区间无基准只披露。遇明确拒报或不可估，按三份报告原文逐字段裁决，保留两份有据报价取均值，只剩一份标单家参考，共同基础存疑则该项暂缓。证据裁决和引用保存在本次 Grok 交付的 `runner/field-review.json`，封口和写回预演保留原始意见与逐项结果。正式 CSV 仍需完整有效两价；暂缓时发布原有价格不可用控制，独立成立的一项保留在逐项记录。框架接续标为 `needs_review` 的 Grok 报告归档供复核，正式价格继续采用双端结果。生产启用条件和 CLI 配置见[部署说明](../deploy/README.md#自动生成-grok-build-补充报告)。
 
 ### 明确授权的失败席位补充
 
