@@ -38,7 +38,7 @@ try:
     from .research_paths import company_path, company_runs, refresh_company_index
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_jev, stock_ai_watchlist, stock_framework_bundle
-    from . import earnings_scorecard, research_consistency, stock_disclosure_evidence
+    from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
     from dividend_data import validate_route
@@ -50,7 +50,7 @@ except ImportError:
     from research_paths import company_path, company_runs, refresh_company_index
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_jev, stock_ai_watchlist, stock_framework_bundle
-    import earnings_scorecard, research_consistency, stock_disclosure_evidence
+    import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1557,7 +1557,7 @@ def bind_upstream_evidence(run, request, raw, task, root, generator='dsh'):
 
 
 def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
-                 cancelled, launch_date=None, attempt=1, jev_mode=None):
+                 cancelled, launch_date=None, attempt=1, jev_mode=None, reviewer_cli=None):
     """Claim an endpoint attempt once; no shared batch manifest is written here."""
     if cancelled.is_set():
         raise ValueError('research runner cancelled before launch')
@@ -1594,7 +1594,7 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
     write_new(claim, encode(dict(claimed_at=stamp(), request_sha256=sha(request_raw))))
     return execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         cancelled, launch_date=launch_date, attempt=attempt, jev_mode=jev_mode,
-                        expected_runtime=(profile, plan_hash))
+                        expected_runtime=(profile, plan_hash), reviewer_cli=reviewer_cli)
 
 
 def manifest(request, request_raw, entries):
@@ -1605,7 +1605,7 @@ def manifest(request, request_raw, entries):
 
 
 def execute_task(run, request, request_raw, task, generator, cli, root, timeout, cancelled,
-                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None):
+                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None):
     folder = execution_folder(run, task, generator, attempt)
     started = stamp()
     process = dict(task_id=task['task_id'], generator=generator, status='starting',
@@ -1832,7 +1832,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if document['meta']['schema_version'] != frozen['delivery']['price_schema']:
                     raise ValueError(f"new delivery requires {frozen['delivery']['price_schema']}; preserve report quotes")
                 validate_price_references(document)
-                validate_t1_delivery(document)
+                t1 = validate_t1_delivery(document)
                 validate_delivery_monitoring(document, frozen['delivery'])
                 if frozen['research_validation']:
                     _, report_raw = _artifact(entry['report'], staged, 'report')
@@ -1847,6 +1847,18 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         _, report_raw = _artifact(entry['report'], staged, 'report')
                         if dependency['bundle']['sha256'] not in _report_sections(report_raw)[0]:
                             raise ValueError(f'{generator.upper()} report section 0 must visibly bind the shared evidence SHA256')
+                if 't1_reviewer' in profile:
+                    _, report_raw = _artifact(entry['report'], staged, 'report')
+                    visible = '\n'.join(_report_sections(report_raw).values())
+                    purpose = research_quote_review.review_t1_purpose(
+                        generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
+                        visible, reviewer_cli or (cli if generator == 'codex' else 'codex'), min(timeout, 300),
+                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'])
+                    if cancelled.is_set():
+                        raise RuntimeError('T1 purpose review cancelled')
+                    entry['t1_review'] = purpose
+                    write_new(folder/'runner/t1-review.json', encode(purpose))
+                    save(check_path, manifest(request, request_raw, [entry]))
                 retryable = False  # Publication must never be retried over possibly visible files.
                 # Recheck actual snapshot bytes and request/pack/prompt bindings
                 # after research, before anything can reach company discovery.
@@ -1926,6 +1938,12 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             process['failure_kind'] = research_grok_draft.QUOTA_EXHAUSTED
             reason = 'grok_quota_exhausted: Grok Build reported exhausted account quota or credits'
             retryable = False
+        if generator == 'codex' and retryable and not cancelled.is_set():
+            quota_reason = research_quota.codex_quota_reason(folder, process['exit_code'])
+            if quota_reason:
+                process['failure_kind'] = 'codex_quota_exhausted'
+                reason = quota_reason
+                retryable = False
         entry = dict(task_id=task['task_id'], generator=generator, status='failed', reason=reason,
                      started_at=started, completed_at=completed, report=None, price_map=None)
     process.update(status=entry['status'], completed_at=completed, reason=entry['reason'],

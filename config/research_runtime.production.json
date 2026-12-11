@@ -3,7 +3,8 @@
   "profiles": [
     {
       "profile_id": "grok-build-reviewed-pricing-v2",
-      "revision": 1,
+      "revision": 2,
+      "t1_reviewer": {"model": "gpt-6.2-astra", "effort": "xhigh"},
       "producer": "grok",
       "harness": "grok-build-cli",
       "tools": {"assembly": "local-draft/v1", "routing": "base-divergence/v3", "pricing": "reviewed-quotes/v2"},
@@ -44,7 +45,8 @@
     },
     {
       "profile_id": "codex-6-2-astra-xhigh-disclosures-v1",
-      "revision": 1,
+      "revision": 2,
+      "t1_reviewer": {"model": "gpt-6.2-astra", "effort": "xhigh"},
       "producer": "codex",
       "harness": "codex-cli",
       "models": {
@@ -156,7 +158,8 @@
     },
     {
       "profile_id": "dsh-deepseek-flash-high-tushare-v1",
-      "revision": 1,
+      "revision": 2,
+      "t1_reviewer": {"model": "gpt-6.2-astra", "effort": "xhigh"},
       "producer": "dsh",
       "harness": "dsh-cli",
       "models": {

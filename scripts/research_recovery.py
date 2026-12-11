@@ -196,6 +196,8 @@ def validate_completed(context, methods, folder, *, new_delivery=True):
     receipt = adapter.receipt(folder, _strict_json, already_written, runner.encode)
     actual = runner.accepted_entry(receipt, request, task, 'dsh', entry['started_at'],
                                    entry['completed_at'], methods, frozen['frameworks'], frozen['targets'], frozen['ai_watchlist'])
+    if 't1_reviewer' in frozen['execution_profile']:
+        actual['t1_review'] = read(folder / 'runner/t1-review.json')
     require(actual == entry, 'recovery terminal receipt differs from result entry')
     if frozen['research_validation']:
         report = _contained_path(methods, entry['report']['path'], 'recovery report').read_bytes()
@@ -350,6 +352,8 @@ def staged_publication(context, methods, *, check_stopped=True, new_delivery=Tru
     candidate = candidates[0]
     actual = runner.accepted_entry(receipt, request, task, generator, candidate['started_at'],
         candidate['completed_at'], staged, frozen['frameworks'], frozen['targets'], frozen['ai_watchlist'])
+    if 't1_reviewer' in frozen['execution_profile']:
+        actual['t1_review'] = read(folder / 'runner/t1-review.json')
     require(actual == candidate and candidate['started_at'] == process['started_at']
             and _timestamp(candidate['completed_at'], 'native completion')
                 <= _timestamp(process['completed_at'], 'publication failure'),

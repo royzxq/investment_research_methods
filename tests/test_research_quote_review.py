@@ -96,3 +96,57 @@ class QuoteReviewTests(unittest.TestCase):
                 'out.write_text(' + repr(json.dumps(dict(p1=self.decision))) + ')\n')
             cli.chmod(0o700)
             self.assertEqual(review.collect_review(self.fields, self.reports, str(cli), 10)['p1'], self.decision)
+
+    def test_t1_purpose_is_checked_even_for_three_numeric_quotes(self):
+        reports = {'codex': '价格达到102.98时复评继续持有的回报。',
+                   'dsh': '达到61.491时，持有回报依赖新订单兑现。',
+                   'grok': '54.252是证据下限，只用于下行情景跟踪。'}
+        prices = dict(codex=102.98, dsh=61.491, grok=54.252)
+        opinions = {}
+        for seat, value in prices.items():
+            status = 'other_purpose' if seat == 'grok' else 'holding_return'
+            verdict = dict(status=status, reason='核对报告用途', citation=reports[seat])
+            condition = '接近V50下沿时复核'
+            with patch.object(review, 'collect_review', return_value=verdict):
+                result = review.review_t1_purpose(seat, value, condition, reports[seat], 'offline', 1, None, {})
+            self.assertEqual(result['status'], status)
+            self.assertEqual(review.eligible_t1(value, result), None if seat == 'grok' else value)
+            opinions[seat] = dict(p1=None, p1_quotes=None, mode='tracking',
+                                  t1=review.eligible_t1(value, result), t1_condition=condition, t1_review=result)
+        rows = review.observations(opinions, 't1')
+        self.assertFalse(review.needs_review(rows))
+        self.assertEqual(review.aggregate({'t1':rows}, {})['t1']['value'], 82.2355)
+        self.assertEqual(rows['grok']['status'], 'purpose_other_purpose')
+        for status in ('unresolved', 'review_failed'):
+            opinions['grok']['t1_review']['status'] = status
+            rows = review.observations(opinions, 't1')
+            self.assertFalse(review.needs_review(rows))
+            self.assertEqual(review.aggregate({'t1': rows}, {})['t1']['value'], 82.2355)
+        with patch.object(review, 'collect_review', return_value=dict(verdict, citation='编造的引文')):
+            failed = review.review_t1_purpose('grok', 54.252, condition, reports['grok'], 'offline', 1, None, {})
+        self.assertEqual(failed['status'], 'review_failed')
+        self.assertIsNone(review.eligible_t1(54.252, failed))
+
+    def test_explicit_quota_does_not_retry_field_adjudication(self):
+        with patch.object(review, 'collect_review', side_effect=review.CodexQuotaExhausted('quota')) as model:
+            verdict = review.adjudicate(self.fields, self.reports, 'offline', 1)
+        self.assertEqual(model.call_count, 1)
+        self.assertEqual(verdict['p1'], dict(supported=[], error='quota'))
+
+    def test_codex_quota_only_uses_current_failed_turn_or_terminal_stderr(self):
+        from scripts.research_quota import codex_quota_reason
+        quota = dict(type='error', message="You've hit your usage limit. Try again at 6:33 PM.")
+        generic = dict(type='turn.failed', error=dict(message='execution failed'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for events, stderr, code, expected in (
+                    ([quota, generic], '', 1, True),
+                    ([generic], 'ERROR: ' + quota['message'], 1, True),
+                    ([quota, {'type': 'turn.completed'}], '', 1, False),
+                    ([quota, {'type': 'turn.started'}, generic], '', 1, False),
+                    ([dict(type='item.completed', item=quota), generic], '', 1, False),
+                    ([dict(type='turn.failed', error=dict(message='429 requests per minute'))], '', 1, False),
+                    ([quota], '', 0, False)):
+                (root/'events.jsonl').write_text('\n'.join(json.dumps(e) for e in events))
+                (root/'stderr.log').write_text(stderr)
+                self.assertEqual(bool(codex_quota_reason(root, code)), expected)

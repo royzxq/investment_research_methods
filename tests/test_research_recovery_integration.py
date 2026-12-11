@@ -38,6 +38,14 @@ class RecoveryIntegrationTests(unittest.TestCase):
         f.write_request()
         self.config = runtime.load_config()
         profile = runtime.default_profile('dsh')
+        profile['t1_reviewer'] = dict(model='offline', effort='high')
+        def review_t1(fields, reports, *args, **kwargs):
+            report = reports['dsh']
+            return dict(status='holding_return', reason='离线持有回报复评',
+                        citation=next(line for line in report.splitlines() if line.strip()))
+        review = patch.object(runner.research_quote_review, 'collect_review', side_effect=review_t1)
+        review.start()
+        self.addCleanup(review.stop)
         self.config['profiles'].append(profile)
         self.config['active']['dsh'] = profile['profile_id']
         self.dsh_cli = f.root/'fake-dsh'
@@ -95,6 +103,8 @@ class RecoveryIntegrationTests(unittest.TestCase):
             first = self.execute(intent)
             second = self.execute(intent)
         self.assertEqual(launched.call_count, 1)
+        self.assertEqual(recovery.read(run/'execution/SH-600066/dsh/runner/t1-review.json')['status'],
+                         'holding_return')
         self.assertEqual(first, second)
         self.assertEqual(first[0]['status'], 'completed')
         wrapper = Path(first[0]['supplement'])

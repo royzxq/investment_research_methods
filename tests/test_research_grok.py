@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from threading import Event
 import time
 import unittest
 from unittest.mock import patch
@@ -143,6 +144,21 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertEqual(len(self.read(self.seal)['results']), 2)
         self.assertFalse((self.execution/'grok/launched.json').exists())
         self.assertEqual(self.read(self.execution/'grok/entry.json')['status'], 'failed')
+
+    def test_codex_quota_exhaustion_does_not_launch_correction(self):
+        needle = "mode=os.environ.get('MOCK_MODE','success')"
+        message = "You’ve hit your usage limit. Try again at 6:33 PM."
+        event = dict(type='turn.failed', error=dict(message=message))
+        self.assertIn(needle, self.fake.read_text())
+        self.fake.write_text(self.fake.read_text().replace(needle, f'print({json.dumps(event)!r}); sys.exit(1)'))
+        self.tick()
+        folder = self.execution/'codex'
+        state = self.read(folder/'process.json')
+        self.assertFalse((folder/'retry-1').exists())
+        self.assertFalse(state['retryable'])
+        self.assertEqual(state['failure_kind'], 'codex_quota_exhausted')
+        self.assertIn('6:33 PM', self.read(folder/'entry.json')['reason'])
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
 
     def test_native_quota_exhaustion_keeps_both_seals_and_skips_remaining_grok(self):
         self.request['tasks'].append(self.control_task)
@@ -322,6 +338,21 @@ class GrokSupplementTests(unittest.TestCase):
         profile_id = production['active']['grok']
         self.config['profiles'][-1] = next(p for p in production['profiles'] if p['profile_id'] == profile_id)
         self.config['active']['grok'] = profile_id
+        for profile in self.config['profiles']:
+            profile['t1_reviewer'] = dict(model='offline', effort='high')
+        # The native read-only review CLI must receive each producer's actual report.
+        marker = "payload=sys.stdin.buffer.read()"
+        self.assertIn(marker, self.fake.read_text())
+        self.fake.write_text(self.fake.read_text().replace(marker, marker + """
+if '--ignore-user-config' in args:
+ data=json.loads(payload.decode().split('\\n',1)[1])
+ seat,report=next(iter(data['reports'].items()))
+ assert data['fields']['t1'] > 0 and data['fields']['condition']
+ excerpt=next(line.strip() for line in report.splitlines() if len(line.strip()) >= 6)
+ verdict=dict(status='holding_return', reason='offline '+seat, citation=excerpt)
+ Path(args[args.index('--output-last-message')+1]).write_text(json.dumps(verdict))
+ sys.exit(0)
+"""))
         self.grok_cli.write_text(r"""#!/usr/bin/env python3
 import hashlib, json, re, sys
 from pathlib import Path
@@ -420,6 +451,21 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         parent, pricing = review.load_pricing(wrapper, self.methods, self.exchange)
         self.assertEqual(parent, self.seal.resolve())
         self.assertEqual(pricing['pricing'], 'reviewed-quotes/v2')
+        for seat, attempt in [('codex', self.execution/'codex'), ('dsh', self.execution/'dsh'), ('grok', retry)]:
+            delivered = self.read(attempt/'queue-result.json')['results'][0]['t1_review']
+            self.assertEqual(delivered['reason'], 'offline ' + seat)
+            self.assertEqual(delivered['status'], 'holding_return')
+        saved = self.execution/'codex/entry.json'
+        original = saved.read_bytes()
+        incomplete = self.read(saved)
+        del incomplete['t1_review']
+        try:
+            saved.write_text(json.dumps(incomplete))
+            with self.assertRaisesRegex(ValueError, 'required T1 purpose review'):
+                scheduler.run_provider_entry(dict(task_id=self.task_id), 'codex', self.request,
+                    self.request_path.read_bytes(), self.run, self.methods, self.clis, 15, Event())
+        finally:
+            saved.write_bytes(original)
         self.assertEqual(set(pricing['fields']), {'p1', 't1'})
         for update in pricing['fields'].values():
             self.assertEqual(update['method'], 'median')

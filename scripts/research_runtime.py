@@ -104,7 +104,13 @@ def _model_option(value: Any, label: str) -> None:
 def _validate_profile(value: Any) -> Profile:
     # Additive opt-in: absent tools preserve the exact historical DSH patch.
     optional = {'tools'} if isinstance(value, dict) and 'tools' in value else set()
-    _fields(value, PROFILE_KEYS | optional, 'profile')
+    reviewer = {'t1_reviewer'} if isinstance(value, dict) and 't1_reviewer' in value else set()
+    _fields(value, PROFILE_KEYS | optional | reviewer, 'profile')
+    if reviewer:
+        _fields(value['t1_reviewer'], {'model', 'effort'}, 'profile.t1_reviewer')
+        for setting in value['t1_reviewer'].values():
+            _require(isinstance(setting, str), 'T1 reviewer requires frozen Codex model and effort')
+            _model_option(setting, 'T1 reviewer')
     if optional and value.get('producer') == 'codex' and value.get('harness') == 'codex-cli':
         _require(value['tools'] == {'stock_disclosures': 'stock-analysis-v1'},
                  'profile.tools: unsupported Codex disclosure workflow')

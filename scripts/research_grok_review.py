@@ -95,13 +95,15 @@ def frozen_close(context):
     return (float(close) if close is not None else None), trade_day
 
 
-def opinion(doc):
+def opinion(doc, entry=None):
     pm = doc['price_map']
     try:
         t1 = validate_t1_delivery(doc)
     except ValueError:
         t1 = None  # Historical free text has no unique v1 comparison rule.
-    return dict(mode=pm['mode'], v50=(pm.get('v50') or {}).get('base'),
+    purpose = (entry or {}).get('t1_review')
+    t1 = research_quote_review.eligible_t1(t1, purpose)
+    return dict(**({'t1_review': purpose} if purpose is not None else {}), mode=pm['mode'], v50=(pm.get('v50') or {}).get('base'),
                 p1=(pm.get('p1') or {}).get('base'), p1_quotes=pm.get('p1'),
                 t1=float(t1) if t1 is not None else None,
                 t1_condition=(pm.get('t1') or {}).get('price_condition'),
@@ -190,12 +192,14 @@ def decide(opinions, policy=POLICY):
 def decision(context, policy=POLICY):
     if set(context['request']['generators']) != set(SEATS):
         raise ValueError('routing requires the formal Codex and DSH pair')
-    opinions = {g: opinion(doc) for g, doc in context['documents'].items()}
+    opinions = {g: opinion(doc, context['entries'][g]) for g, doc in context['documents'].items()}
+    routing = {seat: dict(side, t1=side['t1_review']['value']) if 't1_review' in side else side
+               for seat, side in opinions.items()}
     if policy == LEGACY_POLICY:
         close, trade_day = frozen_close(context)
-        result = dict(close=close, trade_date=trade_day, opinions=opinions, **_decide_v1(opinions, close))
+        result = dict(close=close, trade_date=trade_day, opinions=opinions, **_decide_v1(routing, close))
     else:
-        result = dict(opinions=opinions, **decide(opinions, policy))
+        result = dict(opinions=opinions, **decide(routing, policy))
     return dict(policy=policy, task_id=context['task']['task_id'], name=context['task']['name'],
                 batch_id=context['request']['batch_id'], valuation_date=context['request']['valuation_date'],
                 seal_sha256=context['base_sha256'], request_sha256=context['seal']['request_sha256'],
@@ -406,7 +410,7 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
         raise ValueError('Grok facts do not match the accepted base Codex delivery')
     entry = entries[0]
     _, raw = _artifact(entry['price_map'], methods, 'accepted Grok prices')
-    supplement = opinion(_strict_json(raw, 'accepted Grok prices'))
+    supplement = opinion(_strict_json(raw, 'accepted Grok prices'), entry)
     if replay and any(price(side[f]) is None for side in (*route['opinions'].values(), supplement)
                       for f in ('p1', 't1')):
         raise ValueError('historical median replay requires three accepted points per field')
@@ -497,7 +501,7 @@ def comparison(run, task_id, methods, receipt, request_path, *, reviewer=('codex
     entry, = [e for e in entries if e['task_id'] == task_id and e['generator'] == 'grok' and e['status']=='completed']
     _, raw = _artifact(entry['price_map'], methods, 'Grok price map')
     result = dict(policy=route['policy'], seal_sha256=route['seal_sha256'], reasons=route['reasons'],
-                  formal_opinions=route['opinions'], supplement=opinion(_strict_json(raw,'Grok quote')),
+                  formal_opinions=route['opinions'], supplement=opinion(_strict_json(raw,'Grok quote'), entry),
                   report=entry['report'], price_map=entry['price_map'], manifest=descriptor,
                   formal_seats=list(SEATS))
     result['grok_minus_formal'] = {}

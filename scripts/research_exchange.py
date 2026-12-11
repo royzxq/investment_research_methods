@@ -254,7 +254,17 @@ def _validate_pair(entry, task, request, artifact_root):
     require(meta["report_path"] == entry["report"]["path"], "price_map.meta.report_path: inconsistent with paired report")
     require(_contained_path(artifact_root, meta["report_path"], "price_map.meta.report_path") == report_path,
             "price_map.meta.report_path: inconsistent report target")
-    _report_sections(report_raw)
+    sections = _report_sections(report_raw)
+    if 't1_review' in entry:
+        if __package__:
+            from .research_quote_review import validate_t1_purpose
+            from .stock_price_map import validate_t1_delivery
+        else:
+            from research_quote_review import validate_t1_purpose
+            from stock_price_map import validate_t1_delivery
+        value = validate_t1_delivery(document)
+        validate_t1_purpose(entry['t1_review'], float(value) if value is not None else None,
+                            '\n'.join(sections.values()))
 
 
 def load_results(result_path, request_path, artifact_root, *, grok_supplement=False):
@@ -284,7 +294,7 @@ def load_results(result_path, request_path, artifact_root, *, grok_supplement=Fa
     seen = set()
     for i, entry in enumerate(result["results"]):
         label = f"results.results[{i}]"
-        fields(entry, ENTRY_KEYS, label)
+        fields(entry, ENTRY_KEYS, label, optional={'t1_review'} if isinstance(entry, dict) and entry.get('status') == 'completed' else set())
         string(entry["task_id"], f"{label}.task_id")
         require(entry["task_id"] in tasks, f"{label}.task_id: not in request")
         require(isinstance(entry["generator"], str) and entry["generator"] in generators,

@@ -209,7 +209,7 @@ def sync_started(state, methods):
                     started = datetime.now(ZONE)  # Unfinished legacy evidence has no safe exact start.
             elif (folder/'entry.json').exists():
                 result = _strict_json((folder/'entry.json').read_bytes(), 'research entry')
-                if (not isinstance(result, dict) or set(result) != ENTRY_KEYS
+                if (not isinstance(result, dict) or set(result) not in (ENTRY_KEYS, ENTRY_KEYS | {'t1_review'})
                         or result['task_id'] != task or result['generator'] != generator
                         or result['status'] not in {'completed','failed'}):
                     raise ValueError('invalid research history entry')
@@ -640,7 +640,8 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                         task_id=entry['task_id'],generator=generator,
                         details={'execution':str(folder),'attempt':attempt})
                 run_provider(run, request, raw, task, generator, cli, methods,
-                             timeout, cancelled, launch_date=entry['budget_date'], attempt=attempt)
+                             timeout, cancelled, launch_date=entry['budget_date'], attempt=attempt,
+                             reviewer_cli=(clis or {}).get('codex'))
             except (ValueError, OSError) as exc:
                 if not saved.exists():
                     if cancelled.is_set():
@@ -655,6 +656,10 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                                             completed_at=stamp, report=None, price_map=None))
         result = _strict_json(saved.read_bytes(), 'entry')
         process = require_stopped_process(folder)
+        if result['status'] == 'completed' and 't1_reviewer' in profile:
+            reviewed = _strict_json((folder/'runner/t1-review.json').read_bytes(), 'T1 purpose receipt')
+            if 't1_review' not in result or reviewed != result['t1_review']:
+                raise ValueError('completed result differs from required T1 purpose review')
         model = observed_model(folder, generator, profile=profile)
         retry = attempt == 1 and result['status'] == 'failed' and retryable_failure(folder)
         journal(event_log,'provider_finished',run_id=run_id,batch_id=entry['batch_id'],
@@ -665,7 +670,9 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
         result_manifest = folder / 'queue-result.json'
         if not result_manifest.exists():
             atomic_json(result_manifest, manifest(request, raw, [result]))
-        load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
+        checked = load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
+        if checked['results'] != [result]:
+            raise ValueError('queue manifest differs from terminal result')
         if retry:
             if cancelled.is_set():
                 raise RuntimeError('scheduler cancelled; retry remains pending without a final seal')
