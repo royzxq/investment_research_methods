@@ -47,12 +47,13 @@ def eligible_t1(value, review):
     return value if review is None or review['status'] == 'holding_return' else None
 
 
-def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None):
+def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None):
     if value is None:
         return dict(value=None, status='no_quote', reason='本轮没有数字T1', citation=None)
     try:
         verdict = collect_review(dict(t1=value, condition=condition, currency=currency), {generator: report},
-                                 cli, timeout, cancelled, model_options, prompt=PURPOSE_PROMPT)
+                                 cli, timeout, cancelled, model_options, prompt=PURPOSE_PROMPT,
+                                 **({'usage_log': usage_log} if usage_log else {}))
         if not isinstance(verdict, dict) or set(verdict) != {'status', 'reason', 'citation'}:
             raise ValueError('invalid T1 purpose verdict')
         if verdict['status'] not in ('holding_return', 'other_purpose', 'unresolved'):
@@ -114,7 +115,7 @@ def validate_review(reviews, fields, reports):
                 raise ValueError('review citation not found in ' + seat)
 
 
-def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=None, *, prompt=None):
+def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=None, *, prompt=None, usage_log=None):
     if __package__:
         from .research_runner import stop_group, wait_for_process
     else:
@@ -137,7 +138,15 @@ def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=
             args.extend(['-c', 'model_reasoning_effort=' + json.dumps(model_options['effort'])])
         args.append('-')
         payload = prompt + json.dumps(dict(fields=fields, reports=reports), ensure_ascii=False)
-        with (tempfile.TemporaryFile() as stdin, (Path(tmp)/'events.jsonl').open('wb') as events,
+        events_path = Path(tmp)/'events.jsonl'
+        if usage_log is not None:
+            try:
+                # Persist telemetry during the call, including interruptions before a verdict.
+                usage_log.touch(exist_ok=False)
+                events_path.symlink_to(usage_log.resolve())
+            except OSError:
+                pass  # The verdict can still use the temporary log if telemetry is unavailable.
+        with (tempfile.TemporaryFile() as stdin, events_path.open('wb') as events,
               (Path(tmp)/'stderr.log').open('wb') as stderr):
             stdin.write(payload.encode())
             stdin.seek(0)

@@ -38,7 +38,7 @@ try:
     from .research_paths import company_path, company_runs, refresh_company_index
     from .research_prompt_inputs import trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
-    from . import research_authoring, research_jev, stock_ai_watchlist, stock_framework_bundle
+    from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
     from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
@@ -51,7 +51,7 @@ except ImportError:
     from research_paths import company_path, company_runs, refresh_company_index
     from research_prompt_inputs import trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
-    import research_authoring, research_jev, stock_ai_watchlist, stock_framework_bundle
+    import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
     import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 
@@ -1744,6 +1744,23 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             '接续上次实际覆盖区间，补齐更早缺口及港股中文栏目。对照财报、更正、'
                             '减值及分配原文，记录对既有假设的更新。R22 选定实际境内场内 ETF 后'
                             '查询持仓，核定披露日；已核实的公开事实才进入共享包。\n').encode('utf-8')
+                if generator == 'codex' and profile['models']['main']['model'] == research_sol_pilot.ASTRA:
+                    try:
+                        group = research_sol_pilot.group_for(root, run, request_raw, task)
+                        if group:
+                            process['sol_facts_pilot'] = group
+                            process['sol_pilot_t1_requested'] = False
+                        if group == 'sol_astra':
+                            cutoff = (frozen['earnings_input'] or {}).get('cutoff') or request['valuation_date']
+                            note = research_sol_pilot.instructions(run, folder, task, cutoff[:10], cli, attempt,
+                                                                  timeout, cancelled, wait_for_process, stop_group)
+                            if len(payload) + len(note.encode()) + 16384 <= MAX_INPUT_BYTES:
+                                payload += note.encode()
+                                process['sol_candidates_supplied'] = bool(note)
+                    except (ValueError, OSError, KeyError) as exc:
+                        process['sol_pilot_error'] = str(exc)[:300]
+                    if cancelled.is_set():
+                        raise ValueError('research runner cancelled during pilot preparation')
             dependency = None
             if frozen['evidence_workflow'] is not None:
                 process['evidence_workflow'] = frozen['evidence_workflow']
@@ -1874,10 +1891,13 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if 't1_reviewer' in profile:
                     _, report_raw = _artifact(entry['report'], staged, 'report')
                     visible = '\n'.join(_report_sections(report_raw).values())
+                    if process.get('sol_facts_pilot'):
+                        process['sol_pilot_t1_requested'] = t1 is not None
                     purpose = research_quote_review.review_t1_purpose(
                         generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
                         visible, reviewer_cli or (cli if generator == 'codex' else 'codex'), min(timeout, 300),
-                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'])
+                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'],
+                        **({'usage_log': folder/'runner/t1-events.jsonl'} if process.get('sol_facts_pilot') else {}))
                     if cancelled.is_set():
                         raise RuntimeError('T1 purpose review cancelled')
                     entry['t1_review'] = purpose

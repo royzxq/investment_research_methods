@@ -30,7 +30,7 @@ try:
                                   execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
     from .research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from .research_loop_log import record
-    from . import research_runtime, research_grok_review, research_grok_draft
+    from . import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
     from .research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 except ImportError:
     from research_runner import (ROOT, read_request, run_provider, manifest, group_alive,
@@ -39,7 +39,7 @@ except ImportError:
                                  execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
     from research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from research_loop_log import record
-    import research_runtime, research_grok_review, research_grok_draft
+    import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
     from research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 
 DAILY_LIMIT = 5
@@ -923,6 +923,11 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                 jobs.extend((entry, generator, request, raw, run) for generator in generators)
             except (ValueError, OSError, RuntimeError) as exc:
                 persist_entry(entry, exc)
+        if once_daily and state_root == methods/'output/research_queue':
+            try:
+                research_sol_pilot.bind(methods, jobs, now.date().isoformat(), atomic_json)
+            except (ValueError, OSError, KeyError) as exc:
+                journal(event_log, 'sol_pilot_assignment_failed', run_id=run_id, details={'reason': str(exc)})
         journal(event_log,'parallel_dispatch_started',run_id=run_id,
                 details=dict(max_concurrency=max_concurrency, max_attempts=2,
                              providers=sum(len(c[1]['generators']) + ('grok' in consumers[k]) for k, c in contexts.items())))

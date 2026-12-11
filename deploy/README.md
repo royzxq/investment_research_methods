@@ -49,6 +49,14 @@ AI 每天07:30/22:00消费已封口结果；用户2026-10-08已明确授权真�
 
 七天间隔裁决及迁移边界见 [ADR-20261008-research-weekly-cooldown](../docs/adr/ADR-20261008-research-weekly-cooldown.md)。
 
+## 单批 Sol 公告事实试点
+
+在工作根运行 `python3 scripts/research_sol_pilot.py arm YYYY-MM-DD`，让每日调度从北京时间该日起将一次试点绑定到首个合格批次。最多两家公司由 Sol 批量提取公告事实，Astra 继续研究及定价。试点状态保存在 `output/research_queue/sol-facts-pilot-v1.json`。运行 `python3 scripts/research_sol_pilot_metrics.py --save` 可刷新 `output/audits/investment/sol-facts-pilot-v1/metrics.json`。
+
+- **返查次数**按打开原件的次数计。同次打开一份公告核对多个字段或页码计一次，再次打开另计。额外网页或 PDF 返查用本次 CLI 的工具事件和来源登记。缺少登记或已知原件打开记录的用途有歧义时，合计为 `null`，保留可核实的分项。自定义脚本或无法直接识别的资料读取需在批后对照工具记录复核。
+- **未缓存输入**逐次取 CLI 的 `input_tokens - cached_input_tokens`。每家公司汇总一次 Sol 抽取、Astra 各次主研究及各次 T1 复核。已计量的终态失败也记入支出。缺用量时保留已知小计，精确总数为 `null`。同批变化率仅在两组均有完整交付和用量时计算。同公司历史对照使用相同策略及主模型配置，两边均扣除 T1。
+- **关键反证**按本批独立核验的原件与最终报告逐项比对，记录引句、位置、影响、Sol 抽取范围及 Astra 最终是否补回。尚未审阅的公司保留未知。
+
 ## 自动生成 Grok Build 补充报告
 
 生产配置的 `active.grok` 为 Codex＋DSH 批次预留补充研究能力。调度器先发布正式双端封口，再按 `base-divergence/v3` 比较两份已验收价格地图中的 P1、T1。沪深和港股采用同一规则，两项独立判定，任一项命中即派发一次 Grok。
