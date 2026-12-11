@@ -36,8 +36,9 @@ try:
         _strict_json, _validate_request, load_results,
     )
     from .research_paths import company_path, company_runs, refresh_company_index
+    from .research_prompt_inputs import trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
-    from . import research_jev, stock_ai_watchlist, stock_framework_bundle
+    from . import research_authoring, research_jev, stock_ai_watchlist, stock_framework_bundle
     from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
@@ -48,8 +49,9 @@ except ImportError:
         _strict_json, _validate_request, load_results,
     )
     from research_paths import company_path, company_runs, refresh_company_index
+    from research_prompt_inputs import trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
-    import research_jev, stock_ai_watchlist, stock_framework_bundle
+    import research_authoring, research_jev, stock_ai_watchlist, stock_framework_bundle
     import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 
@@ -308,7 +310,7 @@ def framework_bytes(root):
 
 
 def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
-                *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None):
+                *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None, defer_triggers=False):
     day, task_id = request['valuation_date'], task['task_id']
     staged = staging_root(root, request, task, generator, attempt)
     execution = f'execution/{task_id}/{generator}' + ('/retry-1' if attempt == 2 else '')
@@ -337,6 +339,8 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 ''' + '研究折扣基线：' + json.dumps(research_baseline, ensure_ascii=False) + '\n'
         + '非null时必须读取该冻结副本并绑定为audit.baseline；旧版无审计块时逐项摘录原文参数，不能假定无历史。\n\n'
         if research_validation else '')
+    trigger_note = '' if defer_triggers else ('上游触发与缺口（待核验，不作事实证明）：\n'
+        + json.dumps({'sources': task['sources'], 'data_pack_meta': task['data_pack_meta']}, ensure_ascii=False) + '\n\n')
     prefix = f'''使用 stock-research 技能进行股票复研：{task['code']} {task['name']}。估值日{day}，Asia/Shanghai。
 用户授权的候选信号驱动研究，必须实际保存完整报告及价格JSON，不只返回计划。
 工作根：{Path(root).resolve()}；生成端固定为{generator}，不是数据源或业务席位标签。
@@ -357,11 +361,7 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 5. 冻结/否决/确实不可估仍交付依据、补证尝试和解除条件，不为了出数编造；取消P2保持null和原因，不补旧价或派生价。不写 research/INDEX.md、共享索引/latest、框架、技能、代码、生产CSV/飞书，不读凭据，不发消息/交易，不提交或推送Git。
 6. 先完成报告并提取本轮最终P1/P2，再调用 scripts/stock_price_map.py build 和 check，回读实际暂存文件核对报告与JSON。P1只有明确报价时用 p1={{"base":报价}}，原文另有区间才带low/high；仅区间无基准用base=null，不补中值。P1/P2均显式输入，禁止从V50重算P1、补上下沿或代算缺失P2；多报价先裁决。T1的price_condition只交付单一表达式（如股价≥30.85元/股、接近V50上沿时复核、当前不适用或本轮不提供T1报价）；现价、日期、比例公式及解释写报告，按输出契约校验，格式错误在正式发布前拒绝并沿用现有输出失败重试。结构化回执必须绑定本批ID、任务、生成端、日期及输入包SHA256；status=completed时reason必须是JSON null，研究结论写summary，两个路径填上述确切最终相对路径；status=failed时reason写失败原因，两个路径都为null。不能把连接测试或准备文件当成研究完成。
 
-{snapshot_note}{validation_note}\
-上游触发与缺口（待核验，不作事实证明）：
-{json.dumps({'sources': task['sources'], 'data_pack_meta': task['data_pack_meta']}, ensure_ascii=False)}
-
-<research_data_pack>
+{snapshot_note}{validation_note}{trigger_note}<research_data_pack>
 '''.encode('utf-8')
     payload = prefix + pack + b'\n</research_data_pack>\n'
     if len(payload) > MAX_INPUT_BYTES:
@@ -371,12 +371,13 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
-                delivery=None, evidence_workflow=None, ai_watchlist=None):
+                delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False):
     delivery = NEW_CONTRACT if delivery is None else delivery
+    single_copy_inputs = single_copy_inputs and delivery == FORECAST_CONTRACT
     contract = NEUTRAL_CONTRACT if delivery == FORECAST_CONTRACT else delivery
     payload = make_legacy_prompt(request, task, generator, pack, root, frameworks, targets, attempt,
         snapshot=snapshot, maintenance=maintenance, research_validation=research_validation,
-        research_baseline=research_baseline)
+        research_baseline=research_baseline, defer_triggers=single_copy_inputs)
     if contract['price_schema'] == 'stock-research/v3':
         return payload  # Exact historical bytes, including original wording.
     text = payload.decode('utf-8')
@@ -526,7 +527,8 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix = prefix.replace('使用 stock-research 技能进行股票复研', f'使用 {skill} 技能进行股票复研', 1)
         prefix = prefix.replace('先按stock_research_common.md的C0和用户持有目的确定dividend/non_dividend，在报告§0声明理由；有分红不自动路由。',
                                 '本任务按已校验的research_route自动选轨，不再按持有目的重选；在报告§0声明冻结规则及证据。')
-        prefix += ('本任务冻结的自动路由（优先于skill默认人工路由）：' + json.dumps(route, ensure_ascii=False)
+        route_input = '见触发元数据 data_pack_meta.research_route' if single_copy_inputs else json.dumps(route, ensure_ascii=False)
+        prefix += ('本任务冻结的自动路由（优先于skill默认人工路由）：' + route_input
                    + f'。唯一主策略为{route["strategy"]}，执行{skill}。阈值单位是百分点，严格大于才进红利。'
                    '这是研究分工，不是可持续分红/买入资格结论；质量不足须在已选轨内作出否定或缺口判断，不静默换轨。'
                    '不要按运行时行情或当前配置重算；新证据引发的路由变化留下一批明确复评，旧约束逐项接续。'
@@ -546,6 +548,12 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         input_path = (Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']
                       /'framework-snapshot'/scorecard_path(task, generator))
         prefix += earnings_scorecard.instructions(input_path)
+    if single_copy_inputs:
+        # Insert source data after all version-specific wording substitutions.
+        context = dict(sources=task['sources'], **trigger_metadata(task['data_pack_meta']))
+        if 'holding_controls_from' in context:
+            prefix += 'holding_controls_from 将每个共享持仓控制的触发来源指向 evidence 中保留完整 holding_controls 的来源。\n'
+        prefix += '上游触发与缺口（待核验，不作事实证明）：\n' + json.dumps(context, ensure_ascii=False) + '\n\n'
     result = (prefix + '<research_data_pack>\n' + pack_text).encode('utf-8')
     if research_shared_evidence.enabled(dict(evidence_workflow=evidence_workflow)):
         result += b'\n</research_data_pack>\n' + research_shared_evidence.frozen_instructions(generator)
@@ -710,6 +718,9 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
         document['evidence_workflow'] = evidence_workflow
     if delivery is not None:
         document['delivery_contract'] = dict(delivery)
+    if delivery == FORECAST_CONTRACT:
+        document['authoring_aids'] = research_authoring.VERSION
+        document['single_copy_inputs'] = True
     if runtime_plan is not None:
         plan_raw = research_runtime.canonical_bytes(runtime_plan)
         write_new(folder / research_runtime.PLAN_FILENAME, plan_raw)
@@ -844,6 +855,8 @@ def snapshot_hashes(run):
         raise ValueError('framework snapshot manifest mismatch')
     frameworks = {}
     contract = delivery_contract(document)
+    if 'single_copy_inputs' in document and document['single_copy_inputs'] is not True:
+        raise ValueError('unsupported single_copy_inputs setting in snapshot')
     expected = SNAPSHOT_FILES[document['schema_version']]
     if expected != FRAMEWORKS and contract not in BUNDLE_CONTRACTS:
         raise ValueError('strategy bundle requires the current frozen delivery contract')
@@ -895,6 +908,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
     if not (run / 'framework-snapshot').exists():
         migrate_legacy_prepared(run, request, raw, packs, root)
     frameworks, snapshot = snapshot_hashes(run)
+    single_copy_inputs = snapshot.get('single_copy_inputs', False) and snapshot.get('delivery_contract') == FORECAST_CONTRACT
     runtime_plan = research_runtime.load_plan(run, request, raw, snapshot)
     legacy = snapshot.get('legacy_inputs')
     if snapshot['origin'] == 'prepared' and legacy is not None:
@@ -927,7 +941,8 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                                  frameworks, targets, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
-                                 ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'))
+                                 ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
+                                 single_copy_inputs=single_copy_inputs)
             if (input_folder / 'prompt.txt').read_bytes() != prompt:
                 raise ValueError(f"prepared prompt mismatch: {task['task_id']} {generator}")
             record = _strict_json((input_folder / 'input.json').read_bytes(), 'input record')
@@ -936,6 +951,8 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             if _strict_json((folder / 'receipt-schema.json').read_bytes(), 'receipt schema') != receipt_schema(request, task, generator, targets):
                 raise ValueError('prepared receipt schema mismatch')
             verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
+                                                         authoring_aids=snapshot.get('authoring_aids'),
+                                                         single_copy_inputs=single_copy_inputs,
                                                          targets=targets, input_folder=input_folder,
                                                          maintenance=snapshot.get('maintenance'),
                                                          research_validation=snapshot.get('research_validation'),
@@ -985,7 +1002,8 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
-                             evidence_workflow=snapshot.get('evidence_workflow'))
+                             evidence_workflow=snapshot.get('evidence_workflow'),
+                             single_copy_inputs=snapshot.get('single_copy_inputs', False))
         folder = run / 'execution' / task['task_id'] / generator
         write_new(folder / 'prompt.txt', prompt)
         write_new(folder / 'targets.json', encode(targets))
@@ -1138,7 +1156,8 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
                              research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
-                             evidence_workflow=snapshot.get('evidence_workflow'))
+                             evidence_workflow=snapshot.get('evidence_workflow'),
+                             single_copy_inputs=snapshot.get('single_copy_inputs', False))
         folder = run / 'execution' / task['task_id'] / 'dsh'
         write_new(folder / 'prompt.txt', prompt)
         write_new(folder / 'targets.json', encode(targets))
@@ -1635,7 +1654,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                                       maintenance=frozen['maintenance'],
                                       research_validation=frozen['research_validation'],
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],
-                                      evidence_workflow=frozen['evidence_workflow'], ai_watchlist=frozen['ai_watchlist'])
+                                      evidence_workflow=frozen['evidence_workflow'], ai_watchlist=frozen['ai_watchlist'],
+                                      single_copy_inputs=frozen['single_copy_inputs'])
                 first = execution_folder(run, task, generator)
                 prior_path = owned_path(root, first/'entry.json')
                 if prior_path.is_symlink():
@@ -1704,6 +1724,10 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             'release_all_of 只填研究侧约束。按实际证据交付本轮价格和风险。\n').encode('utf-8')
             payload += research_jev.instructions(folder).encode('utf-8')
             payload += workspace_instructions(folder).encode('utf-8')
+            if (generator in ('codex', 'dsh') and frozen['delivery'] == FORECAST_CONTRACT
+                    and frozen['authoring_aids'] == research_authoring.VERSION):
+                payload += research_authoring.prepare(folder, root, run, staged, request, task,
+                                                      generator, frozen, write_new).encode()
             announcement_path = 'runner/stock-announcements.json'
             announcement_bytes = None
             if profile.get('tools', {}).get('stock_disclosures') == 'stock-analysis-v1':

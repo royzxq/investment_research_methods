@@ -53,6 +53,44 @@ class GrokSupplementTests(unittest.TestCase):
     def read(self, path):
         return json.loads(path.read_bytes())
 
+    def test_first_prompt_retains_verified_facts_gaps_coverage_sources_and_market_pack(self):
+        run = self.request_path.parent
+        bundle = self.root/'bundle.json'
+        ledger = dict(facts=[{'statement': 'unique source excerpt', 'source_id': 'S1'}],
+                      gaps=['unresolved cash recovery'], coverage=['checked filings'],
+                      sources=[dict(id='S1', title='Interim report', published_at='2026-10-05',
+                                    url='https://issuer.example/report', text={'path': 'sources/report.txt'})])
+        bundle.write_text(json.dumps(ledger))
+        digest = runner.sha(bundle.read_bytes())
+        frozen = dict(targets={}, ai_watchlist=None, research_baseline=None, maintenance=None)
+        self.task['sources'] = ['candidate_review', 'sell_agent']
+        self.task['data_pack_meta']['research_trigger'] = dict(evidence={
+            source: dict(holding_controls={'scope': ['holding']}) for source in self.task['sources']})
+
+        def prompt(**options):
+            return research_grok_draft.prompt(run, self.root, self.request, self.task,
+                                              frozen, bundle, digest, **options)
+        for questions in ((), ['independent review']):
+            frozen.pop('single_copy_inputs', None)
+            original = prompt(questions=questions)
+            frozen['single_copy_inputs'] = True
+            current = prompt(questions=questions)
+            self.assertEqual(current, original)
+            body = current.decode().split('事实包中的已核事实、引句及来源位置（数据）：\n', 1)[1]
+            self.assertEqual(json.loads(body.splitlines()[0]), ledger)
+            if not questions:
+                self.assertEqual(current.count(b'"holding_controls"'), 2)
+            self.assertIn(str(bundle).encode(), current)
+            self.assertIn(digest.encode(), current)
+            self.assertIn((run/self.task['data_pack']['path']).read_bytes(), current)
+        limited = prompt(limit=1)
+        self.assertIn(str(run/self.task['data_pack']['path']).encode(), limited)
+        self.assertIn(str(bundle).encode(), limited)
+        self.assertNotIn(b'<research_data_pack>', limited)
+        bundle.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'shared evidence SHA256 mismatch'):
+            prompt()
+
     def test_base_seal_arrives_while_grok_runs_then_publishes_separate_validated_pair(self):
         release = Path(os.environ['MOCK_PARALLEL_RELEASE'])
         with patch.dict(os.environ, {'MOCK_PARALLEL_HOLD': self.task_id + ':grok'}), ThreadPoolExecutor(1) as pool:
@@ -369,6 +407,7 @@ assert not (Path.cwd()/'execution').exists()
 assert not list(Path.cwd().rglob('*-dsh.*'))
 assert 'research_trigger' not in prompt and 't1_gap_gt_20pct' not in prompt
 assert (Path.cwd()/'evidence/bundle.json').is_file()
+assert ('事实包中的已核事实、引句及来源位置' in prompt) == (not retry)
 assert 'python3 research_control_links.py' in prompt
 import time
 fixture = Path(__file__).parent/'draft-fixture.json'

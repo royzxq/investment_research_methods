@@ -83,6 +83,48 @@ class FrameworkBundleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.read_request(self.fixture.request_path)
 
+    def test_trigger_projection_round_trips_and_freezes_across_attempts(self):
+        self.enable_bundle()
+        task = self.fixture.request['tasks'][0]
+        task['sources'] = ['candidate_review', 'sell_agent', 'third', 'fourth']
+        controls = {'status': 'review', 'items': [{'value': 1, 'scope': ['holding']}]}
+        evidence = {
+            'candidate_review': dict(holding_controls=controls, review='stock-research-audit/v1'),
+            'sell_agent': dict(holding_controls=dict(reversed(list(controls.items()))), review='sell'),
+            'third': dict(holding_controls=dict(controls, items=[{'value': True, 'scope': ['holding']}])),
+            'fourth': dict(holding_controls=dict(controls, items=[{'value': 1, 'scope': ['entry']}])),
+        }
+        task['data_pack_meta'].update(research_route=self.route(), research_trigger=dict(evidence=evidence))
+        self.fixture.write_request()
+        run = self.prepare()
+        request, _, packs, inputs = runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
+        task = request['tasks'][0]
+        frozen = inputs[task['task_id'], 'codex']
+        self.assertIs(frozen['single_copy_inputs'], True)
+        args = (request, task, 'codex', packs[task['task_id']], self.root, frozen['frameworks'], frozen['targets'])
+        route = json.dumps(task['data_pack_meta']['research_route'], ensure_ascii=False)
+        old = runner.make_prompt(*args).decode()
+        self.assertEqual(old.count(route), 2)
+        for prompt in (frozen['prompt'], runner.make_prompt(*args, attempt=2, single_copy_inputs=True)):
+            text = prompt.decode()
+            self.assertEqual(text.count(route), 1)
+            self.assertIn(b'<research_data_pack>\n' + packs[task['task_id']] + b'\n</research_data_pack>', prompt)
+            context = json.loads(text.split('上游触发与缺口（待核验，不作事实证明）：\n')[1].splitlines()[0])
+            self.assertEqual(context['sources'], task['sources'])
+            self.assertEqual(context['holding_controls_from'], {'sell_agent': 'candidate_review'})
+            records = context['data_pack_meta']['research_trigger']['evidence']
+            self.assertNotIn('holding_controls', records['sell_agent'])
+            for target, source in context['holding_controls_from'].items():
+                records[target]['holding_controls'] = records[source]['holding_controls']
+            self.assertEqual(context['data_pack_meta'], task['data_pack_meta'])
+        manifest = run/'framework-snapshot/manifest.json'
+        snapshot = json.loads(manifest.read_bytes())
+        del snapshot['single_copy_inputs']
+        manifest.chmod(0o644)
+        manifest.write_bytes(runner.encode(snapshot))
+        with self.assertRaisesRegex(ValueError, 'prepared prompt mismatch'):
+            runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
+
     def test_no_payout_route_can_only_resume_an_existing_frozen_batch(self):
         from scripts import dividend_data as dd
         self.enable_bundle()
