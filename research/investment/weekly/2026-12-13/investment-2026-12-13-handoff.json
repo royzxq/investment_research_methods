@@ -1,0 +1,3180 @@
+{
+  "schema": "investment-maintenance/v1",
+  "id": "investment-2026-12-13-handoff",
+  "as_of": "2026-12-13",
+  "revision": null,
+  "status": "adopted",
+  "method_status": "adopted",
+  "generator": "codex",
+  "adoption_basis": "automation-2 已授权 2026-12-13 full + publish 周更。核验 870419d0355d8da68d0c62d6bf6c0ee114753d40 的 #45、#61、#81、#82 及 #83 祖先和八份正文。12/8 #82 改变 C0，按本方法重新评估，接续12/6已采纳记录中的独立触发和撤回。按 BLS 纠正就业月份，撤回两条旧观测归期。仅采用当前方法与本期证据。观测同步 PR 待人工审查，未提前采用。",
+  "method_identity": "stock-strategy-split-v4-common-v7-dcf-v4-ai-v1-pipeline-v1",
+  "methods": {
+    "canonical": {
+      "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+      "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+      "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+    },
+    "compact": {
+      "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+      "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+      "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+    }
+  },
+  "supersedes": [
+    "investment-2026-12-06-handoff"
+  ],
+  "reports": {
+    "market_research": {
+      "path": "research/investment/weekly/2026-12-13/investment-2026-12-13-market-research.md",
+      "sha256": "4f9871436d0ebc769e139e68edc14c0173cc1705a2ee2e53e99efc5992317d6c",
+      "as_of": "2026-12-13"
+    },
+    "change_decision": {
+      "path": "research/investment/weekly/2026-12-13/investment-2026-12-13-change-decision.md",
+      "sha256": "feafcad0e0625eedbbe35f66b91b1b6e03bda84fe18df379c85ff39f9f1b6e57",
+      "as_of": "2026-12-13"
+    }
+  },
+  "evidence": [
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+      "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/employment-period.md",
+      "sha256": "7f263b041ae56ea00e51338c2b9f2ac6aa23e7233271a45f99b9df76211c807b",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/external.json",
+      "sha256": "60e6259dcafc927d149e23639f8a1f9eea931eee958a80c42fcf3f1a283f6a41",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/hk-quotes.json",
+      "sha256": "d7f6a77ea2b70af17af8cbd89b6239600812fd12f2f5e05ba98ea4730de0cb57",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/hk-zh.json",
+      "sha256": "14588f6860e5d0624f777de09e67f988eec29e43a0240900effdcd7ea5ac6676",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+      "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-a-peers-20260930.json.gz",
+      "sha256": "87ff6c8289ce832b963e638e10c50a57bcbeeae6664e25d6887416be4e6b0e57",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-etf-shares.json",
+      "sha256": "fd9bb5594c5be7e8aaaac2d9636228c14c2825a9a31a318fdd0ad7d04fe6af0c",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+      "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/mcp-ann.json",
+      "sha256": "78aec86da45d53a4580fa011569a4e8063d22f4a0de8b7056c3bf3c2dbea4fff",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/mcp-etf.json",
+      "sha256": "bd5a1a8f16f10264b7b2a37588484ea2c32d3753299475c6bc25e517248d62d8",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/method-audit.json",
+      "sha256": "cec401ee960180bfa3f87b1da12d8b23d02d15d78d55c7052101131100a32002",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/peers.json",
+      "sha256": "1976be0cf4fdce90feb7dbff9c822d4482c0d6cba75493452defb276574d9af9",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/pool.json",
+      "sha256": "f5d1e5c5233ff2c10a076cc05e3ecd835cccfd1609e641fd879c753de98a8368",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/r22.json",
+      "sha256": "dba7525a1dcff3bf94274326e410f737688ddbe28ca9c0fc6e1ef66b72d15e1a",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/routes.json",
+      "sha256": "643959985c52f8d3fc169997c24e3db74009c7df8f2aa2fb3e69175b6cda5c34",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+      "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/stock-daily.json",
+      "sha256": "10c99e775a6fc7e69798db65bfba20837f3999ad90a105729a733f7e7ac88189",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/tushare.json",
+      "sha256": "ea86b5745586d661e2db2dd7ce68a9271b6c4e1ea505cf83c515aa9dec0830d1",
+      "as_of": "2026-12-13"
+    },
+    {
+      "path": "research/investment/tracking/ai-business/investment-2026-11-29-ai-watchlist.json",
+      "sha256": "9aa84f79460d4efef295c4a9fd34bf1b74e5d12205254b353cd24a8526f6db53",
+      "as_of": "2026-11-29"
+    },
+    {
+      "path": "research/investment/maintenance/2026-11-06/investment-2026-11-06-etf-relative-production-codex.md",
+      "sha256": "49d72f458d83fc7717789e2467375d9bb01bf8866db7eb3a070b36f98a02696e",
+      "as_of": "2026-11-06"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-06/investment-2026-12-06-handoff.json",
+      "sha256": "0ba24441557627a8e797f54beb4cd77e44aebd8418502951647681f681747cfd",
+      "as_of": "2026-12-06"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
+      "sha256": "71107139f4c9bf927515dc4bce26c9174440e1de02dd44a7c04b813d29bc8382",
+      "as_of": "2026-12-06"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-06/investment-2026-12-06-change-decision.md",
+      "sha256": "2253d576935d0cc5128581dcafbfe12b1026fd102fa70ce1f54ee6d26d074b4d",
+      "as_of": "2026-12-06"
+    }
+  ],
+  "withdrawn_sources": [
+    {
+      "path": "research/investment/weekly/2026-10-11/investment-2026-10-11-change-decision.md",
+      "sha256": "06b59f529cf18cbfe55c08dffe10ca99ecb8c75ed5fbba6678e43fe681b2187a"
+    },
+    {
+      "path": "research/investment/weekly/2026-11-01/investment-2026-11-01-handoff.json",
+      "sha256": "fda43aaf255b7923a81eac8be8f70579b8011b09ab0c9c091de07d283b7fe08b"
+    },
+    {
+      "path": "research/investment/weekly/2026-11-06/investment-2026-11-06-handoff-r2.json",
+      "sha256": "55cb5e344a07d90e3582a607e1e1d204570f1760e46ea3b7fcbae54b2cb489b4"
+    },
+    {
+      "path": "research/investment/weekly/2026-11-06/investment-2026-11-06-handoff-r3.json",
+      "sha256": "1bcfb1598deadff205fbf0ba42b6b0c494339690b9d89a0e3b33ddc4ddc01d6c"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/withdrawn/us_nonfarm_payroll_change-old-period.json",
+      "sha256": "fb194d79e249eb3c7b6148585ac00eeb3dee40a449cf9e314a454406522a549e",
+      "as_of": "2026-12-06",
+      "scope": "仅撤回 #81 合入后两份观测中 us_nonfarm_payroll_change 的 October period 标签，目标是两个相同的原对象字节片段。不得用作10月证据。",
+      "origin_commit": "c3da5b5fdcbe3d579fdffebaaac8061c7296498a",
+      "observation_id": "us_nonfarm_payroll_change"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/withdrawn/us_unemployment_rate-old-period.json",
+      "sha256": "496a04be1e2eac0589c2f37dc8d30f1e7601c18e1cb4b4338c38f2edef0cd034",
+      "as_of": "2026-12-06",
+      "scope": "仅撤回 #81 合入后两份观测中 us_unemployment_rate 的 October period 标签，目标是两个相同的原对象字节片段。不得用作10月证据。",
+      "origin_commit": "c3da5b5fdcbe3d579fdffebaaac8061c7296498a",
+      "observation_id": "us_unemployment_rate"
+    }
+  ],
+  "changes": [
+    {
+      "kind": "state_refresh",
+      "summary": "M3–4 加息25bp且2027路径上修，12/7和8十年CMT两窗触发，最新五日未达。R2出口未达，实质暴露逐项交接。"
+    },
+    {
+      "kind": "state_refresh",
+      "summary": "M1–2 购进和出厂价差扩大至3.1个百分点，R20最新同月10月仍未达。D5深化，R21和原重建分别未达。"
+    },
+    {
+      "kind": "state_refresh",
+      "summary": "C1–3 银行分配、资本债与公司股本，复核派息权、分母、AI及药品节点。C0核零留底六只，未发现换轨。"
+    },
+    {
+      "kind": "state_refresh",
+      "summary": "L1–3 与 B-A 至 B-H 实测份额、成交、价差和共同窗收益。前瞻未量化，不改价格。"
+    },
+    {
+      "kind": "state_refresh",
+      "summary": "接续11项与新增31项共42项pending。配对索引仅供定位，完成0。"
+    },
+    {
+      "kind": "evidence_correction",
+      "summary": "撤回#81两份正文中两项美国就业归期为10月的标签。BLS 12/4披露的是11月非农−6000人及失业率4.0%。原数、事件日、方法和待复评不变。",
+      "scope": [
+        "us_nonfarm_payroll_change",
+        "us_unemployment_rate"
+      ],
+      "corrected_period": "2026-11",
+      "source": {
+        "path": "research/investment/weekly/2026-12-13/evidence/employment-period.md",
+        "sha256": "7f263b041ae56ea00e51338c2b9f2ac6aa23e7233271a45f99b9df76211c807b",
+        "as_of": "2026-12-13"
+      }
+    },
+    {
+      "kind": "method_change",
+      "status": "adopted",
+      "summary": "12/8 已合并 #82，共享 C0 的缺字段核零。仅接续跨周已采纳变化，本周无新增规则提案。",
+      "definition": "最近不晚于估值日且不超过7个自然日的有效未复权正收盘。TTM税前率缺失且核实过去一年左开右闭现金总额零时实算0%。A股须明确零分配、旧正额预案实施和除息可核，港股须完整现金事件和因子，短上市从已核首日算。减同日人民币十年国债，默认A严格>2、港严格>3.5个百分点走红利，否则普通。缺证pending，补齐重算，已冻不重路由。",
+      "economic_reason": "可验证的零现金可以计算筛选利差。信息缺失并不意味着无分配，错路由会选错估值模型。",
+      "scope": "A/H自动分流与后续新任务，HKD与CNY仅跨币种筛选。红利HD6不沿用这一跨币种利差。",
+      "positive_case": "688981.SH 12/11收119.34元，现金0笔，0%减1.5173%为−1.5173个百分点，普通。",
+      "negative_case": "空查询、正额预案未核实际除息、港股因子断档均不能核零。缺同日债息时可留已核0%，利差仍空。",
+      "boundary_case": "利差恰2或3.5不进红利。7日可用、8日超龄，短上市须含首日。窗口内发生正额派息即退出核零分支。",
+      "compatibility_impact": "共享依赖改变双方法指纹。旧冻结按原输入，保留全部独立控制和复评时钟。无全局兼容声明。旧报告按事项核兼容，不回填新版审计。"
+    }
+  ],
+  "classification": {
+    "evidence_correction": true,
+    "method_change": true,
+    "state_refresh": true,
+    "update_needed": true
+  },
+  "rule_evaluations": [
+    {
+      "rule_id": "UST10Y/historical-review-open",
+      "rule_status": "adopted",
+      "as_of": "2026-10-25",
+      "result": "triggered",
+      "affected_objects": [
+        "all"
+      ],
+      "summary": "10/18接续确认历史五日>5%强制复评；未取得受暴露公司完成凭证，保留开放事项，不等于全市场自动冻结。 10/9首次触发的10/5–9序列见10/11未撤回市场研究，仅作历史事实。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-10-18/evidence/source-ledger.md",
+          "sha256": "b905655b6c8644a4a43b3618d02b9a29d58ed1ebfc493d0f95a087e6a5ffa42c",
+          "as_of": "2026-10-18"
+        },
+        {
+          "path": "research/investment/weekly/2026-10-25/evidence/adoption-review.md",
+          "sha256": "5670732b9b9253f7f33e04a0e3cb99b0901dcbee9d78fbb7f5e883e559ec3224",
+          "as_of": "2026-10-25"
+        },
+        {
+          "path": "research/investment/weekly/2026-10-11/investment-2026-10-11-market-research.md",
+          "sha256": "4906a6f05f50fe4db622b39c7f82e5d59ab3f1661275341eed95ccdb81ce7dee",
+          "as_of": "2026-10-11"
+        }
+      ],
+      "trigger_date": "2026-10-09"
+    },
+    {
+      "rule_id": "R6/S5548-named-exposure",
+      "rule_status": "adopted",
+      "as_of": "2026-10-25",
+      "result": "triggered",
+      "affected_objects": [
+        "SZ-300308",
+        "SZ-300502"
+      ],
+      "summary": "历史已触发复评事项仍开放；原触发日保留，最新进程/公司入账缺完成凭证。9/24原始提案命名式风险接续pending；最新全立法行动链及实际收入敞口仍unknown，无全面禁令判断。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-10-18/evidence/source-ledger.md",
+          "sha256": "b905655b6c8644a4a43b3618d02b9a29d58ed1ebfc493d0f95a087e6a5ffa42c",
+          "as_of": "2026-10-18"
+        },
+        {
+          "path": "research/investment/weekly/2026-10-25/evidence/adoption-review.md",
+          "sha256": "5670732b9b9253f7f33e04a0e3cb99b0901dcbee9d78fbb7f5e883e559ec3224",
+          "as_of": "2026-10-25"
+        }
+      ],
+      "trigger_date": "2026-09-24"
+    },
+    {
+      "rule_id": "Precheck2/Hengrui-settlement",
+      "rule_status": "adopted",
+      "as_of": "2026-10-25",
+      "result": "triggered",
+      "affected_objects": [
+        "SH-600276",
+        "HK-01276"
+      ],
+      "summary": "历史已触发复评事项仍开放；原触发日保留，最新进程/公司入账缺完成凭证。原合同预期Q4，未核交割/到账/收入，延续受影响部分核验pending。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-10-18/evidence/source-ledger.md",
+          "sha256": "b905655b6c8644a4a43b3618d02b9a29d58ed1ebfc493d0f95a087e6a5ffa42c",
+          "as_of": "2026-10-18"
+        },
+        {
+          "path": "research/investment/weekly/2026-10-25/evidence/adoption-review.md",
+          "sha256": "5670732b9b9253f7f33e04a0e3cb99b0901dcbee9d78fbb7f5e883e559ec3224",
+          "as_of": "2026-10-25"
+        }
+      ],
+      "trigger_date": "2026-09-29"
+    },
+    {
+      "rule_id": "Precheck2/Akeso-income-attribution",
+      "rule_status": "adopted",
+      "as_of": "2026-10-25",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-09926"
+      ],
+      "summary": "历史已触发复评事项仍开放；原触发日保留，最新进程/公司入账缺完成凭证。AZ20亿美元交割对象为Summit；康方实际权益/里程碑/入账另核，原核验事项pending。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-10-18/evidence/source-ledger.md",
+          "sha256": "b905655b6c8644a4a43b3618d02b9a29d58ed1ebfc493d0f95a087e6a5ffa42c",
+          "as_of": "2026-10-18"
+        },
+        {
+          "path": "research/investment/weekly/2026-10-25/evidence/adoption-review.md",
+          "sha256": "5670732b9b9253f7f33e04a0e3cb99b0901dcbee9d78fbb7f5e883e559ec3224",
+          "as_of": "2026-10-25"
+        }
+      ],
+      "trigger_date": "2026-10-05"
+    },
+    {
+      "rule_id": "UST10Y/rolling-five-gt5-in-week",
+      "rule_status": "adopted",
+      "as_of": "2026-11-22",
+      "observed_at": "2026-11-18",
+      "result": "triggered",
+      "affected_objects": [
+        "all"
+      ],
+      "summary": "11/18和11/19截止的各五个美国交易日全数严格>5%；限有实际久期或再融资暴露对象。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/sources.json",
+          "sha256": "9e19f2d760b58505cd1e1ab0cddec020df140d1b9a9d9addea94062dc5f5efaa",
+          "as_of": "2026-11-22"
+        },
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/calculations.json",
+          "sha256": "5bd66a28e807482ea9a81cb060fb43bc108d47d9b630069d29974cbfc6887ce9",
+          "as_of": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/Akeso-ivonescimab-US-CRL",
+      "rule_status": "adopted",
+      "as_of": "2026-11-22",
+      "observed_at": "2026-11-16",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-09926"
+      ],
+      "summary": "美国EGFR突变非鳞NSCLC限定适应症，复核新试验、时点、合作权益与普通股现金。旧事项独立，历史缺当日专项留底。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/sources.json",
+          "sha256": "9e19f2d760b58505cd1e1ab0cddec020df140d1b9a9d9addea94062dc5f5efaa",
+          "as_of": "2026-11-22"
+        },
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/company-inventory.json",
+          "sha256": "2cfa2638e9b7b3ee79e68f0ba9c1951ddfec0f90114fd900af088384a8cfc19d",
+          "as_of": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/Tencent-Q3-cash",
+      "rule_status": "adopted",
+      "as_of": "2026-11-22",
+      "observed_at": "2026-11-18",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-00700"
+      ],
+      "summary": "Q3 FCF -691亿元，核预付算力和现金恢复及分配覆盖。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/sources.json",
+          "sha256": "9e19f2d760b58505cd1e1ab0cddec020df140d1b9a9d9addea94062dc5f5efaa",
+          "as_of": "2026-11-22"
+        },
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/company-inventory.json",
+          "sha256": "2cfa2638e9b7b3ee79e68f0ba9c1951ddfec0f90114fd900af088384a8cfc19d",
+          "as_of": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/Alibaba-SepQ-cash",
+      "rule_status": "adopted",
+      "as_of": "2026-11-22",
+      "observed_at": "2026-11-19",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-09988"
+      ],
+      "summary": "九月季FCF -344.72亿元，拆分经常云收入、设备开支、客户预付与现金回收。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/sources.json",
+          "sha256": "9e19f2d760b58505cd1e1ab0cddec020df140d1b9a9d9addea94062dc5f5efaa",
+          "as_of": "2026-11-22"
+        },
+        {
+          "path": "research/investment/weekly/2026-11-22/evidence/company-inventory.json",
+          "sha256": "2cfa2638e9b7b3ee79e68f0ba9c1951ddfec0f90114fd900af088384a8cfc19d",
+          "as_of": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/Xiaomi-Q3-post-event",
+      "rule_status": "adopted",
+      "as_of": "2026-11-29",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-01810"
+      ],
+      "summary": "11/24盘前报告§8要求在该日晚季报后复评，实际分部毛利和投入归属见研究。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-11-29/investment-2026-11-29-market-research.md",
+          "sha256": "c2c4c214d7e92d54bea781057c9502efc6fcd879cd6bb98b0125f743765f9476",
+          "as_of": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/Akeso-HARMONi3-squamous",
+      "rule_status": "adopted",
+      "as_of": "2026-12-06",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-09926"
+      ],
+      "summary": "11/30披露一线鳞癌PFS积极，OS未最终、安全性及商业/注册路径需复评；不覆盖原CRL。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-06/evidence/source-ledger.md",
+          "sha256": "167b70bc54696eed8a79e64d24ea10ef8beffce784852a6d772489e4b1bb1803",
+          "as_of": "2026-12-06"
+        }
+      ],
+      "trigger_date": "2026-11-30"
+    },
+    {
+      "rule_id": "R6/Alibaba-BIS-remote-access-FAQ",
+      "rule_status": "adopted",
+      "as_of": "2026-12-06",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-09988"
+      ],
+      "summary": "12/1BIS明确既有服务授权期及新服务边界，公司合同、采购和资本回报路径需定向复评，不假定统一断供。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-06/evidence/source-ledger.md",
+          "sha256": "167b70bc54696eed8a79e64d24ea10ef8beffce784852a6d772489e4b1bb1803",
+          "as_of": "2026-12-06"
+        }
+      ],
+      "trigger_date": "2026-12-01"
+    },
+    {
+      "rule_id": "D5/deepening",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "A"
+      ],
+      "summary": "本周科创50均低于1516.2，12/7–9成交低于1.6万亿，深化保持。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/external.json",
+          "sha256": "60e6259dcafc927d149e23639f8a1f9eea931eee958a80c42fcf3f1a283f6a41",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-11"
+    },
+    {
+      "rule_id": "R21/repair-exit",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A"
+      ],
+      "summary": "12/9–11 指数全未达，首日成交未达，末日完整两融unknown。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "D5/original-rebuild",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A"
+      ],
+      "summary": "成交三日均未越2，科创50未收复1577.36，独立原路径未触发。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "UST10Y/latest-five-gt5",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "12/7–11 为5.01、5.01、4.92、4.93、4.88%，不清除旧触发。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "UST30Y/new-high",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "本周未越5.60%历史锚。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R2/FOMC-release",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "加息且路径未回撤，未达常态化复核条件。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R2/CPI-gt4",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "11月美国同比3.7%，单项未触发。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R3/R18-earnings-offset",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "维持原高估值成长从严档，盈利对冲与压缩逐股核。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R20/domestic-release",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "最近可核同月10月社零+0.4%及贷款同比少增3200亿元。11月未配齐。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R20/November-pair",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "11月贷款未核，11月社零尚未到预定时刻。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/Dec15-NBS-prewindow",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "预定12/15 10:00，截止早于前48小时，仅实质暴露核预案。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R14/new-threshold",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "ICE同主力合约结算连续序列缺口。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R17/gold-dollar",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "黄金与美元对应连续读数缺口。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R19/policy-second-link",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "会议方向已核，预算、招标至收入第二环待证。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R7/capex-and-orders",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "缺同客户指引与本地订单转弱合取。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/S5548-new-action",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "未见可核新程序原文，既有复评保留。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/CMB-residual-controls",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "SH-600036"
+      ],
+      "summary": "招行旧报告中的会议、价格等独立控制逐项查，未据日历推断解除。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R22",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "历史实测可用，因果、深度和前瞻机会成本未量化。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/r22.json",
+          "sha256": "dba7525a1dcff3bf94274326e410f737688ddbe28ca9c0fc6e1ef66b72d15e1a",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/hk-quotes.json",
+          "sha256": "d7f6a77ea2b70af17af8cbd89b6239600812fd12f2f5e05ba98ea4730de0cb57",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "C0/route-invalidated",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "not_triggered",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "仅限routes留底17例核零任务，未查见需变更主策略的实例。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/routes.json",
+          "sha256": "643959985c52f8d3fc169997c24e3db74009c7df8f2aa2fb3e69175b6cda5c34",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "VALUATION/4.1A-dividend",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "已核方案、权利与资本债，长期可持续金额仍须个股论证。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "VALUATION/4.1BCD-capital-dcf",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "unknown",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "已核若干资本桥事实，未统一量化归属、税损和投用条件。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/peers.json",
+          "sha256": "1976be0cf4fdce90feb7dbff9c822d4482c0d6cba75493452defb276574d9af9",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "EMPLOYMENT/October-period-labels",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "invalidated",
+      "affected_objects": [
+        "A",
+        "HK"
+      ],
+      "summary": "11月读数不可作为10月证据，原数与12/4披露日保留。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/employment-period.md",
+          "sha256": "7f263b041ae56ea00e51338c2b9f2ac6aa23e7233271a45f99b9df76211c807b",
+          "as_of": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "rule_id": "R6/FOMC-SEP-outcome",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-00941",
+        "HK-01810",
+        "HK-01952",
+        "HK-02513",
+        "HK-06886",
+        "SH-600900",
+        "SH-600938",
+        "SH-601717",
+        "SH-601877",
+        "SH-605499",
+        "SH-688356",
+        "SZ-000333",
+        "SZ-300750"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-10"
+    },
+    {
+      "rule_id": "R6/CN-Nov-price-release",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-01810",
+        "HK-02513",
+        "HK-06886",
+        "SH-600938",
+        "SH-601877"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-09"
+    },
+    {
+      "rule_id": "R6/US-Nov-CPI-release",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-01810",
+        "HK-02513",
+        "SH-601877"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-10"
+    },
+    {
+      "rule_id": "UST10Y/rolling-five-gt5",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-01810",
+        "HK-02513"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-07"
+    },
+    {
+      "rule_id": "UST10Y/rolling-five-gt5",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-01810",
+        "HK-02513"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-08"
+    },
+    {
+      "rule_id": "R6/SCP001-maturity",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "SH-600900"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-07"
+    },
+    {
+      "rule_id": "R6/Dongpeng-Q3-briefing",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "SH-605499"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-09"
+    },
+    {
+      "rule_id": "R6/Unicom-Q3-briefing",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "SH-600050"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-11"
+    },
+    {
+      "rule_id": "R6/NVIDIA-hearings",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "HK-09988"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-01"
+    },
+    {
+      "rule_id": "R6/US-employment",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "SH-600036"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-04"
+    },
+    {
+      "rule_id": "BUYBACK_CAPITAL",
+      "rule_status": "adopted",
+      "as_of": "2026-12-13",
+      "result": "triggered",
+      "affected_objects": [
+        "SZ-000333"
+      ],
+      "summary": "具体暴露、证据和需复核假设见同日变化报告第6节。事件进入结果复核或资本核对，未认定经营损失、研究完成或交易。",
+      "evidence": [
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/sources.md",
+          "sha256": "ba67b9a37f90e10374c3a383e69090ff270766e750c5b4fedb4961aa08af5959",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+          "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/market.json",
+          "sha256": "1df564b83548c317e5facbb0151e1421692bf927f0f014be872bb6fb50afa9f2",
+          "as_of": "2026-12-13"
+        },
+        {
+          "path": "research/investment/weekly/2026-12-13/evidence/docs.json",
+          "sha256": "6ae8077c6ec749aab24e43f78041d04a85df58b8124e5dac2acdbb0a183729b4",
+          "as_of": "2026-12-13"
+        }
+      ],
+      "trigger_date": "2026-12-12"
+    }
+  ],
+  "reviews": [
+    {
+      "company": "SZ-300308",
+      "trigger_id": "R6/S5548-named-exposure",
+      "trigger_date": "2026-09-24",
+      "identified_at": "2026-10-18",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-10-25",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework.md",
+          "sha256": "c570475a042643df8ecad64a92b50ee86d4816a983430ce805d76f17a88c3378",
+          "method_sha256": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework_compact.md",
+          "sha256": "7abbcae54201ae58765abac70e7b50ae35fb2764b9133d41da23e2863d38c673",
+          "method_sha256": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+        }
+      },
+      "note": "原触发日及历史方法/证据截止保留；当前方法为controls-v2-etf-relative-v1，与历史方法并非仅观测差异。尚无对应事项完成配对及必要方法兼容验收，不关闭pending、不启动批次、不重置168小时冷却。 2026-11-12接续分红基础估值方法，原pending与触发时钟继续保留，实际完成按新方法核验。 2026-11-14本地dev方法接续：历史方法/触发日/证据截止保持；未来完成核资本及DCF适用审计，隔离实验不关闭pending。 2026-11-15核main已部署；当前方法正文冻结重新绑定，原触发/历史方法/截止不改，配对盘点不等于触发事项或兼容验收完成。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SZ-300502",
+      "trigger_id": "R6/S5548-named-exposure",
+      "trigger_date": "2026-09-24",
+      "identified_at": "2026-10-18",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-10-25",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework.md",
+          "sha256": "c570475a042643df8ecad64a92b50ee86d4816a983430ce805d76f17a88c3378",
+          "method_sha256": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework_compact.md",
+          "sha256": "7abbcae54201ae58765abac70e7b50ae35fb2764b9133d41da23e2863d38c673",
+          "method_sha256": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+        }
+      },
+      "note": "原触发日及历史方法/证据截止保留；当前方法为controls-v2-etf-relative-v1，与历史方法并非仅观测差异。尚无对应事项完成配对及必要方法兼容验收，不关闭pending、不启动批次、不重置168小时冷却。 2026-11-12接续分红基础估值方法，原pending与触发时钟继续保留，实际完成按新方法核验。 2026-11-14本地dev方法接续：历史方法/触发日/证据截止保持；未来完成核资本及DCF适用审计，隔离实验不关闭pending。 2026-11-15核main已部署；当前方法正文冻结重新绑定，原触发/历史方法/截止不改，配对盘点不等于触发事项或兼容验收完成。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600276",
+      "trigger_id": "Precheck2/Hengrui-settlement",
+      "trigger_date": "2026-09-29",
+      "identified_at": "2026-10-18",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-10-25",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework.md",
+          "sha256": "c570475a042643df8ecad64a92b50ee86d4816a983430ce805d76f17a88c3378",
+          "method_sha256": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework_compact.md",
+          "sha256": "7abbcae54201ae58765abac70e7b50ae35fb2764b9133d41da23e2863d38c673",
+          "method_sha256": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+        }
+      },
+      "note": "原触发日及历史方法/证据截止保留；当前方法为controls-v2-etf-relative-v1，与历史方法并非仅观测差异。尚无对应事项完成配对及必要方法兼容验收，不关闭pending、不启动批次、不重置168小时冷却。 2026-11-12接续分红基础估值方法，原pending与触发时钟继续保留，实际完成按新方法核验。 2026-11-14本地dev方法接续：历史方法/触发日/证据截止保持；未来完成核资本及DCF适用审计，隔离实验不关闭pending。 2026-11-15核main已部署；当前方法正文冻结重新绑定，原触发/历史方法/截止不改，配对盘点不等于触发事项或兼容验收完成。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01276",
+      "trigger_id": "Precheck2/Hengrui-settlement",
+      "trigger_date": "2026-09-29",
+      "identified_at": "2026-10-18",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-10-25",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework.md",
+          "sha256": "c570475a042643df8ecad64a92b50ee86d4816a983430ce805d76f17a88c3378",
+          "method_sha256": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework_compact.md",
+          "sha256": "7abbcae54201ae58765abac70e7b50ae35fb2764b9133d41da23e2863d38c673",
+          "method_sha256": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+        }
+      },
+      "note": "原触发日及历史方法/证据截止保留；当前方法为controls-v2-etf-relative-v1，与历史方法并非仅观测差异。尚无对应事项完成配对及必要方法兼容验收，不关闭pending、不启动批次、不重置168小时冷却。 2026-11-12接续分红基础估值方法，原pending与触发时钟继续保留，实际完成按新方法核验。 2026-11-14本地dev方法接续：历史方法/触发日/证据截止保持；未来完成核资本及DCF适用审计，隔离实验不关闭pending。 2026-11-15核main已部署；当前方法正文冻结重新绑定，原触发/历史方法/截止不改，配对盘点不等于触发事项或兼容验收完成。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-09926",
+      "trigger_id": "Precheck2/Akeso-income-attribution",
+      "trigger_date": "2026-10-05",
+      "identified_at": "2026-10-18",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-10-25",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework.md",
+          "sha256": "c570475a042643df8ecad64a92b50ee86d4816a983430ce805d76f17a88c3378",
+          "method_sha256": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-01/evidence/investment-2026-11-01-handoff-methods/investment_framework_compact.md",
+          "sha256": "7abbcae54201ae58765abac70e7b50ae35fb2764b9133d41da23e2863d38c673",
+          "method_sha256": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+        }
+      },
+      "note": "原触发日及历史方法/证据截止保留；当前方法为controls-v2-etf-relative-v1，与历史方法并非仅观测差异。尚无对应事项完成配对及必要方法兼容验收，不关闭pending、不启动批次、不重置168小时冷却。 2026-11-12接续分红基础估值方法，原pending与触发时钟继续保留，实际完成按新方法核验。 2026-11-14本地dev方法接续：历史方法/触发日/证据截止保持；未来完成核资本及DCF适用审计，隔离实验不关闭pending。 2026-11-15核main已部署；当前方法正文冻结重新绑定，原触发/历史方法/截止不改，配对盘点不等于触发事项或兼容验收完成。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-09926",
+      "trigger_id": "R6/Akeso-ivonescimab-US-CRL",
+      "trigger_date": "2026-11-16",
+      "identified_at": "2026-11-22",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-11-22",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-22/evidence/investment-2026-11-22-handoff-methods/investment_framework.md",
+          "sha256": "1d6517bd875d786f6ab211ca02bd67adb802db4d61cff5d70aa4b454f884f040",
+          "method_sha256": "bc7388d3e58e98c879b376816ac659d4a8cb701a03cf09cfb19f09b506fc1a7a"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-22/evidence/investment-2026-11-22-handoff-methods/investment_framework_compact.md",
+          "sha256": "0d6a136d0f1c5015c870dc13a661039b01bb5f143fbadc3e2c562bd3f02afdec",
+          "method_sha256": "3925fe6e56df62ea659c4c4ccb5ff477c2d0c1eda28e48515565d96ca6f6d364"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "note": "美国EGFR突变非鳞NSCLC限定适应症，复核新试验、时点、合作权益与普通股现金。旧事项独立，历史缺当日专项留底。",
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-00700",
+      "trigger_id": "R6/Tencent-Q3-cash",
+      "trigger_date": "2026-11-18",
+      "identified_at": "2026-11-22",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-11-22",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-22/evidence/investment-2026-11-22-handoff-methods/investment_framework.md",
+          "sha256": "1d6517bd875d786f6ab211ca02bd67adb802db4d61cff5d70aa4b454f884f040",
+          "method_sha256": "bc7388d3e58e98c879b376816ac659d4a8cb701a03cf09cfb19f09b506fc1a7a"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-22/evidence/investment-2026-11-22-handoff-methods/investment_framework_compact.md",
+          "sha256": "0d6a136d0f1c5015c870dc13a661039b01bb5f143fbadc3e2c562bd3f02afdec",
+          "method_sha256": "3925fe6e56df62ea659c4c4ccb5ff477c2d0c1eda28e48515565d96ca6f6d364"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "note": "Q3 FCF -691亿元，核预付算力和现金恢复及分配覆盖。",
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-SepQ-cash",
+      "trigger_date": "2026-11-19",
+      "identified_at": "2026-11-22",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-11-22",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-22/evidence/investment-2026-11-22-handoff-methods/investment_framework.md",
+          "sha256": "1d6517bd875d786f6ab211ca02bd67adb802db4d61cff5d70aa4b454f884f040",
+          "method_sha256": "bc7388d3e58e98c879b376816ac659d4a8cb701a03cf09cfb19f09b506fc1a7a"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-22/evidence/investment-2026-11-22-handoff-methods/investment_framework_compact.md",
+          "sha256": "0d6a136d0f1c5015c870dc13a661039b01bb5f143fbadc3e2c562bd3f02afdec",
+          "method_sha256": "3925fe6e56df62ea659c4c4ccb5ff477c2d0c1eda28e48515565d96ca6f6d364"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "note": "九月季FCF -344.72亿元，拆分经常云收入、设备开支、客户预付与现金回收。",
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/Xiaomi-Q3-post-event",
+      "trigger_date": "2026-11-24",
+      "identified_at": "2026-11-29",
+      "status": "pending",
+      "evidence_cutoff": "2026-11-29",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-11-29/evidence/investment-2026-11-29-handoff-methods/investment_framework.md",
+          "sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+          "method_sha256": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-11-29/evidence/investment-2026-11-29-handoff-methods/investment_framework_compact.md",
+          "sha256": "63efacfc53703fbfe8ad85989208910cc960d9bbb7d60894ab1f6c0404105a41",
+          "method_sha256": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion": null,
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "note": "11/24 报告早于季度公告。核共同业务预期、现金、稀释和新持有回报论证。",
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-09926",
+      "trigger_id": "R6/Akeso-HARMONi3-squamous",
+      "trigger_date": "2026-11-30",
+      "identified_at": "2026-12-06",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-12-06",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-06/evidence/investment-2026-12-06-handoff-methods/investment_framework.md",
+          "sha256": "2eabbb3b7c8b76f862c5940e86281011a6ad08ee19a148bdd2878067c0e0bd28",
+          "method_sha256": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-06/evidence/investment-2026-12-06-handoff-methods/investment_framework_compact.md",
+          "sha256": "95b4496ea5614e3797804a253c3394ca9194fa90f9f28b9fb12983b74ecf7fbb",
+          "method_sha256": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "note": "仅产生待复评，不代表公司研究或交易已完成；与既有触发独立保留。",
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-BIS-remote-access-FAQ",
+      "trigger_date": "2026-12-01",
+      "identified_at": "2026-12-06",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2026-12-06",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-06/evidence/investment-2026-12-06-handoff-methods/investment_framework.md",
+          "sha256": "2eabbb3b7c8b76f862c5940e86281011a6ad08ee19a148bdd2878067c0e0bd28",
+          "method_sha256": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-06/evidence/investment-2026-12-06-handoff-methods/investment_framework_compact.md",
+          "sha256": "95b4496ea5614e3797804a253c3394ca9194fa90f9f28b9fb12983b74ecf7fbb",
+          "method_sha256": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "note": "仅产生待复评，不代表公司研究或交易已完成；与既有触发独立保留。",
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-00941",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_WINDOW",
+      "origin_report_sha256": "57e2be5d1c07d45c2c1e8fa1e3f41e02a02e19fa50099503265f3bc6c49da3a1",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "港元必要回报、人民币派息换汇与现金覆盖",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_SEP_20261209",
+      "origin_report_sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "港元折现、美元融资及远期研发回收",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01952",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_SEP_20261209",
+      "origin_report_sha256": "5748dcd49c9ab7ec9211f69e502d0dfbee7b5bd7ae116cd54281007ea3fcfe83",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "并购贷款重定价、偿付和药品现金流久期",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-02513",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "origin_report_sha256": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "美元到期融资、算力投入和经营回款",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-06886",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "origin_report_sha256": "ae838f110e2019f713d568909c7475210b33e5bf194cdd8ec03afe64cedb3cb2",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "境外票据滚续及跨境资产重定价",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600900",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "origin_report_sha256": "9964f6d54889d3c133388192f386c6a3fc0a69b5f99a1e19a724207d35ff088d",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "水电长现金流、浮息债务与偿债压力",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600938",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "origin_report_sha256": "89c5c2d893b25e33b6d0b14679f78ee74bbafd52f2a0dc0a43639ddfb8a97b5e",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "美元油价、上游现金和股息必要回报",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-601717",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_SEP_20261209",
+      "origin_report_sha256": "918d8d62aaa95d4d897a32735e2b51172087c1d667ad710b70ef295ee29c61be",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "设备业务汇兑、资本成本及普通股可得现金",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-601877",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_20261210",
+      "origin_report_sha256": "91e96e6be75a59dba84204e723c639570976d5dcab3b450bc3c46ac5a5c64995",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "项目融资、租赁滚续及授信到期",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-605499",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_SEP_20261209",
+      "origin_report_sha256": "89521cb5ae5661b8832150cb1f82d467f615e6aa3e4619d6a00b29db4cbb5818",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "长久期股利折现及必要回报",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-688356",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FED_POLICY_20261208",
+      "origin_report_sha256": "4f3b91923d6b5048eb362ba6ca80dfd94c06356d073a772224fb8e5b4bcfea94",
+      "origin_method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "origin_valuation_date": "2026-12-07",
+      "note": "长期经营现金流折现与汇率",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SZ-000333",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_20261208",
+      "origin_report_sha256": "f53fa0e70340cc9ce8075a682410c43fb7021301d44fd8357d38c61654d5651a",
+      "origin_method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "origin_valuation_date": "2026-12-07",
+      "note": "境外收入、汇兑、可转债再融资",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SZ-300750",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_FOMC_202612",
+      "origin_report_sha256": "c088c7f4264e2fc28383bba195e7f87d991beff70ba3eaf3dcd9bb0a160ce129",
+      "origin_method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "origin_valuation_date": "2026-12-07",
+      "note": "海外项目融资、订单久期与投入回收",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_NBS_PPI_20261209",
+      "origin_report_sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "耐用品售价、库存与零部件成本",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-02513",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_CN_PRICE_20261209",
+      "origin_report_sha256": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "算力合同成本与客户预算",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-06886",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_NBS_20261209",
+      "origin_report_sha256": "ae838f110e2019f713d568909c7475210b33e5bf194cdd8ec03afe64cedb3cb2",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "信用对手、金融投资与资金成本",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600938",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_CN_PPI_20261209",
+      "origin_report_sha256": "89c5c2d893b25e33b6d0b14679f78ee74bbafd52f2a0dc0a43639ddfb8a97b5e",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "油价与购进成本的分子、分母传递",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-601877",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_PPI_20261209",
+      "origin_report_sha256": "91e96e6be75a59dba84204e723c639570976d5dcab3b450bc3c46ac5a5c64995",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "材料采购、售价结算和收付时点",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/US-Nov-CPI-release",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_US_CPI_20261210",
+      "origin_report_sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "利率压缩与盈利对冲",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-02513",
+      "trigger_id": "R6/US-Nov-CPI-release",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_US_CPI_20261210",
+      "origin_report_sha256": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "2027到期融资、利率路径与偿付",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-601877",
+      "trigger_id": "R6/US-Nov-CPI-release",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_CPI_20261210",
+      "origin_report_sha256": "91e96e6be75a59dba84204e723c639570976d5dcab3b450bc3c46ac5a5c64995",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "项目融资与无降息倍数压力",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-07",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "origin_report_sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "美国观察日五连，核再投资回报与远期资本化倍数。12/9报告含12/7窗口，分窗核补证和适用验收。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-02513",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-07",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "origin_report_sha256": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "美国观察日五连，核长久期权益与美元偿付。12/9报告含12/7窗口，分窗核补证和适用验收。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-08",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "origin_report_sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "美国观察日五连，核再投资回报与远期资本化倍数。12/9报告含12/7窗口，分窗核补证和适用验收。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-02513",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-08",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "origin_report_sha256": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "美国观察日五连，核长久期权益与美元偿付。12/9报告含12/7窗口，分窗核补证和适用验收。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600900",
+      "trigger_id": "R6/SCP001-maturity",
+      "trigger_date": "2026-12-07",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_SCP001_20261207",
+      "origin_report_sha256": "9964f6d54889d3c133388192f386c6a3fc0a69b5f99a1e19a724207d35ff088d",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-08",
+      "note": "25亿元到期安排与实际偿付、滚续、现金占用分核",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-605499",
+      "trigger_id": "R6/Dongpeng-Q3-briefing",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_Q3_BRIEFING_20261209",
+      "origin_report_sha256": "89521cb5ae5661b8832150cb1f82d467f615e6aa3e4619d6a00b29db4cbb5818",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-09",
+      "note": "已读会后答复，核PET锁价比例与期限、费用和分配覆盖",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600050",
+      "trigger_id": "R6/Unicom-Q3-briefing",
+      "trigger_date": "2026-12-11",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_Q3_BRIEFING_20261211",
+      "origin_report_sha256": "af0e7af1438cd4fa8cd89f66b2e879955bb10e878af5eb6ab9d4590776c6d10e",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-11",
+      "note": "原定互动时刻已过，核实实际问答、薪酬、回款和算力投入",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/NVIDIA-hearings",
+      "trigger_date": "2026-12-01",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_NVIDIA_CONGRESS_20261201",
+      "origin_report_sha256": "125247f518baf15ad7e0bf1782c22a6b482a941c57e3e313c38dee7d52120da5",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-11",
+      "note": "原实例从12/1开始，核客户审查、交付容量与替代，区别于BIS行政授权",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SH-600036",
+      "trigger_id": "R6/US-employment",
+      "trigger_date": "2026-12-04",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "R6_US_EMPLOYMENT_20261204",
+      "origin_report_sha256": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104",
+      "origin_method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "origin_valuation_date": "2026-12-11",
+      "note": "12/11报告仍明列阻断，核海外净融资、信用迁徙及对冲影响",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    },
+    {
+      "company": "SZ-000333",
+      "trigger_id": "BUYBACK_CAPITAL",
+      "trigger_date": "2026-12-12",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "status": "pending",
+      "completion": null,
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "origin_control": "BUYBACK_CAPITAL",
+      "origin_report_sha256": "f53fa0e70340cc9ce8075a682410c43fb7021301d44fd8357d38c61654d5651a",
+      "origin_method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "origin_valuation_date": "2026-12-07",
+      "note": "12/7库存已扣，12/10注销完成，按12/12披露日期定位。对账股本差额及现金、分配权利，不重扣。",
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework.md",
+          "sha256": "d3da65ff4a2b4a28e95b37d4fec49f3f3f7a59b115b48374ba2403a5a80532e6",
+          "method_sha256": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-methods/investment_framework_compact.md",
+          "sha256": "9abf93f2c117a9221d163d5ada2d69c11f8be2bfc41b04cf64643c144eff3d80",
+          "method_sha256": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+        }
+      },
+      "completion_inventory": {
+        "path": "research/investment/weekly/2026-12-13/evidence/inventory.json",
+        "sha256": "3387f1b70160693c2f8d0b71f91ceb3f572a6afe753437a0f322b635a9c526a8",
+        "as_of": "2026-12-13"
+      },
+      "current_followup": "按12/13变化报告第6节逐证券、触发日期、实际冻结方法与原控制验收。历史身份不重写，必要时补兼容和定向复核。不重置168小时冷却。"
+    }
+  ],
+  "compatibility": [],
+  "deployment_pending": false,
+  "deployment_status": "origin/main",
+  "account_execution": null,
+  "research_loop_2026_12_12": {
+    "deployment_pending": true,
+    "scope": "未合并本地反馈流程及诊断扩展，不影响已部署的周更和R22"
+  },
+  "evidence_cutoff": "2026-12-13T02:00:00+08:00"
+}

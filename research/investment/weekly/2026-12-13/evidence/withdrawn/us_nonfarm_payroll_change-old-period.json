@@ -1,0 +1,8 @@
+    {
+      "id": "us_nonfarm_payroll_change",
+      "value": -6000,
+      "unit": "persons; October period",
+      "observed_at": "2026-12-04",
+      "source": "research/investment/weekly/2026-12-06/investment-2026-12-06-market-research.md",
+      "status": "verified"
+    }

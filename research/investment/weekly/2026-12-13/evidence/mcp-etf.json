@@ -1,0 +1,666 @@
+{
+  "159915": {
+    "symbol": "159915",
+    "market": "A",
+    "source": "eastmoney",
+    "holdings_basis": "latest disclosed fund portfolio, not a complete live creation/redemption basket",
+    "nav_history": [
+      {
+        "date": "2026-11-30",
+        "nav": 2.5596,
+        "daily_return_pct": 4.02
+      },
+      {
+        "date": "2026-12-01",
+        "nav": 2.486,
+        "daily_return_pct": -2.88
+      },
+      {
+        "date": "2026-12-02",
+        "nav": 2.5013,
+        "daily_return_pct": 0.62
+      },
+      {
+        "date": "2026-12-03",
+        "nav": 2.4813,
+        "daily_return_pct": -0.8
+      },
+      {
+        "date": "2026-12-04",
+        "nav": 2.3701,
+        "daily_return_pct": -4.48
+      },
+      {
+        "date": "2026-12-07",
+        "nav": 2.3167,
+        "daily_return_pct": -2.25
+      },
+      {
+        "date": "2026-12-08",
+        "nav": 2.3517,
+        "daily_return_pct": 1.51
+      },
+      {
+        "date": "2026-12-09",
+        "nav": 2.3207,
+        "daily_return_pct": -1.32
+      },
+      {
+        "date": "2026-12-10",
+        "nav": 2.3562,
+        "daily_return_pct": 1.53
+      },
+      {
+        "date": "2026-12-11",
+        "nav": 2.3334,
+        "daily_return_pct": -0.97
+      }
+    ],
+    "nav": 2.3334,
+    "nav_date": "2026-12-11",
+    "price": 2.338,
+    "price_as_of": "2026-12-11T16:14:30+08:00",
+    "fund_shares": 59680454936,
+    "iopv": 2.3376,
+    "iopv_premium_discount_pct": 0.0171,
+    "premium_discount_pct": 0.1971,
+    "premium_basis": "last price / published NAV only when dates match; positive=premium",
+    "size_history": [
+      {
+        "date": "2025-09-30",
+        "aum_cny": 110200000000
+      },
+      {
+        "date": "2025-12-31",
+        "aum_cny": 100446000000
+      },
+      {
+        "date": "2026-03-31",
+        "aum_cny": 51030000000
+      },
+      {
+        "date": "2026-06-30",
+        "aum_cny": 46868000000
+      },
+      {
+        "date": "2026-09-30",
+        "aum_cny": 65042999999.99999
+      }
+    ],
+    "size_change_pct": 38.7791,
+    "holdings": [
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight_pct": 13.85,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight_pct": 12.78,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight_pct": 8.85,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300059",
+        "name": "东方财富",
+        "weight_pct": 4.17,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300394",
+        "name": "天孚通信",
+        "weight_pct": 2.96,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300408",
+        "name": "三环集团",
+        "weight_pct": 2.68,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300476",
+        "name": "胜宏科技",
+        "weight_pct": 2.34,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300274",
+        "name": "阳光电源",
+        "weight_pct": 2.23,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300604",
+        "name": "长川科技",
+        "weight_pct": 1.98,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300124",
+        "name": "汇川技术",
+        "weight_pct": 1.9,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "holdings_code_basis": "original reported security codes; foreign exchange/market is not inferred",
+    "basket": {
+      "source": "SZSE PCF",
+      "as_of": "2026-12-11"
+    },
+    "disclosed_equity_report": {
+      "as_of": "2026-06-30",
+      "position_count": 121,
+      "coverage": "all received source-table equity rows, not total fund assets; source completeness is not independently verified"
+    },
+    "tracking_error": {
+      "annualized_tracking_error_pct": null,
+      "note": "provide benchmark to compute tracking error; benchmark is never guessed"
+    }
+  },
+  "510300": {
+    "symbol": "510300",
+    "market": "A",
+    "source": "eastmoney",
+    "holdings_basis": "latest disclosed fund portfolio, not a complete live creation/redemption basket",
+    "nav_history": [
+      {
+        "date": "2026-11-30",
+        "nav": 4.192,
+        "daily_return_pct": 1.26
+      },
+      {
+        "date": "2026-12-01",
+        "nav": 4.1591,
+        "daily_return_pct": -0.78
+      },
+      {
+        "date": "2026-12-02",
+        "nav": 4.1529,
+        "daily_return_pct": -0.15
+      },
+      {
+        "date": "2026-12-03",
+        "nav": 4.1366,
+        "daily_return_pct": -0.39
+      },
+      {
+        "date": "2026-12-04",
+        "nav": 4.0814,
+        "daily_return_pct": -1.33
+      },
+      {
+        "date": "2026-12-07",
+        "nav": 4.0695,
+        "daily_return_pct": -0.29
+      },
+      {
+        "date": "2026-12-08",
+        "nav": 4.0896,
+        "daily_return_pct": 0.49
+      },
+      {
+        "date": "2026-12-09",
+        "nav": 4.0716,
+        "daily_return_pct": -0.44
+      },
+      {
+        "date": "2026-12-10",
+        "nav": 4.0932,
+        "daily_return_pct": 0.53
+      },
+      {
+        "date": "2026-12-11",
+        "nav": 4.064,
+        "daily_return_pct": -0.71
+      }
+    ],
+    "nav": 4.064,
+    "nav_date": "2026-12-11",
+    "price": 4.067,
+    "price_as_of": "2026-12-11T16:14:56+08:00",
+    "fund_shares": 59775787700,
+    "iopv": 4.0678,
+    "iopv_premium_discount_pct": -0.0197,
+    "premium_discount_pct": 0.0738,
+    "premium_basis": "last price / published NAV only when dates match; positive=premium",
+    "size_history": [
+      {
+        "date": "2025-09-30",
+        "aum_cny": 425581000000.00006
+      },
+      {
+        "date": "2025-12-31",
+        "aum_cny": 422258000000
+      },
+      {
+        "date": "2026-03-31",
+        "aum_cny": 199914000000
+      },
+      {
+        "date": "2026-06-30",
+        "aum_cny": 94872000000
+      },
+      {
+        "date": "2026-09-30",
+        "aum_cny": 106879000000
+      }
+    ],
+    "size_change_pct": 12.656,
+    "holdings": [
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight_pct": 3.56,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight_pct": 3.09,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight_pct": 3.03,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "601318",
+        "name": "中国平安",
+        "weight_pct": 2.23,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight_pct": 2.13,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight_pct": 2.01,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "601899",
+        "name": "紫金矿业",
+        "weight_pct": 1.93,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight_pct": 1.63,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "000333",
+        "name": "美的集团",
+        "weight_pct": 1.53,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600900",
+        "name": "长江电力",
+        "weight_pct": 1.37,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "holdings_code_basis": "original reported security codes; foreign exchange/market is not inferred",
+    "basket": {
+      "source": "SSE PCF",
+      "as_of": "2026-12-11"
+    },
+    "disclosed_equity_report": {
+      "as_of": "2026-06-30",
+      "position_count": 339,
+      "coverage": "all received source-table equity rows, not total fund assets; source completeness is not independently verified"
+    },
+    "tracking_error": {
+      "annualized_tracking_error_pct": null,
+      "note": "provide benchmark to compute tracking error; benchmark is never guessed"
+    }
+  },
+  "512170": {
+    "symbol": "512170",
+    "market": "A",
+    "source": "eastmoney",
+    "holdings_basis": "latest disclosed fund portfolio, not a complete live creation/redemption basket",
+    "nav_history": [
+      {
+        "date": "2026-11-30",
+        "nav": 0.338,
+        "daily_return_pct": 1.02
+      },
+      {
+        "date": "2026-12-01",
+        "nav": 0.3315,
+        "daily_return_pct": -1.92
+      },
+      {
+        "date": "2026-12-02",
+        "nav": 0.3308,
+        "daily_return_pct": -0.21
+      },
+      {
+        "date": "2026-12-03",
+        "nav": 0.3304,
+        "daily_return_pct": -0.12
+      },
+      {
+        "date": "2026-12-04",
+        "nav": 0.3286,
+        "daily_return_pct": -0.54
+      },
+      {
+        "date": "2026-12-07",
+        "nav": 0.3328,
+        "daily_return_pct": 1.28
+      },
+      {
+        "date": "2026-12-08",
+        "nav": 0.3378,
+        "daily_return_pct": 1.5
+      },
+      {
+        "date": "2026-12-09",
+        "nav": 0.3331,
+        "daily_return_pct": -1.39
+      },
+      {
+        "date": "2026-12-10",
+        "nav": 0.337,
+        "daily_return_pct": 1.17
+      },
+      {
+        "date": "2026-12-11",
+        "nav": 0.3376,
+        "daily_return_pct": 0.18
+      }
+    ],
+    "nav": 0.3376,
+    "nav_date": "2026-12-11",
+    "price": 0.339,
+    "price_as_of": "2026-12-11T16:14:55+08:00",
+    "fund_shares": 67028820500,
+    "iopv": 0.3376,
+    "iopv_premium_discount_pct": 0.4147,
+    "premium_discount_pct": 0.4147,
+    "premium_basis": "last price / published NAV only when dates match; positive=premium",
+    "size_history": [
+      {
+        "date": "2025-09-30",
+        "aum_cny": 26404000000.000004
+      },
+      {
+        "date": "2025-12-31",
+        "aum_cny": 25263000000
+      },
+      {
+        "date": "2026-03-31",
+        "aum_cny": 27995999999.999996
+      },
+      {
+        "date": "2026-06-30",
+        "aum_cny": 25624000000
+      },
+      {
+        "date": "2026-09-30",
+        "aum_cny": 24329000000
+      }
+    ],
+    "size_change_pct": -5.0539,
+    "holdings": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight_pct": 14.45,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300760",
+        "name": "迈瑞医疗",
+        "weight_pct": 9.39,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688271",
+        "name": "联影医疗",
+        "weight_pct": 6.2,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight_pct": 5.49,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300015",
+        "name": "爱尔眼科",
+        "weight_pct": 4.32,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "002821",
+        "name": "凯莱英",
+        "weight_pct": 4.31,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300347",
+        "name": "泰格医药",
+        "weight_pct": 3.45,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300677",
+        "name": "英科医疗",
+        "weight_pct": 2.68,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688617",
+        "name": "惠泰医疗",
+        "weight_pct": 2.54,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "603127",
+        "name": "昭衍新药",
+        "weight_pct": 2.49,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "holdings_code_basis": "original reported security codes; foreign exchange/market is not inferred",
+    "basket": {
+      "source": "SSE PCF",
+      "as_of": "2026-12-11"
+    },
+    "disclosed_equity_report": {
+      "as_of": "2026-06-30",
+      "position_count": 83,
+      "coverage": "all received source-table equity rows, not total fund assets; source completeness is not independently verified"
+    },
+    "tracking_error": {
+      "annualized_tracking_error_pct": null,
+      "note": "provide benchmark to compute tracking error; benchmark is never guessed"
+    }
+  },
+  "512480": {
+    "symbol": "512480",
+    "market": "A",
+    "source": "eastmoney",
+    "holdings_basis": "latest disclosed fund portfolio, not a complete live creation/redemption basket",
+    "nav_history": [
+      {
+        "date": "2026-11-30",
+        "nav": 0.8618,
+        "daily_return_pct": 7.19
+      },
+      {
+        "date": "2026-12-01",
+        "nav": 0.8358,
+        "daily_return_pct": -3.02
+      },
+      {
+        "date": "2026-12-02",
+        "nav": 0.8531,
+        "daily_return_pct": 2.07
+      },
+      {
+        "date": "2026-12-03",
+        "nav": 0.8425,
+        "daily_return_pct": -1.24
+      },
+      {
+        "date": "2026-12-04",
+        "nav": 0.8228,
+        "daily_return_pct": -2.34
+      },
+      {
+        "date": "2026-12-07",
+        "nav": 0.7995,
+        "daily_return_pct": -2.83
+      },
+      {
+        "date": "2026-12-08",
+        "nav": 0.8241,
+        "daily_return_pct": 3.08
+      },
+      {
+        "date": "2026-12-09",
+        "nav": 0.8273,
+        "daily_return_pct": 0.39
+      },
+      {
+        "date": "2026-12-10",
+        "nav": 0.8344,
+        "daily_return_pct": 0.86
+      },
+      {
+        "date": "2026-12-11",
+        "nav": 0.8047,
+        "daily_return_pct": -3.56
+      }
+    ],
+    "nav": 0.8047,
+    "nav_date": "2026-12-11",
+    "price": 0.807,
+    "price_as_of": "2026-12-11T16:14:53+08:00",
+    "fund_shares": 21066007200,
+    "iopv": 0.8063,
+    "iopv_premium_discount_pct": 0.0868,
+    "premium_discount_pct": 0.2858,
+    "premium_basis": "last price / published NAV only when dates match; positive=premium",
+    "size_history": [
+      {
+        "date": "2025-09-30",
+        "aum_cny": 23032000000
+      },
+      {
+        "date": "2025-12-31",
+        "aum_cny": 20165000000
+      },
+      {
+        "date": "2026-03-31",
+        "aum_cny": 19906000000
+      },
+      {
+        "date": "2026-06-30",
+        "aum_cny": 25406000000
+      },
+      {
+        "date": "2026-09-30",
+        "aum_cny": 19247000000
+      }
+    ],
+    "size_change_pct": -24.2423,
+    "holdings": [
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight_pct": 7.15,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight_pct": 6.02,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight_pct": 5.37,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "603986",
+        "name": "兆易创新",
+        "weight_pct": 5.33,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688008",
+        "name": "澜起科技",
+        "weight_pct": 5.23,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688981",
+        "name": "中芯国际",
+        "weight_pct": 5.13,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688041",
+        "name": "海光信息",
+        "weight_pct": 4.75,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688072",
+        "name": "拓荆科技",
+        "weight_pct": 2.85,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300604",
+        "name": "长川科技",
+        "weight_pct": 2.4,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600584",
+        "name": "长电科技",
+        "weight_pct": 2.07,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "holdings_code_basis": "original reported security codes; foreign exchange/market is not inferred",
+    "basket": {
+      "source": "SSE PCF",
+      "as_of": "2026-12-11"
+    },
+    "disclosed_equity_report": {
+      "as_of": "2026-06-30",
+      "position_count": 120,
+      "coverage": "all received source-table equity rows, not total fund assets; source completeness is not independently verified"
+    },
+    "tracking_error": {
+      "annualized_tracking_error_pct": null,
+      "note": "provide benchmark to compute tracking error; benchmark is never guessed"
+    }
+  }
+}

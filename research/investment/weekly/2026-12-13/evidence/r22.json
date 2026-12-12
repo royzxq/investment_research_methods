@@ -1,0 +1,244 @@
+{
+  "sessions": [
+    "20261204",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211"
+  ],
+  "etfs": {
+    "510300.SH": {
+      "nav_return_pct": -0.4263243004851369,
+      "price_return_pct": -0.318627450980391,
+      "net_units_yi": 18.414,
+      "flow_approx_yi": 74.89556819999999,
+      "nav_effect_yi": -10.14165565980017,
+      "turnover_yi": 231.70726895999996,
+      "AUM_delta_yi": 64.75391254019982,
+      "official_shares_wan": [
+        5793438.77,
+        5967138.77,
+        5945358.77,
+        5934648.77,
+        5944728.77,
+        5977578.77
+      ],
+      "matched": 6,
+      "subscription_cash": null,
+      "redemption_cash": null,
+      "forward": null
+    },
+    "159915.SZ": {
+      "nav_return_pct": -1.5484578709758945,
+      "price_return_pct": -1.3502109704641385,
+      "net_units_yi": 35.34,
+      "flow_approx_yi": 82.144722,
+      "nav_effect_yi": -21.149463961511838,
+      "turnover_yi": 597.477659779,
+      "AUM_delta_yi": 60.99525803848816,
+      "official_shares_wan": [],
+      "matched": 0,
+      "subscription_cash": null,
+      "redemption_cash": null,
+      "forward": null
+    },
+    "512480.SH": {
+      "nav_return_pct": -2.199805542051536,
+      "price_return_pct": -1.7052375152253219,
+      "net_units_yi": 5.880000000000023,
+      "flow_approx_yi": 4.8191520000000185,
+      "nav_effect_yi": -3.794035303200001,
+      "turnover_yi": 63.768785810000004,
+      "AUM_delta_yi": 1.0251166968000174,
+      "official_shares_wan": [
+        2047800.72,
+        2057400.72,
+        2066200.72,
+        2057000.72,
+        2089400.72,
+        2106600.72
+      ],
+      "matched": 6,
+      "subscription_cash": null,
+      "redemption_cash": null,
+      "forward": null
+    },
+    "512170.SH": {
+      "nav_return_pct": 2.738892270237381,
+      "price_return_pct": 3.3536585365853577,
+      "net_units_yi": -5.27,
+      "flow_approx_yi": -1.7752039999999998,
+      "nav_effect_yi": 6.076075845000005,
+      "turnover_yi": 17.073342349999997,
+      "AUM_delta_yi": 4.300871845000006,
+      "official_shares_wan": [
+        6755582.05,
+        6744682.05,
+        6723682.05,
+        6729682.05,
+        6699082.05,
+        6702882.05
+      ],
+      "matched": 6,
+      "subscription_cash": null,
+      "redemption_cash": null,
+      "forward": null
+    }
+  },
+  "stocks": {
+    "300308.SZ": {
+      "turnover_yi_5": [
+        182.905684687,
+        137.4668995815,
+        123.5448298082,
+        161.7349774082,
+        197.9036394732
+      ],
+      "mean": 160.71120619162,
+      "median": 161.7349774082,
+      "price_change_pct": -5.28409090909091,
+      "factors": [
+        6.6136,
+        6.6136,
+        6.6136,
+        6.6136,
+        6.6136,
+        6.6136
+      ],
+      "spread": null,
+      "depth": null
+    },
+    "300502.SZ": {
+      "turnover_yi_5": [
+        177.53449919039997,
+        130.7696020706,
+        113.31267563899999,
+        140.84443795299998,
+        159.5798250951
+      ],
+      "mean": 144.40820798962,
+      "median": 140.84443795299998,
+      "price_change_pct": -8.3969465648855,
+      "factors": [
+        16.7445,
+        16.7445,
+        16.7445,
+        16.7445,
+        16.7445,
+        16.7445
+      ],
+      "spread": null,
+      "depth": null
+    },
+    "688256.SH": {
+      "turnover_yi_5": [
+        98.03227516000001,
+        90.3409034,
+        107.86639319,
+        112.54082417,
+        108.07759653999999
+      ],
+      "mean": 103.371598492,
+      "median": 107.86639319,
+      "price_change_pct": -0.933738216995228,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    },
+    "688041.SH": {
+      "turnover_yi_5": [
+        42.20152864,
+        68.02110445000001,
+        90.39321716,
+        80.65652676,
+        62.3633886
+      ],
+      "mean": 68.727153122,
+      "median": 68.02110445000001,
+      "price_change_pct": 1.1897590361445776,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    },
+    "002371.SZ": {
+      "turnover_yi_5": [
+        52.0039012543,
+        43.918774226000004,
+        39.5786266431,
+        100.9837101402,
+        75.41007630509999
+      ],
+      "mean": 62.37901771374,
+      "median": 52.0039012543,
+      "price_change_pct": -4.897334523657692,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    },
+    "688981.SH": {
+      "turnover_yi_5": [
+        47.39111089,
+        47.30037742,
+        50.77261993,
+        74.9350726,
+        77.61451656999999
+      ],
+      "mean": 59.602739482,
+      "median": 50.77261993,
+      "price_change_pct": -7.667311411992261,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    },
+    "600036.SH": {
+      "turnover_yi_5": [
+        45.33441433,
+        39.17671896,
+        44.11907115,
+        35.90372341,
+        44.5788395
+      ],
+      "mean": 41.82255347,
+      "median": 44.11907115,
+      "price_change_pct": 0.7823613086771042,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    },
+    "601988.SH": {
+      "turnover_yi_5": [
+        16.967720460000002,
+        17.42352833,
+        17.07146353,
+        16.92355427,
+        22.90567638
+      ],
+      "mean": 18.258388594,
+      "median": 17.07146353,
+      "price_change_pct": -3.561643835616435,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    },
+    "002439.SZ": {
+      "turnover_yi_5": [
+        12.7921582495,
+        8.9403391897,
+        9.3601684296,
+        7.759162448,
+        7.9716707005
+      ],
+      "mean": 9.364699803459999,
+      "median": 8.9403391897,
+      "price_change_pct": 1.5904572564612307,
+      "factors": null,
+      "spread": null,
+      "depth": null
+    }
+  },
+  "source": "listed-etf-week/v1; stock-daily.json Tushare daily 千元 ÷ 100000, raw close; HKEX & CSI see market.json",
+  "gross_cash": null,
+  "matched_liquidity_effect": null,
+  "forward_assumptions": null
+}

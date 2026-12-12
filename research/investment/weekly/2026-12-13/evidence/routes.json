@@ -1,0 +1,1345 @@
+{
+  "archive_scope": "2026-12-06..12 request tasks, not unique companies or market coverage",
+  "task_route_counts": {
+    "classified": 144
+  },
+  "no_cash": [
+    {
+      "code": "002439.SZ",
+      "valuation_date": "2026-12-08",
+      "strategy": "non_dividend",
+      "evidence": {
+        "cash_events": 0,
+        "end_inclusive": "2026-12-07",
+        "start_exclusive": "2025-12-07",
+        "unadjusted_close": 15.05
+      },
+      "bond_percent": 1.5484,
+      "yield_percent": 0.0,
+      "currency": "CNY",
+      "spread_pp": -1.5484,
+      "threshold_pp": 2.0,
+      "source": {
+        "cash_search": {
+          "url": "https://tushare.pro/document/2?doc_id=103",
+          "rows_sha256": "baf0b005d66af80e4fd1c25aeacc4efb3475cfac747021598c10a10926f6f8c7",
+          "retrieved_at": "2026-12-08T04:30:36.736083+08:00"
+        },
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "d76e3c4e433e34daa53d69a17ab6dc917cb84136423983530890baae8ae1c8cb",
+          "retrieved_at": "2026-12-08T04:30:37.186095+08:00"
+        },
+        "quote_search": {
+          "url": "https://tushare.pro/document/2?doc_id=32",
+          "rows_sha256": "377ab07f432feae6be987561e770eba0ac8876ac21357e8af7f9232fa2b15dec",
+          "retrieved_at": "2026-12-08T04:30:36.281105+08:00"
+        }
+      },
+      "verified_cash_records": [
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260413",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260512",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250415",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250514",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        }
+      ]
+    },
+    {
+      "code": "01810.HK",
+      "valuation_date": "2026-12-08",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251205",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-07",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-18",
+            "report_type": "中期分配",
+            "update_date": "2026-08-18",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-24",
+            "report_type": "年度分配",
+            "update_date": "2026-03-24",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-07",
+        "unadjusted_close": 24.2
+      },
+      "bond_percent": 1.5484,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5484,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "d76e3c4e433e34daa53d69a17ab6dc917cb84136423983530890baae8ae1c8cb",
+          "retrieved_at": "2026-12-08T04:34:07.554620+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "339371e52913df532187bb901d46abbd48e492d6a925d0befe51959c2992d520",
+          "retrieved_at": "2026-12-08T04:34:03.750807+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-07",
+        "end_inclusive": "2026-12-07",
+        "anchor_session": "20251205",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-18",
+            "update_date": "2026-08-18"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-24",
+            "update_date": "2026-03-24"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "01952.HK",
+      "valuation_date": "2026-12-08",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251205",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-07",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-19",
+            "report_type": "中期分配",
+            "update_date": "2026-08-19",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-26",
+            "report_type": "年度分配",
+            "update_date": "2026-03-26",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-07",
+        "unadjusted_close": 22.98
+      },
+      "bond_percent": 1.5484,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5484,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "d76e3c4e433e34daa53d69a17ab6dc917cb84136423983530890baae8ae1c8cb",
+          "retrieved_at": "2026-12-08T04:34:25.144614+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "bf2e122872cffc4607d5e14cadf7ed928f884d8ea071e3715103f8c0a9564af2",
+          "retrieved_at": "2026-12-08T04:34:21.402304+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-07",
+        "end_inclusive": "2026-12-07",
+        "anchor_session": "20251205",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-19",
+            "update_date": "2026-08-19"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-26",
+            "update_date": "2026-03-26"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "02513.HK",
+      "valuation_date": "2026-12-08",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20260108",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-07",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 226,
+        "listing_date": "2026-01-08",
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-31",
+            "report_type": "中期分配",
+            "update_date": "2026-08-31",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-31",
+            "report_type": "年度分配",
+            "update_date": "2026-03-31",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-07",
+        "unadjusted_close": 343.6
+      },
+      "bond_percent": 1.5484,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5484,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "d76e3c4e433e34daa53d69a17ab6dc917cb84136423983530890baae8ae1c8cb",
+          "retrieved_at": "2026-12-08T04:35:26.900073+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "891ddb06a0dbcad56a71d394cbd1cd0f261f7f59fc3ffbfc7e849010a0962081",
+          "retrieved_at": "2026-12-08T04:35:23.110897+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-07",
+        "end_inclusive": "2026-12-07",
+        "anchor_session": "20260108",
+        "listing_date": "2026-01-08",
+        "factor_sessions": 226,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-31",
+            "update_date": "2026-08-31"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-31",
+            "update_date": "2026-03-31"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "002439.SZ",
+      "valuation_date": "2026-12-09",
+      "strategy": "non_dividend",
+      "evidence": {
+        "cash_events": 0,
+        "end_inclusive": "2026-12-08",
+        "start_exclusive": "2025-12-08",
+        "unadjusted_close": 15.03
+      },
+      "bond_percent": 1.5461,
+      "yield_percent": 0.0,
+      "currency": "CNY",
+      "spread_pp": -1.5461,
+      "threshold_pp": 2.0,
+      "source": {
+        "cash_search": {
+          "url": "https://tushare.pro/document/2?doc_id=103",
+          "rows_sha256": "baf0b005d66af80e4fd1c25aeacc4efb3475cfac747021598c10a10926f6f8c7",
+          "retrieved_at": "2026-12-09T04:30:10.961792+08:00"
+        },
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "aaa151c3e17412f0fe4cf261828dbb61c2ce10b630ff83ce9aabe5a0be2fda3a",
+          "retrieved_at": "2026-12-09T04:30:11.682850+08:00"
+        },
+        "quote_search": {
+          "url": "https://tushare.pro/document/2?doc_id=32",
+          "rows_sha256": "c622179d71fafe954dc1905066c8b32dc6a88b9cd5842dd61e3e91b79d7cf9c5",
+          "retrieved_at": "2026-12-09T04:30:10.753204+08:00"
+        }
+      },
+      "verified_cash_records": [
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260413",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260512",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250415",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250514",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        }
+      ]
+    },
+    {
+      "code": "01810.HK",
+      "valuation_date": "2026-12-09",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251208",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-08",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-18",
+            "report_type": "中期分配",
+            "update_date": "2026-08-18",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-24",
+            "report_type": "年度分配",
+            "update_date": "2026-03-24",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-08",
+        "unadjusted_close": 24.96
+      },
+      "bond_percent": 1.5461,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5461,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "aaa151c3e17412f0fe4cf261828dbb61c2ce10b630ff83ce9aabe5a0be2fda3a",
+          "retrieved_at": "2026-12-09T04:33:28.872748+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "ba33919ed536e4d8130791d41603935d1e49365d5d0592b558df95bf708d80f9",
+          "retrieved_at": "2026-12-09T04:33:25.021954+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-08",
+        "end_inclusive": "2026-12-08",
+        "anchor_session": "20251208",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-18",
+            "update_date": "2026-08-18"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-24",
+            "update_date": "2026-03-24"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "02513.HK",
+      "valuation_date": "2026-12-09",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20260108",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-08",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 227,
+        "listing_date": "2026-01-08",
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-31",
+            "report_type": "中期分配",
+            "update_date": "2026-08-31",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-31",
+            "report_type": "年度分配",
+            "update_date": "2026-03-31",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-08",
+        "unadjusted_close": 387.4
+      },
+      "bond_percent": 1.5461,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5461,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "aaa151c3e17412f0fe4cf261828dbb61c2ce10b630ff83ce9aabe5a0be2fda3a",
+          "retrieved_at": "2026-12-09T04:34:33.339182+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "81a3a5acbcaf1e31066d8a8f966d2e376513d2b880f6e2fe6596c233e9f2509e",
+          "retrieved_at": "2026-12-09T04:34:29.472399+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-08",
+        "end_inclusive": "2026-12-08",
+        "anchor_session": "20260108",
+        "listing_date": "2026-01-08",
+        "factor_sessions": 227,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-31",
+            "update_date": "2026-08-31"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-31",
+            "update_date": "2026-03-31"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "09961.HK",
+      "valuation_date": "2026-12-09",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251208",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-08",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [],
+        "start_exclusive": "2025-12-08",
+        "unadjusted_close": 325.8
+      },
+      "bond_percent": 1.5461,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5461,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "aaa151c3e17412f0fe4cf261828dbb61c2ce10b630ff83ce9aabe5a0be2fda3a",
+          "retrieved_at": "2026-12-09T04:34:47.290865+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "0bdd06341bead2fc8b4e77a9b922d8254a3fdb68a7382a6bd086dd1c181b0df0",
+          "retrieved_at": "2026-12-09T04:34:43.372299+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-08",
+        "end_inclusive": "2026-12-08",
+        "anchor_session": "20251208",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "002439.SZ",
+      "valuation_date": "2026-12-10",
+      "strategy": "non_dividend",
+      "evidence": {
+        "cash_events": 0,
+        "end_inclusive": "2026-12-09",
+        "start_exclusive": "2025-12-09",
+        "unadjusted_close": 15.25
+      },
+      "bond_percent": 1.5368,
+      "yield_percent": 0.0,
+      "currency": "CNY",
+      "spread_pp": -1.5368,
+      "threshold_pp": 2.0,
+      "source": {
+        "cash_search": {
+          "url": "https://tushare.pro/document/2?doc_id=103",
+          "rows_sha256": "baf0b005d66af80e4fd1c25aeacc4efb3475cfac747021598c10a10926f6f8c7",
+          "retrieved_at": "2026-12-10T04:30:28.338783+08:00"
+        },
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "2412bc6689189411d6dbf31617f54afd898b47539a3536ef38f377e444262383",
+          "retrieved_at": "2026-12-10T04:30:28.541071+08:00"
+        },
+        "quote_search": {
+          "url": "https://tushare.pro/document/2?doc_id=32",
+          "rows_sha256": "dbf9e090717a3fcab21c73a08c83c232c7d14a5b9a7fbcc3c263101cb4b32716",
+          "retrieved_at": "2026-12-10T04:30:27.806657+08:00"
+        }
+      },
+      "verified_cash_records": [
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260413",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260512",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250415",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250514",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        }
+      ]
+    },
+    {
+      "code": "02513.HK",
+      "valuation_date": "2026-12-10",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20260108",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-09",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 228,
+        "listing_date": "2026-01-08",
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-31",
+            "report_type": "中期分配",
+            "update_date": "2026-08-31",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-31",
+            "report_type": "年度分配",
+            "update_date": "2026-03-31",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-09",
+        "unadjusted_close": 381.2
+      },
+      "bond_percent": 1.5368,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5368,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "2412bc6689189411d6dbf31617f54afd898b47539a3536ef38f377e444262383",
+          "retrieved_at": "2026-12-10T04:33:55.079755+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "05a96487ecd62b6c80e50116a6e6c82f138f3d14d15a6fdb87b21e0c94d3d78d",
+          "retrieved_at": "2026-12-10T04:33:51.268214+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-09",
+        "end_inclusive": "2026-12-09",
+        "anchor_session": "20260108",
+        "listing_date": "2026-01-08",
+        "factor_sessions": 228,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-31",
+            "update_date": "2026-08-31"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-31",
+            "update_date": "2026-03-31"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "09961.HK",
+      "valuation_date": "2026-12-10",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251209",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-09",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [],
+        "start_exclusive": "2025-12-09",
+        "unadjusted_close": 325.2
+      },
+      "bond_percent": 1.5368,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5368,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "2412bc6689189411d6dbf31617f54afd898b47539a3536ef38f377e444262383",
+          "retrieved_at": "2026-12-10T04:34:08.633814+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "b3c8a3816150480eef2c0ef9e6d7176e0710e462078aec382b82829d2a240f95",
+          "retrieved_at": "2026-12-10T04:34:04.993147+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-09",
+        "end_inclusive": "2026-12-09",
+        "anchor_session": "20251209",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "02513.HK",
+      "valuation_date": "2026-12-11",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20260108",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-10",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 229,
+        "listing_date": "2026-01-08",
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-31",
+            "report_type": "中期分配",
+            "update_date": "2026-08-31",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-31",
+            "report_type": "年度分配",
+            "update_date": "2026-03-31",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-10",
+        "unadjusted_close": 396.4
+      },
+      "bond_percent": 1.5245,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5245,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "1d719371e2f0d49b4c3cba95ca866956ff1dec09a4b82080527dff8f6cd476ab",
+          "retrieved_at": "2026-12-11T04:34:09.563805+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "ab867b67c50cf05becd0521482fffd6f097ef33761c41fd9749487beac16ca27",
+          "retrieved_at": "2026-12-11T04:34:05.702326+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-10",
+        "end_inclusive": "2026-12-10",
+        "anchor_session": "20260108",
+        "listing_date": "2026-01-08",
+        "factor_sessions": 229,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-31",
+            "update_date": "2026-08-31"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-31",
+            "update_date": "2026-03-31"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "09961.HK",
+      "valuation_date": "2026-12-11",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251210",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-10",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [],
+        "start_exclusive": "2025-12-10",
+        "unadjusted_close": 340.2
+      },
+      "bond_percent": 1.5245,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5245,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "1d719371e2f0d49b4c3cba95ca866956ff1dec09a4b82080527dff8f6cd476ab",
+          "retrieved_at": "2026-12-11T04:34:23.381290+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "d5f3e1a7626b701657ef9f8807877f425051daf44d5c37c9c88f8c50e688643d",
+          "retrieved_at": "2026-12-11T04:34:19.486175+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-10",
+        "end_inclusive": "2026-12-10",
+        "anchor_session": "20251210",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "002439.SZ",
+      "valuation_date": "2026-12-11",
+      "strategy": "non_dividend",
+      "evidence": {
+        "cash_events": 0,
+        "end_inclusive": "2026-12-11",
+        "start_exclusive": "2025-12-11",
+        "unadjusted_close": 15.33
+      },
+      "bond_percent": 1.5173,
+      "yield_percent": 0.0,
+      "currency": "CNY",
+      "spread_pp": -1.5173,
+      "threshold_pp": 2.0,
+      "source": {
+        "cash_search": {
+          "url": "https://tushare.pro/document/2?doc_id=103",
+          "rows_sha256": "baf0b005d66af80e4fd1c25aeacc4efb3475cfac747021598c10a10926f6f8c7",
+          "retrieved_at": "2026-12-11T23:41:48.421425+08:00"
+        },
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "0d162b3cb20ec040a10cba531fba759a8abf40d259dd76228761d423667de5ae",
+          "retrieved_at": "2026-12-11T23:41:48.902475+08:00"
+        },
+        "quote_search": {
+          "url": "https://tushare.pro/document/2?doc_id=32",
+          "rows_sha256": "a63feb77043d54ce1c0bbec513444a53fb1dd5315dbbfbd3cc671bd49fdafc3f",
+          "retrieved_at": "2026-12-11T23:41:48.129717+08:00"
+        }
+      },
+      "verified_cash_records": [
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20260630",
+          "ann_date": "20260822",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260413",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20251231",
+          "ann_date": "20260512",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20250630",
+          "ann_date": "20250827",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250415",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "002439.SZ",
+          "end_date": "20241231",
+          "ann_date": "20250514",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        }
+      ]
+    },
+    {
+      "code": "688981.SH",
+      "valuation_date": "2026-12-11",
+      "strategy": "non_dividend",
+      "evidence": {
+        "cash_events": 0,
+        "end_inclusive": "2026-12-11",
+        "start_exclusive": "2025-12-11",
+        "unadjusted_close": 119.34
+      },
+      "bond_percent": 1.5173,
+      "yield_percent": 0.0,
+      "currency": "CNY",
+      "spread_pp": -1.5173,
+      "threshold_pp": 2.0,
+      "source": {
+        "cash_search": {
+          "url": "https://tushare.pro/document/2?doc_id=103",
+          "rows_sha256": "baaea8785053000a8938cdababa27ec1bf4fe59ec7e781855cb71f88848b5184",
+          "retrieved_at": "2026-12-11T23:41:54.259580+08:00"
+        },
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "0d162b3cb20ec040a10cba531fba759a8abf40d259dd76228761d423667de5ae",
+          "retrieved_at": "2026-12-11T23:41:54.764040+08:00"
+        },
+        "quote_search": {
+          "url": "https://tushare.pro/document/2?doc_id=32",
+          "rows_sha256": "e6ccf478cf0f565e6d3fc69a651a0d112bd06eba0d554b67c4d51715f96856d2",
+          "retrieved_at": "2026-12-11T23:41:53.992401+08:00"
+        }
+      },
+      "verified_cash_records": [
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20260630",
+          "ann_date": "20260828",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20260630",
+          "ann_date": "20260828",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20251231",
+          "ann_date": "20260327",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20251231",
+          "ann_date": "20260627",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20250630",
+          "ann_date": "20250829",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20250630",
+          "ann_date": "20250829",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20241231",
+          "ann_date": "20250328",
+          "cash_div_tax": 0.0,
+          "div_proc": "预案",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        },
+        {
+          "ts_code": "688981.SH",
+          "end_date": "20241231",
+          "ann_date": "20250628",
+          "cash_div_tax": null,
+          "div_proc": "股东大会通过",
+          "imp_ann_date": null,
+          "ex_date": null,
+          "pay_date": null
+        }
+      ]
+    },
+    {
+      "code": "02513.HK",
+      "valuation_date": "2026-12-12",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20260108",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-11",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 230,
+        "listing_date": "2026-01-08",
+        "no_dividend_reports": [
+          {
+            "notice_date": "2026-08-31",
+            "report_type": "中期分配",
+            "update_date": "2026-08-31",
+            "year": 2026
+          },
+          {
+            "notice_date": "2026-03-31",
+            "report_type": "年度分配",
+            "update_date": "2026-03-31",
+            "year": 2025
+          }
+        ],
+        "start_exclusive": "2025-12-11",
+        "unadjusted_close": 417.4
+      },
+      "bond_percent": 1.5173,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5173,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "0d162b3cb20ec040a10cba531fba759a8abf40d259dd76228761d423667de5ae",
+          "retrieved_at": "2026-12-12T04:33:47.621219+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "dacec51c276a5e11dad6d17e63fea0f18407558c1b3b873aea68af90adc40cb9",
+          "retrieved_at": "2026-12-12T04:33:43.674449+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-11",
+        "end_inclusive": "2026-12-11",
+        "anchor_session": "20260108",
+        "listing_date": "2026-01-08",
+        "factor_sessions": 230,
+        "factor_changes": 0,
+        "no_dividend_reports": [
+          {
+            "year": 2026,
+            "report_type": "中期分配",
+            "notice_date": "2026-08-31",
+            "update_date": "2026-08-31"
+          },
+          {
+            "year": 2025,
+            "report_type": "年度分配",
+            "notice_date": "2026-03-31",
+            "update_date": "2026-03-31"
+          }
+        ],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    },
+    {
+      "code": "09961.HK",
+      "valuation_date": "2026-12-12",
+      "strategy": "non_dividend",
+      "evidence": {
+        "anchor_session": "20251211",
+        "cash_events": 0,
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "end_inclusive": "2026-12-11",
+        "factor_changes": 0,
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401",
+        "factor_sessions": 247,
+        "listing_date": null,
+        "no_dividend_reports": [],
+        "start_exclusive": "2025-12-11",
+        "unadjusted_close": 341.0
+      },
+      "bond_percent": 1.5173,
+      "yield_percent": 0.0,
+      "currency": "HKD",
+      "spread_pp": -1.5173,
+      "threshold_pp": 3.5,
+      "source": {
+        "chinabond_10y": {
+          "url": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+          "rows_sha256": "0d162b3cb20ec040a10cba531fba759a8abf40d259dd76228761d423667de5ae",
+          "retrieved_at": "2026-12-12T04:34:01.648273+08:00"
+        },
+        "quote_search": {
+          "url": "Tushare hk_daily/hk_basic/hk_adjfactor/hk_tradecal + Eastmoney RPT_HKF10_MAIN_DIVBASIC",
+          "rows_sha256": "d5f81c0edae748e01bf06a316155d876ed654f318cc1a2690328c95d0fbe857b",
+          "retrieved_at": "2026-12-12T04:33:57.690001+08:00"
+        }
+      },
+      "verified_cash_records": {
+        "start_exclusive": "2025-12-11",
+        "end_inclusive": "2026-12-11",
+        "anchor_session": "20251211",
+        "listing_date": null,
+        "factor_sessions": 247,
+        "factor_changes": 0,
+        "no_dividend_reports": [],
+        "dividend_history_url": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+        "factor_documentation": "https://tushare.pro/document/2?doc_id=401"
+      }
+    }
+  ],
+  "gaps": [],
+  "note": "A股完整缓存哈希见source，列2025起公告或202512起除息行，复核用全历史，包括旧正额实施日。港股为冻结覆盖元数据，非全量因子日线。非实时账户。"
+}

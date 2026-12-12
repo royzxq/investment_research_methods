@@ -1,0 +1,125 @@
+{
+  "note": "HKEX 中文全类目录回执含区间外记录。count/total及sha256属原回执，rows另按北京时间12/6至12/12过滤。零命中不证明无披露。",
+  "issuers": {
+    "00700": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "75506d8647dbc6d0c21b6c6631bad9fc184a02012ecf98c68fd250562fc148a8",
+      "count": 3,
+      "total": 3,
+      "rows": [],
+      "in_window": 0
+    },
+    "01810": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=190371&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "7ec95c82d05c20aa1aa92f7b046f84770a75def8375b5129d464b7ace417931c",
+      "count": 16,
+      "total": 16,
+      "rows": [
+        {
+          "DATE_TIME": "11/12/2026 18:27",
+          "STOCK_CODE": "01810<br/>81810",
+          "TITLE": "翌日披露報表",
+          "FILE_LINK": "/listedco/listconews/sehk/2026/1211/2026121101094_c.pdf"
+        },
+        {
+          "DATE_TIME": "10/12/2026 18:57",
+          "STOCK_CODE": "01810<br/>81810",
+          "TITLE": "翌日披露報表",
+          "FILE_LINK": "/listedco/listconews/sehk/2026/1210/2026121001164_c.pdf"
+        }
+      ],
+      "in_window": 2
+    },
+    "02158": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000072229&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "950b6d1f9a566a5852d43797314fcc8b5ca9b370382f2d44dd781187ca460cb2",
+      "count": 3,
+      "total": 3,
+      "rows": [
+        {
+          "DATE_TIME": "10/12/2026 22:30",
+          "STOCK_CODE": "02158",
+          "TITLE": "有關先前授出股份獎勵的更新",
+          "FILE_LINK": "/listedco/listconews/sehk/2026/1210/2026121001550_c.pdf"
+        }
+      ],
+      "in_window": 1
+    },
+    "02513": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000286748&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "9d499958134d1f99800b5ec231a8a9df81bb7c95e0ff564d1c6746ccc1c56610",
+      "count": 2,
+      "total": 2,
+      "rows": [],
+      "in_window": 0
+    },
+    "09926": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000035461&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "30e58797134a5a87a0e34684146b82db5fdf001d68161751a39f5caccb459e49",
+      "count": 12,
+      "total": 12,
+      "rows": [],
+      "in_window": 0
+    },
+    "09988": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000015694&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "ca003183cb46fd6b914a9bdec70c95372690427313dfeac558f2975bbddd89cf",
+      "count": 5,
+      "total": 5,
+      "rows": [],
+      "in_window": 0
+    },
+    "01276": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000260506&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "d913f64093f68ce89b440a5507017b43a49c6e76726027c44d1f1d74b82ac75d",
+      "count": 31,
+      "total": 31,
+      "rows": [
+        {
+          "DATE_TIME": "11/12/2026 17:39",
+          "STOCK_CODE": "01276",
+          "TITLE": "海外監管公告 - 關於獲得藥物臨床試驗批准通知書的公告",
+          "FILE_LINK": "/listedco/listconews/sehk/2026/1211/2026121100812_c.pdf"
+        },
+        {
+          "DATE_TIME": "08/12/2026 20:05",
+          "STOCK_CODE": "01276",
+          "TITLE": "海外監管公告 - 關於獲得藥物臨床試驗批准通知書的公告",
+          "FILE_LINK": "/listedco/listconews/sehk/2026/1208/2026120801271_c.pdf"
+        }
+      ],
+      "in_window": 2
+    },
+    "01952": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000059110&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "7d4654afa61d6cc6edfa83a0a3c7de346f84eb5b5e2fdd8ee5d6309ef5154f9b",
+      "count": 7,
+      "total": 7,
+      "rows": [],
+      "in_window": 0
+    },
+    "06886": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=124855&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "6121674ea9083e2639ebbc61b5cd06b213f15f98039d36d2464c02dec16a2761",
+      "count": 11,
+      "total": 11,
+      "rows": [
+        {
+          "DATE_TIME": "09/12/2026 18:03",
+          "STOCK_CODE": "06886",
+          "TITLE": "海外監管公告",
+          "FILE_LINK": "/listedco/listconews/sehk/2026/1209/2026120900791_c.pdf"
+        }
+      ],
+      "in_window": 1
+    },
+    "00941": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=2247&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261206&dateEnd=20261213&rowRange=100",
+      "sha256": "4429e9304fcb9a34709251f5311061063228dacc256b24ff2093e7dfbbfa706f",
+      "count": 10,
+      "total": 10,
+      "rows": [],
+      "in_window": 0
+    }
+  }
+}
