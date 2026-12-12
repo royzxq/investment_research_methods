@@ -197,7 +197,8 @@ def submission_rules(folder):
 
 def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, resumed=False, limit=10_000_000, questions=()):
     control_check = ''
-    if questions and (run/'research_control_links.py').is_file():
+    scoped_prompt = bool(questions or frozen.get('grok_first'))
+    if scoped_prompt and (run/'research_control_links.py').is_file():
         draft_path = (folder / DRAFT).relative_to(run)
         control_check = (f'在单股工作目录运行 python3 research_control_links.py {draft_path}，'
                          '逐条核对列出的限制范围、监测项 ID、作用域及状态，按研究证据修齐后再提交。')
@@ -212,7 +213,7 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
                 valuation_date=request['valuation_date'], request_created_at=request['created_at'],
                 task_sources=task['sources'], data_pack_meta=task['data_pack_meta'], targets=frozen['targets'],
                 ai_watchlist=frozen['ai_watchlist'], baseline=frozen['research_baseline'], maintenance=frozen['maintenance'])
-    if questions:
+    if scoped_prompt:
         meta.pop('task_sources')
         meta['data_pack_meta'] = {k:task['data_pack_meta'][k] for k in ('market', 'research_route')
                                   if k in task['data_pack_meta']}

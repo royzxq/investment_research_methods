@@ -97,7 +97,7 @@ python3 scripts/research_paths.py index --as-of 2026-10-05 --local
 
 ## 个股复研批次交接验收
 
-`ai_investment` 新发布默认使用 `stock-research-request/v2` 与真实 `codex/dsh`；结果为 `stock-research-result/v2`，封口为 `research-sealed/v2`。v1 继续严格支持历史 `codex/claude`，结果/封口跟随绑定请求版本，字段与哈希/路径校验不变。Codex 接替原 Gemini 业务席位，DSH 接替原 Claude 业务席位；同批 Claude/DSH 互斥，仍为两个基础席位。历史不改身份，DSH 首份同端基线为 null，旧未解除控制由下游原稳定ID/scope接续。独立结果清单绑定请求原始字节哈希及确切报告/JSON 路径。只消费本轮结果，不使用七天窗口补历史来源；部分端尚无回执即缺席，不能记成拒绝或失败。单端成功可进入后续单席计算并披露。
+`ai_investment` 保留 `stock-research-request/v2` 的 `codex/dsh` 请求。实际参与者由已冻结的执行计划及逐股封口确定。Codex 占原 Gemini 业务席位，Grok 或 DSH 中实际完成第二份研究的一端占原 Claude 业务席位。第三端仅参与逐项定价。历史 v1 继续严格支持 `codex/claude`，原 v2 封口保持既有校验。历史不改身份，DSH 首份同端基线为 null，旧未解除控制由下游原稳定ID/scope接续。独立结果清单绑定请求原始字节哈希及确切报告/JSON 路径。只消费本轮结果，不使用七天窗口补历史来源；部分端尚无回执即缺席，不能记成拒绝或失败。单端成功可进入后续单席计算并披露。
 
 以下 research_exchange 入口只做验收，不启动模型或调度、不更新 CSV/latest，不判断事实真实性或估值合理性：
 
@@ -112,13 +112,15 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 ### Grok Build 自动补充报告
 
-使用生产配置新准备 Codex＋DSH 双端请求时，本地执行计划另冻结 Grok Build。DSH 先基于同股 Codex 验收事实包完成独立估值。双端正式封口后，以同一指标的较低报价为分母，P1 价差严格超过 15%、T1 价差严格超过 20%，或同一指标一端有报价而另一端明确无报价，任一条件成立时，Grok 读取同一份事实包进行补证和估值。Grok 报告第 0 节记录事实包哈希、沿用与纠错范围，正文和价格地图以 `-research-grok.md` 和 `-price-map-grok.json` 单独归档。正式配对可用 `latest-company --generator grok` 查询。
+按 [生产配置顺序](../deploy/README.md#切换个股研究顺序) 冻结三个生成端。Grok 和 DSH 分别基于同股 Codex 验收事实包独立补证和估值。`grok_first` 对应 `research-execution-plan/v3` 和 `research-sealed/v3`，双端封口登记 Codex、Grok 两份回执及执行计划指纹。遇明确额度耗尽时，封口登记 Codex、DSH 及逐股替补凭证，保留额度错误来源，终止本股第三端派发。无替补时，分歧复核的 DSH 交付沿用原 `stock-research-result/v2`，另以 `*-dsh-pricing.json` 绑定第三份报告、原封口和逐项汇总。第三端验收失败时保留双端结果。`dsh_first` 继续使用 v2 执行计划与双端封口，Grok 负责分歧复核。
+
+双端正式封口后，以同一指标的较低报价为分母，P1 价差严格超过 15%、T1 价差严格超过 20%，或同一指标一端有报价而另一端明确无报价，任一条件成立且有可用的第三端时，该端使用同一份事实包进行补证和估值。Grok 报告第 0 节记录事实包哈希、沿用与纠错范围，正文和价格地图以 `-research-grok.md` 和 `-price-map-grok.json` 单独归档。正式配对可用 `latest-company --generator grok` 查询。
 
 生产 Grok 在每次执行目录的 `agent/grok-draft.json` 写入证据、估值、预测与控制判断。运行器核对同一会话返回的草稿指纹，把验收输入保存为 `runner/grok-draft.json`，用共享脚本装配报告与价格地图。需要纠错时，原会话收到本地反馈并向 `retry-1/` 提交修订稿。
 
-双端封口只引用请求中的 Codex、DSH。Grok 回执使用单独的 `stock-research-supplement/v1`，自动任务保存在本批 `execution/<task_id>/grok/[retry-1/]queue-result.json`；队列条目的 `grok_supplement` 记录终态和凭证。用 `research_exchange.py check-results <回执> --request <原请求> --artifact-root . --grok-supplement` 可核对本地补充回执。双端封口先发布，调度在 `grok-review-route.json` 记录判定。完成时 `grok-review-comparison.json` 汇总补证和报价差额，失败单独记录。冻结 `triggered-quotes/v1` 的计划另在原封口旁生成 `*-grok-pricing.json`，将验收回执与逐项报价绑定。写回程序在双端发布后，仅重算已触发并取得有效 Grok 报价的项目，三价取中位数、两价取均值，并保留原研究限制。
+`dsh_first` 的双端封口只引用请求中的 Codex、DSH。两种顺序的 Grok 回执均使用单独的 `stock-research-supplement/v1`，自动任务保存在本批 `execution/<task_id>/grok/[retry-1/]queue-result.json`；队列条目的 `grok_supplement` 或 `dsh_supplement` 记录第三端终态和凭证。用 `research_exchange.py check-results <回执> --request <原请求> --artifact-root . --grok-supplement` 可核对本地补充回执。双端封口先发布，调度在 `<第三端>-review-route.json` 记录判定。完成时 `<第三端>-review-comparison.json` 汇总补证和报价差额，失败单独记录。冻结 `triggered-quotes/v1` 的计划另在原封口旁生成 `*-grok-pricing.json`，将验收回执与逐项报价绑定。写回程序在双端发布后，仅重算已触发并取得有效 Grok 报价的项目，三价取中位数、两价取均值，并保留原研究限制。
 
-新计划 `reviewed-quotes/v2` 在三份研究验收后分别汇总 P1、T1。三份点报价取中位数，区间无基准只披露。遇明确拒报或不可估，按三份报告原文逐字段裁决，保留两份有据报价取均值，只剩一份标单家参考，共同基础存疑则该项暂缓。证据裁决和引用保存在本次 Grok 交付的 `runner/field-review.json`，封口和写回预演保留原始意见与逐项结果。正式 CSV 仍需完整有效两价；暂缓时发布原有价格不可用控制，独立成立的一项保留在逐项记录。框架接续标为 `needs_review` 的 Grok 报告归档供复核，正式价格继续采用双端结果。生产启用条件和 CLI 配置见[部署说明](../deploy/README.md#自动生成-grok-build-补充报告)。
+新计划 `reviewed-quotes/v2` 在三份研究验收后分别汇总 P1、T1。三份点报价取中位数，区间无基准只披露。遇明确拒报或不可估，按三份报告原文逐字段裁决，保留两份有据报价取均值，只剩一份标单家参考，共同基础存疑则该项暂缓。证据裁决和引用保存在本次第三端交付的 `runner/field-review.json`，封口和写回预演保留原始意见与逐项结果。正式 CSV 仍需完整有效两价；暂缓时发布原有价格不可用控制，独立成立的一项保留在逐项记录。框架接续标为 `needs_review` 的第三端报告归档供复核，正式价格继续采用双端结果。生产启用条件和 CLI 配置见[部署说明](../deploy/README.md#自动生成-grok-build-补充报告)。
 
 ### 明确授权的失败席位补充
 
@@ -128,7 +130,7 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 ## 个股研究 CLI 执行（2026-10-07）
 
-`scripts/research_runner.py` 在本仓准备并执行已验收请求，复用 stock-research 技能。基础端须由原请求指定，Grok 补充端须由冻结执行计划指定；不要只给股票代码就启动研究。
+`scripts/research_runner.py` 在本仓准备并执行已验收请求，复用 stock-research 技能。各端均须通过原请求和冻结计划的身份与派发校验；不要只给股票代码就启动研究。
 
 ```sh
 python3 scripts/research_runner.py prepare --request /absolute/path/to/request.json --runtime-config /absolute/path/to/research_runtime.production.json

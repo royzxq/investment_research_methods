@@ -83,7 +83,7 @@ def load_base(path, methods, exchange, *, private=False):
     require(request_path.is_relative_to(exchange), 'recovery request outside exchange')
     require(sha(request_path) == seal['request_sha256'], 'recovery request hash mismatch')
     request = load_request(request_path)
-    require(seal['schema_version'] == seal_schema(request) and seal['batch_id'] == request['batch_id'],
+    require(seal['schema_version'] == seal_schema(request, methods) and seal['batch_id'] == request['batch_id'],
             'recovery seal/request identity mismatch')
     task = next((t for t in request['tasks'] if t['task_id'] == seal['task_id']), None)
     require(task is not None and task['data_pack_meta'].get('research_trigger', {}).get('event_key') == seal['event_key'],

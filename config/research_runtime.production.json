@@ -1,5 +1,6 @@
 {
   "schema_version": "research-runtime-config/v1",
+  "research_order": "grok_first",
   "profiles": [
     {
       "profile_id": "grok-build-reviewed-pricing-v2",

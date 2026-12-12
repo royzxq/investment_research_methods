@@ -556,7 +556,7 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix += '上游触发与缺口（待核验，不作事实证明）：\n' + json.dumps(context, ensure_ascii=False) + '\n\n'
     result = (prefix + '<research_data_pack>\n' + pack_text).encode('utf-8')
     if research_shared_evidence.enabled(dict(evidence_workflow=evidence_workflow)):
-        result += b'\n</research_data_pack>\n' + research_shared_evidence.frozen_instructions(generator)
+        result += b'\n</research_data_pack>\n' + research_shared_evidence.frozen_instructions(generator, evidence_workflow)
     if len(result) > MAX_INPUT_BYTES:
         raise ValueError('complete research input exceeds CLI stdin limit; no truncation allowed')
     return result
@@ -910,6 +910,8 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
     frameworks, snapshot = snapshot_hashes(run)
     single_copy_inputs = snapshot.get('single_copy_inputs', False) and snapshot.get('delivery_contract') == FORECAST_CONTRACT
     runtime_plan = research_runtime.load_plan(run, request, raw, snapshot)
+    if research_runtime.grok_first(runtime_plan) != (snapshot.get('evidence_workflow') == research_shared_evidence.GROK_WORKFLOW):
+        raise ValueError('evidence workflow disagrees with frozen research order')
     legacy = snapshot.get('legacy_inputs')
     if snapshot['origin'] == 'prepared' and legacy is not None:
         raise ValueError('framework snapshot unexpected legacy inputs')
@@ -958,6 +960,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                                          research_validation=snapshot.get('research_validation'),
                                                          research_baseline=baseline, delivery=delivery_contract(snapshot),
                                                          evidence_workflow=snapshot.get('evidence_workflow'),
+                                                         grok_first=research_runtime.grok_first(runtime_plan),
                                                          ai_watchlist=ai_watchlist,
                                                          execution_profile=research_runtime.profile_for_plan(runtime_plan, generator),
                                                          execution_plan_sha256=(snapshot.get('execution_plan') or {}).get('sha256'))
@@ -989,7 +992,8 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
     snapshot = write_framework_snapshot(run, contents, root, request['valuation_date'],
                                         research_validation=NEW_CONTRACT['audit_schema'], research_request=request,
                                         delivery=NEW_CONTRACT, runtime_plan=runtime_plan,
-                                        evidence_workflow=(research_shared_evidence.WORKFLOW
+                                        evidence_workflow=(research_shared_evidence.GROK_WORKFLOW if research_runtime.grok_first(runtime_plan)
+                                            else research_shared_evidence.WORKFLOW
                                             if set(request['generators']) == {'codex', 'dsh'} else None))
     for task in request['tasks']:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
@@ -1541,7 +1545,7 @@ def upstream_evidence(run, request, raw, task, root):
         raise ValueError('Codex dependency not successfully completed; dependent research remains unlaunched') from exc
     if (process.get('status') != 'completed' or entry.get('status') != 'completed'
             or process.get('task_id') != task['task_id'] or process.get('generator') != 'codex'
-            or process.get('evidence_workflow') != research_shared_evidence.WORKFLOW
+            or process.get('evidence_workflow') != snapshot.get('evidence_workflow') or not research_shared_evidence.enabled(snapshot)
             or process.get('exit_code') != 0
             or type(process.get('pid')) is not int or process['pid'] <= 0
             or group_alive(process['pid'])):
@@ -1590,9 +1594,15 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
         raise ValueError('Grok supplement requires the frozen Codex evidence workflow')
     if generator in ('dsh', 'grok') and research_shared_evidence.enabled(snapshot):
         upstream_evidence(run, request, request_raw, task, root)  # Before durable claim/CLI launch.
-    if generator == 'grok':
-        research_grok_review.verify_trigger(run, request, task['task_id'], root)
     plan_hash = (snapshot.get('execution_plan') or {}).get('sha256')
+    if research_runtime.grok_first(plan) and generator in ('grok', 'dsh'):
+        fallback = research_grok_review.seals.verified_fallback(run, task['task_id'], root, plan_hash)
+        if generator == 'grok' and fallback:
+            raise ValueError('Grok already replaced by DSH for this task')
+        if generator == 'dsh' and not fallback:
+            research_grok_review.verify_trigger(run, request, task['task_id'], root, 'dsh')
+    elif generator == 'grok':
+        research_grok_review.verify_trigger(run, request, task['task_id'], root)
     preflight_profile(cli, profile, root)
     folder = execution_folder(run, task, generator, attempt)
     if attempt == 2:
@@ -1771,18 +1781,29 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     process['shared_evidence_dependency_sha256'] = sha(encode(dependency))
                     payload += research_shared_evidence.consumer_instructions(bundle_path, dependency['bundle']).encode()
 
+            if generator == 'dsh' and frozen['grok_first']:
+                fallback = research_grok_review.seals.verified_fallback(
+                    run, task['task_id'], root, frozen['execution_plan_sha256'])
+                if fallback:
+                    process['quota_fallback'] = fallback
+                else:
+                    route = research_grok_review.verify_trigger(run, request, task['task_id'], root, 'dsh')
+                    process['dsh_route_seal_sha256'] = route['seal_sha256']
+                    questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                    payload += ('\n独立核查问题\n' + '\n'.join(questions)).encode()
             if research_grok_draft.enabled(profile):
                 (folder / 'agent').mkdir(exist_ok=True)
                 resumed = attempt == 2 and research_grok_draft.previous_session(folder.parent) is not None
                 prompt_run, prompt_folder, prompt_bundle = run, folder, bundle_path
                 questions = ()
                 if scoped_grok:
-                    route = research_grok_review.verify_trigger(run, request, task['task_id'], root)
-                    questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                    if not frozen['grok_first']:
+                        route = research_grok_review.verify_trigger(run, request, task['task_id'], root)
+                        questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                        process['grok_route_seal_sha256'] = route['seal_sha256']
                     workdir, prompt_folder, input_hashes = research_grok_draft.stock_workspace(
                         run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new)
                     prompt_run, prompt_bundle = workdir, workdir/'evidence/bundle.json'
-                    process['grok_route_seal_sha256'] = route['seal_sha256']
                     write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
                 payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
                     dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,

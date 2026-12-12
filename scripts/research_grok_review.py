@@ -1,4 +1,4 @@
-"""Route optional Grok research and bind accepted field prices to their base seal."""
+"""Route independent third opinions and bind their field prices to the base seal."""
 import argparse
 from collections import Counter
 from datetime import date
@@ -31,6 +31,8 @@ GAP_THRESHOLDS_PCT = {
     POLICY: {'p1': 15, 't1': 20},
 }
 SEATS = ('codex', 'dsh')
+GROK_PAIR = ('codex', 'grok')
+DSH_PRICING_SEAL = 'research-sealed-dsh-pricing/v1'
 P1_GAP_QUESTION = '从原件复算P1折扣链，量化最影响报价的假设与反证。'
 T1_GAP_QUESTION = '从原件独立计算T1复核起点，说明影响报价的假设、依据与敏感性。'
 QUESTIONS = {
@@ -151,17 +153,17 @@ def _decide_v1(opinions, close):
                 gaps=gaps, p1_spread_pct=spread)
 
 
-def decide(opinions, policy=POLICY):
+def decide(opinions, policy=POLICY, seats=SEATS):
     """Compare accepted P1 and T1 quotes; the frozen close and controls are irrelevant."""
     if policy not in GAP_THRESHOLDS_PCT:
-        raise ValueError('unsupported Grok routing policy')
-    if set(opinions) != set(SEATS):
+        raise ValueError('unsupported third-opinion routing policy')
+    if set(opinions) != set(seats):
         return dict(status='incomplete_pair', reasons=[], gaps=['missing_accepted_seat'])
 
     reasons, gaps, spreads = [], [], {}
     for field, threshold in GAP_THRESHOLDS_PCT[policy].items():
         values, availability = [], []
-        for seat in SEATS:
+        for seat in seats:
             side = opinions[seat]
             value = price(side[field])
             if value is not None:
@@ -195,11 +197,13 @@ def decision(context, policy=POLICY):
     opinions = {g: opinion(doc, context['entries'][g]) for g, doc in context['documents'].items()}
     routing = {seat: dict(side, t1=side['t1_review']['value']) if 't1_review' in side else side
                for seat, side in opinions.items()}
+    ordered = context['seal']['schema_version'] == seals.ORDERED_SEAL
+    seats = GROK_PAIR if ordered and not context['seal']['quota_fallback'] else SEATS
     if policy == LEGACY_POLICY:
         close, trade_day = frozen_close(context)
         result = dict(close=close, trade_date=trade_day, opinions=opinions, **_decide_v1(routing, close))
     else:
-        result = dict(opinions=opinions, **decide(routing, policy))
+        result = dict(opinions=opinions, **decide(routing, policy, seats))
     return dict(policy=policy, task_id=context['task']['task_id'], name=context['task']['name'],
                 batch_id=context['request']['batch_id'], valuation_date=context['request']['valuation_date'],
                 seal_sha256=context['base_sha256'], request_sha256=context['seal']['request_sha256'],
@@ -208,11 +212,13 @@ def decision(context, policy=POLICY):
                 **result)
 
 
-def route_file(run, task_id):
-    return run / 'execution' / task_id / 'grok-review-route.json'
+def route_file(run, task_id, third='grok'):
+    return run / 'execution' / task_id / f'{third}-review-route.json'
 
 
-def current_route_file(run, task_id):
+def current_route_file(run, task_id, third='grok'):
+    if third == 'dsh':
+        return route_file(run, task_id, third)
     original = route_file(run, task_id)
     recovered = original.with_name('grok-review-recovered-route.json')
     return recovered if recovered.exists() else original
@@ -230,7 +236,7 @@ def record(path, value):
             os.link(tmp.name, path)
         except FileExistsError:
             if path.is_symlink() or path.read_bytes() != raw:
-                raise ValueError('existing Grok review record differs')
+                raise ValueError('existing review record differs')
     finally:
         Path(tmp.name).unlink()
 
@@ -249,7 +255,7 @@ def live_route(path, run, request, task_id, methods):
     policy = profile.get('tools', {}).get('routing', PRICE_POLICY_V2)
     seal = seals.read(path)
     if not isinstance(seal, dict) or not isinstance(seal.get('request'), str):
-        raise ValueError('invalid Grok routing seal')
+        raise ValueError('invalid third-opinion routing seal')
     if seal.get('schema_version') == 'research-sealed-recovery/v1':
         original = seals.read(route_file(run, task_id))
         request_path = Path(seal['request'])
@@ -263,25 +269,26 @@ def live_route(path, run, request, task_id, methods):
         return dict(decision(context, policy), seal_path=str(path.resolve()))
     if (path.name != f"{request['batch_id']}-{task_id}.json" or path.parent.name not in ('candidate-sealed', 'sealed')
             or seal.get('batch_id') != request['batch_id'] or seal.get('task_id') != task_id):
-        raise ValueError('Grok routing seal identity mismatch')
+        raise ValueError('third-opinion routing seal identity mismatch')
     request_path = Path(seal['request'])
     context = seals.load_original_base(path, methods, request_path.parent)
     if context['request'] != request or seals.sha(raw) != seal['request_sha256']:
-        raise ValueError('Grok routing request mismatch')
+        raise ValueError('third-opinion routing request mismatch')
     for item in seal['results']:
         parent = run/'execution'/task_id/item['generator']
         manifest = _contained_path(methods, item['manifest'], 'routing manifest')
         if manifest not in (parent/'queue-result.json', parent/'retry-1/queue-result.json'):
-            raise ValueError('Grok routing requires same-run queue manifests')
+            raise ValueError('third-opinion routing requires same-run queue manifests')
     return dict(decision(context, policy), seal_path=str(path.resolve()))
 
 
-def verify_trigger(run, request, task_id, methods):
-    route = seals.read(current_route_file(run, task_id))
+def verify_trigger(run, request, task_id, methods, third='grok'):
+    route = seals.read(current_route_file(run, task_id, third))
     if (not isinstance(route, dict) or route.get('status') != 'triggered'
+            or set(route.get('opinions', {})) != set(GROK_PAIR if third == 'dsh' else SEATS)
             or not isinstance(route.get('seal_path'), str)
             or live_route(Path(route['seal_path']), run, request, task_id, methods) != route):
-        raise ValueError('Grok requires a verified divergent base pair')
+        raise ValueError(f'{third} requires a verified divergent base pair')
     return route
 
 
@@ -307,8 +314,20 @@ def field_prices(route, supplement):
     return updates
 
 
+def third_provider(route):
+    pair = set(route['opinions'])
+    if pair == set(GROK_PAIR):
+        return 'dsh'
+    if pair == set(SEATS):
+        return 'grok'
+    raise ValueError('third opinion requires a complete base pair')
+
+
 def reviewed_prices(route, entry, supplement, parent, methods, request_path, folder, reviewer, model_options=None):
-    sides = dict(route['opinions'], grok=supplement)
+    third = third_provider(route)
+    if entry.get('generator', third) != third:
+        raise ValueError('third opinion duplicates a base provider')
+    sides = {**route['opinions'], third: supplement}
     fields = {f: research_quote_review.observations(sides, f) for f in ('p1', 't1')}
     disputed = {f: rows for f, rows in fields.items() if research_quote_review.needs_review(rows)}
     if not disputed:
@@ -317,7 +336,7 @@ def reviewed_prices(route, entry, supplement, parent, methods, request_path, fol
         base = seals.load_base(parent, methods, request_path.parents[2])
     else:
         base = seals.load_original_base(parent, methods, request_path.parent)
-    entries = dict(base['entries'], grok=entry)
+    entries = {**base['entries'], third: entry}
     reports = {}
     for seat, item in entries.items():
         _, raw = _artifact(item['report'], methods, seat + ' review source')
@@ -387,51 +406,55 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
         return None
     seal = seals.read(parent)
     task_id = route['task_id']
-    folder = run/'execution'/task_id/'grok'
-    manifest, _ = _artifact(descriptor, methods, 'Grok pricing manifest')
+    third = third_provider(route)
+    if third == 'dsh' and (replay or seal['schema_version'] != seals.ORDERED_SEAL or seal['quota_fallback']):
+        raise ValueError('DSH review requires a Codex/Grok base')
+    delivery_profile = execution_profile(run, request, request_path.read_bytes(), third)
+    folder = run/'execution'/task_id/third
+    manifest, _ = _artifact(descriptor, methods, 'supplemental pricing manifest')
     if manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
-        raise ValueError('Grok pricing manifest outside this attempt')
+        raise ValueError('supplemental pricing manifest outside this attempt')
     accepted = manifest.with_name('accepted.json')
-    entries = load_results(manifest, request_path, methods, grok_supplement=True)['results']
+    entries = load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
     if (accepted.is_symlink() or len(entries) != 1
-            or load_results(accepted, request_path, methods, grok_supplement=True)['results'] != entries
-            or entries[0]['task_id'] != task_id or entries[0]['generator'] != 'grok'
+            or load_results(accepted, request_path, methods, grok_supplement=third == 'grok')['results'] != entries
+            or entries[0]['task_id'] != task_id or entries[0]['generator'] != third
             or entries[0]['status'] != 'completed'):
-        raise ValueError('Grok pricing requires a matching accepted terminal delivery')
-    process = _strict_json(regular_bytes(manifest.parent, 'process.json'), 'Grok pricing execution')
+        raise ValueError('supplemental pricing requires a matching accepted terminal delivery')
+    process = _strict_json(regular_bytes(manifest.parent, 'process.json'), 'supplemental pricing execution')
     dependency_raw = regular_bytes(folder, 'runner/evidence-dependency.json')
-    dependency = _strict_json(dependency_raw, 'Grok evidence binding')
+    dependency = _strict_json(dependency_raw, 'supplemental evidence binding')
     plan = snapshot_hashes(run)[1]['execution_plan']['sha256']
     if (not isinstance(process, dict) or not isinstance(dependency, dict)
             or process.get('status') != 'completed' or process.get('exit_code') != 0
-            or process.get('generator') != 'grok' or process.get('task_id') != task_id
-            or process.get('execution_profile') != profile or process.get('execution_plan_sha256') != plan
-            or process.get('grok_route_seal_sha256') != route['seal_sha256']
+            or process.get('generator') != third or process.get('task_id') != task_id
+            or process.get('execution_profile') != delivery_profile or process.get('execution_plan_sha256') != plan
+            or process.get(third + '_route_seal_sha256') != route['seal_sha256']
             or process.get('shared_evidence_dependency_sha256') != seals.sha(dependency_raw)
             or dependency.get('task_id') != task_id or dependency.get('consumer_request_sha256') != route['request_sha256']):
-        raise ValueError('Grok execution not bound to the pricing plan, base seal and evidence')
+        raise ValueError('third opinion not bound to the pricing plan, base seal and evidence')
     compatibility = _strict_json(regular_bytes(manifest.parent, 'runner/framework-compatibility.json'),
-                                 'Grok framework compatibility')
+                                 'supplemental framework compatibility')
     if (not isinstance(compatibility, dict) or compatibility.get('schema_version') != 'stock-framework-compatibility/v1'
             or type(process.get('needs_review')) is not bool
             or compatibility.get('needs_review') is not process['needs_review']
             or compatibility.get('classification') != process.get('framework_compatibility')):
-        raise ValueError('Grok framework compatibility receipt mismatch')
+        raise ValueError('supplemental framework compatibility receipt mismatch')
     if process['needs_review']:
         # The completed report is archived for review. Only adopted methods can set formal prices.
         return None
     codex = folder.parent/'codex'
     source, _ = _artifact(dependency.get('accepted'), methods, 'accepted Codex evidence source')
-    bundle, _ = _artifact(dependency.get('bundle'), methods, 'Grok shared facts')
+    bundle, _ = _artifact(dependency.get('bundle'), methods, 'shared facts')
     original = load_results(source, request_path, methods)['results']
     if (source not in (codex/'accepted.json', codex/'retry-1/accepted.json')
             or bundle != source.parent/'runner/shared-evidence/bundle.json'
             or len(original) != 1 or original[0]['generator'] != 'codex' or original[0]['task_id'] != task_id
             or original[0]['status'] != 'completed' or original[0]['price_map']['sha256'] != route['price_map_sha256']['codex']):
-        raise ValueError('Grok facts do not match the accepted base Codex delivery')
+        raise ValueError('supplemental facts do not match the accepted base Codex delivery')
     entry = entries[0]
-    _, raw = _artifact(entry['price_map'], methods, 'accepted Grok prices')
-    supplement = opinion(_strict_json(raw, 'accepted Grok prices'), entry)
+    _, raw = _artifact(entry['price_map'], methods, 'accepted supplemental prices')
+    supplement = opinion(_strict_json(raw, 'accepted supplemental prices'), entry)
     if replay and any(price(side[f]) is None for side in (*route['opinions'].values(), supplement)
                       for f in ('p1', 't1')):
         raise ValueError('historical median replay requires three accepted points per field')
@@ -443,10 +466,10 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
                                  reviewer, model_options=model_options)
     if not fields:
         return None
-    return dict(schema_version=PRICING_SEAL, pricing=pricing,
+    return dict(schema_version=DSH_PRICING_SEAL if third == 'dsh' else PRICING_SEAL, pricing=pricing,
                 **{key: seal[key] for key in ('task_id', 'batch_id', 'event_key', 'request', 'request_sha256', 'budget_date')},
                 base_seal=dict(path=str(parent.relative_to(methods)), sha256=route['seal_sha256']),
-                route_sha256=seals.sha(current_route_file(run, task_id).read_bytes()),
+                route_sha256=seals.sha(current_route_file(run, task_id, third).read_bytes()),
                 accepted_sha256=seals.sha(accepted.read_bytes()), manifest=descriptor,
                 execution_plan_sha256=plan, shared_facts=dependency['bundle'],
                 report=entry['report'], price_map=entry['price_map'], fields=fields)
@@ -455,23 +478,25 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
 def load_pricing(path, methods, exchange):
     methods = Path(methods).resolve()
     wrapper = seals.read(path)
-    parent, raw = _artifact(wrapper['base_seal'], methods, 'Grok pricing parent')
-    base = _strict_json(raw, 'Grok pricing parent')
+    parent, raw = _artifact(wrapper['base_seal'], methods, 'supplemental pricing parent')
+    base = _strict_json(raw, 'supplemental pricing parent')
     task_id = base['task_id']
-    if (Path(path).resolve() != parent.with_stem(parent.stem + '-grok-pricing')
-            or base['schema_version'] not in ('research-sealed/v2', 'research-sealed-recovery/v1')):
-        raise ValueError('invalid Grok pricing seal lineage')
+    third = 'dsh' if wrapper['schema_version'] == DSH_PRICING_SEAL else 'grok'
+    allowed = (seals.ORDERED_SEAL,) if third == 'dsh' else ('research-sealed/v2', 'research-sealed-recovery/v1')
+    if (Path(path).resolve() != parent.with_stem(parent.stem + f'-{third}-pricing')
+            or base['schema_version'] not in allowed):
+        raise ValueError('invalid supplemental pricing seal lineage')
     request_path = Path(base['request']).resolve(strict=True)
     if not request_path.is_relative_to(Path(exchange).resolve()):
-        raise ValueError('Grok pricing request outside exchange')
+        raise ValueError('supplemental pricing request outside exchange')
     if not _pricing_parent_allowed(parent, methods, request_path, exchange):
-        raise ValueError('invalid Grok pricing seal lineage')
+        raise ValueError('invalid supplemental pricing seal lineage')
     request = seals.read(request_path)
     run = methods/'output/runs/investment'/request['valuation_date']/request['batch_id']
-    route = verify_trigger(run, request, task_id, methods)
+    route = verify_trigger(run, request, task_id, methods, third)
     if (route['seal_path'] != str(parent) or
             pricing_record(run, methods, route, request_path, wrapper['manifest'], directed_exchange=exchange) != wrapper):
-        raise ValueError('Grok pricing seal differs from accepted delivery or frozen plan')
+        raise ValueError('supplemental pricing seal differs from accepted delivery or frozen plan')
     return parent, wrapper
 
 
@@ -516,29 +541,30 @@ def load_replay(path, methods, exchange):
 
 
 def comparison(run, task_id, methods, receipt, request_path, *, reviewer=('codex', 300)):
-    route = verify_trigger(run, seals.read(request_path), task_id, methods)
+    third = receipt['generator']
+    route = verify_trigger(run, seals.read(request_path), task_id, methods, third)
     descriptor = dict(path=receipt['manifest'], sha256=receipt['manifest_sha256'])
-    manifest, _ = _artifact(descriptor, methods, 'Grok result manifest')
-    entries = load_results(manifest, request_path, methods, grok_supplement=True)['results']
-    entry, = [e for e in entries if e['task_id'] == task_id and e['generator'] == 'grok' and e['status']=='completed']
-    _, raw = _artifact(entry['price_map'], methods, 'Grok price map')
+    manifest, _ = _artifact(descriptor, methods, 'supplemental result manifest')
+    entries = load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
+    entry, = [e for e in entries if e['task_id'] == task_id and e['generator'] == third and e['status']=='completed']
+    _, raw = _artifact(entry['price_map'], methods, 'supplemental price map')
     result = dict(policy=route['policy'], seal_sha256=route['seal_sha256'], reasons=route['reasons'],
-                  formal_opinions=route['opinions'], supplement=opinion(_strict_json(raw,'Grok quote'), entry),
+                  formal_opinions=route['opinions'], supplement=opinion(_strict_json(raw,'supplemental quote'), entry),
                   report=entry['report'], price_map=entry['price_map'], manifest=descriptor,
-                  formal_seats=list(SEATS))
-    result['grok_minus_formal'] = {}
+                  formal_seats=list(GROK_PAIR if third == 'dsh' else SEATS))
+    result[third + '_minus_formal'] = {}
     for key in ('v50', 'p1', 't1'):
         value = price(result['supplement'][key])
-        result['grok_minus_formal'][key] = {
+        result[third + '_minus_formal'][key] = {
             seat: float(value - price(base[key])) if value is not None and price(base[key]) is not None else None
             for seat, base in route['opinions'].items()}
-    _, report = _artifact(entry['report'], methods, 'Grok report')
+    _, report = _artifact(entry['report'], methods, 'supplemental report')
     result['evidence_section'] = _report_sections(report)[0]
-    path = route_file(run, task_id).with_name('grok-review-comparison.json')
+    path = route_file(run, task_id, third).with_name(f'{third}-review-comparison.json')
     pricing = pricing_record(run, methods, route, request_path, descriptor, reviewer=reviewer)
     if pricing:
         parent = Path(route['seal_path'])
-        wrapper = parent.with_stem(parent.stem + '-grok-pricing')
+        wrapper = parent.with_stem(parent.stem + f'-{third}-pricing')
         result['pricing_seal'] = str(wrapper)
         result['pricing_fields'] = pricing['fields']
         result['base_seats'] = result.pop('formal_seats')
@@ -560,7 +586,8 @@ def replay(directory, methods, exchange):
                 if base in wrappers:
                     raise ValueError('multiple recovery wrappers for one pair')
                 wrappers[base] = path
-            elif kind == 'research-sealed/v2' and {r['generator'] for r in seal['results']} == set(SEATS):
+            elif kind == seals.ORDERED_SEAL or (
+                    kind == 'research-sealed/v2' and {r['generator'] for r in seal['results']} == set(SEATS)):
                 if path.name != f"{seal['batch_id']}-{seal['task_id']}.json":
                     raise ValueError('noncanonical original seal filename')
                 bases[path.relative_to(methods).as_posix()] = path
