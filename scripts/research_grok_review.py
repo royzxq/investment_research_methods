@@ -344,7 +344,29 @@ def reviewed_prices(route, entry, supplement, parent, methods, request_path, fol
     return research_quote_review.aggregate(fields, reviews)
 
 
-def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False):
+def _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
+    if parent.parent in (methods/'output/research_queue/sealed', methods/'output/research_queue/candidate-sealed'):
+        return True
+    # A directed manual batch retains its original paths and hashes. It must
+    # never enter the scheduled consumer or implicitly enable rehearsal queues.
+    if directed_exchange is None or parent.parent.name != 'candidate-sealed':
+        return False
+    batch = parent.parent.parent
+    if batch.parent != methods/'output' or not batch.name.startswith('manual-research-'):
+        return False
+    request = seals.read(request_path)
+    if len(request['tasks']) != 1 or request['tasks'][0]['sources'] != ['research_candidate']:
+        return False
+    task = request['tasks'][0]
+    expected = batch/'inputs'/task['code']/'exchange'
+    return (Path(directed_exchange).resolve(strict=True) == expected
+            and request_path.resolve(strict=True) == expected/'requests'/request['batch_id']/'request.json'
+            and parent == parent.resolve(strict=True)
+            and parent.name == f"{request['batch_id']}-{task['task_id']}.json")
+
+
+def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False,
+                   directed_exchange=None):
     """Build the same publication proof on dispatch and consumption."""
     if __package__:
         from .research_runner import execution_profile, snapshot_hashes
@@ -361,8 +383,7 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
     if pricing not in (PRICING, research_quote_review.POLICY):
         return None
     parent = Path(route['seal_path'])
-    if parent.parent not in (methods/'output/research_queue/sealed', methods/'output/research_queue/candidate-sealed'):
-        # Custom rehearsal queues have no official writeback consumer.
+    if not _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
         return None
     seal = seals.read(parent)
     task_id = route['task_id']
@@ -437,18 +458,19 @@ def load_pricing(path, methods, exchange):
     parent, raw = _artifact(wrapper['base_seal'], methods, 'Grok pricing parent')
     base = _strict_json(raw, 'Grok pricing parent')
     task_id = base['task_id']
-    if (parent.parent not in (methods/'output/research_queue/sealed', methods/'output/research_queue/candidate-sealed')
-            or Path(path).resolve() != parent.with_stem(parent.stem + '-grok-pricing')
+    if (Path(path).resolve() != parent.with_stem(parent.stem + '-grok-pricing')
             or base['schema_version'] not in ('research-sealed/v2', 'research-sealed-recovery/v1')):
         raise ValueError('invalid Grok pricing seal lineage')
     request_path = Path(base['request']).resolve(strict=True)
     if not request_path.is_relative_to(Path(exchange).resolve()):
         raise ValueError('Grok pricing request outside exchange')
+    if not _pricing_parent_allowed(parent, methods, request_path, exchange):
+        raise ValueError('invalid Grok pricing seal lineage')
     request = seals.read(request_path)
     run = methods/'output/runs/investment'/request['valuation_date']/request['batch_id']
     route = verify_trigger(run, request, task_id, methods)
     if (route['seal_path'] != str(parent) or
-            pricing_record(run, methods, route, request_path, wrapper['manifest']) != wrapper):
+            pricing_record(run, methods, route, request_path, wrapper['manifest'], directed_exchange=exchange) != wrapper):
         raise ValueError('Grok pricing seal differs from accepted delivery or frozen plan')
     return parent, wrapper
 

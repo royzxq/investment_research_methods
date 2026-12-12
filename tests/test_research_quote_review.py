@@ -76,13 +76,15 @@ class QuoteReviewTests(unittest.TestCase):
     def test_review_failure_is_retried_and_isolated_to_failed_field(self):
         fields = dict(self.fields, t1=self.rows)
         bad = dict(self.decision, citations={})
-        with patch.object(review, 'collect_review', side_effect=[
-                dict(p1=self.decision, t1=bad), TimeoutError()]) as model:
-            results = review.adjudicate(fields, self.reports, 'codex', 1)
-            self.assertEqual(list(model.call_args.args[0]), ['t1'])
-        self.assertEqual(results['p1'], self.decision)
-        self.assertEqual(results['t1'], dict(supported=[], error='TimeoutError'))
-        self.assertEqual(review.aggregate(fields, results)['t1']['method'], 'review_failed')
+        for error in (TimeoutError(), ValueError()):
+            with self.subTest(error=type(error).__name__):
+                with patch.object(review, 'collect_review', side_effect=[
+                        dict(p1=self.decision, t1=bad), error]) as model:
+                    results = review.adjudicate(fields, self.reports, 'codex', 1)
+                    self.assertEqual(list(model.call_args.args[0]), ['t1'])
+                self.assertEqual(results['p1'], self.decision)
+                self.assertEqual(results['t1'], dict(supported=[], error=type(error).__name__))
+                self.assertEqual(review.aggregate(fields, results)['t1']['method'], 'review_failed')
 
     def test_reviewer_reads_reports_and_requires_matching_excerpts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -90,12 +92,62 @@ class QuoteReviewTests(unittest.TestCase):
             cli.write_text(
                 '#!/usr/bin/env python3\nimport json, sys\nfrom pathlib import Path\n'
                 'assert "read-only" in sys.argv\n'
-                'data = json.loads(sys.stdin.read().split("\\n", 1)[1])\n'
+                'prompt, raw = sys.stdin.read().split("\\n", 1)\n'
+                'data = json.loads(raw)\n'
+                'schema = json.loads(Path(sys.argv[sys.argv.index("--output-schema")+1]).read_bytes())\n'
+                'assert "T1" not in prompt and "p1" in prompt\n'
+                'assert schema["required"] == list(data["fields"]) == ["p1"]\n'
+                'assert schema["additionalProperties"] is False\n'
+                'properties = schema["properties"]["p1"]["properties"]\n'
+                'assert properties["supported"]["items"]["enum"] == ["codex", "grok"]\n'
+                'assert set(properties["citations"]["required"]) == set(data["reports"])\n'
                 'assert data["reports"]["dsh"].startswith("dsh completed research")\n'
                 'out = Path(sys.argv[sys.argv.index("--output-last-message") + 1])\n'
                 'out.write_text(' + repr(json.dumps(dict(p1=self.decision))) + ')\n')
             cli.chmod(0o700)
             self.assertEqual(review.collect_review(self.fields, self.reports, str(cli), 10)['p1'], self.decision)
+
+    def test_extra_field_is_rejected_with_diagnostic(self):
+        reply = dict(p1=self.decision, t1=self.decision)
+        with patch.object(review, 'collect_review', return_value=reply) as model:
+            result = review.adjudicate(self.fields, self.reports, 'offline', 1)
+        self.assertEqual(model.call_count, 2)
+        self.assertEqual(result, {'p1': dict(supported=[], error='unexpected field in review')})
+
+    def test_schema_tracks_each_retry_and_each_fields_quoted_seats(self):
+        fields = dict(self.fields, t1=dict(self.rows, codex=dict(status='withheld', value=None)))
+        schema = review._field_review_schema(fields, self.reports)
+        self.assertEqual(set(schema['required']), {'p1', 't1'})
+        retry = review._field_review_schema({'t1': fields['t1']}, self.reports)
+        self.assertEqual(list(retry['properties']), ['t1'])
+        self.assertEqual(retry['properties']['t1']['properties']['supported']['items']['enum'], ['grok'])
+
+    def test_manual_pricing_requires_its_own_explicit_exchange_and_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            batch = root/'output/manual-research-2026-12-11'
+            seal = batch/'candidate-sealed/abc-SH-600000.json'
+            seal.parent.mkdir(parents=True)
+            seal.touch()
+            exchange = batch/'inputs/600000.SH/exchange'
+            path = exchange/'requests/abc/request.json'
+            path.parent.mkdir(parents=True)
+            task = dict(code='600000.SH', task_id='SH-600000', sources=['research_candidate'])
+            path.write_text(json.dumps(dict(batch_id='abc', tasks=[task])))
+            self.assertFalse(grok._pricing_parent_allowed(seal, root, path, None))
+            self.assertFalse(grok._pricing_parent_allowed(seal, root, path, batch))
+            self.assertTrue(grok._pricing_parent_allowed(seal, root, path, exchange))
+            other = batch/'inputs/600001.SH/exchange'
+            other.mkdir(parents=True)
+            self.assertFalse(grok._pricing_parent_allowed(seal, root, path, other))
+            wrong_seal = seal.with_name('other-SH-600000.json')
+            wrong_seal.touch()
+            self.assertFalse(grok._pricing_parent_allowed(wrong_seal, root, path, exchange))
+            path.write_text(json.dumps(dict(batch_id='abc', tasks=[task, task])))
+            self.assertFalse(grok._pricing_parent_allowed(seal, root, path, exchange))
+            task['sources'] = ['candidate_review']
+            path.write_text(json.dumps(dict(batch_id='abc', tasks=[task])))
+            self.assertFalse(grok._pricing_parent_allowed(seal, root, path, exchange))
 
     def test_t1_purpose_is_checked_even_for_three_numeric_quotes(self):
         reports = {'codex': '价格达到102.98时复评继续持有的回报。',
