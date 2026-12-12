@@ -16,14 +16,14 @@ import tempfile
 try:
     from .research_exchange import (_artifact, _contained_path, _strict_json, _timestamp,
                                     business_seat)
-    from .research_base_seal import load_base
+    from .research_base_seal import ORDERED_SEAL, load_base
     from .research_paths import company_path
     from .stock_price_map import (fields, require, number, p1_quotes,
                                   validate_monitoring, validate_p2, string, iso_date)
 except ImportError:
     from research_exchange import (_artifact, _contained_path, _strict_json, _timestamp,
                                    business_seat)
-    from research_base_seal import load_base
+    from research_base_seal import ORDERED_SEAL, load_base
     from research_paths import company_path
     from stock_price_map import (fields, require, number, p1_quotes,
                                  validate_monitoring, validate_p2, string, iso_date)
@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = 'stock-research-coze/v2'
 LEGACY_SCHEMA = 'stock-research-coze/v1'
 SUPPORTED_SCHEMAS = {LEGACY_SCHEMA, SCHEMA}
+BASE_SEAL_SCHEMAS = {'research-sealed/v1', 'research-sealed/v2', ORDERED_SEAL, 'research-sealed-recovery/v1'}
 SEAL_SCHEMA = 'research-sealed-coze/v1'
 CLI_SEAL_SCHEMA = 'research-sealed-coze/v2'
 BASE_KEYS = {'schema_version', 'task_id', 'batch_id', 'event_key', 'request',
@@ -162,8 +163,7 @@ def scan(methods, exchange, mail_root, not_before, *, cli_config=None, only_seal
                 # Coze supplements never trigger another Coze request. A
                 # validated seat recovery supplies the original missing seat.
                 header = read(path)
-                if header.get('schema_version') not in {
-                        'research-sealed/v1', 'research-sealed/v2', 'research-sealed-recovery/v1'}:
+                if header.get('schema_version') not in BASE_SEAL_SCHEMAS:
                     continue
                 # Filenames are not part of the seal contract. A restored or
                 # renamed newer round must still suppress an unsent old one.

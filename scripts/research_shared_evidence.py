@@ -16,9 +16,9 @@ import tempfile
 from urllib.parse import urlsplit
 
 try:
-    from .research_exchange import _strict_json
+    from .research_exchange import GROK_WORKFLOW, _strict_json
 except ImportError:
-    from research_exchange import _strict_json
+    from research_exchange import GROK_WORKFLOW, _strict_json
 
 WORKFLOW = 'codex-then-dsh-evidence/v1'
 SCHEMA = 'stock-shared-evidence/v1'
@@ -41,11 +41,16 @@ def require(condition, message):
 
 def enabled(snapshot):
     value = snapshot.get('evidence_workflow')
-    require(value in (None, WORKFLOW), 'unsupported workflow')
-    return value == WORKFLOW
+    require(value in (None, WORKFLOW, GROK_WORKFLOW), 'unsupported workflow')
+    return value is not None
 
 
-def frozen_instructions(generator):
+def frozen_instructions(generator, workflow=WORKFLOW):
+    if workflow == GROK_WORKFLOW:
+        return ('\n本批研究顺序codex-then-grok-evidence/v1。Codex先交付独立事实包，Grok完成第二份研究。'
+                'DSH仅在分歧复核或Grok账户额度耗尽替补时执行。两端均仅复用本轮已验收的Codex事实包，'
+                '独立回查原文、补证、估值并交付完整报告。不得读取其他端报告、估值、预测或价格地图。'
+                '第0节披露共享证据范围及本端判断。生成端为' + generator + '。\n').encode()
     if generator == 'grok':
         return ('\n本端为 Grok Build 补充研究。仅从本轮已验收 Codex 共享事实包出发，'
                 '独立回查原文、补证、估值并交付完整报告。不得读取 Codex 或 DSH 的报告、'

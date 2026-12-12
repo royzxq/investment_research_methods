@@ -83,6 +83,30 @@ class SharedEvidenceTests(unittest.TestCase):
         self.assertIn('research_mode=incremental', payload)
         self.assertNotIn('research-codex.md', payload)
         self.assertEqual(json.loads((dsh_folder/'process.json').read_text())['status'], 'completed')
+        for seat in ('codex', 'dsh'):
+            folder = runner.execution_folder(self.run, task, seat)
+            kit = folder/'runner/authoring'
+            self.assertIn(str(kit), (folder/'jev-runtime-prompt.txt').read_text())
+            template = json.loads((kit/'price-input.json').read_text())
+            self.assertEqual(template['meta']['code'], task['code'])
+            self.assertEqual(template['meta']['generator'], seat)
+            self.assertEqual(template['meta']['report_path'], json.loads((folder/'targets.json').read_text())['report_path'])
+            self.assertFalse((kit/'previous-controls.json').exists())
+
+    def test_previously_prepared_v11_does_not_acquire_authoring_aids(self):
+        run = self.prepare()
+        manifest = run/'framework-snapshot/manifest.json'
+        snapshot = json.loads(manifest.read_text())
+        del snapshot['authoring_aids']
+        manifest.chmod(0o600)
+        manifest.write_bytes(runner.encode(snapshot))
+        task = self.request['tasks'][0]
+        folder = runner.execution_folder(run, task, 'codex')
+        original = (folder/'prompt.txt').read_bytes()
+        self.execute('codex', task['task_id'])
+        self.assertEqual(json.loads((folder/'process.json').read_text())['status'], 'completed')
+        self.assertFalse((folder/'runner/authoring').exists())
+        self.assertEqual(original, (folder/'prompt.txt').read_bytes())
 
     def test_codex_terminal_failure_never_launches_dsh_for_that_stock(self):
         task = self.request['tasks'][0]['task_id']
@@ -134,7 +158,9 @@ class SharedEvidenceTests(unittest.TestCase):
     def test_old_frozen_pair_keeps_original_independent_execution(self):
         self.prepare()
         manifest=self.run/'framework-snapshot/manifest.json'
-        snap=json.loads(manifest.read_text());snap.pop('evidence_workflow')
+        snap = json.loads(manifest.read_text())
+        snap.pop('evidence_workflow')
+        snap.pop('single_copy_inputs')
         manifest.chmod(0o644);manifest.write_bytes(runner.encode(snap))
         frames,_=runner.snapshot_hashes(self.run)
         for task in self.request['tasks']:
@@ -171,6 +197,13 @@ class SharedEvidenceTests(unittest.TestCase):
         second=json.loads((folder/'retry-1/process.json').read_text())
         self.assertEqual(second['status'],'completed')
         self.assertEqual(first['shared_evidence_dependency_sha256'],second['shared_evidence_dependency_sha256'])
+        for attempt in (folder, folder/'retry-1'):
+            guide = (attempt/'runner/authoring/format.md').read_text()
+            self.assertIn('attempt=' + str(attempt) + '\n', guide)
+            payload = (attempt/'jev-runtime-prompt.txt').read_text()
+            self.assertIn(str(attempt/'runner/authoring'), payload)
+            self.assertEqual('有本端基线时通读其研究正文' in payload, attempt == folder)
+            self.assertEqual('格式修正沿用已核实的研究依据' in payload, attempt != folder)
 
 
     def test_missing_codex_packet_is_retryable_and_never_published(self):

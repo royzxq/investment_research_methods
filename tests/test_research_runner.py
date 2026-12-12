@@ -33,7 +33,9 @@ if '--help' in args:
   print('  --no-daemon')
  sys.exit(0)
 payload=sys.stdin.buffer.read()
-Path(os.environ['MOCK_INPUT']).write_bytes(payload)
+# Keep the producer's stdin available when the same fake also handles a quote review.
+if '--json-schema' in args or '--output-schema' in args:
+ Path(os.environ['MOCK_INPUT']).write_bytes(payload)
 mode=os.environ.get('MOCK_MODE','success')
 if mode=='timeout':
  time.sleep(10)

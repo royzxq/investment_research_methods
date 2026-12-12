@@ -1,7 +1,7 @@
 """Nonsecret execution profiles and immutable per-batch execution plans.
 
-The request's existing generator remains the production identity. A profile
-only declares the harness and supported model options used for that identity;
+A frozen plan selects producer roles for the original two business seats.
+A profile declares the harness and supported model options for each identity;
 it is not evidence of the model observed at runtime. Historical batches have
 no execution-plan marker and use a fresh inherited profile on every lookup.
 """
@@ -29,6 +29,9 @@ RUNTIME_PRODUCERS = GENERATORS | {'grok'}
 CONFIG_SCHEMA = 'research-runtime-config/v1'
 PLAN_SCHEMA = 'research-execution-plan/v1'
 SUPPLEMENT_PLAN_SCHEMA = 'research-execution-plan/v2'
+ORDERED_PLAN_SCHEMA = 'research-execution-plan/v3'
+GROK_FIRST = 'grok_first'
+DSH_FIRST = 'dsh_first'
 PLAN_FILENAME = 'execution-plan.json'
 PROFILE_KEYS = {'profile_id', 'revision', 'producer', 'harness', 'models'}
 CONFIG_KEYS = {'schema_version', 'profiles', 'active'}
@@ -59,13 +62,17 @@ class Profile(TypedDict):
     models: Models
 
 
-class RuntimeConfig(TypedDict):
+class OrderOption(TypedDict, total=False):
+    research_order: str
+
+
+class RuntimeConfig(OrderOption):
     schema_version: str
     profiles: list[Profile]
     active: dict[str, str]
 
 
-class ExecutionPlan(TypedDict):
+class ExecutionPlan(OrderOption):
     schema_version: str
     batch_id: str
     request_sha256: str
@@ -104,7 +111,13 @@ def _model_option(value: Any, label: str) -> None:
 def _validate_profile(value: Any) -> Profile:
     # Additive opt-in: absent tools preserve the exact historical DSH patch.
     optional = {'tools'} if isinstance(value, dict) and 'tools' in value else set()
-    _fields(value, PROFILE_KEYS | optional, 'profile')
+    reviewer = {'t1_reviewer'} if isinstance(value, dict) and 't1_reviewer' in value else set()
+    _fields(value, PROFILE_KEYS | optional | reviewer, 'profile')
+    if reviewer:
+        _fields(value['t1_reviewer'], {'model', 'effort'}, 'profile.t1_reviewer')
+        for setting in value['t1_reviewer'].values():
+            _require(isinstance(setting, str), 'T1 reviewer requires frozen Codex model and effort')
+            _model_option(setting, 'T1 reviewer')
     if optional and value.get('producer') == 'codex' and value.get('harness') == 'codex-cli':
         _require(value['tools'] == {'stock_disclosures': 'stock-analysis-v1'},
                  'profile.tools: unsupported Codex disclosure workflow')
@@ -160,7 +173,10 @@ def default_profile(producer: str) -> Profile:
 
 def validate_config(value: Any) -> RuntimeConfig:
     """Validate and copy a configuration; no arbitrary CLI/environment options."""
-    _fields(value, CONFIG_KEYS, 'runtime config')
+    ordered = isinstance(value, dict) and 'research_order' in value
+    _fields(value, CONFIG_KEYS | ({'research_order'} if ordered else set()), 'runtime config')
+    order = value.get('research_order', DSH_FIRST)
+    _require(order in (DSH_FIRST, GROK_FIRST), 'runtime config: unknown research_order')
     _require(value['schema_version'] == CONFIG_SCHEMA, 'runtime config: unsupported schema')
     _require(type(value['profiles']) is list and bool(value['profiles']),
              'runtime config.profiles: expected nonempty list')
@@ -175,7 +191,21 @@ def validate_config(value: Any) -> RuntimeConfig:
         _require(profile_id in by_id, 'runtime config.active: unknown profile identifier')
         _require(by_id[profile_id]['producer'] == producer,
                  'runtime config.active: profile production identity mismatch')
-    return dict(schema_version=CONFIG_SCHEMA, profiles=profiles, active=deepcopy(active))
+    if order == GROK_FIRST:
+        _require({'codex', 'dsh', 'grok'} <= active.keys(), 'grok_first requires all three active profiles')
+        _check_ordered_profile(by_id[active['grok']])
+    return dict(schema_version=CONFIG_SCHEMA, profiles=profiles, active=deepcopy(active),
+                **({'research_order': order} if ordered else {}))
+
+
+def _check_ordered_profile(profile):
+    tools = profile.get('tools', {})
+    _require(tools.get('routing') == 'base-divergence/v3' and tools.get('pricing') == 'reviewed-quotes/v2',
+             'grok_first requires the reviewed pricing profile')
+
+
+def grok_first(plan):
+    return bool(plan and plan.get('research_order') == GROK_FIRST)
 
 
 def _strict_json(raw: bytes, label: str) -> Any:
@@ -250,16 +280,21 @@ def build_plan(request: dict, request_raw: bytes,
     if set(generators) == {'codex', 'dsh'} and 'grok' in current['active']:
         selected['grok'] = deepcopy(by_id[current['active']['grok']])
         schema = SUPPLEMENT_PLAN_SCHEMA
-    return validate_plan(dict(schema_version=schema, batch_id=batch_id,
+    ordered = schema == SUPPLEMENT_PLAN_SCHEMA and grok_first(current)
+    return validate_plan(dict(schema_version=ORDERED_PLAN_SCHEMA if ordered else schema,
+                              **({'research_order': GROK_FIRST} if ordered else {}), batch_id=batch_id,
                               request_sha256=request_hash, profiles=selected), request, request_raw)
 
 
 def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan:
     """Verify a frozen plan without consulting today's runtime configuration."""
     batch_id, generators, request_hash = _request_binding(request, request_raw)
-    _fields(plan, PLAN_KEYS, 'execution plan')
+    ordered = isinstance(plan, dict) and plan.get('schema_version') == ORDERED_PLAN_SCHEMA
+    _fields(plan, PLAN_KEYS | ({'research_order'} if ordered else set()), 'execution plan')
     schema = plan['schema_version']
-    if schema == SUPPLEMENT_PLAN_SCHEMA:
+    if ordered:
+        _require(grok_first(plan), 'execution plan: invalid frozen research_order')
+    if ordered or schema == SUPPLEMENT_PLAN_SCHEMA:
         _require(set(generators) == {'codex', 'dsh'}, 'supplement requires the Codex/DSH pair')
         generators = [*generators, 'grok']
     else:
@@ -278,7 +313,10 @@ def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan
         profiles[producer] = profile
     _require(len({profile['profile_id'] for profile in profiles.values()}) == len(profiles),
              'execution plan.profiles: duplicate profile identifier')
+    if ordered:
+        _check_ordered_profile(profiles['grok'])
     return dict(schema_version=schema, batch_id=batch_id,
+                **({'research_order': GROK_FIRST} if ordered else {}),
                 request_sha256=request_hash, profiles=profiles)
 
 

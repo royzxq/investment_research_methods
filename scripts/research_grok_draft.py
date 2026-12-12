@@ -8,10 +8,12 @@ from pathlib import Path
 try:
     from . import earnings_scorecard, research_acceptance, research_consistency, research_control_links, research_neutral, research_valuation, stock_price_map
     from .research_exchange import _strict_json, _report_sections
+    from .research_quota import quota_message, log_tail
     from .research_shared_evidence import regular_bytes
 except ImportError:
     import earnings_scorecard, research_acceptance, research_consistency, research_control_links, research_neutral, research_valuation, stock_price_map
     from research_exchange import _strict_json, _report_sections
+    from research_quota import quota_message, log_tail
     from research_shared_evidence import regular_bytes
 
 CONTRACT = 'local-draft/v1'
@@ -126,45 +128,10 @@ def previous_session(first):
 
 # Only provider failure envelopes and failed-process stderr are diagnostic inputs.
 QUOTA_EXHAUSTED = 'grok_quota_exhausted'
-_QUOTA_CODE = re.compile(r'\b(?:insufficient_quota|insufficient_credits?|credit_balance_exhausted|'
-                         r'quota_exhausted|billing_hard_limit_reached|spending_limit_reached|'
-                         r'usage_limit_reached|usage_pool_exhausted|free[-_]usage[-_]exhausted|out_of_credits)\b', re.I)
-_QUOTA_TEXT = re.compile(
-    r"\b(?:insufficient (?:funds|credits?|balance)|usage balance exhausted|(?:out of|no remaining|no more) (?:usage )?credits?|"
-    r"no credits? (?:remaining|left)|(?:used (?:up )?all|exhausted) (?:of )?(?:your |its |the )?(?:available )?credits?|"
-    r"(?:billing|spending|spend|usage|weekly usage|monthly usage|subscription usage|plan usage) (?:cap|limit|quota)"
-    r"(?: (?:is|has been|was))? (?:exceeded|reached|exhausted)|"
-    r"(?:hit|exceeded|reached) (?:your |its |the )?(?:monthly |weekly |plan |subscription |free )?"
-    r"(?:spending limit|usage limit|usage cap)|quota (?:is |has been )?exhausted)\b", re.I)
-
-
-def _quota_message(value):
-    if isinstance(value, dict):
-        return any(_quota_message(value.get(k)) for k in ('code', 'type', 'message', 'error', 'detail'))
-    if isinstance(value, list):
-        return any(_quota_message(item) for item in value)
-    if not isinstance(value, str):
-        return False
-    if _QUOTA_CODE.search(value):
-        return True
-    if re.search(r'(?:per[ -](?:second|minute)|tokens?/min|requests?/min)', value, re.I):
-        return False
-    return bool(_QUOTA_TEXT.search(value))
-
-
-def _log_tail(path):
-    try:
-        with path.open('rb') as stream:
-            stream.seek(max(0, stream.seek(0, 2) - 65536))
-            return stream.read().decode('utf-8', errors='replace')
-    except OSError:
-        return ''
-
-
 def quota_exhausted(folder, exit_code):
     """Treat an explicit account allowance failure as terminal for this dispatch."""
     failed = exit_code not in (None, 0)
-    for line in reversed(_log_tail(folder/'events.jsonl').splitlines()):
+    for line in reversed(log_tail(folder/'events.jsonl').splitlines()):
         try:
             event = json.loads(line)
         except ValueError:
@@ -176,14 +143,14 @@ def quota_exhausted(folder, exit_code):
             if event.get('is_error') is False and event.get('subtype') == 'success':
                 return False
             failed = failed or event.get('is_error') is True
-            if any(_quota_message(event.get(k)) for k in ('subtype', 'error', 'errors', 'result', 'message')):
+            if any(quota_message(event.get(k)) for k in ('subtype', 'error', 'errors', 'result', 'message')):
                 return True
         elif kind == 'error' or (kind == 'system' and event.get('subtype') == 'api_error'):
-            if _quota_message(event):
+            if quota_message(event):
                 return True
-        elif kind == 'assistant' and _quota_message(event.get('error')):
+        elif kind == 'assistant' and quota_message(event.get('error')):
             return True
-    return failed and _quota_message(_log_tail(folder/'stderr.log'))
+    return failed and quota_message(log_tail(folder/'stderr.log'))
 
 
 def draft_receipt(folder, write_new, encode):
@@ -230,7 +197,8 @@ def submission_rules(folder):
 
 def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, resumed=False, limit=10_000_000, questions=()):
     control_check = ''
-    if questions and (run/'research_control_links.py').is_file():
+    scoped_prompt = bool(questions or frozen.get('grok_first'))
+    if scoped_prompt and (run/'research_control_links.py').is_file():
         draft_path = (folder / DRAFT).relative_to(run)
         control_check = (f'在单股工作目录运行 python3 research_control_links.py {draft_path}，'
                          '逐条核对列出的限制范围、监测项 ID、作用域及状态，按研究证据修齐后再提交。')
@@ -245,7 +213,7 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
                 valuation_date=request['valuation_date'], request_created_at=request['created_at'],
                 task_sources=task['sources'], data_pack_meta=task['data_pack_meta'], targets=frozen['targets'],
                 ai_watchlist=frozen['ai_watchlist'], baseline=frozen['research_baseline'], maintenance=frozen['maintenance'])
-    if questions:
+    if scoped_prompt:
         meta.pop('task_sources')
         meta['data_pack_meta'] = {k:task['data_pack_meta'][k] for k in ('market', 'research_route')
                                   if k in task['data_pack_meta']}

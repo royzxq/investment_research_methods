@@ -36,9 +36,10 @@ try:
         _strict_json, _validate_request, load_results,
     )
     from .research_paths import company_path, company_runs, refresh_company_index
+    from .research_prompt_inputs import trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
-    from . import research_jev, stock_ai_watchlist, stock_framework_bundle
-    from . import earnings_scorecard, research_consistency, stock_disclosure_evidence
+    from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
+    from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
     from dividend_data import validate_route
@@ -48,9 +49,10 @@ except ImportError:
         _strict_json, _validate_request, load_results,
     )
     from research_paths import company_path, company_runs, refresh_company_index
+    from research_prompt_inputs import trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
-    import research_jev, stock_ai_watchlist, stock_framework_bundle
-    import earnings_scorecard, research_consistency, stock_disclosure_evidence
+    import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
+    import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -308,7 +310,7 @@ def framework_bytes(root):
 
 
 def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
-                *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None):
+                *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None, defer_triggers=False):
     day, task_id = request['valuation_date'], task['task_id']
     staged = staging_root(root, request, task, generator, attempt)
     execution = f'execution/{task_id}/{generator}' + ('/retry-1' if attempt == 2 else '')
@@ -337,6 +339,8 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 ''' + '研究折扣基线：' + json.dumps(research_baseline, ensure_ascii=False) + '\n'
         + '非null时必须读取该冻结副本并绑定为audit.baseline；旧版无审计块时逐项摘录原文参数，不能假定无历史。\n\n'
         if research_validation else '')
+    trigger_note = '' if defer_triggers else ('上游触发与缺口（待核验，不作事实证明）：\n'
+        + json.dumps({'sources': task['sources'], 'data_pack_meta': task['data_pack_meta']}, ensure_ascii=False) + '\n\n')
     prefix = f'''使用 stock-research 技能进行股票复研：{task['code']} {task['name']}。估值日{day}，Asia/Shanghai。
 用户授权的候选信号驱动研究，必须实际保存完整报告及价格JSON，不只返回计划。
 工作根：{Path(root).resolve()}；生成端固定为{generator}，不是数据源或业务席位标签。
@@ -357,11 +361,7 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 5. 冻结/否决/确实不可估仍交付依据、补证尝试和解除条件，不为了出数编造；取消P2保持null和原因，不补旧价或派生价。不写 research/INDEX.md、共享索引/latest、框架、技能、代码、生产CSV/飞书，不读凭据，不发消息/交易，不提交或推送Git。
 6. 先完成报告并提取本轮最终P1/P2，再调用 scripts/stock_price_map.py build 和 check，回读实际暂存文件核对报告与JSON。P1只有明确报价时用 p1={{"base":报价}}，原文另有区间才带low/high；仅区间无基准用base=null，不补中值。P1/P2均显式输入，禁止从V50重算P1、补上下沿或代算缺失P2；多报价先裁决。T1的price_condition只交付单一表达式（如股价≥30.85元/股、接近V50上沿时复核、当前不适用或本轮不提供T1报价）；现价、日期、比例公式及解释写报告，按输出契约校验，格式错误在正式发布前拒绝并沿用现有输出失败重试。结构化回执必须绑定本批ID、任务、生成端、日期及输入包SHA256；status=completed时reason必须是JSON null，研究结论写summary，两个路径填上述确切最终相对路径；status=failed时reason写失败原因，两个路径都为null。不能把连接测试或准备文件当成研究完成。
 
-{snapshot_note}{validation_note}\
-上游触发与缺口（待核验，不作事实证明）：
-{json.dumps({'sources': task['sources'], 'data_pack_meta': task['data_pack_meta']}, ensure_ascii=False)}
-
-<research_data_pack>
+{snapshot_note}{validation_note}{trigger_note}<research_data_pack>
 '''.encode('utf-8')
     payload = prefix + pack + b'\n</research_data_pack>\n'
     if len(payload) > MAX_INPUT_BYTES:
@@ -371,12 +371,13 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
-                delivery=None, evidence_workflow=None, ai_watchlist=None):
+                delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False):
     delivery = NEW_CONTRACT if delivery is None else delivery
+    single_copy_inputs = single_copy_inputs and delivery == FORECAST_CONTRACT
     contract = NEUTRAL_CONTRACT if delivery == FORECAST_CONTRACT else delivery
     payload = make_legacy_prompt(request, task, generator, pack, root, frameworks, targets, attempt,
         snapshot=snapshot, maintenance=maintenance, research_validation=research_validation,
-        research_baseline=research_baseline)
+        research_baseline=research_baseline, defer_triggers=single_copy_inputs)
     if contract['price_schema'] == 'stock-research/v3':
         return payload  # Exact historical bytes, including original wording.
     text = payload.decode('utf-8')
@@ -526,7 +527,8 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix = prefix.replace('使用 stock-research 技能进行股票复研', f'使用 {skill} 技能进行股票复研', 1)
         prefix = prefix.replace('先按stock_research_common.md的C0和用户持有目的确定dividend/non_dividend，在报告§0声明理由；有分红不自动路由。',
                                 '本任务按已校验的research_route自动选轨，不再按持有目的重选；在报告§0声明冻结规则及证据。')
-        prefix += ('本任务冻结的自动路由（优先于skill默认人工路由）：' + json.dumps(route, ensure_ascii=False)
+        route_input = '见触发元数据 data_pack_meta.research_route' if single_copy_inputs else json.dumps(route, ensure_ascii=False)
+        prefix += ('本任务冻结的自动路由（优先于skill默认人工路由）：' + route_input
                    + f'。唯一主策略为{route["strategy"]}，执行{skill}。阈值单位是百分点，严格大于才进红利。'
                    '这是研究分工，不是可持续分红/买入资格结论；质量不足须在已选轨内作出否定或缺口判断，不静默换轨。'
                    '不要按运行时行情或当前配置重算；新证据引发的路由变化留下一批明确复评，旧约束逐项接续。'
@@ -546,9 +548,15 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         input_path = (Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']
                       /'framework-snapshot'/scorecard_path(task, generator))
         prefix += earnings_scorecard.instructions(input_path)
+    if single_copy_inputs:
+        # Insert source data after all version-specific wording substitutions.
+        context = dict(sources=task['sources'], **trigger_metadata(task['data_pack_meta']))
+        if 'holding_controls_from' in context:
+            prefix += 'holding_controls_from 将每个共享持仓控制的触发来源指向 evidence 中保留完整 holding_controls 的来源。\n'
+        prefix += '上游触发与缺口（待核验，不作事实证明）：\n' + json.dumps(context, ensure_ascii=False) + '\n\n'
     result = (prefix + '<research_data_pack>\n' + pack_text).encode('utf-8')
     if research_shared_evidence.enabled(dict(evidence_workflow=evidence_workflow)):
-        result += b'\n</research_data_pack>\n' + research_shared_evidence.frozen_instructions(generator)
+        result += b'\n</research_data_pack>\n' + research_shared_evidence.frozen_instructions(generator, evidence_workflow)
     if len(result) > MAX_INPUT_BYTES:
         raise ValueError('complete research input exceeds CLI stdin limit; no truncation allowed')
     return result
@@ -710,6 +718,9 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
         document['evidence_workflow'] = evidence_workflow
     if delivery is not None:
         document['delivery_contract'] = dict(delivery)
+    if delivery == FORECAST_CONTRACT:
+        document['authoring_aids'] = research_authoring.VERSION
+        document['single_copy_inputs'] = True
     if runtime_plan is not None:
         plan_raw = research_runtime.canonical_bytes(runtime_plan)
         write_new(folder / research_runtime.PLAN_FILENAME, plan_raw)
@@ -844,6 +855,8 @@ def snapshot_hashes(run):
         raise ValueError('framework snapshot manifest mismatch')
     frameworks = {}
     contract = delivery_contract(document)
+    if 'single_copy_inputs' in document and document['single_copy_inputs'] is not True:
+        raise ValueError('unsupported single_copy_inputs setting in snapshot')
     expected = SNAPSHOT_FILES[document['schema_version']]
     if expected != FRAMEWORKS and contract not in BUNDLE_CONTRACTS:
         raise ValueError('strategy bundle requires the current frozen delivery contract')
@@ -895,7 +908,10 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
     if not (run / 'framework-snapshot').exists():
         migrate_legacy_prepared(run, request, raw, packs, root)
     frameworks, snapshot = snapshot_hashes(run)
+    single_copy_inputs = snapshot.get('single_copy_inputs', False) and snapshot.get('delivery_contract') == FORECAST_CONTRACT
     runtime_plan = research_runtime.load_plan(run, request, raw, snapshot)
+    if research_runtime.grok_first(runtime_plan) != (snapshot.get('evidence_workflow') == research_shared_evidence.GROK_WORKFLOW):
+        raise ValueError('evidence workflow disagrees with frozen research order')
     legacy = snapshot.get('legacy_inputs')
     if snapshot['origin'] == 'prepared' and legacy is not None:
         raise ValueError('framework snapshot unexpected legacy inputs')
@@ -927,7 +943,8 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                                  frameworks, targets, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
-                                 ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'))
+                                 ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
+                                 single_copy_inputs=single_copy_inputs)
             if (input_folder / 'prompt.txt').read_bytes() != prompt:
                 raise ValueError(f"prepared prompt mismatch: {task['task_id']} {generator}")
             record = _strict_json((input_folder / 'input.json').read_bytes(), 'input record')
@@ -936,11 +953,14 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             if _strict_json((folder / 'receipt-schema.json').read_bytes(), 'receipt schema') != receipt_schema(request, task, generator, targets):
                 raise ValueError('prepared receipt schema mismatch')
             verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
+                                                         authoring_aids=snapshot.get('authoring_aids'),
+                                                         single_copy_inputs=single_copy_inputs,
                                                          targets=targets, input_folder=input_folder,
                                                          maintenance=snapshot.get('maintenance'),
                                                          research_validation=snapshot.get('research_validation'),
                                                          research_baseline=baseline, delivery=delivery_contract(snapshot),
                                                          evidence_workflow=snapshot.get('evidence_workflow'),
+                                                         grok_first=research_runtime.grok_first(runtime_plan),
                                                          ai_watchlist=ai_watchlist,
                                                          execution_profile=research_runtime.profile_for_plan(runtime_plan, generator),
                                                          execution_plan_sha256=(snapshot.get('execution_plan') or {}).get('sha256'))
@@ -972,7 +992,8 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
     snapshot = write_framework_snapshot(run, contents, root, request['valuation_date'],
                                         research_validation=NEW_CONTRACT['audit_schema'], research_request=request,
                                         delivery=NEW_CONTRACT, runtime_plan=runtime_plan,
-                                        evidence_workflow=(research_shared_evidence.WORKFLOW
+                                        evidence_workflow=(research_shared_evidence.GROK_WORKFLOW if research_runtime.grok_first(runtime_plan)
+                                            else research_shared_evidence.WORKFLOW
                                             if set(request['generators']) == {'codex', 'dsh'} else None))
     for task in request['tasks']:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
@@ -985,7 +1006,8 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
-                             evidence_workflow=snapshot.get('evidence_workflow'))
+                             evidence_workflow=snapshot.get('evidence_workflow'),
+                             single_copy_inputs=snapshot.get('single_copy_inputs', False))
         folder = run / 'execution' / task['task_id'] / generator
         write_new(folder / 'prompt.txt', prompt)
         write_new(folder / 'targets.json', encode(targets))
@@ -1138,7 +1160,8 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
                              research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
-                             evidence_workflow=snapshot.get('evidence_workflow'))
+                             evidence_workflow=snapshot.get('evidence_workflow'),
+                             single_copy_inputs=snapshot.get('single_copy_inputs', False))
         folder = run / 'execution' / task['task_id'] / 'dsh'
         write_new(folder / 'prompt.txt', prompt)
         write_new(folder / 'targets.json', encode(targets))
@@ -1522,7 +1545,7 @@ def upstream_evidence(run, request, raw, task, root):
         raise ValueError('Codex dependency not successfully completed; dependent research remains unlaunched') from exc
     if (process.get('status') != 'completed' or entry.get('status') != 'completed'
             or process.get('task_id') != task['task_id'] or process.get('generator') != 'codex'
-            or process.get('evidence_workflow') != research_shared_evidence.WORKFLOW
+            or process.get('evidence_workflow') != snapshot.get('evidence_workflow') or not research_shared_evidence.enabled(snapshot)
             or process.get('exit_code') != 0
             or type(process.get('pid')) is not int or process['pid'] <= 0
             or group_alive(process['pid'])):
@@ -1557,7 +1580,7 @@ def bind_upstream_evidence(run, request, raw, task, root, generator='dsh'):
 
 
 def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
-                 cancelled, launch_date=None, attempt=1, jev_mode=None):
+                 cancelled, launch_date=None, attempt=1, jev_mode=None, reviewer_cli=None):
     """Claim an endpoint attempt once; no shared batch manifest is written here."""
     if cancelled.is_set():
         raise ValueError('research runner cancelled before launch')
@@ -1571,9 +1594,15 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
         raise ValueError('Grok supplement requires the frozen Codex evidence workflow')
     if generator in ('dsh', 'grok') and research_shared_evidence.enabled(snapshot):
         upstream_evidence(run, request, request_raw, task, root)  # Before durable claim/CLI launch.
-    if generator == 'grok':
-        research_grok_review.verify_trigger(run, request, task['task_id'], root)
     plan_hash = (snapshot.get('execution_plan') or {}).get('sha256')
+    if research_runtime.grok_first(plan) and generator in ('grok', 'dsh'):
+        fallback = research_grok_review.seals.verified_fallback(run, task['task_id'], root, plan_hash)
+        if generator == 'grok' and fallback:
+            raise ValueError('Grok already replaced by DSH for this task')
+        if generator == 'dsh' and not fallback:
+            research_grok_review.verify_trigger(run, request, task['task_id'], root, 'dsh')
+    elif generator == 'grok':
+        research_grok_review.verify_trigger(run, request, task['task_id'], root)
     preflight_profile(cli, profile, root)
     folder = execution_folder(run, task, generator, attempt)
     if attempt == 2:
@@ -1594,7 +1623,7 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
     write_new(claim, encode(dict(claimed_at=stamp(), request_sha256=sha(request_raw))))
     return execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         cancelled, launch_date=launch_date, attempt=attempt, jev_mode=jev_mode,
-                        expected_runtime=(profile, plan_hash))
+                        expected_runtime=(profile, plan_hash), reviewer_cli=reviewer_cli)
 
 
 def manifest(request, request_raw, entries):
@@ -1605,7 +1634,7 @@ def manifest(request, request_raw, entries):
 
 
 def execute_task(run, request, request_raw, task, generator, cli, root, timeout, cancelled,
-                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None):
+                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None):
     folder = execution_folder(run, task, generator, attempt)
     started = stamp()
     process = dict(task_id=task['task_id'], generator=generator, status='starting',
@@ -1635,7 +1664,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                                       maintenance=frozen['maintenance'],
                                       research_validation=frozen['research_validation'],
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],
-                                      evidence_workflow=frozen['evidence_workflow'], ai_watchlist=frozen['ai_watchlist'])
+                                      evidence_workflow=frozen['evidence_workflow'], ai_watchlist=frozen['ai_watchlist'],
+                                      single_copy_inputs=frozen['single_copy_inputs'])
                 first = execution_folder(run, task, generator)
                 prior_path = owned_path(root, first/'entry.json')
                 if prior_path.is_symlink():
@@ -1704,6 +1734,10 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             'release_all_of 只填研究侧约束。按实际证据交付本轮价格和风险。\n').encode('utf-8')
             payload += research_jev.instructions(folder).encode('utf-8')
             payload += workspace_instructions(folder).encode('utf-8')
+            if (generator in ('codex', 'dsh') and frozen['delivery'] == FORECAST_CONTRACT
+                    and frozen['authoring_aids'] == research_authoring.VERSION):
+                payload += research_authoring.prepare(folder, root, run, staged, request, task,
+                                                      generator, frozen, write_new).encode()
             announcement_path = 'runner/stock-announcements.json'
             announcement_bytes = None
             if profile.get('tools', {}).get('stock_disclosures') == 'stock-analysis-v1':
@@ -1720,6 +1754,23 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             '接续上次实际覆盖区间，补齐更早缺口及港股中文栏目。对照财报、更正、'
                             '减值及分配原文，记录对既有假设的更新。R22 选定实际境内场内 ETF 后'
                             '查询持仓，核定披露日；已核实的公开事实才进入共享包。\n').encode('utf-8')
+                if generator == 'codex' and profile['models']['main']['model'] == research_sol_pilot.ASTRA:
+                    try:
+                        group = research_sol_pilot.group_for(root, run, request_raw, task)
+                        if group:
+                            process['sol_facts_pilot'] = group
+                            process['sol_pilot_t1_requested'] = False
+                        if group == 'sol_astra':
+                            cutoff = (frozen['earnings_input'] or {}).get('cutoff') or request['valuation_date']
+                            note = research_sol_pilot.instructions(run, folder, task, cutoff[:10], cli, attempt,
+                                                                  timeout, cancelled, wait_for_process, stop_group)
+                            if len(payload) + len(note.encode()) + 16384 <= MAX_INPUT_BYTES:
+                                payload += note.encode()
+                                process['sol_candidates_supplied'] = bool(note)
+                    except (ValueError, OSError, KeyError) as exc:
+                        process['sol_pilot_error'] = str(exc)[:300]
+                    if cancelled.is_set():
+                        raise ValueError('research runner cancelled during pilot preparation')
             dependency = None
             if frozen['evidence_workflow'] is not None:
                 process['evidence_workflow'] = frozen['evidence_workflow']
@@ -1730,18 +1781,29 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     process['shared_evidence_dependency_sha256'] = sha(encode(dependency))
                     payload += research_shared_evidence.consumer_instructions(bundle_path, dependency['bundle']).encode()
 
+            if generator == 'dsh' and frozen['grok_first']:
+                fallback = research_grok_review.seals.verified_fallback(
+                    run, task['task_id'], root, frozen['execution_plan_sha256'])
+                if fallback:
+                    process['quota_fallback'] = fallback
+                else:
+                    route = research_grok_review.verify_trigger(run, request, task['task_id'], root, 'dsh')
+                    process['dsh_route_seal_sha256'] = route['seal_sha256']
+                    questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                    payload += ('\n独立核查问题\n' + '\n'.join(questions)).encode()
             if research_grok_draft.enabled(profile):
                 (folder / 'agent').mkdir(exist_ok=True)
                 resumed = attempt == 2 and research_grok_draft.previous_session(folder.parent) is not None
                 prompt_run, prompt_folder, prompt_bundle = run, folder, bundle_path
                 questions = ()
                 if scoped_grok:
-                    route = research_grok_review.verify_trigger(run, request, task['task_id'], root)
-                    questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                    if not frozen['grok_first']:
+                        route = research_grok_review.verify_trigger(run, request, task['task_id'], root)
+                        questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
+                        process['grok_route_seal_sha256'] = route['seal_sha256']
                     workdir, prompt_folder, input_hashes = research_grok_draft.stock_workspace(
                         run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new)
                     prompt_run, prompt_bundle = workdir, workdir/'evidence/bundle.json'
-                    process['grok_route_seal_sha256'] = route['seal_sha256']
                     write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
                 payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
                     dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,
@@ -1832,7 +1894,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if document['meta']['schema_version'] != frozen['delivery']['price_schema']:
                     raise ValueError(f"new delivery requires {frozen['delivery']['price_schema']}; preserve report quotes")
                 validate_price_references(document)
-                validate_t1_delivery(document)
+                t1 = validate_t1_delivery(document)
                 validate_delivery_monitoring(document, frozen['delivery'])
                 if frozen['research_validation']:
                     _, report_raw = _artifact(entry['report'], staged, 'report')
@@ -1847,6 +1909,21 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         _, report_raw = _artifact(entry['report'], staged, 'report')
                         if dependency['bundle']['sha256'] not in _report_sections(report_raw)[0]:
                             raise ValueError(f'{generator.upper()} report section 0 must visibly bind the shared evidence SHA256')
+                if 't1_reviewer' in profile:
+                    _, report_raw = _artifact(entry['report'], staged, 'report')
+                    visible = '\n'.join(_report_sections(report_raw).values())
+                    if process.get('sol_facts_pilot'):
+                        process['sol_pilot_t1_requested'] = t1 is not None
+                    purpose = research_quote_review.review_t1_purpose(
+                        generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
+                        visible, reviewer_cli or (cli if generator == 'codex' else 'codex'), min(timeout, 300),
+                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'],
+                        **({'usage_log': folder/'runner/t1-events.jsonl'} if process.get('sol_facts_pilot') else {}))
+                    if cancelled.is_set():
+                        raise RuntimeError('T1 purpose review cancelled')
+                    entry['t1_review'] = purpose
+                    write_new(folder/'runner/t1-review.json', encode(purpose))
+                    save(check_path, manifest(request, request_raw, [entry]))
                 retryable = False  # Publication must never be retried over possibly visible files.
                 # Recheck actual snapshot bytes and request/pack/prompt bindings
                 # after research, before anything can reach company discovery.
@@ -1926,6 +2003,12 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             process['failure_kind'] = research_grok_draft.QUOTA_EXHAUSTED
             reason = 'grok_quota_exhausted: Grok Build reported exhausted account quota or credits'
             retryable = False
+        if generator == 'codex' and retryable and not cancelled.is_set():
+            quota_reason = research_quota.codex_quota_reason(folder, process['exit_code'])
+            if quota_reason:
+                process['failure_kind'] = 'codex_quota_exhausted'
+                reason = quota_reason
+                retryable = False
         entry = dict(task_id=task['task_id'], generator=generator, status='failed', reason=reason,
                      started_at=started, completed_at=completed, report=None, price_map=None)
     process.update(status=entry['status'], completed_at=completed, reason=entry['reason'],

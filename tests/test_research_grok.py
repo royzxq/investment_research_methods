@@ -1,9 +1,10 @@
-"""Grok is a local supplement to a sealed Codex/DSH round."""
+"""Offline Grok and DSH order, quota substitution, and supplemental pricing."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 from pathlib import Path
+from threading import Event
 import time
 import unittest
 from unittest.mock import patch
@@ -12,7 +13,7 @@ import test_research_shared_evidence as fixtures
 from scripts import research_exchange as exchange, research_paths, research_runner as runner
 from scripts import research_runtime as runtime, research_scheduler as scheduler, research_recovery as recovery
 from scripts import earnings_scorecard, research_acceptance, research_consistency, research_grok_draft
-from scripts import research_control_links, research_grok_review as review
+from scripts import research_control_links, research_grok_review as review, research_coze as coze, coze_events as events
 
 
 class GrokSupplementTests(unittest.TestCase):
@@ -51,6 +52,44 @@ class GrokSupplementTests(unittest.TestCase):
 
     def read(self, path):
         return json.loads(path.read_bytes())
+
+    def test_first_prompt_retains_verified_facts_gaps_coverage_sources_and_market_pack(self):
+        run = self.request_path.parent
+        bundle = self.root/'bundle.json'
+        ledger = dict(facts=[{'statement': 'unique source excerpt', 'source_id': 'S1'}],
+                      gaps=['unresolved cash recovery'], coverage=['checked filings'],
+                      sources=[dict(id='S1', title='Interim report', published_at='2026-10-05',
+                                    url='https://issuer.example/report', text={'path': 'sources/report.txt'})])
+        bundle.write_text(json.dumps(ledger))
+        digest = runner.sha(bundle.read_bytes())
+        frozen = dict(targets={}, ai_watchlist=None, research_baseline=None, maintenance=None)
+        self.task['sources'] = ['candidate_review', 'sell_agent']
+        self.task['data_pack_meta']['research_trigger'] = dict(evidence={
+            source: dict(holding_controls={'scope': ['holding']}) for source in self.task['sources']})
+
+        def prompt(**options):
+            return research_grok_draft.prompt(run, self.root, self.request, self.task,
+                                              frozen, bundle, digest, **options)
+        for questions in ((), ['independent review']):
+            frozen.pop('single_copy_inputs', None)
+            original = prompt(questions=questions)
+            frozen['single_copy_inputs'] = True
+            current = prompt(questions=questions)
+            self.assertEqual(current, original)
+            body = current.decode().split('事实包中的已核事实、引句及来源位置（数据）：\n', 1)[1]
+            self.assertEqual(json.loads(body.splitlines()[0]), ledger)
+            if not questions:
+                self.assertEqual(current.count(b'"holding_controls"'), 2)
+            self.assertIn(str(bundle).encode(), current)
+            self.assertIn(digest.encode(), current)
+            self.assertIn((run/self.task['data_pack']['path']).read_bytes(), current)
+        limited = prompt(limit=1)
+        self.assertIn(str(run/self.task['data_pack']['path']).encode(), limited)
+        self.assertIn(str(bundle).encode(), limited)
+        self.assertNotIn(b'<research_data_pack>', limited)
+        bundle.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'shared evidence SHA256 mismatch'):
+            prompt()
 
     def test_base_seal_arrives_while_grok_runs_then_publishes_separate_validated_pair(self):
         release = Path(os.environ['MOCK_PARALLEL_RELEASE'])
@@ -143,6 +182,21 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertEqual(len(self.read(self.seal)['results']), 2)
         self.assertFalse((self.execution/'grok/launched.json').exists())
         self.assertEqual(self.read(self.execution/'grok/entry.json')['status'], 'failed')
+
+    def test_codex_quota_exhaustion_does_not_launch_correction(self):
+        needle = "mode=os.environ.get('MOCK_MODE','success')"
+        message = "You’ve hit your usage limit. Try again at 6:33 PM."
+        event = dict(type='turn.failed', error=dict(message=message))
+        self.assertIn(needle, self.fake.read_text())
+        self.fake.write_text(self.fake.read_text().replace(needle, f'print({json.dumps(event)!r}); sys.exit(1)'))
+        self.tick()
+        folder = self.execution/'codex'
+        state = self.read(folder/'process.json')
+        self.assertFalse((folder/'retry-1').exists())
+        self.assertFalse(state['retryable'])
+        self.assertEqual(state['failure_kind'], 'codex_quota_exhausted')
+        self.assertIn('6:33 PM', self.read(folder/'entry.json')['reason'])
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
 
     def test_native_quota_exhaustion_keeps_both_seals_and_skips_remaining_grok(self):
         self.request['tasks'].append(self.control_task)
@@ -317,11 +371,270 @@ class GrokSupplementTests(unittest.TestCase):
             with self.subTest(stream=stream), self.assertRaises(ValueError):
                 runner.provider_receipt(folder, 'grok')
 
-    def test_local_assembly_and_scoped_correction_through_scheduler(self):
+    def grok_first(self):
+        self.config['research_order'] = 'grok_first'
+        for cli in (self.fake, self.dsh_cli):
+            cli.write_text(cli.read_text().replace('codex-then-dsh-evidence/v1', 'codex-then-grok-evidence/v1'))
+        self.config['profiles'][-1]['tools'] = dict(assembly='local-draft/v1',
+            routing=review.POLICY, pricing='reviewed-quotes/v2')
+
+    def test_grok_first_config_and_frozen_order(self):
+        self.grok_first()
+        raw = self.request_path.read_bytes()
+        with self.assertRaises(ValueError):
+            runtime.validate_config(dict(self.config, research_order='typo'))
+        with self.assertRaises(ValueError):
+            runtime.validate_config(dict(self.config, active={g:v for g,v in self.config['active'].items() if g!='grok'}))
+        runner.prepare_request(self.request_path, self.methods, runtime_config=self.config)
+        self.config['research_order'] = 'dsh_first'
+        runner.prepare_request(self.request_path, self.methods, runtime_config=self.config)
+        self.assertEqual(scheduler.evidence_consumers(self.run, self.request, raw), ('grok','dsh'))
+        self.assertEqual(runtime.build_plan(self.request, raw, self.config)['schema_version'],
+                         runtime.SUPPLEMENT_PLAN_SCHEMA)
+
+    def quota_cli(self):
+        self.grok_first()
+        self.grok_cli.write_text("""#!/usr/bin/env python3
+import sys,json
+if '--help' in sys.argv:
+ for flag in '--single --permission-mode --sandbox --no-memory --no-plan --rules --output-format --session-id --resume'.split():
+  print('  '+flag)
+ sys.exit()
+print(json.dumps(dict(type='result', subtype='error_during_execution', is_error=True, errors=[dict(code='insufficient_quota')])))
+sys.exit(1)
+""")
+
+    def test_replaying_quota_failure_does_not_suppress_fresh_grok_launches(self):
+        self.quota_cli()
+        self.assertEqual(self.tick()['failures'], [])
+        quota = scheduler.GrokQuota()
+        entry = dict(task_id=self.task_id, request=str(self.request_path),
+                     batch_id=self.request['batch_id'], budget_date=self.day)
+        status, receipt = scheduler.run_provider_entry(
+            entry, 'grok', self.request, self.request_path.read_bytes(), self.run, self.methods,
+            self.clis, 15, Event(), grok_quota=quota, supplement=False)
+        self.assertEqual(status, 'failed')
+        self.assertEqual(receipt['failure_kind'], research_grok_draft.QUOTA_EXHAUSTED)
+        self.assertFalse(quota.is_set())
+
+    def test_grok_first_recovers_frozen_substitution_after_switch(self):
+        self.quota_cli()
+        dispatch = scheduler.run_provider_entry
+
+        def interrupt(entry, generator, *args, **kwargs):
+            if generator == 'dsh':
+                raise RuntimeError('interrupted before DSH launch')
+            return dispatch(entry, generator, *args, **kwargs)
+
+        with patch.object(scheduler, 'run_provider_entry', side_effect=interrupt):
+            self.assertTrue(self.tick()['failures'])
+        proof = self.execution/'quota-fallback.json'
+        self.assertTrue(proof.is_file())
+        self.config['research_order'] = 'dsh_first'
+        self.clis['grok'] = '/missing-grok'
+        self.assertEqual(self.tick()['failures'], [])
+        self.assertEqual(self.read(self.seal)['quota_fallback'], self.read(proof))
+        self.assertTrue((self.execution/'dsh/accepted.json').is_file())
+        self.assertFalse((self.execution/'grok/retry-1').exists())
+        proof.write_text('{}')
+        with self.assertRaises(ValueError):
+            review.seals.load_base(self.seal, self.methods, self.exchange)
+
+    def test_grok_first_requires_accepted_codex_before_either_consumer(self):
+        self.quota_cli()
+        with patch.dict(os.environ, {'MOCK_PARALLEL_FAIL': self.task_id + ':codex'}):
+            self.assertTrue(self.tick()['failures'])
+        for generator in ('grok', 'dsh'):
+            self.assertFalse((self.execution/generator/'launched.json').exists())
+        self.assertFalse((self.execution/'quota-fallback.json').exists())
+        self.assertEqual(self.read(self.execution/'dsh-review-route.json')['status'], 'incomplete_pair')
+
+    def test_grok_first_rate_limit_is_not_quota(self):
+        self.quota_cli()
+        self.grok_cli.write_text(self.grok_cli.read_text().replace('insufficient_quota', 'HTTP 429 per minute'))
+        self.assertEqual(self.tick()['failures'], [])
+        self.assertTrue((self.execution/'grok/retry-1/launched.json').is_file())
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
+        self.assertIsNone(self.read(self.seal)['quota_fallback'])
+        self.assertEqual(set(review.seals.load_base(self.seal, self.methods, self.exchange)['documents']), {'codex'})
+
+    def test_grok_first_quota_substitutes_and_skips_later_launches(self):
+        self.quota_cli()
+        self.request['tasks'].append(self.control_task)
+        self.request_path.write_bytes(runner.encode(self.request))
+        result = scheduler.tick(self.exchange, self.methods, execute=True, clis=self.clis,
+                                timeout=15, runtime_config=self.config, max_concurrency=1)
+        self.assertEqual(result['failures'], [])
+        self.assertEqual(result['used'], 2)
+        self.assertEqual(len(list(self.run.glob('execution/*/grok/launched.json'))), 1)
+        self.assertEqual(len(list(self.run.glob('execution/*/dsh/accepted.json'))), 2)
+        self.assertFalse(list(self.run.glob('execution/*/*/retry-1/launched.json')))
+        for task in self.request['tasks']:
+            path = self.seal.with_name(self.request['batch_id'] + '-' + task['task_id'] + '.json')
+            ctx = review.seals.load_base(path, self.methods, self.exchange)
+            self.assertEqual(set(ctx['documents']), {'codex','dsh'})
+            self.assertTrue(ctx['seal']['quota_fallback'])
+            self.assertFalse(list(path.parent.glob(path.stem + '-*pricing.json')))
+        trace = self.read(self.trace)
+        self.tick()
+        self.assertEqual(trace, self.read(self.trace))
+
+    def test_coze_discovers_ordered_pair_but_not_pricing_supplements(self):
+        self.quota_cli()
+        # Use the low valuation case for Codex so its audited P1 is 10 instead of 12.
+        source = self.fake.read_text().replace("'p1':{'base':12}", "'p1':{'base':10}")
+        self.fake.write_text(source.replace("audit=audit_for(doc)",
+                                            "audit=audit_for(doc)\naudit['p1_basis']['base']='low'"))
+        self.assertEqual(self.tick()['failures'], [])
+        cutoff = self.request['created_at']
+        coze.atomic(self.methods/'config/coze_events.json', dict(schema_version='coze-events-config/v1',
+            enabled=True, dispatch_enabled=False, not_before=cutoff, recovery_interval_seconds=3600))
+        for third in ('grok', 'dsh'):
+            coze.atomic(self.seal.with_stem(self.seal.stem + '-' + third + '-pricing'),
+                        dict(schema_version='research-sealed-' + third + '-pricing/v1'))
+        with self.subTest('events'):
+            self.assertEqual(events.reconcile(self.methods), dict(repaired=1, errors=[]))
+            self.assertEqual(events.enqueue(self.seal, self.methods), recovery.sha(self.seal))
+        result = coze.scan(self.methods, self.exchange, self.root/'mail', cutoff)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual([r['p1'] for r in result['intents']], [dict(codex=10, dsh=12)])
+        damaged = dict(self.read(self.seal), quota_fallback=None)
+        self.seal.write_bytes(runner.encode(damaged))
+        result = coze.scan(self.methods, self.exchange, self.root/'mail', cutoff)
+        self.assertEqual(result['intents'], [])
+        self.assertEqual(len(result['errors']), 1)
+
+    def publication_collision(self):
+        self.quota_cli()
+        write = runner.write_new
+
+        def collide(path, raw):
+            if path.as_posix().endswith('/codex/runner/research-validation.json'):
+                path.write_text('{}')
+            write(path, raw)
+
+        with patch.object(runner, 'write_new', side_effect=collide):
+            self.assertTrue(self.tick()['failures'])
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+        self.assertTrue((self.execution/'codex/candidate-result.json').exists())
+
+    def test_ordered_publication_restores_only_verified_codex(self):
+        self.publication_collision()
+        original = self.seal.read_bytes()
+        seal = self.read(self.seal)
+        folder = self.execution/'codex'
+        candidate = self.read(folder/'candidate-result.json')['results'][0]
+        target = self.methods/candidate['report']['path']
+
+        def restore():
+            return recovery.restore_publication(self.seal, self.exchange, self.methods, authorization='offline')
+
+        for changed in (dict(execution_plan_sha256='0'*64), dict(quota_fallback={}),
+                        dict(results=seal['results'][:1])):
+            self.seal.write_bytes(runner.encode(dict(seal, **changed)))
+            with self.assertRaises(ValueError):
+                restore()
+            self.assertFalse(target.exists())
+        self.seal.write_bytes(original)
+        evidence = folder/'runner/shared-evidence/bundle.json'
+        frozen = evidence.read_bytes()
+        evidence.chmod(0o600)
+        evidence.write_bytes(frozen + b' ')
+        with self.assertRaisesRegex(ValueError, 'bundle hash'):
+            restore()
+        self.assertFalse(target.exists())
+        evidence.write_bytes(frozen)
+        evidence.chmod(0o444)
+        with patch.object(runner, 'run_provider', side_effect=AssertionError('unexpected launch')):
+            wrapper = restore()
+            self.assertEqual(restore(), wrapper)
+        self.assertEqual(self.seal.read_bytes(), original)
+        self.assertEqual(recovery.sha(target), candidate['report']['sha256'])
+        context = review.seals.load_base(wrapper, self.methods, self.exchange)
+        self.assertEqual(set(context['documents']), {'codex'})
+        self.assertEqual(context['entries']['grok']['status'], 'failed')
+        self.assertEqual(context['entries']['codex'], candidate)
+        self.assertFalse(coze.eligible(context))
+        saved = self.read(wrapper)
+        private = self.methods/saved['recovery_seal']['path']
+        self.assertEqual(self.read(private)['results'][1], seal['results'][1])
+        with self.assertRaises(ValueError):
+            review.seals.load_original_base(private, self.methods, self.exchange)
+        for changed in (dict(execution_plan_sha256='0'*64), dict(quota_fallback={}), dict(recovered_generators=['dsh'])):
+            wrapper.write_bytes(runner.encode(dict(saved, **changed)))
+            with self.assertRaises(ValueError):
+                recovery.load_supplement(wrapper, self.methods, self.exchange)
+
+    def test_grok_first_agreement(self):
+        self.grok_first()
+        self.clis['dsh'] = '/missing-dsh'  # No preflight or launch unless required.
+        self.assembled_round()
+        with patch.object(coze, 'divergent', wraps=coze.divergent) as compare:
+            result = coze.scan(self.methods, self.exchange, self.root/'mail', self.request['created_at'])
+            self.assertEqual(result, dict(intents=[], errors=[]))
+            compare.assert_called_once_with(12, 12)
+        context = review.seals.load_base(self.seal, self.methods, self.exchange)
+        self.assertEqual(set(context['documents']), {'codex','grok'})
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
+        with self.assertRaisesRegex(ValueError, 'divergent'):
+            runner.run_provider(self.run, self.request, self.request_path.read_bytes(), self.task, 'dsh',
+                                str(self.dsh_cli), self.methods, 15, Event())
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
+
+    def test_grok_first_disagreement_and_replay(self):
+        self.grok_first()
+        self.assembled_round(diverge=True)
+        context = review.seals.load_base(self.seal, self.methods, self.exchange)
+        self.assertEqual(set(context['documents']), {'codex','grok'})
+        wrapper = self.seal.with_stem(self.seal.stem+'-dsh-pricing')
+        parent, pricing = review.load_pricing(wrapper, self.methods, self.exchange)
+        self.assertEqual(parent, self.seal.resolve())
+        for field in pricing['fields'].values():
+            self.assertEqual(set(field['quotes']), {'codex','grok','dsh'})
+            self.assertEqual(field['method'], 'median')
+        self.assertEqual(self.read(self.execution/'dsh/runner/evidence-dependency.json'),
+                         self.read(self.execution/'grok/runner/evidence-dependency.json'))
+        original = self.read(self.seal)
+        # An earlier failed attempt cannot hide a successful correction.
+        failed = self.execution/'grok/queue-result.json'
+        stale = dict(original['results'][1], manifest=str(failed.relative_to(self.methods)),
+                     manifest_sha256=review.seals.sha(failed.read_bytes()))
+        self.seal.write_bytes(runner.encode(dict(original, results=[original['results'][0], stale])))
+        with self.assertRaisesRegex(ValueError, 'terminal'):
+            review.seals.load_base(self.seal, self.methods, self.exchange)
+        # DSH has a valid result but only as third reviewer in this batch.
+        legacy = {k: original[k] for k in review.seals.BASE_KEYS}
+        legacy['schema_version'] = 'research-sealed/v2'
+        third = self.execution/'dsh/queue-result.json'
+        legacy['results'] = [original['results'][0], dict(generator='dsh', actual_model=None,
+            manifest=str(third.relative_to(self.methods)), manifest_sha256=review.seals.sha(third.read_bytes()))]
+        self.seal.write_bytes(runner.encode(legacy))
+        with self.assertRaisesRegex(ValueError, 'version'):
+            review.seals.load_base(self.seal, self.methods, self.exchange)
+        self.seal.write_bytes(runner.encode(dict(original, execution_plan_sha256='0'*64)))
+        with self.assertRaises(ValueError):
+            review.seals.load_base(self.seal, self.methods, self.exchange)
+
+    def assembled_round(self, diverge=False):
         production = runtime.load_config(Path(__file__).resolve().parents[1]/'config/research_runtime.production.json')
         profile_id = production['active']['grok']
         self.config['profiles'][-1] = next(p for p in production['profiles'] if p['profile_id'] == profile_id)
         self.config['active']['grok'] = profile_id
+        for profile in self.config['profiles']:
+            profile['t1_reviewer'] = dict(model='offline', effort='high')
+        # The native read-only review CLI must receive each producer's actual report.
+        marker = "payload=sys.stdin.buffer.read()"
+        self.assertIn(marker, self.fake.read_text())
+        self.fake.write_text(self.fake.read_text().replace(marker, marker + """
+if '--ignore-user-config' in args:
+ data=json.loads(payload.decode().split('\\n',1)[1])
+ seat,report=next(iter(data['reports'].items()))
+ assert data['fields']['t1'] > 0 and data['fields']['condition']
+ excerpt=next(line.strip() for line in report.splitlines() if len(line.strip()) >= 6)
+ verdict=dict(status='holding_return', reason='offline '+seat, citation=excerpt)
+ Path(args[args.index('--output-last-message')+1]).write_text(json.dumps(verdict))
+ sys.exit(0)
+"""))
         self.grok_cli.write_text(r"""#!/usr/bin/env python3
 import hashlib, json, re, sys
 from pathlib import Path
@@ -338,6 +651,7 @@ assert not (Path.cwd()/'execution').exists()
 assert not list(Path.cwd().rglob('*-dsh.*'))
 assert 'research_trigger' not in prompt and 't1_gap_gt_20pct' not in prompt
 assert (Path.cwd()/'evidence/bundle.json').is_file()
+assert ('事实包中的已核事实、引句及来源位置' in prompt) == (not retry)
 assert 'python3 research_control_links.py' in prompt
 import time
 fixture = Path(__file__).parent/'draft-fixture.json'
@@ -396,6 +710,8 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
                          r14=research_acceptance.extract(report)['r14'])
             draft['quote'].update(monitoring=doc['monitoring'],
                                   statuses={k: v['status'] for k, v in doc['research_controls'].items()})
+            if diverge:
+                draft['quote']['t1']['price_condition'] = '接近V50上沿时复核'
             fixture = self.root/'draft-fixture.json'
             fixture.write_text(json.dumps(draft, default=research_grok_draft.stock_price_map.json_number))
             result = future.result()
@@ -412,6 +728,12 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         self.assertNotEqual(before['grok_draft_sha256'], after['grok_draft_sha256'])
         self.assertGreaterEqual(after['grok_assembly_seconds'], 0)
         self.assertEqual(self.read(retry/'accepted.json')['results'][0]['status'], 'completed')
+        self.assertEqual(result['failures'], [])
+        return shared, draft, retry, after
+
+    def test_local_assembly_and_scoped_correction_through_scheduler(self):
+        self.config['research_order'] = 'dsh_first'
+        shared, draft, retry, after = self.assembled_round()
         self.assertEqual([x['generator'] for x in self.read(self.seal)['results']], ['codex', 'dsh'])
         comparison = self.read(self.execution/'grok-review-comparison.json')
         self.assertEqual((comparison['policy'], comparison['reasons']), ('base-divergence/v3', ['t1_gap_gt_20pct']))
@@ -420,6 +742,21 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         parent, pricing = review.load_pricing(wrapper, self.methods, self.exchange)
         self.assertEqual(parent, self.seal.resolve())
         self.assertEqual(pricing['pricing'], 'reviewed-quotes/v2')
+        for seat, attempt in [('codex', self.execution/'codex'), ('dsh', self.execution/'dsh'), ('grok', retry)]:
+            delivered = self.read(attempt/'queue-result.json')['results'][0]['t1_review']
+            self.assertEqual(delivered['reason'], 'offline ' + seat)
+            self.assertEqual(delivered['status'], 'holding_return')
+        saved = self.execution/'codex/entry.json'
+        original = saved.read_bytes()
+        incomplete = self.read(saved)
+        del incomplete['t1_review']
+        try:
+            saved.write_text(json.dumps(incomplete))
+            with self.assertRaisesRegex(ValueError, 'required T1 purpose review'):
+                scheduler.run_provider_entry(dict(task_id=self.task_id), 'codex', self.request,
+                    self.request_path.read_bytes(), self.run, self.methods, self.clis, 15, Event())
+        finally:
+            saved.write_bytes(original)
         self.assertEqual(set(pricing['fields']), {'p1', 't1'})
         for update in pricing['fields'].values():
             self.assertEqual(update['method'], 'median')
