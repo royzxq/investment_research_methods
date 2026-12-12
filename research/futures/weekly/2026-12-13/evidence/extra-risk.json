@@ -1,0 +1,354 @@
+{
+  "schema": "futures-public-risk/v1",
+  "as_of_date": "20261213",
+  "cutoff": "20261211",
+  "observed_at": "2026-12-13T01:00:06.349570+08:00",
+  "codes": [
+    "CF2705.ZCE"
+  ],
+  "calendars": {
+    "CZCE": {
+      "friday": "2026-12-11",
+      "prior": "20261204",
+      "sessions": [
+        "20261207",
+        "20261208",
+        "20261209",
+        "20261210",
+        "20261211"
+      ]
+    }
+  },
+  "raw": {
+    "CF2705.ZCE": {
+      "ft_limit": {
+        "20261211": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261211",
+          "exchange": "CZCE",
+          "up_limit": 16150.0,
+          "down_limit": 14320.0,
+          "m_ratio": 7.0
+        },
+        "20261210": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261210",
+          "exchange": "CZCE",
+          "up_limit": 16035.0,
+          "down_limit": 14215.0,
+          "m_ratio": 7.0
+        },
+        "20261209": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261209",
+          "exchange": "CZCE",
+          "up_limit": 16105.0,
+          "down_limit": 14275.0,
+          "m_ratio": 7.0
+        },
+        "20261208": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261208",
+          "exchange": "CZCE",
+          "up_limit": 16130.0,
+          "down_limit": 14300.0,
+          "m_ratio": 7.0
+        },
+        "20261207": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261207",
+          "exchange": "CZCE",
+          "up_limit": 16240.0,
+          "down_limit": 14400.0,
+          "m_ratio": 7.0
+        },
+        "20261204": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261204",
+          "exchange": "CZCE",
+          "up_limit": 16225.0,
+          "down_limit": 14385.0,
+          "m_ratio": 7.0
+        }
+      },
+      "fut_settle": {
+        "20261211": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261211",
+          "exchange": "CZCE",
+          "settle": 15365.0,
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "20261210": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261210",
+          "exchange": "CZCE",
+          "settle": 15235.0,
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "20261209": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261209",
+          "exchange": "CZCE",
+          "settle": 15125.0,
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "20261208": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261208",
+          "exchange": "CZCE",
+          "settle": 15190.0,
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "20261207": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261207",
+          "exchange": "CZCE",
+          "settle": 15215.0,
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "20261204": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261204",
+          "exchange": "CZCE",
+          "settle": 15320.0,
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        }
+      },
+      "fut_daily": {
+        "20261211": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261211",
+          "pre_settle": 15235.0,
+          "settle": 15365.0,
+          "high": 15465.0,
+          "low": 15220.0,
+          "oi": 588364.0
+        },
+        "20261210": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261210",
+          "pre_settle": 15125.0,
+          "settle": 15235.0,
+          "high": 15305.0,
+          "low": 15120.0,
+          "oi": 539636.0
+        },
+        "20261209": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261209",
+          "pre_settle": 15190.0,
+          "settle": 15125.0,
+          "high": 15200.0,
+          "low": 15070.0,
+          "oi": 506801.0
+        },
+        "20261208": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261208",
+          "pre_settle": 15215.0,
+          "settle": 15190.0,
+          "high": 15245.0,
+          "low": 15125.0,
+          "oi": 471875.0
+        },
+        "20261207": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261207",
+          "pre_settle": 15320.0,
+          "settle": 15215.0,
+          "high": 15370.0,
+          "low": 15085.0,
+          "oi": 461774.0
+        },
+        "20261204": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261204",
+          "pre_settle": 15305.0,
+          "settle": 15320.0,
+          "high": 15370.0,
+          "low": 15270.0,
+          "oi": 420220.0
+        }
+      },
+      "fut_trade_param": {
+        "20261211": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261211",
+          "exchange": "CZCE",
+          "tick_size": "5.0",
+          "pre_settle_price": "15235.0",
+          "price_limit": "6",
+          "position_limit": "53964",
+          "trade_limit": "10000"
+        },
+        "20261210": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261210",
+          "exchange": "CZCE",
+          "tick_size": "5.0",
+          "pre_settle_price": "15125.0",
+          "price_limit": "6",
+          "position_limit": "50681",
+          "trade_limit": "10000"
+        },
+        "20261209": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261209",
+          "exchange": "CZCE",
+          "tick_size": "5.0",
+          "pre_settle_price": "15190.0",
+          "price_limit": "6",
+          "position_limit": "47188",
+          "trade_limit": "10000"
+        },
+        "20261208": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261208",
+          "exchange": "CZCE",
+          "tick_size": "5.0",
+          "pre_settle_price": "15215.0",
+          "price_limit": "6",
+          "position_limit": "46178",
+          "trade_limit": "10000"
+        },
+        "20261207": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261207",
+          "exchange": "CZCE",
+          "tick_size": "5.0",
+          "pre_settle_price": "15320.0",
+          "price_limit": "6",
+          "position_limit": "42022",
+          "trade_limit": "10000"
+        },
+        "20261204": {
+          "ts_code": "CF2705.ZCE",
+          "trade_date": "20261204",
+          "exchange": "CZCE",
+          "tick_size": "5.0",
+          "pre_settle_price": "15305.0",
+          "price_limit": "6",
+          "position_limit": "40847",
+          "trade_limit": "10000"
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261207",
+      "up_limit": 16240.0,
+      "down_limit": 14400.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 42022,
+      "position_source_date": "20261207",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261208",
+      "up_limit": 16130.0,
+      "down_limit": 14300.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 46178,
+      "position_source_date": "20261208",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261209",
+      "up_limit": 16105.0,
+      "down_limit": 14275.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 47188,
+      "position_source_date": "20261209",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261210",
+      "up_limit": 16035.0,
+      "down_limit": 14215.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 50681,
+      "position_source_date": "20261210",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261211",
+      "up_limit": 16150.0,
+      "down_limit": 14320.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 53964,
+      "position_source_date": "20261211",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "account_margin_rate": null,
+  "remaining_position_capacity": null,
+  "final_lots": null,
+  "execution_permission": "not_evaluated",
+  "input_sha256": "589b24b2025d6342725302bae8dbae344847cd3324652dd3658b4414c7b398c2"
+}

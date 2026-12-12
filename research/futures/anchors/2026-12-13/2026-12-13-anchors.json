@@ -1,0 +1,161 @@
+{
+  "schema": "futures-weekly-anchor-review/v1",
+  "as_of_date": "2026-12-13",
+  "frozen_at": "2026-12-13T01:08:53.470947+08:00",
+  "review_status": "no_economic_anchor_available",
+  "anchors": [],
+  "withdrawals": [],
+  "signal_observations": [],
+  "next_review": "2026-12-18",
+  "notes": "冻结研究记录。原共享清单无锚可撤，未估双侧区间，不用于追认信号。近月排期另在12/14–17逐日检查。",
+  "source_refs": [
+    {
+      "path": "research/futures/weekly/2026-12-13/evidence/ordered-pairs.json",
+      "sha256": "db5170aebfda9d229485c24ebb15a0a19c08679a943741af595db10862521e0c"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-13/evidence/public-readings.md",
+      "sha256": "45c09a9c33d5674a618921e6519540f9e72f9efd1d8af98a660ce0327c87bdc8"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-13/evidence/venue-checks.json",
+      "sha256": "2a7744303af28067158b7c8f773aced056c3d373f8adac77f1cb56a67932029b"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-13/evidence/public-source-records.json",
+      "sha256": "04fe71e93314332d8a754fa1d127c3cf14fb9a660b38cff30f952d7bc9435d14"
+    }
+  ],
+  "reviews": [
+    {
+      "near_contract": "MA2701",
+      "far_contract": "MA2705",
+      "applicable_months": [
+        "2701",
+        "2705"
+      ],
+      "as_of": "2026-12-11",
+      "stage": "current",
+      "settlement_spread_cny_per_tonne": 402.0,
+      "observations": 61,
+      "volume20": [
+        2251235.15,
+        235799.3
+      ],
+      "volatility_ratio": 0.814302566360948,
+      "mechanism_to_test": "港库一周少1.77万吨但华东多0.55，完税仓单多1555张折1.555万吨。近月可交来源的增加可能压低近月溢价。",
+      "falsifier": "区域货权不能互换，补货中断仍可能放大近月短缺。",
+      "required_research": "分库可流通量、跨注销与融资成本、MTO实际复产。01在12/16以前至多余3场交易日，已不能覆盖新5日机制。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "按缺口补证后仅作未来冻结。旧月期限不足时重新选择月份，不沿用旧配对。"
+    },
+    {
+      "near_contract": "RB2701",
+      "far_contract": "RB2703",
+      "applicable_months": [
+        "2701",
+        "2703"
+      ],
+      "as_of": "2026-12-11",
+      "stage": "current",
+      "settlement_spread_cny_per_tonne": 79.0,
+      "observations": 61,
+      "volume20": [
+        558019.9,
+        66065.7
+      ],
+      "volatility_ratio": 1.3959536620504949,
+      "mechanism_to_test": "厂库增2.31、社库减4.18万吨，若厂库转交割可能削弱近端溢价。广州原广东广物库已退出。",
+      "falsifier": "产量收缩、货龄或库点限制可能使库存无法交割。",
+      "required_research": "替代库、同规格同批次生产日期和运费。01至12/17最多4个交易日，无法覆盖新5日机制。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "按缺口补证后仅作未来冻结。旧月期限不足时重新选择月份，不沿用旧配对。"
+    },
+    {
+      "near_contract": "SR2701",
+      "far_contract": "SR2705",
+      "applicable_months": [
+        "2701",
+        "2705"
+      ],
+      "as_of": "2026-12-11",
+      "stage": "current",
+      "settlement_spread_cny_per_tonne": -37.0,
+      "observations": 61,
+      "volume20": [
+        377860.1,
+        170289.9
+      ],
+      "volatility_ratio": 1.4323621966916391,
+      "mechanism_to_test": "注册从0增至5000张即5万吨，预报722张另列。新增注册或压制近端。",
+      "falsifier": "开榨能力同比落后，预报未转注册或可交货权集中。",
+      "required_research": "核糖年度、质量、仓库及批次配月，计入双月仓储、利息及出入库。01至12/16最多3个交易日。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "按缺口补证后仅作未来冻结。旧月期限不足时重新选择月份，不沿用旧配对。"
+    },
+    {
+      "near_contract": "MA2705",
+      "far_contract": "MA2709",
+      "applicable_months": [
+        "2705",
+        "2709"
+      ],
+      "as_of": "2026-12-11",
+      "stage": "roll_preparation",
+      "settlement_spread_cny_per_tonne": 242.0,
+      "observations": 58,
+      "volume20": [
+        235799.3,
+        7723.2
+      ],
+      "volatility_ratio": null,
+      "mechanism_to_test": "05至09跨夏季，需由进口兑现和烯烃实际开工验证远月补库。",
+      "falsifier": "现有一周华南去库不代表5月到9月可交货权。",
+      "required_research": "09合约9月15日才上市，缺9月10、11、14日，58/61；20日均量7723.2手，未达一万。最早12/16收盘重新核61日和均量，再核跨期成本和到港。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "按缺口补证后仅作未来冻结。旧月期限不足时重新选择月份，不沿用旧配对。"
+    },
+    {
+      "near_contract": "RB2703",
+      "far_contract": "RB2705",
+      "applicable_months": [
+        "2703",
+        "2705"
+      ],
+      "as_of": "2026-12-11",
+      "stage": "roll_preparation",
+      "settlement_spread_cny_per_tonne": -19.0,
+      "observations": 61,
+      "volume20": [
+        66065.7,
+        470135.15
+      ],
+      "volatility_ratio": 1.115675653532909,
+      "mechanism_to_test": "03和05的最后交易日相隔63个自然日，若以末日作情景，90日货龄仅余约27天前置余量，另有45日入库约束。",
+      "falsifier": "末日并非货物真实交割日，厂库另规。跨春节新产量与春季开工可能改变持货价值。",
+      "required_research": "核可换批成本、生产日、库区、春季订单与区域价差，需独立5–20日收敛证据。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "按缺口补证后仅作未来冻结。旧月期限不足时重新选择月份，不沿用旧配对。"
+    }
+  ]
+}

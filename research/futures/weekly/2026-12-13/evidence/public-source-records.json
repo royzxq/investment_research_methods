@@ -1,0 +1,137 @@
+{
+  "crush": {
+    "url": "https://ncp.mysteel.com/a/26121118/B4DE1C4E6F68EF3A.html",
+    "bytes": 127133,
+    "fetched_at": "2026-12-13T01:01:02.612819+08:00",
+    "raw_sha256": "fb2ae265cf334d71c03a029eba847a3e4ba2f77d1f26ebba2cf08828d9d84b52"
+  },
+  "sales": {
+    "url": "https://ncp.mysteel.com/a/26121118/102B07C6C81C3956.html",
+    "bytes": 127328,
+    "fetched_at": "2026-12-13T01:01:01.894802+08:00",
+    "raw_sha256": "3a575e9111ac033b6b09b8b1f47970ce8632d4689acf52736afa0ddfe62e29ce"
+  },
+  "stocks": {
+    "url": "https://ncp.mysteel.com/a/26121116/B94CD6425F28419C.html",
+    "bytes": 127118,
+    "fetched_at": "2026-12-13T01:01:01.808684+08:00",
+    "raw_sha256": "d8fac4dffeeea249c8982c2dbdf5e3b3c0bac6fdaa85f447dc6e7111b533c716"
+  },
+  "rbspot": {
+    "url": "https://m.steelx2.com/news-content.aspx?id=650368",
+    "error": "ReadTimeout"
+  },
+  "sugar": {
+    "url": "https://msweet.com.cn/eportal/ui?articleKey=3229435&columnId=1014195&pageId=1014425",
+    "bytes": 52165,
+    "fetched_at": "2026-12-13T01:01:00.516429+08:00",
+    "raw_sha256": "8b06fe62b6c2882d7a10546c6b485e37f2e581e1ef585d301d0830ef7856e068"
+  },
+  "options": {
+    "url": "https://qh168.com.cn/upload/file/20261126/202612%E4%B8%9C%E6%B5%B7%E6%9C%9F%E8%B4%A7-%E5%85%B3%E4%BA%8E%E6%8F%90%E7%A4%BA%E6%9C%9F%E6%9D%83%E5%88%B0%E6%9C%9F%E6%97%A5%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+    "bytes": 74475,
+    "fetched_at": "2026-12-13T01:01:01.470811+08:00",
+    "raw_sha256": "5dd0d104e534819d9bcf04b3f2a128fb01d1783234a9100093abfe91c9df41e2"
+  },
+  "rb": {
+    "url": "https://www.cnfin.com/dz-lb/detail/20261210/4507205_1.html",
+    "bytes": 53257,
+    "fetched_at": "2026-12-13T01:01:01.995244+08:00",
+    "raw_sha256": "9b73e6974b3b166d0a9ef26efdf355d461291c42ea2ec985788f1f3d2ce2107e"
+  },
+  "cf": {
+    "url": "https://www.cotway.net/archive/2026-12-11.html",
+    "bytes": 93155,
+    "fetched_at": "2026-12-13T01:01:15.289658+08:00",
+    "raw_sha256": "e02542f5178470c8485d26cfb5f3750b674ca7dc232a36f4895ff6afce64b7fb"
+  },
+  "ma": {
+    "url": "https://finance.eastmoney.com/a/202612093951069522.html",
+    "bytes": 63961,
+    "fetched_at": "2026-12-13T01:01:04.217008+08:00",
+    "raw_sha256": "89307a1c656c788f820148e700e77fa3891c6911bb83af799954ebc47ed62dc1"
+  },
+  "margin": {
+    "url": "https://www.bhfcc.com/customer-center-ques-details.html?id=16985",
+    "bytes": 99180,
+    "fetched_at": "2026-12-13T01:01:03.670855+08:00",
+    "raw_sha256": "7a0e557e4de1f77fd3c031fe54502ac4b2290fc39d374cacea4975213f390e3d"
+  },
+  "sr": {
+    "url": "https://www.yntw.com/2026/12/40313.html",
+    "bytes": 67478,
+    "fetched_at": "2026-12-13T01:01:03.447008+08:00",
+    "raw_sha256": "c076f586fdd32848a0fb3d6ef8ff6b45ddfc8d815b3f17087f9f7df25c9198a0"
+  },
+  "wh": {
+    "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261211/FutureDataWhsheet.xlsx",
+    "bytes": 59661,
+    "fetched_at": "2026-12-13T01:01:03.751545+08:00",
+    "raw_sha256": "4c90ad1a231b06ad14549e48709b6336e8673f0bf5838e0c96a9dcf558e53362",
+    "path": "research/futures/weekly/2026-12-13/evidence/objects/4c90ad1a231b06ad14549e48709b6336e8673f0bf5838e0c96a9dcf558e53362",
+    "sha256": "4c90ad1a231b06ad14549e48709b6336e8673f0bf5838e0c96a9dcf558e53362"
+  },
+  "wasde": {
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.txt",
+    "bytes": 122379,
+    "fetched_at": "2026-12-13T01:01:05.687604+08:00",
+    "raw_sha256": "21c17683080f566960ac2635dfa3aabd09d7acedbff032b4b3fba9fa49f72b7c",
+    "path": "research/futures/weekly/2026-12-13/evidence/objects/21c17683080f566960ac2635dfa3aabd09d7acedbff032b4b3fba9fa49f72b7c",
+    "sha256": "21c17683080f566960ac2635dfa3aabd09d7acedbff032b4b3fba9fa49f72b7c"
+  },
+  "shwh": {
+    "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/dailystock20261211.dat",
+    "error": "HTTPError"
+  },
+  "calendar": {
+    "url": "https://www.gtjaqh.com/pc/calendar?date=20261211",
+    "bytes": 1162581,
+    "fetched_at": "2026-12-13T01:01:04.795299+08:00",
+    "raw_sha256": "e022c4672c6c2bb0aadb8915d90768b22e1908870a6afa214027714953e4eba0"
+  },
+  "rb_announcement": {
+    "url": "https://www.shfe.com.cn/publicnotice/notice/202612/t20261208_834369.html",
+    "bytes": 120351,
+    "fetched_at": "2026-12-13T01:05:42.414661+08:00",
+    "raw_sha256": "9e0d763e74b6c23e07677d142dadffdafd440122322b3fda3d5801cb6321f37f",
+    "path": "research/futures/weekly/2026-12-13/evidence/objects/9e0d763e74b6c23e07677d142dadffdafd440122322b3fda3d5801cb6321f37f",
+    "sha256": "9e0d763e74b6c23e07677d142dadffdafd440122322b3fda3d5801cb6321f37f"
+  },
+  "rb2": {
+    "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-11/doc-inkctqzv6346179.shtml",
+    "bytes": 106653,
+    "fetched_at": "2026-12-13T01:05:45.879136+08:00",
+    "raw_sha256": "a05ab5fc97ea725101089ea3fa836b67c3c0a02559fc09a6b964a5166fa6977e"
+  },
+  "rbdata": {
+    "url": "https://www.eafutures.com/storage/file/20261211/b3fd434050cc4163f733aa8f37888c03.pdf",
+    "bytes": 3151260,
+    "fetched_at": "2026-12-13T01:05:45.632012+08:00",
+    "raw_sha256": "f3c90594228f3cec184be1078a3a9fcdd524dbb2be3f7b1623a51d885311383e"
+  },
+  "stock2": {
+    "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/20261211dailystock.dat",
+    "error": "HTTPError"
+  },
+  "usplan": {
+    "url": "https://www.usda.gov/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report",
+    "bytes": 159822,
+    "fetched_at": "2026-12-13T01:05:44.091578+08:00",
+    "raw_sha256": "058694e3f0e50b8bdc426c718996556b2af367bf9382d2659b86108d91dc7be1"
+  },
+  "times": {
+    "url": "https://www.ddqh.com/bocupload/2026/02/26/1772101558264ywp7n.pdf",
+    "error": "HTTPError"
+  },
+  "m_hours": {
+    "url": "https://qh168.com.cn/article?cat_code=ContractParameters&one=y",
+    "read_via": "browser text, 豆粕期货 888–901",
+    "as_of": "2026-12-13"
+  },
+  "m_night": {
+    "url": "https://www.investor.org.cn/xxzx/tjzl/tjnrgmjytx/bk/kj/jyxl_3400/202302/P020230226488127095465.pdf#page=8",
+    "read_via": "browser text, 豆粕期货日夜盘，历史常规时段",
+    "as_of": "2026-12-13"
+  },
+  "capture_scope": "公开网页保留来源、原始响应指纹和已读段落的事实摘记。公开仓单、供需原表及直接涉及交割库的公告另留原始字节。失败页不可作证据。"
+}

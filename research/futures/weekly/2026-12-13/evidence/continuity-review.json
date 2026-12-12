@@ -1,0 +1,904 @@
+{
+  "as_of": "2026-12-13",
+  "actual_baseline": "631191405855738604d72882608f92e28848827b",
+  "method": {
+    "path": "framework/futures_framework.md",
+    "version": "v3.0",
+    "fingerprint_schema": "futures-effective-rules/v1",
+    "rule_sections": {
+      "r-v3-scope": "5b81af28271d88744c25d02d644a11a1f11ea503795a2725d2cd8a8f6320f712",
+      "r-v3-pool": "4685daa7ee7da441b33ddd53d74973f9d3135e17e8f5a795f46ead7304fe070d",
+      "r-v3-workflow": "ac406122dda886b8c2569f0173b6b2cdd0f8126dd0e4d14156347f47f82ac897",
+      "r-v3-data": "7f50bbd5f7d46519d6328db564b83f5dbead890b2610ec1f6985cc847d88acf1",
+      "r-v3-calendar": "de876d0c34b7ebc5e04fd339b3774fee2bdf63d9d02ed83c8a0e70ca6af2fb61",
+      "r-v3-economics": "a28ec6fa1cc4cd46cdde6a8c6d1c110820fd6b710eba61c6c4adb04a66428434",
+      "r-v3-quality": "c03221c9598a7f72297ed018286a35de6aa1ad195a189cf24f415cb8bd2329fc",
+      "r-v3-signal-t": "2bba1ec2abad37b6fbf38771d178801908e6aa4f2d649112cd97825029f69ba9",
+      "r-v3-plan-t": "5315eb7516730fbd8e05e54a40deb78ec95065e8548c7f4a03fe1fb4b80a058f",
+      "r-v3-signal-v": "73837a3e9d75da928ab23c19864db2d7a066b08a76d5828ae06a79e3f4d56330",
+      "r-v3-plan-v": "7896ee1e7f62c74943b2dd060bd12b5d8cfa01cedaa3dccd8711e1ae65c665a6",
+      "r-v3-expiry": "4a2574c2b4bdf57788539848ae02734d5642b5005c7f8061c029ce3d8aabae51",
+      "r-v3-liquidity": "86806e831b97ab3c81a67020589a9ef7b0d9f7382d09dbe779490ac5e9f688db",
+      "r-v3-budget": "91d5981c97fc8d079f80fb93659531ad6606b77b836f77438d79ccf7a064fc42",
+      "r-v3-factors": "ae6a7d2d50725136a874e8ac16db70d1fdb7f63d0f3cc55282e9f72da2a0d736",
+      "r-v3-account": "e2913a4f75177eceeab4c856a633d197d4925c5c3b63c8bdcef4113b61c2b97d",
+      "r-v3-margin": "90b57870c9e5a039ec8dc5538ecb3a1f38c760e5b750c568ab50c74bccaf11b6",
+      "r-v3-gap": "57793d9c1dfc9e84874e49bc7dc39ccfc0d843aaa993cab03f6993c4680ded8e",
+      "r-v3-pair": "ef20a22534a928e247ab4c7e6ab44bf91ddcf54ca9254f45d09f7aa0bd2b60ee",
+      "r-v3-event": "e92033b6762bd9a2b60434ed399ea67d6c0b1e7e2abb86d710f970f6bdfa0e02",
+      "r-v3-stop": "30bcc722990fdf8381dbade33c0c5f4e726fd74c62e4a9336bf9e7938acfd719",
+      "r-v3-manage": "e2beb1ceaf330ea2e6dede59209f3d68aeadfacb75c95f3980f49bb1967d6bda",
+      "r-v3-roll": "247f63376cf69c340ba472e880f7e38012b0b2a3966ec25294302bf7d81299f9",
+      "r-v3-status": "4df254ab718d3b7df4aefd8113c59761821d786691e0828ccdc27c3f5bf7066e",
+      "r-v3-audit": "741675242b5e8bd9616d1cc365962b64e04d9556b0b11898c8625ce88d3f1a9d",
+      "r-v3-shadow": "8004a466099a2f4891e61a0ce4f07bc03e7e4ec9a4a91d88d11f51d262731302",
+      "r-v3-validation": "04733e6117c79567975f740b60da79227dec3c3abb14b6e76dadfc9f7252272b",
+      "r-v3-retirement": "e52a13bcc08b45c4197ca08d1438506bca9f3c7e02610b2622a589505227e19a"
+    },
+    "dependencies": {
+      "scripts/futures_strategy.py": "093a6194c435e99d5c4247530ec61171b18b146fe1735c8bd05280fa342b7ac5",
+      "scripts/futures_risk.py": "881d0638174179a0f3517f3dd9f5c143a01e860bd11d15a76cde743a0fd26f19"
+    },
+    "source_dependencies": {
+      "scripts/futures_strategy.py": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444",
+      "scripts/futures_risk.py": "9c10a5aa2f668d15b91b0e2b92bbb2b0c3d1f4ebcae4866034658d66077e99f8",
+      "scripts/future_data.py": "9ba83512d29768b54aa35f37ceacd6175acca9df99b1eb624e43a3933636db73"
+    },
+    "sha256": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "canonical_full_sha256": "91c660d77e906cfa18573974d4ae974f602d712355c5f641db4d02531bc58b54"
+  },
+  "resolutions": {
+    "execution": {
+      "path": "research/futures/weekly/2026-12-13/evidence/objects/2b60344f63269a04cb809c50187cfd54013f961174f18dc7722f9562e4620a21",
+      "sha256": "2b60344f63269a04cb809c50187cfd54013f961174f18dc7722f9562e4620a21"
+    },
+    "market": {
+      "path": "research/futures/weekly/2026-12-13/evidence/objects/5b99666972b96b2219087f4d40433ca87d0818580afa73dddec7f402417c4983",
+      "sha256": "5b99666972b96b2219087f4d40433ca87d0818580afa73dddec7f402417c4983"
+    }
+  },
+  "main_handoff": {
+    "path": "research/futures/weekly/2026-12-06/2026-12-06-handoff.json",
+    "sha256": "8e23d895ac405756940d2022e5a7a58ff51979ece6fce483e6a94684b31a648f"
+  },
+  "reviewed_at": "2026-12-13T01:05:07.995449+08:00",
+  "imported_entry": "390656ec56e3d01881d9115e86a3fdca82ede86a59405a0aaee7f791acddcdf5",
+  "main_snapshot_differences_vs_prior_entry": [
+    "framework/futures_framework.md"
+  ],
+  "collect": {
+    "path": "research/futures/weekly/2026-12-13/evidence/objects/cbdb44694e4341ba06495eb41b371e91225fea9b37d31d75abf39f85ca23c8e7",
+    "sha256": "cbdb44694e4341ba06495eb41b371e91225fea9b37d31d75abf39f85ca23c8e7"
+  },
+  "entries": [
+    {
+      "entry_id": "2e9af79c24eb5589e8f8ec5d7725f69dbc3bfacf7dfeb2325dc230d39164c162",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/04394f237be8e529f2dcae7a6d8654201c4e2ea38780a8a04311c6e4d3f4c287",
+        "sha256": "04394f237be8e529f2dcae7a6d8654201c4e2ea38780a8a04311c6e4d3f4c287"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-execution-audit-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+          "sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1",
+          "sha256": "60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa",
+          "sha256": "ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa"
+        }
+      ],
+      "file_count": 24
+    },
+    {
+      "entry_id": "ab35dac451043558e009a854f68c49703a6d19e6452fc85376046cd97d9f4b43",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/9f8a7a8d03977bf4d8b1618b5e555718678b82c7c50ca32c97f4b7cf96fd0f43",
+        "sha256": "9f8a7a8d03977bf4d8b1618b5e555718678b82c7c50ca32c97f4b7cf96fd0f43"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-execution-audit-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+          "sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1",
+          "sha256": "60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa",
+          "sha256": "ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa"
+        }
+      ],
+      "file_count": 30
+    },
+    {
+      "entry_id": "d04a14af14f267b722ed121a591886fac4bc6860ca4da2e1a294978a677fd019",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/534e40a962fdf3e92c94f4f2dfedb00bbd563d69f316841bc5dfce49ea708961",
+        "sha256": "534e40a962fdf3e92c94f4f2dfedb00bbd563d69f316841bc5dfce49ea708961"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-execution-audit-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+          "sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1",
+          "sha256": "60cdcc383d69fa030224611696e01dbf7e71653af09268f42868e7d31506cfc1"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-11/2026-10-11-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa",
+          "sha256": "ae63fea433500f8ad07db75371f4e47b7b555c1d5012faa1487e8071c1454eaa"
+        }
+      ],
+      "file_count": 24
+    },
+    {
+      "entry_id": "d6231250dc45983546f937a437713cf77c0e6bc6d10a763f65881ce1b01677be",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/66e1c30e841d2633f379c4489dc20be950b9710bbc8047b14f2de87cd00872f7",
+        "sha256": "66e1c30e841d2633f379c4489dc20be950b9710bbc8047b14f2de87cd00872f7"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-12/2026-10-12-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587",
+          "sha256": "29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-12/2026-10-12-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e",
+          "sha256": "a30b24e8886f003497e0799aa33c38902d6bedefb2b7ed1ccd54dd036d8d175e"
+        }
+      ],
+      "file_count": 39
+    },
+    {
+      "entry_id": "adc398e1296df65efa9a0f8740e68f7e9d8ee0b672b9d6e40368dd3debe11ab9",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/6a20c946f74319b8e72d03adefda4ad852f2317e8a5286a74e254548a9d3cb32",
+        "sha256": "6a20c946f74319b8e72d03adefda4ad852f2317e8a5286a74e254548a9d3cb32"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-13/2026-10-13-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127",
+          "sha256": "dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-13/2026-10-13-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563",
+          "sha256": "cd584efebb73cf39fa2600b9112bcc4e0c5d3accac11e43a17500ebea21f8563"
+        }
+      ],
+      "file_count": 40
+    },
+    {
+      "entry_id": "23f2be40d57b616444166c1b7fe6f0a3a88fb2559d5c149711b5428a3dc1234f",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/53cc6de3068c5c61b8f87d46883e8519296ff4a9da6359ef0d773d7f30dafe45",
+        "sha256": "53cc6de3068c5c61b8f87d46883e8519296ff4a9da6359ef0d773d7f30dafe45"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-15/2026-10-15-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f",
+          "sha256": "a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-15/2026-10-15-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f",
+          "sha256": "b512e640fddcdedae37a34787b70aac52384199a5825a5cfba37870c90070d8f"
+        }
+      ],
+      "file_count": 48
+    },
+    {
+      "entry_id": "7cdda2ded414aeeb9763e41466ecf43e8ddc3132a62c3c1b42380e6f6dd5625c",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/1803fadf00b89b98c17923285375a2817a275efc9135c0fa2fe8094a82d80934",
+        "sha256": "1803fadf00b89b98c17923285375a2817a275efc9135c0fa2fe8094a82d80934"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-15/2026-10-15-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95",
+          "sha256": "6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-15/2026-10-15-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32",
+          "sha256": "c14b5c28c4affbce02483577bafef5fdc2c716a527391843b36cca7a9ee1be32"
+        }
+      ],
+      "file_count": 50
+    },
+    {
+      "entry_id": "20dd9789b974b23468b4e4e061fec003b68e6f1560fb3c4f7fc326a4de1ef631",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/1607d6456e30b746893e1337299abfe1407f4f20c45eb36bb263ab19f980fd30",
+        "sha256": "1607d6456e30b746893e1337299abfe1407f4f20c45eb36bb263ab19f980fd30"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-change-decision.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e",
+          "sha256": "794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c",
+          "sha256": "d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811",
+          "sha256": "45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-market-research.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae",
+          "sha256": "9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae"
+        }
+      ],
+      "file_count": 133
+    },
+    {
+      "entry_id": "778503a790184b991e90e40eb4f9edeee7757572392b6c0214943271d20820dd",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/1f8c098ef07c9abf5248039dae6fafa61ae71ac6921250c1e3e2f0ddd6fbfc68",
+        "sha256": "1f8c098ef07c9abf5248039dae6fafa61ae71ac6921250c1e3e2f0ddd6fbfc68"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-10-18/2026-10-18-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/72d108b0171a52db2037dfaa38ea30d2b3dd0e9074a1838166a45d8c905ad61d",
+          "sha256": "72d108b0171a52db2037dfaa38ea30d2b3dd0e9074a1838166a45d8c905ad61d"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-change-decision.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e",
+          "sha256": "794d2cd796bd3ed434881aa9dd5110fe3553f23301982e6e6ededf086fec563e"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c",
+          "sha256": "d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811",
+          "sha256": "45cf35af79c76b54e7e7f499206e2e3260b060efa33f2dcbb358a0560bd43811"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-18/2026-10-18-market-research.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae",
+          "sha256": "9af05bcbf7982e573f71e5535dd929e51193e332eda08c204ea81ca48c0adeae"
+        }
+      ],
+      "file_count": 154
+    },
+    {
+      "entry_id": "39d1c98497beb40542930563319766a008e9398af71710181ed738ab15a48b05",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/501a65ad53742e998e03cd93a63a905d6517865ec3d91b4cd278c18e3c0cecd0",
+        "sha256": "501a65ad53742e998e03cd93a63a905d6517865ec3d91b4cd278c18e3c0cecd0"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-10-25/2026-10-25-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/b00d7582b7ca0bba319c7f110c28cf2df77fd5aa0a92850a7d71d1f5d84fdff3",
+          "sha256": "b00d7582b7ca0bba319c7f110c28cf2df77fd5aa0a92850a7d71d1f5d84fdff3"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-change-decision-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924",
+          "sha256": "e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484",
+          "sha256": "c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422",
+          "sha256": "f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-market-research-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4",
+          "sha256": "7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4"
+        }
+      ],
+      "file_count": 243
+    },
+    {
+      "entry_id": "5102529f473cf07340f297905ce8e0c4a8ad0584db55d8380eeeff0fbccdf08d",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/c1ce900124d5b59c58220e741fd7c3e21df2215f1d6d70fc13c798968d583d01",
+        "sha256": "c1ce900124d5b59c58220e741fd7c3e21df2215f1d6d70fc13c798968d583d01"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-change-decision-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924",
+          "sha256": "e9059129f6b9d3ba4035c4dd4962b56c17d3c0ade82ea0b01adfc511a9aff924"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484",
+          "sha256": "c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422",
+          "sha256": "f4887d240784c4182f5bcbd52bea4f09b59c366a181d32e9125a006410a8d422"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-10-25/2026-10-25-market-research-r3.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4",
+          "sha256": "7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4"
+        }
+      ],
+      "file_count": 243
+    },
+    {
+      "entry_id": "2bff2889f1ae1c9252bda4976464c2eada443b7a0f4778d06c45f042b42a8018",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/207f2771d0aaab218e45dd146c1f5733a92e7c6d6ade052d70dff32bf66d5534",
+        "sha256": "207f2771d0aaab218e45dd146c1f5733a92e7c6d6ade052d70dff32bf66d5534"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-01/2026-11-01-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f",
+          "sha256": "52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-change-decision-r6.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758",
+          "sha256": "5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-execution-audit-r6.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6",
+          "sha256": "068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec",
+          "sha256": "8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-market-research-r6.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200",
+          "sha256": "3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200"
+        }
+      ],
+      "file_count": 222
+    },
+    {
+      "entry_id": "fa1e07df6f77e77419b214b45ce3477a2c28451fc36acda27196633fe12e09aa",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/d6645a0c2cdcc752e53a7dc741511826b0e15cb2f5b1c1861461fe2fa3bc579e",
+        "sha256": "d6645a0c2cdcc752e53a7dc741511826b0e15cb2f5b1c1861461fe2fa3bc579e"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-01/2026-11-01-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f",
+          "sha256": "52def715004541f4ed1af5d45569d24437bc374804ec9779731221aeb2cad96f"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-change-decision-r6.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758",
+          "sha256": "5344d33ce2ede8c62513e5f651ed008647be3309cca03f07e73cadd033f45758"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-execution-audit-r6.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6",
+          "sha256": "068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec",
+          "sha256": "8cd99398fc3e9d9294e558cf24c26cf752fe4c017ebec1929d0e2922f52c92ec"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-01/2026-11-01-market-research-r6.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200",
+          "sha256": "3c97e4e1ff0b46c6c1a2835e714aaa51b7637984398ebee211ae888ba0e6d200"
+        }
+      ],
+      "file_count": 293
+    },
+    {
+      "entry_id": "c3e8ee5872a93e7c9c88546263a494485325ffa6d62f9fc071f71ec61d1bfa98",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/e4955a345da5c9756b3455c7323c8a85992c4e96069dce926e2ab6088f706840",
+        "sha256": "e4955a345da5c9756b3455c7323c8a85992c4e96069dce926e2ab6088f706840"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-08/2026-11-08-anchors-r2.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/910f59ec6dc19f8e7caf7abc41b0cd1fa36b7e0b2979cdc9c8b52911c572fded",
+          "sha256": "910f59ec6dc19f8e7caf7abc41b0cd1fa36b7e0b2979cdc9c8b52911c572fded"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6",
+          "sha256": "30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310",
+          "sha256": "3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6",
+          "sha256": "93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4",
+          "sha256": "917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4"
+        }
+      ],
+      "file_count": 504
+    },
+    {
+      "entry_id": "eff2a66bb4fb4128aef1a34e1abb615c75845a153697ceab1cf3c0fcdb9b2c30",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/387a150d19a88e9b32ff2e4ed6e82352494f0433486ad562959b95246d928a18",
+        "sha256": "387a150d19a88e9b32ff2e4ed6e82352494f0433486ad562959b95246d928a18"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6",
+          "sha256": "30461bf88abd6950a5e824b08f4e56342b5092a5c823923951ebaaba90d8b9d6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310",
+          "sha256": "3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6",
+          "sha256": "93b39ca60b2a544906d43ba1f62cb4884278b8c08dbb348ea3c55949b9d43ff6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-08/2026-11-08-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4",
+          "sha256": "917022d4a248610496e3d68b3a38be44db243745a150f04c67e8453dff3718b4"
+        }
+      ],
+      "file_count": 504
+    },
+    {
+      "entry_id": "61a1494188e019bc39833426cc524bc353733928c50a44857a2972fe75d3a4b6",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/834f138af52d0131e677ff734e23d04ba1773519b535b3861bb734c946fbd65c",
+        "sha256": "834f138af52d0131e677ff734e23d04ba1773519b535b3861bb734c946fbd65c"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-15/2026-11-15-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313",
+          "sha256": "ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-change-decision.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591",
+          "sha256": "09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404",
+          "sha256": "77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617",
+          "sha256": "160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-market-research.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9",
+          "sha256": "6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9"
+        }
+      ],
+      "file_count": 58
+    },
+    {
+      "entry_id": "782952c8dc7d005b8226a46e6fb663c59384302504d11b43c01a22598e758d47",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/b53c7fd6edb02837c85bbce11dd15ca73292f53164a364177ba0e196da593ce3",
+        "sha256": "b53c7fd6edb02837c85bbce11dd15ca73292f53164a364177ba0e196da593ce3"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-15/2026-11-15-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313",
+          "sha256": "ca5b516381ca4066a53019034537c2f327df0ba020fd7678c3112ecf67480313"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-change-decision.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591",
+          "sha256": "09030e412ce9df5e87a8510d812c059c01e781c1524f43110e470061ae9fc591"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-execution-audit.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404",
+          "sha256": "77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617",
+          "sha256": "160a71215e45409e7ee28fed6b59a9f612ecd5f8ec75c1273664f104a79d1617"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-15/2026-11-15-market-research.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9",
+          "sha256": "6d1b7a05c3257ae0d4300cd114bd08ebefa8ec4e8e154e8b22cc7cfde849b8f9"
+        }
+      ],
+      "file_count": 62
+    },
+    {
+      "entry_id": "4784be4d54418653ce3bffae1862787fb0f8110306e85db9253cc6583e45940a",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/aebbd86204c3d2edeb70d3b04b6b6f777bd4c40d44ef583be26b56400010d671",
+        "sha256": "aebbd86204c3d2edeb70d3b04b6b6f777bd4c40d44ef583be26b56400010d671"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-22/2026-11-22-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c",
+          "sha256": "18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a",
+          "sha256": "a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+          "sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0",
+          "sha256": "8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135",
+          "sha256": "db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135"
+        }
+      ],
+      "file_count": 175
+    },
+    {
+      "entry_id": "8fbc6d226ac161227fbf7d1ae9737e6d83a5c30a88eafb97b3eb3e1f963e896e",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/11539c05993c733f500303f0660504f40e91dad22f97227604f051d79e9b12cd",
+        "sha256": "11539c05993c733f500303f0660504f40e91dad22f97227604f051d79e9b12cd"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a",
+          "sha256": "a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+          "sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0",
+          "sha256": "8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135",
+          "sha256": "db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135"
+        }
+      ],
+      "file_count": 175
+    },
+    {
+      "entry_id": "c52b75c31db24e4a5f37c73aaaf58ecf856457aa9c92235c6bb49d66a5b14057",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-11-29/evidence/objects/f8dc84828f327fb552d7e9b8a975c50917fca9f96e43346fc4beb22ae26bccdb",
+        "sha256": "f8dc84828f327fb552d7e9b8a975c50917fca9f96e43346fc4beb22ae26bccdb"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-22/2026-11-22-anchors.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c",
+          "sha256": "18c4a5d9ad1f1b15995d510fcd4f4048a483544e5c984b1ff3645e26e673789c"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a",
+          "sha256": "a62bf6eb910eb44ea2d575248622321a2f4b0eee89efbdf8da41c33c6992cc5a"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+          "sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-handoff.json",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0",
+          "sha256": "8b9173eb62ca44f1c9551176c87bd7f80e27f9a6589cc70c6197fa1706dd58b0"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-22/2026-11-22-market-research-r2.md",
+          "path": "research/futures/weekly/2026-11-29/evidence/objects/db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135",
+          "sha256": "db838420d94bd5bb2148ab8e77ac433e0ec1ed4b5bb9a60bad90762692d57135"
+        }
+      ],
+      "file_count": 175
+    },
+    {
+      "entry_id": "b5e8f7f9da62c7ec40b53551b880f6eb3ecacc3552ce9a53df4bbce9f1071fd7",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-12-06/evidence/objects/f6def30faaf7dcedc7f7ab2c362ff76bc2ad8a21a3ebcb4da7a954a00b66f2cf",
+        "sha256": "f6def30faaf7dcedc7f7ab2c362ff76bc2ad8a21a3ebcb4da7a954a00b66f2cf"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-29/2026-11-29-anchors.json",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/c96d6c8f2f8666071d422dceebfaa8f0db814b59de100514919879f291496c52",
+          "sha256": "c96d6c8f2f8666071d422dceebfaa8f0db814b59de100514919879f291496c52"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7",
+          "sha256": "4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+          "sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-handoff.json",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003",
+          "sha256": "404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-market-research-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210",
+          "sha256": "d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210"
+        }
+      ],
+      "file_count": 165
+    },
+    {
+      "entry_id": "c58ac1158df0cbad256af1d8eecd9c610189eeb945fef748cb14dcec6d195c51",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-12-06/evidence/objects/af7842cc3a6b5948561457805264a2d645af03658afa713230bff4784bbdfe4b",
+        "sha256": "af7842cc3a6b5948561457805264a2d645af03658afa713230bff4784bbdfe4b"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-11-29/2026-11-29-anchors.json",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/c96d6c8f2f8666071d422dceebfaa8f0db814b59de100514919879f291496c52",
+          "sha256": "c96d6c8f2f8666071d422dceebfaa8f0db814b59de100514919879f291496c52"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7",
+          "sha256": "4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+          "sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-handoff.json",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003",
+          "sha256": "404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-market-research-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210",
+          "sha256": "d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210"
+        }
+      ],
+      "file_count": 165
+    },
+    {
+      "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-12-06/evidence/objects/92ae780b544e8d450c70e2eff486a0f1a5420d7fa655f11d6c7f8672fa6ae033",
+        "sha256": "92ae780b544e8d450c70e2eff486a0f1a5420d7fa655f11d6c7f8672fa6ae033"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-change-decision-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7",
+          "sha256": "4d4258033c799533ab785d4e6eca4419101a076fe8adb068bebd8d65d47d58b7"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-execution-audit-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+          "sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-handoff.json",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003",
+          "sha256": "404cb94bf78cac1cd06d392c76a181f46dfc84f88abdacbb28991cea29fb8003"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-11-29/2026-11-29-market-research-r2.md",
+          "path": "research/futures/weekly/2026-12-06/evidence/objects/d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210",
+          "sha256": "d98a3779776dc54bc77cf841add4ad4258200eecf695c99ebf640cc8a283e210"
+        }
+      ],
+      "file_count": 164
+    },
+    {
+      "entry_id": "390656ec56e3d01881d9115e86a3fdca82ede86a59405a0aaee7f791acddcdf5",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-12-13/evidence/objects/a177ecf5b7c19b4acd0b0981d26e1d760f3c5122da5d3bb14534b361f80f2f67",
+        "sha256": "a177ecf5b7c19b4acd0b0981d26e1d760f3c5122da5d3bb14534b361f80f2f67"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-12-06/2026-12-06-anchors.json",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/f585fb2462ede5c8e6e8f2ac73387c6bf2373c14538fdd2111fa21629a943dee",
+          "sha256": "f585fb2462ede5c8e6e8f2ac73387c6bf2373c14538fdd2111fa21629a943dee"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-change-decision.md",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/da89cb39d28c8adf3ec87bcefe9295269b446c70bed1d4c288cfb22682f9b125",
+          "sha256": "da89cb39d28c8adf3ec87bcefe9295269b446c70bed1d4c288cfb22682f9b125"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-execution-audit.md",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/d63aa62faf8ad56b21f3197cc473c4f6f8cd604c98b4f0855b6a7828e0dcdecb",
+          "sha256": "d63aa62faf8ad56b21f3197cc473c4f6f8cd604c98b4f0855b6a7828e0dcdecb"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-handoff.json",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/8e23d895ac405756940d2022e5a7a58ff51979ece6fce483e6a94684b31a648f",
+          "sha256": "8e23d895ac405756940d2022e5a7a58ff51979ece6fce483e6a94684b31a648f"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-market-research.md",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/f43ce2946057394bf85fc1ceb39de60ee94aac71b702a718b8bddf934a8113c2",
+          "sha256": "f43ce2946057394bf85fc1ceb39de60ee94aac71b702a718b8bddf934a8113c2"
+        }
+      ],
+      "file_count": 216
+    },
+    {
+      "entry_id": "dafba6dc5bc244d074dcfe5e45ae2c82ba354985892be4acf06e7b2cded24eb3",
+      "entry_record": {
+        "path": "research/futures/weekly/2026-12-13/evidence/objects/21704c0989e9ac8e770dd004b49caf31ce7b0eaf2c70ed1ef9ffe0cf6830b9b3",
+        "sha256": "21704c0989e9ac8e770dd004b49caf31ce7b0eaf2c70ed1ef9ffe0cf6830b9b3"
+      },
+      "adopted": [
+        {
+          "original_path": "research/futures/anchors/2026-12-06/2026-12-06-anchors.json",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/f585fb2462ede5c8e6e8f2ac73387c6bf2373c14538fdd2111fa21629a943dee",
+          "sha256": "f585fb2462ede5c8e6e8f2ac73387c6bf2373c14538fdd2111fa21629a943dee"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-change-decision.md",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/da89cb39d28c8adf3ec87bcefe9295269b446c70bed1d4c288cfb22682f9b125",
+          "sha256": "da89cb39d28c8adf3ec87bcefe9295269b446c70bed1d4c288cfb22682f9b125"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-execution-audit.md",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/d63aa62faf8ad56b21f3197cc473c4f6f8cd604c98b4f0855b6a7828e0dcdecb",
+          "sha256": "d63aa62faf8ad56b21f3197cc473c4f6f8cd604c98b4f0855b6a7828e0dcdecb"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-handoff.json",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/8e23d895ac405756940d2022e5a7a58ff51979ece6fce483e6a94684b31a648f",
+          "sha256": "8e23d895ac405756940d2022e5a7a58ff51979ece6fce483e6a94684b31a648f"
+        },
+        {
+          "original_path": "research/futures/weekly/2026-12-06/2026-12-06-market-research.md",
+          "path": "research/futures/weekly/2026-12-13/evidence/objects/f43ce2946057394bf85fc1ceb39de60ee94aac71b702a718b8bddf934a8113c2",
+          "sha256": "f43ce2946057394bf85fc1ceb39de60ee94aac71b702a718b8bddf934a8113c2"
+        }
+      ],
+      "file_count": 216
+    }
+  ],
+  "history_clocks": {
+    "20261011-observe-MA2701-trend-long-v3": [
+      [
+        "2026-10-09",
+        "2026-10-11T18:14:54+08:00",
+        "2026-10-13"
+      ]
+    ],
+    "20261015-observe-M2701-trend-short-v3": [
+      [
+        "2026-10-15",
+        null,
+        "2026-10-19"
+      ],
+      [
+        "2026-10-15",
+        "2026-10-15T19:30:56+08:00",
+        "2026-10-19"
+      ]
+    ],
+    "20261025-observe-RB2701-trend-short-v3": [
+      [
+        "2026-10-23",
+        "2026-10-25T01:06:50.045735+08:00",
+        "2026-10-27"
+      ]
+    ],
+    "20261113-observe-SR2701-trend-short-v3": [
+      [
+        "2026-11-13",
+        "2026-11-15T01:17:47.773776+08:00",
+        "2026-11-17"
+      ]
+    ],
+    "20261127-observe-RB2701-trend-long-v3": [
+      [
+        "2026-11-27",
+        "2026-11-29T01:10:52.509006+08:00",
+        "2026-12-01"
+      ]
+    ]
+  },
+  "consumed": 25,
+  "correction_groups": 32,
+  "review_scope": 25,
+  "requires_method_reassessment": [],
+  "requires_plan_reassessment": [],
+  "conflict_resolution": [
+    {
+      "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+      "originals": [
+        "23f2be40d57b616444166c1b7fe6f0a3a88fb2559d5c149711b5428a3dc1234f",
+        "7cdda2ded414aeeb9763e41466ecf43e8ddc3132a62c3c1b42380e6f6dd5625c"
+      ],
+      "resolution": "同一日首稿无登记，r2只补北京时间19:30:56。保留信号10/15及原截止10/19。10/16跌出原带3292–3326，取消并到期。未生成可执行计划，不补造数值，不恢复原用途。",
+      "collector_status": "needs_reconciliation"
+    }
+  ],
+  "notes": "逐件对照共享条目的散列和物化文件。实际采用的原审计、交接、锚与裁决保留独立内容副本；条目中的非采纳历史引用只保留原指纹。五案以原登记接续，空观察及多次收录不另算交易。未收到12/07–11日频采纳或当期账户。",
+  "inherited_plan_calculations": [
+    {
+      "path": "research/futures/weekly/2026-10-18/evidence/shared-sources/objects/ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a",
+      "sha256": "ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a"
+    },
+    {
+      "path": "research/futures/weekly/2026-11-01/evidence/shared-sources/objects/5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297.blob",
+      "sha256": "5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297"
+    }
+  ]
+}
