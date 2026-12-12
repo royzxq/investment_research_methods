@@ -38,7 +38,16 @@ def load_base(path, methods, exchange):
             from research_recovery import load_supplement as load_recovery
         base_path, recovery_path, verified = load_recovery(path, methods, exchange)
         base = load_original_base(base_path, methods, exchange)
-        recovered = load_original_base(recovery_path, methods, exchange)
+        if base['seal']['schema_version'] == ORDERED_SEAL:
+            # load_recovery authenticated the original attempts and the exact
+            # replacement manifest. It is not a second scheduler attempt.
+            require(base['base_sha256'] == verified['base_seal']['sha256'], 'recovery parent changed')
+            _, raw = _artifact(verified['recovery_seal'], methods, 'recovery seal')
+            documents, entries = _load_receipts(_strict_json(raw, 'recovery seal'), base['request'],
+                                                base['request_path'], base['task'], methods)
+            recovered = dict(documents=documents, entries=entries)
+        else:
+            recovered = load_original_base(recovery_path, methods, exchange)
         generators = verified['recovered_generators']
         require(set(generators) <= set(recovered['documents']), 'recovery opinions incomplete')
         require(not set(base['documents']) & set(generators), 'recovery replaced a completed opinion')
@@ -138,6 +147,7 @@ def verify_ordered_receipts(run, seal, entries, methods, request_path):
 def load_original_base(path, methods, exchange):
     """Read an original-format seal after the caller verifies its location."""
     seal = read(path)
+    require(isinstance(seal, dict) and isinstance(seal.get('results'), list), 'invalid original seal fields')
     ordered = seal.get('schema_version') == ORDERED_SEAL
     fields(seal, BASE_KEYS | ORDERED_KEYS if ordered else BASE_KEYS, 'base seal')
     require(seal['schema_version'] in {'research-sealed/v1', 'research-sealed/v2', ORDERED_SEAL}, 'expected original two-model seal')
@@ -161,6 +171,15 @@ def load_original_base(path, methods, exchange):
             'trigger mismatch')
     require(sorted(item['generator'] for item in seal['results']) == sorted(generators),
             'provider set mismatch')
+    documents, provider_entries = _load_receipts(seal, request, request_path, task, methods)
+    if ordered:
+        verify_ordered_receipts(run, seal, provider_entries, methods, request_path)
+    return dict(seal=seal, request=request, task=task, documents=documents, path=path,
+                entries=provider_entries, base_sha256=sha(path.read_bytes()), request_path=request_path,
+                round_path=path)
+
+
+def _load_receipts(seal, request, request_path, task, methods):
     documents, provider_entries = {}, {}
     for item in seal['results']:
         fields(item, {'generator', 'manifest', 'manifest_sha256', 'actual_model'}, 'provider')
@@ -178,8 +197,4 @@ def load_original_base(path, methods, exchange):
                     'report input binding missing')
             _, price = _artifact(entry['price_map'], methods, 'price map')
             documents[item['generator']] = _strict_json(price, 'price map')
-    if ordered:
-        verify_ordered_receipts(run, seal, provider_entries, methods, request_path)
-    return dict(seal=seal, request=request, task=task, documents=documents, path=path,
-                entries=provider_entries, base_sha256=sha(path.read_bytes()), request_path=request_path,
-                round_path=path)
+    return documents, provider_entries

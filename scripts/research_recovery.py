@@ -11,10 +11,12 @@ import uuid
 
 try:
     from . import research_runner as runner
+    from .research_base_seal import BASE_KEYS, ORDERED_KEYS, ORDERED_SEAL, load_original_base
     from .research_exchange import (_strict_json, _contained_path, load_request,
                                     load_results, seal_schema, _timestamp)
 except ImportError:
     import research_runner as runner
+    from research_base_seal import BASE_KEYS, ORDERED_KEYS, ORDERED_SEAL, load_original_base
     from research_exchange import (_strict_json, _contained_path, load_request,
                                    load_results, seal_schema, _timestamp)
 
@@ -24,8 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SEAL_SCHEMA = 'research-sealed-recovery/v1'
 INTENT_SCHEMA = 'research-seat-recovery/v1'
 PUBLICATION_SCHEMA = 'research-publication-restore/v1'
-BASE_KEYS = {'schema_version', 'task_id', 'batch_id', 'event_key', 'request',
-             'request_sha256', 'budget_date', 'results'}
 EXTRA_KEYS = {'base_seal', 'recovery_seal', 'recovery_intent', 'recovered_generators'}
 INTENT_KEYS = {'schema_version', 'recovery_id', 'created_at', 'authorized_at',
                'authorization', 'generator', 'max_attempts', 'timeout_seconds',
@@ -77,29 +77,7 @@ def load_base(path, methods, exchange, *, private=False):
     path = Path(path).resolve(strict=True)
     permitted = methods / ('output/research_recovery' if private else 'output/research_queue/sealed')
     require(path.is_relative_to(permitted), 'recovery base/private seal outside permitted directory')
-    seal = read(path)
-    require(isinstance(seal, dict) and set(seal) == BASE_KEYS, 'invalid original seal fields')
-    request_path = Path(seal['request']).resolve(strict=True)
-    require(request_path.is_relative_to(exchange), 'recovery request outside exchange')
-    require(sha(request_path) == seal['request_sha256'], 'recovery request hash mismatch')
-    request = load_request(request_path)
-    require(seal['schema_version'] == seal_schema(request, methods) and seal['batch_id'] == request['batch_id'],
-            'recovery seal/request identity mismatch')
-    task = next((t for t in request['tasks'] if t['task_id'] == seal['task_id']), None)
-    require(task is not None and task['data_pack_meta'].get('research_trigger', {}).get('event_key') == seal['event_key'],
-            'recovery task/event mismatch')
-    require(isinstance(seal['results'], list) and sorted(x.get('generator', '') for x in seal['results'])
-            == sorted(request['generators']), 'recovery provider set mismatch')
-    entries = {}
-    for item in seal['results']:
-        require(isinstance(item, dict) and set(item) == {'generator', 'manifest', 'manifest_sha256', 'actual_model'},
-                'invalid recovery result descriptor')
-        manifest = bound(dict(path=item['manifest'], sha256=item['manifest_sha256']), methods)
-        matches = [e for e in load_results(manifest, request_path, methods)['results']
-                   if e['task_id'] == task['task_id'] and e['generator'] == item['generator']]
-        require(len(matches) == 1, 'recovery provider entry missing or duplicated')
-        entries[item['generator']] = matches[0]
-    return dict(path=path, seal=seal, request=request, request_path=request_path, task=task, entries=entries)
+    return load_original_base(path, methods, exchange)
 
 
 def parent_run(context, methods):
@@ -108,7 +86,8 @@ def parent_run(context, methods):
 
 
 def validate_failed_parent(context, methods):
-    require(context['request']['generators'] == ['codex', 'dsh'], 'recovery requires original codex/dsh pair')
+    require(context['seal']['schema_version'] != ORDERED_SEAL
+            and context['request']['generators'] == ['codex', 'dsh'], 'recovery requires original codex/dsh pair')
     require_failed(context['entries']['dsh'])
     require(context['entries']['codex']['status'] == 'completed', 'recovery must preserve a completed codex seat')
     result = next(x for x in context['seal']['results'] if x['generator'] == 'dsh')
@@ -277,7 +256,8 @@ def load_supplement(path, methods, exchange):
     path = Path(path).resolve(strict=True)
     require(path.is_relative_to(methods / 'output/research_queue/sealed'), 'recovery supplement outside queue')
     value = read(path)
-    require(isinstance(value, dict) and set(value) == BASE_KEYS | EXTRA_KEYS, 'invalid recovery supplement fields')
+    require(isinstance(value, dict) and set(value) in (BASE_KEYS | EXTRA_KEYS, BASE_KEYS | EXTRA_KEYS | ORDERED_KEYS),
+            'invalid recovery supplement fields')
     intent_path = bound(value['recovery_intent'], methods)
     if read(intent_path).get('schema_version') == PUBLICATION_SCHEMA:
         return load_publication_restore(path, methods, exchange)
@@ -307,9 +287,19 @@ def staged_publication(context, methods, *, check_stopped=True, new_delivery=Tru
     The failed process, native receipt and pre-error candidate remain immutable.
     """
     generator = 'codex'
-    require(context['request']['generators'] == ['codex', 'dsh']
-            and context['entries']['dsh']['status'] == 'completed',
-            'publication restore requires the original accepted DSH seat')
+    ordered = context['seal']['schema_version'] == ORDERED_SEAL
+    if ordered:
+        # Without accepted Codex evidence the dependent seat cannot run.
+        second = 'dsh' if context['seal']['quota_fallback'] else 'grok'
+        require_failed(context['entries'][second])
+        dependent = parent_run(context, methods)/'execution'/context['task']['task_id']/second
+        require(not any((attempt/name).exists() for attempt in (dependent, dependent/'retry-1')
+                        for name in ('launched.json', 'accepted.json')),
+                'ordered publication restore requires an unlaunched dependent seat')
+    else:
+        require(context['request']['generators'] == ['codex', 'dsh']
+                and context['entries']['dsh']['status'] == 'completed',
+                'publication restore requires the original accepted DSH seat')
     require_failed(context['entries'][generator])
     source = next(x for x in context['seal']['results'] if x['generator'] == generator)
     folder = bound(dict(path=source['manifest'], sha256=source['manifest_sha256']), methods).parent
@@ -341,6 +331,9 @@ def staged_publication(context, methods, *, check_stopped=True, new_delivery=Tru
             and process.get('jev_runtime_prompt_sha256') == sha(folder / 'jev-runtime-prompt.txt')
             and process.get('jev_config_sha256') == sha(folder / 'jev/config.json'),
             'publication execution inputs changed')
+    if ordered:
+        require(isinstance(process.get('shared_evidence'), dict), 'missing original shared evidence')
+        runner.research_shared_evidence.read_frozen(folder, process['shared_evidence'], request, task)
     adapter = runner.research_harness.get_adapter(frozen['execution_profile']['harness'])
     require(adapter.harness_id == 'codex-cli', 'publication restore requires Codex native completion')
     receipt = adapter.receipt(folder, _strict_json, runner.write_new, runner.encode)
@@ -377,15 +370,18 @@ def publication_seals(path, methods):
     wrapper = read(path)
     base_path = bound(wrapper['base_seal'], methods)
     base = read(base_path)
-    require(set(base) == BASE_KEYS and sorted(row['generator'] for row in base['results']) == ['codex', 'dsh'],
+    ordered = base.get('schema_version') == ORDERED_SEAL
+    keys = BASE_KEYS | ORDERED_KEYS if ordered else BASE_KEYS
+    second = 'grok' if ordered and not base.get('quota_fallback') else 'dsh'
+    require(set(base) == keys and sorted(row['generator'] for row in base['results']) == ['codex', second],
             'publication restore requires both original producer records')
     sealed = methods / 'output/research_queue/sealed'
     require(base_path.is_relative_to(sealed)
             and Path(path).resolve() == sealed / (base_path.stem + '-publication-restore.json'),
             'publication supplement location mismatch')
-    require(set(wrapper) == BASE_KEYS | EXTRA_KEYS and wrapper['recovered_generators'] == ['codex']
+    require(set(wrapper) == keys | EXTRA_KEYS and wrapper['recovered_generators'] == ['codex']
             and wrapper['schema_version'] == SEAL_SCHEMA
-            and all(wrapper[k] == base[k] for k in BASE_KEYS - {'schema_version'}),
+            and all(wrapper[k] == base[k] for k in keys - {'schema_version'}),
             'publication supplement changed original seal')
     output = methods / 'output/research_recovery' / ('publication-' + wrapper['base_seal']['sha256'] + '-codex')
     private = bound(wrapper['recovery_seal'], methods)
@@ -400,7 +396,7 @@ def publication_seals(path, methods):
 def load_publication_restore(path, methods, exchange):
     """Validate the immutable supplement without rewriting its failed parent."""
     methods = Path(methods).resolve()
-    base_path, recovery_path, wrapper, _ = publication_seals(path, methods)
+    base_path, recovery_path, wrapper, result = publication_seals(path, methods)
     base = load_base(base_path, methods, exchange)
     intent_path = bound(wrapper['recovery_intent'], methods)
     intent = read(intent_path)
@@ -414,8 +410,8 @@ def load_publication_restore(path, methods, exchange):
     folder, staged, candidate, frozen, audit = staged_publication(base, methods, check_stopped=False, new_delivery=False)
     require(intent['inputs'] == publication_inputs(folder, parent_run(base, methods), methods),
             'publication restore original evidence changed')
-    restored = load_base(recovery_path, methods, exchange, private=True)
-    require(restored['entries']['codex'] == candidate,
+    # publication_seals pins all other manifests to the verified parent.
+    require(load_results(result, base['request_path'], methods)['results'] == [candidate],
             'publication supplement changed candidate or another generator')
     require(read(intent_path.parent / 'research-validation.json') == audit,
             'publication independent acceptance changed')

@@ -13,7 +13,7 @@ import test_research_shared_evidence as fixtures
 from scripts import research_exchange as exchange, research_paths, research_runner as runner
 from scripts import research_runtime as runtime, research_scheduler as scheduler, research_recovery as recovery
 from scripts import earnings_scorecard, research_acceptance, research_consistency, research_grok_draft
-from scripts import research_control_links, research_grok_review as review
+from scripts import research_control_links, research_grok_review as review, research_coze as coze, coze_events as events
 
 
 class GrokSupplementTests(unittest.TestCase):
@@ -479,10 +479,100 @@ sys.exit(1)
         self.tick()
         self.assertEqual(trace, self.read(self.trace))
 
+    def test_coze_discovers_ordered_pair_but_not_pricing_supplements(self):
+        self.quota_cli()
+        # Use the low valuation case for Codex so its audited P1 is 10 instead of 12.
+        source = self.fake.read_text().replace("'p1':{'base':12}", "'p1':{'base':10}")
+        self.fake.write_text(source.replace("audit=audit_for(doc)",
+                                            "audit=audit_for(doc)\naudit['p1_basis']['base']='low'"))
+        self.assertEqual(self.tick()['failures'], [])
+        cutoff = self.request['created_at']
+        coze.atomic(self.methods/'config/coze_events.json', dict(schema_version='coze-events-config/v1',
+            enabled=True, dispatch_enabled=False, not_before=cutoff, recovery_interval_seconds=3600))
+        for third in ('grok', 'dsh'):
+            coze.atomic(self.seal.with_stem(self.seal.stem + '-' + third + '-pricing'),
+                        dict(schema_version='research-sealed-' + third + '-pricing/v1'))
+        with self.subTest('events'):
+            self.assertEqual(events.reconcile(self.methods), dict(repaired=1, errors=[]))
+            self.assertEqual(events.enqueue(self.seal, self.methods), recovery.sha(self.seal))
+        result = coze.scan(self.methods, self.exchange, self.root/'mail', cutoff)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual([r['p1'] for r in result['intents']], [dict(codex=10, dsh=12)])
+        damaged = dict(self.read(self.seal), quota_fallback=None)
+        self.seal.write_bytes(runner.encode(damaged))
+        result = coze.scan(self.methods, self.exchange, self.root/'mail', cutoff)
+        self.assertEqual(result['intents'], [])
+        self.assertEqual(len(result['errors']), 1)
+
+    def publication_collision(self):
+        self.quota_cli()
+        write = runner.write_new
+
+        def collide(path, raw):
+            if path.as_posix().endswith('/codex/runner/research-validation.json'):
+                path.write_text('{}')
+            write(path, raw)
+
+        with patch.object(runner, 'write_new', side_effect=collide):
+            self.assertTrue(self.tick()['failures'])
+        self.assertFalse((self.execution/'grok/launched.json').exists())
+        self.assertTrue((self.execution/'codex/candidate-result.json').exists())
+
+    def test_ordered_publication_restores_only_verified_codex(self):
+        self.publication_collision()
+        original = self.seal.read_bytes()
+        seal = self.read(self.seal)
+        folder = self.execution/'codex'
+        candidate = self.read(folder/'candidate-result.json')['results'][0]
+        target = self.methods/candidate['report']['path']
+
+        def restore():
+            return recovery.restore_publication(self.seal, self.exchange, self.methods, authorization='offline')
+
+        for changed in (dict(execution_plan_sha256='0'*64), dict(quota_fallback={}),
+                        dict(results=seal['results'][:1])):
+            self.seal.write_bytes(runner.encode(dict(seal, **changed)))
+            with self.assertRaises(ValueError):
+                restore()
+            self.assertFalse(target.exists())
+        self.seal.write_bytes(original)
+        evidence = folder/'runner/shared-evidence/bundle.json'
+        frozen = evidence.read_bytes()
+        evidence.chmod(0o600)
+        evidence.write_bytes(frozen + b' ')
+        with self.assertRaisesRegex(ValueError, 'bundle hash'):
+            restore()
+        self.assertFalse(target.exists())
+        evidence.write_bytes(frozen)
+        evidence.chmod(0o444)
+        with patch.object(runner, 'run_provider', side_effect=AssertionError('unexpected launch')):
+            wrapper = restore()
+            self.assertEqual(restore(), wrapper)
+        self.assertEqual(self.seal.read_bytes(), original)
+        self.assertEqual(recovery.sha(target), candidate['report']['sha256'])
+        context = review.seals.load_base(wrapper, self.methods, self.exchange)
+        self.assertEqual(set(context['documents']), {'codex'})
+        self.assertEqual(context['entries']['grok']['status'], 'failed')
+        self.assertEqual(context['entries']['codex'], candidate)
+        self.assertFalse(coze.eligible(context))
+        saved = self.read(wrapper)
+        private = self.methods/saved['recovery_seal']['path']
+        self.assertEqual(self.read(private)['results'][1], seal['results'][1])
+        with self.assertRaises(ValueError):
+            review.seals.load_original_base(private, self.methods, self.exchange)
+        for changed in (dict(execution_plan_sha256='0'*64), dict(quota_fallback={}), dict(recovered_generators=['dsh'])):
+            wrapper.write_bytes(runner.encode(dict(saved, **changed)))
+            with self.assertRaises(ValueError):
+                recovery.load_supplement(wrapper, self.methods, self.exchange)
+
     def test_grok_first_agreement(self):
         self.grok_first()
         self.clis['dsh'] = '/missing-dsh'  # No preflight or launch unless required.
         self.assembled_round()
+        with patch.object(coze, 'divergent', wraps=coze.divergent) as compare:
+            result = coze.scan(self.methods, self.exchange, self.root/'mail', self.request['created_at'])
+            self.assertEqual(result, dict(intents=[], errors=[]))
+            compare.assert_called_once_with(12, 12)
         context = review.seals.load_base(self.seal, self.methods, self.exchange)
         self.assertEqual(set(context['documents']), {'codex','grok'})
         self.assertFalse((self.execution/'dsh/launched.json').exists())

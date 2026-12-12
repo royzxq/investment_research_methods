@@ -80,7 +80,7 @@ def enqueue(seal_path, methods=ROOT, request=None):
     raw = path.read_bytes()
     seal = json.loads(raw)
     # Supplements must never recursively create more third opinions.
-    if seal.get('schema_version') not in {'research-sealed/v1','research-sealed/v2','research-sealed-recovery/v1'}:
+    if seal.get('schema_version') not in adapter.BASE_SEAL_SCHEMAS:
         return None
     bound = Path(seal['request'])
     request_raw = bound.read_bytes()
