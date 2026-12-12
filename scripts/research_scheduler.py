@@ -30,7 +30,7 @@ try:
                                   execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
     from .research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from .research_loop_log import record
-    from . import research_runtime, research_grok_review, research_grok_draft
+    from . import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
     from .research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 except ImportError:
     from research_runner import (ROOT, read_request, run_provider, manifest, group_alive,
@@ -39,7 +39,7 @@ except ImportError:
                                  execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
     from research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from research_loop_log import record
-    import research_runtime, research_grok_review, research_grok_draft
+    import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
     from research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 
 DAILY_LIMIT = 5
@@ -128,6 +128,8 @@ def evidence_consumers(run, request, raw):
     if not snapshot.get('evidence_workflow'):
         return ()
     plan = research_runtime.load_plan(run, request, raw, snapshot)
+    if research_runtime.grok_first(plan):
+        return ('grok', 'dsh')
     return tuple(g for g in planned_generators(request, plan) if g != 'codex')
 
 
@@ -209,7 +211,7 @@ def sync_started(state, methods):
                     started = datetime.now(ZONE)  # Unfinished legacy evidence has no safe exact start.
             elif (folder/'entry.json').exists():
                 result = _strict_json((folder/'entry.json').read_bytes(), 'research entry')
-                if (not isinstance(result, dict) or set(result) != ENTRY_KEYS
+                if (not isinstance(result, dict) or set(result) not in (ENTRY_KEYS, ENTRY_KEYS | {'t1_review'})
                         or result['task_id'] != task or result['generator'] != generator
                         or result['status'] not in {'completed','failed'}):
                     raise ValueError('invalid research history entry')
@@ -567,7 +569,13 @@ def admission_profiles(entries, methods, runtime_config=None):
             if snapshot_folder.exists() or snapshot_folder.is_symlink():
                 if request is None:
                     raise ValueError('frozen batch requires its admitted request for preflight')
-                profiles.extend(execution_profile(run, request, raw, generator) for generator in generators)
+                _, snapshot = snapshot_hashes(run)
+                plan = research_runtime.load_plan(run, request, raw, snapshot)
+                # An interrupted v3 batch may already have switched individual
+                # stocks. Each remaining provider preflights before its own claim.
+                if research_runtime.grok_first(plan):
+                    generators = ['codex']
+                profiles.extend(research_runtime.profile_for_plan(plan, g) for g in generators)
             else:
                 # Historical pre-snapshot batches are checked/migrated by the
                 # runner before dispatch; they never inherit today's config.
@@ -580,6 +588,8 @@ def admission_profiles(entries, methods, runtime_config=None):
             preparation_configs[identity] = current
         if request is not None:
             plan = research_runtime.build_plan(request, raw, current)
+            if research_runtime.grok_first(plan):
+                generators = ['codex', 'grok']
             profiles.extend(plan['profiles'][g] for g in generators)
         else:
             by_id = {profile['profile_id']: profile for profile in current['profiles']}
@@ -609,8 +619,25 @@ def require_stopped_process(folder):
     return process
 
 
+class GrokQuota(Event):
+    # One dispatch only. Keep the evidence that stopped subsequent launches.
+    source = None
+
+    @staticmethod
+    def evidence(folder, methods):
+        path = folder/'process.json'
+        return dict(path=path.relative_to(methods).as_posix(),
+                    sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def exhaust(self, folder, methods):
+        self.source = self.evidence(folder, methods)
+        self.set()
+
+
 def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeout,
-                       cancelled, event_log=None, run_id=None, *, grok_quota=None):
+                       cancelled, event_log=None, run_id=None, *, grok_quota=None, supplement=None):
+    if supplement is None:
+        supplement = generator == 'grok'
     task = next(task for task in request['tasks'] if task['task_id']==entry['task_id'])
     profile = execution_profile(run, request, raw, generator)
     cli = (clis or {}).get(generator) or default_cli(generator, profile)
@@ -626,7 +653,8 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                                    reason='interrupted after durable claim; original attempt retained',
                                    started_at=process.get('started_at', stamp), completed_at=stamp,
                                    report=None, price_map=None))
-        if not saved.exists():
+        dispatching = not saved.exists()
+        if dispatching:
             if generator == 'grok' and grok_quota is not None and grok_quota.is_set():
                 details = dict(failure_kind=research_grok_draft.QUOTA_EXHAUSTED,
                                reason='No new Grok launch after confirmed quota exhaustion in this scheduler run')
@@ -640,7 +668,8 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                         task_id=entry['task_id'],generator=generator,
                         details={'execution':str(folder),'attempt':attempt})
                 run_provider(run, request, raw, task, generator, cli, methods,
-                             timeout, cancelled, launch_date=entry['budget_date'], attempt=attempt)
+                             timeout, cancelled, launch_date=entry['budget_date'], attempt=attempt,
+                             reviewer_cli=(clis or {}).get('codex'))
             except (ValueError, OSError) as exc:
                 if not saved.exists():
                     if cancelled.is_set():
@@ -655,6 +684,10 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                                             completed_at=stamp, report=None, price_map=None))
         result = _strict_json(saved.read_bytes(), 'entry')
         process = require_stopped_process(folder)
+        if result['status'] == 'completed' and 't1_reviewer' in profile:
+            reviewed = _strict_json((folder/'runner/t1-review.json').read_bytes(), 'T1 purpose receipt')
+            if 't1_review' not in result or reviewed != result['t1_review']:
+                raise ValueError('completed result differs from required T1 purpose review')
         model = observed_model(folder, generator, profile=profile)
         retry = attempt == 1 and result['status'] == 'failed' and retryable_failure(folder)
         journal(event_log,'provider_finished',run_id=run_id,batch_id=entry['batch_id'],
@@ -665,7 +698,9 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
         result_manifest = folder / 'queue-result.json'
         if not result_manifest.exists():
             atomic_json(result_manifest, manifest(request, raw, [result]))
-        load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
+        checked = load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
+        if checked['results'] != [result]:
+            raise ValueError('queue manifest differs from terminal result')
         if retry:
             if cancelled.is_set():
                 raise RuntimeError('scheduler cancelled; retry remains pending without a final seal')
@@ -678,21 +713,28 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
         if (generator == 'grok' and result['status'] == 'failed'
                 and process.get('failure_kind') == research_grok_draft.QUOTA_EXHAUSTED):
             receipt.update(failure_kind=process['failure_kind'], reason=result['reason'])
-            if grok_quota is not None:
-                grok_quota.set()
-        if generator == 'grok' and result['status'] == 'completed':
+            # An interrupted task keeps its substitution, but its saved
+            # failure says nothing about quota for other stocks today.
+            if dispatching and grok_quota is not None:
+                grok_quota.exhaust(folder, methods)
+        if supplement and result['status'] == 'completed':
             receipt['comparison'] = research_grok_review.comparison(
                 run, task['task_id'], methods, receipt, Path(entry['request']),
                 reviewer=((clis or {}).get('codex') or 'codex', min(timeout, 300), cancelled))
         return result['status'], receipt
 
 
-def seal_entry(entry, state_root, request, results, event_log=None, run_id=None):
-    succeeded = any(results[g][0]=='completed' for g in request['generators'])
-    seal = dict(schema_version=seal_schema(request), task_id=entry['task_id'],
+def seal_entry(entry, state_root, request, results, event_log=None, run_id=None, binding=None):
+    generators = request['generators']
+    schema = seal_schema(request)
+    if binding:
+        generators = ['codex', 'dsh' if binding['quota_fallback'] else 'grok']
+        schema = research_grok_review.seals.ORDERED_SEAL
+    succeeded = any(results[g][0]=='completed' for g in generators)
+    seal = dict(schema_version=schema, **(binding or {}), task_id=entry['task_id'],
                 batch_id=entry['batch_id'], event_key=entry['event_key'],
                 request=entry['request'], request_sha256=entry['request_sha256'],
-                budget_date=entry['budget_date'], results=[results[g][1] for g in request['generators']])
+                budget_date=entry['budget_date'], results=[results[g][1] for g in generators])
     research_only = 'candidate_order' in entry
     seal_dir = 'candidate-sealed' if research_only else 'sealed'
     path = state_root / seal_dir / f"{entry['batch_id']}-{entry['task_id']}.json"
@@ -782,7 +824,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                     cooldown_skipped=cooldown_skipped, admission_warnings=admission_warnings,
                     admission_deferred=[e['task_id'] for e in state['entries'].values() if e.get('admission')])
     with queue_lock(state_root), cancellation_scope() as cancelled:
-        grok_quota = Event()
+        grok_quota = GrokQuota()
         run_id='research-'+uuid4().hex
         check_path=state_root/'daily-check.json'
         if once_daily and check_path.exists():
@@ -869,7 +911,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         if not (state_root/'initialized.json').exists():
             atomic_json(state_root/'initialized.json', dict(created_at=now.isoformat()))
         contexts, jobs, outcomes, errors = {}, deque(), {}, {}
-        consumers, sealed = {}, {}
+        consumers, sealed, bindings, thirds = {}, {}, {}, {}
         supplement_failures = []
         def persist_entry(entry, error=None):
             if error is not None:
@@ -909,13 +951,27 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                 selected_config = preparation_configs.get((entry['valuation_date'], entry['batch_id']))
                 request, raw, run = (prepare_entry(entry, methods) if selected_config is None else
                                      prepare_entry(entry, methods, runtime_config=selected_config))
-                consumers[entry['task_id']] = evidence_consumers(run, request, raw)
+                task_id = entry['task_id']
+                chain = evidence_consumers(run, request, raw)
+                if chain == ('grok', 'dsh'):
+                    binding = research_grok_review.seals.ordered_binding(run, request, raw, task_id, methods)
+                    bindings[task_id] = binding
+                    entry['research_order'] = research_runtime.GROK_FIRST
+                    if binding['quota_fallback']:
+                        chain = ('dsh',)
+                consumers[task_id] = chain
+                thirds[task_id] = chain[1] if len(chain) == 2 else None
                 contexts[entry['task_id']] = (entry, request, raw, run)
                 outcomes[entry['task_id']] = {}
                 generators = ['codex'] if consumers[entry['task_id']] else request['generators']
                 jobs.extend((entry, generator, request, raw, run) for generator in generators)
             except (ValueError, OSError, RuntimeError) as exc:
                 persist_entry(entry, exc)
+        if once_daily and state_root == methods/'output/research_queue':
+            try:
+                research_sol_pilot.bind(methods, jobs, now.date().isoformat(), atomic_json)
+            except (ValueError, OSError, KeyError) as exc:
+                journal(event_log, 'sol_pilot_assignment_failed', run_id=run_id, details={'reason': str(exc)})
         journal(event_log,'parallel_dispatch_started',run_id=run_id,
                 details=dict(max_concurrency=max_concurrency, max_attempts=2,
                              providers=sum(len(c[1]['generators']) + ('grok' in consumers[k]) for k, c in contexts.items())))
@@ -926,7 +982,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                     while (jobs or continuations or supplements) and len(active)<max_concurrency and not cancelled.is_set():
                         # Complete ready pairs promptly. With multiple slots,
                         # keep an upstream producer moving as well: draining
-                        # every DSH before the last Codex would lengthen the tail.
+                        # every follow-up before the last Codex would lengthen the tail.
                         keep_producer_moving = (max_concurrency > 1 and jobs
                             and jobs[0][1] == 'codex'
                             and not any(g == 'codex' for _, g in active.values()))
@@ -937,7 +993,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                         entry, generator, request, raw, run = queue.popleft()
                         future = pool.submit(run_provider_entry, entry, generator, request, raw, run,
                                              methods, clis, timeout, cancelled, event_log, run_id,
-                                             **({'grok_quota': grok_quota} if generator == 'grok' else {}))
+                                             grok_quota=grok_quota, supplement=generator == thirds[entry['task_id']])
                         active[future] = (entry, generator)
                     if not active:
                         break
@@ -945,6 +1001,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                     for future in finished:
                         entry, generator = active.pop(future)
                         task_id = entry['task_id']
+                        third = thirds[task_id]
                         try:
                             outcomes[task_id][generator] = future.result()
                         except (ValueError, OSError, RuntimeError) as exc:
@@ -952,51 +1009,68 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                                 # Cancellation or an old group still occupies a slot:
                                 # stop admission rather than release it into new work.
                                 cancelled.set()
-                            if generator != 'grok' or isinstance(exc, RuntimeError):
+                            if generator != third or isinstance(exc, RuntimeError):
                                 errors[task_id] = str(exc)
                             else:
-                                entry['grok_supplement'] = dict(status='failed', reason=str(exc))
+                                entry[third + '_supplement'] = dict(status='failed', reason=str(exc))
                             outcomes[task_id][generator] = None
                         _, request, raw, run = contexts[task_id]
-                        # A worker returns only after all retries and process cleanup.
-                        # Downstream's own gate records a non-launched failure when
-                        # Codex failed; cancellation never creates a fake completion.
-                        if generator == 'codex' and task_id not in errors and not cancelled.is_set():
-                            if 'dsh' in consumers[task_id]:
-                                continuations.append((entry, 'dsh', request, raw, run))
                         results = outcomes[task_id]
-                        if generator == 'grok' and task_id not in errors:
-                            if results['grok'] is not None:
-                                status, receipt = results['grok']
-                                entry['grok_supplement'] = dict(status=status, **receipt)
-                            if entry['grok_supplement']['status'] in ('failed', 'skipped_quota_exhausted'):
-                                supplement_failures.append(dict(task_id=task_id, **entry['grok_supplement']))
+                        chain = consumers[task_id]
+                        binding = bindings.get(task_id)
                         try:
                             if task_id in errors:
                                 continue
-                            if task_id not in sealed and all(g in results for g in request['generators']):
-                                # Publish the two-seat seal immediately. Keep the durable queue
-                                # entry running until the supplement ends so restart can resume it.
-                                seal_entry(entry, state_root, request, results, event_log, run_id)
+                            if generator == 'codex' and chain and not cancelled.is_set():
+                                continuations.append((entry, chain[0], request, raw, run))
+                            if (binding and generator == 'grok'
+                                    and results['grok'][1].get('failure_kind') == research_grok_draft.QUOTA_EXHAUSTED):
+                                # Save the substitution before queuing DSH. A restart
+                                # resumes that seat, even if today's quota is fresh.
+                                status, receipt = results['grok']
+                                source = grok_quota.source
+                                if status == 'failed':
+                                    source = grok_quota.evidence((methods/receipt['manifest']).parent, methods)
+                                proof = dict(task_id=task_id, execution_plan_sha256=binding['execution_plan_sha256'],
+                                             source=source)
+                                seals = research_grok_review.seals
+                                research_grok_review.record(seals.fallback_path(run, task_id), proof)
+                                bindings[task_id] = seals.ordered_binding(run, request, raw, task_id, methods)
+                                entry['grok_fallback'] = dict(status=status, **receipt)
+                                consumers[task_id], thirds[task_id] = ('dsh',), None
+                                continuations.append((entry, 'dsh', request, raw, run))
+                                continue
+                            if generator == third:
+                                key = third + '_supplement'
+                                if results[third] is not None:
+                                    status, receipt = results[third]
+                                    entry[key] = dict(status=status, **receipt)
+                                if entry[key]['status'] in ('failed', 'skipped_quota_exhausted'):
+                                    supplement_failures.append(dict(task_id=task_id, **entry[key]))
+                            base = ('codex', chain[0]) if chain else request['generators']
+                            if task_id not in sealed and all(g in results for g in base):
+                                # Publish the pair before any conditional review.
+                                seal_entry(entry, state_root, request, results, event_log, run_id, binding)
                                 sealed[task_id] = entry['status']
-                                if 'grok' in consumers[task_id]:
-                                    route_path = research_grok_review.route_file(run, task_id)
+                                if third:
+                                    key = third + '_supplement'
+                                    route_path = research_grok_review.route_file(run, task_id, third)
                                     try:
                                         route = research_grok_review.live_route(
                                             Path(entry['sealed']), run, request, task_id, methods)
                                         research_grok_review.record(route_path, route)
-                                        entry['grok_route'] = str(route_path)
+                                        entry[third + '_route'] = str(route_path)
                                         if route['status'] == 'triggered':
-                                            supplements.append((entry, 'grok', request, raw, run))
+                                            supplements.append((entry, third, request, raw, run))
                                         else:
-                                            entry['grok_supplement'] = dict(status=route['status'])
-                                            results['grok'] = None
+                                            entry[key] = dict(status=route['status'])
+                                            results[third] = None
                                     except (OSError, ValueError) as exc:
-                                        entry['grok_supplement'] = dict(status='failed', reason=str(exc))
-                                        supplement_failures.append(dict(task_id=task_id, **entry['grok_supplement']))
-                                        results['grok'] = None
+                                        entry[key] = dict(status='failed', reason=str(exc))
+                                        supplement_failures.append(dict(task_id=task_id, **entry[key]))
+                                        results[third] = None
                                 entry['status'] = 'running'
-                            if task_id in sealed and ('grok' not in consumers[task_id] or 'grok' in results):
+                            if task_id in sealed and (not third or third in results):
                                 entry['status'] = sealed[task_id]
                                 persist_entry(entry)
                         except (ValueError, OSError, RuntimeError) as exc:

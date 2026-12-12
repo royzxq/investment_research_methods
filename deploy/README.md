@@ -2,7 +2,7 @@
 
 执行目录的 `runner/` 保存运行器独立验收与遥测，代理自检写 `agent/` 或原 scratch；冻结输入不改。原生完成但因验收文件冲突未发布的 Codex 产物，可在明确授权后用 `scripts/research_recovery.py restore-publication --seal <原封口> --exchange <原exchange> --authorization <授权原文>` 重新验收并追加恢复封口；不启动研究、不覆盖原失败历史，消费者保留原 DSH 记录，只补 Codex。见 [文件边界与发布恢复 ADR](../docs/adr/ADR-20261026-research-publication-restore.md)。
 
-本仓负责研究执行，`ai_investment` 负责信号/量价包及价格写回。新请求默认双端为 Codex 和 DSH，遵循现有 stock-research 技能。真实 generator 分别为 codex、dsh；固定业务席位分别是 gemini、claude。历史 Claude 批次保留 generator=claude 并继续用 CC，和 DSH 不能在同一批次重复占票。请求/结果/封口 v2 与 v1 并读，详见 [迁移 ADR](../docs/adr/ADR-20261023-dsh-research-seat-migration.md)。实际模型只从运行日志观察，无可核验值则为 null。
+本仓负责研究执行，`ai_investment` 负责信号/量价包及价格写回。上游保留原 codex/dsh 双席请求，本仓在准备批次时冻结实际研究顺序。Codex 占 gemini 业务席位，第二份研究的真实生成端 Grok 或 DSH 占 claude 业务席位。第三份只参与逐项定价，保留真实 generator。历史 Claude 批次保留 generator=claude 并继续用 CC，和 DSH 不能在同一批次重复占票。请求/结果/封口 v2 与 v1 并读，详见 [迁移 ADR](../docs/adr/ADR-20261023-dsh-research-seat-migration.md)。实际模型只从运行日志观察，无可核验值则为 null。
 
 在本仓运行（Python 3.10+，只用标准库；示例复用相邻仓虚拟环境）：
 
@@ -11,7 +11,7 @@
 ../ai_investment/myenv/bin/python scripts/research_scheduler.py run
 ```
 
-plan 不写台账、不启动研究。run 会真实使用 CLI 账户；默认每端超时3600秒，新准备的 Codex + DSH 批次在同股 Codex 验收后派发 DSH，双端封口命中分歧时派发计划内 Grok 补充研究，不同股票仍可并发，各生成端合计默认及上限均为4个根研究CLI进程。旧冻结批次保持原并行合同。CLI内部工具/子代理不计为额外研究任务；`--max-concurrency 1|2|3|4` 可降低并发。主线程预先准备不可变输入、维护队列与预算，请求中的基础席位结束后逐股封口，失败端单独披露；取消时清理全部在途进程组，等待端不领取启动claim。详见 ai_investment 的 `docs/adr/ADR-20261009-research-provider-concurrency.md`。自动调度每个生成端失败后最多重试一次（总共两次），顺序占用原并发槽，成功端不重跑；超时、非零退出及模型交付失败可重试，取消/启动前校验失败/正式发布异常不重试，正常 frozen/rejected 不重试。首轮原目录与第二次 `execution/<task>/<generator>/retry-1/`、对应暂存目录分开，完整量价包和身份不变；统一日志记录 attempt、原因和实际模型。历史无重试标志及已封口批次不追溯补跑，重试不新增名额或推迟首启动冷却；手工批次 runner 仍单次。详见 ai_investment 的 `docs/adr/ADR-20261009-research-provider-retry.md`。launchd每15分钟仅唤醒时钟门控，定时入口以Asia/Shanghai判断时间，每日05:00前直接返回且不扫描、不写台账，05:00及以后首次唤醒只检查一次（`run --scheduled`），即使没有输入也保存daily-check.json，当天不再自动检查；重启服务不启动研究。每天最多5只上市证券，两端合用1个名额；超过5只按超30天、独立AI建仓/清仓、监控/财报/其它、纯止损四档排序，未入选顺延。实际启动后失败仍占名额，纯预检未启动可释放，A/H分别计数。同一上市证券所有自动触发来源至少间隔7×24小时，从同轮首次实际启动算起；新事件、新批次和服务重启均不能绕过。先剔除冷却中的证券，再排序取最多5只，pending保留等待次日当日新包，晨检先释放前日未启动预留再合并新包，使当日唯一检查即可领取有效新输入。不含新触发契约的旧批次不自动领取；手动 research_runner 不能作为绕过额度的自动入口。
+plan 不写台账、不启动研究。run 会真实使用 CLI 账户；默认每端超时3600秒，新准备的双端批次在同股 Codex 验收后派发第二端，双端封口命中分歧才派发计划内第三端，不同股票仍可并发，各生成端合计默认及上限均为4个根研究CLI进程。旧冻结批次保持原并行合同。CLI内部工具/子代理不计为额外研究任务；`--max-concurrency 1|2|3|4` 可降低并发。主线程预先准备不可变输入、维护队列与预算，实际基础席位结束后逐股封口，失败端单独披露；取消时清理全部在途进程组，等待端不领取启动claim。详见 ai_investment 的 `docs/adr/ADR-20261009-research-provider-concurrency.md`。自动调度每个生成端失败后最多重试一次（总共两次），顺序占用原并发槽，成功端不重跑；超时、非零退出及模型交付失败可重试，取消/启动前校验失败/正式发布异常不重试，正常 frozen/rejected 不重试。首轮原目录与第二次 `execution/<task>/<generator>/retry-1/`、对应暂存目录分开，完整量价包和身份不变；统一日志记录 attempt、原因和实际模型。历史无重试标志及已封口批次不追溯补跑，重试不新增名额或推迟首启动冷却；手工批次 runner 仍单次。详见 ai_investment 的 `docs/adr/ADR-20261009-research-provider-retry.md`。launchd每15分钟仅唤醒时钟门控，定时入口以Asia/Shanghai判断时间，每日05:00前直接返回且不扫描、不写台账，05:00及以后首次唤醒只检查一次（`run --scheduled`），即使没有输入也保存daily-check.json，当天不再自动检查；重启服务不启动研究。每天最多5只上市证券，两端合用1个名额；超过5只按超30天、独立AI建仓/清仓、监控/财报/其它、纯止损四档排序，未入选顺延。实际启动后失败仍占名额，纯预检未启动可释放，A/H分别计数。同一上市证券所有自动触发来源至少间隔7×24小时，从同轮首次实际启动算起；新事件、新批次和服务重启均不能绕过。先剔除冷却中的证券，再排序取最多5只，pending保留等待次日当日新包，晨检先释放前日未启动预留再合并新包，使当日唯一检查即可领取有效新输入。不含新触发契约的旧批次不自动领取；手动 research_runner 不能作为绕过额度的自动入口。
 
 台账在 `output/research_queue/state.json`；新增 `last_started` 记录上市证券最近一轮首次启动，兼容原v1台账，不重置已有额度。历史从原runner的已校验请求/claim/process（进程记录缺失时使用entry）迁移，新runner在Popen返回后保存相同的started_at/launched_at，两端同轮取最早可信启动时刻。旧process只有预检started_at时，改以completed_at保守计算，原历史缓存同步向后校正；旧在途或缺进程证据的claim以当前检查时间保持冷却，直到证据补齐。PID证明实际启动，明确pid为空且失败不计冷却；旧一批可延长等待，不能提前准入。plan只在内存迁移，输出 `cooldown_skipped` 与 `next_eligible_at`，run原子保存并写统一日志。`sealed/` 是 ai 消费依据，`refresh-needed.json` 提供延期财报重抓线索。已开始的同批次、同请求任务恢复及双端补完不算新轮、不推进首次启动时刻，恢复时先查原 entry/process/claim；不能确认原进程终止时不重复启动。已有claim但process/PID缺失或仍是starting/pid为空时，会在每日检查与新准入前停止，要求核对尝试目录及实际进程；明确failed/pid为空的预检记录可恢复。一次性队列写盘错误也停止新派发，启动检查间隙取消不把未启动端记成最终失败。坏账或初始化后台账消失拒绝运行，不能删除台账重置额度。需要备份整个 queue、相应 `output/runs/investment` 和正式 `research/investment/companies` 文件。
 
@@ -49,36 +49,61 @@ AI 每天07:30/22:00消费已封口结果；用户2026-10-08已明确授权真�
 
 七天间隔裁决及迁移边界见 [ADR-20261008-research-weekly-cooldown](../docs/adr/ADR-20261008-research-weekly-cooldown.md)。
 
+## 单批 Sol 公告事实试点
+
+在工作根运行 `python3 scripts/research_sol_pilot.py arm YYYY-MM-DD`，让每日调度从北京时间该日起将一次试点绑定到首个合格批次。最多两家公司由 Sol 批量提取公告事实，Astra 继续研究及定价。试点状态保存在 `output/research_queue/sol-facts-pilot-v1.json`。运行 `python3 scripts/research_sol_pilot_metrics.py --save` 可刷新 `output/audits/investment/sol-facts-pilot-v1/metrics.json`。
+
+- **返查次数**按打开原件的次数计。同次打开一份公告核对多个字段或页码计一次，再次打开另计。额外网页或 PDF 返查用本次 CLI 的工具事件和来源登记。缺少登记或已知原件打开记录的用途有歧义时，合计为 `null`，保留可核实的分项。自定义脚本或无法直接识别的资料读取需在批后对照工具记录复核。
+- **未缓存输入**逐次取 CLI 的 `input_tokens - cached_input_tokens`。每家公司汇总一次 Sol 抽取、Astra 各次主研究及各次 T1 复核。已计量的终态失败也记入支出。缺用量时保留已知小计，精确总数为 `null`。同批变化率仅在两组均有完整交付和用量时计算。同公司历史对照使用相同策略及主模型配置，两边均扣除 T1。
+- **关键反证**按本批独立核验的原件与最终报告逐项比对，记录引句、位置、影响、Sol 抽取范围及 Astra 最终是否补回。尚未审阅的公司保留未知。
+
 ## 自动生成 Grok Build 补充报告
 
-生产配置的 `active.grok` 为 Codex＋DSH 批次预留补充研究能力。调度器先发布正式双端封口，再按 `base-divergence/v3` 比较两份已验收价格地图中的 P1、T1。沪深和港股采用同一规则，两项独立判定，任一项命中即派发一次 Grok。
+### 切换个股研究顺序
+
+编辑 [生产配置](../config/research_runtime.production.json) 顶层的 `research_order` 即可切换。本机定时入口每次调度读取一次配置，无需重启。手工调度要显式传入同一份 `--runtime-config`。已准备的批次始终按原执行计划恢复，同批未开始的股票也沿用原顺序。切换不重置每天 5 只的名额、7 天冷却或当日检查标记。
+
+| research_order | Codex 通过验收后 | 分歧复核 | Grok 明确报告额度耗尽 |
+|---|---|---|---|
+| `grok_first`（生产） | Grok | DSH | DSH 接替第二席，停止派发第三份 |
+| `dsh_first`（回退） | DSH | Grok | 保留基础结果，跳过该次调度中尚未启动的 Grok |
+
+省略该字段沿用旧配置行为。未知值拒绝准备新批次。`grok_first` 需要三个已启用的模型和支持 `base-divergence/v3`、`reviewed-quotes/v2` 的 Grok 配置。两套顺序都先发布双端结果，再比较两份已验收价格地图。沪深和港股采用同一规则，P1、T1 任一项命中即派发一次第三端。
 
 - 两端都有可比数值时，比较同一指标的高价与低价。以较低报价为分母，P1 价差严格超过 15% 或 T1 价差严格超过 20% 即触发。价差恰好等于对应阈值时跳过该项。P1 使用基准价，T1 使用明确数值或报告明确引用的 V50 档位对应值。
 - 一端给出该项报价，另一端在已验收的交付中明确无报价或 T1 不适用，即触发。两端都明确无报价，该项一致。仅给区间的 P1 算有报价，缺少基准价时记录数值比较缺口。历史 T1 文字无法唯一解析时也记录缺口。
 - 收盘是否触线，以及首笔、追加、持有状态和研报定性结论均留在原研究流程。仅有比较缺口时跳过。缺少整端有效交付时记录 `incomplete_pair`，当前轮次在取得有效恢复封口后可于下次调度重新判定。
 
-历史计划按冻结的路由版本恢复和校验。v2 沿用 P1、T1 各 10% 的阈值，v1 沿用原判据。各生成端共用原并发上限，基础任务优先。Grok 失败单独计入 `supplement_failures`。 Grok 明确报告账户额度或余额耗尽时，回执标记 `grok_quota_exhausted`，本轮停止重试。同一次调度里仍在排队的 Grok 补充记录为 `skipped_quota_exhausted`，已经启动的进程按各自回执收尾。下一次调度可为新任务正常尝试；单纯的 HTTP 429 或每分钟限流沿用普通失败重试。
+历史计划按冻结的路由版本恢复和校验。v2 沿用 P1、T1 各 10% 的阈值，v1 沿用原判据。各生成端共用原并发上限，基础任务优先。第三端失败单独计入 `supplement_failures`，保留双端结果。Grok 明确报告账户额度或余额耗尽时，回执标记 `grok_quota_exhausted`，本轮停止重试。该次调度中待启动的 Grok 记录为 `skipped_quota_exhausted`，已启动的进程按各自回执收尾。Grok 为第二端时，遇到这两种情况会先记录每股 `quota-fallback.json`，绑定原额度错误与执行计划，再派发 DSH。恢复时沿用已经确认的替补。下次调度的新任务重新尝试 Grok。普通 HTTP 429、超时及交付验收失败沿用原重试规则。重试后仍失败按基础端缺席处理，仅有一份有效研究时披露单家结果。
 
-单股执行目录保存 `grok-review-route.json`，其中有输入指纹、双端报价、P1 和 T1 价差百分比、触发原因及比较缺口。Grok 收到中性的核查问题，以及专属工作目录里的同股行情、已验收事实及原件、冻结方法和本端历史材料。补充验收后，`grok-review-comparison.json` 并列三份判断、价格差额及 Grok 的证据说明。新计划冻结 `reviewed-quotes/v2`。派发条件保持原门槛，三份报告定稿后两项独立汇总。三份有效点价取中位数；缺基准的区间不取中点。存在拒报且有其他点报价时，调度沿用本批冻结的 Codex 模型和推理强度，以只读模式对三份已验收报告复核，记录原文摘录、保留的席位及理由。两份证据成立取均值，一份成立标单家，全部存疑则暂缓。裁决失败只重试未通过的字段一次，仍失败则记录技术原因并暂缓该项。消费封口只回验既有裁决。完整两价和研究控制仍由原 CSV 发布入口校验；一项暂缓时逐项结果留在封口，收紧报价可用性控制。旧 `triggered-quotes/v1` 仅重算其触发项。
+单股执行目录按第三端保存 `dsh-review-route.json` 或 `grok-review-route.json`，其中有输入指纹、双端报价、价差百分比、触发原因及比较缺口。第三端收到中性的核查问题，独立使用同股行情、已验收事实包、冻结方法和本端历史材料。补充验收后，`<第三端>-review-comparison.json` 并列三份判断、价格差额及补证说明。新计划冻结 `reviewed-quotes/v2`。派发条件保持原门槛，三份报告定稿后两项独立汇总。三份有效点价取中位数；缺基准的区间不取中点。存在拒报且有其他点报价时，调度沿用本批冻结的 Codex 模型和推理强度，以只读模式对三份已验收报告复核，记录原文摘录、保留的席位及理由。两份证据成立取均值，一份成立标单家，全部存疑则暂缓。裁决失败只重试未通过的字段一次，仍失败则记录技术原因并暂缓该项。消费封口只回验既有裁决。完整两价和研究控制仍由原 CSV 发布入口校验；一项暂缓时逐项结果留在封口，收紧报价可用性控制。旧 `triggered-quotes/v1` 仅重算其触发项。
 
 离线重放执行 `python3 scripts/research_grok_review.py replay`。可用 `--output <文件>` 保存逐股明细。该入口只读封口及其绑定的制品，输出正式和候选样本各自的分母、首次封口与恢复后的结果。
+
+生产计划的三个研究端各自冻结 `t1_reviewer`。交付数字 T1 时单独调用只读 Codex，使用本份报告可见正文、价格条件、币种和金额核验持有回报复评用途。每席结果清单绑定原始 T1、判定、理由及原文摘录，恢复和写回重用已记录判定。基础发布与第三端定价只聚合通过的数字，该席 P1 独立。无报价免复核，其他用途、含混或技术失败均排除该席 T1。旧批次按冻结的模型配置重放。
+
+Codex 原生失败诊断明确报告账户额度耗尽时，任务保留失败和供应商提供的恢复时间提示，跳过当前尝试的立即重试。普通限频及暂时执行错误继续走原重试规则。
 
 运行器从 PATH 查找 `grok`，调度 CLI 也接受 `--grok-cli /绝对路径/grok`。Grok Build 使用本机 CLI 的模型和推理设置，实际模型取自事件流；生产配置 `grok-build-reviewed-pricing-v2` 以 `--single` 在工作区沙箱内启动，每股使用独立会话 ID。Grok 只提交研究草稿及其 SHA-256。本地装配器生成九节报告、价格地图和审计表，复核冻结行情、证据哈希与实际 CLI 会话后进入原有发布验收。Grok 可在单股工作目录对草稿运行 `python3 research_control_links.py agent/grok-draft.json`，逐项核对限制的适用范围，以及监测项与同名审计约束的状态、范围和解除证据。提交后本地装配器独立复核，按字段位置和 ID 一次返回这两类问题的完整清单。首次交付错误时，队列至多再试一次，用 `--resume` 接续已初始化的原会话，读取前稿并接收具体错误。原会话尚未初始化时按首次输入启动。每次尝试单独留档。旧配置仍接收既有 CLI 结构化回执。查看正式报告及同日修订的归档规则见[研究输出契约](../research/README.md#grok-build-自动补充报告)。
 
 ## Codex 先行、DSH 增量研究（2026-10-29）
 
-新准备的 Codex + DSH 请求在方法快照写入 `evidence_workflow=codex-then-dsh-evidence/v1`。Codex 继续交付完整报告，另外在执行目录 `agent/shared-evidence/bundle.json` 提交公开事实、原始来源及精确摘录；运行器校验身份、估值截止日、路径、哈希和引句后复制至 `runner/shared-evidence/`。完成验收、发布且原进程组已结束后，才派发该股 DSH。就绪 DSH 优先衔接；多个并发槽下保持至少一路待启动 Codex 的推进机会，避免后续股票被持续推迟。并发设为1时逐股完成 Codex → DSH。DSH 使用冻结事实及来源独立补证、反向搜索、判断和估值，第0节显式记录事实包哈希及复用/新增/纠错。研究模式仍要求完整九节报告与现有验收。
+新准备的两价 v11 批次在快照登记 `authoring_aids=stock-research-authoring/v1`。每次实际启动 Codex 或 DSH 时，运行器在该股、该端、该尝试的 `runner/authoring/` 生成三份待填 JSON 和四种估值模型骨架。`format.md` 给出本次暂存路径与 build、render、check 命令。估值方法、输入单位和汇率按本次论证填写。`reading.md` 定位本端上期报告全文及冻结框架条文。复评通读原研究正文，核对审计、验收、展示表和财报预测中的独有证据，接续全部历史控制及解除理由。正式验收绑定完整冻结原件。
+
+新批次的 `single_copy_inputs=true` 使基础研究提示词只在 `data_pack_meta.research_route` 展示完整路由。多个触发来源共享相同持仓控制时，`holding_controls_from` 将各来源映射到保留完整控制的来源，原始请求保留全部字段。Grok 首轮补充研究在原有输入上限内直接获得事实、缺口、覆盖范围和来源清单，同时按冻结事实包回查关键来源原件。重试和恢复沿用原批次的输入格式。
+
+`grok_first` 在方法快照写入 `codex-then-grok-evidence/v1`，`dsh_first` 保留 `codex-then-dsh-evidence/v1`。Codex 继续交付完整报告，另外在执行目录 `agent/shared-evidence/bundle.json` 提交公开事实、原始来源及精确摘录；运行器校验身份、估值截止日、路径、哈希和引句后复制至 `runner/shared-evidence/`。完成验收、发布且原进程组已结束后，才派发该股第二端。就绪的第二端优先衔接；多个并发槽下保持至少一路待启动 Codex 的推进机会，避免后续股票被持续推迟。并发设为1时逐股完成 Codex 和第二份研究。后续研究使用冻结事实及来源独立补证、反向搜索、判断和估值，第0节显式记录事实包哈希及复用/新增/纠错。研究模式仍要求完整九节报告与现有验收。
 
 共享包不承载 Codex 的完整报告、P1/T1、预测假设、折扣或规则适用结论。两端原始输出和生成端归属继续分别保存；共享证据的两份判断不能解释为两套独立取证。事实包检验不证明事实或摘录语义真实，现有工作区也没有阻断 DSH 读取其他报告的操作系统级隔离；内容边界通过明确提示和结构化交接执行。
 
-Codex 失败或事实包缺失时，DSH 记录依赖失败且不启动，不自动退回全量研究。自动重试保持每端最多两次；DSH 重试绑定同一事实包。显式恢复失败 DSH 时继续绑定父轮 Codex 的已验收证据；历史无此标记的批次仍按原合同处理。恢复、预算、冷却、共识和写回接口不变。详见[顺序研究 ADR](../docs/adr/ADR-20261029-sequential-stock-evidence.md)。
+Codex 失败或事实包缺失时，后续端记录依赖失败且不启动，不自动退回全量研究。自动重试保持每端最多两次；DSH 重试绑定同一事实包。显式恢复失败 DSH 时继续绑定父轮 Codex 的已验收证据；历史无此标记的批次仍按原合同处理。恢复、预算、冷却、共识和写回接口不变。详见[顺序研究 ADR](../docs/adr/ADR-20261029-sequential-stock-evidence.md)。
 
 2026-10-29 本机实际安装排期核对为每日05:00一次（不是安装器模板的每15分钟唤醒），下游仍于07:30/22:00消费封口。顺序研究不能保证赶上07:30；未封口结果不会提前消费。每日已检查标记阻止同日再次自动运行，整个服务中断需要显式恢复。本次未改动排期。
 
 ## DSH 生产接入（2026-10-23）
 
-显式生产配置为 `config/research_runtime.production.json`：Codex 使用 GPT-6.2 Astra、Extra High（`gpt-6.2-astra` / `xhigh`），DSH 主/子使用 DeepSeek Flash、high；保留 CC 绑定供旧请求准备/恢复。业务席位由请求选择，Grok 补充端另由本地执行计划选择。仅改变 active 不会把旧 CC 请求改为 DSH，回退同样只影响新请求。手工 runner 的默认无配置行为保留 legacy；DSH 必须带含 DSH 的显式配置。
+显式生产配置为 `config/research_runtime.production.json`：Codex 使用 GPT-6.2 Astra、Extra High（`gpt-6.2-astra` / `xhigh`），DSH 主/子使用 DeepSeek Flash、high；保留 CC 绑定供旧请求准备/恢复。双端请求的执行顺序见上方切换说明。仅改变 active 不会把旧 CC 请求改为 DSH，回退同样只影响新请求。手工 runner 的默认无配置行为保留 legacy；DSH 必须带含 DSH 的显式配置。
 
 DSH 使用官方 headless、每次独立 HOME/状态目录、workspace-write + approval never，后台不弹确认。此策略不宣称与 CC auto-review 等价。完成必须有有序 completed 终态、正式严格 JSON 回执与共享验收，退出码0不能代替交付。DeepSeek 凭据仅内存转交；Jev 使用已存在的受限 key 文件，可信工具桥仅转交 TUSHARE_TOKEN，不恢复其它应用秘密。不得将密钥写入 profile、patch、日志。
 
-切换时空闲重载方法服务与 AI 调度器，不 kickstart 研究，不改队列、daily-check、额度或冷却；旧 frozen plan 原样保留。此次保留本机已安装的每日05:00 calendar，安装器新渲染的每15分钟唤醒仍由同一个每日门控限制。具体部署和运行验证以当日 maintenance 报告为准。
+当时部署 DSH 代码时空闲重载方法服务与 AI 调度器，不 kickstart 研究，不改队列、daily-check、额度或冷却；旧 frozen plan 原样保留。此次保留本机已安装的每日05:00 calendar，安装器新渲染的每15分钟唤醒仍由同一个每日门控限制。具体部署和运行验证以当日 maintenance 报告为准。

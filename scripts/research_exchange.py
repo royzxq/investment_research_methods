@@ -31,6 +31,8 @@ RESULT_SCHEMA = "stock-research-result/v1"
 REQUEST_SCHEMA_V2 = "stock-research-request/v2"
 RESULT_SCHEMA_V2 = "stock-research-result/v2"
 SUPPLEMENT_RESULT_SCHEMA = "stock-research-supplement/v1"
+GROK_WORKFLOW = "codex-then-grok-evidence/v1"
+ORDERED_SEAL = "research-sealed/v3"
 REQUEST_SCHEMAS = frozenset((REQUEST_SCHEMA, REQUEST_SCHEMA_V2))
 LEGACY_GENERATORS = frozenset(("codex", "claude"))
 GENERATORS = frozenset((*LEGACY_GENERATORS, "dsh"))
@@ -46,9 +48,9 @@ ENTRY_KEYS = {"task_id", "generator", "status", "reason", "started_at", "complet
 
 def business_seat(generator):
     """Fixed existing business seat; never a model-supplied voting identity."""
-    require(isinstance(generator, str) and generator in GENERATORS,
+    require(isinstance(generator, str) and generator in GENERATORS | {"grok"},
             "unsupported research generator")
-    return {"codex": "gemini", "claude": "claude", "dsh": "claude"}[generator]
+    return {"codex": "gemini", "claude": "claude", "dsh": "claude", "grok": "claude"}[generator]
 
 
 def validate_generators(generators, schema_version=REQUEST_SCHEMA):
@@ -72,8 +74,21 @@ def result_schema(request):
     return RESULT_SCHEMA if version == REQUEST_SCHEMA else RESULT_SCHEMA_V2
 
 
-def seal_schema(request):
-    return "research-sealed/v1" if result_schema(request) == RESULT_SCHEMA else "research-sealed/v2"
+def seal_schema(request, methods=None):
+    """On read, disallow downgrading a frozen Grok-first batch to a v2 seal."""
+    if result_schema(request) == RESULT_SCHEMA:
+        return "research-sealed/v1"
+    if methods is not None and set(request['generators']) == {'codex', 'dsh'}:
+        folder = Path(methods)/'output/runs/investment'/request['valuation_date']/request['batch_id']/'framework-snapshot'
+        manifest = folder/'manifest.json'
+        if manifest.exists():
+            snapshot = _strict_json(manifest.read_bytes(), 'framework snapshot')
+            require(isinstance(snapshot, dict), 'invalid framework snapshot')
+            if snapshot.get('evidence_workflow') == GROK_WORKFLOW:
+                return ORDERED_SEAL
+        else:
+            require(not (folder/'execution-plan.json').exists(), 'missing framework snapshot for frozen plan')
+    return "research-sealed/v2"
 
 
 def _strict_json(raw, label):
@@ -254,7 +269,17 @@ def _validate_pair(entry, task, request, artifact_root):
     require(meta["report_path"] == entry["report"]["path"], "price_map.meta.report_path: inconsistent with paired report")
     require(_contained_path(artifact_root, meta["report_path"], "price_map.meta.report_path") == report_path,
             "price_map.meta.report_path: inconsistent report target")
-    _report_sections(report_raw)
+    sections = _report_sections(report_raw)
+    if 't1_review' in entry:
+        if __package__:
+            from .research_quote_review import validate_t1_purpose
+            from .stock_price_map import validate_t1_delivery
+        else:
+            from research_quote_review import validate_t1_purpose
+            from stock_price_map import validate_t1_delivery
+        value = validate_t1_delivery(document)
+        validate_t1_purpose(entry['t1_review'], float(value) if value is not None else None,
+                            '\n'.join(sections.values()))
 
 
 def load_results(result_path, request_path, artifact_root, *, grok_supplement=False):
@@ -284,7 +309,7 @@ def load_results(result_path, request_path, artifact_root, *, grok_supplement=Fa
     seen = set()
     for i, entry in enumerate(result["results"]):
         label = f"results.results[{i}]"
-        fields(entry, ENTRY_KEYS, label)
+        fields(entry, ENTRY_KEYS, label, optional={'t1_review'} if isinstance(entry, dict) and entry.get('status') == 'completed' else set())
         string(entry["task_id"], f"{label}.task_id")
         require(entry["task_id"] in tasks, f"{label}.task_id: not in request")
         require(isinstance(entry["generator"], str) and entry["generator"] in generators,

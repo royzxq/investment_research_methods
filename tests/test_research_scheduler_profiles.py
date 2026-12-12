@@ -90,6 +90,28 @@ class SchedulerProfileTests(unittest.TestCase):
         self.assertFalse(list(self.run_root.glob('execution/*/*/launched.json')))
         self.assertEqual(self.captured(), [])
 
+    def test_scheduled_sol_failure_preserves_the_normal_astra_delivery(self):
+        from scripts import research_sol_pilot as pilot
+        config = self.custom_config()
+        codex = next(p for p in config['profiles'] if p['producer'] == 'codex')
+        codex['models']['main'] = dict(model=pilot.ASTRA, effort='xhigh')
+        codex['tools'] = {'stock_disclosures': 'stock-analysis-v1'}
+        scheduler.atomic_json(self.methods/pilot.STATE, dict(schema=pilot.SCHEMA, status='armed', start_on=self.day))
+        self.now = max(self.now, self.now.replace(hour=5, minute=0, second=0, microsecond=0))
+        index = dict(status='indexed', start_date=self.day, end_date=self.day, filings=[])
+        with patch.object(runner.stock_disclosure_evidence, 'filings', return_value=index), \
+                patch.object(pilot, 'instructions', side_effect=ValueError('offline extraction failed')) as extract:
+            result = self.run_tick(runtime_config=config, once_daily=True)
+        self.assertEqual(result['failures'], [])
+        extract.assert_called_once()
+        folder = self.run_root/'execution/SH-600066/codex'
+        record = json.loads((folder/'process.json').read_bytes())
+        self.assertEqual(record['status'], 'completed')
+        self.assertEqual(record['execution_profile']['models']['main']['model'], pilot.ASTRA)
+        self.assertEqual(record['sol_facts_pilot'], 'sol_astra')
+        self.assertEqual(record['sol_pilot_error'], 'offline extraction failed')
+        self.assertEqual(pilot.read(self.methods/pilot.STATE)['batch_id'], self.run_root.name)
+
     def test_tick_freezes_explicit_profiles_and_preserves_seal_production_identity(self):
         config = self.custom_config()
         self.config_path.write_bytes(runtime.canonical_bytes(config))

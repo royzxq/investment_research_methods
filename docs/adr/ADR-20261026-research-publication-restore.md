@@ -11,3 +11,7 @@
 恢复授权使用 `research-publication-restore/v1` intent，绑定原封口和执行证据；私有恢复封口沿用原 request，仅替换原失败 Codex 的 manifest 描述符。面向消费者复用 `research-sealed-recovery/v1`，`recovered_generators=["codex"]`，保留原封口全部字段及原失败来源。与原 DSH 重跑恢复的 intent 严格区分。消费者复用原 DSH 的报价 record/backup/source/available_at，仅补登记 Codex；CSV 行发生外部修改时继续 held。两价条件合并、共识、Coze 配对和外发权限保持原契约。
 
 恢复重复执行应幂等；输入/原文篡改、活进程、非零退出、方法待复核、占用目标、原成功模型变更都必须拒绝。原失败历史不由恢复成功抹除。
+
+## 2026-12-12 顺序批次
+
+用户确认扩展到 `research-sealed/v3`。原 Codex 产物因验收文件冲突未发布时，依赖其证据的第二席无法启动。恢复前核对冻结计划、额度替补、原始终态、共享证据及上述发布条件。恢复封口保留原计划指纹、替补证明和第二席失败记录，私有结果只替换 Codex 清单。消费者按单模型规则登记一次，通过公开恢复封口读取。原有并行批次仍要求已成功的 DSH。恢复不启动第二席，不增加付费重跑权限。

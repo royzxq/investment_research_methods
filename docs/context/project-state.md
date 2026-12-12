@@ -1,5 +1,7 @@
 # 项目状态与迁移边界
 
+2026-12-12 自动个股调研新批次采用 `grok_first`，先 Codex 再 Grok，分歧时 DSH 复核。确认 Grok 额度耗尽时 DSH 替补，同股只计一次。将 [生产配置](../../config/research_runtime.production.json) 的 `research_order` 设为 `dsh_first` 可恢复原顺序。冻结批次、分歧阈值、汇总方法和冷却不变。见[切换说明](../../deploy/README.md#切换个股研究顺序)。
+
 2026-12-08 股票自动研究先发布 Codex＋DSH 基础共识。新冻结计划在第三份研究通过验收后逐项汇总 P1、T1。三价取中位数；拒报时核验三份报告中的依据，保留两价取均值，仅一价有据标单家，共同基础存疑则暂缓。新批次双端封口后，P1 价差严格超过 15%、T1 价差严格超过 20%，或同一指标仅一端报价且另一端明确不给价，任一项命中才调用 Grok，Coze 调用已退役。见[调度规则](../../deploy/README.md#自动生成-grok-build-补充报告)及[历史封口阈值回放](../../research/investment/maintenance/2026-12-06/investment-2026-12-06-grok-price-threshold-grid.md)。
 
 2026-11-22 本地 dev 已采纳按主策略与实际业务补充的个股数据包。普通与红利研究按冻结版本核验经营假设，本地周更接续原报告和披露。见[采纳决定](../../research/investment/weekly/2026-11-22/investment-2026-11-22-change-decision-r5.md)及[当前方法与待复评清单](../../research/investment/weekly/2026-11-22/investment-2026-11-22-handoff-r5.json)。
