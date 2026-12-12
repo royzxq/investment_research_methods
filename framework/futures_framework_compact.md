@@ -174,9 +174,9 @@ future_data取候选行情；futures_strategy算T/V与计划；futures_risk size
 ## 5. 当前状态与迁移
 
 <a id="r-v3-state"></a>
-2026-12-06 周更采用 origin/main `64059ff` 的 v3.0，行情截至 12/04。五品种当日主力均未触发 T。M2701、CF2701 在 12/01、02 各有收盘突破，两日入场窗分别在 12/03、04 结束。RB 自 12/02 映射到 2705，新合约以自身收盘 3043 对前 20 日区间 2954–3064；旧 RB2701 多头观察的下板压力为 2.51 倍，原 12/01 截止已过。五项旧登记均保留原时钟；实仓、成交、手数与收益未知。[市场研究](../research/futures/weekly/2026-12-06/2026-12-06-market-research.md) · [执行审计](../research/futures/weekly/2026-12-06/2026-12-06-execution-audit.md)
+2026-12-13 周更按 origin/main `6311914` 的 v3.0 复核至 12/11。五品种逐日主力 25 项均无 T 突破，CF、SR 分别于 12/10、11 转至 2705。五个原案入场都已到期。RB2701 旧多头原压力 2.51 倍已排除开仓；若另有按原路径持仓，12/09 收盘把参考止损收紧至 3051，12/10 低 3045 已穿线。实仓、退出、手数和收益未知。[市场研究](../research/futures/weekly/2026-12-13/2026-12-13-market-research.md) · [执行审计](../research/futures/weekly/2026-12-13/2026-12-13-execution-audit.md)
 
-郑商所逐合约原表核定 MA/SR/CF2701 最后交易日为 2027/01/14，按本期日历 12/16 尚余 20 个交易日，撤回 MA/SR 旧 01/15 推算依据。三类 V 缺事前经济锚；RB03–05 随换月另评，MA05–09 两腿有结算 53/61 日。M/CF 的 WASDE 国内事件日为 12/11。状态与证据已更新，方法维持 v3.0。研究与交接已进入 main，并交付本地共享存储。[变化判定](../research/futures/weekly/2026-12-06/2026-12-06-change-decision.md) · [刷新](../research/futures/refresh/2026-12-06/2026-12-06-signal-refresh.json) · [锚维护](../research/futures/anchors/2026-12-06/2026-12-06-anchors.json) · [采纳交接](../research/futures/weekly/2026-12-06/2026-12-06-handoff.json)
+上期旧案复核行情日按 12/04，原信号与登记不变。M/CF 供需窗口至 12/14。MA/SR/CF2701 与 M/RB2701 的期限边界分别为 12/16、17，更早退出优先。M01 两日盘中限额未核。五组月差缺事前经济锚，含 01 的三组剩余天数不足。方法不变，日志与交接已发布。[变化判定](../research/futures/weekly/2026-12-13/2026-12-13-change-decision.md) · [刷新](../research/futures/refresh/2026-12-13/2026-12-13-signal-refresh.json) · [锚维护](../research/futures/anchors/2026-12-13/2026-12-13-anchors.json) · [采纳交接](../research/futures/weekly/2026-12-13/2026-12-13-handoff.json)
 
 <a id="r-v3-retirement"></a>
 本次用户授权方法重构：退役A–H、加权分/隔夜门、D8高位禁入、D11/D12重复处罚、固定季节窗、③全局方向冻结、M无模型/RB单边冻结/MA永久方向禁令、旧追涨冷却/原油百分比门；经济事实可作当期反证/风险，旧编号无隐含否决权。旧休眠模型不再是有效备用规则，扩池另修订。
