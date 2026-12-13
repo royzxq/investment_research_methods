@@ -1,0 +1,2056 @@
+{
+  "as_of": "2026-12-12",
+  "generator": "codex",
+  "revision": "6311914",
+  "last_valuation_date": "2026-12-11",
+  "stats": {
+    "full": {
+      "n": 208,
+      "securities": 66,
+      "dates": [
+        "2026-11-18",
+        "2026-12-11"
+      ],
+      "kinds": {
+        "dcf_fcff": 53,
+        "profit_pe": 113,
+        "other": 37,
+        "unavailable": 5
+      },
+      "modes": {
+        "frozen": 124,
+        "observation": 26,
+        "tracking": 29,
+        "buy_candidate": 28,
+        "unavailable": 1
+      },
+      "p1_t1": 201,
+      "inversions": [
+        "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-grok.md"
+      ],
+      "eligible": {
+        "blocked": 168,
+        "eligible": 28,
+        "unknown": 12
+      },
+      "add": {
+        "blocked": 193,
+        "unknown": 11,
+        "eligible": 4
+      },
+      "holding": {
+        "review_required": 150,
+        "normal": 58
+      },
+      "stress": {
+        "n": 53,
+        "securities": 29,
+        "median_drop": 0.123563,
+        "drop_gt10": 39,
+        "drop_gt15": 8,
+        "positive_ev": 50,
+        "median_tv_ev": 0.754347,
+        "tv_gt80": 13,
+        "tv_gt100": 4
+      },
+      "cards": 120,
+      "with_receipt": 119,
+      "forecasts": 334,
+      "benchmark_ties": 12,
+      "periods": {
+        "2026-12-31": 312,
+        "2026-06-30": 1,
+        "2027-12-31": 14,
+        "2027-03-31": 6,
+        "2027-12-09": 1
+      },
+      "reviews": {
+        "scored": 1
+      }
+    },
+    "latest_dcf": {
+      "n": 41,
+      "securities": 29,
+      "median_drop": 0.124002,
+      "drop_gt10": 30,
+      "drop_gt15": 8,
+      "positive_ev": 39,
+      "median_tv_ev": 0.744518,
+      "tv_gt80": 9,
+      "tv_gt100": 2
+    },
+    "recent": {
+      "n": 65,
+      "securities": 25,
+      "dates": [
+        "2026-12-08",
+        "2026-12-11"
+      ],
+      "kinds": {
+        "dcf_fcff": 15,
+        "other": 15,
+        "profit_pe": 32,
+        "unavailable": 3
+      },
+      "modes": {
+        "frozen": 36,
+        "buy_candidate": 11,
+        "tracking": 11,
+        "observation": 6,
+        "unavailable": 1
+      },
+      "p1_t1": 60,
+      "inversions": [
+        "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-grok.md"
+      ],
+      "eligible": {
+        "blocked": 50,
+        "eligible": 11,
+        "unknown": 4
+      },
+      "add": {
+        "blocked": 59,
+        "unknown": 4,
+        "eligible": 2
+      },
+      "holding": {
+        "review_required": 43,
+        "normal": 22
+      },
+      "stress": {
+        "n": 15,
+        "securities": 8,
+        "median_drop": 0.122969,
+        "drop_gt10": 9,
+        "drop_gt15": 3,
+        "positive_ev": 14,
+        "median_tv_ev": 0.706454,
+        "tv_gt80": 4,
+        "tv_gt100": 1
+      },
+      "cards": 65,
+      "with_receipt": 65,
+      "forecasts": 181,
+      "benchmark_ties": 9,
+      "periods": {
+        "2026-12-31": 168,
+        "2027-12-31": 12,
+        "2027-12-09": 1
+      },
+      "reviews": {
+        "scored": 1
+      }
+    },
+    "recent_by_producer": {
+      "codex": {
+        "frozen": 19,
+        "observation": 4,
+        "tracking": 1,
+        "unavailable": 1
+      },
+      "dsh": {
+        "buy_candidate": 6,
+        "frozen": 12,
+        "tracking": 7
+      },
+      "grok": {
+        "frozen": 5,
+        "buy_candidate": 5,
+        "tracking": 3,
+        "observation": 2
+      }
+    },
+    "batches": 14,
+    "tasks": 98,
+    "frozen": {
+      "2026-11-22": 14
+    },
+    "same_method": 14,
+    "maintenance": 0,
+    "rechecks": {
+      "ok": 65
+    },
+    "strategies": {
+      "non_dividend": 44,
+      "dividend": 21
+    },
+    "pairs": {
+      "n": 25,
+      "securities": 25,
+      "diff": {
+        "mode": 12,
+        "entry": 8,
+        "add": 4,
+        "holding": 10
+      },
+      "by_strategy": {
+        "non_dividend": 17,
+        "dividend": 8
+      },
+      "same_model": {
+        "true": 13,
+        "false": 12
+      },
+      "no_overlap": 0,
+      "value_dominant": 16,
+      "v50": {
+        "n": 23,
+        "median": 0.096394,
+        "over15": 9,
+        "over20": 7,
+        "with_close": 23,
+        "split": 7
+      },
+      "p1": {
+        "n": 23,
+        "median": 0.066524,
+        "over15": 7,
+        "over20": 7,
+        "with_close": 23,
+        "split": 1
+      },
+      "t1": {
+        "n": 23,
+        "median": 0.152874,
+        "over15": 12,
+        "over20": 11,
+        "with_close": 23,
+        "split": 6
+      }
+    },
+    "by_strategy": {
+      "non_dividend": {
+        "n": 17,
+        "securities": 17,
+        "diff": {
+          "mode": 8,
+          "entry": 5,
+          "add": 2,
+          "holding": 5
+        },
+        "by_strategy": {
+          "non_dividend": 17
+        },
+        "same_model": {
+          "true": 10,
+          "false": 7
+        },
+        "no_overlap": 0,
+        "value_dominant": 10,
+        "v50": {
+          "n": 15,
+          "median": 0.093333,
+          "over15": 4,
+          "over20": 3,
+          "with_close": 15,
+          "split": 3
+        },
+        "p1": {
+          "n": 15,
+          "median": 0.055085,
+          "over15": 4,
+          "over20": 4,
+          "with_close": 15,
+          "split": 1
+        },
+        "t1": {
+          "n": 15,
+          "median": 0.11499,
+          "over15": 7,
+          "over20": 7,
+          "with_close": 15,
+          "split": 1
+        }
+      },
+      "dividend": {
+        "n": 8,
+        "securities": 8,
+        "diff": {
+          "mode": 4,
+          "entry": 3,
+          "add": 2,
+          "holding": 5
+        },
+        "by_strategy": {
+          "dividend": 8
+        },
+        "same_model": {
+          "true": 3,
+          "false": 5
+        },
+        "no_overlap": 0,
+        "value_dominant": 6,
+        "v50": {
+          "n": 8,
+          "median": 0.289713,
+          "over15": 5,
+          "over20": 4,
+          "with_close": 8,
+          "split": 4
+        },
+        "p1": {
+          "n": 8,
+          "median": 0.108356,
+          "over15": 3,
+          "over20": 3,
+          "with_close": 8,
+          "split": 0
+        },
+        "t1": {
+          "n": 8,
+          "median": 0.193574,
+          "over15": 5,
+          "over20": 4,
+          "with_close": 8,
+          "split": 5
+        }
+      }
+    },
+    "pairs_latest": {
+      "n": 25,
+      "securities": 25,
+      "diff": {
+        "mode": 12,
+        "entry": 8,
+        "add": 4,
+        "holding": 10
+      },
+      "by_strategy": {
+        "non_dividend": 17,
+        "dividend": 8
+      },
+      "same_model": {
+        "true": 13,
+        "false": 12
+      },
+      "no_overlap": 0,
+      "value_dominant": 16,
+      "v50": {
+        "n": 23,
+        "median": 0.096394,
+        "over15": 9,
+        "over20": 7,
+        "with_close": 23,
+        "split": 7
+      },
+      "p1": {
+        "n": 23,
+        "median": 0.066524,
+        "over15": 7,
+        "over20": 7,
+        "with_close": 23,
+        "split": 1
+      },
+      "t1": {
+        "n": 23,
+        "median": 0.152874,
+        "over15": 12,
+        "over20": 11,
+        "with_close": 23,
+        "split": 6
+      }
+    },
+    "d5_controls": {
+      "D5": "D5 waiting is not full clearance",
+      "D5_DEEPENING": {
+        "add": [],
+        "holding": [],
+        "entry": []
+      }
+    },
+    "route_test": {
+      "strategy": "dividend",
+      "spread_pp": 2.01,
+      "status": "classified",
+      "gaps": []
+    },
+    "pingan": {
+      "a_cash": 14.427695258278602,
+      "a_terminal": 46.01516541294087,
+      "h_cash": 11.24514711354955,
+      "h_terminal": 25.033328347743595,
+      "h_hkd": 42.38337709857136,
+      "gap": 0.6660805037330804
+    },
+    "d5_ids": {
+      "D5": 16,
+      "D5_ADD_SUSPENSION": 2,
+      "D5_ROTATION_FREEZE": 1,
+      "D5_REPAIR_20261011": 1,
+      "D5_DEEPENING_ADD_PAUSE": 2,
+      "D5_MARKET_STATE": 2,
+      "D5_DEEPENING": 4
+    },
+    "p1_basis": {
+      "base": 61
+    },
+    "roots": {
+      "2": 15,
+      "3": 22,
+      "1": 7,
+      "0": 9
+    },
+    "mixed_no_solution": 4,
+    "gap_discount": 0.055584,
+    "dominant_if_over15": 6,
+    "history": {
+      "sha256": "afeca4b9fd4c16a7f51e0a1e1cde72a103599f5b298db5e5d4e99644bd8cd7d1",
+      "all": {
+        "5": {
+          "n": 165,
+          "securities": 31,
+          "mean_pp": -2.7451668496833928,
+          "median_pp": -1.297052,
+          "last_signal": "20261127"
+        },
+        "20": {
+          "n": 138,
+          "securities": 28,
+          "mean_pp": -3.143137377476973,
+          "median_pp": -1.236161,
+          "last_signal": "20261104"
+        },
+        "60": {
+          "n": 101,
+          "securities": 25,
+          "mean_pp": -5.673964697029703,
+          "median_pp": -3.511659,
+          "last_signal": "20260804"
+        }
+      },
+      "20261018": {
+        "5": {
+          "n": 30,
+          "securities": 8,
+          "mean_pp": -2.1405831899253274,
+          "median_pp": -1.947875,
+          "last_signal": "20261127"
+        },
+        "20": {
+          "n": 3,
+          "securities": 3,
+          "mean_pp": 3.6558515693925613,
+          "median_pp": 4.359336,
+          "last_signal": "20261104"
+        },
+        "60": {
+          "n": 0,
+          "securities": 0,
+          "mean_pp": null,
+          "median_pp": null,
+          "last_signal": null
+        }
+      },
+      "20261117": {
+        "5": {
+          "n": 8,
+          "securities": 3,
+          "mean_pp": -1.9384497009340422,
+          "median_pp": -1.39039,
+          "last_signal": "20261127"
+        },
+        "20": {
+          "n": 0,
+          "securities": 0,
+          "mean_pp": null,
+          "median_pp": null,
+          "last_signal": null
+        },
+        "60": {
+          "n": 0,
+          "securities": 0,
+          "mean_pp": null,
+          "median_pp": null,
+          "last_signal": null
+        }
+      },
+      "20261208": {
+        "5": {
+          "n": 0,
+          "securities": 0,
+          "mean_pp": null,
+          "median_pp": null,
+          "last_signal": null
+        },
+        "20": {
+          "n": 0,
+          "securities": 0,
+          "mean_pp": null,
+          "median_pp": null,
+          "last_signal": null
+        },
+        "60": {
+          "n": 0,
+          "securities": 0,
+          "mean_pp": null,
+          "median_pp": null,
+          "last_signal": null
+        }
+      }
+    },
+    "selection": {
+      "current": null,
+      "old": "investment-2026-12-06-handoff",
+      "pending": 11,
+      "securities": 8,
+      "withdrawals": 4
+    },
+    "oil_scope": {
+      "applicable": 43,
+      "not_applicable": 13,
+      "unknown": 9
+    },
+    "oil_result": {
+      "unknown": 47,
+      "not_applicable": 13,
+      "passed": 5
+    },
+    "oil_unknown_applicable": 38,
+    "oil_scope_disputes": 11,
+    "all_mode_disputes": 19,
+    "opposing": 7,
+    "eligible_close_p1": 0,
+    "price_crosses": 2,
+    "close_count": 65,
+    "full_pairs_recomputed": 53,
+    "recent_report_batches": 13,
+    "recent_after_valuation_day": 26,
+    "latest_receipt": "2026-12-12T02:29:56.224192+08:00",
+    "recent_anchors": {
+      "20261207": 12,
+      "20261208": 14,
+      "20261211": 26,
+      "20261210": 13
+    },
+    "below_both_with_entry_diff": [
+      "HK-01952",
+      "HK-01211",
+      "SH-600036",
+      "SH-601988"
+    ],
+    "p1_entry_conflicts": [
+      "HK-01952",
+      "HK-01211",
+      "SH-600036",
+      "SH-600066",
+      "SH-601919",
+      "SH-688981"
+    ],
+    "by_model_kind": {
+      "same": {
+        "n": 13,
+        "securities": 13,
+        "diff": {
+          "mode": 6,
+          "entry": 4,
+          "add": 3,
+          "holding": 6
+        },
+        "by_strategy": {
+          "non_dividend": 10,
+          "dividend": 3
+        },
+        "same_model": {
+          "true": 13
+        },
+        "no_overlap": 0,
+        "value_dominant": 9,
+        "v50": {
+          "n": 13,
+          "median": 0.083548,
+          "over15": 3,
+          "over20": 2,
+          "with_close": 13,
+          "split": 2
+        },
+        "p1": {
+          "n": 13,
+          "median": 0.054963,
+          "over15": 4,
+          "over20": 4,
+          "with_close": 13,
+          "split": 1
+        },
+        "t1": {
+          "n": 13,
+          "median": 0.11499,
+          "over15": 6,
+          "over20": 5,
+          "with_close": 13,
+          "split": 1
+        }
+      },
+      "different": {
+        "n": 10,
+        "securities": 10,
+        "diff": {
+          "mode": 5,
+          "entry": 4,
+          "add": 1,
+          "holding": 4
+        },
+        "by_strategy": {
+          "dividend": 5,
+          "non_dividend": 5
+        },
+        "same_model": {
+          "false": 10
+        },
+        "no_overlap": 0,
+        "value_dominant": 7,
+        "v50": {
+          "n": 10,
+          "median": 0.221248,
+          "over15": 6,
+          "over20": 5,
+          "with_close": 10,
+          "split": 5
+        },
+        "p1": {
+          "n": 10,
+          "median": 0.108356,
+          "over15": 3,
+          "over20": 3,
+          "with_close": 10,
+          "split": 0
+        },
+        "t1": {
+          "n": 10,
+          "median": 0.335522,
+          "over15": 6,
+          "over20": 6,
+          "with_close": 10,
+          "split": 5
+        }
+      }
+    }
+  },
+  "methods": {
+    "investment_framework.md": [
+      "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+      "2026-12-06"
+    ],
+    "investment_framework_compact.md": [
+      "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30",
+      "2026-12-06"
+    ]
+  },
+  "runs": {
+    "e1f23971c24a4dbd815e22bcb53cd2ec": {
+      "date": "2026-12-08",
+      "tasks": 24,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": [
+        "HK-01810"
+      ]
+    },
+    "048b6da020204b398c53291ba9c14880": {
+      "date": "2026-12-09",
+      "tasks": 23,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": [
+        "HK-01810",
+        "HK-09988"
+      ]
+    },
+    "b6d8ae23c47f4d2da0fdc293fc2f72ba": {
+      "date": "2026-12-10",
+      "tasks": 20,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": [
+        "HK-09988"
+      ]
+    },
+    "11022d6b5d52466081b428560e63dc91": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "45a21572f2aa412e83e3247139e0c73b": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "4cfb10ac75e24cec9d70a3d15c28868f": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "8532c2bd96fd41078987d2660e1c2390": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "a685fdd928ed4dceb3f237dd438197b7": {
+      "date": "2026-12-11",
+      "tasks": 21,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": [
+        "HK-09988"
+      ]
+    },
+    "a8da960f7e514a57a611166744845604": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "b1ba3b80ecc941468673b9a951dd4caa": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "c9fec7ca6ee544ebbff092421e38d04c": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "d2a49a19bdcb4f1e9ab87e75a298a75a": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "f5db3513d9024bae99978e1022bdacd6": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    },
+    "fe7e8e6d44d247489fc1939e6aff0b6b": {
+      "date": "2026-12-11",
+      "tasks": 1,
+      "maintenance": false,
+      "same_method": true,
+      "template": "two-price-controls/v11",
+      "observations": "2026-11-22",
+      "pending_intersection": []
+    }
+  },
+  "pairs": [
+    {
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-01952",
+      "date": "2026-12-08",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": true,
+      "entry": true,
+      "add": true,
+      "holding": true,
+      "v50": 0.01524962178517398,
+      "v50_split": false,
+      "p1": 0.0008973438621679827,
+      "p1_split": false,
+      "t1": 0.080922620965144,
+      "t1_split": false,
+      "discount_gap": 0.016198964229796387,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-06886",
+      "date": "2026-12-08",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": true,
+      "v50": 0.09639414494823277,
+      "v50_split": false,
+      "p1": 0.11101542315822438,
+      "p1_split": true,
+      "t1": 0.2841247173628466,
+      "t1_split": false,
+      "discount_gap": 0.013319999999999999,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600900",
+      "date": "2026-12-08",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.010065814943863724,
+      "v50_split": false,
+      "p1": 0.009900990099009901,
+      "p1_split": false,
+      "t1": 0.03677893921796361,
+      "t1_split": false,
+      "discount_gap": 0.0,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600938",
+      "date": "2026-12-08",
+      "strategy": "dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": true,
+      "v50": 0.01901686401148188,
+      "v50_split": false,
+      "p1": 0.03588516746411483,
+      "p1_split": false,
+      "t1": 0.016505202726946538,
+      "t1_split": false,
+      "discount_gap": 0.055584239130434865,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-601717",
+      "date": "2026-12-08",
+      "strategy": "dividend",
+      "same_model": false,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.4367713004484305,
+      "v50_split": true,
+      "p1": 0.13231064237775647,
+      "p1_split": false,
+      "t1": 0.4367713004484305,
+      "t1_split": true,
+      "discount_gap": 0.2690682333539476,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-00941",
+      "date": "2026-12-09",
+      "strategy": "dividend",
+      "same_model": false,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": true,
+      "v50": 0.015772824676744557,
+      "v50_split": false,
+      "p1": 0.025367383174039516,
+      "p1_split": false,
+      "t1": 0.23427331887201736,
+      "t1_split": true,
+      "discount_gap": 0.04155595706238713,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-01810",
+      "date": "2026-12-09",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": true,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.062266500622665005,
+      "v50_split": false,
+      "p1": 0.03222712449645118,
+      "p1_split": false,
+      "t1": 0.6326454314341259,
+      "t1_split": false,
+      "discount_gap": 0.09658499999999992,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-02513",
+      "date": "2026-12-09",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false
+    },
+    {
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-601877",
+      "date": "2026-12-09",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": true,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.08354755784061697,
+      "v50_split": false,
+      "p1": 0.019032082653616094,
+      "p1_split": false,
+      "t1": 0.026271186440677965,
+      "t1_split": false,
+      "discount_gap": 0.10407654470723005,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-605499",
+      "date": "2026-12-09",
+      "strategy": "dividend",
+      "same_model": false,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.5134823208477599,
+      "v50_split": true,
+      "p1": 0.4624255480927639,
+      "p1_split": false,
+      "t1": 0.11502226789996574,
+      "t1_split": true,
+      "discount_gap": 0.034989999999999855,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "b1ba3b80ecc941468673b9a951dd4caa",
+      "security": "HK-01211",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": true,
+      "entry": true,
+      "add": false,
+      "holding": true,
+      "v50": 0.2817932633050645,
+      "v50_split": true,
+      "p1": 0.04260338921530818,
+      "p1_split": false,
+      "t1": 0.05393724608868528,
+      "t1_split": false,
+      "discount_gap": 0.22941176470588243,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "HK-09988",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.7249678814785904,
+      "v50_split": true,
+      "p1": 0.7249880740708617,
+      "p1_split": false,
+      "t1": 0.6747166251971833,
+      "t1_split": true,
+      "discount_gap": 0.0,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600036",
+      "date": "2026-12-11",
+      "strategy": "dividend",
+      "same_model": false,
+      "mode": true,
+      "entry": true,
+      "add": false,
+      "holding": true,
+      "v50": 0.16070207431046274,
+      "v50_split": false,
+      "p1": 0.08440046565774156,
+      "p1_split": false,
+      "t1": 0.03622303622303622,
+      "t1_split": false,
+      "discount_gap": 0.07038706256627791,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600050",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": true,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.10801393728222997,
+      "v50_split": false,
+      "p1": 0.05508474576271186,
+      "p1_split": false,
+      "t1": 0.42142857142857143,
+      "t1_split": false,
+      "discount_gap": 0.05263157894736836,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "fe7e8e6d44d247489fc1939e6aff0b6b",
+      "security": "SH-600066",
+      "date": "2026-12-11",
+      "strategy": "dividend",
+      "same_model": true,
+      "mode": true,
+      "entry": true,
+      "add": true,
+      "holding": true,
+      "v50": 0.4187234042553192,
+      "v50_split": true,
+      "p1": 0.7513677811550152,
+      "p1_split": false,
+      "t1": 0.46656237778646853,
+      "t1_split": true,
+      "discount_gap": 0.23475045260039495,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600089",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.09333333333333334,
+      "v50_split": false,
+      "p1": 0.038622129436325675,
+      "p1_split": false,
+      "t1": 0.11498973305954825,
+      "t1_split": false,
+      "discount_gap": 0.052917974002689494,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "a8da960f7e514a57a611166744845604",
+      "security": "SH-600875",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.19657676348547717,
+      "v50_split": true,
+      "p1": 0.32096069868995636,
+      "p1_split": false,
+      "t1": 0.022153300841825433,
+      "t1_split": false,
+      "discount_gap": 0.10433194666666679,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "11022d6b5d52466081b428560e63dc91",
+      "security": "SH-601899",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": true,
+      "v50": 0.07365747460087083,
+      "v50_split": false,
+      "p1": 0.05496264674493063,
+      "p1_split": false,
+      "t1": 0.0654460459680561,
+      "t1_split": false,
+      "discount_gap": 0.0174777235970891,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "4cfb10ac75e24cec9d70a3d15c28868f",
+      "security": "SH-601919",
+      "date": "2026-12-11",
+      "strategy": "dividend",
+      "same_model": false,
+      "mode": true,
+      "entry": true,
+      "add": true,
+      "holding": true,
+      "v50": 0.4265514532600157,
+      "v50_split": true,
+      "p1": 0.34022750775594623,
+      "p1_split": false,
+      "t1": 0.7264150943396226,
+      "t1_split": true,
+      "discount_gap": 0.06460941543228538,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "d2a49a19bdcb4f1e9ab87e75a298a75a",
+      "security": "SH-601988",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": true,
+      "entry": true,
+      "add": false,
+      "holding": false,
+      "v50": 0.03987240829346093,
+      "v50_split": false,
+      "p1": 0.06652360515021459,
+      "p1_split": false,
+      "t1": 0.05214723926380368,
+      "t1_split": false,
+      "discount_gap": 0.10665320437878623,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-688041",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": false,
+      "entry": true,
+      "add": false,
+      "holding": false,
+      "v50": 1.4067046173308033,
+      "v50_split": false,
+      "p1": 0.8324572930354797,
+      "p1_split": false,
+      "t1": 3.2997416020671833,
+      "t1_split": false,
+      "discount_gap": 0.31338552618958904,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "45a21572f2aa412e83e3247139e0c73b",
+      "security": "SH-688256",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": true,
+      "entry": false,
+      "add": false,
+      "holding": false
+    },
+    {
+      "batch": "f5db3513d9024bae99978e1022bdacd6",
+      "security": "SH-688981",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": true,
+      "mode": true,
+      "entry": true,
+      "add": true,
+      "holding": true,
+      "v50": 0.05902192242833052,
+      "v50_split": false,
+      "p1": 0.32732732732732733,
+      "p1_split": false,
+      "t1": 0.6920950801547816,
+      "t1_split": false,
+      "discount_gap": 0.4058182627232476,
+      "no_overlap": false,
+      "value_dominant": false
+    },
+    {
+      "batch": "8532c2bd96fd41078987d2660e1c2390",
+      "security": "SZ-000651",
+      "date": "2026-12-11",
+      "strategy": "dividend",
+      "same_model": true,
+      "mode": true,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.05726036064536539,
+      "v50_split": false,
+      "p1": 0.047619047619047616,
+      "p1_split": false,
+      "t1": 0.15287390911826662,
+      "t1_split": false,
+      "discount_gap": 0.009375000000000133,
+      "no_overlap": false,
+      "value_dominant": true
+    },
+    {
+      "batch": "c9fec7ca6ee544ebbff092421e38d04c",
+      "security": "SZ-002439",
+      "date": "2026-12-11",
+      "strategy": "non_dividend",
+      "same_model": false,
+      "mode": false,
+      "entry": false,
+      "add": false,
+      "holding": false,
+      "v50": 0.14747736093143596,
+      "v50_split": false,
+      "p1": 0.13553113553113552,
+      "p1_split": false,
+      "t1": 0.6463068181818182,
+      "t1_split": false,
+      "discount_gap": 0.010746489448375529,
+      "no_overlap": false,
+      "value_dominant": true
+    }
+  ],
+  "dcf": [
+    {
+      "date": "2026-11-18",
+      "security": "SZ-002594",
+      "generator": "codex",
+      "v50": 63.27,
+      "shocked_v50": 53.3414196387228,
+      "drop": 0.1569254435820192,
+      "tv_share": 0.8023060528005592,
+      "roots": {
+        "low": null,
+        "base": 0.09019355014071267,
+        "high": 0.060185188922083306
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-20",
+      "security": "SZ-300750",
+      "generator": "codex",
+      "v50": 267.56,
+      "shocked_v50": 232.16748235779724,
+      "drop": 0.13228065817745716,
+      "tv_share": 0.7725685785536105,
+      "roots": {
+        "low": 0.16639195094339645,
+        "base": 0.08825060436505122,
+        "high": 0.03673450126201733
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-20",
+      "security": "SZ-300750",
+      "generator": "dsh",
+      "v50": 336.9,
+      "shocked_v50": 299.8298579086494,
+      "drop": 0.11003813775737888,
+      "tv_share": 0.7033038903140958,
+      "roots": {
+        "low": 0.11376672777973645,
+        "base": 0.05468891084252532,
+        "high": 0.02512227458676234
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-21",
+      "security": "SZ-300760",
+      "generator": "codex",
+      "v50": 136.05,
+      "shocked_v50": 116.27934297698977,
+      "drop": 0.14534015673278686,
+      "tv_share": 0.7309239802920201,
+      "roots": {
+        "low": null,
+        "base": 0.6349314833990684,
+        "high": 0.44333369262501493
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-22",
+      "security": "HK-00700",
+      "generator": "codex",
+      "v50": 469.409,
+      "shocked_v50": 416.661804786329,
+      "drop": 0.1123693370189895,
+      "tv_share": 0.7741221365354835,
+      "roots": {
+        "low": 0.5878799214499664,
+        "base": 0.10225616554253217,
+        "high": null
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-22",
+      "security": "SZ-300454",
+      "generator": "codex",
+      "v50": 72.12,
+      "shocked_v50": 65.03756399225804,
+      "drop": 0.09819607646501859,
+      "tv_share": 0.7176893886449717,
+      "roots": {
+        "low": 0.23411413876729903,
+        "base": 0.15778865495907926,
+        "high": 0.10230163352653529
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-23",
+      "security": "HK-02513",
+      "generator": "dsh",
+      "v50": 95.472,
+      "shocked_v50": 87.53156795949323,
+      "drop": 0.08316879576236437,
+      "tv_share": 2.0481174948928884,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": 0.4501530958904195
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-11-23",
+      "security": "HK-09988",
+      "generator": "codex",
+      "v50": 106.8,
+      "shocked_v50": 93.72903963500838,
+      "drop": 0.12238763458341143,
+      "tv_share": 0.8632200757404085,
+      "roots": {
+        "low": 0.3141538297529303,
+        "base": 0.09372787967426936,
+        "high": null
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-24",
+      "security": "HK-01276",
+      "generator": "codex",
+      "v50": 26.63,
+      "shocked_v50": 23.356987711552698,
+      "drop": 0.12290430089809756,
+      "tv_share": 0.7710579892509466,
+      "roots": {
+        "low": null,
+        "base": 0.38434694156273863,
+        "high": 0.21624603780686474
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-24",
+      "security": "HK-09992",
+      "generator": "codex",
+      "v50": 133.533,
+      "shocked_v50": 114.6797588338616,
+      "drop": 0.14118978301932542,
+      "tv_share": 0.72091961441236,
+      "roots": {
+        "low": null,
+        "base": 0.3941685085039907,
+        "high": 0.19687412699406295
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-24",
+      "security": "SH-603129",
+      "generator": "codex",
+      "v50": 277.99,
+      "shocked_v50": 243.5166967590894,
+      "drop": 0.12400225898666975,
+      "tv_share": 0.7847783370013833,
+      "roots": {
+        "low": null,
+        "base": 0.16307709152506594,
+        "high": 0.11102388214155036
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-24",
+      "security": "SH-603129",
+      "generator": "dsh",
+      "v50": 335.29,
+      "shocked_v50": 288.99956428452157,
+      "drop": 0.13806086496049155,
+      "tv_share": 0.7813227836259553,
+      "roots": {
+        "low": 0.14800424941426474,
+        "base": 0.08855022990955848,
+        "high": 0.06430576066831567
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-25",
+      "security": "SH-688018",
+      "generator": "dsh",
+      "v50": 87.0,
+      "shocked_v50": 74.70188182031531,
+      "drop": 0.1413795687532891,
+      "tv_share": 0.7372901909186096,
+      "roots": {
+        "low": 0.748354109358659,
+        "base": 0.5133921139251485,
+        "high": 0.3498226358943795
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-25",
+      "security": "SH-688825",
+      "generator": "dsh",
+      "v50": 19.97,
+      "shocked_v50": 17.071016113359686,
+      "drop": 0.1453196944197043,
+      "tv_share": 0.46869435956594496,
+      "roots": {
+        "low": 0.8423579509749743,
+        "base": 0.5367356839011254,
+        "high": 0.34478716415483945
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-26",
+      "security": "HK-01093",
+      "generator": "codex",
+      "v50": 9.584,
+      "shocked_v50": 8.148815277124399,
+      "drop": 0.14973655423694318,
+      "tv_share": 0.767884522522216,
+      "roots": {
+        "low": 0.18991680930725463,
+        "base": 0.13654701612158493,
+        "high": 0.10042072372828564
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-27",
+      "security": "HK-02158",
+      "generator": "codex",
+      "v50": 2.991,
+      "shocked_v50": 2.994358936097333,
+      "drop": -0.0009597499104863025,
+      "tv_share": null,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-11-27",
+      "security": "HK-02158",
+      "generator": "dsh",
+      "v50": 3.933,
+      "shocked_v50": 3.8591437670843534,
+      "drop": 0.018900494019309197,
+      "tv_share": 1.3173464824632541,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-11-27",
+      "security": "SZ-002371",
+      "generator": "codex",
+      "v50": 237.27,
+      "shocked_v50": 194.14402437894702,
+      "drop": 0.18176887572467507,
+      "tv_share": 0.8238910240446242,
+      "roots": {
+        "low": null,
+        "base": 0.3882304963027384,
+        "high": 0.2602888949190241
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-28",
+      "security": "HK-06618",
+      "generator": "codex",
+      "v50": 39.397,
+      "shocked_v50": 37.337378717366086,
+      "drop": 0.05228408412040861,
+      "tv_share": 0.6718165359915775,
+      "roots": {
+        "low": 0.131512171374874,
+        "base": 0.054160951215677156,
+        "high": 0.018892902616022438
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-28",
+      "security": "SZ-300750",
+      "generator": "codex",
+      "v50": 267.53,
+      "shocked_v50": 232.1309527568223,
+      "drop": 0.13233179359297553,
+      "tv_share": 0.7725685785536105,
+      "roots": {
+        "low": 0.14074638890576616,
+        "base": 0.06916708148242641,
+        "high": 0.021798321538402637
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-28",
+      "security": "SZ-300750",
+      "generator": "dsh",
+      "v50": 337.97,
+      "shocked_v50": 300.71425125639456,
+      "drop": 0.11023789080371707,
+      "tv_share": 0.7033038903140958,
+      "roots": {
+        "low": 0.09770387442676194,
+        "base": 0.04433572106463513,
+        "high": 0.018146616463127336
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-11-29",
+      "security": "SH-601985",
+      "generator": "dsh",
+      "v50": 6.86,
+      "shocked_v50": -3.183943018251901,
+      "drop": 1.46420452227749,
+      "tv_share": 0.9066067422801707,
+      "roots": {
+        "low": 0.3996938607558146,
+        "base": 0.38085600956712523,
+        "high": 0.3713371129484855
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-01",
+      "security": "HK-09988",
+      "generator": "codex",
+      "v50": 106.512,
+      "shocked_v50": 93.45257052235654,
+      "drop": 0.1226091700025175,
+      "tv_share": 0.8631631570341542,
+      "roots": {
+        "low": 0.34336289330687686,
+        "base": 0.10972899100796428,
+        "high": 0.00725662390206677
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-01",
+      "security": "SH-688099",
+      "generator": "codex",
+      "v50": 98.13,
+      "shocked_v50": 84.28862393859906,
+      "drop": 0.14107974578247243,
+      "tv_share": 0.7087326317546522,
+      "roots": {
+        "low": 0.39609253065391387,
+        "base": 0.15841410607672393,
+        "high": 0.04682942168745774
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-01",
+      "security": "SZ-002475",
+      "generator": "codex",
+      "v50": 39.48,
+      "shocked_v50": 32.82214895125817,
+      "drop": 0.16860852792481812,
+      "tv_share": 0.7774978562444821,
+      "roots": {
+        "low": 0.36378237265514857,
+        "base": 0.1852152102081605,
+        "high": 0.08996020927363033
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-01",
+      "security": "SZ-002475",
+      "generator": "dsh",
+      "v50": 50.24,
+      "shocked_v50": 38.963760174519614,
+      "drop": 0.2244392939867798,
+      "tv_share": 0.8713310047102885,
+      "roots": {
+        "low": 0.2182143208677329,
+        "base": 0.11913966598738102,
+        "high": 0.032034484140805654
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-02",
+      "security": "HK-02020",
+      "generator": "codex",
+      "v50": 98.798,
+      "shocked_v50": 90.91300662881272,
+      "drop": 0.07980832181958854,
+      "tv_share": 0.7197169762877739,
+      "roots": {
+        "low": null,
+        "base": 0.034398748348383384,
+        "high": null
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-02",
+      "security": "HK-02020",
+      "generator": "dsh",
+      "v50": 111.447,
+      "shocked_v50": 99.38812732632556,
+      "drop": 0.108203502993794,
+      "tv_share": 0.6455866018986333,
+      "roots": {
+        "low": 0.2068021040965014,
+        "base": 0.12192448268076078,
+        "high": 0.07290671957173761
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-02",
+      "security": "SH-688111",
+      "generator": "codex",
+      "v50": 150.84,
+      "shocked_v50": 134.01580381756017,
+      "drop": 0.111555112895142,
+      "tv_share": 0.7041006690630133,
+      "roots": {
+        "low": null,
+        "base": 0.7722268094574037,
+        "high": 0.4054163393902858
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-02",
+      "security": "SZ-000988",
+      "generator": "dsh",
+      "v50": 25.2,
+      "shocked_v50": 21.472656495181937,
+      "drop": 0.14799064199714615,
+      "tv_share": 0.7625226551039496,
+      "roots": {
+        "low": null,
+        "base": 0.41013506183599996,
+        "high": 0.2446176231990565
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-03",
+      "security": "HK-09992",
+      "generator": "codex",
+      "v50": 133.722,
+      "shocked_v50": 114.82806224194952,
+      "drop": 0.1412934638562495,
+      "tv_share": 0.720767065669595,
+      "roots": {
+        "low": null,
+        "base": 0.3709186516954597,
+        "high": 0.17921943845364624
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-04",
+      "security": "HK-01093",
+      "generator": "codex",
+      "v50": 9.579,
+      "shocked_v50": 8.145236049136551,
+      "drop": 0.14972030013931015,
+      "tv_share": 0.7678746494893051,
+      "roots": {
+        "low": 0.22190196236696888,
+        "base": 0.16276645103879597,
+        "high": 0.1232354565226694
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-04",
+      "security": "SH-688018",
+      "generator": "dsh",
+      "v50": 87.0,
+      "shocked_v50": 74.70188182031531,
+      "drop": 0.1413795687532891,
+      "tv_share": 0.7372901909186096,
+      "roots": {
+        "low": 0.7837696016643749,
+        "base": 0.538439455303816,
+        "high": 0.367456384510911
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-05",
+      "security": "HK-02158",
+      "generator": "codex",
+      "v50": 2.941,
+      "shocked_v50": 2.9437416235441303,
+      "drop": -0.0009545201309036983,
+      "tv_share": null,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-05",
+      "security": "HK-02158",
+      "generator": "dsh",
+      "v50": 3.932,
+      "shocked_v50": 3.858134315899411,
+      "drop": 0.018900494019309197,
+      "tv_share": 1.3173464824632541,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-07",
+      "security": "SH-688356",
+      "generator": "codex",
+      "v50": 39.87,
+      "shocked_v50": 35.8626875628452,
+      "drop": 0.10059580082715167,
+      "tv_share": 0.7104481594816529,
+      "roots": {
+        "low": null,
+        "base": 0.5663848827871759,
+        "high": 0.37302643420344744
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-07",
+      "security": "SZ-300750",
+      "generator": "codex",
+      "v50": 267.59,
+      "shocked_v50": 232.1612421192143,
+      "drop": 0.13239909340046263,
+      "tv_share": 0.7725685785536105,
+      "roots": {
+        "low": 0.12578750387173682,
+        "base": 0.05803579005560647,
+        "high": null
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-07",
+      "security": "SZ-300750",
+      "generator": "dsh",
+      "v50": 339.04,
+      "shocked_v50": 301.77560661042423,
+      "drop": 0.10990029331522215,
+      "tv_share": 0.702811857893151,
+      "roots": {
+        "low": 0.0877736219548571,
+        "base": 0.038345129856306816,
+        "high": 0.0143592268512889
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-08",
+      "security": "HK-01952",
+      "generator": "codex",
+      "v50": 16.525,
+      "shocked_v50": 15.106595715236297,
+      "drop": 0.0858353297433758,
+      "tv_share": 0.18472915608890383,
+      "roots": {
+        "low": null,
+        "base": 0.5580714678699528,
+        "high": null
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-08",
+      "security": "HK-01952",
+      "generator": "dsh",
+      "v50": 16.777,
+      "shocked_v50": 14.63073730609843,
+      "drop": 0.12791831823080257,
+      "tv_share": 0.8062006197213767,
+      "roots": {
+        "low": 0.31581380794482583,
+        "base": 0.19553490181284328,
+        "high": 0.1172240674247444
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-09",
+      "security": "HK-02513",
+      "generator": "dsh",
+      "v50": 94.639,
+      "shocked_v50": 86.69694871552717,
+      "drop": 0.08392113004064919,
+      "tv_share": 2.0481174948928884,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": 0.5329276455392387
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "HK-01211",
+      "generator": "dsh",
+      "v50": 54.359,
+      "shocked_v50": 47.642508606878785,
+      "drop": 0.12356285911987833,
+      "tv_share": 0.6108901237417742,
+      "roots": {
+        "low": 0.07795214124609032,
+        "base": 0.05828526347804232,
+        "high": 0.05117022573719276
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "HK-09988",
+      "generator": "codex",
+      "v50": 106.07,
+      "shocked_v50": 93.02687577110264,
+      "drop": 0.12296860460014837,
+      "tv_share": 0.8630919420004122,
+      "roots": {
+        "low": 0.3264449461562282,
+        "base": 0.10089634593871857,
+        "high": null
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "HK-09988",
+      "generator": "grok",
+      "v50": 99.595,
+      "shocked_v50": 89.66431787347243,
+      "drop": 0.09970724662354873,
+      "tv_share": 0.662828007101929,
+      "roots": {
+        "low": 0.41559412166825077,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688041",
+      "generator": "codex",
+      "v50": 31.62,
+      "shocked_v50": 26.779965020300978,
+      "drop": 0.15304084627665787,
+      "tv_share": 0.7992752994947966,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688041",
+      "generator": "dsh",
+      "v50": 76.1,
+      "shocked_v50": 61.80983315482607,
+      "drop": 0.18780876974126587,
+      "tv_share": 0.6683894384525565,
+      "roots": {
+        "low": null,
+        "base": 0.9375028901410951,
+        "high": 0.5287687299619283
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688041",
+      "generator": "grok",
+      "v50": 30.0,
+      "shocked_v50": 26.450440495193053,
+      "drop": 0.11828574455891093,
+      "tv_share": 0.6543403485040359,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688256",
+      "generator": "dsh",
+      "v50": 315.88,
+      "shocked_v50": 273.2067403365069,
+      "drop": 0.13509715906154582,
+      "tv_share": 0.744518244025859,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": 0.46322000898604193
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688981",
+      "generator": "codex",
+      "v50": 17.79,
+      "shocked_v50": 15.312403088941084,
+      "drop": 0.1393445720297551,
+      "tv_share": 0.7461716665839402,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688981",
+      "generator": "dsh",
+      "v50": 18.84,
+      "shocked_v50": 15.489439897460276,
+      "drop": 0.17778880620457463,
+      "tv_share": 0.6363725899275224,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": 0.9542976758224705
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SH-688981",
+      "generator": "grok",
+      "v50": 16.85,
+      "shocked_v50": 15.206010288472319,
+      "drop": 0.09737118609049915,
+      "tv_share": 0.4675505848621421,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SZ-002439",
+      "generator": "codex",
+      "v50": 7.73,
+      "shocked_v50": 7.146502606075848,
+      "drop": 0.07510428146424494,
+      "tv_share": 0.8524444328540789,
+      "roots": {
+        "low": 0.641776453886663,
+        "base": 0.32710952693348794,
+        "high": 0.2269954100501732
+      },
+      "reported": "solved"
+    },
+    {
+      "date": "2026-12-11",
+      "security": "SZ-002439",
+      "generator": "grok",
+      "v50": 4.42,
+      "shocked_v50": 4.422524895296679,
+      "drop": 0.0,
+      "tv_share": null,
+      "roots": {
+        "low": null,
+        "base": null,
+        "high": null
+      },
+      "reported": "no_solution"
+    }
+  ]
+}

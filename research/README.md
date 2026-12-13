@@ -166,7 +166,7 @@ Codex 运行要求 CLI 支持顶层 `--no-daemon` 和 `exec --approve-for-me`，
 
 ### 两价正式交付（2026-10-18，已本地采纳）
 
-本工作区普通新交付使用`stock-research/v4`：`meta/price_map/research_controls/monitoring`四顶层，price_map仅`mode/reason/v50/p1/t1`；P1显式单价或原报告实际区间，T1仅价格表达式，无P2/T2占位。报告保留全部加仓、逻辑失效、复评/减仓与退出条件，重点monitoring仍1–10项，不截断完整条件；entry/add/holding摘要与audit-v2按稳定ID/scope一致。V50换算、P1原估值式、首笔/预留60/40及已有自动个股研究七天冷却期保留。新批次正式使用本协议，完成验收后更新本端latest并交原定时下游消费；不批量重写旧历史，调度节奏不变。
+本工作区普通新交付使用`stock-research/v4`：`meta/price_map/research_controls/monitoring`四顶层，price_map仅`mode/reason/v50/p1/t1`；P1显式单价或原报告实际区间，T1仅价格表达式，无P2/T2占位。报告保留全部加仓、逻辑失效、复评/减仓与退出条件，当时的 monitoring 为1–10项，当前新交付为0–7项，旧冻结沿原契约，均不截断完整条件；entry/add/holding摘要与audit-v2按稳定ID/scope一致。V50换算、P1原估值式、首笔/预留60/40及已有自动个股研究七天冷却期保留。新批次正式使用本协议，完成验收后更新本端latest并交原定时下游消费；不批量重写旧历史，调度节奏不变。
 
 新批次冻结delivery_contract、prompt_template及`research_validation=stock-research-audit/v2`，继续冻结本端折扣基线。审计保留收入/利润/PE/股本桥、风险唯一归属、参数变化依据和P1算式，升级constraints的scope/action与按scope精确覆盖的release_all_of。only-add阻断不冻结entry；全局freeze/reject/unavailable同时限制entry+add；holding失效/退出阻断新增但不屏蔽卖出。clear必须有解除证据，来源缺席/遗漏/unknown不解除。具体见[输出契约](../.agents/skills/stock-research/references/valuation-and-output.md)与[研究一致性](../.agents/skills/stock-research/references/research-consistency.md)。
 

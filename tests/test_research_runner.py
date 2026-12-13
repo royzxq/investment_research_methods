@@ -129,6 +129,10 @@ if generator=='codex' and b'codex-then-dsh-evidence/v1' in payload:
   facts=[dict(id='F1',kind='disclosed',statement='Reported revenue',value=100,unit='CNY',period='H1',source_id='S1',quote=source.decode(),locator='p1')],gaps=[],coverage=[])
  (fact_root/'bundle.json').write_bytes(shared.encode(evidence))
 audit=audit_for(doc)
+if mode=='d5_premature_release':
+ audit['constraints'].append(dict(id='D5_DEEPENING',scope=['add'],action='eligibility',status='clear',
+  lifecycle='persistent',reason='offline R21 exit',release_conditions=['company review'],
+  clearance=dict(stage='waiting_review',evidence=['offline R21 exit'])))
 if mode=='publisher_control':
  audit['constraints'][0]['id']='PUBLICATION_PRICE_UNAVAILABLE'
  for scope in ('entry','add'): audit['release_all_of'][scope]=['PUBLICATION_PRICE_UNAVAILABLE']
@@ -316,6 +320,25 @@ class ResearchRunnerTests(unittest.TestCase):
                 finally:
                     other.doCleanups()
 
+    def test_d5_instance_gates_follow_the_prepared_method_when_live_method_changes(self):
+        original = 'offline framework'
+        marked = original + '\n<!-- d5-instance-stage: v1 -->\n'
+        for batch, frozen, live, expected in (('a', marked, original, 'failed'), ('b', original, marked, 'completed')):
+            with self.subTest(frozen=frozen):
+                self.request['batch_id'] = batch * 32
+                self.write_request()
+                method = self.methods / 'framework/investment_framework.md'
+                method.write_text(frozen)
+                run = prepare_request(self.request_path, self.methods)
+                method.write_text(live)
+                os.environ['MOCK_MODE'] = 'd5_premature_release'
+                entry = json.loads(self.execute().read_text())['results'][0]
+                self.assertEqual(entry['status'], expected, entry)
+                self.assertEqual((run/'framework-snapshot/investment_framework.md').read_text(), frozen)
+                if expected == 'failed':
+                    self.assertIn('D5 waiting is not full clearance', entry['reason'])
+                    self.assertFalse(list((self.methods/'research').rglob('*-research-*.md')))
+
     def test_new_delivery_rejects_publisher_constraint_before_publication(self):
         os.environ['MOCK_MODE'] = 'publisher_control'
         result = self.execute()
@@ -482,6 +505,23 @@ class ResearchRunnerTests(unittest.TestCase):
                         research_validation='stock-research-audit/v6', delivery=contract)
                     self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
                     self.assertNotIn(b'two-price-controls/v10', payload)
+
+    def test_eight_file_v11_prompt_hashes_before_d5_marker(self):
+        request = dict(batch_id='a'*32, valuation_date='2026-10-06')
+        task = dict(task_id='SH-600066', code='600066.SH', name='宇通客车',
+            sources=['candidate_review'], data_pack=dict(path='packs/SH-600066.md', sha256='1'*64),
+            data_pack_meta=dict(missing_required=['financial.unit']))
+        frameworks = {name: str(i)*64 for i, name in enumerate(runner.stock_framework_bundle.BUNDLE, 1)}
+        targets = dict(report_path='research/offline-report.md', price_map_path='research/offline-price.json')
+        expected = ('432ace68f06e6f0705af86cebb5cb6a023f7e47f2ae188d22888ad8a17c9b679',
+                    '34534fa74bc752984ad309152ccb8ffa2b87d327a2840ea10e8152a19b62e281')
+        with patch.object(runner, 'owned_path', side_effect=lambda root, relative: Path(root)/relative):
+            for attempt, digest in enumerate(expected, 1):
+                prompt = runner.make_prompt(request, task, 'claude', '冻结输入正文不可截断\n'.encode(),
+                    Path('/offline/research'), frameworks, targets, attempt,
+                    research_validation='stock-research-audit/v7', delivery=runner.FORECAST_CONTRACT,
+                    single_copy_inputs=True, d5_instances=False)
+                self.assertEqual(runner.sha(prompt), digest)
 
     def test_v1_to_v9_frozen_recovers_under_new_default_without_rewriting(self):
         for contract in (runner.OLD_TWO_PRICE_CONTRACT, runner.SCOPED_CONTROLS_CONTRACT,

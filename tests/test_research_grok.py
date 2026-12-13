@@ -87,6 +87,9 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertIn(str(run/self.task['data_pack']['path']).encode(), limited)
         self.assertIn(str(bundle).encode(), limited)
         self.assertNotIn(b'<research_data_pack>', limited)
+        self.assertNotIn(b'clearance.stage=waiting_review', limited)
+        frozen['d5_instances'] = True
+        self.assertIn(b'clearance.stage=waiting_review', prompt())
         bundle.write_text('{}')
         with self.assertRaisesRegex(ValueError, 'shared evidence SHA256 mismatch'):
             prompt()
@@ -800,6 +803,23 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         frozen = prepared[self.task_id, 'grok']
         with self.assertRaisesRegex(ValueError, 'frozen market anchor'):
             research_grok_draft.assemble(retry, self.methods, self.request, wrong_anchor, frozen, shared, draft['bundle_sha256'])
+
+        # The draft renderer must catch the error while it can still return
+        # combined corrections to Grok, before the final delivery check.
+        probe = self.methods/'offline-probe'
+        draft['audit']['constraints'].append(dict(id='D5_DEEPENING', scope=['add'], action='eligibility',
+            lifecycle='persistent', status='clear', reason='R21 exit', release_conditions=['company review'],
+            clearance=dict(stage='waiting_review', evidence=['R21 exit'])))
+        runner.write_new(probe/research_grok_draft.SUBMITTED,
+                         json.dumps(draft, default=research_grok_draft.stock_price_map.json_number).encode())
+        for marked in (False, True):
+            args = (probe, self.methods, self.request, self.task, dict(frozen, d5_instances=marked),
+                    shared, draft['bundle_sha256'])
+            if marked:
+                with self.assertRaisesRegex(ValueError, 'audit: D5 waiting'):
+                    research_grok_draft.assemble(*args)
+            else:
+                research_grok_draft.assemble(*args)
 
     def test_local_receipt_rejects_missing_draft_mismatched_digest_and_foreign_session(self):
         folder = self.root/'receipt'

@@ -1,0 +1,2041 @@
+{
+  "scope": "Read-only historical comparison, no repricing or reclassification",
+  "metrics_sha256": "ccc769fee46f17eee9af938fe2fa4fb53dc7a15f764de476fe37fa4877d04c6c",
+  "n": 25,
+  "original_contract_pass": 50,
+  "hypothetical_d5": {
+    "ok": 50
+  },
+  "different": {
+    "entry": 8,
+    "add": 4,
+    "holding": 10
+  },
+  "entry_eligibility_diff": 6,
+  "below_example_gaps": [
+    "HK-01952",
+    "HK-01211",
+    "SH-600036",
+    "SH-601988"
+  ],
+  "pairs": {
+    "HK-01952": {
+      "date": "2026-12-08",
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "pack_sha256": "dc77651f29b5d4d01d08b339db29c68a4c69d6774dd215d382384d36ce4e2a6f",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "云顶新耀-B",
+          "mode": "frozen",
+          "p1": "11.154",
+          "t1": 15.521,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "QUAL_R4_EARNINGS_2026H1",
+              "R6_SEP_20261209"
+            ],
+            "add": [
+              "QUAL_R4_EARNINGS_2026H1",
+              "R14_COST_BRIDGE_20261104",
+              "ADD_PLAN_20261104",
+              "ADD_EVIDENCE",
+              "R6_SEP_20261209"
+            ],
+            "holding": [
+              "OCF_REVIEW_2026H1"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/HK-01952/investment-01952-2026-12-08-research-codex.md",
+          "report_hash": "5748dcd49c9ab7ec9211f69e502d0dfbee7b5bd7ae116cd54281007ea3fcfe83",
+          "map_hash": "0b96e1facfce176f40c0a1860386b572d3dfa11d47ad964a417fa2d708b86019"
+        },
+        {
+          "generator": "dsh",
+          "name": "云顶新耀-B",
+          "mode": "buy_candidate",
+          "p1": "11.144",
+          "t1": 16.777,
+          "status": {
+            "entry": "eligible",
+            "add": "unknown",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [],
+            "add": [
+              "ADD_EVIDENCE"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/HK-01952/investment-01952-2026-12-08-research-dsh.md",
+          "report_hash": "69bcedbcdce1d006cf7b19f8e3c4b28646afbef33aa00adb8dc7694f6bb9c670",
+          "map_hash": "7011e551f46a1868f4ed04b8c0d4af174fbc14f672746fdcb44cd7acc87a1c9f"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "HK-06886": {
+      "date": "2026-12-08",
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "pack_sha256": "b4b52e30f2a86af64d0ef9550fd6f2295e7c379367ee3b7506e4eb70bfb6136f",
+      "different_scopes": [
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "华泰证券-H",
+          "mode": "frozen",
+          "p1": "12.773",
+          "t1": 16.806,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "R4",
+              "TEMP",
+              "R6_NBS_20261209",
+              "R6_FOMC_20261209"
+            ],
+            "add": [
+              "D5",
+              "R4",
+              "TEMP",
+              "R14",
+              "ADD_PLAN_20261108",
+              "R6_NBS_20261209",
+              "R6_FOMC_20261209"
+            ],
+            "holding": [
+              "HOLD_Q3_20260930"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-research-codex.md",
+          "report_hash": "ae838f110e2019f713d568909c7475210b33e5bf194cdd8ec03afe64cedb3cb2",
+          "map_hash": "e8f7c15064d474522d85aa0686519bdf31090516a88d967baa88eb84b25286c5"
+        },
+        {
+          "generator": "dsh",
+          "name": "华泰证券-H",
+          "mode": "frozen",
+          "p1": "14.191",
+          "t1": 21.581,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "TEMP_FOMC_202612"
+            ],
+            "add": [
+              "D5",
+              "TEMP_FOMC_202612"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-research-dsh.md",
+          "report_hash": "89f04a2892e04ad87b4a835b43712434b47de966b800180dcec400853640cd1c",
+          "map_hash": "5434452edb82349961953f237c7527889950ff18257f68b69534d68978cfa4a5"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-600900": {
+      "date": "2026-12-08",
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "pack_sha256": "f82a340c5ba23d03a9a6b358350c79b0539b1fb914abef8c19accf043be0ba95",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "长江电力",
+          "mode": "frozen",
+          "p1": "21.42",
+          "t1": 26.78,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R6_DEBT_MATURITY",
+              "R9",
+              "R4",
+              "R4_PARTIAL_STANDING",
+              "R6_FOMC_20261209",
+              "R6_SCP001_20261207"
+            ],
+            "add": [
+              "R6_DEBT_MATURITY",
+              "R9",
+              "R4",
+              "ADD_PLAN_CANCELLED",
+              "R14_INPUT_COST",
+              "R4_PARTIAL_STANDING",
+              "R6_FOMC_20261209",
+              "R6_SCP001_20261207"
+            ],
+            "holding": [
+              "HYDRO_Q3",
+              "RESERVOIR_DEADLINE",
+              "PB_REVIEW",
+              "HOLD_REVIEW_Q3",
+              "CASH_QUALITY"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/SH-600900/investment-600900-2026-12-08-research-codex.md",
+          "report_hash": "9964f6d54889d3c133388192f386c6a3fc0a69b5f99a1e19a724207d35ff088d",
+          "map_hash": "05f75758a5c775273c02fb549107d39e4f7ddf82a1a1b5b610c5f9df3a756902"
+        },
+        {
+          "generator": "dsh",
+          "name": "长江电力",
+          "mode": "frozen",
+          "p1": "21.21",
+          "t1": 25.83,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R4",
+              "R6_FOMC_202612"
+            ],
+            "add": [
+              "R4",
+              "R4_PARTIAL_STANDING",
+              "ADD_PLAN_CANCELLED",
+              "R6_FOMC_202612"
+            ],
+            "holding": [
+              "PB_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/SH-600900/investment-600900-2026-12-08-research-dsh.md",
+          "report_hash": "0f28b6bc407802b9b6d66e338eb156bb668b7f703e99e3c32bdcab68cf134f8e",
+          "map_hash": "5f9c7a3bb271ca6caf2307035fce2367394895d3b39e50f3d0d96ce88d9aef58"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-600938": {
+      "date": "2026-12-08",
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "pack_sha256": "473d20eebb97f8c4ca2a4ae2ebff9816a83cb8920f45c47842da82e62d51dc26",
+      "different_scopes": [
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中国海油",
+          "mode": "frozen",
+          "p1": "20.9",
+          "t1": 28.33,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R6_FOMC_20261028",
+              "R6_FOMC_20261209",
+              "R6_CN_PPI_20261209",
+              "R4_PARTIAL",
+              "CASH_PAYMENT_20261016"
+            ],
+            "add": [
+              "R6_FOMC_20261028",
+              "R6_FOMC_20261209",
+              "R6_CN_PPI_20261209",
+              "R4_PARTIAL",
+              "CASH_PAYMENT_20261016",
+              "R14_85_EVIDENCE",
+              "ADD_PLAN_20261014",
+              "D5_ADD_SUSPENSION"
+            ],
+            "holding": [
+              "Q3_IMPAIRMENT_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/SH-600938/investment-600938-2026-12-08-research-codex.md",
+          "report_hash": "89c5c2d893b25e33b6d0b14679f78ee74bbafd52f2a0dc0a43639ddfb8a97b5e",
+          "map_hash": "a50b3a3ead07cb40f3034ba0a0e6f527e635fc841556bee8f7288ad79b1d08e7"
+        },
+        {
+          "generator": "dsh",
+          "name": "中国海油",
+          "mode": "frozen",
+          "p1": "21.65",
+          "t1": 27.87,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [
+              "R6_FOMC_20261210"
+            ],
+            "add": [
+              "D5_ADD_SUSPENSION",
+              "R6_FOMC_20261210"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/SH-600938/investment-600938-2026-12-08-research-dsh.md",
+          "report_hash": "79cdeaa661e1663267d92d1388afc7748ac817b8b201fb955bae13613b083d2d",
+          "map_hash": "8f72a202918f6f5a4fdb6f8b47fb5b1674ee84553c59225616f6739603ac27b1"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-601717": {
+      "date": "2026-12-08",
+      "batch": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "pack_sha256": "7568146f806c3f80dda3f26d0d058ba69cd73e8d573fbe9698f47b19745b69c3",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中创智领",
+          "mode": "frozen",
+          "p1": "10.43",
+          "t1": 11.15,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "EARNINGS_VISIBILITY_20261031",
+              "R6_SEP_20261209"
+            ],
+            "add": [
+              "EARNINGS_VISIBILITY_20261031",
+              "R14_COST_20261031",
+              "R6_SEP_20261209"
+            ],
+            "holding": [
+              "HOLD_EARNINGS_2026Q3"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-research-codex.md",
+          "report_hash": "918d8d62aaa95d4d897a32735e2b51172087c1d667ad710b70ef295ee29c61be",
+          "map_hash": "96b93c2787374ec0bdaee68020f7cf11ae53f1b76090a29a647a50d45f61e207"
+        },
+        {
+          "generator": "dsh",
+          "name": "中创智领",
+          "mode": "frozen",
+          "p1": "11.81",
+          "t1": 16.02,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5_ROTATION_FREEZE",
+              "PRECHECK1_EARNINGS",
+              "DIVIDEND_COVERAGE_GAP"
+            ],
+            "add": [
+              "D5_ROTATION_FREEZE",
+              "PRECHECK1_EARNINGS",
+              "DIVIDEND_COVERAGE_GAP",
+              "R14_COST_STRESS",
+              "ADD_PLAN_CANCELLED"
+            ],
+            "holding": [
+              "HOLD_EARNINGS_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-research-dsh.md",
+          "report_hash": "43ef6523a6823934839272cad91c2b684500b414120122df1c0af0f283990bbc",
+          "map_hash": "2bc8cf168a76f06c67da25ccdf0fb87b644642e97111aeb1f021fcb5bd158a72"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "HK-00941": {
+      "date": "2026-12-09",
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "pack_sha256": "70ed6473579f85f4531a665104533e089da017c22ee1463e92b0d367b3bf9779",
+      "different_scopes": [
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中国移动-H",
+          "mode": "frozen",
+          "p1": "54.285",
+          "t1": 70.072,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "PRECHECK_CROWDING_20261030",
+              "R4",
+              "TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R6_WINDOW"
+            ],
+            "add": [
+              "PRECHECK_CROWDING_20261030",
+              "R4",
+              "TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R14",
+              "R14_OIL_STRESS",
+              "ADD_PLAN_CANCELLED",
+              "R6_WINDOW"
+            ],
+            "holding": [
+              "CASH_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-research-codex.md",
+          "report_hash": "57e2be5d1c07d45c2c1e8fa1e3f41e02a02e19fa50099503265f3bc6c49da3a1",
+          "map_hash": "0fc3a74347b9e93edc7859fe5b027dc944bc056724270955f74b13ff58a03a91"
+        },
+        {
+          "generator": "dsh",
+          "name": "中国移动-H",
+          "mode": "frozen",
+          "p1": "52.942",
+          "t1": 86.488,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [
+              "PRECHECK_CROWDING_20261030",
+              "R4",
+              "R6_WINDOW",
+              "TEMPERATURE"
+            ],
+            "add": [
+              "ADD_PLAN_CANCELLED",
+              "PRECHECK_CROWDING_20261030",
+              "R14_OIL_STRESS",
+              "R4",
+              "R6_WINDOW",
+              "TEMPERATURE"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-research-dsh.md",
+          "report_hash": "fa4e5aae153100f57f61e9b248f1ad9d711a238ebf5a926462dcdcf8eaec6544",
+          "map_hash": "31d6c4dc34e437d40f4fdc9267bc7853a34d5909c16853aae20008d9b477523d"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "HK-01810": {
+      "date": "2026-12-09",
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "pack_sha256": "4f776f697964a1348947d4bf624f408d928a6f6d3f85e71887eaf97fe4f34ad3",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "小米集团-W",
+          "mode": "frozen",
+          "p1": "10.426",
+          "t1": 13.374,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "R4_PARTIAL",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_PPI_20261209",
+              "R6_FOMC_SEP_20261209",
+              "R6_US_CPI_20261210"
+            ],
+            "add": [
+              "D5",
+              "R4_PARTIAL",
+              "ADD_PLAN_20261015",
+              "R14",
+              "R14_ADD",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_PPI_20261209",
+              "R6_FOMC_SEP_20261209",
+              "R6_US_CPI_20261210"
+            ],
+            "holding": [
+              "OCF_REVIEW",
+              "SELL_ALERT_20261023",
+              "THESIS_REVIEW_Q3"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-codex.md",
+          "report_hash": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+          "map_hash": "94729e4f6f3c7e6fb0fcbaa848c1a4a9beac7c67f17c0b786d63451448d676c0"
+        },
+        {
+          "generator": "dsh",
+          "name": "小米集团-W",
+          "mode": "tracking",
+          "p1": "10.762",
+          "t1": 21.835,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "EARNINGS_QUALITY"
+            ],
+            "add": [
+              "EARNINGS_QUALITY",
+              "R14_ADD"
+            ],
+            "holding": [
+              "HOLDING_CASHFLOW",
+              "AUTO_TRACTION"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-dsh.md",
+          "report_hash": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+          "map_hash": "66b204afa270dba3f7c3b05ffe0a1a6a0df9713b4769ff8502c4d29f2c056942"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "HK-02513": {
+      "date": "2026-12-09",
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "pack_sha256": "9cf770e340f81f270db68b9f3ff143ab5f746f9d9f480828262e314b3d6b8e01",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "智谱",
+          "mode": "frozen",
+          "p1": null,
+          "t1": null,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "HF_EARNINGS",
+              "HF_CASH",
+              "MODEL_INPUTS",
+              "R8",
+              "QUAL_DATA",
+              "R3",
+              "R6_CN_PRICE_20261109",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_US_CPI_20261210"
+            ],
+            "add": [
+              "HF_EARNINGS",
+              "HF_CASH",
+              "MODEL_INPUTS",
+              "R8",
+              "QUAL_DATA",
+              "R3",
+              "R14",
+              "R6_CN_PRICE_20261109",
+              "R13",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_US_CPI_20261210"
+            ],
+            "holding": [
+              "OCF_REVIEW",
+              "SHARE_REVIEW",
+              "SHARE_REVIEW_20261028"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-research-codex.md",
+          "report_hash": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55",
+          "map_hash": "acc08c91b0da0c1aebb32f91de8e15efd4916d6aba4b82e177ee045c6c916b1f"
+        },
+        {
+          "generator": "dsh",
+          "name": "智谱",
+          "mode": "frozen",
+          "p1": "77.604",
+          "t1": 195.685,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "HF_EARNINGS",
+              "HF_CASH",
+              "R8",
+              "R3",
+              "QUAL_DATA"
+            ],
+            "add": [
+              "HF_EARNINGS",
+              "HF_CASH",
+              "R8",
+              "R3",
+              "QUAL_DATA",
+              "R14"
+            ],
+            "holding": [
+              "OCF_REVIEW",
+              "SHARE_REVIEW_20261028"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-research-dsh.md",
+          "report_hash": "43b493b97818027c7fbd128be6f2320f6dc607086a61748a5cd9179eabc9a6ac",
+          "map_hash": "577f72eb8924c0122f588d097f04082610ed4f21cc3ebb10e9587a8952e417f6"
+        }
+      ],
+      "below_both_example_gaps": null
+    },
+    "SH-601877": {
+      "date": "2026-12-09",
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "pack_sha256": "30cb5741adbda486efef0b675303f2bb04061c21c95119d0d9f3f5b0f6e0cdec",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "正泰电器",
+          "mode": "frozen",
+          "p1": "18.39",
+          "t1": 24.22,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5_REPAIR_20261011",
+              "R4_INDEPENDENCE",
+              "TEMP_INPUT",
+              "R6_FOMC_20261029",
+              "R6_PPI_20261014",
+              "R6_BRIEFING_20261016",
+              "PROFIT_QUALITY_MARGIN",
+              "LEVERAGE_INVENTORY_TAIL",
+              "R6_PPI_20261109",
+              "R6_PPI_20261209",
+              "R6_FOMC_20261210",
+              "R6_CPI_20261210"
+            ],
+            "add": [
+              "D5_REPAIR_20261011",
+              "R4_INDEPENDENCE",
+              "TEMP_INPUT",
+              "R14_COST_STRESS",
+              "ADD_PLAN_20261007",
+              "R6_FOMC_20261029",
+              "R6_PPI_20261014",
+              "R6_BRIEFING_20261016",
+              "PROFIT_QUALITY_MARGIN",
+              "LEVERAGE_INVENTORY_TAIL",
+              "ADD_PLAN_CANCELLED",
+              "R14_COST_PASSTHROUGH",
+              "H_SHARE_DILUTION",
+              "R6_PPI_20261109",
+              "R6_PPI_20261209",
+              "R6_FOMC_20261210",
+              "R6_CPI_20261210"
+            ],
+            "holding": [
+              "CASH_BRIDGE_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/SH-601877/investment-601877-2026-12-09-research-codex.md",
+          "report_hash": "91e96e6be75a59dba84204e723c639570976d5dcab3b450bc3c46ac5a5c64995",
+          "map_hash": "6f11c7fa6b76f93afa8c9525998a58f253eddebae4b98bae28fb820f65d8cafd"
+        },
+        {
+          "generator": "dsh",
+          "name": "正泰电器",
+          "mode": "tracking",
+          "p1": "18.74",
+          "t1": 23.6,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "PROFIT_QUALITY_MARGIN",
+              "LEVERAGE_INVENTORY_TAIL"
+            ],
+            "add": [
+              "PROFIT_QUALITY_MARGIN",
+              "LEVERAGE_INVENTORY_TAIL",
+              "R14_COST_PASSTHROUGH",
+              "H_SHARE_DILUTION",
+              "ADD_PLAN_CANCELLED"
+            ],
+            "holding": [
+              "CASH_BRIDGE_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/SH-601877/investment-601877-2026-12-09-research-dsh.md",
+          "report_hash": "a87f886d2c2f97e1f5da76d3472939ac68147fb75e3286633d68302de7964a56",
+          "map_hash": "c71fc991900498840aae357cb4d840b74079eb4c7bd0be5563d6fb57a9a50acd"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-605499": {
+      "date": "2026-12-09",
+      "batch": "048b6da020204b398c53291ba9c14880",
+      "pack_sha256": "27095e17e4e09da8586c214ae47b387ca654a71a39589307be30393ff1bd7f1c",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "东鹏饮料",
+          "mode": "frozen",
+          "p1": "115.4",
+          "t1": 130.19,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "METHOD_COMPATIBILITY",
+              "METHOD_HANDOFF",
+              "R4",
+              "R6_FOMC_SEP_20261209",
+              "R6_Q3_BRIEFING_20261209",
+              "TEMPERATURE",
+              "TERMINAL_DIFFICULT"
+            ],
+            "add": [
+              "ADD_PLAN_20261016_CANCELLED",
+              "D5",
+              "METHOD_COMPATIBILITY",
+              "METHOD_HANDOFF",
+              "R14_COST_EVIDENCE",
+              "R14_PET_COST_2027",
+              "R4",
+              "R6_FOMC_SEP_20261209",
+              "R6_Q3_BRIEFING_20261209",
+              "TEMPERATURE",
+              "TERMINAL_DIFFICULT"
+            ],
+            "holding": [
+              "CASH_INTEGRITY",
+              "HOLD_CORE_CATEGORY_DECLINE",
+              "Q3_EARNINGS_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-research-codex.md",
+          "report_hash": "89521cb5ae5661b8832150cb1f82d467f615e6aa3e4619d6a00b29db4cbb5818",
+          "map_hash": "e68f61c8389d116268b7a560a608eeb9dc1ebb02cce2ba17b6fd294df68f2537"
+        },
+        {
+          "generator": "dsh",
+          "name": "东鹏饮料",
+          "mode": "frozen",
+          "p1": "78.91",
+          "t1": 116.76,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5"
+            ],
+            "add": [
+              "D5",
+              "R14_PET_COST_2027"
+            ],
+            "holding": [
+              "CASH_INTEGRITY",
+              "HOLD_CORE_CATEGORY_DECLINE"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-research-dsh.md",
+          "report_hash": "7a1cc4a15c991adbdc49da032817bc56dab664d4028fc4144af51dc3ece08ace",
+          "map_hash": "62d14ddedb76e73125fdd6d042b71feafc700cdcda4e82d0a3362a602b311f6f"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "HK-01211": {
+      "date": "2026-12-11",
+      "batch": "b1ba3b80ecc941468673b9a951dd4caa",
+      "pack_sha256": "c8b9a39f5ceeed533256759955ca3be3a32944d35b20563a1321b3e41150d8ea",
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "比亚迪-H",
+          "mode": "frozen",
+          "p1": "45.959",
+          "t1": 73.158,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "REPAIR_QUALITY",
+              "R4",
+              "TEMP_HK_01211_20261008",
+              "EU_R6_20261030"
+            ],
+            "add": [
+              "D5",
+              "REPAIR_QUALITY",
+              "R4",
+              "TEMP_HK_01211_20261008",
+              "R14",
+              "ADD_PLAN_20261008",
+              "EU_R6_20261030"
+            ],
+            "holding": [
+              "LIQUIDITY_REVIEW",
+              "EU_TRADE_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/HK-01211/investment-01211-2026-12-11-research-codex.md",
+          "report_hash": "9f0f7e2ce23b5340392be1767ec78883fff151de0a88227421dc897b34437be8",
+          "map_hash": "723fce6e6393a26a47989b82687f427fe89d5cce61dd562fda73818bd42293fc"
+        },
+        {
+          "generator": "dsh",
+          "name": "比亚迪-H",
+          "mode": "buy_candidate",
+          "p1": "44.081",
+          "t1": 69.414,
+          "status": {
+            "entry": "eligible",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [],
+            "add": [
+              "ADD_R14_COST_GAP",
+              "ADD_PLAN_CANCELLED"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/HK-01211/investment-01211-2026-12-11-research-dsh.md",
+          "report_hash": "5d178c8e7714eceba42d0772ad575431583442691f684d672297bbc68fe776ce",
+          "map_hash": "e01ab9a0cda8e308c468ffcc94fb66fcf05e1e24eb052c002604a020c1e05f6e"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "HK-09988": {
+      "date": "2026-12-11",
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "pack_sha256": "fd8cb6ec2dc2e7c4e1534038e45070f4431b871bbc0b777045ab0525c8ec3b09",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "阿里巴巴-W",
+          "mode": "frozen",
+          "p1": "79.553",
+          "t1": 102.98,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "PRECHECK_CROWD_VERIFY",
+              "R13",
+              "R8",
+              "R3",
+              "BIS_COMPUTE_20261119",
+              "R6_NVIDIA_CONGRESS_20261201",
+              "APEX_ENTITY_LIST_20261125"
+            ],
+            "add": [
+              "PRECHECK_CROWD_VERIFY",
+              "R13",
+              "R8",
+              "R3",
+              "R14_COST_BRIDGE",
+              "BIS_COMPUTE_20261119",
+              "R6_NVIDIA_CONGRESS_20261201",
+              "APEX_ENTITY_LIST_20261125"
+            ],
+            "holding": [
+              "ALERT_GOV_202610",
+              "R6_BIS_20261116",
+              "R6_BIS_APEX_20261123",
+              "US_ADS_DISCLOSURE_SUIT_20261119",
+              "SEC_LITIGATION_20261119"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-codex.md",
+          "report_hash": "125247f518baf15ad7e0bf1782c22a6b482a941c57e3e313c38dee7d52120da5",
+          "map_hash": "46939710131adcba10055ce2b4f2d41118f59f9a68555f9aa07cb4f28553c2c3"
+        },
+        {
+          "generator": "dsh",
+          "name": "阿里巴巴-W",
+          "mode": "frozen",
+          "p1": "46.118",
+          "t1": 61.491,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R13",
+              "R8",
+              "R3",
+              "BIS_COMPUTE_20261119",
+              "APEX_ENTITY_LIST_20261125"
+            ],
+            "add": [
+              "R13",
+              "R8",
+              "R3",
+              "BIS_COMPUTE_20261119",
+              "APEX_ENTITY_LIST_20261125",
+              "R14_COST_BRIDGE"
+            ],
+            "holding": [
+              "ALERT_GOV_202610",
+              "SEC_LITIGATION_20261119"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-dsh.md",
+          "report_hash": "c4bf0638f2a7c476048551f76cb84a202d47093dfd92bdaefce6aea9e71e4f02",
+          "map_hash": "a7ec356a58431e984160566b14ff3679687b0a0b4cae28787da96befda68be29"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-600036": {
+      "date": "2026-12-11",
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "pack_sha256": "dcbdd892acf43f43993e53378147b1275a68cf6e1742037379f0d2166b5f3bc1",
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "招商银行",
+          "mode": "frozen",
+          "p1": "37.26",
+          "t1": 50.92,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210"
+            ],
+            "add": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "ADD_PLAN_20261013",
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_BANK_TRANSMISSION",
+              "R14_OIL_CREDIT_EXPOSURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210"
+            ],
+            "holding": [
+              "HOLDING_EVENT_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-codex.md",
+          "report_hash": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104",
+          "map_hash": "fdcb829d579079fc6e8254f350ecb20f0e1fb295fcb12e745507453f7f57a4e4"
+        },
+        {
+          "generator": "dsh",
+          "name": "招商银行",
+          "mode": "buy_candidate",
+          "p1": "34.36",
+          "t1": 49.14,
+          "status": {
+            "entry": "eligible",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [],
+            "add": [
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_OIL_CREDIT_EXPOSURE"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-dsh.md",
+          "report_hash": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+          "map_hash": "76ab05f5976b607a411d241cc37e96e9e55169cc86919841d6e675bd039ab738"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-600050": {
+      "date": "2026-12-11",
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "pack_sha256": "8008efe27918ddc74c2867ab3c728bdcd6695b54e131f3d1e8825fd2e4aeab2c",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中国联通",
+          "mode": "frozen",
+          "p1": "2.36",
+          "t1": 2.8,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "EARNINGS_CHAIN",
+              "EARNINGS_INFLECTION",
+              "R9_20261026",
+              "R9_CROWDING_INPUT",
+              "TEMP_20261026",
+              "D5",
+              "R6_Q3_BRIEFING_20261211"
+            ],
+            "add": [
+              "EARNINGS_CHAIN",
+              "EARNINGS_INFLECTION",
+              "R9_20261026",
+              "R9_CROWDING_INPUT",
+              "TEMP_20261026",
+              "D5",
+              "ADD_PLAN_CANCELLED",
+              "R20_DOMESTIC_DEMAND",
+              "R14_20261026",
+              "R6_Q3_BRIEFING_20261211"
+            ],
+            "holding": [
+              "HOLD_REVIEW_2026H1",
+              "DIVIDEND_INTERRUPT"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-research-codex.md",
+          "report_hash": "af0e7af1438cd4fa8cd89f66b2e879955bb10e878af5eb6ab9d4590776c6d10e",
+          "map_hash": "a54da07de11d78210f5f5b163447625c69a4ebc99d36e8e4d56d3cf9d16f83e8"
+        },
+        {
+          "generator": "dsh",
+          "name": "中国联通",
+          "mode": "tracking",
+          "p1": "2.49",
+          "t1": 3.98,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "EARNINGS_INFLECTION",
+              "R9_CROWDING_INPUT"
+            ],
+            "add": [
+              "D5",
+              "EARNINGS_INFLECTION",
+              "R9_CROWDING_INPUT",
+              "R20_DOMESTIC_DEMAND",
+              "ADD_PLAN_CANCELLED"
+            ],
+            "holding": [
+              "DIVIDEND_INTERRUPT"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-research-dsh.md",
+          "report_hash": "5e70bf8ad5ac62e93ee47948c8c6b755641cca8b09c874cfa720ad010b521996",
+          "map_hash": "168625ba2f6ae4f37f74755c3135f1cc4b823bda64a392be3ae8ab4abc6393f0"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-600066": {
+      "date": "2026-12-11",
+      "batch": "fe7e8e6d44d247489fc1939e6aff0b6b",
+      "pack_sha256": "8103d6c8036ee6c3ccb66d97f8e6e437f880e00ec703a5b9d72820f280ac6c97",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "宇通客车",
+          "mode": "frozen",
+          "p1": "16.45",
+          "t1": 25.57,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5",
+              "R4"
+            ],
+            "add": [
+              "D5",
+              "R4",
+              "ADD_PLAN_20261015",
+              "R14_COST_20261113"
+            ],
+            "holding": [
+              "HOLD_FINANCE_CASH"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-research-codex.md",
+          "report_hash": "8199582072475947202e3cc92e326a7f214f1b147d32974482fa84a787dc8a2f",
+          "map_hash": "6a1ddd0b9df3f8de22f3d276ea58ed9632e01889c10bd410376b284e41fa4cc9"
+        },
+        {
+          "generator": "dsh",
+          "name": "宇通客车",
+          "mode": "buy_candidate",
+          "p1": "28.81",
+          "t1": 37.5,
+          "status": {
+            "entry": "eligible",
+            "add": "unknown",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [],
+            "add": [
+              "R14"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-research-dsh.md",
+          "report_hash": "28b2512fff14889ddf2efed99f04c73b98d81ae801f153bcb076a297f0a61294",
+          "map_hash": "55ecaddd7a0f1be716db54391408906a7bde080838d3cb8ef699277a25da191d"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-600089": {
+      "date": "2026-12-11",
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "pack_sha256": "f47e383a02ca2c94e5a2e396e4b7d00756ed77896406dfb2b81da32f9bbbb8f9",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "特变电工",
+          "mode": "frozen",
+          "p1": "9.95",
+          "t1": 14.61,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R6-UFLPA-20260803",
+              "R4-INDEPENDENCE-2026Q3",
+              "D5"
+            ],
+            "add": [
+              "R6-UFLPA-20260803",
+              "R4-INDEPENDENCE-2026Q3",
+              "R14-COST-20261105",
+              "R14-RESOURCE-20261105",
+              "R17-GOLD-20261105",
+              "ADD-CAPEX-2026Q3",
+              "D5",
+              "R14-2026Q4"
+            ],
+            "holding": [
+              "HOLD-UFLPA-20260803",
+              "HOLD-FCF-2026Q3",
+              "HOLD-MINORITY-2026Q3",
+              "HOLD-REGION-2026H1",
+              "HOLD-SILICON-SOURCE-20261105",
+              "HOLD-CB-20261105",
+              "HOLD-CASHFLOW",
+              "HOLD-MARGIN-MIX"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600089/investment-600089-2026-12-11-research-codex.md",
+          "report_hash": "cf9b6d99435cfbcc9a09a4403ed0d83d9828559726c8284b17a20c7a158550d0",
+          "map_hash": "a978d0e9703b8bd1de924754081c2595c63364c4dec10a60acebad05b100a486"
+        },
+        {
+          "generator": "dsh",
+          "name": "特变电工",
+          "mode": "frozen",
+          "p1": "9.58",
+          "t1": 16.29,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5"
+            ],
+            "add": [
+              "D5",
+              "R14-2026Q4"
+            ],
+            "holding": [
+              "HOLD-CASHFLOW",
+              "HOLD-MARGIN-MIX",
+              "HOLD-UFLPA-20260803"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600089/investment-600089-2026-12-11-research-dsh.md",
+          "report_hash": "d4c38a2ad60c7f7d3988755a1db070eece92697ded190def9c56f1c86f5ffe6a",
+          "map_hash": "08ac7c20d0498a1713bcf758897117476096ed998951607a90fe60e9eac48dd4"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-600875": {
+      "date": "2026-12-11",
+      "batch": "a8da960f7e514a57a611166744845604",
+      "pack_sha256": "912352b13dcbe0763b86dae1e6b87e3f34d88fa2d0fc5b75d05aec904c119a1f",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "东方电气",
+          "mode": "frozen",
+          "p1": "13.74",
+          "t1": 22.57,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "TEMP",
+              "CASH_QUAL_2026H1",
+              "R14_CASH_TEST",
+              "D5",
+              "R6_Q3_BRIEFING_20261105"
+            ],
+            "add": [
+              "TEMP",
+              "CASH_QUAL_2026H1",
+              "R14_CASH_TEST",
+              "ADD_CANCEL_2026H1",
+              "D5",
+              "R6_Q3_BRIEFING_20261105",
+              "R14_COST_TRANSFER"
+            ],
+            "holding": [
+              "CF_REVIEW_2026H1"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-research-codex.md",
+          "report_hash": "107f9b059d0159aa4d9dd875812a5039cd5ba03499576072bfd082e383b44ed0",
+          "map_hash": "f817bbbac14f02e923ead35b8bb2018a5d7fa977afc3becaa45d1f8c98435b1b"
+        },
+        {
+          "generator": "dsh",
+          "name": "东方电气",
+          "mode": "frozen",
+          "p1": "18.15",
+          "t1": 23.07,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5"
+            ],
+            "add": [
+              "D5",
+              "R14_COST_TRANSFER"
+            ],
+            "holding": [
+              "CF_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-research-dsh.md",
+          "report_hash": "3a795e2f54a8796d45faf544bf797cb8bbd614dddf457251782234508ba8cf5a",
+          "map_hash": "419742c96adb713c63d21a1f886d3b081d5f906a804a958d3557a257dab31e14"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-601899": {
+      "date": "2026-12-11",
+      "batch": "11022d6b5d52466081b428560e63dc91",
+      "pack_sha256": "13cf75ef5c8fbca86bb80d48e8434e66f0c63878d558e1d880d7a58e99556e5f",
+      "different_scopes": [
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "紫金矿业",
+          "mode": "frozen",
+          "p1": "18.74",
+          "t1": 27.35,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5_MARKET_STATE",
+              "R4_TIGHTENING_INDEPENDENCE"
+            ],
+            "add": [
+              "D5_MARKET_STATE",
+              "R14_OIL_20261026",
+              "R14_OIL_COST_UNKNOWN",
+              "R17_GOLD_20261026",
+              "R4_TIGHTENING_INDEPENDENCE"
+            ],
+            "holding": [
+              "KAMOA_20261103_OUTLOOK"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-601899/investment-601899-2026-12-11-research-codex.md",
+          "report_hash": "41b905ef03e5f661ce813fd59252986e9b860826e3caa2c96e87ce88d784ee22",
+          "map_hash": "2b4174c4a83c915d646e99d3071e8f4c12e4b73a39ea79ad29fee45ce7bfb140"
+        },
+        {
+          "generator": "dsh",
+          "name": "紫金矿业",
+          "mode": "frozen",
+          "p1": "19.77",
+          "t1": 25.67,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [
+              "D5_MARKET_STATE"
+            ],
+            "add": [
+              "D5_MARKET_STATE",
+              "R14_OIL_COST_UNKNOWN"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-601899/investment-601899-2026-12-11-research-dsh.md",
+          "report_hash": "2e9a2726e78974b790ea10a9ed91880b22bd8d56ae207223dd356b266de27a36",
+          "map_hash": "1e278acfe568237af20b1335414abb35925377ec5f02723eb3b9607f1afef07e"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-601919": {
+      "date": "2026-12-11",
+      "batch": "4cfb10ac75e24cec9d70a3d15c28868f",
+      "pack_sha256": "a1e14cd5d3836cd2551c62451764b1da04ca529519fac07ee7d7407a48cec06a",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中远海控",
+          "mode": "observation",
+          "p1": "9.67",
+          "t1": 13.78,
+          "status": {
+            "entry": "unknown",
+            "add": "unknown",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "HD2_UPSTREAM_20261117"
+            ],
+            "add": [
+              "HD2_UPSTREAM_20261117",
+              "R14_FUEL_20261103"
+            ],
+            "holding": [
+              "VALUATION_REVIEW_20261102"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-research-codex.md",
+          "report_hash": "878782005a6f6df61b27c6dfa46b6c202bda561a67b73c3d8246be119de12555",
+          "map_hash": "9e517c86a61bce5c7454637841edc277e082cedb0eba3ca6905173dca6366cc9"
+        },
+        {
+          "generator": "dsh",
+          "name": "中远海控",
+          "mode": "buy_candidate",
+          "p1": "12.96",
+          "t1": 23.79,
+          "status": {
+            "entry": "eligible",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [],
+            "add": [
+              "D5_DEEPENING",
+              "R14_FUEL"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-research-dsh.md",
+          "report_hash": "090ceae3bb6b2794692c3a5ab6ff1edbc1a6e06a28342785b87fafa6537b47c2",
+          "map_hash": "4be0f7d7573459042388349a11ab89223b1a80a9a753af31e929d0511b918710"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-601988": {
+      "date": "2026-12-11",
+      "batch": "d2a49a19bdcb4f1e9ab87e75a298a75a",
+      "pack_sha256": "ee564c547d38ad85512df0e63d7097554f3e5493dcf4be9e81c7e48df46a0a70",
+      "different_scopes": [
+        "entry"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中国银行",
+          "mode": "observation",
+          "p1": "4.97",
+          "t1": 6.86,
+          "status": {
+            "entry": "unknown",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [
+              "R6_CN_CREDIT_202611_RELEASE",
+              "R9_DIVIDEND_20261109"
+            ],
+            "add": [
+              "ADD_PLAN_CANCELLED",
+              "R14_OIL_20261109",
+              "R6_CN_CREDIT_202611_RELEASE",
+              "R9_DIVIDEND_20261109"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-601988/investment-601988-2026-12-11-research-codex.md",
+          "report_hash": "b948869e6337e67e08be429c47308ad4a1c483e66462a54b2b7f04b4615fb359",
+          "map_hash": "4d16539f6e797532547bd8aa59885dbd31f1f0fe878b35df8e6f4dc3d2631d7c"
+        },
+        {
+          "generator": "dsh",
+          "name": "中国银行",
+          "mode": "tracking",
+          "p1": "4.66",
+          "t1": 6.52,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [
+              "R9_DIVIDEND_CROWDING"
+            ],
+            "add": [
+              "ADD_PLAN_CANCELLED",
+              "R9_DIVIDEND_CROWDING"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-601988/investment-601988-2026-12-11-research-dsh.md",
+          "report_hash": "87839e7298374c61fa5be6adbd544de322a27b13907938fc93dfc6d3d6ed052f",
+          "map_hash": "7e13ab69ecf8c403f002b05af5acb94c94e95b24255c9b14bddbb470d948016d"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SH-688041": {
+      "date": "2026-12-11",
+      "batch": "a685fdd928ed4dceb3f237dd438197b7",
+      "pack_sha256": "4b65c4624ed6b3b9403488fa67647532953f7a9f68438dcf315246e149a3edcc",
+      "different_scopes": [
+        "entry"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "海光信息",
+          "mode": "tracking",
+          "p1": "30.44",
+          "t1": 30.96,
+          "status": {
+            "entry": "unknown",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R8_AI_2027",
+              "R3_TIGHT_202611",
+              "R4_STANDALONE_202611",
+              "R5_DUAL_202611",
+              "R20_DOMESTIC_202611",
+              "R6_NBS_20261116",
+              "R6_CNPRICE_20261109"
+            ],
+            "add": [
+              "R8_AI_2027",
+              "R3_TIGHT_202611",
+              "R4_STANDALONE_202611",
+              "R5_DUAL_202611",
+              "R20_DOMESTIC_202611",
+              "R6_NBS_20261116",
+              "R13_LEFT_ADD_202611",
+              "R14_COST",
+              "R6_CNPRICE_20261109",
+              "D5_DEEPENING",
+              "ADD_PLAN_CANCELLED",
+              "R14_COST_PASSTHROUGH"
+            ],
+            "holding": [
+              "HOLD_CASH_Q3",
+              "HOLD_UST10Y_20261009",
+              "OCF_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-research-codex.md",
+          "report_hash": "e82480197467c957e4fb5a2681d534b5cd3f976ccd212eff47c939a36d87a736",
+          "map_hash": "71a7f3de4d6413cdc70231bcc3b6c04c8aab36aea48954db3188714d73485d26"
+        },
+        {
+          "generator": "dsh",
+          "name": "海光信息",
+          "mode": "tracking",
+          "p1": "55.78",
+          "t1": 133.12,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R8_GATE"
+            ],
+            "add": [
+              "R8_GATE",
+              "ADD_PLAN_CANCELLED",
+              "D5_DEEPENING",
+              "R14_COST_PASSTHROUGH"
+            ],
+            "holding": [
+              "OCF_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-research-dsh.md",
+          "report_hash": "0f44b882a600502f5ba0dc971de531bbe941545f0d8c3c79764a4842abcbe0e4",
+          "map_hash": "20cc7bbee4e2a1d2aa05bcdbe34d2940a538d92491de47b0b956523c30d8d62b"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SH-688256": {
+      "date": "2026-12-11",
+      "batch": "45a21572f2aa412e83e3247139e0c73b",
+      "pack_sha256": "3e3f481e8808ac3f9cf102bef9b0424a4320f1d65842d2eb4211ee6b8a9999e1",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "寒武纪",
+          "mode": "unavailable",
+          "p1": null,
+          "t1": null,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "VAL_INPUT_V8_20261116",
+              "R8_ORDER_2026Q3"
+            ],
+            "add": [
+              "VAL_INPUT_V8_20261116",
+              "R8_ORDER_2026Q3",
+              "R14_COST_2026Q3",
+              "ADD_PLAN_20261116"
+            ],
+            "holding": [
+              "HOLD_OCF_2026Q3",
+              "HOLD_LITIGATION_20261001"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-research-codex.md",
+          "report_hash": "4560680c0b176a32d57f42e0def495f6f4bdf8750adb50edaf8556d3528eee9e",
+          "map_hash": "4cc83a54344b008daf4a1f2c727479ec1ee08aa9331c66bdeaca5f1fc653448a"
+        },
+        {
+          "generator": "dsh",
+          "name": "寒武纪",
+          "mode": "tracking",
+          "p1": "184.57",
+          "t1": null,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R8_ALPHA_GATE"
+            ],
+            "add": [
+              "R8_ALPHA_GATE",
+              "D5_DEEPENING"
+            ],
+            "holding": [
+              "CASH_CONVERSION_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-research-dsh.md",
+          "report_hash": "0e4bfb218e30ba26d9fe7bf4451ef8033706e800e1d21ee986b823db02f162a8",
+          "map_hash": "48ea5c35d042b899ea3de9e5039f16e57c05db441a84a566b68d2654ba0b2c8c"
+        }
+      ],
+      "below_both_example_gaps": null
+    },
+    "SH-688981": {
+      "date": "2026-12-11",
+      "batch": "f5db3513d9024bae99978e1022bdacd6",
+      "pack_sha256": "f80cb71cfa0572c8f64e10f1c3e0d6a3fd24eed3f4824afe383abcf89987f4db",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "中芯国际",
+          "mode": "observation",
+          "p1": "17.68",
+          "t1": 18.09,
+          "status": {
+            "entry": "unknown",
+            "add": "unknown",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "R3_NO_CUT_20261116"
+            ],
+            "add": [
+              "R3_NO_CUT_20261116",
+              "R14_COST_20261116"
+            ],
+            "holding": [
+              "HOLD_CASH_ATTRIBUTION_2026Q3"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-research-codex.md",
+          "report_hash": "f95f3487127c1d42b1f8d217dc7317922615d7e63e1b163d6073126cefbea3b3",
+          "map_hash": "26cb5dddb8d94e3bf655a24936b8ce5ed28850ca13ed98d84f4834e531777e69"
+        },
+        {
+          "generator": "dsh",
+          "name": "中芯国际",
+          "mode": "buy_candidate",
+          "p1": "13.32",
+          "t1": 30.61,
+          "status": {
+            "entry": "eligible",
+            "add": "blocked",
+            "holding": "normal"
+          },
+          "refs": {
+            "entry": [],
+            "add": [
+              "R14_COST"
+            ],
+            "holding": []
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-research-dsh.md",
+          "report_hash": "9da73d59504575a0536029439ff08003a263b803b2b52bac9e517f3864c0b3af",
+          "map_hash": "9ecb9eb5973c3110785613c817dab81237b8fdd76aec488a7aadddfe0949031b"
+        }
+      ],
+      "below_both_example_gaps": false
+    },
+    "SZ-000651": {
+      "date": "2026-12-11",
+      "batch": "8532c2bd96fd41078987d2660e1c2390",
+      "pack_sha256": "bb5bd9cf110c12ffa83b9eda2d2f3700d198dd865959cec099bf63943d677158",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "格力电器",
+          "mode": "observation",
+          "p1": "24.64",
+          "t1": 33.23,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "PRECHECK_EARNINGS_WEAK",
+              "TERMINAL_SCOPE"
+            ],
+            "add": [
+              "ADD_PLAN_20261027",
+              "ADD_PLAN_CANCELLED",
+              "PRECHECK_EARNINGS_WEAK",
+              "R14_ADD_2026Q3",
+              "R14_COST_STRESS",
+              "TERMINAL_SCOPE"
+            ],
+            "holding": [
+              "HOLDING_EARNINGS_REVIEW",
+              "HOLD_REVIEW_2026Q3"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SZ-000651/investment-000651-2026-12-11-research-codex.md",
+          "report_hash": "2f74de7c4c7b520f56b98f967f64e99f515cbeffc8e246fb76f52d4a0d680cb4",
+          "map_hash": "40e94ff1cb51562d7342d98f1884be57d88b5e97e79ca21e3f372140e3a4eab3"
+        },
+        {
+          "generator": "dsh",
+          "name": "格力电器",
+          "mode": "tracking",
+          "p1": "23.52",
+          "t1": 38.31,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "PRECHECK_EARNINGS_WEAK"
+            ],
+            "add": [
+              "PRECHECK_EARNINGS_WEAK",
+              "R14_COST_STRESS",
+              "ADD_PLAN_CANCELLED"
+            ],
+            "holding": [
+              "HOLDING_EARNINGS_REVIEW"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SZ-000651/investment-000651-2026-12-11-research-dsh.md",
+          "report_hash": "8df37ebfa6badf242cbd9639d6c28e66352d5d73ca03b07e21f94819991a80cb",
+          "map_hash": "c82812a2e840a6e55dce681d1b3f8bc7dbdbe301aac059dd7b3845fe3fd45346"
+        }
+      ],
+      "below_both_example_gaps": true
+    },
+    "SZ-002439": {
+      "date": "2026-12-11",
+      "batch": "c9fec7ca6ee544ebbff092421e38d04c",
+      "pack_sha256": "4151e7472fafbdfbb00d74ec2bbc3988e1b57d8fae968c9c11aeb34084f12c69",
+      "different_scopes": [],
+      "results": [
+        {
+          "generator": "codex",
+          "name": "启明星辰",
+          "mode": "frozen",
+          "p1": "5.46",
+          "t1": 7.04,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "PROFIT_CHAIN_2026Q3",
+              "RND_BRIDGE_2025_2026",
+              "R3_MARKET_PATH_20261106",
+              "D5"
+            ],
+            "add": [
+              "PROFIT_CHAIN_2026Q3",
+              "RND_BRIDGE_2025_2026",
+              "R3_MARKET_PATH_20261106",
+              "R14_HARDWARE_2026Q3",
+              "ADD_PLAN_20261106",
+              "D5"
+            ],
+            "holding": [
+              "HOLD_REVIEW_2026Q3"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-research-codex.md",
+          "report_hash": "8d728d40fa10b875be6564ed1f32c783efd0dfdc677010b80a279806008e31cc",
+          "map_hash": "07fc4c39d38d94226be855aec601c70138932521157f5727f551427f3cf36ca2"
+        },
+        {
+          "generator": "dsh",
+          "name": "启明星辰",
+          "mode": "frozen",
+          "p1": "6.2",
+          "t1": 11.59,
+          "status": {
+            "entry": "blocked",
+            "add": "blocked",
+            "holding": "review_required"
+          },
+          "refs": {
+            "entry": [
+              "D5"
+            ],
+            "add": [
+              "D5",
+              "R14-OIL"
+            ],
+            "holding": [
+              "GOV-MILPROC",
+              "ORDER-VISIBILITY"
+            ]
+          },
+          "original_contract": "ok",
+          "new_stage_check_only": "ok",
+          "report": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-research-dsh.md",
+          "report_hash": "46d3c7d14010ffc3cc8d782aae9542b2a8db79a74b8280406a07ce54e9665f90",
+          "map_hash": "2bff68726c0289beec6a769c45d8c0f6a7b3a530309560e11f718063bc3a289b"
+        }
+      ],
+      "below_both_example_gaps": false
+    }
+  },
+  "boundaries": {
+    "illustrations_only": true,
+    "fixed_positive_implicit_bp_and_zero_cut_expectation": [
+      {
+        "cpi_pct": 4,
+        "pressure_eps": 3.3,
+        "r2": false,
+        "r3": true
+      },
+      {
+        "cpi_pct": 4,
+        "pressure_eps": 4,
+        "r2": false,
+        "r3": false
+      },
+      {
+        "cpi_pct": 4.1,
+        "pressure_eps": 3.3,
+        "r2": true,
+        "r3": true
+      },
+      {
+        "cpi_pct": 4.1,
+        "pressure_eps": 4,
+        "r2": true,
+        "r3": false
+      }
+    ]
+  }
+}

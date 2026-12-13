@@ -20,7 +20,33 @@ python3 scripts/investment_maintenance.py validate research/investment/weekly/20
 
 严格发现允许 rN，但**发现不是采纳**。`select_adopted(root,as_of,methods)` 只选明确采用、来源哈希有效且与当前方法兼容的记录，返回 path/sha256/record 或 null；methods 是 canonical/compact 两个 `file_ref(root,path)`。它先应用所有已采用/撤销记录的 supersedes 与 withdrawn_sources，再匹配方法，防止切回旧方法时复活已撤回证据。
 
+`select` 返回空、跨方法接续或新建 adopted 前，运行 `python3 scripts/investment_maintenance.py diagnose --date YYYY-MM-DD`。按公司、trigger_id、trigger_date 对照 last_pending_id 与原证据截止，保留未完事项及撤回范围。逐项续列 pending，取消须给具体理由，完成须有覆盖原截止的正式凭证。诊断不授予采纳、方法兼容或解除资格。
+
 历史正式报告首次桥接：读原报告、对应变化/适配与 Git 或用户明确采纳依据；将当时真正有效的两份方法正文保存在 evidence（不能拿今天正文冒充当时原文），明确报告所用版本与哪些结论仍兼容，建立新的 adopted 记录并写 adoption_basis。无凭证时保留 null，按当前已采纳方法重新评估受影响事实；不是永久研究门槛。未合并 PR、较新日期、上期“已采纳”自述均不能单独证明方法生效。
+
+## 本期研究反馈
+
+完整周更在元研究前用原项目的正式档案生成一次只读索引，供元研究和变化检测定位原报告。定向刷新按受影响对象取用。单独研究、比较和适配不强制扫描整库。例中日期须替换为实际证据截止，跨工作树用 `--data-root` 指向有正式研究及冻结批次的归档根。
+
+```sh
+python3 scripts/investment_maintenance.py select --date 2026-12-12
+python3 scripts/investment_maintenance.py diagnose --date 2026-12-12
+python3 scripts/investment_weekly_feedback.py --after 2026-12-06 --as-of 2026-12-12
+```
+
+- `--after` 取上次确有覆盖的证据截止，不含该时点。`--as-of` 含该时点。只给日期按北京时间日终，执行当天最多到实际运行时刻。日内应使用带时区的完整时间。无有效上期截止时列明选取的历史区间，不能把差异称为周环比。复核首次晚到或补领凭证时从受影响日期向前补查。
+- 仅索引可经原批次、正式 v4 报告与价格文件、财报评分卡、研究完成和验收凭证核验的结果。按研究可核时间入窗，不从估值日推断下游发布时间。只读工具输出到标准输出，临时留底用 `output/`。要作为正式证据时按本期 revision 存入 weekly 的 evidence 并核原文、哈希、日期。不要把无法带走的本地原件路径当作可直接采纳的凭证。
+- `new_reports`、`new_forecasts` 与 `review_records` 分开。评分按原预测、指标、单位、期限及已记录的基准核对。未评分、不可比、缺披露或时序不清都不计成功失败。不同口径的金额、比率和每股指标不混算。重复预测与多端同一披露不能充当独立结果。
+- `groups` 按同批、同证券、同冻结包及方法文件汇总。三端同组只算一次，晚到端可以对照旧端，新报告数不重复计旧端。`different_scopes` 逐项比较状态，`eligibility_diff` 仅指一端有建仓研究资格、另一端没有。回查 `deliveries` 中完整限制引用和原文，不能由状态一致推断依据一致。价格差异另按原有估值口径核对，不改变第三端触发或共识权重。
+- 缺正式配对、无评分卡的早期样本与隔离修订不在上述分母。`gaps` 列出扫描到但无法核验的相关缺口，不是所有历史缺口的全集。无可比组时写“无法比较”，不得推断零分歧。无可用存档时保留缺口并继续市场研究。报告通过结构检查不等于事项完成、控制解除、已对外发布或实际交易。
+
+## 写入前逐项接续
+
+使用原方法作本期状态判断。若 `diagnose` 显示 `needs_recheck`，仅按独立触发证据重新核对相关待办，不能恢复已撤回来源。将新、旧事项按上市代码、原规则 ID、原触发日分开，同一公司同一规则不同日不可互相结案。一个报告可支持多项，须逐项定位它回答的不同问题。
+
+拟采纳的完整交接先作为独立候选文件保存在 `output/`。使用 `python3 scripts/investment_maintenance.py check-continuity output/investment-handoff-candidate.json` 检查声明为 `adopted` 的候选内容。命令不写文件、不代表采纳授权，不能把方法提案伪装为已采纳。普通 `proposed` 和历史记录继续用 `validate`。新建 adopted 时 `write_handoff` 复用同一检查。
+
+逐项接续 pending 的首次识别日期，取证截止不得倒退。completed 核原正式配对、冻结版本及受影响问题的回答，cancelled 必须有具体理由。完整承接撤回来源，不能在别处重新使用。若检查未通过先核对输入、补证或继续保留未决事项，不改旧文件。检查通过仍由研究者核经济含义与采纳依据。
 
 ## handoff 最小格式
 

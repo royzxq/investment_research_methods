@@ -1,0 +1,739 @@
+{
+  "generator": "codex",
+  "as_of": "2026-12-12",
+  "diagnostic_only": true,
+  "feedback": {
+    "diagnostic_only": true,
+    "after_exclusive": "2026-12-06T23:59:59.999999+08:00",
+    "through_inclusive": "2026-12-12T23:45:00+08:00",
+    "scope": "formal v4 scorecard pairs with verifiable research receipts, not publication or returns",
+    "new_reports": 77,
+    "new_forecasts": 215,
+    "review_records": {
+      "scored": 1
+    },
+    "comparable_groups": 29,
+    "different_groups": {
+      "entry": 14,
+      "add": 6,
+      "holding": 18
+    },
+    "entry_eligibility_diff": 12,
+    "groups": [
+      {
+        "batch_id": "048b6da020204b398c53291ba9c14880",
+        "security": "HK-00941",
+        "pack_sha256": "70ed6473579f85f4531a665104533e089da017c22ee1463e92b0d367b3bf9779",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "048b6da020204b398c53291ba9c14880",
+        "security": "HK-01810",
+        "pack_sha256": "4f776f697964a1348947d4bf624f408d928a6f6d3f85e71887eaf97fe4f34ad3",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "048b6da020204b398c53291ba9c14880",
+        "security": "HK-02513",
+        "pack_sha256": "9cf770e340f81f270db68b9f3ff143ab5f746f9d9f480828262e314b3d6b8e01",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "048b6da020204b398c53291ba9c14880",
+        "security": "SH-601877",
+        "pack_sha256": "30cb5741adbda486efef0b675303f2bb04061c21c95119d0d9f3f5b0f6e0cdec",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "048b6da020204b398c53291ba9c14880",
+        "security": "SH-605499",
+        "pack_sha256": "27095e17e4e09da8586c214ae47b387ca654a71a39589307be30393ff1bd7f1c",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "add",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "11022d6b5d52466081b428560e63dc91",
+        "security": "SH-601899",
+        "pack_sha256": "13cf75ef5c8fbca86bb80d48e8434e66f0c63878d558e1d880d7a58e99556e5f",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "45a21572f2aa412e83e3247139e0c73b",
+        "security": "SH-688256",
+        "pack_sha256": "3e3f481e8808ac3f9cf102bef9b0424a4320f1d65842d2eb4211ee6b8a9999e1",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "4cfb10ac75e24cec9d70a3d15c28868f",
+        "security": "SH-601919",
+        "pack_sha256": "a1e14cd5d3836cd2551c62451764b1da04ca529519fac07ee7d7407a48cec06a",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "add",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+        "security": "SH-688356",
+        "pack_sha256": "09ba60642167be3091b50f7fc71832754f62a8c7b6d7ec9e3240eae80086d926",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+        "security": "SZ-000333",
+        "pack_sha256": "7eaaf36e2e3a21e9ebdb1eb5e001e48c64674558a56d9d3ae92be9e07a4b8254",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+        "security": "SZ-300750",
+        "pack_sha256": "d1c1f7cc18df4d0881725c6f1a4fac9fd89409be8067f2d67d114e9b232fdeb1",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "8532c2bd96fd41078987d2660e1c2390",
+        "security": "SZ-000651",
+        "pack_sha256": "bb5bd9cf110c12ffa83b9eda2d2f3700d198dd865959cec099bf63943d677158",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+        "security": "HK-09988",
+        "pack_sha256": "fd8cb6ec2dc2e7c4e1534038e45070f4431b871bbc0b777045ab0525c8ec3b09",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+        "security": "SH-600036",
+        "pack_sha256": "dcbdd892acf43f43993e53378147b1275a68cf6e1742037379f0d2166b5f3bc1",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [
+          "entry",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+        "security": "SH-600050",
+        "pack_sha256": "8008efe27918ddc74c2867ab3c728bdcd6695b54e131f3d1e8825fd2e4aeab2c",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+        "security": "SH-600089",
+        "pack_sha256": "f47e383a02ca2c94e5a2e396e4b7d00756ed77896406dfb2b81da32f9bbbb8f9",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+        "security": "SH-688041",
+        "pack_sha256": "4b65c4624ed6b3b9403488fa67647532953f7a9f68438dcf315246e149a3edcc",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "a8da960f7e514a57a611166744845604",
+        "security": "SH-600875",
+        "pack_sha256": "912352b13dcbe0763b86dae1e6b87e3f34d88fa2d0fc5b75d05aec904c119a1f",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "b1ba3b80ecc941468673b9a951dd4caa",
+        "security": "HK-01211",
+        "pack_sha256": "c8b9a39f5ceeed533256759955ca3be3a32944d35b20563a1321b3e41150d8ea",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [
+          "entry",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "bcd456f030334a0c8ea5513df7573dcb",
+        "security": "HK-02318",
+        "pack_sha256": "2f3a66e37ff4ca6010a434330127b4990cf503df52da590cd8bfb2cc5244b0a7",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "add",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "c9fec7ca6ee544ebbff092421e38d04c",
+        "security": "SZ-002439",
+        "pack_sha256": "4151e7472fafbdfbb00d74ec2bbc3988e1b57d8fae968c9c11aeb34084f12c69",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "d2a49a19bdcb4f1e9ab87e75a298a75a",
+        "security": "SH-601988",
+        "pack_sha256": "ee564c547d38ad85512df0e63d7097554f3e5493dcf4be9e81c7e48df46a0a70",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [
+          "entry"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+        "security": "HK-01952",
+        "pack_sha256": "dc77651f29b5d4d01d08b339db29c68a4c69d6774dd215d382384d36ce4e2a6f",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [
+          "entry",
+          "add",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+        "security": "HK-06886",
+        "pack_sha256": "b4b52e30f2a86af64d0ef9550fd6f2295e7c379367ee3b7506e4eb70bfb6136f",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+        "security": "SH-600900",
+        "pack_sha256": "f82a340c5ba23d03a9a6b358350c79b0539b1fb914abef8c19accf043be0ba95",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+        "security": "SH-600938",
+        "pack_sha256": "473d20eebb97f8c4ca2a4ae2ebff9816a83cb8920f45c47842da82e62d51dc26",
+        "generators": [
+          "codex",
+          "dsh"
+        ],
+        "different_scopes": [
+          "holding"
+        ],
+        "eligibility_diff": false
+      },
+      {
+        "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+        "security": "SH-601717",
+        "pack_sha256": "7568146f806c3f80dda3f26d0d058ba69cd73e8d573fbe9698f47b19745b69c3",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "f5db3513d9024bae99978e1022bdacd6",
+        "security": "SH-688981",
+        "pack_sha256": "f80cb71cfa0572c8f64e10f1c3e0d6a3fd24eed3f4824afe383abcf89987f4db",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "add",
+          "holding"
+        ],
+        "eligibility_diff": true
+      },
+      {
+        "batch_id": "fe7e8e6d44d247489fc1939e6aff0b6b",
+        "security": "SH-600066",
+        "pack_sha256": "8103d6c8036ee6c3ccb66d97f8e6e437f880e00ec703a5b9d72820f280ac6c97",
+        "generators": [
+          "codex",
+          "dsh",
+          "grok"
+        ],
+        "different_scopes": [
+          "entry",
+          "add",
+          "holding"
+        ],
+        "eligibility_diff": true
+      }
+    ],
+    "gaps": [],
+    "new_by_generator": {
+      "codex": 30,
+      "dsh": 29,
+      "grok": 18
+    },
+    "groups_by_size": {
+      "3": 18,
+      "2": 11
+    },
+    "pending_code_overlap": [
+      "HK-01810",
+      "HK-09988"
+    ],
+    "distinct_batches": 15,
+    "later_than_valuation_date": 26,
+    "full_output_sha256": "86e3951d6364f2f462b8025bfb9d0d63102c3e615b7c9e86c91acd0eb3ebc85c",
+    "script_sha256": "88d1314e9e7f91ade8d4a32158832fdd44cfcac32240db15a20a43f45249d179",
+    "all_three_statuses_same": 8
+  },
+  "diagnostic": {
+    "diagnostic_only": true,
+    "as_of": "2026-12-12",
+    "reason": "method_mismatch",
+    "selected_id": null,
+    "requested_fingerprints": {
+      "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+      "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+    },
+    "latest_comparison": {
+      "path": "research/investment/weekly/2026-12-06/investment-2026-12-06-handoff.json",
+      "sha256": "0ba24441557627a8e797f54beb4cd77e44aebd8418502951647681f681747cfd",
+      "as_of": "2026-12-06",
+      "id": "investment-2026-12-06-handoff",
+      "fingerprints": {
+        "canonical": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9",
+        "compact": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+      }
+    },
+    "pending_reviews": [
+      {
+        "company": "SZ-300308",
+        "trigger_id": "R6/S5548-named-exposure",
+        "trigger_date": "2026-09-24",
+        "identified_at": "2026-10-18",
+        "evidence_cutoff": "2026-10-25",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "SZ-300502",
+        "trigger_id": "R6/S5548-named-exposure",
+        "trigger_date": "2026-09-24",
+        "identified_at": "2026-10-18",
+        "evidence_cutoff": "2026-10-25",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "SH-600276",
+        "trigger_id": "Precheck2/Hengrui-settlement",
+        "trigger_date": "2026-09-29",
+        "identified_at": "2026-10-18",
+        "evidence_cutoff": "2026-10-25",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-01276",
+        "trigger_id": "Precheck2/Hengrui-settlement",
+        "trigger_date": "2026-09-29",
+        "identified_at": "2026-10-18",
+        "evidence_cutoff": "2026-10-25",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-09926",
+        "trigger_id": "Precheck2/Akeso-income-attribution",
+        "trigger_date": "2026-10-05",
+        "identified_at": "2026-10-18",
+        "evidence_cutoff": "2026-10-25",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-09926",
+        "trigger_id": "R6/Akeso-ivonescimab-US-CRL",
+        "trigger_date": "2026-11-16",
+        "identified_at": "2026-11-22",
+        "evidence_cutoff": "2026-11-22",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-00700",
+        "trigger_id": "R6/Tencent-Q3-cash",
+        "trigger_date": "2026-11-18",
+        "identified_at": "2026-11-22",
+        "evidence_cutoff": "2026-11-22",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-09988",
+        "trigger_id": "R6/Alibaba-SepQ-cash",
+        "trigger_date": "2026-11-19",
+        "identified_at": "2026-11-22",
+        "evidence_cutoff": "2026-11-22",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-01810",
+        "trigger_id": "R6/Xiaomi-Q3-post-event",
+        "trigger_date": "2026-11-24",
+        "identified_at": "2026-11-29",
+        "evidence_cutoff": "2026-11-29",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-09926",
+        "trigger_id": "R6/Akeso-HARMONi3-squamous",
+        "trigger_date": "2026-11-30",
+        "identified_at": "2026-12-06",
+        "evidence_cutoff": "2026-12-06",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-09988",
+        "trigger_id": "R6/Alibaba-BIS-remote-access-FAQ",
+        "trigger_date": "2026-12-01",
+        "identified_at": "2026-12-06",
+        "evidence_cutoff": "2026-12-06",
+        "last_pending_id": "investment-2026-12-06-handoff",
+        "needs_recheck": false
+      }
+    ],
+    "withdrawn_handoffs": [],
+    "withdrawn_sources": [
+      {
+        "path": "research/investment/weekly/2026-10-11/investment-2026-10-11-change-decision.md",
+        "sha256": "06b59f529cf18cbfe55c08dffe10ca99ecb8c75ed5fbba6678e43fe681b2187a"
+      },
+      {
+        "path": "research/investment/weekly/2026-11-01/investment-2026-11-01-handoff.json",
+        "sha256": "fda43aaf255b7923a81eac8be8f70579b8011b09ab0c9c091de07d283b7fe08b"
+      },
+      {
+        "path": "research/investment/weekly/2026-11-06/investment-2026-11-06-handoff-r2.json",
+        "sha256": "55cb5e344a07d90e3582a607e1e1d204570f1760e46ea3b7fcbae54b2cb489b4"
+      },
+      {
+        "path": "research/investment/weekly/2026-11-06/investment-2026-11-06-handoff-r3.json",
+        "sha256": "1bcfb1598deadff205fbf0ba42b6b0c494339690b9d89a0e3b33ddc4ddc01d6c"
+      }
+    ]
+  },
+  "history_replay": [
+    {
+      "id": "investment-2026-10-18-handoff",
+      "sha256": "c3cda2e1d43a4dd7332f607e793c4fe7491832f4ecd361d5b8d3ac7033b73b63",
+      "result": "Reused withdrawn source: research/investment/weekly/2026-10-11/investment-2026-10-11-change-decision.md"
+    },
+    {
+      "id": "investment-2026-10-18-handoff-r2",
+      "sha256": "6365b7cd72261aab9d3e8e201a9ff8afcc59e106928073d3c160d477f1e7240a",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-10-25-handoff",
+      "sha256": "65477db68fd5ab53ba0eb1469ca6a5e963594e0b848433147b94e5c603f54653",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-10-25-handoff-r2",
+      "sha256": "12f1c255d7361407be9f19d8d27971880dc50116d5b558e6d27d87f5195ab960",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-01-handoff",
+      "sha256": "fda43aaf255b7923a81eac8be8f70579b8011b09ab0c9c091de07d283b7fe08b",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-06-handoff-r2",
+      "sha256": "55cb5e344a07d90e3582a607e1e1d204570f1760e46ea3b7fcbae54b2cb489b4",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-06-handoff-r3",
+      "sha256": "1bcfb1598deadff205fbf0ba42b6b0c494339690b9d89a0e3b33ddc4ddc01d6c",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-08-handoff",
+      "sha256": "7d3b35e1f7061f53c27315e3697c9f028011032b6e20e71f075f069d254fba03",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-12-handoff-r2",
+      "sha256": "d7d83ccf8f95cc0fc74bb62b86c19658b178f6b39597e98d1f90f94dda0ffac5",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-14-handoff",
+      "sha256": "23048b133151087e09249cd2d7d6f8a8ede148e1968e487f3ac696c9273169ba",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-15-handoff",
+      "sha256": "675da6be813fa77fa703bc54882702538435d5ef8a6ebf0056bcf64ce8851940",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-15-handoff-r2",
+      "sha256": "fe5e99c7734c1775716abe7158355540f575ac80e22ed6bdabfc060ab6b83093",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-16-handoff",
+      "sha256": "10bf765e2d37a5ca7a928d10d18740087f03cdf18e8be03f83a4270ec9489d95",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-17-handoff",
+      "sha256": "438ea1eda7f7b33af6cbe14bf7d2e309cb43aa713a67beda7da936b28d14dcb0",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-17-handoff-r2",
+      "sha256": "505a3e9a1530b73fc09338bad8a814bb8770886d0be781bd617dae8b69f6b369",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-17-handoff-r3",
+      "sha256": "7cd3e719592f5ee36cba721bf77b7713691256d0ce5bdbd72577510bcf0a5c45",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-17-handoff-r4",
+      "sha256": "2d3a2315614c4abdd5c30d19ebda22ee88f9d1d12fdfa0cb866a7172fb2f871a",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-17-handoff-r5",
+      "sha256": "b70d5564cd8b8d6ddd1cf615261ce74a9988a3ab43743beff47d3bf515fb142c",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-18-handoff",
+      "sha256": "5a9acfdf9369fbf93011f7c9063a17c41d5bafffd3cd1e6d0233f9919cf4ce7e",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-20-handoff",
+      "sha256": "bacf56644cd60c1db472d66424b33307e7423488a78858319d96899173b7774c",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-21-handoff",
+      "sha256": "b02304bbb8dae4c14017c8893f6d7876552380132321a5aff0ef7bb48188c4f4",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-21-handoff-r2",
+      "sha256": "90c1a5594098f10f6d1b34a35897bf0feb119fc4f33e259258836a432813b716",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-22-handoff",
+      "sha256": "bb308ba7f0fbbd32bca99cfba3c0bad8486f81c929282e95234736b1f5e70f19",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-22-handoff-r2",
+      "sha256": "d93cf9e1f0e68397130357dec36eff83da8db0c4f329fab1e3abd8f96fdc6cb4",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-22-handoff-r3",
+      "sha256": "284d4be5c941908899f7cf2180a2c82a76b0f4e2ea298936b9977f035c8b6e5e",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-22-handoff-r4",
+      "sha256": "80b7023fc6cf75ff98b1a147c4a4d6d6aa4fc7598207347704d2b06219f42d0c",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-22-handoff-r5",
+      "sha256": "38592d7d03c385b36544f88a6abd32e7ea4031aa7f62ba106efbfdd62e93cf4d",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-11-29-handoff",
+      "sha256": "c0351addb6b16caa9acc30d37b835d483ec290701d56f09b6ea5dff0a8a669ce",
+      "result": "ok"
+    },
+    {
+      "id": "investment-2026-12-06-handoff",
+      "sha256": "0ba24441557627a8e797f54beb4cd77e44aebd8418502951647681f681747cfd",
+      "result": "ok"
+    }
+  ],
+  "simulated_in_memory_only": {
+    "positive": {
+      "id": "investment-2026-12-12-handoff",
+      "checked_pending": 11,
+      "checked_withdrawn_sources": 4,
+      "checked_withdrawn_handoffs": 0
+    },
+    "rejections": [
+      "Missing pending reviews: [('SZ-300308', 'R6/S5548-named-exposure', '2026-09-24')]",
+      "Missing withdrawn sources: ['06b59f529cf18cbfe55c08dffe10ca99ecb8c75ed5fbba6678e43fe681b2187a']"
+    ]
+  }
+}

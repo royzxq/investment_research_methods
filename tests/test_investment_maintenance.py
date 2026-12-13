@@ -2,6 +2,8 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -42,6 +44,14 @@ class MaintenanceTests(unittest.TestCase):
     def live_methods(self):
         return {key: maintenance.file_ref(self.root, 'framework/' + name) for key, name in
                 [('canonical', 'investment_framework.md'), ('compact', 'investment_framework_compact.md')]}
+
+    def legacy_handoff(self, record):
+        """Simulate a historical file predating continuity checks on new writes."""
+        maintenance.validate_handoff(record, self.root)
+        path = maintenance.weekly_path(self.root, record['as_of'], 'handoff', record.get('revision'))
+        self.assertFalse(path.exists())
+        path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
+        self.assertEqual(maintenance.write_handoff(self.root, record), path)
 
     def test_state_changes_do_not_require_method_update(self):
         record = self.package()
@@ -96,8 +106,24 @@ class MaintenanceTests(unittest.TestCase):
         maintenance.write_handoff(self.root, withdrawn)
         mistaken = self.package()
         mistaken['evidence'] = [first['reports']['market_research']]
-        maintenance.write_handoff(self.root, mistaken)
+        with self.assertRaisesRegex(ValueError, 'Missing withdrawn sources'):
+            maintenance.write_handoff(self.root, mistaken)
+        mistaken['withdrawn_sources'] = withdrawn['withdrawn_sources']
+        with self.assertRaisesRegex(ValueError, 'Reused withdrawn source'):
+            maintenance.write_handoff(self.root, mistaken)
+        old_path = maintenance.weekly_path(self.root, first['as_of'], 'handoff')
+        revoked = maintenance.file_ref(self.root, old_path, as_of=first['as_of'])
+        with self.assertRaisesRegex(ValueError, 'Reused withdrawn source'):
+            maintenance.check_continuity(self.root, dict(mistaken, evidence=[revoked]))
+        self.assertEqual(maintenance.check_continuity(self.root, dict(mistaken, evidence=[]))[
+            'checked_withdrawn_handoffs'], 1)
+        self.legacy_handoff(mistaken)
         self.assertIsNone(maintenance.select_adopted(self.root, '2026-10-11', self.live_methods()))
+        info = maintenance.diagnose_adoption(self.root, '2026-10-11', self.live_methods())
+        self.assertEqual(info['reason'], 'no_active_adoption')
+        self.assertIsNone(info['latest_comparison'])
+        self.assertEqual(info['withdrawn_handoffs'], [first['id']])
+        self.assertEqual(info['withdrawn_sources'], withdrawn['withdrawn_sources'])
 
     def test_future_nested_evidence_cannot_claim_asof(self):
         record = self.package()
@@ -212,12 +238,181 @@ class MaintenanceTests(unittest.TestCase):
         (self.root / record['reports']['market_research']['path']).write_text('tampered')
         with self.assertRaisesRegex(ValueError, 'hash changed'):
             maintenance.select_adopted(self.root, '2026-10-11', self.live_methods())
+        with self.assertRaisesRegex(ValueError, 'hash changed'):
+            maintenance.diagnose_adoption(self.root, '2026-10-11', self.live_methods())
 
     def test_method_label_cannot_waive_changed_rules(self):
         record = self.package()
         maintenance.write_handoff(self.root, record)
         (self.root / 'framework/investment_framework.md').write_text('adopted rules: threshold > 4\n')
         self.assertIsNone(maintenance.select_adopted(self.root, '2026-10-11', self.live_methods()))
+        info = maintenance.diagnose_adoption(self.root, '2026-10-11', self.live_methods())
+        self.assertTrue(info['diagnostic_only'])
+        self.assertEqual(info['reason'], 'method_mismatch')
+        self.assertIsNone(info['selected_id'])
+        comparison = info['latest_comparison']
+        self.assertEqual(comparison['id'], record['id'])
+        self.assertNotIn('record', comparison)
+        self.assertNotEqual(comparison['fingerprints']['canonical'], info['requested_fingerprints']['canonical'])
+        self.assertEqual(comparison['fingerprints']['compact'], info['requested_fingerprints']['compact'])
+
+    def test_diagnosis_never_promotes_a_proposal_or_reads_future_records(self):
+        proposal = self.package(status='proposed')
+        maintenance.write_handoff(self.root, proposal)
+        with self.assertRaisesRegex(ValueError, 'adopted candidate'):
+            maintenance.check_continuity(self.root, proposal)
+        for day, reason in [('2026-10-10', 'no_history'), ('2026-10-11', 'no_adoption')]:
+            info = maintenance.diagnose_adoption(self.root, day, self.live_methods())
+            self.assertEqual(info['reason'], reason)
+            self.assertIsNone(info['selected_id'])
+            self.assertIsNone(info['latest_comparison'])
+
+    def test_diagnosis_keeps_distinct_triggers_until_evidenced_closure(self):
+        first = self.package('2026-10-09')
+        first['rule_evaluations'] = [dict(rule_id='D5', rule_status='adopted', result='triggered',
+                                         as_of=first['as_of'], affected_objects=['HK-06886'],
+                                         evidence=[first['reports']['market_research']])]
+        first['reviews'] = [dict(company='HK-06886', trigger_id='D5', trigger_date=day,
+                                 evidence_cutoff=first['as_of'], status='pending')
+                            for day in ('2026-10-08', '2026-10-09')]
+        original = maintenance.write_handoff(self.root, first)
+        before = original.read_bytes()
+        (self.root / 'framework/investment_framework.md').write_text('changed threshold > 5')
+        newer = self.package('2026-10-10', supersedes=[first['id']])
+        with self.assertRaisesRegex(ValueError, 'Missing pending reviews'):
+            maintenance.write_handoff(self.root, newer)
+        self.legacy_handoff(newer)
+        info = maintenance.diagnose_adoption(self.root, newer['as_of'], first['methods'])
+        self.assertIsNone(info['selected_id'])
+        self.assertEqual([row['trigger_date'] for row in info['pending_reviews']], ['2026-10-08', '2026-10-09'])
+        self.assertTrue(all(row['last_pending_id'] == first['id'] for row in info['pending_reviews']))
+        revision = self.package('2026-10-10', revision=2, supersedes=[newer['id']])
+        revision['rule_evaluations'] = first['rule_evaluations']
+        revision['reviews'] = [dict(first['reviews'][0], status='cancelled', reason=' '),
+                               dict(first['reviews'][1], evidence_cutoff='2026-10-08')]
+        with self.assertRaisesRegex(ValueError, 'requires a reason'):
+            maintenance.write_handoff(self.root, revision)
+        self.legacy_handoff(revision)
+        current = maintenance.diagnose_adoption(self.root, revision['as_of'], self.live_methods())
+        self.assertEqual(current['pending_reviews'], info['pending_reviews'])
+        completed = self.complete_record()
+        completed['reviews'][0]['trigger_date'] = '2026-10-09'
+        completed['reviews'].append(dict(revision['reviews'][0], reason='Trigger corrected by primary source'))
+        self.assertEqual(maintenance.check_continuity(self.root, completed)['checked_pending'], 2)
+        maintenance.write_handoff(self.root, completed)
+        info = maintenance.diagnose_adoption(self.root, completed['as_of'], self.live_methods())
+        self.assertEqual(info['pending_reviews'], [])
+        self.assertEqual(original.read_bytes(), before)
+
+    def test_continuity_checks_pending_identity_and_cutoff_even_across_methods(self):
+        first = self.package('2026-10-10')
+        earlier = self.package('2026-10-08')
+        first['rule_evaluations'] = [dict(rule_id='D5', rule_status='adopted', result='triggered',
+                                         as_of=earlier['as_of'], affected_objects=['HK-06886'],
+                                         evidence=[earlier['reports']['market_research']])]
+        row = dict(company='HK-06886', trigger_id='D5', trigger_date='2026-10-08', identified_at='2026-10-09',
+                   evidence_cutoff='2026-10-10', status='pending')
+        first['reviews'] = [row]
+        maintenance.write_handoff(self.root, first)
+        (self.root / 'framework/investment_framework.md').write_text('revised adopted rules')
+        candidate = self.complete_record()
+        candidate['rule_evaluations'] = first['rule_evaluations']
+        for change, error in [({'trigger_date': '2026-10-09'}, 'Missing pending'),
+                              ({'identified_at': None}, 'retain identified_at'),
+                              ({'evidence_cutoff': None}, 'regressed'),
+                              ({'evidence_cutoff': '2026-10-09'}, 'regressed'),
+                              ({'evidence_cutoff': '2026-10-12'}, 'Future review')]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                maintenance.check_continuity(self.root, dict(candidate, reviews=[dict(row, **change)]))
+        with self.assertRaisesRegex(ValueError, 'Duplicate review'):
+            maintenance.check_continuity(self.root, dict(candidate, reviews=[row, dict(row, status='cancelled', reason='x')]))
+        with self.assertRaisesRegex(ValueError, 'matching scope and trigger date'):
+            maintenance.check_continuity(self.root, dict(candidate, reviews=[row], rule_evaluations=[
+                dict(first['rule_evaluations'][0], trigger_date='2026-10-07')]))
+        self.assertEqual(maintenance.check_continuity(self.root, dict(candidate, reviews=[row]))['checked_pending'], 1)
+        # This report passes its own rule date but does not cover the prior evidence cutoff.
+        candidate['reviews'][0].update(trigger_date=row['trigger_date'], evidence_cutoff='2026-10-09')
+        maintenance.validate_handoff(candidate, self.root)
+        with self.assertRaisesRegex(ValueError, 'regressed'):
+            maintenance.write_handoff(self.root, candidate)
+        candidate['reviews'][0]['evidence_cutoff'] = '2026-10-10'
+        maintenance.write_handoff(self.root, candidate)
+
+    def test_completion_prefers_matching_event_date_over_later_and_undated_occurrences(self):
+        first = self.package('2026-10-08')
+        candidate = self.complete_record(valuation_date=first['as_of'])
+        default = candidate['rule_evaluations'][0]
+        earlier = dict(default, as_of=first['as_of'], trigger_date=first['as_of'],
+                       evidence=[first['reports']['market_research']])
+        later = dict(default, trigger_date='2026-10-10')
+        candidate['rule_evaluations'] = [default, later, earlier]
+        review = candidate['reviews'][0]
+        review.update(trigger_date=first['as_of'], evidence_cutoff=first['as_of'])
+        maintenance.check_continuity(self.root, candidate)
+        review['trigger_date'] = later['trigger_date']
+        with self.assertRaisesRegex(ValueError, 'trigger evidence'):
+            maintenance.check_continuity(self.root, candidate)
+        # A legacy undated evaluation remains usable in the absence of a dated match.
+        candidate['rule_evaluations'] = [dict(earlier, trigger_date=None), later]
+        review['trigger_date'] = first['as_of']
+        maintenance.check_continuity(self.root, candidate)
+        candidate['rule_evaluations'].append(dict(earlier, result='invalidated'))
+        with self.assertRaisesRegex(ValueError, 'matching scope and trigger date'):
+            maintenance.check_continuity(self.root, candidate)
+
+    def test_partial_withdrawal_keeps_independent_pending_without_adopting_old_package(self):
+        first = self.package('2026-10-09')
+        for day, source in zip(('2026-10-08', '2026-10-09'), first['reports'].values()):
+            first['rule_evaluations'].append(dict(rule_id='D5', rule_status='adopted', result='triggered',
+                as_of=first['as_of'], trigger_date=day, affected_objects=['HK-06886'], evidence=[source]))
+            first['reviews'].append(dict(company='HK-06886', trigger_id='D5', trigger_date=day,
+                evidence_cutoff=first['as_of'], status='pending'))
+        maintenance.write_handoff(self.root, first)
+        correction = self.package('2026-10-10', status='withdrawn')
+        correction['withdrawn_sources'] = [first['reports']['market_research']]
+        maintenance.write_handoff(self.root, correction)
+        info = maintenance.diagnose_adoption(self.root, correction['as_of'], self.live_methods())
+        self.assertIsNone(info['selected_id'])
+        self.assertEqual([item['trigger_date'] for item in info['pending_reviews']], ['2026-10-09'])
+        self.assertTrue(info['pending_reviews'][0]['needs_recheck'])
+        candidate = self.package()
+        candidate['withdrawn_sources'] = correction['withdrawn_sources']
+        with self.assertRaisesRegex(ValueError, 'Missing pending reviews'):
+            maintenance.write_handoff(self.root, candidate)
+        candidate['reviews'] = first['reviews'][1:]
+        candidate['rule_evaluations'] = first['rule_evaluations'][1:]
+        maintenance.write_handoff(self.root, candidate)
+        renewed = maintenance.diagnose_adoption(self.root, candidate['as_of'], self.live_methods())
+        self.assertEqual(renewed['selected_id'], candidate['id'])
+        self.assertFalse(renewed['pending_reviews'][0]['needs_recheck'])
+
+    def test_continuity_cli_checks_only_strictly_earlier_revisions_without_writing(self):
+        first = self.package(revision=2)
+        source = self.package('2026-10-09')['reports']['market_research']
+        first['withdrawn_sources'] = [source]
+        maintenance.write_handoff(self.root, first)
+        candidate = self.package(revision=10, supersedes=[first['id']])
+        for day, revision in [(candidate['as_of'], 11), ('2026-10-12', None)]:
+            future = maintenance.weekly_path(self.root, day, 'handoff', revision)
+            future.parent.mkdir(parents=True, exist_ok=True)
+            future.write_text('unreadable future draft')
+        draft = self.root / 'output' / 'candidate.json'
+        draft.parent.mkdir()
+        cmd = [sys.executable, '-B', maintenance.__file__, '--root', str(self.root), 'check-continuity', str(draft)]
+        draft.write_text(json.dumps(candidate))
+        failed = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn('Missing withdrawn sources', failed.stderr)
+        candidate['withdrawn_sources'] = [dict(path=source['path'], sha256=source['sha256'])]
+        draft.write_text(json.dumps(candidate))
+        before = {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()}
+        result = json.loads(subprocess.check_output(cmd, text=True))
+        self.assertEqual(result, dict(read_only=True, passed=True, id=candidate['id'], checked_pending=0,
+                                      checked_withdrawn_sources=1, checked_withdrawn_handoffs=0))
+        self.assertEqual(before, {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()})
+        maintenance.write_handoff(self.root, candidate)
+        # Replaying the first adoption must not read its own or later withdrawal lists.
+        self.assertEqual(maintenance.check_continuity(self.root, first)['checked_withdrawn_sources'], 0)
 
     def test_reviewed_compatibility_is_explicit(self):
         record = self.package()
@@ -231,6 +426,9 @@ class MaintenanceTests(unittest.TestCase):
         maintenance.write_handoff(self.root, record)
         self.assertIsNotNone(maintenance.select_adopted(self.root, '2026-10-11', self.live_methods()))
         self.assertIsNotNone(maintenance.select_adopted(self.root, '2026-10-11', old))
+        info = maintenance.diagnose_adoption(self.root, '2026-10-11', self.live_methods())
+        self.assertEqual(info['reason'], 'compatible')
+        self.assertEqual(info['selected_id'], record['id'])
 
     def test_only_restricted_observation_block_ignored(self):
         self.assertEqual(maintenance.method_fingerprint(self.state_doc(10)), maintenance.method_fingerprint(self.state_doc(11)))
@@ -357,6 +555,25 @@ class MaintenanceTests(unittest.TestCase):
         for key, path in (('report', report), ('price_map', price)):
             completion[key] = maintenance.file_ref(self.root, path, as_of='2026-10-11')
         return record
+
+    def test_d5_completion_uses_company_snapshot_not_weekly_or_live_method(self):
+        record = self.complete_v4_record()
+        review = record['reviews'][0]
+        for key, ref in review['completion'].items():
+            path = self.root / ref['path']
+            path.write_text(path.read_text().replace('offline_gate', 'D5:issuer'))
+            review['completion'][key] = maintenance.file_ref(self.root, path, as_of=record['as_of'])
+        (self.root / 'framework/investment_framework.md').write_text('<!-- d5-instance-stage: v1 -->\n')
+        record['methods'] = maintenance.freeze_methods(self.root, record['as_of'], 2)
+        review['compatibility_review'] = record['reports']['change_decision']
+        maintenance.validate_handoff(record, self.root)
+        # The same incomplete D5 instance cannot pass under a marked company snapshot.
+        report = self.root / review['completion']['report']['path']
+        review['methods'] = record['methods']
+        report.write_text(report.read_text().replace('## 0.', '## 0. ' + review['methods']['canonical']['sha256']))
+        review['completion']['report'] = maintenance.file_ref(self.root, report, as_of=record['as_of'])
+        with self.assertRaisesRegex(ValueError, 'D5.clearance'):
+            maintenance.validate_handoff(record, self.root)
 
     def test_company_completion_v4_requires_complete_valid_audit_and_visible_view(self):
         from scripts import research_consistency as checks
@@ -585,7 +802,9 @@ class MaintenanceTests(unittest.TestCase):
 
     def test_supersession_cannot_point_to_unknown_record(self):
         record = self.package(supersedes=['missing'])
-        maintenance.write_handoff(self.root, record)
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            maintenance.write_handoff(self.root, record)
+        self.legacy_handoff(record)
         with self.assertRaisesRegex(ValueError, 'missing'):
             maintenance.select_adopted(self.root, '2026-10-11', self.live_methods())
 

@@ -600,8 +600,17 @@ def classify(code, as_of, cache, call, *, threshold_pp=None):
             result['gaps'].append('missing same-day ChinaBond CNY 10Y')
     else:
         evidence = build(code, effective, cache, call, include_dividends=False)
-        result.update(trailing_yield=evidence['trailing_yield'], government_10y=evidence['government_10y'], gaps=evidence['gaps'])
+        result.update(government_10y=evidence['government_10y'], gaps=evidence['gaps'])
         result['sources'].update(evidence['sources'])
+        # Both daily_basic queries describe the same security and trading day.
+        # Preserve both source receipts without choosing a value on disagreement.
+        window_yield = number(latest[0]['dv_ttm'])
+        exact = evidence['trailing_yield']
+        if exact is not None and exact['value'] != window_yield:
+            result['gaps'].append(f"conflicting dv_ttm on {effective}: quote_search={window_yield}%, "
+                                  f"daily_basic={exact['value']}%")
+            return result
+        result['trailing_yield'] = exact
     result['spread_pp'] = screening_spread(result['trailing_yield'], result['government_10y'])
     if result['trailing_yield']:
         result['trailing_yield']['basis'] = 'gross_ttm'

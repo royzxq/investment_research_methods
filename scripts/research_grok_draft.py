@@ -202,6 +202,10 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
         draft_path = (folder / DRAFT).relative_to(run)
         control_check = (f'在单股工作目录运行 python3 research_control_links.py {draft_path}，'
                          '逐条核对列出的限制范围、监测项 ID、作用域及状态，按研究证据修齐后再提交。')
+    if frozen.get('d5_instances'):
+        control_check += ('本批另核 D5 重建阶段。保留旧计划完整 ID，新计划用 D5:<实例>。'
+                          'R21 只退出深化时填 clearance.stage=waiting_review，保留相应限制。'
+                          '重建及逐股复评完成并附证据才可填 rebuild_review_complete 解除。')
     previous = folder.parent / SUBMITTED
     if not previous.is_file():
         previous = folder.parent / DRAFT
@@ -371,7 +375,8 @@ def _assemble(folder, root, request, task, frozen, bundle_path, digest):
     except ValueError as exc:
         failures.append(f'earnings: {exc}')
     try:
-        sections[7] += '\n\n' + research_consistency.render_report_block(audit, document, root=root)
+        sections[7] += '\n\n' + research_consistency.render_report_block(
+            audit, document, root=root, d5_instances=frozen.get('d5_instances', False))
     except ValueError as exc:
         failures.append(f'audit: {exc}')
     try:

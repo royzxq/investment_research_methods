@@ -1,0 +1,129 @@
+{
+  "diagnostic_only": true,
+  "as_of": "2026-12-12",
+  "reason": "method_mismatch",
+  "selected_id": null,
+  "requested_fingerprints": {
+    "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+    "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+  },
+  "latest_comparison": {
+    "path": "research/investment/weekly/2026-12-06/investment-2026-12-06-handoff.json",
+    "sha256": "0ba24441557627a8e797f54beb4cd77e44aebd8418502951647681f681747cfd",
+    "as_of": "2026-12-06",
+    "id": "investment-2026-12-06-handoff",
+    "fingerprints": {
+      "canonical": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9",
+      "compact": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+    }
+  },
+  "pending_reviews": [
+    {
+      "company": "SZ-300308",
+      "trigger_id": "R6/S5548-named-exposure",
+      "trigger_date": "2026-09-24",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "SZ-300502",
+      "trigger_id": "R6/S5548-named-exposure",
+      "trigger_date": "2026-09-24",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "SH-600276",
+      "trigger_id": "Precheck2/Hengrui-settlement",
+      "trigger_date": "2026-09-29",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-01276",
+      "trigger_id": "Precheck2/Hengrui-settlement",
+      "trigger_date": "2026-09-29",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-09926",
+      "trigger_id": "Precheck2/Akeso-income-attribution",
+      "trigger_date": "2026-10-05",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-09926",
+      "trigger_id": "R6/Akeso-ivonescimab-US-CRL",
+      "trigger_date": "2026-11-16",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-00700",
+      "trigger_id": "R6/Tencent-Q3-cash",
+      "trigger_date": "2026-11-18",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-SepQ-cash",
+      "trigger_date": "2026-11-19",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/Xiaomi-Q3-post-event",
+      "trigger_date": "2026-11-24",
+      "identified_at": "2026-11-29",
+      "evidence_cutoff": "2026-11-29",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-09926",
+      "trigger_id": "R6/Akeso-HARMONi3-squamous",
+      "trigger_date": "2026-11-30",
+      "identified_at": "2026-12-06",
+      "evidence_cutoff": "2026-12-06",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-BIS-remote-access-FAQ",
+      "trigger_date": "2026-12-01",
+      "identified_at": "2026-12-06",
+      "evidence_cutoff": "2026-12-06",
+      "last_pending_id": "investment-2026-12-06-handoff"
+    }
+  ],
+  "withdrawn_handoffs": [],
+  "withdrawn_sources": [
+    {
+      "path": "research/investment/weekly/2026-10-11/investment-2026-10-11-change-decision.md",
+      "sha256": "06b59f529cf18cbfe55c08dffe10ca99ecb8c75ed5fbba6678e43fe681b2187a"
+    },
+    {
+      "path": "research/investment/weekly/2026-11-01/investment-2026-11-01-handoff.json",
+      "sha256": "fda43aaf255b7923a81eac8be8f70579b8011b09ab0c9c091de07d283b7fe08b"
+    },
+    {
+      "path": "research/investment/weekly/2026-11-06/investment-2026-11-06-handoff-r2.json",
+      "sha256": "55cb5e344a07d90e3582a607e1e1d204570f1760e46ea3b7fcbae54b2cb489b4"
+    },
+    {
+      "path": "research/investment/weekly/2026-11-06/investment-2026-11-06-handoff-r3.json",
+      "sha256": "1bcfb1598deadff205fbf0ba42b6b0c494339690b9d89a0e3b33ddc4ddc01d6c"
+    }
+  ]
+}

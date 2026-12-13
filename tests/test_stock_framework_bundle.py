@@ -41,6 +41,11 @@ class FrameworkBundleTests(unittest.TestCase):
         self.assertIn('JSON仍v4/audit-v7', prompt)
         self.assertNotIn('stock-research-audit/v6', prompt)
         self.assertIn('全部八份冻结哈希', prompt)
+        self.assertIn('全部八份框架SHA256', prompt)
+        self.assertIn('按主策略读取共享规则、对应正文和适用模板', prompt)
+        self.assertNotIn('只使用该目录的 investment_framework_compact.md', prompt)
+        self.assertNotIn('两份框架SHA256', prompt)
+        self.assertIn('--d5-instances', prompt)
         self.assertIn('少数核心管线的成败会明显改变公司整体估值时', prompt)
         self.assertIn('仅普通策略命中冻结框架的 AI 业务调用条件时', prompt)
         runner.verify_prepared(run, (run/'request.json').read_bytes(), self.root)
@@ -105,8 +110,11 @@ class FrameworkBundleTests(unittest.TestCase):
         route = json.dumps(task['data_pack_meta']['research_route'], ensure_ascii=False)
         old = runner.make_prompt(*args).decode()
         self.assertEqual(old.count(route), 2)
-        for prompt in (frozen['prompt'], runner.make_prompt(*args, attempt=2, single_copy_inputs=True)):
+        for prompt in (frozen['prompt'], runner.make_prompt(*args, attempt=2, single_copy_inputs=True,
+                                                           d5_instances=frozen['d5_instances'])):
             text = prompt.decode()
+            self.assertIn('全部八份框架SHA256', text)
+            self.assertIn('--d5-instances', text)
             self.assertEqual(text.count(route), 1)
             self.assertIn(b'<research_data_pack>\n' + packs[task['task_id']] + b'\n</research_data_pack>', prompt)
             context = json.loads(text.split('上游触发与缺口（待核验，不作事实证明）：\n')[1].splitlines()[0])
@@ -212,6 +220,20 @@ class FrameworkBundleTests(unittest.TestCase):
         self.enable_bundle()
         runner.verify_prepared(run, (run/'request.json').read_bytes(), self.root)
         self.assertEqual(path.read_bytes(), prompt)
+
+    def test_pre_marker_v4_v11_replays_original_prompt_after_upgrade(self):
+        old = ROOT / 'research/investment/weekly/2026-12-06/evidence/investment-2026-12-06-handoff-methods'
+        for name in bundle.BUNDLE:
+            shutil.copyfile(old/name, self.root/'framework'/name)
+        run = self.prepare()
+        folder = run/'execution/SH-600066/codex'
+        before = {name: (folder/name).read_bytes() for name in ('prompt.txt', 'input.json')}
+        self.assertIn('两份框架SHA256'.encode(), before['prompt.txt'])
+        self.assertNotIn(b'--d5-instances', before['prompt.txt'])
+        self.enable_bundle()
+        _, _, _, inputs = runner.verify_prepared(run, (run/'request.json').read_bytes(), self.root)
+        self.assertFalse(inputs['SH-600066', 'codex']['d5_instances'])
+        self.assertEqual({name: (folder/name).read_bytes() for name in before}, before)
 
     def test_early_v2_snapshot_keeps_original_rule_bytes_after_scope_migration(self):
         old = ROOT / 'research/investment/weekly/2026-11-17/evidence/investment-2026-11-17-handoff-r2-methods'
@@ -335,6 +357,11 @@ class FrameworkBundleTests(unittest.TestCase):
         self.assertEqual(set(hashes), set(bundle.BUNDLE))
         for name in bundle.BUNDLE:
             self.assertEqual(files[name], (run/'framework-snapshot'/name).read_bytes())
+        self.fixture.request_path.write_bytes(raw)
+        recovered = runner.prepare_recovery_request(self.fixture.request_path, run, self.root)
+        prompt = (recovered/'execution/SH-600066/dsh/prompt.txt').read_text()
+        self.assertIn('全部八份框架SHA256', prompt)
+        self.assertIn('--d5-instances', prompt)
 
     def test_future_default_does_not_invalidate_frozen_bundle_contract(self):
         self.enable_bundle(); run = self.prepare()

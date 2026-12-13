@@ -180,6 +180,11 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
         write_new(dest/name, (json.dumps(value, ensure_ascii=False, indent=2, default=str) + '\n').encode())
     write_new(dest/'reading.md', ('\n'.join(reading) + '\n').encode())
     guide = Path(__file__).with_name('templates').joinpath('research-authoring-v1.md').read_text(encoding='utf-8')
+    d5_option = ' --d5-instances' if frozen.get('d5_instances') else ''
+    if d5_option:
+        for command in ('render', 'check'):
+            invocation = 'python3 scripts/research_consistency.py ' + command
+            guide = guide.replace(invocation + ' ', invocation + d5_option + ' ')
     bindings = dict(attempt=folder, scratch=folder/'agent', forms=dest, generator=generator,
                     report=staged/frozen['targets']['report_path'], price=staged/frozen['targets']['price_map_path'])
     assignments = '\n'.join(f'{key}={shlex.quote(str(value))}' for key, value in bindings.items())
@@ -195,7 +200,7 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
             '新建底稿时将 price-input.json、audit.json、acceptance.json 复制到本次 agent/ 再填。'
             'null 是待填项，按实际证据决定合法空值。数组中的样板行按事实增删。选择适用模型，从 valuation-models.json '
             '取同名对象填入 audit.valuation。P1/T1 从报告明确结论提取。price-input 是 stock_price_map.py build 的输入。'
-            '用 research_consistency.py render --audit ... --acceptance ... --price-map ... 生成报告块，然后运行原 check。'
+            f'用 research_consistency.py render{d5_option} --audit ... --acceptance ... --price-map ... 生成报告块，然后运行原 check{d5_option}。'
             '字段枚举、条件变体及可直接运行的本股命令见同目录 format.md；按报错字段修正底稿。'
             '字段和报错可查对应契约与校验器源码。\n')
 

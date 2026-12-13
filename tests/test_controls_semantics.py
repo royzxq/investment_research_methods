@@ -12,6 +12,106 @@ from research_audit_fixture import audit_for
 
 
 class ControlsSemanticsTests(unittest.TestCase):
+    def test_d5_rebuilding_instances_share_stage_checks_only_with_the_new_method(self):
+        doc = prices.build_document(sample())
+        check = audit_for(doc)
+        rule = dict(scope=['add'], action='eligibility', status='clear', lifecycle='persistent',
+                    reason='offline R21 exit', release_conditions=['rebuilding and company review'])
+        check['constraints'] = [rule]
+        for ident in ('D5', 'D5:plan-1', 'D5_ADD_SUSPENSION', 'D5_DEEPENING', 'D5_DEEPENING_ADD_PAUSE',
+                      'D5_MARKET_STATE', 'D5_REPAIR', 'D5_REPAIR_20261011', 'D5_REPAIR_20261013',
+                      'D5_ROTATION_FREEZE', ' D5_DEEPENING '):
+            with self.subTest(ident=ident):
+                rule.update(id=ident, clearance=dict(stage='waiting_review', evidence=['R21 exit']))
+                if ident == 'D5':
+                    with self.assertRaisesRegex(ValueError, 'D5 waiting'):
+                        audit.validate_audit(check, doc)
+                else:
+                    audit.validate_audit(check, doc)
+                for stage in ('deepening', 'unknown', 'waiting_review', 'rebuild_pending_company_review'):
+                    rule['clearance']['stage'] = stage
+                    with self.assertRaisesRegex(ValueError, 'D5 waiting'):
+                        audit.validate_audit(check, doc, d5_instances=True)
+                rule['clearance'] = dict(stage='rebuild_review_complete', evidence=['reviewed'])
+                audit.validate_audit(check, doc, d5_instances=True)
+        for ident in ('D50', 'D5_INDEPENDENT_REVIEW', 'R14'):
+            rule.update(id=ident, reason='independent of D5', clearance=dict(evidence=['reviewed']))
+            audit.validate_audit(check, doc, d5_instances=True)
+        rule['id'] = 'D5: '
+        with self.assertRaisesRegex(ValueError, 'D5 instance'):
+            audit.validate_audit(check, doc, d5_instances=True)
+
+    def test_d5_plans_remain_separate_and_do_not_expand_add_to_entry(self):
+        value = sample()
+        ids = ['D5:plan-1', 'D5:plan-2']
+        value['research_controls']['add'] = dict(status='blocked', refs=ids)
+        doc = prices.build_document(value)
+        check = audit_for(doc)
+        check['constraints'] = [dict(id=ident, scope=['add'], status='blocking', action='eligibility',
+            reason='R21 exit', release_conditions=['company review'], lifecycle='persistent',
+            clearance=dict(stage='waiting_review', evidence=[])) for ident in ids]
+        check['release_all_of']['add'] = ids
+        result = audit.validate_audit(check, doc, d5_instances=True)
+        self.assertEqual(result['unresolved_constraints'], dict(entry=[], add=ids, holding=[]))
+        row = check['constraints'][1]
+        row['clearance']['stage'] = 'rebuild_review_complete'
+        with self.assertRaisesRegex(ValueError, 'contradicts unresolved'):
+            audit.validate_audit(check, doc, d5_instances=True)
+        del row['clearance']
+        with self.assertRaisesRegex(ValueError, 'D5.clearance'):
+            audit.validate_audit(check, doc, d5_instances=True)
+
+    def test_d5_instance_cli_check_and_render_respect_frozen_method_option(self):
+        doc = prices.build_document(sample())
+        check = audit_for(doc)
+        check['constraints'] = [dict(id='D5:plan-1', scope=['add'], status='clear', action='eligibility',
+            lifecycle='persistent', reason='R21 exit', release_conditions=['company review'],
+            clearance=dict(stage='waiting_review', evidence=['offline R21 exit']))]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/'price.json').write_text(json.dumps(doc))
+            (root/'audit.json').write_text(json.dumps(check))
+            (root/'report.md').write_text(audit.render_report_block(check, doc))
+            for command in (['render', '--audit', 'audit.json'], ['check', '--report', 'report.md']):
+                args = [sys.executable, audit.__file__, *command, '--price-map', 'price.json']
+                old = subprocess.run(args, cwd=root, capture_output=True, text=True)
+                self.assertEqual(old.returncode, 0, old.stderr)
+                new = subprocess.run([*args, '--d5-instances'], cwd=root, capture_output=True, text=True)
+                self.assertEqual(new.returncode, 2, new.stderr)
+                self.assertIn('D5 waiting', new.stderr)
+
+    def test_d5_instance_release_checks_old_claim_even_when_reclassified_not_applicable(self):
+        ident = 'D5_DEEPENING'
+        value = sample()
+        value['research_controls']['add'] = dict(status='unknown', refs=[ident])
+        old_doc = prices.build_document(value)
+        old = audit_for(old_doc)
+        rule = dict(id=ident, scope=['add'], status='unknown', action='eligibility', lifecycle='persistent',
+                    reason='old research', release_conditions=['company review'])
+        old['constraints'] = [rule]
+        old['release_all_of']['add'] = [ident]
+        doc = prices.build_document(sample())
+        check = audit_for(doc)
+        release = dict(rule, status='not_applicable')
+        check['constraints'] = [release]
+        audit.validate_scoped_controls(check, doc, d5_instances=True)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            historical = audit.render_report_block(old, old_doc)
+            (root/'old.md').write_text(historical)
+            check['baseline'] = dict(report_path='old.md')
+            release['clearance'] = dict(stage='waiting_review', evidence=['R21 exit'],
+                                        covers=[audit.constraint_claim_sha256(rule)])
+            audit.validate_scoped_controls(check, doc, root=root)
+            with self.assertRaisesRegex(ValueError, 'D5 baseline release'):
+                audit.validate_scoped_controls(check, doc, root=root, d5_instances=True)
+            release['clearance'].update(stage='rebuild_review_complete', evidence=['reviewed'])
+            audit.validate_scoped_controls(check, doc, root=root, d5_instances=True)
+            release['id'] = 'D5:replacement'
+            with self.assertRaisesRegex(ValueError, 'baseline constraint omitted'):
+                audit.validate_scoped_controls(check, doc, root=root, d5_instances=True)
+            self.assertEqual((root/'old.md').read_text(), historical)
+
     def test_check_cli_requires_lifecycle_baseline_coverage_before_accepting_release(self):
         value=sample();value['research_controls']['add']=dict(status='blocked',refs=['X'])
         old_doc=prices.build_document(value);old=audit_for(old_doc)

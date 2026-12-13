@@ -127,6 +127,7 @@ def validate_research_report(report, price, frozen, request, root, *, new_delive
         earnings_scorecard.validate_report(report, frozen['earnings_input'], request['batch_id'], price)
     contract = frozen['delivery']
     return research_consistency.validate_report(report, price, root=root, new_delivery=new_delivery,
+        d5_instances=frozen['d5_instances'],
         expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
         require_lifecycle=contract['price_schema'] == 'stock-research/v4' and contract != OLD_TWO_PRICE_CONTRACT,
         require_acceptance=contract['price_schema'] == 'stock-research/v4' and contract not in (
@@ -371,7 +372,8 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
-                delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False):
+                delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False,
+                d5_instances=False):
     delivery = NEW_CONTRACT if delivery is None else delivery
     single_copy_inputs = single_copy_inputs and delivery == FORECAST_CONTRACT
     contract = NEUTRAL_CONTRACT if delivery == FORECAST_CONTRACT else delivery
@@ -503,11 +505,22 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
                    '敏感性优先复算，不能量化保留原因而非编数；不确定但可设界仍给有界估值/观察，不为格式撤回报价，也不为接近别端或市价调参数。'
                    '仅新冻结v10/audit-v7适用，旧v1–v9提示/合同不变，结构算术通过不证明经济中性。\n\n')
     has_strategy_bundle = set(stock_framework_bundle.STRATEGY_BUNDLE).issubset(frameworks)
+    if d5_instances:
+        prefix += ('本批按完整 ID 逐项核对 D5 的重建阶段与逐股复评证据。'
+                   'research_consistency.py 的 render 和 check 均须加 --d5-instances。\n\n')
     if has_strategy_bundle:
         has_ai_supplement = stock_framework_bundle.AI_SUPPLEMENT in frameworks
         scope = ('按主策略读取适用的冻结文件，' if has_ai_supplement else
                  '前文只列两份框架的阅读要求扩展为本批快照内全部六份文件，')
         file_count = {6: '六', 7: '七', 8: '八'}[len(frameworks)]
+        # The same eight-file snapshot schema and v11 delivery contract predate
+        # this change. Only the new frozen method may revise the prompt bytes.
+        if d5_instances:
+            prefix = prefix.replace('输入包路径及SHA256、两份框架SHA256', f'输入包路径及SHA256、全部{file_count}份框架SHA256', 1)
+            prefix = prefix.replace('只使用该目录的 investment_framework_compact.md 与 investment_framework.md；'
+                                    '不得重新读取工作区 framework/ 下的正文作方法输入。两份字节和指纹已冻结',
+                                    '只使用该目录的冻结方法，按主策略读取共享规则、对应正文和适用模板。'
+                                    f'不得重新读取工作区 framework/ 下的正文作方法输入。全部{file_count}份字节和指纹已冻结', 1)
         prefix += (f'本批采用股票策略拆分依赖包：{scope}'
                    '不得读取工作区现行方法替代冻结依赖。先按stock_research_common.md的C0和用户持有目的'
                    '确定dividend/non_dividend，在报告§0声明理由；有分红不自动路由。'
@@ -845,6 +858,11 @@ def migrate_legacy_prepared(run, request, raw, packs, root):
 
 
 def snapshot_hashes(run):
+    frameworks, document, _ = _verified_snapshot(run)
+    return frameworks, document
+
+
+def _verified_snapshot(run):
     folder = run / 'framework-snapshot'
     document = _strict_json((folder / 'manifest.json').read_bytes(), 'framework snapshot')
     if (not isinstance(document, dict) or not isinstance(document.get('schema_version'), str)
@@ -894,7 +912,7 @@ def snapshot_hashes(run):
         # against live files which may have moved since preparation.
         _, handoff_raw = _artifact(maintenance['handoff'], folder, 'snapshot maintenance handoff')
         validate_handoff(_strict_json(handoff_raw, 'frozen maintenance handoff'), folder / 'maintenance')
-    return frameworks, document
+    return frameworks, document, frozen_contents[FRAMEWORKS[0]]
 
 
 def planned_generators(request, plan):
@@ -907,7 +925,8 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
         raise ValueError('prepared request differs from original immutable request')
     if not (run / 'framework-snapshot').exists():
         migrate_legacy_prepared(run, request, raw, packs, root)
-    frameworks, snapshot = snapshot_hashes(run)
+    frameworks, snapshot, canonical = _verified_snapshot(run)
+    d5_instances = research_consistency.d5_instances_enabled(canonical)
     single_copy_inputs = snapshot.get('single_copy_inputs', False) and snapshot.get('delivery_contract') == FORECAST_CONTRACT
     runtime_plan = research_runtime.load_plan(run, request, raw, snapshot)
     if research_runtime.grok_first(runtime_plan) != (snapshot.get('evidence_workflow') == research_shared_evidence.GROK_WORKFLOW):
@@ -944,6 +963,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                  frameworks, targets, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                                  ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
+                                 d5_instances=d5_instances,
                                  single_copy_inputs=single_copy_inputs)
             if (input_folder / 'prompt.txt').read_bytes() != prompt:
                 raise ValueError(f"prepared prompt mismatch: {task['task_id']} {generator}")
@@ -953,6 +973,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             if _strict_json((folder / 'receipt-schema.json').read_bytes(), 'receipt schema') != receipt_schema(request, task, generator, targets):
                 raise ValueError('prepared receipt schema mismatch')
             verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
+                                                         d5_instances=d5_instances,
                                                          authoring_aids=snapshot.get('authoring_aids'),
                                                          single_copy_inputs=single_copy_inputs,
                                                          targets=targets, input_folder=input_folder,
@@ -981,6 +1002,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
               else research_runtime.load_config(runtime_config))
     runtime_plan = research_runtime.build_plan(request, raw, config)
     contents = framework_bytes(root)
+    d5_instances = research_consistency.d5_instances_enabled(contents[FRAMEWORKS[0]])
     frameworks = {name: sha(body) for name, body in contents.items()}
     prepared = []
     for task in request['tasks']:
@@ -1004,6 +1026,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                             sha256=baseline['sha256'])
         prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
+                             d5_instances=d5_instances,
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
                              evidence_workflow=snapshot.get('evidence_workflow'),
@@ -1150,6 +1173,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
         target = run / 'framework-snapshot' / relative
         write_new(target, body)
         target.chmod(0o444)
+    d5_instances = research_consistency.d5_instances_enabled(files[FRAMEWORKS[0]])
     for task, targets in prepared:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
         baseline = (snapshot.get('research_baselines') or {}).get(task['task_id'] + '/dsh')
@@ -1157,6 +1181,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
             baseline = dict(report_path=(run / 'framework-snapshot' / baseline['path']).relative_to(root).as_posix(),
                             sha256=baseline['sha256'])
         prompt = make_prompt(request, task, 'dsh', packs[task['task_id']], root, frameworks, targets,
+                             d5_instances=d5_instances,
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
                              research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
@@ -1661,6 +1686,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             if attempt == 2:
                 payload = make_prompt(request, task, generator, packs[task['task_id']],
                                       root, frozen['frameworks'], targets, attempt,
+                                      d5_instances=frozen['d5_instances'],
                                       maintenance=frozen['maintenance'],
                                       research_validation=frozen['research_validation'],
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],
