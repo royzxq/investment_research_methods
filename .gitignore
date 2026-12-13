@@ -1,5 +1,6 @@
 # 本地缓存、临时研究、机械扫描和可重建索引
 /output/
+/research/investment/**/output/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -13,7 +14,27 @@ __pycache__/
 .migration-backups/
 # 公司研究按既有策略仅本地保存；本机导航使用 index --local
 research/investment/companies/
+# 11 月 15 日估值回放的整份下载、全文提取与机械盘点；留档出处见 research/README.md
+/research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.pdf
+/research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.txt
+!/research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*-read-pages.txt
+!/research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.pdf.reviewed-pages.txt
+!/research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*-ocr.txt
+/research/investment/studies/valuation-revisions/2026-11-15*/production_before.json
 # 已验收个股交接涉及本地配对和原批次证据，离线备份仍限本机
 /research/investment/weekly/*/evidence/investment-*-local-sources.zip
+/research/investment/weekly/2026-12-13/investment-2026-12-13-handoff-r[23].json
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-company-v4-methods-r2/
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-handoff-r2-methods/
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-calibration-r3.*
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-quarterly-review-r2.md
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-r8-r3.patch
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-review-inventory-r2.json
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-validation-r2.json
+/research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-weekly-feedback-r2.json
+# 本机隔离批次的配对验收和诊断回放
+/research/investment/maintenance/2026-12-13/evidence/investment-2026-12-13-pair-check.*
+/research/investment/maintenance/2026-12-13/evidence/investment-2026-12-13-execution-validation.py
+/research/investment/maintenance/2026-12-13/evidence/investment-2026-12-13-weekly-reverse-check.json
 # 跨 worktree 本地采纳存储：含独有计划/纠错，不是可丢弃缓存；由 continuity 工具冻结备份
 /research/futures/local-continuity/

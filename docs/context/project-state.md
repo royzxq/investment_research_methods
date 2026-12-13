@@ -2,7 +2,7 @@
 
 2026-12-13 股票 v5 执行复核已在本地接入。新准备的八文件 v11 批次冻结 `stock-review-guidance/v1` 提示，逐项核反解、持有回报、资产交叉、事件时点和触发依据。旧批次不追补。周更反馈的 `control_reviews` 按不同研究端的首笔、追加和持有差异定位原文，`reverse_check` 用原估值模型复算可比的利润倍数。见[执行更新与验证](../../research/investment/maintenance/2026-12-13/investment-2026-12-13-execution-update-codex.md)及[招行、小米隔离对照](../../research/investment/maintenance/2026-12-13/investment-2026-12-13-model-comparison-codex.md)。方法、阈值及 r2 交接保持原样，隔离交付不清除待复评。
 
-2026-12-13 本地 `dev` 已采用股票 v5 和配套周度 Meta，见[本地交接 r2](../../research/investment/weekly/2026-12-13/investment-2026-12-13-handoff-r2.json)及[验证记录](../../research/investment/weekly/2026-12-13/investment-2026-12-13-validation-r2.md)。原 42 项中，腾讯、阿里、小米各完成一项季度复核，21 只证券仍有 39 项待查。后续以实际选中的交接为准。可用[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#逐项对账)复核，不能由日期、文件配对或模型多数自动销项。三项完成凭证依赖本地公司档案及原批次来源。切换机器前需核验完整来源，不能单独发布 r2。未合入 `main`。
+2026-12-13 本地 `dev` 已采用股票 v5 和配套周度 Meta，见[本地采纳验证](../../research/investment/weekly/2026-12-13/investment-2026-12-13-validation-r2.md)。r2 核验时，原 42 项中，腾讯、阿里、小米各完成一项季度复核，21 只证券仍有 39 项待查。后续以实际选中的交接为准。可用[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#逐项对账)复核，不能由日期、文件配对或模型多数自动销项。r2、r3 交接和对应凭证原位留在本机，跨机器使用需同时带齐公司档案和原批次来源。已共享的周更交接见[12 月 13 日首版](../../research/investment/weekly/2026-12-13/investment-2026-12-13-handoff.json)。
 
 2026-12-12 自动个股调研新批次采用 `grok_first`，先 Codex 再 Grok，分歧时 DSH 复核。确认 Grok 额度耗尽时 DSH 替补，同股只计一次。将 [生产配置](../../config/research_runtime.production.json) 的 `research_order` 设为 `dsh_first` 可恢复原顺序。冻结批次、分歧阈值、汇总方法和冷却不变。见[切换说明](../../deploy/README.md#切换个股研究顺序)。
 
