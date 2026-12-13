@@ -1,0 +1,41 @@
+F-42Fiscal Year 2026 Annual Report
+For the Years Ended March 31, 2024, 2025 and 2026
+Notes to Consolidated Financial Statements (Continued)
+Alibaba Group Holding Limited
+7. Income tax expenses (Continued)
+Composition of income tax expenses (Continued)
+Under the PRC Enterprise Income Tax Law (the “EIT Law”), the standard enterprise income tax rate for 
+domestic enterprises and foreign invested enterprises is 25%. In addition, the EIT Law provides for, 
+among others, a preferential tax rate of 15% for enterprises qualified as High and New Technology 
+Enterprises. The High and New Technology Enterprise qualification is re-assessed by the relevant 
+authorities every three years. Further, certain subsidiaries were recognized as Software Enterprises 
+and thereby entitled to full exemption from EIT for two years beginning from their first profitable 
+calendar year and a 50% reduction for the subsequent three calendar years. In addition, a duly 
+recognized Key Software Enterprise (“KSE”) within China’s national plan can enjoy a preferential 
+EIT rate of 10%. The KSE status is subject to review by the relevant authorities every year and the 
+timing of the annual review and notification by the relevant authorities may vary from year to year. 
+The related reduction in tax expense as a result of official notification confirming the KSE status is 
+accounted for upon the receipt of such notification.
+The tax status of the subsidiaries of the Company with major taxable profits is described below:
+• Alibaba (China) Technology Co., Ltd. (“Alibaba China”), Taobao (China) Software Co., Ltd. 
+(“Taobao China”) and Zhejiang Tmall Technology Co., Ltd. (“Tmall China”), entities primarily 
+engaged in the operations of the Company’s wholesale marketplaces, Taobao and Tmall, 
+respectively, and Alibaba (Beijing) Software Services Co., Ltd. (“Alibaba Beijing”) and Alibaba 
+(China) Co., Ltd. (“China Co.”), entities primarily engaged in the operations of technology, 
+software research and development and relevant services, were qualified as High and New 
+Technology Enterprises. For the taxation years of 2023, 2024 and 2025, Alibaba China, Taobao 
+China, Tmall China, Alibaba Beijing and China Co. applied an EIT rate of 15% as High and New 
+Technology Enterprises.
+Most of the remaining PRC entities of the Company are subject to EIT at 25% for the years ended 
+March 31, 2024, 2025 and 2026.
+Pursuant to the EIT Law, a 10% withholding tax is levied on dividends declared by PRC companies to 
+their foreign investors. A lower withholding tax rate of 5% is applicable if direct foreign investors with 
+at least 25% equity interest in the PRC company are incorporated in Hong Kong and meet the relevant 
+requirements pursuant to the tax arrangement between Chinese mainland and Hong Kong SAR. 
+Since the equity holders of the major PRC subsidiaries of the Company are Hong Kong incorporated 
+companies and meet the relevant requirements pursuant to the tax arrangement between Chinese 
+mainland and Hong Kong SAR, the Company has used 5% to provide for deferred tax liabilities on 
+retained earnings which are anticipated to be distributed. As of March 31, 2026, the Company has 
+accrued the withholding tax on substantially all of the distributable earnings of the PRC subsidiaries, 
+except for those undistributed earnings that the Company intends to invest indefinitely in the PRC 
+which amounted to RMB278.9 billion.

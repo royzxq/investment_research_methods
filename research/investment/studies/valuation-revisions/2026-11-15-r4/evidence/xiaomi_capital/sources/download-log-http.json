@@ -1,0 +1,23 @@
+[
+  {
+    "file": "sse-h1-http.pdf",
+    "url": "http://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-08-30/241298_20260830_9GJY.pdf",
+    "bytes": 20276938,
+    "sha256": "8bdd477750800344582e8cf728a62beb24d92cc836085d080d65e9c1aeb08539",
+    "status": "downloaded"
+  },
+  {
+    "file": "sse-audit-http.pdf",
+    "url": "http://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/245028_20260430_9RHD.pdf",
+    "bytes": 11976764,
+    "sha256": "69e08aaad5273dffb5a984444aebfdcb4137f00ca10c7c712a77ddd363ce1011",
+    "status": "downloaded"
+  },
+  {
+    "file": "sse-bond-http.pdf",
+    "url": "http://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-13/245028_20260413_ZK01.pdf",
+    "bytes": 6649982,
+    "sha256": "11b044b97c0d84460cc6407064ad65131602271794c95b82b90bc42f0d30c04e",
+    "status": "downloaded"
+  }
+]

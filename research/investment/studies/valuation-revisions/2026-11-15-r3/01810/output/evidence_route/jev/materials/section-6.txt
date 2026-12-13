@@ -1,0 +1,206 @@
+110           XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+27 Other non-current liabilities
+
+                                                                                                         As of June 30,        As of December 31,
+                                                                                                                      2026                         2025
+                                                                                                                RMB’000                       RMB’000
+                                                                                                            (Unaudited)                       (Audited)
+
+
+        Liabilities to investors (Note (a))                                                                  14,232,160                     12,773,216
+        Lease liabilities (Note 21)                                                                            3,439,842                     3,634,869
+        Payables for purchase of intangible assets                                                             3,554,438                     1,499,581
+        Deferred income                                                                                        2,874,049                     2,438,616
+        Others                                                                                                     46,502                        46,502
+
+
+                                                                                                             24,146,991                     20,392,784
+
+      Note:
+
+
+      (a)     It mainly represents the funds injected by the third party investors of Hubei Xiaomi Yangtze River Industry Investment Fund Partners
+              (Limited Partnership) (㸘⋙⯑䰵改㰡䓤㤯➼憓⏊⣧ể㤯灭㛋昒⏊⣧灮) (the “Hubei Fund”) and Beijing Xiaomi Zhizao Equity Investment Fund
+              Partners (Limited Partnership) (⋙Ṯ⯑䰵㘼忢偣㫌㉗岉➼憓⏊⣧ể㤯灭㛋昒⏊⣧灮) (the “Beijing Fund”). The Group controls the Hubei Fund
+              and the Beijing Fund as the Group is exposed to and has rights to variable returns from its involvement with the Hubei Fund and the Beijing
+              Fund, and has the ability to affect those returns through its power over the Hubei Fund and the Beijing Fund.
+
+
+              For the amount raised from limited partners of the Hubei Fund, the Group has contractual obligation to settle the liability with the limited
+              partners and therefore is classified as a financial liability measured at amortized cost in the Interim Financial Information. The carrying
+              amount of this financial liability approximates to its fair value.
+
+
+              For the amount raised from limited partners of the Beijing Fund, the Group has contractual obligation to settle the liability with the limited
+              partners and the management designates it as a financial liability measured at fair value through profit or loss in the Interim Financial
+              Information.
+                                                                               2026 INTERIM REPORT              111
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+28 Trade payables
+
+      Trade payables primarily include payables for inventories. As of June 30, 2026 and December 31, 2025, the
+      carrying amounts of trade payables were primarily denominated in RMB, US$ and INR.
+
+
+      Trade payables and their aging analysis based on invoice date are as follows:
+
+
+
+                                                                               As of June 30,     As of December 31,
+                                                                                          2026                 2025
+                                                                                      RMB’000              RMB’000
+                                                                                  (Unaudited)              (Audited)
+
+
+        Up to 3 months                                                            105,094,221             93,538,383
+        3 to 6 months                                                                 8,520,133           11,379,071
+        6 months to 1 year                                                            2,273,746            3,169,615
+        1 to 2 years                                                                   738,018               978,245
+        Over 2 years                                                                  1,701,934            1,634,158
+
+
+                                                                                  118,328,052            110,699,472
+112         XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+29 Other payables and accruals
+
+                                                     As of June 30,   As of December 31,
+                                                              2026                 2025
+                                                          RMB’000              RMB’000
+                                                       (Unaudited)             (Audited)
+
+
+        Amounts collected for third parties                615,509               780,007
+        Payroll and welfare payables                     3,671,891             5,458,897
+        Deposits payable                                 7,913,044             9,171,591
+        Accrual expenses                                 4,088,892             4,674,232
+        Payables for construction cost                   1,780,532             2,147,819
+        Other taxes payables                             1,575,133             2,750,624
+        Lease liabilities (Note 21)                      1,600,920             2,079,368
+        Refundable liabilities                           1,216,047             2,886,499
+        Payables for purchase of intangible assets       1,520,257             1,304,061
+        Payables related to share options and RSUs         347,152               218,700
+        Others                                           3,537,600             3,880,125
+
+
+                                                        27,866,977            35,351,923
+                                                                                  2026 INTERIM REPORT            113
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+30 Contingencies
+
+      The Group, in the ordinary course of its business, is involved in various claims, lawsuits, and legal proceedings
+      that arise from time to time. Since December 2021, Xiaomi Technology India Private Limited (“Xiaomi India”),
+      a wholly-owned subsidiary of the Group, has been involved in various investigations and notifications initiated
+      by relevant Indian authorities including the Income Tax Department, the Directorate of Revenue Intelligence
+      and the Directorate of Enforcement in relation to compliance of relevant income tax regulations, custom duties
+      regulations as well as foreign exchange regulations, respectively.
+
+
+      In this connection, Xiaomi India received orders alleging that it has inappropriately deducted certain costs
+      and expenses, including purchase costs of mobile phones and royalty fees paid to overseas third parties as
+      well as companies within the Group. As a result, certain of its bank accounts have been attached and thereby
+      INR49,170,230,000 (equivalent to RMB3,535,831,000) has been considered as restrictive as of June 30, 2026
+      (December 31, 2025: INR48,550,132,000 (equivalent to RMB3,784,968,000)). The cases are currently in the
+      hearing stages and not yet concluded.
+
+
+      Management assessed the aforesaid matters related to Xiaomi India, after taking into consideration of opinions
+      from professional advisors, it is concluded that Xiaomi India has valid grounds to respond to the relevant Indian
+      authorities. The Group, hence, has not made any material provision as of June 30, 2026 pertaining to these
+      matters.
+
+
+      Conclusions of legal proceedings, investigations and allegations could take a long period of time, and the Group
+      could receive judgments or enter into settlements that may adversely affect its operating results or cash flows.
+      Quantifying the related financial effects is not practical at this stage.
+114         XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+31 Commitments
+
+      (a)    Capital commitments
+             Capital expenditure contracted for at the end of the period/year but not yet incurred is as follows:
+
+
+
+                                                                                  As of June 30,    As of December 31,
+                                                                                            2026                     2025
+                                                                                        RMB’000                RMB’000
+                                                                                     (Unaudited)               (Audited)
+
+
+               Property, plant and equipment                                             746,296              1,163,377
+               Intangible assets                                                            5,704                    6,257
+               Investments                                                               862,868              1,349,935
+
+
+                                                                                       1,614,868              2,519,569
+
+
+      (b)    Operating lease commitments
+             The Group leases offices, warehouses, retail stores and servers under non-cancellable lease agreements.
+             The Group has recognized right-of-use assets and lease liabilities for these leases, except for certain
+             short-term leases, variable lease payments and leases contracted but before the commencement date
+             as shown in the table below. Other than those lease contract recognized and disclosed in Note 21, the
+             Group’s future aggregate minimum lease payments under non-cancellable leases are as follows:
+
+
+
+                                                                                  As of June 30,    As of December 31,
+                                                                                            2026                     2025
+                                                                                        RMB’000                RMB’000
+                                                                                     (Unaudited)               (Audited)
+
+
+               Not later than 1 year                                                     236,981                    96,033
+               Later than 1 year and not later than 5 years                               11,848                    35,215
+               Later than 5 years                                                              —                      628
+
+
+                                                                                         248,829                131,876
+

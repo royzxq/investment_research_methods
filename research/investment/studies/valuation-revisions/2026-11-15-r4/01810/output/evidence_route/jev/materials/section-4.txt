@@ -1,0 +1,636 @@
+                                                                                                          2026 INTERIM REPORT                              87
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+13 Property, plant and equipment
+
+                                                   Factories                                                        Structure and
+                                              and production    Transport    Electronic      Office       Office       leasehold     Construction
+                                                  equipment equipment equipment equipment              buildings improvements         in progress        Total
+                                                   RMB’000      RMB’000       RMB’000      RMB’000     RMB’000          RMB’000         RMB’000      RMB’000
+
+        (Unaudited)
+        Six months ended June 30, 2026
+          Opening net book amount                 10,022,388      329,231    2,719,464      23,892     5,606,218        2,337,196       6,911,904 27,950,293
+          Additions                                  118,228      209,926      854,387       3,853            —           287,741       1,975,040 3,449,175
+          Transfers                                  221,688           —        50,695          —        193,096               —         (465,479)        —
+          Transfer to investment
+            properties                              (104,715)          —            —            —            —                —               —   (104,715)
+          Disposals                                   (9,897)     (32,608)    (190,140)         (36)          —           (17,519)        (56,992) (307,192)
+          Depreciation charge                       (472,684)     (44,520)    (583,199)      (1,606)     (75,618)        (721,065)             — (1,898,692)
+          Currency translation differences                —            —        (2,435)      (2,005)          —            (7,296)             —    (11,736)
+
+        Closing net book amount                    9,775,008      462,029    2,848,772      24,098     5,723,696        1,879,057       8,364,473 29,077,133
+
+        At June 30, 2026
+          Cost                                    11,443,589      551,377 6,186,941          59,448 6,519,357           5,507,152       8,364,473 38,632,337
+          Accumulated depreciation                (1,668,581)     (89,348) (3,338,169)      (35,350) (795,661)         (3,628,095)             — (9,555,204)
+
+        Net book amount                            9,775,008      462,029    2,848,772      24,098     5,723,696        1,879,057       8,364,473 29,077,133
+
+        (Unaudited)
+        Six months ended June 30, 2025
+          Opening net book amount                  5,316,613      141,933     1,686,577      14,914    5,712,197        1,094,166       4,121,183 18,087,583
+          Additions                                  487,627      266,241       512,030       1,053           —           933,028       3,448,031 5,648,010
+          Transfers                                1,728,058           —         44,032          —       528,881               —       (2,300,971)        —
+          Transfer to investment properties               —            —             —           —       (10,406)              —         (290,895)  (301,301)
+          Disposals                                   (3,524)     (17,459)      (22,850)        (48)          —           (34,795)             —     (78,676)
+          Depreciation charge                       (291,108)     (20,321)     (359,000)     (1,979)    (134,592)        (341,871)             — (1,148,871)
+          Currency translation differences                —            —          2,093         176           —             3,141              —       5,410
+
+        Closing net book amount                    7,237,666      370,394     1,862,882      14,116    6,096,080        1,653,669       4,977,348   22,212,155
+
+        At June 30, 2025
+          Cost                                     8,042,866      429,695 4,293,082          46,766    6,733,264        4,032,313       4,977,348   28,555,334
+          Accumulated depreciation                  (805,200)     (59,301) (2,430,200)      (32,650)    (637,184)      (2,378,644)             —    (6,343,179)
+
+        Net book amount                            7,237,666      370,394     1,862,882      14,116    6,096,080        1,653,669       4,977,348   22,212,155
+
+
+      Construction in progress as of June 30, 2026 and 2025 mainly comprises new office buildings, factories and production
+      equipment being constructed in the Chinese Mainland.
+88          XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+14 Intangible assets
+
+                                                                           Trademarks,
+                                                                           patents and
+                                                Goodwill       License domain name            Others           Total
+                                                RMB’000       RMB’000         RMB’000       RMB’000        RMB’000
+
+
+        (Unaudited)
+        Six months ended June 30, 2026
+           Opening net book amount              1,696,639    5,291,000         532,062       799,672      8,319,373
+           Additions                                  —      4,455,722             320       144,809      4,600,851
+           Disposals                                  —       (225,543)              —           (711)     (226,254)
+           Amortization charge                        —      (1,547,308)        (98,541)    (183,648)     (1,829,497)
+           Currency translation differences           —             (51)         (1,137)          (56)        (1,244)
+
+
+        Closing net book amount                 1,696,639    7,973,820         432,704       760,066     10,863,229
+
+
+        At June 30, 2026
+           Cost                                 1,696,639   20,324,849       2,237,643     2,151,130     26,410,261
+           Accumulated amortization                   —     (12,351,029)     (1,804,939)   (1,391,064)   (15,547,032)
+
+
+        Net book amount                         1,696,639    7,973,820         432,704       760,066     10,863,229
+
+
+        (Unaudited)
+        Six months ended June 30, 2025
+           Opening net book amount              1,696,639     4,985,163        753,502       717,417       8,152,721
+           Additions                                   —      1,176,268           4,839      123,382       1,304,489
+           Disposals                                   —             —           (2,080)       (5,808)        (7,888)
+           Amortization charge                         —     (1,225,820)       (116,602)     (168,094)    (1,510,516)
+           Currency translation differences            —           164             (229)         (754)          (819)
+
+
+        Closing net book amount                 1,696,639     4,935,775        639,430       666,143       7,937,987
+
+
+        At June 30, 2025
+           Cost                                 1,696,639    14,161,332       2,250,238     1,769,495     19,877,704
+           Accumulated amortization                    —     (9,225,557)     (1,610,808)   (1,103,352)   (11,939,717)
+
+
+        Net book amount                         1,696,639     4,935,775        639,430       666,143       7,937,987
+                                                                                                       2026 INTERIM REPORT                           89
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+15 Investments
+
+                                                                                                          As of June 30, As of December 31,
+                                                                                                                       2026                       2025
+                                                                                                                 RMB’000                    RMB’000
+                                                                                                             (Unaudited)                    (Audited)
+
+
+            Current assets
+            Short-term investments measured at
+              — Amortized cost (Note (i))                                                                          500,000                    200,000
+              — Fair value through profit or loss (Note (ii))                                                  21,505,612                 29,273,546
+
+
+                                                                                                               22,005,612                 29,473,546
+
+
+            Non-current assets
+            Long-term investments measured at amortized cost (Note (iii))                                      16,008,606                 13,405,600
+            Long-term investments measured at fair value through profit or loss
+              — Ordinary shares investments (Note (iv))                                                        18,582,791                 19,944,672
+              — Preferred shares investments (Note (v))                                                        38,243,530                 35,198,710
+              — Treasury investments (Note (vi))                                                               19,890,149                 21,562,313
+              — Other investments (Note (vii))                                                                  8,626,543                  4,175,642
+
+
+                                                                                                             101,351,619                  94,286,937
+
+
+      Notes:
+
+
+      (i)       Short-term investments measured at amortized cost
+
+
+                The Group placed short-term deposits amounting to RMB500,000,000 in its associate Chongqing Xiaomi Consumer Finance Co., Ltd.,
+                with an interest rate of 2.20% per annum. The deposits are held for collection of contractual cash flows qualifying for solely payments of
+                principal and interest and thus classified and measured as short-term investments measured at amortized cost.
+
+
+      (ii)      Short-term investments measured at fair value through profit or loss
+
+
+                The short-term investments measured at fair value through profit or loss are wealth management products, denominated in RMB and
+                US$, with expected rates of return ranging from 1.41% to 3.10% per annum for the six months ended June 30, 2026. None of these
+                investments are past due.
+90            XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+15 Investments (continued)
+      Notes (continued):
+
+
+      (iii)   Long-term investments measured at amortized cost
+
+
+              Long-term investments measured at amortized cost are mainly debt securities, denominated in US$, where the contractual cash flows are
+              solely principal and interest. Debt securities that are only held for collection of contractual cash flows are measured at amortized cost.
+              None of these investments are past due.
+
+
+      (iv)    Ordinary shares investments
+
+
+              The fair values of the listed securities are determined based on the closing prices quoted in active markets (level 1: quoted price
+              (unadjusted) in active markets). For certain listed securities which are restricted for sale in a specified period, their fair values are
+              determined based on quoted market prices and unobservable inputs (i.e. discount rate for lack of marketability) and hence classified as
+              level 3 of the fair value hierarchy.
+
+
+              The fair values of unlisted securities are measured using a valuation technique with unobservable inputs and hence classified as Level 3 of
+              the fair value hierarchy. Refer to Note 5.3 for the major assumptions used in the valuation for investment in private companies.
+
+
+      (v)     Preferred shares investments-unlisted
+
+
+              The preferred shares investments in these investees are convertible redeemable preferred shares or ordinary shares with preferential
+              rights. The Group has the right to redeem all of the shares held by the Group at guaranteed predetermined fixed amount upon
+              redemption events, thus the Group doesn’t bear substantially the risk and reward of ordinary shares, these investments are measured as
+              financial assets at fair value through profit or loss. Refer to Note 5.3 for the major assumptions used in the valuation for investment in
+              private companies.
+
+
+      (vi)    Treasury investments
+
+
+              Treasury investments mainly represent investments in the debt instruments issued by certain reputable banks or non-bank financial
+              institutions or entities purchased in the secondary market. As these investments were classified as debt investments and returns are not
+              solely payments of principal and interest, they are measured at fair value through profit or loss.
+
+
+      (vii)   Other investments
+
+
+              Other investments primarily consist of investments in private equity investment funds. As the returns are not solely payments of principal
+              and interest, they are measured at fair value through profit or loss.
+                                                                                                       2026 INTERIM REPORT                           91
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+15 Investments (continued)
+      Notes (continued):
+
+
+      (viii)   Amounts recognized in profit or loss of investments measured at fair value through profit or loss
+
+
+                                                                             Three months ended June 30,                Six months ended June 30,
+
+                                                                                       2026                2025                 2026                2025
+
+                                                                                   RMB’000             RMB’000             RMB’000            RMB’000
+
+                                                                                (Unaudited)         (Unaudited)          (Unaudited)       (Unaudited)
+
+
+
+                 Long-term investments measured at fair value
+
+                   through profit or loss
+
+                   — Ordinary shares investments                                  1,666,737            1,336,721            (277,094)        3,818,026
+
+                   — Preferred shares investments                                 2,832,819            2,027,450           3,237,836         2,009,707
+
+                   — Treasury and other investments                               2,074,279              (51,155)          4,346,947           124,596
+
+                 Short-term investments measured at fair value
+
+                   through profit or loss                                           162,341             131,843               327,392          272,003
+
+
+
+                                                                                  6,736,176            3,444,859           7,635,081         6,224,332
+
+
+
+
+16 Loan receivables
+
+                                                                                                          As of June 30, As of December 31,
+                                                                                                                       2026                    2025
+                                                                                                                    RMB’000               RMB’000
+                                                                                                             (Unaudited)                  (Audited)
+
+
+        Unsecured loan                                                                                        13,153,658                12,628,387
+        Less: credit loss allowance                                                                                  (63,709)               (48,118)
+
+
+                                                                                                              13,089,949                12,580,269
+
+
+
+      Loan receivables are loans mainly derived from subsidiaries of the Group which engage in the factoring
+      business. Loan receivables are denominated in RMB and US$.
+92          XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+17 Trade and notes receivables
+
+      Details of trade and notes receivables are as follows:
+
+
+                                                                                As of June 30, As of December 31,
+                                                                                          2026                2025
+                                                                                     RMB’000              RMB’000
+                                                                                   (Unaudited)            (Audited)
+
+
+        Trade receivables                                                           18,861,141          14,925,006
+        Notes receivables                                                            1,244,894             624,032
+
+
+                                                                                    20,106,035          15,549,038
+
+
+        Less: credit loss allowance                                                   (332,970)            (309,161)
+
+
+                                                                                    19,773,065          15,239,877
+
+
+      The Group generally allows a credit period within 180 days to its customers. Aging analysis of trade and notes
+      receivables based on invoice date is as follows:
+
+
+                                                                                As of June 30, As of December 31,
+                                                                                          2026                2025
+                                                                                     RMB’000              RMB’000
+                                                                                   (Unaudited)            (Audited)
+
+
+        Up to 3 months                                                              15,742,405          11,963,353
+        3 to 6 months                                                                2,778,286            1,806,243
+        6 months to 1 year                                                             854,785            1,117,839
+        1 to 2 years                                                                   516,574             427,200
+        Over 2 years                                                                   213,985             234,403
+
+
+                                                                                    20,106,035          15,549,038
+
+
+      Majority of the Group’s trade and notes receivables were denominated in RMB and US$.
+
+
+      As of June 30, 2026 and December 31, 2025, the majority of the balance of trade receivables are due from
+      certain channel distributors and customers in the Chinese Mainland, India and Europe who usually settle the
+      amounts due by them within 180 days.
+                                                                                  2026 INTERIM REPORT                  93
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+17 Trade and notes receivables (continued)
+
+      For receivables from installment payment, the Group applies the general approach, which requires 12-month
+      expected credit losses for Stage 1 assets and lifetime expected credit losses for Stage 2 and Stage 3 assets.
+      For other trade receivables, the Group applies the simplified approach to providing for expected credit losses
+      prescribed by IFRS 9, which permits the use of the lifetime expected loss provision. To measure the expected
+      credit losses, trade receivables have been grouped based on shared credit risk characteristics. The Group’s
+      expected loss rates are mainly determined based on the corresponding historical credit loss rates which are
+      adjusted to reflect current and forward-looking information on macroeconomic factors affecting the ability of the
+      customers to settle the receivables. The Group has considered the expected changes in macroeconomic factors,
+      such as Consumer Price Index (“CPI”), Gross Domestic Product (“GDP”) and Total Retail Sales of Consumer
+      Goods, etc., and accordingly adjusts the historical loss rates based on expected changes in all factors identified.
+
+
+18 Prepayments and other receivables
+
+                                                                                     As of June 30, As of December 31,
+                                                                                               2026                 2025
+                                                                                          RMB’000               RMB’000
+                                                                                       (Unaudited)              (Audited)
+
+
+        Receivables from subcontractors for outsourcing of raw materials                 8,716,932            10,291,390
+        Recoverable value-added tax and other taxes                                     11,277,539            11,724,707
+        Prepayments to suppliers                                                         4,536,464             4,012,838
+        Deposits to suppliers                                                              698,410               760,982
+        Receivables from market development fund                                           258,372               440,281
+        Prepaid expenses                                                                 6,099,251             3,829,677
+        Receivables related to share options and RSUs                                      391,381               466,986
+        Others                                                                           2,391,801             2,406,837
+
+
+                                                                                        34,370,150            33,933,698
+
+
+        Less: credit loss allowance                                                        (202,443)             (207,731)
+
+
+                                                                                        34,167,707            33,725,967
+94            XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+19 Inventories
+
+                                                                                                      As of June 30, As of December 31,
+                                                                                                                  2026                      2025
+                                                                                                            RMB’000                   RMB’000
+                                                                                                         (Unaudited)                  (Audited)
+
+
+        Raw materials                                                                                     45,260,017                23,974,417
+        Finished goods                                                                                    33,165,578                50,094,764
+        Work in progress                                                                                   4,126,939                  4,658,465
+        Spare parts                                                                                        3,725,716                  3,999,973
+        Others                                                                                             1,436,581                  1,264,219
+
+
+                                                                                                          87,714,831                83,991,838
+
+
+        Less: provision for impairment (Note (a))                                                         (2,832,716)                (3,002,386)
+
+
+                                                                                                          84,882,115                80,989,452
+
+
+      Note:
+
+
+      (a)     During the three months and six months ended June 30, 2026, the Group incurred inventory impairment provision approximately
+              RMB2,404,208,000 and RMB4,461,617,000, respectively (2025: RMB1,838,328,000 and RMB3,168,300,000, respectively) and transferred out of
+              such provision upon the sales of inventories approximately RMB2,788,656,000 and RMB4,631,287,000, respectively (2025: RMB2,123,830,000
+              and RMB3,023,597,000, respectively).
+
+
+
+20 Cash and bank balances
+
+      (a)     Cash and cash equivalents
+
+                                                                                                      As of June 30, As of December 31,
+                                                                                                                  2026                      2025
+                                                                                                            RMB’000                   RMB’000
+                                                                                                         (Unaudited)                  (Audited)
+
+
+               Cash at bank and in hand                                                                   24,833,254                20,962,824
+               Term bank deposits with initial terms within three months                                  12,419,115                  5,951,553
+
+
+                                                                                                          37,252,369                26,914,377
+                                                                                                       2026 INTERIM REPORT                         95
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+20 Cash and bank balances (continued)
+
+      (b)    Restricted cash
+             As of June 30, 2026, among the restricted cash, Indian Rupees (“INR”) 49,170,230,000 (December 31, 2025:
+             INR48,550,132,000), which was equivalent to RMB3,535,831,000 (December 31, 2025: RMB3,784,968,000),
+             was restricted by Indian authorities due to the in-progress investigation described in Note 30.
+
+
+21 Leases
+
+      (i)    The interim condensed consolidated balance sheet includes the following amounts relating to leases:
+
+
+                                                                                                          As of June 30, As of December 31,
+                                                                                                                       2026                     2025
+                                                                                                                    RMB’000               RMB’000
+                                                                                                             (Unaudited)                  (Audited)
+
+
+               Right-of-use assets (Note (a))
+               Land use rights                                                                                  8,238,889                 8,329,446
+               Properties                                                                                       3,954,769                 4,104,374
+               Servers and other equipment                                                                          326,669                 872,857
+
+
+                                                                                                               12,520,327               13,306,677
+
+
+               Lease liabilities (Note (b))
+               Current                                                                                         (1,600,920)               (2,079,368)
+               Non-current                                                                                     (3,439,842)               (3,634,869)
+
+
+                                                                                                               (5,040,762)               (5,714,237)
+
+
+             Notes:
+
+
+
+             (a)      Right-of-use assets are included in the line item ‘Other non-current assets’ in the interim condensed consolidated balance sheet.
+
+                      The addition of right-of-use assets for the six months ended June 30, 2026 was RMB563,067,000 (2025: RMB2,444,090,000).
+
+
+
+             (b)      Current lease liabilities and non-current lease liabilities are included in the line item ‘Other payables and accruals’ and ‘Other
+
+                      non-current liabilities’ in the interim condensed consolidated balance sheet, respectively.
+96           XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+21 Leases (continued)
+
+      (ii)   The interim condensed consolidated income statements include the following amounts relating to leases:
+
+
+                                                                       Three months ended June 30,                Six months ended June 30,
+                                                                                   2026                 2025                2026                2025
+                                                                              RMB’000             RMB’000             RMB’000              RMB’000
+                                                                          (Unaudited)          (Unaudited)         (Unaudited)         (Unaudited)
+
+
+               Depreciation charge of right-of-use assets
+                   (Note (a))                                                  636,656              593,548          1,269,524            1,171,520
+               Interest expenses (included in
+                   finance costs)                                                46,470              48,901              93,019               96,791
+               Expense relating to short-term leases not
+                   included in lease liabilities (included in
+                   cost of sales and research and
+                   development expenses)                                         66,213             112,783             163,997              112,783
+               Expense relating to variable lease
+                   payments not included in lease
+                   liabilities (included in selling and
+                   marketing expenses)                                           96,292             150,076             199,110              250,102
+
+
+                                                                               845,631              905,308          1,725,650            1,631,196
+
+
+
+             The total cash outflow in financing activities for leases during the six months ended June 30, 2026 was
+             RMB1,407,339,000 (2025: RMB1,254,754,000), including principal elements of lease payments of approximately
+             RMB1,314,320,000 (2025: RMB1,157,963,000) and related interest paid of approximately RMB93,019,000
+             (2025: RMB96,791,000), respectively.
+
+
+             Note:
+
+
+
+             (a)     The depreciation charge of land use rights, properties and servers and other equipment for the three months ended June 30, 2026 were
+
+                     RMB48,785,000 (2025: RMB27,379,000), RMB314,376,000 (2025: RMB279,758,000) and RMB273,495,000 (2025: RMB286,411,000),
+
+                     respectively.
+
+
+
+                     The depreciation charge of land use rights, properties and servers and other equipment for the six months ended June 30, 2026
+
+                     were RMB97,562,000 (2025: RMB51,238,000), RMB624,977,000 (2025: RMB507,942,000) and RMB546,985,000 (2025: RMB612,340,000),
+
+                     respectively.
+                                                                                 2026 INTERIM REPORT                97
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+22 Other non-current assets
+
+                                                                                   As of June 30, As of December 31,
+                                                                                            2026                 2025
+                                                                                        RMB’000              RMB’000
+                                                                                     (Unaudited)             (Audited)
+
+
+        Right-of-use assets (Note 21)                                                 12,520,327           13,306,677
+        Investment properties                                                          3,579,228             3,533,091
+        Long-term deposits to suppliers                                                  962,493              992,815
+        Prepayments for property, plant and equipment                                    347,447              443,048
+        Receivables from installment payment                                           2,540,846             1,940,335
+        Others                                                                           681,552              562,765
+
+
+                                                                                      20,631,893           20,778,731
+
+
+
+23 Share capital and treasury shares
+      (a)    Share capital
+             Authorized:
+             As of June 30, 2026 and December 31, 2025, the total authorized number of ordinary shares is
+             270,000,000,000 shares with par value of US$0.0000025 per share.
+
+             Issued:
+             As of June 30, 2026, the number of issued share capital of Class A and Class B Share is 4,443,616,133 and
+             21,341,753,161, respectively. Each Class A ordinary share will entitle the holder to exercise 10 votes, and
+             each Class B ordinary share will entitle the holder to exercise one vote, on any resolution tabled at the
+             Company’s general meetings, except for resolution with respect to a limited number of reserved matters,
+             in relation to which each ordinary share is entitled to one vote.
+

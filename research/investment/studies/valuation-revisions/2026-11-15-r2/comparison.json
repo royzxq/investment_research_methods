@@ -1,0 +1,346 @@
+{
+  "schema": "isolated-three-stock-evidence-comparison/v1",
+  "execution_date": "2026-11-15",
+  "production_eligible": false,
+  "full_research_started": false,
+  "original_controls_reassessed": false,
+  "prior_reference": "historical_reference/assessment.md",
+  "interpretation": "One new conditional research assessment per company, not two new model votes. Historical pre-switch prices are diagnostics, not model-fitting targets. No claim that higher P1 is more accurate.",
+  "stocks": {
+    "09988": {
+      "valuation_date": "2026-11-09",
+      "currency": "HKD",
+      "original_v50": 50.5616963666841,
+      "original_p1": 37.92127227501308,
+      "conditional_v50": 130.3075007851758,
+      "conditional_p1": 97.73062558888185,
+      "adoption": "conditional research baseline; financial bridge and future earnings are assumptions, not deterministic correction",
+      "discounts": {
+        "d_base": 0.25,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "waterfall": [
+        {
+          "stage": "original",
+          "v50": 50.5616963666841,
+          "p1": 37.92127227501308
+        },
+        {
+          "stage": "certain_definition_corrections",
+          "v50": 50.5616963666841,
+          "p1": 37.92127227501308,
+          "delta_v50": 0,
+          "delta_v50_vs_previous": 0.0,
+          "delta_p1_vs_previous": 0.0
+        },
+        {
+          "stage": "capital_assumptions_fixed_old_profit_and_multiple",
+          "v50": 64.84579668747014,
+          "p1": 48.634347515602606,
+          "net_financial_income_removed_cny_bn": 15.074500000000004,
+          "capital_common_scope_cny_bn": 469.7809332307692,
+          "delta_v50_vs_previous": 14.284100320786038,
+          "delta_p1_vs_previous": 10.713075240589525
+        },
+        {
+          "stage": "new_operating_earnings_fixed_capital_bridge_and15_capitalization_not_equity_PE",
+          "v50": 85.8120167662597,
+          "p1": 64.35901257469477,
+          "delta_v50_vs_previous": 20.96622007878956,
+          "delta_p1_vs_previous": 15.724665059092167
+        },
+        {
+          "stage": "segment_DCF_operating_and_reinvestment_model_adopted",
+          "v50": 130.3075007851758,
+          "p1": 97.73062558888185,
+          "delta_v50_vs_previous": 44.49548401891609,
+          "delta_p1_vs_previous": 33.371613014187076
+        },
+        {
+          "stage": "residual_dbase_reassessed_retained25pct",
+          "v50": 130.3075007851758,
+          "p1": 97.73062558888185,
+          "delta_v50_vs_previous": 0.0,
+          "delta_p1_vs_previous": 0.0
+        }
+      ],
+      "scenarios": {
+        "low": {
+          "v50_hkd": 44.727915876195716,
+          "conditional_p1_at_base_discount": 33.54593690714679,
+          "enterprise_cny_bn": 518.6603812864704,
+          "capital_bridge_cny_bn": 244.324846967033,
+          "explicit_pv_cny_bn": 67.37869271426592,
+          "terminal_pv_cny_bn": 451.2816885722044,
+          "terminal_share_of_ev": 0.8700909204841484,
+          "first_forward_revenue_cny_bn": 1134.4862799999999,
+          "first_forward_nopat_cny_bn": 39.99537759999998
+        },
+        "base": {
+          "v50_hkd": 130.3075007851758,
+          "conditional_p1_at_base_discount": 97.73062558888185,
+          "enterprise_cny_bn": 1810.324308204338,
+          "capital_bridge_cny_bn": 412.50893323076923,
+          "explicit_pv_cny_bn": 608.3849972732655,
+          "terminal_pv_cny_bn": 1201.9393109310724,
+          "terminal_share_of_ev": 0.6639359066681687,
+          "first_forward_revenue_cny_bn": 1179.89972,
+          "first_forward_nopat_cny_bn": 68.26879919999996
+        },
+        "high": {
+          "v50_hkd": 242.3247098405038,
+          "conditional_p1_at_base_discount": 181.74353238037784,
+          "enterprise_cny_bn": 3559.4595219117714,
+          "capital_bridge_cny_bn": 574.2044422417582,
+          "explicit_pv_cny_bn": 1093.9205482409805,
+          "terminal_pv_cny_bn": 2465.5389736707903,
+          "terminal_share_of_ev": 0.6926722887261714,
+          "first_forward_revenue_cny_bn": 1217.07868,
+          "first_forward_nopat_cny_bn": 88.7035006
+        }
+      },
+      "ordinary_equity_pe_crosscheck": {
+        "first_forward_common_profit_cny_bn": 81.34329919999996,
+        "first_forward_common_margin": 0.0689408581264855,
+        "ordinary_PE15_v50": 71.52791644547366,
+        "pe_range": {
+          "12": 57.22233315637893,
+          "15": 71.52791644547366,
+          "18": 85.8334997345684
+        },
+        "asset_carveout_operating15_capitalization_v50": 85.8120167662597,
+        "implied_first_year_PE_of_DCF": 27.326568547088247,
+        "net_financial_income_cny_bn": 15.074500000000004,
+        "nci_profit_allowance_cny_bn": 2,
+        "warning": "NCI profit allowance and cash yield are research assumptions; capital-only waterfall replaces matched net financial income with financial NAV, hence remaining15 is operating earnings capitalization NOT ordinary equity PE."
+      }
+    },
+    "01810": {
+      "valuation_date": "2026-11-08",
+      "currency": "HKD",
+      "original": {
+        "codex": {
+          "nopat": "193.40000",
+          "ev": "3164.727272727272727272727272727272727273",
+          "capital": "584.894581406421088",
+          "v50": "16.95852559219636337367093480978936743900",
+          "p1": "9.248257992532704789687135093242860851217"
+        },
+        "dsh": {
+          "nopat": "198.0250",
+          "ev": "3168.4000",
+          "capital": "1124.19792",
+          "v50": "19.41425949474778989989224523823149432545",
+          "p1": "14.45549292292459552222649632856037049611"
+        }
+      },
+      "conditional_v50": 23.67030884237669,
+      "conditional_p1": 19.287854136180403,
+      "adoption": "conditional baseline with explicit12% unlevered operating hurdle and one identified legal full-loss reserve; neither an expected loss estimate nor complete legal-risk clearance",
+      "discounts": {
+        "d_base": 0.1759725288942317,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0.011132056878702253,
+        "r_terminal": 0
+      },
+      "p1_before_identified_tail": 19.50498473567617,
+      "retaining_all_legacy_discounts": {
+        "codex": 12.908499724643576,
+        "dsh": 17.62446731728208
+      },
+      "waterfall": {
+        "codex": [
+          {
+            "stage": "original",
+            "v50": "16.95852559219636337367093480978936743900",
+            "p1_old_discounts": "9.248257992532704789687135093242860851217"
+          },
+          {
+            "stage": "known_cash_events_only",
+            "v50": "16.95864787354239825140834129455978183964",
+            "p1_old_discounts": "9.248324678131618241549162784620132745599",
+            "delta_v50": "0.00012228134603487773740648477041440064"
+          },
+          {
+            "stage": "capital_perimeter_and_required_input_reconstruction",
+            "v50": "23.20664204577611604060698711842005727147",
+            "p1_old_discounts": "12.65564105870468529887908337856654192155",
+            "qualification": "Changes asset perimeter, existing payables, required cash and lease operating boundary; no operating forecast change yet. Not a deterministic correction total.",
+            "delta_v50": "6.24799417223371778919864582386027543183"
+          },
+          {
+            "stage": "fcff_model_old_operating_assumptions",
+            "v50": "23.37696032352923628377188938175073017462",
+            "p1_old_discounts": "12.74852338888965841988480262890005626755",
+            "delta_v50": "0.17031827775312024316490226333067290315"
+          },
+          {
+            "stage": "coupled_ev_revenue_gross_profit_opex_capex_update",
+            "v50": "23.67030884237669145540914332555654324307",
+            "p1_old_discounts": "12.90849972464357592283263072872736143108",
+            "delta_v50": "0.29334851884745517163725394380581306845"
+          },
+          {
+            "stage": "replace_unjustified_fixed_discounts_with_explicit_return_hurdle",
+            "v50": "23.67030884237669145540914332555654324307",
+            "p1_operating_hurdle_before_independent_tail": "19.50498473567617062711277717479877101646",
+            "d_base": "0.1759725288942317164327589333576126727006",
+            "qualification": "Not final publication price; quantified separate net legal/recall loss is applied below; original Gates are unchanged.",
+            "delta_v50": "0E-38"
+          }
+        ],
+        "dsh": [
+          {
+            "stage": "original",
+            "v50": "19.41425949474778989989224523823149432545",
+            "p1_old_discounts": "14.45549292292459552222649632856037049611"
+          },
+          {
+            "stage": "known_cash_events_only",
+            "v50": "19.34289918246689387231663769654145202413",
+            "p1_old_discounts": "14.40235937490370653672557696080563564599",
+            "delta_v50": "-0.07136031228089602757560754169004230132"
+          },
+          {
+            "stage": "capital_perimeter_and_required_input_reconstruction",
+            "v50": "23.22325279797211128308191849152418083704",
+            "p1_old_discounts": "17.29159778456622415527234381495004176952",
+            "qualification": "Changes asset perimeter, existing payables, required cash and lease operating boundary; no operating forecast change yet. Not a deterministic correction total.",
+            "delta_v50": "3.88035361550521741076528079498272881291"
+          },
+          {
+            "stage": "fcff_model_old_operating_assumptions",
+            "v50": "23.37696032352923628377188938175073017462",
+            "p1_old_discounts": "17.40604552070019184019295817870955750056",
+            "delta_v50": "0.15370752555712500068997089022654933758"
+          },
+          {
+            "stage": "coupled_ev_revenue_gross_profit_opex_capex_update",
+            "v50": "23.67030884237669145540914332555654324307",
+            "p1_old_discounts": "17.62446731728208041154865825945203151913",
+            "delta_v50": "0.29334851884745517163725394380581306845"
+          },
+          {
+            "stage": "replace_unjustified_fixed_discounts_with_explicit_return_hurdle",
+            "v50": "23.67030884237669145540914332555654324307",
+            "p1_operating_hurdle_before_independent_tail": "19.50498473567617062711277717479877101646",
+            "d_base": "0.1759725288942317164327589333576126727006",
+            "qualification": "Not final publication price; quantified separate net legal/recall loss is applied below; original Gates are unchanged.",
+            "delta_v50": "0E-38"
+          }
+        ]
+      },
+      "required_return_sensitivity": [
+        {
+          "required_operating_return": "0.10",
+          "p1_before_tail": "22.62333086257238429319292622712261965410",
+          "p1_after_identified_tail": "22.40620026307661794361285188118890027890"
+        },
+        {
+          "required_operating_return": "0.12",
+          "p1_before_tail": "19.50498473567617062711277717479877101646",
+          "p1_after_identified_tail": "19.28785413618040427753270282886505164126"
+        },
+        {
+          "required_operating_return": "0.14",
+          "p1_before_tail": "17.45359060765726911669550673789684687930",
+          "p1_after_identified_tail": "17.23646000816150276711543239196312750410"
+        }
+      ],
+      "identified_india_tail": {
+        "court_order": "SA117/BANG/2026, 2026-07-06, paragraphs1-3; original text via Indian Kanoon mirror",
+        "inr_cny_conversion": "0.07190999513323407273059328784917215152339",
+        "fx_anchor": "Interim2026June30 implied rate, not a claimed Nov8 INR fixing; +/-10% conversion sensitivity",
+        "gross_demand_cny": "77.90173648327336235767048476283312077247",
+        "attached_deposit_cny": "29.89298497688540403410762975890086338827",
+        "additional_one_case_full_loss_reserve": "48.00875150638795832356285500393225738420",
+        "conditions": "Court attached deposits are included in already excluded India restricted cash; deposits offset this claim. No assurance all tax years are included; future interest and other independent demands remain unresolved. Do not add full gross claim on top of excluded pledged cash."
+      }
+    },
+    "600988": {
+      "valuation_date": "2026-11-12",
+      "currency": "CNY",
+      "original": {
+        "codex": {
+          "profit": 26.295554999999997,
+          "v50": 21.357126054236744,
+          "p1": 14.58435423991719
+        },
+        "dsh": {
+          "profit": 25.660634109375003,
+          "v50": 17.40637139187031,
+          "p1": 11.463139943830111
+        }
+      },
+      "conditional_whole_company_v50": null,
+      "conditional_whole_company_p1": null,
+      "adoption": "do not select a new full-company point price: available gold-asset DCF is incomplete and PE15 lacks reserve-replacement support",
+      "new_cash_only_PE15_conditions": {
+        "codex": {
+          "K0": {
+            "capital": 77.839774,
+            "profit": 26.295554999999997,
+            "v50": 21.357126054236744,
+            "p1": 14.58435423991719
+          },
+          "K_h1_capital_commitment": {
+            "capital": 73.470648405,
+            "profit": 26.295554999999997,
+            "v50": 21.1595455308557,
+            "p1": 14.44943045211074
+          }
+        },
+        "dsh": {
+          "K0": {
+            "capital": 77.839774,
+            "profit": 25.660634109375003,
+            "v50": 20.926440328405906,
+            "p1": 13.781316542674995
+          },
+          "K_h1_capital_commitment": {
+            "capital": 73.470648405,
+            "profit": 25.660634109375003,
+            "v50": 20.72885980502486,
+            "p1": 13.651197913197173
+          }
+        }
+      },
+      "finite_gold_asset_diagnostic": {
+        "low": 9.195193820474817,
+        "high": 10.85315978315105
+      },
+      "reverse_diagnostic": {
+        "low": {
+          "status": "no_solution_in_supported_range",
+          "range": [
+            750.0,
+            1000.0
+          ],
+          "endpoint_values": [
+            7.493220399780469,
+            11.038998359560358
+          ],
+          "target": 39.3,
+          "meaning": "This fixed gold-asset/resource-conversion case cannot support the share price within the researched price range. It is not a market-implied gold-price estimate or company-wide impossibility finding; SND/other assets and more reserve conversion are outside scope."
+        },
+        "high": {
+          "status": "no_solution_in_supported_range",
+          "range": [
+            750.0,
+            1000.0
+          ],
+          "endpoint_values": [
+            9.151186362456702,
+            12.69696432223659
+          ],
+          "target": 39.3,
+          "meaning": "This fixed gold-asset/resource-conversion case cannot support the share price within the researched price range. It is not a market-implied gold-price estimate or company-wide impossibility finding; SND/other assets and more reserve conversion are outside scope."
+        }
+      }
+    }
+  }
+}

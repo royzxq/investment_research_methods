@@ -1,0 +1,17 @@
+Producer:        macOS 版本15.5（版号24F74） Quartz PDFContext
+CreationDate:    Sat May 23 11:38:22 2026 CST
+ModDate:         Sat May 23 11:38:22 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           18
+Encrypted:       no
+Page size:       595.2 x 841.92 pts (A4)
+Page rot:        0
+File size:       255318 bytes
+Optimized:       no
+PDF version:     1.4

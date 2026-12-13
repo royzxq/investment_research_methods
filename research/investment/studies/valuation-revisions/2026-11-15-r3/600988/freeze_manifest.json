@@ -1,0 +1,19 @@
+{
+  "schema": "valuation-evidence-freeze/v1",
+  "valuation_date": "2026-11-12",
+  "run_date": "2026-11-15",
+  "batch": "f2941611d994405f9dcb5ee31a490cfe",
+  "status": "isolated evidence only; no official quote or Gate change",
+  "files": {
+    "evidence.md": "dfc7e7b8b1a8bfcfd40d86dc0b26b35691a149607c7b37dc7f2c6d71a06df9dd",
+    "inputs.json": "5cfb36c54e9c63bd44789139572188f9ca77eaf3453f6d5c5f8da8d34ec87783",
+    "replay.py": "72728656865b8412545ad5b7135a758dc9cb17d607b143538ed55cbd250cdd99",
+    "results.json": "213dc39de2cc17b1570f898d224bee9ee23b576465025f2d2a38120d359d7a7a"
+  },
+  "verification": [
+    "Original PDFs and baseline hashes verified by replay",
+    "Offline replay successful from workspace and /private/tmp working directories",
+    "Parent independently recomputed mining PV, inventory and share denominator",
+    "No selected whole-company V50/P1; conditions and scope prominently disclosed"
+  ]
+}

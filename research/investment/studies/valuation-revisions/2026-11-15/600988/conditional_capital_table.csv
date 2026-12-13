@@ -1,0 +1,55 @@
+case,model,scenario,q_cny_100m,K_cny_100m,v50,p1,status
+q_zero_original_dsh,codex,low,0,77.839774,10.19,6.96,"zero contribution is an unproven endpoint, not a default conservative fact"
+q_zero_original_dsh,codex,base,0,77.839774,17.84,12.18,"zero contribution is an unproven endpoint, not a default conservative fact"
+q_zero_original_dsh,codex,high,0,77.839774,32.20,21.99,"zero contribution is an unproven endpoint, not a default conservative fact"
+q_zero_original_dsh,dsh,low,0,77.839774,9.94,6.55,"zero contribution is an unproven endpoint, not a default conservative fact"
+q_zero_original_dsh,dsh,base,0,77.839774,17.41,11.46,"zero contribution is an unproven endpoint, not a default conservative fact"
+q_zero_original_dsh,dsh,high,0,77.839774,29.05,19.13,"zero contribution is an unproven endpoint, not a default conservative fact"
+q_10,codex,low,10,67.839774,10.65,7.27,diagnostic
+q_10,codex,base,10,67.839774,18.29,12.49,diagnostic
+q_10,codex,high,10,67.839774,32.65,22.30,diagnostic
+q_10,dsh,low,10,67.839774,10.39,6.84,diagnostic
+q_10,dsh,base,10,67.839774,17.86,11.76,diagnostic
+q_10,dsh,high,10,67.839774,29.50,19.43,diagnostic
+q_20,codex,low,20,57.839774,11.10,7.58,diagnostic
+q_20,codex,base,20,57.839774,18.74,12.80,diagnostic
+q_20,codex,high,20,57.839774,33.10,22.61,diagnostic
+q_20,dsh,low,20,57.839774,10.85,7.14,diagnostic
+q_20,dsh,base,20,57.839774,18.31,12.06,diagnostic
+q_20,dsh,high,20,57.839774,29.95,19.72,diagnostic
+reserve_50pct_planned_overseas_proceeds,codex,low,38.5296370,39.3101370,11.94,8.15,assume all overseas 50% budget is required for already-valued output; NOT established
+reserve_50pct_planned_overseas_proceeds,codex,base,38.5296370,39.3101370,19.58,13.37,assume all overseas 50% budget is required for already-valued output; NOT established
+reserve_50pct_planned_overseas_proceeds,codex,high,38.5296370,39.3101370,33.94,23.18,assume all overseas 50% budget is required for already-valued output; NOT established
+reserve_50pct_planned_overseas_proceeds,dsh,low,38.5296370,39.3101370,11.68,7.69,assume all overseas 50% budget is required for already-valued output; NOT established
+reserve_50pct_planned_overseas_proceeds,dsh,base,38.5296370,39.3101370,19.15,12.61,assume all overseas 50% budget is required for already-valued output; NOT established
+reserve_50pct_planned_overseas_proceeds,dsh,high,38.5296370,39.3101370,30.79,20.28,assume all overseas 50% budget is required for already-valued output; NOT established
+q_40,codex,low,40,37.839774,12.00,8.20,diagnostic
+q_40,codex,base,40,37.839774,19.65,13.42,diagnostic
+q_40,codex,high,40,37.839774,34.01,23.22,diagnostic
+q_40,dsh,low,40,37.839774,11.75,7.74,diagnostic
+q_40,dsh,base,40,37.839774,19.22,12.65,diagnostic
+q_40,dsh,high,40,37.839774,30.86,20.32,diagnostic
+q_60,codex,low,60,17.839774,12.91,8.81,diagnostic
+q_60,codex,base,60,17.839774,20.55,14.03,diagnostic
+q_60,codex,high,60,17.839774,34.91,23.84,diagnostic
+q_60,dsh,low,60,17.839774,12.65,8.33,diagnostic
+q_60,dsh,base,60,17.839774,20.12,13.25,diagnostic
+q_60,dsh,high,60,17.839774,31.76,20.92,diagnostic
+reserve_h1_all_commitments,codex,low,70.828068405,7.011705595,13.40,9.15,6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_all_commitments,codex,base,70.828068405,7.011705595,21.04,14.37,6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_all_commitments,codex,high,70.828068405,7.011705595,35.40,24.18,6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_all_commitments,dsh,low,70.828068405,7.011705595,13.14,8.66,6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_all_commitments,dsh,base,70.828068405,7.011705595,20.61,13.57,6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_all_commitments,dsh,high,70.828068405,7.011705595,32.25,21.24,6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_capital_commitments,codex,low,73.470648405,4.369125595,13.52,9.23,6/30 capital commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_capital_commitments,codex,base,73.470648405,4.369125595,21.16,14.45,6/30 capital commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_capital_commitments,codex,high,73.470648405,4.369125595,35.52,24.26,6/30 capital commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_capital_commitments,dsh,low,73.470648405,4.369125595,13.26,8.74,6/30 capital commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_capital_commitments,dsh,base,73.470648405,4.369125595,20.73,13.65,6/30 capital commitment magnitude only; NOT verified unpaid at 11/12
+reserve_h1_capital_commitments,dsh,high,73.470648405,4.369125595,32.37,21.32,6/30 capital commitment magnitude only; NOT verified unpaid at 11/12
+q_full_original_codex,codex,low,77.839774,0.000000,13.71,9.37,"full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash"
+q_full_original_codex,codex,base,77.839774,0.000000,21.36,14.58,"full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash"
+q_full_original_codex,codex,high,77.839774,0.000000,35.72,24.39,"full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash"
+q_full_original_codex,dsh,low,77.839774,0.000000,13.46,8.87,"full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash"
+q_full_original_codex,dsh,base,77.839774,0.000000,20.93,13.78,"full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash"
+q_full_original_codex,dsh,high,77.839774,0.000000,32.57,21.45,"full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash"

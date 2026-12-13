@@ -1,0 +1,469 @@
+PowerPoint 演示文稿 (https://ir.mi.com/static-files/bdeea0b9-246c-45be-8cb4-ab4faaddf80a)
+citeturn120view0 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 37; Source: open({"ref_id":"https://ir.mi.com/static-files/bdeea0b9-246c-45be-8cb4-ab4faaddf80a","lineno":null}); Total lines: 606
+L0@P0: Xiaomi Corporation
+L1@P0-1: Q2 2026 Results AnnouncementDisclaimer
+L2@P1: By attending the meeting where this presentation is made, or by reading the presentation materials, you agree to be bound by the following limitations:
+L3@P1: The information in this presentation has been prepared by representatives of Xiaomi Corporation (the “Company”, and together with its subsidiaries, the "Group") for use in
+L4@P1: presentations by the Group and does not constitute a recommendation regarding the securities of the Group. No part of this presentation should form the basis of, or be relied on
+L5@P1: in connection with, any contract or commitment or investment decision whatsoever.
+L6@P1: No representation or warranty, express or implied, is made as to, and no reliance should be placed on, the fairness, accuracy, completeness or correctness of the information, or
+L7@P1: opinions contained herein. Neither the Company nor any of the Company's subsidiaries, affiliates, advisors or representatives shall have any responsibility or liability whatsoever
+L8@P1: (for negligence or otherwise) for any loss howsoever arising from any use of this presentation or its contents or otherwise arising in connection with this presentation. The
+L9@P1: information set out herein may be subject to updating, completion, revision, verification and amendment and such information may change materially.
+L10@P1: This presentation is based on the economic, regulatory, market and other conditions in effect on the date hereof. It should be understood that subsequent developments may
+L11@P1: affect the information contained in this presentation, which neither the Company nor its subsidiaries, affiliates, advisors or representatives are under an obligation to update, revise
+L12@P1: or affirm.
+L13@P1: The information communicated in this presentation may contain certain statements that are or may be forward looking. These statements typically contain words such as "will",
+L14@P1: "may", "expects", "forecasts", "plans" and "anticipates" and words of similar import. By their nature forward looking statements involve risk and uncertainty because they relate to
+L15@P1: events and depend on circumstances that will occur in the future. There may be additional material risks that are currently not considered to be material or of which the Company
+L16@P1: and its advisors or representatives are unaware. Against the background of these uncertainties, readers should not rely on these forward-looking statements. Neither the
+L17@P1: Company nor its subsidiaries, affiliates, advisors or representatives assume any responsibility to update forward-looking statements or to adapt them to future events or
+L18@P1: developments.
+L19@P1: This presentation and the information contained herein does not constitute or form part of any offer for sale or subscription of or solicitation or invitation of any offer to buy or
+L20@P1: subscribe for any securities of the Company or any of its subsidiaries or affiliates in any jurisdiction. The securities of the Company have not been and will not be registered under
+L21@P1: the U.S. Securities Act of 1933, as amended (the "Securities Act"), and may not be offered, sold or delivered within the United States or to U.S. persons absent from registration
+L22@P1: under or an applicable exemption from the registration requirements of the United States securities laws.
+L23@P1: In addition, certain information related to other companies and market in general presented in this presentation has been obtained from publicly available information. The
+L24@P1: accuracy and appropriateness of that information has not been verified by the Company and cannot be guaranteed.
+L25@P1: No invitation is made by this presentation or the information contained herein to enter into, or offer to enter into, any agreement to purchase, acquire, dispose of, subscribe for or
+L26@P1: underwrite any securities or structured products, and no offer is made of any shares in or debentures of a company for purchase or subscription except as permitted under
+L27@P1: relevant laws.
+L28@P1-2: 23
+L29@P2: 1 Defined as profit for the period, as adjusted by taking out (i) share-based compensation, (ii) net fair value changes on investments, (iii) amortization of intangible assets resulting from acquisitions, (iv) changes
+L30@P2: of value of financial liabilities to investors, and (v) income tax effects of non-IFRS adjustments
+L31@P2: Q2 2026 Financial Highlights
+L32@P2: Group
+L33@P2: Revenue
+L34@P2: RMB 108.9 billion
+L35@P2: Gross Profit Margin
+L36@P2: 19.8%
+L37@P2: Adjusted Net Profit1
+L38@P2: RMB 6.2 billion
+L39@P2: Smartphone x AIoT Segment Smart EV, AI and Other New Initiatives Segment
+L40@P2: Revenue
+L41@P2: RMB 84.0 billion
+L42@P2: Gross Profit Margin
+L43@P2: 20.0%
+L44@P2: Revenue
+L45@P2: RMB 24.9 billion
+L46@P2: Gross Profit Margin
+L47@P2-3: 19.2% AIoT Smart Electric Vehicle
+L48@P3: Global Tablet Shipments Ranked No.41
+L49@P3: Q2 2026 Business Highlights
+L50@P3: 4
+L51@P3: Smartphone
+L52@P3: Global Smartphone Shipments Ranked
+L53@P3: Top 3 for 24 Consecutive Quarters1
+L54@P3: Smartphones ASP Reached RMB1,351,
+L55@P3: a Record High
+L56@P3: Global Wearable Bands Ranked No.21
+L57@P3: and Global TWS Earbuds Ranked No.21
+L58@P3: Delivered 104,199 Smart Electric Vehicles
+L59@P3: Increased 28.2% YoY
+L60@P3: 1 According to Omdia, by shipments in Q2 2026. Wearable bands include basic bands, basic watches, and smartwatches
+L61@P3: 2 According to third-party data, by units sold in the Chinese Mainland. Premium smartphones in the Chinese Mainland are smartphones with retail prices at or above RMB3,000
+L62@P3: Premium Smartphones Sold in the
+L63@P3: Chinese Mainland2 Reached 32.1%, a
+L64@P3: Record High
+L65@P3: Unveiled Xiaomi Kunlun Technical
+L66@P3: Architecture
+L67@P3: Overseas Revenue Maintained Rapid
+L68@P3: Growth
+L69@P3: Debuted First Extended-Range SUV:
+L70@P3-4: Xiaomi SkyNomad Series5
+L71@P4: Elevation of Brand Recognition Globally
+L72@P4: Listed as Fortune Global 500 Company
+L73@P4: For 8 Consecutive Years
+L74@P4: #232
+L75@P4: Climbed 65 Positions
+L76@P4: Listed Among 2026 Kantar BrandZ
+L77@P4: Chinese Global Brand Builders
+L78@P4-5: #26
+--------------------------------------------------------------------------------
+中华人民共和国企业所得税法 (https://12366.chinatax.gov.cn/bzds/058/058-5-1.html)
+citeturn120view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://12366.chinatax.gov.cn/bzds/058/058-5-1.html","lineno":null}); Total lines: 589
+L0: 本系统内所有内容仅供参考，具体税收政策，办税流程及表单填报要求等以法律法规及相关规定为准。
+L1: # 中华人民共和国企业所得税法
+L2: 
+L3: 2020-03-23 11:12:37 浏览量：94
+L4: 
+L5: 中华人民共和国企业所得税法
+L6: 
+L7: * * *
+L8: 
+L9: （2007年3月16日第十届全国人民代表大会第五次会议通过　根据2017年2月24日第十二届全国人民代表大会常务委员会第二十六次会议《关于修改〈中华人民共和国企业所得税法〉的决定》第一次修正　根据2018年12月29日第十三届全国人民代表大会常务委员会第七次会议《关于修改〈中华人民共和国电力法〉等四部法律的决定》第二次修正）
+L10: 
+L11: 目　　录
+L12: 
+L13: 　　第一章　总　　则
+L14: 
+L15: 　　第二章　应纳税所得额
+L16: 
+L17: 　　第三章　应纳税额
+L18: 
+L19: 　　第四章　税收优惠
+L20: 
+L21: 　　第五章　源泉扣缴
+L22: 
+L23: 　　第六章　特别纳税调整
+L24: 
+L25: 　　第七章　征收管理
+L26: 
+L27: 　　第八章　附　　则
+L28: 
+L29: 第一章　总　　则
+L30: 
+L31: 　　第一条　在中华人民共和国境内，企业和其他取得收入的组织（以下统称企业）为企业所得税的纳税人，依照本法的规定缴纳企业所得税。
+L32: 
+L33: 　　个人独资企业、合伙企业不适用本法。
+L34: 
+L35: 　　第二条　企业分为居民企业和非居民企业。
+L36: 
+L37: 　　本法所称居民企业，是指依法在中国境内成立，或者依照外国（地区）法律成立但实际管理机构在中国境内的企业。
+L38: 　　本法所称非居民企业，是指依照外国（地区）法律成立且实际管理机构不在中国境内，但在中国境内设立机构、场所的，或者在中国境内未设立机构、场所，但有来源于中国境内所得的企业。
+L39: 
+L40: 　　第三条　居民企业应当就其来源于中国境内、境外的所得缴纳企业所得税。
+L41: 
+L42: 　　非居民企业在中国境内设立机构、场所的，应当就其所设机构、场所取得的来源于中国境内的所得，以及发生在中国境外但与其所设机构、场所有实际联系的所得，缴纳企业所得税。
+L43: 
+L44: 　　非居民企业在中国境内未设立机构、场所的，或者虽设立机构、场所但取得的所得与其所设机构、场所没有实际联系的，应当就其来源于中国境内的所得缴纳企业所得税。
+L45: 
+L46: 　　第四条　企业所得税的税率为25％。
+L47: 
+L48: 　　非居民企业取得本法第三条第三款规定的所得，适用税率为20％。
+L49: 
+L50: 第二章　应纳税所得额
+L51: 
+L52: 　　第五条　企业每一纳税年度的收入总额，减除不征税收入、免税收入、各项扣除以及允许弥补的以前年度亏损后的余额，为应纳税所得额。
+L53: 
+L54: 　　第六条　企业以货币形式和非货币形式从各种来源取得的收入，为收入总额。包括：
+L55: 
+L56: 　　（一）销售货物收入；
+L57: 
+L58: 　　（二）提供劳务收入；
+L59: 
+L60: 　　（三）转让财产收入；
+L61: 　　（四）股息、红利等权益性投资收益；
+L62: 
+L63: 　　（五）利息收入；
+L64: 
+L65: 　　（六）租金收入；
+L66: 
+L67: 　　（七）特许权使用费收入；
+L68: 
+L69: 　　（八）接受捐赠收入；
+L70: 
+L71: 　　（九）其他收入。
+L72: 
+L73: 　　第七条　收入总额中的下列收入为不征税收入：
+L74: 
+L75: 　　（一）财政拨款；
+L76: 
+L77: 　　（二）依法收取并纳入财政管理的行政事业性收费、政府性基金；
+L78: 
+L79: 　　（三）国务院规定的其他不征税收入。
+L80: 
+L81: 　　第八条　企业实际发生的与取得收入有关的、合理的支出，包括成本、费用、税金、损失和其他支出，准予在计算应纳税所得额时扣除。
+L82: 
+L83: 　　第九条　企业发生的公益性捐赠支出，在年度利润总额12％以内的部分，准予在计算应纳税所得额时扣除；超过年度利润总额12％的部分，准予结转以后三年内在计算应纳税所得额时扣除。
+L84: 
+L85: 　　第十条　在计算应纳税所得额时，下列支出不得扣除：
+L86: 
+L87: 　　（一）向投资者支付的股息、红利等权益性投资收益款项；
+L88: 
+L89: 　　（二）企业所得税税款；
+L90: 
+L91: 　　（三）税收滞纳金；
+L92: 
+L93: 　　（四）罚金、罚款和被没收财物的损失；
+L94: 
+L95: 　　（五）本法第九条规定以外的捐赠支出；
+L96: 
+L97: 　　（六）赞助支出；
+L98: 
+L99: 　　（七）未经核定的准备金支出；
+L100: 
+L101: 　　（八）与取得收入无关的其他支出。
+L102: 　　第十一条　在计算应纳税所得额时，企业按照规定计算的固定资产折旧，准予扣除。
+L103: 
+L104: 　　下列固定资产不得计算折旧扣除：
+L105: 
+L106: 　　（一）房屋、建筑物以外未投入使用的固定资产；
+L107: 
+L108: 　　（二）以经营租赁方式租入的固定资产；
+L109: 
+L110: 　　（三）以融资租赁方式租出的固定资产；
+L111: 
+L112: 　　（四）已足额提取折旧仍继续使用的固定资产；
+L113: 
+L114: 　　（五）与经营活动无关的固定资产；
+L115: 
+L116: 　　（六）单独估价作为固定资产入账的土地；
+L117: 
+L118: 　　（七）其他不得计算折旧扣除的固定资产。
+L119: 
+L120: 　　第十二条　在计算应纳税所得额时，企业按照规定计算的无形资产摊销费用，准予扣除。
+L121: 
+L122: 　　下列无形资产不得计算摊销费用扣除：
+L123: 
+L124: 　　（一）自行开发的支出已在计算应纳税所得额时扣除的无形资产；
+L125: 
+L126: 　　（二）自创商誉；
+L127: 
+L128: 　　（三）与经营活动无关的无形资产；
+L129: 
+L130: 　　（四）其他不得计算摊销费用扣除的无形资产。
+L131: 
+L132: 　　第十三条　在计算应纳税所得额时，企业发生的下列支出作为长期待摊费用，按照规定摊销的，准予扣除：
+L133: 
+L134: 　　（一）已足额提取折旧的固定资产的改建支出；
+L135: 
+L136: 　　（二）租入固定资产的改建支出；
+L137: 
+L138: 　　（三）固定资产的大修理支出；
+L139: 
+L140: 　　（四）其他应当作为长期待摊费用的支出。
+L141: 　　第十四条　企业对外投资期间，投资资产的成本在计算应纳税所得额时不得扣除。
+L142: 
+L143: 　　第十五条　企业使用或者销售存货，按照规定计算的存货成本，准予在计算应纳税所得额时扣除。
+L144: 
+L145: 　　第十六条　企业转让资产，该项资产的净值，准予在计算应纳税所得额时扣除。
+L146: 
+L147: 　　第十七条　企业在汇总计算缴纳企业所得税时，其境外营业机构的亏损不得抵减境内营业机构的盈利。
+L148: 
+L149: 　　第十八条　企业纳税年度发生的亏损，准予向以后年度结转，用以后年度的所得弥补，但结转年限最长不得超过五年。
+L150: 
+L151: 　　第十九条　非居民企业取得本法第三条第三款规定的所得，按照下列方法计算其应纳税所得额：
+L152: 
+L153: 　　（一）股息、红利等权益性投资收益和利息、租金、特许权使用费所得，以收入全额为应纳税所得额；
+L154: 
+L155: 　　（二）转让财产所得，以收入全额减除财产净值后的余额为应纳税所得额；
+L156: 
+L157: 　　（三）其他所得，参照前两项规定的方法计算应纳税所得额。
+L158: 
+L159: 　　第二十条　本章规定的收入、扣除的具体范围、标准和资产的税务处理的具体办法，由国务院财政、税务主管部门规定。
+L160: 　　第二十一条　在计算应纳税所得额时，企业财务、会计处理办法与税收法律、行政法规的规定不一致的，应当依照税收法律、行政法规的规定计算。
+L161: 
+L162: 第三章　应　纳　税　额
+L163: 
+L164: 　　第二十二条　企业的应纳税所得额乘以适用税率，减除依照本法关于税收优惠的规定减免和抵免的税额后的余额，为应纳税额。
+L165: 
+L166: 　　第二十三条　企业取得的下列所得已在境外缴纳的所得税税额，可以从其当期应纳税额中抵免，抵免限额为该项所得依照本法规定计算的应纳税额；超过抵免限额的部分，可以在以后五个年度内，用每年度抵免限额抵免当年应抵税额后的余额进行抵补：
+L167: 
+L168: 　　（一）居民企业来源于中国境外的应税所得；
+L169: 
+L170: 　　（二）非居民企业在中国境内设立机构、场所，取得发生在中国境外但与该机构、场所有实际联系的应税所得。
+L171: 
+L172: 　　第二十四条　居民企业从其直接或者间接控制的外国企业分得的来源于中国境外的股息、红利等权益性投资收益，外国企业在境外实际缴纳的所得税税额中属于该项所得负担的部分，可以作为该居民企业的可抵免境外所得税税额，在本法第二十三条规定的抵免限额内抵免。
+L173: 
+L174: 第四章　税　收　优　惠
+L175: 
+L176: 　　第二十五条　国家对重点扶持和鼓励发展的产业和项目，给予企业所得税优惠。
+L177: 　　第二十六条　企业的下列收入为免税收入：
+L178: 
+L179: 　　（一）国债利息收入；
+L180: 
+L181: 　　（二）符合条件的居民企业之间的股息、红利等权益性投资收益；
+L182: 
+L183: 　　（三）在中国境内设立机构、场所的非居民企业从居民企业取得与该机构、场所有实际联系的股息、红利等权益性投资收益；
+L184: 
+L185: 　　（四）符合条件的非营利组织的收入。
+L186: 
+L187: 　　第二十七条　企业的下列所得，可以免征、减征企业所得税：
+L188: 
+L189: 　　（一）从事农、林、牧、渔业项目的所得；
+L190: 
+L191: 　　（二）从事国家重点扶持的公共基础设施项目投资经营的所得；
+L192: 
+L193: 　　（三）从事符合条件的环境保护、节能节水项目的所得；
+L194: 
+L195: 　　（四）符合条件的技术转让所得；
+L196: 
+L197: 　　（五）本法第三条第三款规定的所得。
+L198: 
+L199: 　　第二十八条　符合条件的小型微利企业，减按20％的税率征收企业所得税。
+L200: 
+L201: 　　国家需要重点扶持的高新技术企业，减按15％的税率征收企业所得税。
+L202: 
+L203: 　　第二十九条　民族自治地方的自治机关对本民族自治地方的企业应缴纳的企业所得税中属于地方分享的部分，可以决定减征或者免征。自治州、自治县决定减征或者免征的，须报省、自治区、直辖市人民政府批准。
+L204: 
+L205: 　　第三十条　企业的下列支出，可以在计算应纳税所得额时加计扣除：
+L206: 　　（一）开发新技术、新产品、新工艺发生的研究开发费用；
+L207: 
+L208: 　　（二）安置残疾人员及国家鼓励安置的其他就业人员所支付的工资。
+L209: 
+L210: 　　第三十一条　创业投资企业从事国家需要重点扶持和鼓励的创业投资，可以按投资额的一定比例抵扣应纳税所得额。
+L211: 
+L212: 　　第三十二条　企业的固定资产由于技术进步等原因，确需加速折旧的，可以缩短折旧年限或者采取加速折旧的方法。
+L213: 
+L214: 　　第三十三条　企业综合利用资源，生产符合国家产业政策规定的产品所取得的收入，可以在计算应纳税所得额时减计收入。
+L215: 
+L216: 　　第三十四条　企业购置用于环境保护、节能节水、安全生产等专用设备的投资额，可以按一定比例实行税额抵免。
+L217: 
+L218: 　　第三十五条　本法规定的税收优惠的具体办法，由国务院规定。
+L219: 
+L220: 　　第三十六条　根据国民经济和社会发展的需要，或者由于突发事件等原因对企业经营活动产生重大影响的，国务院可以制定企业所得税专项优惠政策，报全国人民代表大会常务委员会备案。
+L221: 
+L222: 第五章　源　泉　扣　缴
+L223: 　　第三十七条　对非居民企业取得本法第三条第三款规定的所得应缴纳的所得税，实行源泉扣缴，以支付人为扣缴义务人。税款由扣缴义务人在每次支付或者到期应支付时，从支付或者到期应支付的款项中扣缴。
+L224: 
+L225: 　　第三十八条　对非居民企业在中国境内取得工程作业和劳务所得应缴纳的所得税，税务机关可以指定工程价款或者劳务费的支付人为扣缴义务人。
+L226: 
+L227: 　　第三十九条　依照本法第三十七条、第三十八条规定应当扣缴的所得税，扣缴义务人未依法扣缴或者无法履行扣缴义务的，由纳税人在所得发生地缴纳。纳税人未依法缴纳的，税务机关可以从该纳税人在中国境内其他收入项目的支付人应付的款项中，追缴该纳税人的应纳税款。
+L228: 
+L229: 　　第四十条　扣缴义务人每次代扣的税款，应当自代扣之日起七日内缴入国库，并向所在地的税务机关报送扣缴企业所得税报告表。
+L230: 
+L231: 第六章　特别纳税调整
+L232: 
+L233: 　　第四十一条　企业与其关联方之间的业务往来，不符合独立交易原则而减少企业或者其关联方应纳税收入或者所得额的，税务机关有权按照合理方法调整。
+L234: 
+L235: 　　企业与其关联方共同开发、受让无形资产，或者共同提供、接受劳务发生的成本，在计算应纳税所得额时应当按照独立交易原则进行分摊。
+L236: 　　第四十二条　企业可以向税务机关提出与其关联方之间业务往来的定价原则和计算方法，税务机关与企业协商、确认后，达成预约定价安排。
+L237: 
+L238: 　　第四十三条　企业向税务机关报送年度企业所得税纳税申报表时，应当就其与关联方之间的业务往来，附送年度关联业务往来报告表。
+L239: 
+L240: 　　税务机关在进行关联业务调查时，企业及其关联方，以及与关联业务调查有关的其他企业，应当按照规定提供相关资料。
+L241: 
+L242: 　　第四十四条　企业不提供与其关联方之间业务往来资料，或者提供虚假、不完整资料，未能真实反映其关联业务往来情况的，税务机关有权依法核定其应纳税所得额。
+L243: 
+L244: 　　第四十五条　由居民企业，或者由居民企业和中国居民控制的设立在实际税负明显低于本法第四条第一款规定税率水平的国家（地区）的企业，并非由于合理的经营需要而对利润不作分配或者减少分配的，上述利润中应归属于该居民企业的部分，应当计入该居民企业的当期收入。
+L245: 
+L246: 　　第四十六条　企业从其关联方接受的债权性投资与权益性投资的比例超过规定标准而发生的利息支出，不得在计算应纳税所得额时扣除。
+L247: 　　第四十七条　企业实施其他不具有合理商业目的的安排而减少其应纳税收入或者所得额的，税务机关有权按照合理方法调整。
+L248: 
+L249: 　　第四十八条　税务机关依照本章规定作出纳税调整，需要补征税款的，应当补征税款，并按照国务院规定加收利息。
+L250: 
+L251: 第七章　征　收　管　理
+L252: 
+L253: 　　第四十九条　企业所得税的征收管理除本法规定外，依照《中华人民共和国税收征收管理法》的规定执行。
+L254: 
+L255: 　　第五十条　除税收法律、行政法规另有规定外，居民企业以企业登记注册地为纳税地点；但登记注册地在境外的，以实际管理机构所在地为纳税地点。
+L256: 
+L257: 　　居民企业在中国境内设立不具有法人资格的营业机构的，应当汇总计算并缴纳企业所得税。
+L258: 
+L259: 　　第五十一条　非居民企业取得本法第三条第二款规定的所得，以机构、场所所在地为纳税地点。非居民企业在中国境内设立两个或者两个以上机构、场所，符合国务院税务主管部门规定条件的，可以选择由其主要机构、场所汇总缴纳企业所得税。
+L260: 
+L261: 　　非居民企业取得本法第三条第三款规定的所得，以扣缴义务人所在地为纳税地点。
+L262: 
+L263: 　　第五十二条　除国务院另有规定外，企业之间不得合并缴纳企业所得税。
+--------------------------------------------------------------------------------
+Xiaomi Technology India Private ... vs The Adjuducating Authority on 22 September, 2026 (https://indiankanoon.org/doc/94384175/)
+citeturn120view2 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/html; Source: open({"ref_id":"https://indiankanoon.org/doc/94384175/","lineno":null}); Total lines: 130
+L0: # Indian Kanoon - Search engine for Indian Law
+L1: 
+L2: ## Search
+L3: 
+L4: Search Indian laws and judgments [Input: Search laws, court judgments and everything else ...] [Input]
+L5: 
+L6: ## Main Navigation
+L7: 
+L8: 【0†Free features】
+L9: 
+L10: Premium
+L11: 
+L12: 【1†Prism AI】 【2†IKademy】 【3†Pricing】 【4†Login】
+L13: 
+L14: ## Mobile Navigation
+L15: 
+L16: 【0†Free features】
+L17: 
+L18: Premium
+L19: 
+L20: 【5†Premium features】
+L21: 
+L22: 【1†Prism AI】 【2†IKademy】 【3†Pricing】 【4†Login】
+L23: 
+L24: ## Legal Document View
+L25: 
+L26: ### Tools for analyzing structure and cite text of judgments
+L27: #### Document Options
+L28: 
+L29: [Input] [Input] [Button: Get in PDF]
+L30: 
+L31: [Input] [Input] [Button: Print it!]
+L32: 
+L33: [Input] [Input] [Button: Download Court Copy]
+L34: 
+L35: [Cites 【6†0】, Cited by 【7†0】]
+L36: 
+L37: ### Madras High Court
+L38: 
+L39: ## Xiaomi Technology India Private ... vs The Adjuducating Authority on 22 September, 2026
+L40: 
+L41: ### Author: 【8†D.Bharatha Chakravarthy】
+L42: ### Bench: 【9†D.Bharatha Chakravarthy】
+L43: 
+L44:                                                                                    WP No. 31389 of 2025
+L45: 
+L46: 
+L47:                                       IN THE HIGH COURT OF JUDICATURE AT MADRAS
+L48:                                                     DATED: 22-09-2026
+L49:                                                          CORAM
+L50:                           THE HON'BLE MR.JUSTICE D.BHARATHA CHAKRAVARTHY
+L51:                                           WP Nos. 31389, 31421 & 31425 of of 2025
+L52:                                                     CNR:{HCMA011823722025}
+L53:                                                            AND
+L54: 
+L55: 
+L56:                          WMP Nos. 33018, 33019, 33020 of 2026 & 35126, 35127, 35128, 35168,
+L57:                                    35170, 35172, 35162, 35164 & 35167 of 2025
+L58: 
+L59:                      Xiaomi Technology India Private Limited
+L60:                      Having Registered Office At.Orchid (block E),
+L61:                      Ground To Fourth Floor, Embassy Tech Village,
+L62:                      Marathahalli-sarjapur Outer Ring Road,
+L63:                      Bengaluru 560 103, Karnataka, India.Rep. By Its
+L64:                      Associate General Counsel, Shri Aswin
+L65:                      Surendran.
+L66:                                                                              ..Petitioner in all cases
+L67:                                                              Vs
+L68:                      1. The Adjudicating Authority
+L69:                         Special Director (SR) Directorate Of
+L70:                         Enforcement, Southern Regional Office,
+L71:                         Chennai Shastri Bhavan, Iii Floor, Iii Block,
+L72:                         26, Haddows Road, Chennai-06.
+L73:                      2. The Joint Director
+L74:                         Directorate Of Enforcement, Bangalore Zonal
+L75:                         Office, 3rd Floor, B Block, BMTC
+L76:                         Shanthinagar, Ttmc, Kh Road, Shanthinagar,
+L77:                         Bengaluru- 560 027.
+L78: 
+L79:                      3. The Assistant Director
+L80:                         Directorate Of Enforcement, Bangalore Zonal
+L81:                         Office, 3rd Floor, B Block, BMTC
+L82:                         Shanthinagar, Ttmc, Kh Road, Shanthinagar,
+L83:                         Bengaluru- 560 027.
+L84: 
+L85:                      4. Union Of India
+L86:                         Through The Department Of Revenue,
+L87:                         Ministry Of Finance, Government Of India,
+L88:                                                                                            __________
+L89:                                                                                             Page1 of 4
+L90:     https://www.mhc.tn.gov.in/judis
+L91: 
+L92:                                                                                    WP No. 31389 of 2025
+L93:                           North Block, New Delhi-110 001.
+L94: 
+L95:                                                                                     ..Respondents in all
+L96:                                                                                                  cases.
+L97:                                IN all cases:
+L98:                                       For Petitioner(s):      Mr.J.Sivanandaraj, senior counsel for
+L99:                                                               Mr. Harpreet Singh Ajmani
+L100:                                                               and Mr,Aadith Sridhar
+L101: 
+L102: 
+L103:                                       For Respondent(s):      Mr.P.Siddharthan, Spl. Public Prosecutor (ED) For
+L104:                                                               R1 To R3
+L105: 
+L106: 
+L107:                                                            COMMON ORDER
+L108: The matter did not reach on account of want of Court's time. Post this matter on 07.10.2026. The interim order already granted by this Court shall continue till then.
+L109: 
+L110: 22-09-2026 JRS __________ Page2 of 4 https://www.mhc.tn.gov.in/judis WP No. 31389 of 2025 To
+L111: 
+L112: 1. The Adjudicating Authority Special Director (sr) Directorate Of Enforcement, Southern Regional Office, Chennai Shastri Bhavan, Iii Floor, Iii Block, 26, Haddows Road, Chennai-06.
+L113: 2. The Joint Director Directorate Of Enforcement, Bangalore Zonal Office, 3rd Floor, B Block, Bmtc Shanthinagar, Ttmc, Kh Road, Shanthinagar, Bengaluru- 560 027.
+L114: 
+L115: 3. The Assistant Director Directorate Of Enforcement, Bangalore Zonal Office, 3rd Floor, B Block, Bmtc Shanthinagar, Ttmc, Kh Road, Shanthinagar, Bengaluru- 560 027.
+L116: 
+L117: 4. Union Of India Through The Department Of Revenue, Ministry Of Finance, Government Of India, North Block, New Delhi-110 001.

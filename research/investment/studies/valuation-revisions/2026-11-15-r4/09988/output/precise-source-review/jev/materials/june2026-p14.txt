@@ -1,0 +1,50 @@
+=== PDF page 14 ===
+
+ 
+13 
+ 
+ 
+following table sets forth a breakdown of share of results of equity method investees for the periods 
+indicated: 
+ Three months ended June 30, 
+ 2025 2026 
+ RMB RMB US$ 
+ (in millions) 
+Share of profit of equity method investees    
+- Ant Group 1,547 1,563 230 
+- Others 455 605 89 
+Others(1) (989) (1,234) (182) 
+Total 1,013 934 137 
+  
+(1) “Others” mainly include basis differences arising from equity method investees, share-based compensation expense related to 
+share-based awards granted to employees of our equity method investees, as well as gain or loss arising from the deemed 
+disposal of the equity method investees. 
+We record our share of results of all equity method investees one quarter in arrears. The year-over-year 
+share of profit of Ant Group remained stable, as the net increase in fair value gains was offset by the 
+increased investments in new growth initiatives and technologies. 
+Net income and Non-GAAP net income 
+Our net income in the quarter ended June 30, 2026 was RMB10,444 million (US$1,539 million), compared 
+to RMB42,382 million in the same quarter of 2025, primarily attributable to the decrease in income from 
+operations, decrease in net gains from disposal of investments and the decrease in net gain from mark-to-
+market changes of our equity investments. 
+Excluding non-cash share-based compensation expense, gains/losses of investments, impairment of goodwill 
+and intangible assets, and certain other items, non-GAAP net income in the quarter ended June 30, 2026 was 
+RMB20,715 million (US$3,053 million), a decrease of 38% compared to RMB33,510 million in the same 
+quarter of 2025, primarily attributable to the investment in technology, partly offset by the improved 
+operating results in our Cloud business, as well as enhanced operating efficiencies across various businesses. 
+A reconciliation of net income to non-GAAP net income is included at the end of this results announcement. 
+Net income attributable to ordinary shareholders 
+Net income attributable to ordinary shareholders in the quarter ended June 30, 2026 was RMB10,537 
+million (US$1,553 million), compared to RMB43,116 million in the same quarter of 2025, primarily 
+attributable to the decrease in income from operations, decrease in net gains from disposal of investments 
+and the decrease in net gain from mark-to-market changes of our equity investments. 
+Diluted earnings per ADS/share and non-GAAP diluted earnings per ADS/share 
+Diluted earnings per ADS in the quarter ended June 30, 2026 was RMB3.71 (US$0.55), compared to 
+RMB17.98 in the same quarter of 2025. Excluding non-cash share-based compensation expense, 
+gains/losses of investments, impairment of goodwill and intangible assets, and certain other items, non-
+GAAP diluted earnings per ADS in the quarter ended June 30, 2026 was RMB8.52 (US$1.26), a decrease of 
+42% compared to RMB14.75 in the same quarter of 2025. 
+Diluted earnings per share in the quarter ended June 30, 2026 was RMB0.46 (US$0.07 or HK$0.53), 
+compared to RMB2.25 in the same quarter of 2025. Excluding non-cash share-based compensation expense, 
+gains/losses of investments, impairment of goodwill and intangible assets, and certain other items, non-
+

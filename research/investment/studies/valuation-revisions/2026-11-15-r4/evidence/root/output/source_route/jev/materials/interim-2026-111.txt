@@ -1,0 +1,58 @@
+2026 INTERIM REPORT
+
+109
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+26 Share-based payments (continued)
+Fair value of share options
+The Group has used Binomial Option-pricing model to determine the fair value of the share options as of the
+grant date. Key assumptions are set as below:
+
+Six month ended June 30,
+
+Exercise price
+Risk-free interest rate
+Dividend yield
+
+2026
+
+2025
+
+US$0.10
+
+US$0.10
+
+4.58%
+
+4.58%
+
+—
+
+—
+
+Expected volatility
+
+47.87%
+
+47.87%
+
+Expected terms
+
+10 years
+
+10 years
+
+The total expenses recognized in the interim condensed consolidated income statements in connection
+with share-based payments schemes described above are RMB2,321,102,000 and RMB2,363,735,000 for the
+six months ended June 30, 2026 and 2025, respectively.
+
+Share based awards granted to Lei Jun
+On June 17, 2018, Lei Jun was granted 42,070,000 share options in Xiaomi Finance Inc. (“Xiaomi Finance”)
+pursuant to the first share option scheme adopted by Xiaomi Finance. Such share options were vested
+immediately and Lei Jun can exercise these share options with exercise price of RMB3.8325 for each share
+option for the following 20 years commencing on June 17, 2018.
+No share option was exercised for the six months ended June 30, 2026 and 2025.
+
+

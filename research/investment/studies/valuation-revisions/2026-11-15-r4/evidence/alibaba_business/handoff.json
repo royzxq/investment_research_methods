@@ -1,0 +1,466 @@
+{
+  "schema": "valuation-evidence-incremental-handoff/v1",
+  "company": "Alibaba Group Holding Limited",
+  "market": "HK",
+  "code": "09988",
+  "valuation_date": "2026-11-09",
+  "research_date": "2026-11-15",
+  "mode": "backend",
+  "research_mode": "incremental",
+  "generator": "codex",
+  "production_eligible": false,
+  "official_quotes_written": false,
+  "scope": [
+    "commerce long-run earnings",
+    "Labs revenue/cost logic",
+    "other businesses",
+    "related accounting boundaries"
+  ],
+  "sources": [
+    {
+      "id": "BC1",
+      "title": "June Quarter 2026 official conference call transcript",
+      "url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "event_date": "2026-08-20",
+      "public_event_date": "2026-08-20",
+      "published_at": null,
+      "site_reported_document_publish_date": "2026-08-27",
+      "artifact_created_at": "2026-08-27T22:38:03+08:00",
+      "publication_basis": "Current official directory documentPublishTimeLocal, observed 2026-11-15; separate PDF creation metadata. First upload date unverified",
+      "historical_availability": "Official transcript attributes statements to pre-cutoff public call; no pre-cutoff archived transcript bytes or immutable URL contract obtained",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/june2026-call.pdf",
+        "sha256": "3e003216cdf8b780861f2c861cff5b090b500787b22de01ebd56bbc63a7b36b5",
+        "bytes": 219646
+      },
+      "text": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/june2026-call.txt",
+        "sha256": "b68c59f20c2e6b0756d6921c36e7f686ba52ccfce7d5c46e9072ca56fd4c4a72",
+        "bytes": 47861
+      },
+      "read_status": "read_original_selected_pages",
+      "read_pages_1based": [
+        7,
+        8,
+        13,
+        14,
+        17,
+        18
+      ],
+      "not_claimed": "all transcript pages independently analyzed"
+    },
+    {
+      "id": "BC2",
+      "title": "March Quarter and FY2026 official conference call transcript",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "event_date": "2026-05-13",
+      "public_event_date": "2026-05-13",
+      "published_at": null,
+      "site_reported_document_publish_date": "2026-05-23",
+      "artifact_created_at": "2026-05-23T11:38:22+08:00",
+      "publication_basis": "Current official directory documentPublishTimeLocal, observed 2026-11-15; separate PDF creation metadata. First upload date unverified",
+      "historical_availability": "Official transcript attributes statements to pre-cutoff public call; no pre-cutoff archived transcript bytes or immutable URL contract obtained",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/march2026-call.pdf",
+        "sha256": "adaab17803e2aa884ff61ddabe5f6103f071154ebd9dbcb693542b75979eb29b",
+        "bytes": 255318
+      },
+      "text": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/march2026-call.txt",
+        "sha256": "a89b41271334fa3f310856dd7ecb1ff08233c1823d8530b5ba3827db7ea93b16",
+        "bytes": 39932
+      },
+      "read_status": "read_original_selected_pages",
+      "read_pages_1based": [
+        7,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "BR1",
+      "title": "June Quarter 2026 earnings release",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "published_at": "2026-08-20",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/09988/sources/june2026.pdf",
+        "sha256": "20f681e2561f5af21de9a513e3233160e1492fcbcdfdf69c0b2676aa7c44924a",
+        "bytes": 564451
+      },
+      "read_status": "read_original_selected_pages",
+      "read_pages_1based": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        23
+      ]
+    },
+    {
+      "id": "BA1",
+      "title": "FY2026 Annual Report",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "published_at": "2026-06-18",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/09988/sources/annual2026.pdf",
+        "sha256": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+        "bytes": 3572394
+      },
+      "read_status": "read_original_selected_pages",
+      "read_pages_1based": [
+        71,
+        72,
+        77,
+        78,
+        83
+      ]
+    },
+    {
+      "id": "BW1",
+      "title": "Alibaba full-stack AI monetization official update",
+      "url": "https://www.alibabagroup.com/en-US/document-2027233133950140416",
+      "published_at": "2026-08-20",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/monetization-20260820.html",
+        "sha256": "ccd4ff25a6fba9369a4aac160aea06786311229dc6ff839944d888046d65a80d",
+        "bytes": 86486
+      },
+      "text": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/monetization-20260820.txt",
+        "sha256": "0577560d81777a59babaadebd228e02bd18dd660a806c7729a1f925d284f45de",
+        "bytes": 6078
+      },
+      "read_status": "read_original_web_article",
+      "read_scope": "AI Advances and Commerce sections; publication date checked"
+    },
+    {
+      "id": "BW2",
+      "title": "Apsara Conference full-stack AI roadmap official update",
+      "url": "https://www.alibabagroup.com/en-US/document-2041268239081668608",
+      "published_at": "2026-09-25",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/apsara-20260925.html",
+        "sha256": "90428141fe4d30e016f906c194386fa75f8b2ca19a9f2fd80dda6ad811d7f934",
+        "bytes": 103258
+      },
+      "text": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/apsara-20260925.txt",
+        "sha256": "d4f8be56f0dbfc418829b192d5436bbe5bb7d1a205ab1310cb63610fc2590bd7",
+        "bytes": 10023
+      },
+      "read_status": "read_original_web_article",
+      "read_scope": "Qwen 4 in training and An agentic cloud; publication date checked"
+    },
+    {
+      "id": "BI1",
+      "title": "Alibaba official quarterly reports index",
+      "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+      "published_at": null,
+      "retrieved_at": "2026-11-15",
+      "original": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/quarterly-index-browser-agent.html",
+        "sha256": "b904912e5e8880c07584ce7e1505f6b033542e87fe3f599119da785de7923fcb",
+        "bytes": 85596
+      },
+      "read_status": "read_metadata",
+      "read_scope": "embedded official transcript URLs and event/site-reported documentPublishTime timestamps; not proof of historical first availability",
+      "publication_metadata_record": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/publication-metadata-record.json"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "B01",
+      "classification": "fact",
+      "source_ids": [
+        "BR1"
+      ],
+      "locator": "PDF7–10 (printed6–9)",
+      "unit": "CNY billion, quarter ended 2026-06-30",
+      "values": {
+        "commerce_revenue": 205.862,
+        "commerce_ebita": 39.749,
+        "prior_recast_commerce_revenue": 198.812,
+        "prior_recast_commerce_ebita": 39.988,
+        "cmr": 82.547,
+        "cmr_reported_growth": -0.07,
+        "cmr_like_for_like_growth": 0.01,
+        "quick_commerce_revenue": 53.295,
+        "quick_commerce_growth": 0.45
+      },
+      "direction": "supports current earnings anchor; counterevidence to treating mixed revenue as high-margin growth"
+    },
+    {
+      "id": "B02",
+      "classification": "management_guidance_with_observed_operating_progress",
+      "source_ids": [
+        "BC1",
+        "BC2"
+      ],
+      "locator": "BC1 PDF8/13–14; BC2 PDF7/12–13",
+      "original_short_locators": [
+        "steady profit",
+        "overall profitability in FY29"
+      ],
+      "values": {
+        "quick_commerce_ue_target": "end FY27",
+        "quick_commerce_overall_profit_target": "FY29",
+        "march_order_volume_yoy_multiple": 2.7,
+        "march_nonfood_orders_yoy_multiple": 3.0
+      },
+      "scope_warning": "UE and overall profitability are distinct; no current absolute quick-commerce loss disclosure"
+    },
+    {
+      "id": "B03",
+      "classification": "fact_and_arithmetic",
+      "source_ids": [
+        "BC2",
+        "BR1"
+      ],
+      "locator": "BC2 PDF7; BR1 PDF7/12",
+      "value": "merchant marketing-linked subsidies moved from sales/marketing expense to CMR contra revenue",
+      "approx_quarterly_cmr_contra_revenue": 7.54399,
+      "direction": "no economic profit add-back for presentation change; rounding makes inferred amount approximate"
+    },
+    {
+      "id": "B04",
+      "classification": "fact",
+      "source_ids": [
+        "BA1",
+        "BC2"
+      ],
+      "locator": "BA1 PDF71–72/77; BC2 PDF7",
+      "values": {
+        "china_commerce_fy25_ebita": 193.223,
+        "china_commerce_fy26_ebita": 107.509,
+        "march25_ebita": 39.742,
+        "march26_ebita": 24.01
+      },
+      "warning": "old China commerce reporting scope; not same as new unified e-commerce; losses not fully reversible"
+    },
+    {
+      "id": "B05",
+      "classification": "fact_and_management_expectation",
+      "source_ids": [
+        "BR1",
+        "BC1"
+      ],
+      "locator": "BR1 PDF10; BC1 PDF8/17–18",
+      "values": {
+        "labs_quarter_revenue": 3.338,
+        "labs_yoy_revenue_growth": 0.16,
+        "labs_quarter_ebita": -13.861,
+        "labs_prior_quarter_comparable_yoy_ebita": -3.224
+      },
+      "observed": "loss narrowed sequentially because Qwen marketing expenses fell",
+      "forward": "further loss narrowing expected over coming quarters through training and marketing efficiencies",
+      "boundary": "Model Studio/MaaS revenue is in cloud; cannot also substantiate Labs independent revenue"
+    },
+    {
+      "id": "B06",
+      "classification": "fact_and_forward_product_roadmap",
+      "source_ids": [
+        "BW1",
+        "BW2"
+      ],
+      "locator": "BW1 AI Advances; BW2 Qwen 4 in training / An agentic cloud",
+      "value": "Qwen app launched paid subscriptions in Aug2026; Qwen4 training and 4.5/5 roadmap disclosed Sep25",
+      "direction": "supports new monetization and unit efficiency; counters permanent total-R&D shrinkage"
+    },
+    {
+      "id": "B07",
+      "classification": "fact_and_unresolved_allocation",
+      "source_ids": [
+        "BR1",
+        "BA1"
+      ],
+      "locator": "BR1 PDF10/14; BA1 PDF83",
+      "values": {
+        "other_quarter_revenue": 28.803,
+        "other_quarter_ebita": -3.343,
+        "other_yoy_quarter_ebita": 0.687,
+        "equity_method_others_fy26": -3.872,
+        "equity_method_others_ttm": -4.117
+      },
+      "unknown": "sustainable investor-level SBC share of mixed Others; no standalone other-business breakeven schedule"
+    }
+  ],
+  "calculations": {
+    "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/calculations.json",
+    "sha256": "658dc94f1e0f469ff29a6cad0700b243c7eace0bc183e0ca60ace8fa958032e0",
+    "bytes": 7836
+  },
+  "notes": {
+    "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/notes.md",
+    "sha256": "0ae5a93a0c4459a90fdbec31c8fda2d36c0d1eb4ae52400f8df4a0863e1315a0",
+    "bytes": 13621
+  },
+  "inputs": [
+    {
+      "name": "commerce_current_economic_ebit_pre_hq",
+      "value": 149.996,
+      "unit": "CNY billion annualized",
+      "classification": "observed_EBITA_plus_research_allocation",
+      "formula": "39.749*4-7 SBC-2 amortization",
+      "source_ids": [
+        "B01"
+      ],
+      "limitations": [
+        "one-quarter seasonality",
+        "SBC/amortization by-segment allocation unreported",
+        "HQ remains additional ongoing charge"
+      ]
+    },
+    {
+      "name": "commerce_net_annual_earnings_recovery_by_year3",
+      "range": [
+        10,
+        25
+      ],
+      "candidate": 15,
+      "unit": "CNY billion",
+      "classification": "research_conditional_range",
+      "source_ids": [
+        "B02",
+        "B04"
+      ],
+      "basis": "2.5–6.25bn per quarter net recovery; modest compared with historical cost swing; FY29 overall QC profitability supports direction; absorbs competitive and reinvestment offsets",
+      "cannot_claim": "identified current loss, factual lower bound, statistical confidence interval",
+      "stress": "zero/negative recovery and target delay remain possible"
+    },
+    {
+      "name": "commerce_ebit_growth_after_year3",
+      "range": [
+        0.01,
+        0.03
+      ],
+      "candidate": 0.02,
+      "classification": "research_conditional_range",
+      "source_ids": [
+        "B01",
+        "B02"
+      ],
+      "basis": "mature conventional-commerce earnings plus improved new-business economics; avoids attributing 45% low-margin revenue growth to earnings",
+      "independently_identified": false
+    },
+    {
+      "name": "commerce_recovery_timing_weights_year1_2_3",
+      "value": [
+        0.25,
+        0.6,
+        1
+      ],
+      "classification": "research_timing_assumption",
+      "source_ids": [
+        "B02"
+      ],
+      "basis": "allow FY29 target with delay to Nov2029"
+    },
+    {
+      "name": "labs_cost_model",
+      "value": {
+        "revenue_cagr_range": [
+          0.2,
+          0.25
+        ],
+        "year3_cost_range": [
+          65,
+          75
+        ],
+        "cost_growth_after_year3_range": [
+          0.06,
+          0.08
+        ]
+      },
+      "unit": "CNY billion where amounts",
+      "classification": "conditional_envelope_not_narrow_neutral",
+      "source_ids": [
+        "B05",
+        "B06"
+      ],
+      "basis": "monetization above current16% requires subscription execution; one-off marketing normalization near existing expense scale followed by positive R&D/inference cost growth",
+      "conclusion": "R2 year10 EBIT13.5 economically feasible but not uniquely neutral; envelope about -45.865 to+26.614"
+    },
+    {
+      "name": "other_breakeven_year5",
+      "value": null,
+      "classification": "unresolved",
+      "source_ids": [
+        "B07"
+      ],
+      "reason": "no disposal or profitability timetable; do not transfer quick-commerce target to other segment"
+    },
+    {
+      "name": "equity_method_others_sustainable_economic_cost_share",
+      "value": null,
+      "classification": "unresolved",
+      "source_ids": [
+        "B07"
+      ],
+      "reason": "mixed basis difference/SBC/disposal adjustment not disaggregated"
+    }
+  ],
+  "counterevidence": [
+    "Mixed commerce revenue grows through low-margin gross-recognized businesses",
+    "CMR subsidy reclassification is not a true cost saving",
+    "Traditional e-commerce macro/tariff pressure persists",
+    "Labs profit target implicitly assumes very strong revenue operating leverage; new frontier models continue to consume resources",
+    "MaaS revenue belongs to cloud; double counting would inflate Labs economics",
+    "Other segment increased losses despite Labs reclassification",
+    "Investment-layer adjustments not captured by operating SBC allocation"
+  ],
+  "coverage": {
+    "completed": "targeted official PDFs/pages and two relevant pre-cutoff company articles; public-event timestamps and currently site-reported documentPublishTime checked separately; first-upload timestamps unverified",
+    "not_completed": "full unfiltered HKEX announcement pagination; precise independent QC loss, Labs paid conversion/ARPU and internal transfer prices, historical full-year new segmentation",
+    "post_cutoff_used": false,
+    "historical_transcript_file_availability": "unverified_first_upload; official current transcripts attribute statements to May13/Aug20 public calls; current CMS dates are supporting metadata only",
+    "market_price_fitted": false
+  },
+  "execution": {
+    "subagents_spawned": 0,
+    "token_usage": "unavailable",
+    "jev_summary": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/summary.json",
+    "jev_note": "27 page candidates and2 article candidates; precise-location skips,0 backend submissions.1 pre-service config error plus1 logged input validation error preserved; summary fallback is honest."
+  },
+  "artifacts": [
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/publication-metadata-record.json",
+      "sha256": "a72ee5c8f5db1e189bc121629663c30088246ca064bd573f2f8d61a08fdb5d6c",
+      "bytes": 3896
+    },
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/june2026-call-pdfinfo.txt",
+      "sha256": "f541c24ba8b3ebcf44f37669c906c2c11bd56a781eeebba8064cfbdbcd18fe8e",
+      "bytes": 492
+    },
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/march2026-call-pdfinfo.txt",
+      "sha256": "8d842fc23dc32505ef9d512480e4c1e94da8e32efecbe7f8c5db5d999c8d9344",
+      "bytes": 474
+    },
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/web-read-snapshots.json",
+      "sha256": "f8d70095dbf6034cee605bcce1881997422693d960443fa75c7adcb1bb29aeed",
+      "bytes": 165252
+    },
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/download-record.json",
+      "sha256": "29a9ae9586c77b1b4cc8ec9c1e2d35733cb072b3613eb86430a579ae54a1b7d1",
+      "bytes": 531
+    },
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/candidates.json",
+      "sha256": "9dadf9e72997a90873dec0fa27e529580bee2d3ed7886f7b10a272090496b03c",
+      "bytes": 13788
+    },
+    {
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/web-candidates.json",
+      "sha256": "f60e0cb9ce6647b8bbde78ca174d17edeb5c59a396b5320183bf7576847a439d",
+      "bytes": 1125
+    }
+  ]
+}

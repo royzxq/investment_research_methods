@@ -1,0 +1,55 @@
+=== PDF page 25 ===
+
+ 
+24 
+ 
+ 
+ALIBABA GROUP HOLDING LIMITED 
+RECONCILIATIONS OF NON-GAAP MEASURES TO THE NEAREST COMPARABLE U.S. 
+GAAP MEASURES (CONTINUED) 
+The table below sets forth a reconciliation of our diluted earnings per share/ADS to non-GAAP diluted 
+earnings per share/ADS for the periods indicated: 
+ Three months ended June 30, 
+ 2025 2026 
+ RMB RMB US$ 
+ (in millions, except per share data) 
+Net income attributable to ordinary shareholders – basic 43,116 10,537 1,553 
+Dilution effect on earnings arising from non-cash share-
+based awards operated by equity method investees and 
+subsidiaries (162) (109) (16) 
+Adjustments for interest expense attributable to convertible 
+unsecured senior notes 71 80 12 
+Dilution effect on earnings arising from assumed exchange 
+of exchangeable bonds – (1,556) (229) 
+Net income attributable to ordinary shareholders – diluted 43,025 8,952 1,320 
+Non-GAAP adjustments to net income attributable to 
+ordinary shareholders(1) (7,734) 11,631 1,714 
+    
+Non-GAAP net income attributable to ordinary 
+shareholders for computing non-GAAP diluted 
+earnings per share/ADS 35,291 20,583 3,034 
+    
+Weighted average number of shares on a diluted basis for 
+computing non-GAAP diluted earnings per 
+share/ADS (million shares)(2) 19,142 19,324  
+    
+Diluted earnings per share(2)(3) 2.25 0.46 0.07 
+    
+Non-GAAP diluted earnings per share(2)(4) 1.84 1.07 0.16 
+    
+Diluted earnings per ADS(2)(3) 17.98 3.71 0.55 
+    
+Non-GAAP diluted earnings per ADS(2)(4) 14.75 8.52 1.26 
+  
+(1) Non-GAAP adjustments exclude the attributions to the noncontrolling interests for computing non-GAAP diluted earnings 
+per share/ADS. See the table above for items regarding the reconciliation of net income to non-GAAP net income (before 
+taking into account the dilutive impact and excluding the attributions to the noncontrolling interests). 
+(2) Each ADS represents eight ordinary shares. 
+(3) Diluted earnings per share is derived from dividing net income attributable to ordinary shareholders by the weighted average 
+number of outstanding ordinary shares, on a diluted basis. Diluted earnings per ADS is derived from the diluted earnings per 
+share after adjusting for the ordinary share-to-ADS ratio. 
+(4) Non-GAAP diluted earnings per share is derived from dividing non-GAAP net income attributable to ordinary shareholders 
+by the weighted average number of outstanding ordinary shares, in each case for computing non-GAAP diluted earnings per 
+share. Non-GAAP diluted earnings per ADS is derived from the non-GAAP diluted earnings per share after adjusting for the 
+ordinary share-to-ADS ratio. 
+

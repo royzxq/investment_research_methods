@@ -1,0 +1,8 @@
+{
+  "status": "config_validation_failure",
+  "stage": "Service.__init__",
+  "reason": "execution outside output/",
+  "backend_started": false,
+  "backend_tool_submissions": 0,
+  "corrected": "execution_dir moved to dedicated output; all materials preserved"
+}

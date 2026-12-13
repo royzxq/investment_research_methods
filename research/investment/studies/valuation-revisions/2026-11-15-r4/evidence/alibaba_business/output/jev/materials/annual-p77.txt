@@ -1,0 +1,60 @@
+     Management Discussion and Analysis
+
+
+     (2) Direct sales, logistics and others revenue under Alibaba China E-commerce Group primarily represents direct sales businesses of
+         Tmall Supermarket, Tmall Global and other businesses, where revenue and cost of inventory are recorded on a gross basis within
+         the business group, as well as other revenue from logistics services and other value-added services.
+     (3) Quick commerce revenue represents quick commerce business revenue, including revenue generated through “Taobao Instant
+         Commerce” and the Ele.me app. Quick commerce revenue is net of subsidies that are contra revenue.
+     (4) All others include Freshippo, Cainiao, Alibaba Health, Hujing Digital Media and Entertainment Group, Amap, Qwen Consumer
+         Business Group, Lingxi Games, DingTalk and other businesses. The majority of revenue within All others consists of direct sales
+         revenue, where revenue and cost of inventory are recorded on a gross basis, and revenue from logistics services.
+
+     Total revenue increased by 3% from RMB996,347 million in fiscal year 2025 to RMB1,023,670 million
+     (US$148,401 million) in fiscal year 2026. Excluding revenue from the disposed businesses of Sun Art and Intime,
+     revenue on a like-for-like basis would have grown by 11% year-over-year.
+
+           Adjusted EBITA
+                                                                                      Year ended March 31,
+                                                                                   2025                 2026                       YoY %
+                                                                                    RMB             RMB              US$        Change(3)
+                                                                                          (in millions, except percentages)
+      Alibaba China E-commerce Group                                           193,223         107,509            15,586             (44)%
+      Alibaba International Digital Commerce Group                              (15,137)         (2,051)             (297)            86%
+      Cloud Intelligence Group                                                   10,556          14,265            2,068              35%
+      All others                                                                 (9,499)        (35,737)          (5,181)          (276)%
+      Unallocated        (2)
+                                                                                 (4,337)         (5,150)             (747)
+      Inter-segment elimination                                                  (1,741)         (2,420)             (351)
+      Consolidated adjusted EBITA                                              173,065           76,416           11,078             (56)%
+
+     (1) During fiscal year 2026, to advance our “user first” strategy and enhance user experience, we undertook a strategic combination of
+         Taobao and Tmall Group, Ele.me and Fliggy into Alibaba China E-commerce Group. We simplified the financial reporting structure
+         by reclassifying Cainiao, Amap and Hujing Digital Media and Entertainment Group into “All others”. The above presentation has
+         been updated to conform with the new reporting structure, as reviewed by our chief operating decision maker.
+     (2) Unallocated primarily relates to certain costs incurred by corporate functions and other miscellaneous items that are not allocated
+         to individual segments.
+     (3) For a more intuitive presentation, widening of loss in YoY% is shown in terms of negative growth rate, and narrowing of loss in
+         YoY% is shown in terms of positive growth rate.
+
+           Alibaba China E-commerce Group
+
+                   (i)         Segment revenue
+
+                   •           E-commerce Business
+
+     Revenue from our E-commerce business in fiscal year 2026 was RMB449,385 million (US$65,147 million),
+     increased by 4% compared to RMB430,491 million in fiscal year 2025.
+
+     Customer management revenue increased by 5% year-over-year, driven by the improvement of take rate.
+
+     Direct sales, logistics and others revenue under E-commerce business in fiscal year 2026 was RMB105,518 million
+     (US$15,297 million), increased by 2% compared to RMB103,722 million in fiscal year 2025, primarily due to the
+     increase in revenue from logistics services and value-added services, partly offset by the decrease in revenue
+     from certain direct sales businesses.
+
+
+
+
+76   Alibaba Group Holding Limited
+

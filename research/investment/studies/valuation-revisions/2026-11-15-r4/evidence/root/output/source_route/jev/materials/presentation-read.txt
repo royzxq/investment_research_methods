@@ -1,0 +1,554 @@
+PowerPoint 演示文稿 (https://ir.mi.com/static-files/bdeea0b9-246c-45be-8cb4-ab4faaddf80a)
+citeturn121view0 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 37; Source: open({"ref_id":"turn120view0","lineno":476}); Total lines: 606
+L373@P20-21: No.2Smart EV, AI and Other New
+L374@P21-22: Initiatives Segment23
+L375@P22: 81,302
+L376@P22: 108,796
+L377@P22: 145,115
+L378@P22: 80,856
+L379@P22: 104,199
+L380@P22: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026
+L381@P22: Number of Delivery
+L382@P22: Xiaomi EV
+L383@P22: Xiaomi SU7 Series1 Xiaomi YU7 Series2
+L384@P22: Delivered 104,199 Vehicles in Q2 2026
+L385@P22: 1 Including Xiaomi SU7 Ultra
+L386@P22-23: 2 Including Xiaomi YU7 GT24
+L387@P23: Xiaomi SU7: Best-Selling Performance
+L388@P23: 1 BitAuto, as of June 2026
+L389@P23: 2 As of August 17, 2026
+L390@P23: Xiaomi SU7
+L391@P23: Best-Selling Sedan in 1H 20261
+L392@P23: Among Pure Electric Sedans Priced above RMB200,000
+L393@P23: Delivered over 500,000 Vehicles
+L394@P23-24: In 28.5 Months Post-Launch225
+L395@P24: Xiaomi YU7: Top Value Retention Ratio
+L396@P24: 1 Value Retention Ratio= Used-car Resale Price New-car Manufacturer's Suggested Retail Price
+L397@P24: 2 According to the July 2026 China Vehicle Value Retention Ratio Research Report, jointly released by China Automobile Dealers Association and Jingzhengu on August 3, 2026
+L398@P24: Xiaomi YU7
+L399@P24: 1-year Value Retention Ratio1 at 82.8%
+L400@P24: No.1 among Pure Electric Vehicles2
+L401@P24: Xiaomi SU7
+L402@P24: 1-year Value Retention Ratio1 at 75.3%
+L403@P24: No.4 among Pure Electric Vehicles2
+L404@P24-25: No.1 among Pure Electric Sedans226
+L405@P25: Xiaomi YU7 GT: Fastest SUV at Nürburgring Nordschleife
+L406@P25: 1 In May 2026
+L407@P25: Xiaomi YU7 GT Was the First Production Vehicle With Deep Involvement From Technical Experts at
+L408@P25: Xiaomi EV's Europe R&D Center
+L409@P25-26: 127
+L410@P26: Xiaomi YU7 GT: World’s First Autonomous Driving Lap Record
+L411@P26: at Nürburgring Nordschleife
+L412@P26: with Track Package
+L413@P26: World’s First Autonomous Driving Lap Record
+L414@P26: at Nürburgring Nordschleife1
+L415@P26: 10:29.483
+L416@P26-28: 1 In June 2026Financial Highlights29
+L417@P28: Q2 2026 Total Revenue Reached RMB108.9 Billion
+L418@P28: 94.7 84.1 79.7 79.3 84.0
+L419@P28: 21.3 29.0 37.2
+L420@P28: 19.9 24.9
+L421@P28: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026
+L422@P28: RMB Billions
+L423@P28: Revenue
+L424@P28: Smartphone x AIoT segment Smart EV, AI and other new initiatives segment
+L425@P28: 116.0 113.1 116.9
+L426@P28: 99.1
+L427@P28-29: 108.9Q2 2026 Revenue by Category
+L428@P29: 30
+L429@P29: 45.5 44.3 42.1
+L430@P29: Q2 2025 Q1 2026 Q2 2026
+L431@P29: 38.7
+L432@P29: 24.7
+L433@P29: 31.3
+L434@P29: Q2 2025 Q1 2026 Q2 2026
+L435@P29: 9.1
+L436@P29: 9.5
+L437@P29: 9.0
+L438@P29: Q2 2025 Q1 2026 Q2 2026
+L439@P29: 21.3 19.9
+L440@P29: 24.9
+L441@P29: Q2 2025 Q1 2026 Q2 2026
+L442@P29: Smartphones Revenue
+L443@P29: RMB Billions
+L444@P29: IoT and Lifestyle Products Revenue
+L445@P29: RMB Billions
+L446@P29: Internet Services Revenue
+L447@P29: RMB Billions
+L448@P29: Smart EV, AI and Other New Initiatives Revenue
+L449@P29: RMB Billions
+L450@P29: Smartphones revenue reached
+L451@P29: RMB42.1 billion
+L452@P29: Smartphone shipments reached 31.2
+L453@P29: million units
+L454@P29: Smartphones ASP reached RMB1,351,
+L455@P29: a record high, up 25.9% YoY
+L456@P29: IoT and lifestyle products revenue
+L457@P29: reached RMB31.3 billion
+L458@P29: Overseas IoT and lifestyle products
+L459@P29: revenue maintained rapid growth
+L460@P29: Smart EV, AI and other new
+L461@P29: initiatives revenue reached RMB24.9
+L462@P29: billion, up 17.1% YoY
+L463@P29: Smart EV sales revenue reached
+L464@P29: RMB23.9 billion, up 15.9% YoY
+L465@P29: Other related businesses revenue
+L466@P29: reached RMB1.0 billion, with
+L467@P29: increased revenue from AI business
+L468@P29: related to Xiaomi MiMo large
+L469@P29: language model series
+L470@P29: Internet services revenue reached
+L471@P29: RMB9.0 billion
+L472@P29: Advertising revenue reached RMB7.2
+L473@P29-30: billion, up 4.8% YoYGross Profit Margin Maintained at Healthy Level
+L474@P30: 31
+L475@P30: 20% 17%
+L476@P30: 33%
+L477@P30: 29%
+L478@P30: 26%
+L479@P30: 32%
+L480@P30: 22% 22%
+L481@P30: Q2 2025 Q2 2026
+L482@P30: 22.5%
+L483@P30: 19.8%
+L484@P30: Q2 2025 Q2 2026
+L485@P30: %
+L486@P30: Group
+L487@P30: %
+L488@P30: Smartphone x AIoT Segment
+L489@P30: %
+L490@P30: Smart EV, AI and Other New Initiatives
+L491@P30: Segment
+L492@P30: 21.6% 20.0%
+L493@P30: Q2 2025 Q2 2026
+L494@P30: 26.4%
+L495@P30: 19.2%
+L496@P30: Q2 2025 Q2 2026
+L497@P30: Group Gross Profit
+L498@P30: Internet services Other related businesses
+L499@P30: Smartphones IoT and lifestyle products
+L500@P30: Smart EV, AI and other new initiatives
+L501@P30: • Lower contributions from Xiaomi SU7
+L502@P30: Ultra
+L503@P30: • Increased price of key EV components
+L504@P30: • Increased cost related to AI business
+L505@P30: • Gross profit margin for smartphones
+L506@P30: reached 8.5%, due to substantial
+L507@P30: increased price of key components
+L508@P30: • Gross profit margin for IoT and
+L509@P30-31: lifestyle products reached 20.1%32
+L510@P31: Continued to Manage Core Business Operating Expenses
+L511@P31: 1 Operating expenses comprised research and development expenses, selling and marketing expenses and administrative expenses
+L512@P31: RMB Billions
+L513@P31: Group Operating Expenses1
+L514@P31: 11.3 12.5 13.8 11.8 12.0
+L515@P31: 5.9
+L516@P31: 6.7
+L517@P31: 7.4
+L518@P31: 7.1 7.4
+L519@P31: 11.9%
+L520@P31: 14.8%
+L521@P31: 17.3%
+L522@P31: 14.9% 14.2%
+L523@P31: -5.0%
+L524@P31: 0.0%
+L525@P31: 5.0%
+L526@P31: 10.0%
+L527@P31: 15.0%
+L528@P31:  -
+L529@P31:  5.0
+L530@P31:  10.0
+L531@P31:  15.0
+L532@P31:  20.0
+L533@P31:  25.0
+L534@P31:  30.0
+L535@P31: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026
+L536@P31: Operating expenses related to Smartphone x AIoT segment Operating expenses related to Smart EV, AI and other new initiatives segment
+L537@P31-32: Operating expenses related to Smartphone x AIoT segment as % of Smartphone x AIoT segment revenue33
+L538@P32: Q2 2026 Adjusted Net Profit Reached RMB6.2 Billion
+L539@P32: 1 Defined as profit for the period, as adjusted by taking out (i) share-based compensation, (ii) net fair value changes on investments, (iii) amortization of intangible assets resulting from acquisitions, (iv) changes
+L540@P32: of value of financial liabilities to investors, and (v) income tax effects of non-IFRS adjustments
+L541@P32: RMB Billions
+L542@P32: Adjusted Net Profit1
+L543@P32: 10.8 11.3
+L544@P32: 6.3 6.1 6.2
+L545@P32:  -
+L546@P32:  2.0
+L547@P32:  4.0
+L548@P32:  6.0
+L549@P32:  8.0
+L550@P32:  10.0
+L551@P32:  12.0
+L552@P32:  14.0
+L553@P32:  16.0
+L554@P32:  18.0
+L555@P32: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026
+L556@P32: Adjusted Net
+L557@P32-33: Profit Margin 9.3% 10.0% 5.4% 6.1% 5.7%34
+L558@P33: RMB Billions
+L559@P33: Capex
+L560@P33: Smartphone x AIoT segment Smart EV, AI and other new initiatives segment
+L561@P33: 1.7 1.6 1.3 1.8
+L562@P33: 1.2
+L563@P33: 3.2 3.8 3.9
+L564@P33: 1.5 2.4
+L565@P33:  -
+L566@P33:  10.0
+L567@P33:  20.0
+L568@P33:  30.0
+L569@P33:  40.0
+L570@P33:  50.0
+L571@P33:  60.0
+L572@P33: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026
+L573@P33: 3.6
+L574@P33: 4.9
+L575@P33: 5.4 5.2
+L576@P33: 3.3
+L577@P33-34: Capex Reached RMB3.6 Billion in Q2 202635
+L578@P34: Returned cash to shareholders through
+L579@P34: Repurchasing approximately 377.5 million shares
+L580@P34: (approximately HKD11.7 Billion) in 20261
+L581@P34: 1 As of August 13, 2026, excluding transaction fees
+L582@P34: 2.8
+L583@P34: 1.5
+L584@P34: 3.7
+L585@P34: 6.3
+L586@P34: 11.7
+L587@P34: 2022 2023 2024 2025 2026
+L588@P34: Amount
+L589@P34: HKD Billions
+L590@P34: Returned Value to Our Shareholders
+L591@P34-35: through Share Repurchase Program36
+L592@P35: Deepening Our ESG Commitments and Efforts
+L593@P35: RMB10 million Flood Disaster Donation to
+L594@P35: Guangxi and Other Provinces in July 2026
+L595@P35: Low-Carbon Efforts
+L596@P35: Xiaomi Innovation Joint Fund1 Cumulatively Donated
+L597@P35: Approximately RMB274 million, Supporting 182
+L598@P35: Research Teams in the Chinese Mainland
+L599@P35: Xiaomi Titan Alloy 2.0 Achieved Leading
+L600@P35: Carbon Emission of 1.1 kg CO₂e/kg,
+L601@P35: with 100% Recycled Aluminum
+L602@P35: 1 By Beijing Xiaomi Foundation, as of June 30, 2026
+L603@P35: Disaster Relief
+L604@P35-36: Technology InnovationIR@xiaomi.com
+L605@P36: https://ir.mi.com/
+--------------------------------------------------------------------------------
+PowerPoint 演示文稿 (https://ir.mi.com/static-files/bdeea0b9-246c-45be-8cb4-ab4faaddf80a)
+citeturn121view1 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 37; Source: open({"ref_id":"turn120view0","lineno":79}); Total lines: 606
+L17@P1: Company nor its subsidiaries, affiliates, advisors or representatives assume any responsibility to update forward-looking statements or to adapt them to future events or
+L18@P1: developments.
+L19@P1: This presentation and the information contained herein does not constitute or form part of any offer for sale or subscription of or solicitation or invitation of any offer to buy or
+L20@P1: subscribe for any securities of the Company or any of its subsidiaries or affiliates in any jurisdiction. The securities of the Company have not been and will not be registered under
+L21@P1: the U.S. Securities Act of 1933, as amended (the "Securities Act"), and may not be offered, sold or delivered within the United States or to U.S. persons absent from registration
+L22@P1: under or an applicable exemption from the registration requirements of the United States securities laws.
+L23@P1: In addition, certain information related to other companies and market in general presented in this presentation has been obtained from publicly available information. The
+L24@P1: accuracy and appropriateness of that information has not been verified by the Company and cannot be guaranteed.
+L25@P1: No invitation is made by this presentation or the information contained herein to enter into, or offer to enter into, any agreement to purchase, acquire, dispose of, subscribe for or
+L26@P1: underwrite any securities or structured products, and no offer is made of any shares in or debentures of a company for purchase or subscription except as permitted under
+L27@P1: relevant laws.
+L28@P1-2: 23
+L29@P2: 1 Defined as profit for the period, as adjusted by taking out (i) share-based compensation, (ii) net fair value changes on investments, (iii) amortization of intangible assets resulting from acquisitions, (iv) changes
+L30@P2: of value of financial liabilities to investors, and (v) income tax effects of non-IFRS adjustments
+L31@P2: Q2 2026 Financial Highlights
+L32@P2: Group
+L33@P2: Revenue
+L34@P2: RMB 108.9 billion
+L35@P2: Gross Profit Margin
+L36@P2: 19.8%
+L37@P2: Adjusted Net Profit1
+L38@P2: RMB 6.2 billion
+L39@P2: Smartphone x AIoT Segment Smart EV, AI and Other New Initiatives Segment
+L40@P2: Revenue
+L41@P2: RMB 84.0 billion
+L42@P2: Gross Profit Margin
+L43@P2: 20.0%
+L44@P2: Revenue
+L45@P2: RMB 24.9 billion
+L46@P2: Gross Profit Margin
+L47@P2-3: 19.2% AIoT Smart Electric Vehicle
+L48@P3: Global Tablet Shipments Ranked No.41
+L49@P3: Q2 2026 Business Highlights
+L50@P3: 4
+L51@P3: Smartphone
+L52@P3: Global Smartphone Shipments Ranked
+L53@P3: Top 3 for 24 Consecutive Quarters1
+L54@P3: Smartphones ASP Reached RMB1,351,
+L55@P3: a Record High
+L56@P3: Global Wearable Bands Ranked No.21
+L57@P3: and Global TWS Earbuds Ranked No.21
+L58@P3: Delivered 104,199 Smart Electric Vehicles
+L59@P3: Increased 28.2% YoY
+L60@P3: 1 According to Omdia, by shipments in Q2 2026. Wearable bands include basic bands, basic watches, and smartwatches
+L61@P3: 2 According to third-party data, by units sold in the Chinese Mainland. Premium smartphones in the Chinese Mainland are smartphones with retail prices at or above RMB3,000
+L62@P3: Premium Smartphones Sold in the
+L63@P3: Chinese Mainland2 Reached 32.1%, a
+L64@P3: Record High
+L65@P3: Unveiled Xiaomi Kunlun Technical
+L66@P3: Architecture
+L67@P3: Overseas Revenue Maintained Rapid
+L68@P3: Growth
+L69@P3: Debuted First Extended-Range SUV:
+L70@P3-4: Xiaomi SkyNomad Series5
+L71@P4: Elevation of Brand Recognition Globally
+L72@P4: Listed as Fortune Global 500 Company
+L73@P4: For 8 Consecutive Years
+L74@P4: #232
+L75@P4: Climbed 65 Positions
+L76@P4: Listed Among 2026 Kantar BrandZ
+L77@P4: Chinese Global Brand Builders
+L78@P4-5: #26
+L79@P5: RMB Billions
+L80@P5: R&D Expenses
+L81@P5: R&D Expenses Reached RMB9.2 Billion in Q2 2026
+L82@P5: 9.3
+L83@P5: 13.2
+L84@P5: 16.0
+L85@P5: 19.1
+L86@P5: 24.1
+L87@P5: 33.1
+L88@P5: 18.2
+L89@P5: 40.0+
+L90@P5: 2020 2021 2022 2023 2024 2025 2026
+L91@P5: 1 As of June 30, 2026
+L92@P5: Q2 2026 R&D Expenses
+L93@P5: up 18.9%YoY
+L94@P5: R&D Employees
+L95@P5: as % of Total Employees1
+L96@P5: 47.2%
+L97@P5: Number of Granted Patents Globally1
+L98@P5-6: 47,000+7
+L99@P6: Unveiled Xiaomi Kunlun Technical Architecture
+L100@P6: Xiaomi Kunlun Platform Xiaomi Kunlun HyperRange Xiaomi Kunlun Total Safety
+L101@P6: Fully Flat Floor
+L102@P6: Rectangular Layout
+L103@P6: Extra-Long Seat Slide Rails
+L104@P6: Large-Battery Extended-Range
+L105@P6: Dual-Motor All-Wheel Drive
+L106@P6: Customized 1.5T Range-Extender
+L107@P6: Unit
+L108@P6: Armor Cage Steel-Aluminum
+L109@P6: Hybrid Body
+L110@P6: Integrated Hot-Stamped Door Ring
+L111@P6-7: Xiaomi Armor Scale Battery8
+L112@P7: Debuted Xiaomi SkyNomad Series:
+L113@P7: Intelligent, Reconfigurable, Spacious
+L114@P7: Xiaomi SkyNomad N90 Max
+L115@P7: Flagship 7-Seater
+L116@P7: Extended-Range SUV
+L117@P7: 464km CLTC EV-Only Range and a
+L118@P7: Combined Range of 1,705km
+L119@P7: Pre-Sale Price at RMB299,900
+L120@P7: Xiaomi SkyNomad N70 Max
+L121@P7: 5-Seater AWD
+L122@P7: Extended-Range SUV
+L123@P7: 505km CLTC EV-Only Range and a
+L124@P7: Combined Range of 1,461km
+L125@P7-8: Pre-Sale Price at RMB259,9009
+L126@P8: Xiaomi MiMo-V2.5 Achieved Global Recognition
+L127@P8-9: 10.5T Token Usage for the Week Commencing on July 20, 2026, Ranked #1 Globally10
+L128@P9: Xiaomi Miloco 2.0 Upgraded to Proactive Agent
+L129@P9: Customized Scenarios Based on
+L130@P9: Personal Preferences
+L131@P9: Multimodal Capabilities with
+L132@P9: Cross–Device Coordination
+L133@P9: Task Planning and Execution
+L134@P9: Whole-Home Device
+L135@P9: Collaboration
+L136@P9: Among Cameras,
+L137@P9: Speakers, and Other
+L138@P9: Xiaomi Devices
+L139@P9: Xiaomi
+L140@P9: Miloco 2.0
+L141@P9: Open-Sourced Home AI Solution
+L142@P9: Based on MiMo Large Language Model
+L143@P9: Long-Term Task Execution
+L144@P9: and Proactive Services
+L145@P9-10: Household Memory System11
+L146@P10: Advancing the Frontier of Embodied Intelligence
+L147@P10: Xiaomi-Robotics-U0
+L148@P10: A 38B Autoregressive World Foundation Model
+L149@P10: Ranked No.1 on WorldArena1
+L150@P10: Xiaomi-Robotics-1
+L151@P10: A Robot Foundation Model Trained on over 100K
+L152@P10: Hours of Real-World Manipulation Trajectories
+L153@P10: Ranked No.1 on RoboCasa365 and RoboDojo-Sim1
+L154@P10: 1 As of July 15, 2026
+L155@P10: Model Capabilities
+L156@P10: Capability Validation at Xiaomi EV Factory
+L157@P10: 98% Dual-Side Task Success Rate at the
+L158@P10: Self-Tapping Threaded Insert Nut Loading Station
+L159@P10: 90%+ Task Success Rates for Center Console
+L160@P10: Side-Cover Sorting and Returnable Box Folding
+L161@P10: Application Scenarios
+L162@P10-11: Expanded to Other Scenarios12
+L163@P11: Xiaomi HyperOS 4 Beta Version:
+L164@P11: Enhanced Experience and AI Capabilities
+L165@P11: Improve Experience
+L166@P11: Precise Load Calculation and
+L167@P11: Memory Preloading
+L168@P11: Dedicated Runtime Environment for
+L169@P11: Xiaomi HyperOS Applications
+L170@P11: Multi-Device Consistent and
+L171@P11: Seamless Experience
+L172@P11: Skipped Frames After
+L173@P11: Long-Time Use
+L174@P11: ↓28.9
+L175@P11: Tested
+L176@P11: Day of Use
+L177@P11: ↑0.26 Hours
+L178@P11: Explore Ecosystem
+L179@P11: AI Capabilities
+L180@P11: Xiaomi Hyper XiaoAi 2.0 with AI
+L181@P11: Enhancement and Empowered by
+L182@P11: Xiaomi MiMo Large Language Model
+L183@P11: Optimized User Interface
+L184@P11: Cross-Scenario and Cross-Device
+L185@P11: Real-Time
+L186@P11: Status
+L187@P11: Precise
+L188@P11-12: InteractionNumber of New Retail
+L189@P12: Stores Overseas
+L190@P12: Number of Large Xiaomi Stores
+L191@P12: Over 500 in the Chinese Mainland
+L192@P12: High-Quality Global New Retail Strategy
+L193@P12: 13
+L194@P12: 140+
+L195@P12: 270+
+L196@P12: Q2 2025 Q2 2026
+L197@P12: 190+
+L198@P12: 640+
+L199@P12-14: Q2 2025 Q2 2026Smartphone x AIoT Segment 15
+L200@P14: Vendor Q2 2026 Shipments
+L201@P14: (Million Units)
+L202@P14: Q2 2026
+L203@P14: Market Share
+L204@P14: YoY Shipments
+L205@P14: Change
+L206@P14: Samsung 60.5 22.3% 5.3%
+L207@P14: Apple 55.1 20.3% 23.1%
+L208@P14: Xiaomi
+L209@P14: OPPO 28.4 10.4% -17.4%
+L210@P14: vivo 21.5 7.9% -18.5%
+L211@P14: Others 75.2 27.6% -10.0%
+L212@P14: Total 272.0 100.0% -5.9%
+L213@P14: Smartphone Shipments Ranked Top 3 for 24 Consecutive Quarters
+L214@P14: Xiaomi 31.2 11.5% -26.3%
+L215@P14: Source: Omdia, by shipments
+L216@P14: Global Smartphone Shipments
+L217@P14: (Million Units) Market Share (%)
+L218@P14: 42.4 43.4
+L219@P14: 37.8
+L220@P14: 33.8 31.2
+L221@P14: 14.7%
+L222@P14: 13.6%
+L223@P14: 11.1% 11.3% 11.5%
+L224@P14: -5.0%
+L225@P14: 0.0%
+L226@P14: 5.0%
+L227@P14: 10.0%
+L228@P14: 15.0%
+L229@P14: 20.0%
+L230@P14:  -
+L231@P14:  10.0
+L232@P14:  20.0
+L233@P14:  30.0
+L234@P14:  40.0
+L235@P14:  50.0
+L236@P14:  60.0
+L237@P14:  70.0
+L238@P14:  80.0
+L239@P14-15: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026Leadership Across All Major International Markets
+L240@P15: Source: Omdia, by shipments 16
+L241@P15: Q2 2026 Smartphone Shipments Ranking and Market Share
+L242@P15: No.2
+L243@P15: 19.3%
+L244@P15: Southeast
+L245@P15: Asia
+L246@P15: No.4
+L247@P15: 13.3%
+L248@P15: India
+L249@P15: No.3
+L250@P15: 10.9%
+L251@P15: Africa
+L252@P15: No.3
+L253@P15: 16.5%
+L254@P15: Europe
+L255@P15: No.2
+L256@P15: 13.5%
+L257@P15: Middle East
+L258@P15: No.2
+L259@P15: 16.2%
+L260@P15: Latin America
+L261@P15: No.3
+L262@P15: 11.5%
+L263@P15: Global
+L264@P15-16: Smartphone Market Share Ranked Top 3 in 53 Markets and Top 5 in 67 Markets17
+L265@P16: Chinese Mainland Smartphone Market Share
+L266@P16: Maintained at Stable Level
+L267@P16: 11.5
+L268@P16: 10.8 11.1
+L269@P16: 10.3
+L270@P16: 8.4
+L271@P16: 16.8% 16.7%
+L272@P16: 15.7%
+L273@P16: 14.4% 14.2%
+L274@P16: 0.0%
+L275@P16: 5.0%
+L276@P16: 10.0%
+L277@P16: 15.0%
+L278@P16:  3.0
+L279@P16:  5.0
+L280@P16:  7.0
+L281@P16:  9.0
+L282@P16:  11.0
+L283@P16:  13.0
+L284@P16: Q2 2025 Q3 2025 Q4 2025 Q1 2026 Q2 2026
+L285@P16: Chinese Mainland Smartphone Units Sold (Million Units) Market Share (%)
+L286@P16-17: Source: According to third-party data, by units sold in the Chinese Mainland18
+L287@P17: 27.6%
+L288@P17: 32.1%
+L289@P17: Q2 2025 Q2 2026
+L290@P17: Premium Smartphones Sold
+L291@P17: in the Chinese Mainland1
+L292@P17: Smartphone ASP (RMB)
+L293@P17: 1,073
+L294@P17: 1,351
+L295@P17: Q2 2025 Q2 2026
+L296@P17: 25.9%
+L297@P17: 1 According to third-party data, by units sold in the Chinese Mainland. Premium smartphones in the Chinese Mainland are smartphones with retail prices at or above RMB3,000
+L298@P17: 4.5ppt
+L299@P17: 12.9%
+L300@P17: 16.2%
+L301@P17: Q2 2025 Q2 2026
+L302@P17: RMB3,000-4,000 Smartphone
+L303@P17: Market Share
+L304@P17: in the Chinese Mainland1
+L305@P17: 3.3ppt
+L306@P17-18: Record-High Global Smartphone ASP18
+L307@P18: Sustained User Growth Globally
+L308@P18: 1 Including smartphones and tablets. MAU indicates the MAU of the last month of each period
+L309@P18: 2 Before 2026, excluding smartphones, tablets and laptops. Starting from 2026, excluding smartphones and tablets. Number of devices indicates the number as of the last day of each period
+L310@P18: 3 MAU indicates the MAU of the last month of each period
+L311@P18: Broad User Base Leading Consumer AIoT Platform
+L312@P18: Number of Connected Devices2
+L313@P18: Millions
+L314@P18: Users with 5 or More Devices Connected to Xiaomi’s AIoT Platform2
+L315@P18: Millions
+L316@P18: Millions
+L317@P18: Global MAU1
+L318@P18: Millions
+L319@P18: Chinese Mainland MAU1
+L320@P18: Xiaomi Home App MAU3
+L321@P18: Millions
+L322@P18: Xiaomi AI Assistant MAU3
+L323@P18: Millions
+L324@P18: 731.2
+L325@P18: 766.5
+L326@P18: Q2 2025 Q2 2026
+L327@P18: 184.8
+L328@P18: 197.7
+L329@P18: Q2 2025 Q2 2026
+L330@P18: 153.2
+L331@P18: 174.9
+L332@P18: Q2 2025 Q2 2026

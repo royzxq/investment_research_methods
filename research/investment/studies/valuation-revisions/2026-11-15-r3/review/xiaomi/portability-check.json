@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "baseline_relative_path": "../../01810",
+  "path_only_change_preserves_complete_output": true,
+  "isolated_migration_complete_output_identical": true,
+  "result_sha256": "a1640ecf5cd22dfee6ab94c71fcfcfb04e728f73d43d603f188679aa7b06667f",
+  "migration_structure": "<temporary root>/review/xiaomi/recalc.py plus <temporary root>/01810",
+  "execution_cwd": "<temporary root> (not script directory)",
+  "temporary_copy_cleaned": true,
+  "external_source_dependency": false
+}

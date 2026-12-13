@@ -1,0 +1,58 @@
+March Quarter 2026 and Full Fiscal Year 2026 Results                     Wednesday, 13 May 2026
+
+
+
+Because our models can now help customers complete far more complex work, customer
+acceptance has remained very high even after the increase in overall API token prices, and
+demand has been consistently strong. In fact, as things currently stand, our supply is still not
+able to fully meet customer demand, and we have a long waitlist of clients.
+
+Against this backdrop, we believe that, first, the MaaS business inherently carries a higher gross
+margin profile compared to the IaaS business.
+
+Several other points are also noteworthy. First, inference technology continues to advance, and
+each quarter we are seeing improvements translate into sustained, incremental gains in token
+output capacity per server and per GPU.
+
+Second, as model capabilities continue to strengthen, we expect model pricing to remain on a
+sustained upward trajectory over the next one to two years. From this perspective, we believe
+the rapid growth of our MaaS business will have a significantly positive impact on our overall
+gross margin in the coming quarters.
+
+
+
+
+Kenneth Fong (UBS):
+
+(Original):
+
+Congrats on the very strong progress on the AI.
+
+I have a question regarding the return on invested capital on the AI investments. While our AI
+investments have driven impressive 40% Cloud external revenue growth, they have also
+created significant drag on the Group’s free cash flow as well as our EBITA. So how should
+investors assess the return on this investment? What is the management framework for
+balancing the aggressive AI spending versus earnings stability?
+
+
+
+
+Toby Xu:
+
+(Translation)
+
+Let me address the first part, as I imagine many investors will be interested in how we manage
+free cash flow, given that it was negative this quarter.
+
+First, as you can see, the negative free cash flow was primarily driven by our AI investments
+over the past year. It is precisely because we have recognized this historic opportunity that we
+have been highly resolute in making these investments. This is the main reason for the negative
+free cash flow.
+
+Looking ahead over the next two years, we will remain equally resolute in making these
+investments, because this window of opportunity may only last a few years for us.
+
+
+
+                                                                                               10
+

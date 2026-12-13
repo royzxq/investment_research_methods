@@ -1,0 +1,31 @@
+ALIBABA GROUP HOLDING LIMITED
+RECONCILIATIONS OF NON-GAAP MEASURES TO THE NEAREST COMPARABLE U.S.
+GAAP MEASURES
+
+The table below sets forth a reconciliation of our net income to adjusted EBITA and adjusted EBITDA for
+the periods indicated:
+                                                                           Three months ended June 30,
+                                                                      2025                      2026
+                                                                      RMB             RMB              US$
+                                                                                  (in millions)
+ Net income                                                              42,382           10,444           1,539
+ Adjustments to reconcile net income to adjusted EBITA and adjusted
+    EBITDA:
+    Interest and investment income, net                                 (17,376)         (9,004)         (1,327)
+    Interest expense                                                       2,478           2,352             346
+    Other income, net                                                      (348)           (495)            (73)
+    Income tax expenses                                                    8,865         12,798            1,886
+    Share of results of equity method investees                          (1,013)           (934)           (137)
+ Income from operations                                                   34,988         15,161            2,234
+    Non-cash share-based compensation expense                              3,194           2,962             437
+    Amortization of intangible assets                                        807             665              98
+    Impairment of goodwill, and others                                     (145)           8,541           1,259
+ Adjusted EBITA                                                           38,844         27,329            4,028
+    Depreciation and impairment of property and equipment, and
+        operating lease cost relating to land use rights                  6,891          11,814            1,741
+ Adjusted EBITDA                                                         45,735          39,143            5,769
+
+
+
+
+                                                            22

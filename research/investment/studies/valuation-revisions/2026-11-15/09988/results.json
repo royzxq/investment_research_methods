@@ -1,0 +1,791 @@
+{
+  "schema": "isolated-valuation-revision-study/v1",
+  "code": "09988.HK",
+  "valuation_date": "2026-11-09",
+  "study_date": "2026-11-15",
+  "status": "completed_arithmetic_and_definition_review; unique_new_economic_baseline_unsupported",
+  "production_eligible": false,
+  "new_unique_v50": null,
+  "new_unique_p1": null,
+  "scope": "Valuation section only; original operating/PE/discounts frozen for deterministic correction; no Gate or trading-control reassessment.",
+  "freeze_manifest": "inputs/manifest.json",
+  "original_pack_sha256": "8816b3490e0597bd0f17641b88f7def6fad01f839261550d1e84dbb7e88be76b",
+  "original_market_quote_context_only": {
+    "price_hkd": 104.9,
+    "quote_date": "2026-11-06",
+    "new_quote_fetched": false,
+    "used_to_fit_inputs": false
+  },
+  "original_reports": {
+    "codex": {
+      "frozen_audit_schema": "stock-research-audit/v2",
+      "valuation_inputs": {
+        "kind": "profit_pe",
+        "currency": "CNY",
+        "amount_unit": "100_million",
+        "shares": 19901959514,
+        "fx_to_quote": 1.1666977786074295,
+        "horizon": "2026-11-09估值日当前远期PE，资本化未来12个月归一化年度盈利；非未来年末目标价，不再重复折现",
+        "profit_basis": "预测经常普通股利润，未来利润率已含SBC经济成本；历史40377仅未完成税效/归属/稀释桥的诊断，不当已验证基准；情景调整为空，不另加现金/NAV",
+        "scenarios": {
+          "low": {
+            "revenue": 10500,
+            "net_margin": 0.035,
+            "adjustments": [],
+            "profit": 367.5,
+            "pe": 12,
+            "equity_value": 4410.0
+          },
+          "base": {
+            "revenue": 11500,
+            "net_margin": 0.05,
+            "adjustments": [],
+            "profit": 575.0,
+            "pe": 15,
+            "equity_value": 8625.0
+          },
+          "high": {
+            "revenue": 12500,
+            "net_margin": 0.065,
+            "adjustments": [],
+            "profit": 812.5,
+            "pe": 18,
+            "equity_value": 14625.0
+          }
+        }
+      },
+      "scenarios": {
+        "low": {
+          "revenue": 10500.0,
+          "net_margin": 0.035,
+          "profit": 367.5,
+          "pe": 12.0,
+          "equity_value": 4410.0,
+          "v50_hkd": 25.852415185748047
+        },
+        "base": {
+          "revenue": 11500.0,
+          "net_margin": 0.05,
+          "profit": 575.0,
+          "pe": 15.0,
+          "equity_value": 8625.0,
+          "v50_hkd": 50.5616963666841
+        },
+        "high": {
+          "revenue": 12500.0,
+          "net_margin": 0.065,
+          "profit": 812.5,
+          "pe": 18.0,
+          "equity_value": 14625.0,
+          "v50_hkd": 85.73505036089914
+        }
+      },
+      "five_discounts": {
+        "d_base": {
+          "value": 0.25,
+          "range": [
+            0.2,
+            0.25
+          ],
+          "risk_ids": [
+            "MODEL_ERROR_BUFFER"
+          ],
+          "reason": "本公司普通股盈利归属与SBC税效应代理、分部重组令点估计误差较大；20%–25%为本轮安全边际论证，按Precheck警惕/正反馈/R18取25%上侧，不是额外经营损失预测。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "对照冻结11月1日同端基线：财务定义独立复核、十月股数不变；配售用途与近期产品消息尚未带来可量化盈利/剩余风险改变，沿用参数及原论证区间。汇率刷新单列。",
+            "evidence": []
+          }
+        },
+        "r_chip": {
+          "value": 0,
+          "range": [
+            0,
+            0
+          ],
+          "risk_ids": [],
+          "reason": "配股已进实际股本；S8登记非发行，未来转换单列分母敏感性。公募/板块换手缺口属资格，不另扣价。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "对照冻结11月1日同端基线：财务定义独立复核、十月股数不变；配售用途与近期产品消息尚未带来可量化盈利/剩余风险改变，沿用参数及原论证区间。汇率刷新单列。",
+            "evidence": []
+          }
+        },
+        "r_v5": {
+          "value": 0,
+          "range": [
+            0,
+            0.05
+          ],
+          "risk_ids": [],
+          "reason": "普通capex回收弱已压入PE；现金及融资反证不足以证明独立再融资损失，残余折扣取0，0%–5%仅给敏感性，不称已校准损失。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "对照冻结11月1日同端基线：财务定义独立复核、十月股数不变；配售用途与近期产品消息尚未带来可量化盈利/剩余风险改变，沿用参数及原论证区间。汇率刷新单列。",
+            "evidence": []
+          }
+        },
+        "r_gov": {
+          "value": 0,
+          "range": [
+            0,
+            0
+          ],
+          "risk_ids": [],
+          "reason": "已知DSA计提不再作经常损失年金，DOJ/DSA付款未明且不加净现金；合规经营成本已入利润率，准入红线另属资格，未证独立剩余价值损失。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "对照冻结11月1日同端基线：财务定义独立复核、十月股数不变；配售用途与近期产品消息尚未带来可量化盈利/剩余风险改变，沿用参数及原论证区间。汇率刷新单列。",
+            "evidence": []
+          }
+        },
+        "r_terminal": {
+          "value": 0,
+          "range": [
+            0,
+            0
+          ],
+          "risk_ids": [],
+          "reason": "本模型只资本化近端经常利润，不另加七年AI终局或投资NAV溢价，避免重复扣终局风险。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "对照冻结11月1日同端基线：财务定义独立复核、十月股数不变；配售用途与近期产品消息尚未带来可量化盈利/剩余风险改变，沿用参数及原论证区间。汇率刷新单列。",
+            "evidence": []
+          }
+        }
+      },
+      "multiplier": 0.75,
+      "base_p1_hkd_unrounded": 37.92127227501308,
+      "published_reference": {
+        "mode": "frozen",
+        "reason": "拥挤与兑现弱、R13及实质暴露R6限制仍有效；价值可条件估计，entry/add阻断，holding须独立复评。",
+        "v50": {
+          "low": 25.852,
+          "base": 50.562,
+          "high": 85.735
+        },
+        "p1": {
+          "base": 37.921
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "original_controls_preserved": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWD_VERIFY",
+            "R13",
+            "R1",
+            "R8",
+            "R6_COMPANY",
+            "R3",
+            "R6_CN_PRICE_20261109",
+            "R6_US_CPI_20261110",
+            "R6_APPLE_CN_20261104"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWD_VERIFY",
+            "R13",
+            "R1",
+            "R8",
+            "R6_COMPANY",
+            "R3",
+            "R14_COST_BRIDGE",
+            "R6_CN_PRICE_20261109",
+            "R6_US_CPI_20261110",
+            "R6_APPLE_CN_20261104"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "ALERT_FCF_202609",
+            "ALERT_GOV_202610"
+          ]
+        }
+      },
+      "controls_reassessed": false
+    },
+    "dsh": {
+      "frozen_audit_schema": "stock-research-audit/v2",
+      "valuation_inputs": {
+        "kind": "profit_pe",
+        "currency": "CNY",
+        "amount_unit": "100_million",
+        "shares": 19901959514,
+        "fx_to_quote": 1.1666977786074295,
+        "horizon": "2026-11-09估值日当前远期PE，资本化未来12个月归一化年度经常利润；不是未来年末目标价，不再重复折现",
+        "profit_basis": "归普通股股东经常利润的保守代理（集团口径）=集团非GAAP净利润−非现金股份支付；非GAAP已剔除投资处置/重估损益、商誉与投资减值、无形资产摊销及相关税效，SBC按真实经济成本扣回。历史代理非审计扣非；归母（稀释EPS分子）口径TTM约38,782百万元（3.71%）仅作交叉核对，本模型采用更保守的集团口径36,915百万元（3.53%）；未来利润率已含SBC，调整项为空，不另加净现金或蚂蚁NAV",
+        "scenarios": {
+          "low": {
+            "revenue": 10500,
+            "net_margin": 0.035,
+            "adjustments": [],
+            "profit": 367.5,
+            "pe": 12,
+            "equity_value": 4410.0
+          },
+          "base": {
+            "revenue": 11500,
+            "net_margin": 0.05,
+            "adjustments": [],
+            "profit": 575.0,
+            "pe": 15,
+            "equity_value": 8625.0
+          },
+          "high": {
+            "revenue": 12500,
+            "net_margin": 0.065,
+            "adjustments": [],
+            "profit": 812.5,
+            "pe": 18,
+            "equity_value": 14625.0
+          }
+        }
+      },
+      "scenarios": {
+        "low": {
+          "revenue": 10500.0,
+          "net_margin": 0.035,
+          "profit": 367.5,
+          "pe": 12.0,
+          "equity_value": 4410.0,
+          "v50_hkd": 25.852415185748047
+        },
+        "base": {
+          "revenue": 11500.0,
+          "net_margin": 0.05,
+          "profit": 575.0,
+          "pe": 15.0,
+          "equity_value": 8625.0,
+          "v50_hkd": 50.5616963666841
+        },
+        "high": {
+          "revenue": 12500.0,
+          "net_margin": 0.065,
+          "profit": 812.5,
+          "pe": 18.0,
+          "equity_value": 14625.0,
+          "v50_hkd": 85.73505036089914
+        }
+      },
+      "five_discounts": {
+        "d_base": {
+          "value": 0.25,
+          "range": [
+            0.15,
+            0.25
+          ],
+          "risk_ids": [
+            "MODEL_ERROR_BUFFER"
+          ],
+          "reason": "普通股经常利润代理与非GAAP/新分部口径之间的归属误差（集团口径比归母口径低约5%）、AI资本密度上升带来的ROIC不确定性、以及高利率下长久期资产的估值误差，构成本公司15%–25%的论证区间；Precheck警惕、正反馈强化型参数纪律与R18全面执行期要求取上沿，故本轮取25%。该折扣只覆盖模型剩余估计误差，不重复计入已进入利润率或PE的经营、利率风险；R22机会成本本轮未量化，不另加折扣。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "与同端2026-11-01冻结基线逐项一致（数值25%、区间15%–25%）；本轮只更新价格、汇率、10月中国CPI/PPI与11-06美国收益率，未出现改变模型误差论证的新证据、纠错或模型变化。",
+            "evidence": []
+          }
+        },
+        "r_chip": {
+          "value": 0.0,
+          "range": [
+            0.0,
+            0.0
+          ],
+          "risk_ids": [],
+          "reason": "8月完成的710,000,000股配售已计入2026-09-30实际股本分母19,901,959,514股，10月月报显示股本未再变动；未取得公募持仓分位与板块换手分位，属资格缺口而非已实现的筹码损失，不另做数值扣价。2026-10-14 S-8注册1亿股为潜在摊薄、未实发，同样不在本轮扣价。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "与同端基线一致（0%，区间0%–0%）；10月股本无变动，未改变“资格缺口而非已实现损失”的判断。",
+            "evidence": []
+          }
+        },
+        "r_v5": {
+          "value": 0.0,
+          "range": [
+            0.0,
+            0.05
+          ],
+          "risk_ids": [],
+          "reason": "普通股口径的资本回收弱与自由现金流转负已通过12/15/18倍PE和3.5%–6.5%利润率情景反映；未取得独立于上述假设的再融资或摊薄损失证据，故取0，0%–5%仅作敏感性区间，不称已校准损失。8月配售净募资约797亿港元缓解短期融资风险。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "与同端基线一致（0%，区间0%–5%）；配售款项与10月股本未构成独立再融资损失证据。",
+            "evidence": []
+          }
+        },
+        "r_gov": {
+          "value": 0.0,
+          "range": [
+            0.0,
+            0.0
+          ],
+          "risk_ids": [],
+          "reason": "欧盟委员会5.5亿欧元DSA罚款已在2026年6月季G&A中计提（一次性），美国司法部和解中阿里承担325百万美元为一次性；经常性合规成本已含在利润率。欧盟整改方案的实施决定仍未公开，本轮把它保留为holding复评（ALERT_GOV_202610），但因无新增已实现损失，不另做数值扣价。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "与同端基线一致（0%，区间0%–0%）；罚款费用行与金额口径已核，无独立剩余价值损失。",
+            "evidence": []
+          }
+        },
+        "r_terminal": {
+          "value": 0.0,
+          "range": [
+            0.0,
+            0.0
+          ],
+          "risk_ids": [],
+          "reason": "本模型只资本化近端经常利润，不叠加七年AI终局价值，也不额外扣终局风险，避免与PE情景重复计价。",
+          "change": {
+            "kind": "unchanged",
+            "reason": "与同端基线一致（0%，区间0%–0%）。",
+            "evidence": []
+          }
+        }
+      },
+      "multiplier": 0.75,
+      "base_p1_hkd_unrounded": 37.92127227501308,
+      "published_reference": {
+        "mode": "frozen",
+        "reason": "两项独立持续冻结（PRECHECK_CROWD_VERIFY：三年PE分位90.4%叠加2026年6月季经营利润同比-57%与自由现金流-44,670百万元；R13：长端利率仍处高位叠加2026-10-28 FOMC鹰派按住）与三项资格缺证（R1/R8/R3）仍未解除；公司业绩日历已公告（2026-11-19），窗口前48小时限制转为观察并已列预案，但过窗须按实际结果复评。价值可估、买入资格未恢复，保留观察P1与可论证T1。",
+        "v50": {
+          "low": 25.852,
+          "base": 50.562,
+          "high": 85.735
+        },
+        "p1": {
+          "base": 37.921
+        },
+        "t1": {
+          "price_condition": "股价≥85.735港元/股"
+        }
+      },
+      "original_controls_preserved": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWD_VERIFY",
+            "R13",
+            "R1",
+            "R8",
+            "R3"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWD_VERIFY",
+            "R13",
+            "R1",
+            "R8",
+            "R3",
+            "R14_COST_BRIDGE"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "ALERT_FCF_202609",
+            "ALERT_GOV_202610"
+          ]
+        }
+      },
+      "controls_reassessed": false
+    }
+  },
+  "facts": {
+    "amount_unit": "CNY_million_unless_stated",
+    "ttm_revenue": 1044971.0,
+    "ttm_group_non_gaap": 47863.0,
+    "ttm_noncash_sbc": 10948.0,
+    "ttm_group_less_gross_sbc_proxy": 36915.0,
+    "ttm_company_diluted_common_non_gaap_numerator": 49730.0,
+    "ttm_diluted_common_numerator_less_gross_group_sbc_proxy": 38782.0,
+    "ttm_basic_gaap_plus_diluted_ng_adjustment_less_group_sbc_proxy": 40377.0,
+    "proxy_limit": "All three SBC-subtracted figures lack a complete common-owner/SBC-tax/dilution bridge; none is a verified normalized ordinary-share profit lower bound.",
+    "ttm_group_proxy_margin": 0.03532633919984382,
+    "ttm_diluted_proxy_margin": 0.037112991652399924,
+    "sbc_annual_total": 14821,
+    "sbc_annual_noncash": 11180,
+    "sbc_annual_cash_difference": 3641,
+    "june_adjusted_ebita": 27329,
+    "june_noncash_sbc": 2962,
+    "june_intangible_amortization": 665,
+    "june_goodwill_and_other_adjustments": 8541,
+    "june_gaap_operating_income": 15161,
+    "diagnostic_tax_rate_assumption_not_disclosed": 0.25,
+    "diagnostic_after_sbc_before_amort_after_hypothetical_tax_margin": 0.0679496045777515,
+    "diagnostic_after_sbc_and_amort_after_hypothetical_tax_margin": 0.06609519135313605,
+    "diagnostic_limit": "Operating after-tax proxies; not common net margin. Tax25% is a research assumption; net interest, associate income, NCI and conversion effects remain unbridged.",
+    "june_total_capex": 67678,
+    "june_fcf_ppe": 67660,
+    "capex_difference": 18,
+    "capex_difference_attribution": null,
+    "june_cash_and_liquid_investments": 474505,
+    "june_interest_bearing_debt_research_sum": 266530,
+    "june_cash_less_debt_arithmetic_only": 207975,
+    "june_ocf": 22945,
+    "june_company_fcf": -44670,
+    "ttm_company_fcf": -72464,
+    "june_cash_change": -46319,
+    "june_cash_change_explained_major_components": -39518,
+    "june_cash_change_unassigned_residual": -6801,
+    "fy_interest_income": 18806,
+    "placing_shares": 710000000,
+    "placing_completion_date": "2026-08-26",
+    "placing_net_proceeds_hkd_100m_approx": 797,
+    "placing_planned_uses_hkd_million": [
+      47871,
+      31914
+    ],
+    "placing_rounding_note": "Source headline approx HKD79.7bn differs from rounded purpose amounts totaling79.785bn; use headline only as approximate, never invent exact net cash.",
+    "actual_issued_shares_at_2026_10_31": 19901959514,
+    "treasury_shares_monthly_return": 0,
+    "monthly_share_change": 0,
+    "fx_quote_date": "2026-11-06",
+    "hkd_to_cny": 0.85712
+  },
+  "confirmed_corrections": [
+    {
+      "id": "C1",
+      "category": "deterministic_interpretation_correction",
+      "affected_original": "dsh §5.2 and audit.profit_basis; codex already qualifies its proxy",
+      "before": "Lower group profit proxy is necessarily a conservative ordinary-share profit proxy.",
+      "after": "Group and ordinary-share diluted numerators are different attribution bases; subtracting gross group SBC leaves tax/NCI/dilution unresolved. Lower is not proof of a lower bound.",
+      "source": "S1 PDF18,19,24,25; S2 PDF37,38; S12 PDF67,230",
+      "v50_delta_hkd": 0.0,
+      "p1_delta_hkd": 0.0,
+      "dependency_reason": "Forecast margins3.5/5/6.5% are explicitly separate assumptions, not a mechanical extrapolation of the proxy. No verified forecast-profit delta follows."
+    },
+    {
+      "id": "C2",
+      "category": "deterministic_interpretation_correction",
+      "affected_original": "dsh §5.3",
+      "before": "6.8% used alongside historical net margins to support a5% net-margin recovery midpoint.",
+      "after": "6.795% is after-SBC/pre-intangible-amortization operating income at an assumed25% tax; after amortization it is6.610%, still not common net profit. Remove it as a same-basis net-margin bound.",
+      "diagnostic_margin_delta_pp": -0.18544132246154532,
+      "source": "S1 PDF8,18,19,24,25",
+      "v50_delta_hkd": 0.0,
+      "p1_delta_hkd": 0.0,
+      "dependency_reason": "Do not subtract the diagnostic margin difference from an independently chosen5% forecast; that would be a new forecast rule, not arithmetic correction."
+    },
+    {
+      "id": "C3",
+      "category": "deterministic_interpretation_correction",
+      "affected_original": "dsh §5.4",
+      "before": "18 million difference between total capex and FCF PPE is land/campus construction.",
+      "after": "Difference18 is arithmetically known; its attribution is not disclosed in the cited tables. Do not assign it entirely to land/campus.",
+      "source": "S1 PDF15,18,26",
+      "v50_delta_hkd": 0.0,
+      "p1_delta_hkd": 0.0,
+      "dependency_reason": "Original PE input does not use a capex addback. FCF already uses the correct67660."
+    },
+    {
+      "id": "C4",
+      "category": "unsupported_direction_claim_removed",
+      "affected_original": "dsh §5.4 placing capital description",
+      "before": "Shares included but placing cash not added must make the valuation conservative.",
+      "after": "Omitted distributable value depends on spending, asset ownership, liquidity, reinvestment and income already capitalized in PE. Sign and size are conditional.",
+      "source": "S17 PDF2; S1 PDF15,18,19; S12 PDF210",
+      "v50_delta_hkd": 0.0,
+      "p1_delta_hkd": 0.0,
+      "dependency_reason": "No common-share excess-capital bridge or matched normalized income is proved; do not add cash mechanically."
+    }
+  ],
+  "deterministic_replay": {
+    "operating_assumptions_changed": false,
+    "pe_changed": false,
+    "discounts_changed": false,
+    "base_v50_hkd": 50.5616963666841,
+    "base_p1_hkd": 37.92127227501308,
+    "delta_v50_hkd": 0.0,
+    "delta_p1_hkd": 0.0,
+    "conclusion": "Arithmetic/units/share count/fx/SBC treatment are already correct. Definition repairs do not identify a numerical change to independent future margins."
+  },
+  "conditional_operating_sensitivities": {
+    "status": "Original justified hypothesis range re-examined; sensitivity is not a newly validated forecast or new P1 range.",
+    "evidence": "S1 PDF3,7,8 shows cloud growth and EBITA improvement but AI Labs and residual losses; original reports §5.3 give3.5/5/6.5% hypotheses. September results are still unavailable at cutoff.",
+    "common_assumptions": "Actual shares19901959514; CNY/HKD0.85712; unvaried R11500, margin5%, PE15, d_base25%, other discounts0; no equity adjustment.",
+    "margin": [
+      {
+        "margin": 0.035,
+        "profit": 402.5,
+        "v50_hkd": 35.393187456678874,
+        "conditional_p1_hkd": 26.544890592509155
+      },
+      {
+        "margin": 0.04,
+        "profit": 460.0,
+        "v50_hkd": 40.44935709334729,
+        "conditional_p1_hkd": 30.337017820010463
+      },
+      {
+        "margin": 0.05,
+        "profit": 575.0,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 37.92127227501308
+      },
+      {
+        "margin": 0.06,
+        "profit": 690.0,
+        "v50_hkd": 60.674035640020925,
+        "conditional_p1_hkd": 45.505526730015696
+      },
+      {
+        "margin": 0.065,
+        "profit": 747.5,
+        "v50_hkd": 65.73020527668933,
+        "conditional_p1_hkd": 49.29765395751701
+      }
+    ],
+    "pe": [
+      {
+        "pe": 12.0,
+        "v50_hkd": 40.44935709334729,
+        "conditional_p1_hkd": 30.337017820010463
+      },
+      {
+        "pe": 15.0,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 37.92127227501308
+      },
+      {
+        "pe": 18.0,
+        "v50_hkd": 60.674035640020925,
+        "conditional_p1_hkd": 45.505526730015696
+      }
+    ],
+    "revenue": [
+      {
+        "revenue": 10500.0,
+        "v50_hkd": 46.16502711740723,
+        "conditional_p1_hkd": 34.62377033805542
+      },
+      {
+        "revenue": 11500.0,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 37.92127227501308
+      },
+      {
+        "revenue": 12500.0,
+        "v50_hkd": 54.958365615960986,
+        "conditional_p1_hkd": 41.21877421197074
+      }
+    ],
+    "discount": [
+      {
+        "d_base": 0.15,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 42.97744191168149,
+        "within_original_codex_range": false,
+        "within_original_dsh_range": true
+      },
+      {
+        "d_base": 0.2,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 40.44935709334729,
+        "within_original_codex_range": true,
+        "within_original_dsh_range": true
+      },
+      {
+        "d_base": 0.25,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 37.92127227501308,
+        "within_original_codex_range": true,
+        "within_original_dsh_range": true
+      }
+    ],
+    "discount_interpretation": "Original Codex20%-25% and DSH15%-25% ranges only. No evidence independently establishes the amount of overlapping loss; lower haircut is NOT approved.",
+    "adopted_new_assumptions": []
+  },
+  "capital_conditions": {
+    "formula_cny100m": "equity=(575-I)*15+A; incremental_equity=A-15*I",
+    "A_definition": "Incremental net realizable excess capital attributable to ordinary shares at valuation date, from an identified asset bucket, after liquidity/reinvestment/tax/NCI/associated claims and matched debt. Never gross cash or a whole-balance-sheet debt deduction from equity PE.",
+    "I_definition": "Annual normalized after-tax ordinary-share income from exactly the same asset bucket already included in575; remove only to prevent double capitalization.",
+    "economic_base_case": null,
+    "A": null,
+    "I": null,
+    "zero_condition": "A=I=0 is only the original accounting-model slice, not a claim of no economic capital or most-likely value.",
+    "matrix_unit_examples_not_probability_range": [
+      {
+        "A_cny100m": 0.0,
+        "I_cny100m_per_year": 0.0,
+        "net_delta_A_minus_15I": 0.0,
+        "v50_delta_hkd": 0.0,
+        "p1_delta_hkd": 0.0,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 37.92127227501308
+      },
+      {
+        "A_cny100m": 0.0,
+        "I_cny100m_per_year": 10.0,
+        "net_delta_A_minus_15I": -150.0,
+        "v50_delta_hkd": -0.8793338498553758,
+        "p1_delta_hkd": -0.6595003873915318,
+        "v50_hkd": 49.68236251682873,
+        "conditional_p1_hkd": 37.26177188762155
+      },
+      {
+        "A_cny100m": 0.0,
+        "I_cny100m_per_year": 25.0,
+        "net_delta_A_minus_15I": -375.0,
+        "v50_delta_hkd": -2.198334624638439,
+        "p1_delta_hkd": -1.6487509684788295,
+        "v50_hkd": 48.36336174204567,
+        "conditional_p1_hkd": 36.27252130653425
+      },
+      {
+        "A_cny100m": 100.0,
+        "I_cny100m_per_year": 0.0,
+        "net_delta_A_minus_15I": 100.0,
+        "v50_delta_hkd": 0.5862225665702505,
+        "p1_delta_hkd": 0.4396669249276879,
+        "v50_hkd": 51.14791893325436,
+        "conditional_p1_hkd": 38.360939199940766
+      },
+      {
+        "A_cny100m": 100.0,
+        "I_cny100m_per_year": 10.0,
+        "net_delta_A_minus_15I": -50.0,
+        "v50_delta_hkd": -0.29311128328512526,
+        "p1_delta_hkd": -0.21983346246384394,
+        "v50_hkd": 50.26858508339898,
+        "conditional_p1_hkd": 37.701438812549235
+      },
+      {
+        "A_cny100m": 100.0,
+        "I_cny100m_per_year": 25.0,
+        "net_delta_A_minus_15I": -275.0,
+        "v50_delta_hkd": -1.612112058068189,
+        "p1_delta_hkd": -1.2090840435511416,
+        "v50_hkd": 48.94958430861592,
+        "conditional_p1_hkd": 36.71218823146194
+      },
+      {
+        "A_cny100m": 500.0,
+        "I_cny100m_per_year": 0.0,
+        "net_delta_A_minus_15I": 500.0,
+        "v50_delta_hkd": 2.9311128328512526,
+        "p1_delta_hkd": 2.198334624638439,
+        "v50_hkd": 53.49280919953536,
+        "conditional_p1_hkd": 40.119606899651515
+      },
+      {
+        "A_cny100m": 500.0,
+        "I_cny100m_per_year": 10.0,
+        "net_delta_A_minus_15I": 350.0,
+        "v50_delta_hkd": 2.051778982995877,
+        "p1_delta_hkd": 1.5388342372469075,
+        "v50_hkd": 52.61347534967998,
+        "conditional_p1_hkd": 39.46010651225998
+      },
+      {
+        "A_cny100m": 500.0,
+        "I_cny100m_per_year": 25.0,
+        "net_delta_A_minus_15I": 125.0,
+        "v50_delta_hkd": 0.7327782082128131,
+        "p1_delta_hkd": 0.5495836561596098,
+        "v50_hkd": 51.29447457489692,
+        "conditional_p1_hkd": 38.470855931172686
+      }
+    ],
+    "placing_cash_component_only": [
+      {
+        "unspent_accessible_common_equity_fraction_condition": 0.0,
+        "A_cny100m_approx": 0.0,
+        "matching_income_already_in_forecast_assumed": 0.0,
+        "v50_delta_hkd": 0.0,
+        "p1_delta_hkd": 0.0,
+        "v50_hkd": 50.5616963666841,
+        "conditional_p1_hkd": 37.92127227501308
+      },
+      {
+        "unspent_accessible_common_equity_fraction_condition": 0.5,
+        "A_cny100m_approx": 341.56232,
+        "matching_income_already_in_forecast_assumed": 0.0,
+        "v50_delta_hkd": 2.002315398740892,
+        "p1_delta_hkd": 1.5017365490556691,
+        "v50_hkd": 52.564011765425,
+        "conditional_p1_hkd": 39.423008824068745
+      },
+      {
+        "unspent_accessible_common_equity_fraction_condition": 1.0,
+        "A_cny100m_approx": 683.12464,
+        "matching_income_already_in_forecast_assumed": 0.0,
+        "v50_delta_hkd": 4.004630797481784,
+        "p1_delta_hkd": 3.0034730981113382,
+        "v50_hkd": 54.56632716416589,
+        "conditional_p1_hkd": 40.924745373124416
+      }
+    ],
+    "placing_conditions": "797HKD100m is approximate issuance-day proceeds. Fraction rows are explicit parameter slices, not forecasts. Cash-only positive contribution requires retained accessible common capital, no overlapping asset value and no corresponding income already in forecast. Spent proceeds can create operating assets and obligations; this table does not value those assets or bound total project value.",
+    "break_even_matching_annual_net_income_fraction_at_pe15": 0.06666666666666667,
+    "missing_bridge": "2026-06-30 balances + 2026-08-26 proceeds + July-Nov9 OCF/investment/funding/distributions/FX/settlements = valuation-date balances; disaggregate ownership, restrictions, operating cash, commitments and matched income."
+  },
+  "unit_sensitivities": {
+    "plus_1pp_common_margin_at_revenue11500_pe15": {
+      "v50_delta_hkd": 10.112339273336822,
+      "p1_delta_hkd": 7.584254455002616
+    },
+    "plus_10_cny100m_verified_recurring_common_profit_at_pe15": {
+      "v50_delta_hkd": 0.8793338498553758,
+      "p1_delta_hkd": 0.6595003873915318
+    },
+    "plus_100_cny100m_net_equity_capital_adjustment": {
+      "v50_delta_hkd": 0.5862225665702505,
+      "p1_delta_hkd": 0.4396669249276879
+    },
+    "minus_1pp_d_base_with_v50_fixed": {
+      "v50_delta_hkd": 0.0,
+      "p1_delta_hkd": 0.5056169636668411
+    },
+    "plus_1_cny100m_already_capitalized_matching_income_removed_at_pe15": {
+      "v50_delta_hkd": -0.08793338498553757,
+      "p1_delta_hkd": -0.06595003873915319
+    }
+  },
+  "unresolved": [
+    {
+      "id": "U1",
+      "issue": "Common-owner normalized profit, SBC tax benefit and current-vs-if-converted equity attribution",
+      "needed": "Per-item common attribution and related tax plus matched dilution; neither lower proxy proves bound."
+    },
+    {
+      "id": "U2",
+      "issue": "2026-06-30 to2026-11-09 capital and uses bridge",
+      "needed": "Quarterly cash/commitment/settlement detail and matched asset income. November19 results had only been scheduled by cutoff; no later outcomes admitted."
+    },
+    {
+      "id": "U3",
+      "issue": "New segment long-run margins/capex/DA/NWC/ROIC",
+      "needed": "Evidence-based forecasts and segment reconciliations; do not import October31 experimental10-year DCF inputs."
+    },
+    {
+      "id": "U4",
+      "issue": "d_base residual model error independence versus conservative margin/PE",
+      "needed": "Quantified causal economic overlap and attribution; similar wording alone does not justify removing25%."
+    },
+    {
+      "id": "U5",
+      "issue": "Regulatory settlement/capital obligations",
+      "needed": "Already-accrued vs paid vs legally outstanding amounts and ordinary ownership; no fixed reserve penalty in this study."
+    }
+  ],
+  "verification": {
+    "frozen_files_hash_checked": 23,
+    "original_audits_prices_recomputed": 2,
+    "child_direct_source_review": "Original batch PDFs; locations in report and reviewed-pages text; no new market data.",
+    "parent_independent_review": {
+      "status": "confirmed_by_parent_message",
+      "sources": "S1 PDF8,15,18,24-26",
+      "scope": "EBITA/SBC/tax/NCI/diluted numerator and capex18 attribution; NOT validation of forecast5%."
+    },
+    "jev": "output/precise-source-review/jev/summary.json; skipped declared_precise_location, zero backend submissions",
+    "token_usage": "not_available"
+  }
+}

@@ -1,0 +1,44 @@
+=== PDF page 15 ===
+
+ 
+14 
+ 
+ 
+GAAP diluted earnings per share in the quarter ended June 30, 2026 was RMB1.07 (US$0.16 or HK$1.23), 
+a decrease of 42% compared to RMB1.84 in the same quarter of 2025. 
+A reconciliation of diluted earnings per ADS/share to non-GAAP diluted earnings per ADS/share is 
+included at the end of this results announcement. Each ADS represents eight ordinary shares. 
+Cash and cash equivalents, short-term investments and other treasury investments 
+As of June 30, 2026, cash and cash equivalents, short-term investments and other treasury investments 
+included in equity securities and other investments on the consolidated balance sheets, of which that are 
+unrestricted for withdrawal and use, were RMB474,505 million (US$69,933 million), compared to 
+RMB520,824 million as of March 31, 2026. Other treasury investments consist of fixed deposits, certificates 
+of deposit and marketable debt securities with original maturities over one year for treasury purposes. The 
+decrease of RMB46,319 million during the quarter ended June 30, 2026, was primarily due to (i) free cash 
+flow outflow of RMB44,670 million (US$6,584 million), (ii) effect of exchange rate changes of RMB5,853 
+million (US$863 million) mainly due to the depreciation of the U.S. dollar against Renminbi, partly offset 
+by (iii) net proceeds from bank borrowings of RMB11,005 million (US$1,622 million). 
+Net cash provided by operating activities and free cash flow 
+During the quarter ended June 30, 2026, net cash provided by operating activities was RMB22,945 million 
+(US$3,382 million), an increase of 11% compared to RMB20,672 million in the same quarter of 2025. Free 
+cash flow, a non-GAAP measurement of liquidity, was an outflow of RMB44,670 million (US$6,584 
+million), compared to an outflow of RMB18,815 million in the same quarter of 2025. The decrease in free 
+cash flow was mainly attributed to the increase in our cloud infrastructure expenditure. A reconciliation of 
+net cash provided by operating activities to free cash flow is included at the end of this results 
+announcement. 
+Net cash used in investing activities 
+During the quarter ended June 30, 2026, net cash used in investing activities of RMB18,964 million 
+(US$2,795 million) primarily reflected capital expenditures of RMB67,678 million (US$9,975 million), 
+partly offset by net decrease in short-term investments and other treasury investments by RMB50,452 
+million (US$7,436 million). The significant year-over-year increase in capital expenditures was due to 
+several reasons, including fluctuations in procurement cycles, increase in CPU-compute capacity driven by 
+anticipated growing customer adoption of AI agents, and higher pricing of a broad range of chip 
+components. 
+Net cash provided by financing activities 
+During the quarter ended June 30, 2026, net cash provided by financing activities of RMB9,469 million 
+(US$1,395 million) primarily reflected cash provided by net proceeds from bank borrowings of RMB11,005 
+million (US$1,622 million). 
+Employees 
+As of June 30, 2026, we had a total of 132,165 employees, compared to 131,462 as of March 31, 2026. 
+  
+

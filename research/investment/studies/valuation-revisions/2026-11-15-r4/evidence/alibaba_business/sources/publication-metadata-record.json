@@ -1,0 +1,55 @@
+{
+  "retrieved_at": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "records": [
+    {
+      "title": "June Quarter 2026 Results",
+      "index_source_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/quarterly-index-browser-agent.html",
+      "index_source_sha256": "b904912e5e8880c07584ce7e1505f6b033542e87fe3f599119da785de7923fcb",
+      "index_extracted_char_range": [
+        3361,
+        5728
+      ],
+      "index_offset_encoding": "Unicode code points, decoded UTF-8 HTML; end exclusive",
+      "directory_fields": {
+        "eventDate": 1787225400000,
+        "eventDateLocal": "August 20, 2026",
+        "documentId": "2022478313196355584",
+        "documentPublishTime": 1787841921000,
+        "documentPublishTimeLocal": "August 27, 2026",
+        "documentTitle": "June Quarter 2026 Results",
+        "documentType": "FILE"
+      },
+      "transcript_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "pdfinfo_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/june2026-call-pdfinfo.txt",
+      "published_at": null,
+      "availability_assessment": "Current official directory labels date as documentPublishTime, not createTime. This is site-reported metadata observed 2026-11-15, not independently established first upload time. PDF creation date is separate and is not public availability proof.",
+      "path_version_assessment": "ECMS numeric folder plus UUID identifies presently returned artifact, but no documented immutable/versioned publishing contract, historical HTTP capture, or archived pre-cutoff bytes was obtained. SHA256 fixes only this retrieval copy."
+    },
+    {
+      "title": "March Quarter 2026 and Full Fiscal Year 2026 Results",
+      "index_source_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/quarterly-index-browser-agent.html",
+      "index_source_sha256": "b904912e5e8880c07584ce7e1505f6b033542e87fe3f599119da785de7923fcb",
+      "index_extracted_char_range": [
+        5729,
+        8148
+      ],
+      "index_offset_encoding": "Unicode code points, decoded UTF-8 HTML; end exclusive",
+      "directory_fields": {
+        "eventDate": 1778671800000,
+        "eventDateLocal": "May 13, 2026",
+        "documentId": "1986242982717685760",
+        "documentPublishTime": 1779507888000,
+        "documentPublishTimeLocal": "May 23, 2026",
+        "documentTitle": "March Quarter 2026 and Full Fiscal Year 2026 Results",
+        "documentType": "FILE"
+      },
+      "transcript_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "pdfinfo_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/march2026-call-pdfinfo.txt",
+      "published_at": null,
+      "availability_assessment": "Current official directory labels date as documentPublishTime, not createTime. This is site-reported metadata observed 2026-11-15, not independently established first upload time. PDF creation date is separate and is not public availability proof.",
+      "path_version_assessment": "ECMS numeric folder plus UUID identifies presently returned artifact, but no documented immutable/versioned publishing contract, historical HTTP capture, or archived pre-cutoff bytes was obtained. SHA256 fixes only this retrieval copy."
+    }
+  ],
+  "evidence_use": "Official current transcript attributes statements to public calls dated 2026-08-20 and 2026-05-13; exact historical transcript-file availability remains unverified. No later operating facts are imported."
+}

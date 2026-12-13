@@ -1,0 +1,484 @@
+{
+  "code": "01810",
+  "valuation_date": "2026-11-08",
+  "execution_date": "2026-11-15",
+  "mode": "isolated_valuation_revision",
+  "pack_sha256": "4c53ea20a25e661b8583382093f7297e95f7d39c0393469bb3501b144eb62264",
+  "currency": "CNY",
+  "unit": "100_million",
+  "quote_currency": "HKD",
+  "shares": "25796319757",
+  "cny_per_hkd": "0.85712",
+  "original_market_price": "30.38",
+  "original_market_date": "2026-11-06",
+  "evidence_cutoff": "2026-11-08",
+  "batch_id": "142ea5b77a734fabb28da81c20cd7f7d",
+  "manifest": [
+    {
+      "file": "frozen/pack.md",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-08/142ea5b77a734fabb28da81c20cd7f7d/packs/HK-01810.md",
+      "sha256": "4c53ea20a25e661b8583382093f7297e95f7d39c0393469bb3501b144eb62264",
+      "bytes": 4016
+    },
+    {
+      "file": "frozen/original-codex.md",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-codex.md",
+      "sha256": "53b86f3c484517a44aa6a0cf9a566dd756b3499c75b53ee7597f0fac81d974be",
+      "bytes": 84056
+    },
+    {
+      "file": "frozen/original-dsh.md",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-dsh.md",
+      "sha256": "2a9b5d2fab06406bcb58a1406a2c2caa737545fee5ab6df7f66856f205582ce7",
+      "bytes": 79186
+    },
+    {
+      "file": "frozen/map-codex.json",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-price-map-codex.json",
+      "sha256": "27dbeb5427884dd2b9cd6b3681987508c5cd742d3146ede96c27d02dad1e0572",
+      "bytes": 7884
+    },
+    {
+      "file": "frozen/map-dsh.json",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-price-map-dsh.json",
+      "sha256": "7f149c397d6fe70b3599edecb4426fd7f6a50f2c89aaae83d0a434be226224ad",
+      "bytes": 5816
+    },
+    {
+      "file": "frozen/interim-2026.pdf",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-08/142ea5b77a734fabb28da81c20cd7f7d/execution/HK-01810/codex/agent/financial/sources/interim-2026.pdf",
+      "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce",
+      "bytes": 839008
+    },
+    {
+      "file": "frozen/codex-calculations.json",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-08/142ea5b77a734fabb28da81c20cd7f7d/execution/HK-01810/codex/agent/calculations.json",
+      "sha256": "6c06b89f03631c18db0709d8cd9d28026a4e1be8ecdf2423a8747bb4a6368c99",
+      "bytes": 3293
+    },
+    {
+      "file": "frozen/safe-fx.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-08/142ea5b77a734fabb28da81c20cd7f7d/execution/HK-01810/codex/agent/main-sources/safe-fx.txt",
+      "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287",
+      "bytes": 2172
+    },
+    {
+      "file": "frozen/monthly-202610.pdf",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-08/142ea5b77a734fabb28da81c20cd7f7d/execution/HK-01810/codex/jev/materials/announcements-2026110500734.pdf",
+      "sha256": "c2be44af84ad70b86b29f402a85f03759753c22d279cbcfc5ab8bf964a63a88a",
+      "bytes": 74278
+    },
+    {
+      "file": "frozen/buyback-2026-10-05.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-10-05.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1005/2026100501644.pdf",
+      "sha256": "35796aac4ed2f915eabe45322a5e0835b1345e55f269121adb3f7307d18db93b",
+      "bytes": 13781
+    },
+    {
+      "file": "frozen/buyback-2026-10-02.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-10-02.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100203045.pdf",
+      "sha256": "34bca9d1a0acca3e40094a49cad516c1abed436ae6ad0760502e714e1ec3e3c1",
+      "bytes": 13669
+    },
+    {
+      "file": "frozen/buyback-2026-09-29.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-29.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092901417.pdf",
+      "sha256": "ca45fcd354a6bd622fdfc98f9140a252e462243cdb79a7369366f25531b0801d",
+      "bytes": 14368
+    },
+    {
+      "file": "frozen/buyback-2026-09-25.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-25.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0925/2026092500983.pdf",
+      "sha256": "aca63b241dec222740764d2c1bbc74852e3fecb94ab1975aba850adc34f48413",
+      "bytes": 13685
+    },
+    {
+      "file": "frozen/buyback-2026-09-23.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-23.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092301165.pdf",
+      "sha256": "cb6f90ac4079877270dcd077d179d5512409c91a117a776a01870399aba94255",
+      "bytes": 13260
+    },
+    {
+      "file": "frozen/buyback-2026-09-22.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-22.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0922/2026092200991.pdf",
+      "sha256": "448729733c1d2908a1f138ea450b2e27535e419c1157ee85d87ca40c1e90a936",
+      "bytes": 13957
+    },
+    {
+      "file": "frozen/buyback-2026-09-16.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-16.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600849.pdf",
+      "sha256": "01ee0b79e35086933ee2e1b25dafbbbaed1436c01a2f00a858d9657ed4280f0c",
+      "bytes": 13828
+    },
+    {
+      "file": "frozen/buyback-2026-09-10.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-10.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091001371.pdf",
+      "sha256": "cf0927e2d07866d7985412ee3e778c58903b2a7e211961d7c91470bdde9f537c",
+      "bytes": 12878
+    },
+    {
+      "file": "frozen/buyback-2026-09-09.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-nextday-2026-09-09.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0909/2026090900883.pdf",
+      "sha256": "294d5c1cd9fb5ca13bf335ab7d08941b022173ded711b3c8561dfaa92d48b47f",
+      "bytes": 12568
+    },
+    {
+      "file": "frozen/buyback-2026-10-12.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-15/1e067439b3fb477a918e6d14a571561f/execution/HK-01810/codex/jev/materials/events-2026-10-12-nextday.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1012/2026101200973.pdf",
+      "sha256": "a04479d857fbfd3553c8af7d43fb8865d8cfee430df0971133a80f3f9dce27a5",
+      "bytes": 90226
+    },
+    {
+      "file": "frozen/buyback-2026-10-16.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-23/9b1b173fe9cd4906aad5fbd7a79eddfc/execution/HK-01810/codex/jev/materials/return-20261016.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1016/2026101601166.pdf",
+      "sha256": "ca35f1c077e0009b93146090bc26cc670d300ac3a7e86538336b7277ada2d96a",
+      "bytes": 14807
+    },
+    {
+      "file": "frozen/buyback-2026-10-21.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-23/9b1b173fe9cd4906aad5fbd7a79eddfc/execution/HK-01810/codex/jev/materials/return-20261021.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1021/2026102100731.pdf",
+      "sha256": "0bd11dd811ad9f71d13a0c240dac9ef3c6913cd4836b9d17e4d7f6b8ae621eda",
+      "bytes": 14410
+    },
+    {
+      "file": "frozen/buyback-2026-10-22.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-23/9b1b173fe9cd4906aad5fbd7a79eddfc/execution/HK-01810/codex/jev/materials/return-20261022.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201019.pdf",
+      "sha256": "c21c2705707575bd513ffdaf730f6fae22ee67ffea77bff84ccf651541d1cc93",
+      "bytes": 14281
+    },
+    {
+      "file": "frozen/buyback-2026-10-27.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-31/40e52fb7faa844aa97f9b63e6794ff03/execution/HK-01810/codex/agent/company/nextday-20261027-pages.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700826.pdf",
+      "sha256": "eb9149a0db639d84fb7c68fec29de702fd16df44ba0e2608a68b346845e39ced",
+      "bytes": 14919
+    },
+    {
+      "file": "frozen/buyback-2026-10-28.txt",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-31/40e52fb7faa844aa97f9b63e6794ff03/execution/HK-01810/codex/agent/company/nextday-20261028-pages.txt",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1028/2026102801007.pdf",
+      "sha256": "235f4f9b684d1adf9af26200696c3789a431020466e826e5e5813dbcbb0d8832",
+      "bytes": 14525
+    },
+    {
+      "file": "frozen/nextday-20261027.pdf",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-31/40e52fb7faa844aa97f9b63e6794ff03/execution/HK-01810/codex/agent/company/nextday-20261027.pdf",
+      "sha256": "9ef6cf370ce813338889523d2adbf9e74dbe7c42e4e1f5dde5e969625c501dc3",
+      "bytes": 96259
+    },
+    {
+      "file": "frozen/nextday-20261028.pdf",
+      "source_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-10-31/40e52fb7faa844aa97f9b63e6794ff03/execution/HK-01810/codex/agent/company/nextday-20261028.pdf",
+      "sha256": "6849d98e28a77de1ebad8e3fff7ac46ccb15bee429bc4c2f0686216a14bc3106",
+      "bytes": 95940
+    }
+  ],
+  "facts": {
+    "bank_cash": "372.52369",
+    "current_deposits": "624.65572",
+    "long_deposits": "657.10773",
+    "short_amortized_investment": "5",
+    "borrowings": "392.76762",
+    "lease_liabilities": "50.40762",
+    "fund_lp_noncurrent": "142.32160",
+    "intangible_payables": "50.74695",
+    "construction_payables": "17.80532",
+    "capital_commitments": "16.14868",
+    "operating_capital_commitments": "7.52000",
+    "investment_commitment": "8.62868",
+    "nci_book": "1.19490",
+    "restricted_cash": "41.38063",
+    "india_restricted": "35.35831",
+    "h2_buyback_hkd": "1843987842.26",
+    "h1_parent_profit": "141.85525",
+    "h1_total_profit": "141.97953",
+    "sbc": "23.21102",
+    "nonifrs_fv_adjustment": "59.59689",
+    "acquisition_amortization": "0.72004",
+    "investor_liability_value_adjustment": "11.56715",
+    "nonifrs_tax_effect": "5.03123",
+    "adjusted_profit": "122.91208",
+    "other_gains": "3.49095",
+    "finance_income": "25.66152",
+    "finance_cost": "14.54927",
+    "fund_liability_losses_in_finance": "8.16249",
+    "debt_lease_intangible_interest": "6.38678",
+    "equity_method_profit": "0.86198",
+    "other_income": "32.45020",
+    "cash_capex": "37.73539",
+    "deferred_intangible_payment": "17.21099",
+    "h1_da": "49.85901",
+    "h1_new_business_operating_loss_rounded": "57",
+    "gross_excluded_portfolio_dsh": "1294.72141",
+    "october_option_proceeds_usd": "402529",
+    "cny_per_usd_20261106": "6.7168"
+  },
+  "codex": {
+    "revenue": {
+      "low": [
+        "1600",
+        "1050",
+        "350",
+        "780",
+        "20"
+      ],
+      "base": [
+        "1750",
+        "1200",
+        "380",
+        "1050",
+        "20"
+      ],
+      "high": [
+        "1900",
+        "1350",
+        "410",
+        "1220",
+        "20"
+      ]
+    },
+    "margin": {
+      "low": [
+        ".015",
+        ".03",
+        ".40",
+        "-.05",
+        "0"
+      ],
+      "base": [
+        ".025",
+        ".04",
+        ".45",
+        "-.02",
+        "0"
+      ],
+      "high": [
+        ".035",
+        ".05",
+        ".48",
+        ".02",
+        "0"
+      ]
+    },
+    "tax": ".20",
+    "multiple": {
+      "low": "16",
+      "base": "18",
+      "high": "20"
+    },
+    "discount_divisor": "1.10",
+    "operating_reserve": {
+      "low": "400",
+      "base": "300",
+      "high": "250"
+    },
+    "future_reserve": {
+      "low": "200",
+      "base": "100",
+      "high": "50"
+    },
+    "discounts": {
+      "d_base": ".30",
+      "r_chip": ".03",
+      "r_v5": ".10",
+      "r_gov": ".03",
+      "r_terminal": ".08"
+    },
+    "published_v50": {
+      "low": "9.977",
+      "base": "16.959",
+      "high": "26.464"
+    },
+    "published_p1": "9.248"
+  },
+  "dsh": {
+    "revenue": {
+      "low": "4150",
+      "base": "4450",
+      "high": "4800"
+    },
+    "operating_net_margin": {
+      "low": ".0355",
+      "base": ".0445",
+      "high": ".0555"
+    },
+    "multiple": {
+      "low": "13",
+      "base": "16",
+      "high": "19"
+    },
+    "discount_divisor": "1",
+    "discounts": {
+      "d_base": ".15",
+      "r_chip": ".03",
+      "r_v5": ".05",
+      "r_gov": ".02",
+      "r_terminal": ".03"
+    },
+    "published_v50": {
+      "low": "13.746",
+      "base": "19.414",
+      "high": "27.977"
+    },
+    "published_p1": "14.455"
+  },
+  "conditions": {
+    "fund_delta": "-C_f+142.3216+N_f-R_parent",
+    "fund_illustration_bound": "Only conditional C_f in [0,142.3216], all LP claims covered by fund assets, N_f=R_parent=0 yields delta in [0,142.3216]; not general NAV bound.",
+    "codex_cash_tail_net_loss_range": [
+      "0",
+      "350"
+    ],
+    "codex_cash_tail_basis": "11/08 V5 total reserves750 minus base400; only if the additional350 is fully consumed beyond all existing deductions; probability unknown; not universal worst-case bound.",
+    "codex_terminal_multiple_range": [
+      "16",
+      "18"
+    ],
+    "dsh_cost_margin_range": [
+      ".0395",
+      ".0445"
+    ],
+    "dsh_persistence_multiple_range": [
+      "14",
+      "16"
+    ],
+    "dsh_reserve_sensitivity": [
+      "0",
+      "250",
+      "300",
+      "400"
+    ],
+    "economic_bridge_note": "DSH EV-consistent conditional bridge subtracts known buybacks, lease financing, intangible financing. Accrued construction, minimum operating reserve, capex treatment and tax consistent recurring income remain separate conditions."
+  },
+  "final_adopted_p1": null,
+  "buyback_ledger": {
+    "cash_anchor_date": "2026-06-30",
+    "interim_post_june_rows_hkd": {
+      "2026-07": "403077655",
+      "2026-08": "448692242",
+      "2026-09-01_to_08": "141373267"
+    },
+    "interim_locator": "frozen/interim-2026.pdf printed49/PDF51; latest practicable date09/08 definition printed120/PDF122",
+    "later_disclosures": [
+      {
+        "date": "2026-09-09",
+        "amount_hkd": "50084768",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0909/2026090900883.pdf",
+        "file": "frozen/buyback-2026-09-09.txt",
+        "locator": "PDF page 6, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-09-10",
+        "amount_hkd": "49311972",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091001371.pdf",
+        "file": "frozen/buyback-2026-09-10.txt",
+        "locator": "PDF page 6, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-09-16",
+        "amount_hkd": "49862720",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600849.pdf",
+        "file": "frozen/buyback-2026-09-16.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-09-22",
+        "amount_hkd": "48928456",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0922/2026092200991.pdf",
+        "file": "frozen/buyback-2026-09-22.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-09-23",
+        "amount_hkd": "62397637.8",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092301165.pdf",
+        "file": "frozen/buyback-2026-09-23.txt",
+        "locator": "PDF page 6, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-09-25",
+        "amount_hkd": "50056872",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0925/2026092500983.pdf",
+        "file": "frozen/buyback-2026-09-25.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-09-29",
+        "amount_hkd": "25178576",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092901417.pdf",
+        "file": "frozen/buyback-2026-09-29.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-02",
+        "amount_hkd": "99237673.2",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1002/2026100203045.pdf",
+        "file": "frozen/buyback-2026-10-02.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-05",
+        "amount_hkd": "47590208",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1005/2026100501644.pdf",
+        "file": "frozen/buyback-2026-10-05.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-12",
+        "amount_hkd": "61237348",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1012/2026101200973.pdf",
+        "file": "frozen/buyback-2026-10-12.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-16",
+        "amount_hkd": "50770084",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1016/2026101601166.pdf",
+        "file": "frozen/buyback-2026-10-16.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-21",
+        "amount_hkd": "50950964",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1021/2026102100731.pdf",
+        "file": "frozen/buyback-2026-10-21.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-22",
+        "amount_hkd": "105243674.2",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201019.pdf",
+        "file": "frozen/buyback-2026-10-22.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-27",
+        "amount_hkd": "49994954.26",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700826.pdf",
+        "file": "frozen/buyback-2026-10-27.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      },
+      {
+        "date": "2026-10-28",
+        "amount_hkd": "49998770.8",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1028/2026102801007.pdf",
+        "file": "frozen/buyback-2026-10-28.txt",
+        "locator": "PDF page 7, Section II; actual aggregate price paid, not part I average price"
+      }
+    ],
+    "date_scope": "Only post-June purchases; H1 financing outflow already in June cash and excluded from this bridge. No independent new full HKEX directory completeness claim; inherits 11/08 coverage."
+  }
+}

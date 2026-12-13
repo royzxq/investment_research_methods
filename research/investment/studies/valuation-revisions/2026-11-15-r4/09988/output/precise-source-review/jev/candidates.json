@@ -1,0 +1,224 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "annual_sections",
+  "query": "资本归属、分部现金流与利润定义精确原页核验",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "annual2026-p63",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p63.txt",
+      "sha256": "ef7e7596eb5c2a8de2cc1bae1b332d229988521721844020b510648e872e5f4d",
+      "start": 0,
+      "end": 2727,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 63"
+    },
+    {
+      "id": "annual2026-p206",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p206.txt",
+      "sha256": "fb7e255cf4fd6cb7de41a6e143dada6e07c92aef497439cc4b9fac049741c454",
+      "start": 0,
+      "end": 3154,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 206"
+    },
+    {
+      "id": "annual2026-p210",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p210.txt",
+      "sha256": "6827832e1e192642af53139968438977ce2d434989dff6b94114df235e73d0c0",
+      "start": 0,
+      "end": 4930,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 210"
+    },
+    {
+      "id": "annual2026-p215",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p215.txt",
+      "sha256": "b4dfa5b19a44044ea56e4d71d40ff8f24292f5c6c1392ce3c25279e331c7db6d",
+      "start": 0,
+      "end": 4049,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 215"
+    },
+    {
+      "id": "annual2026-p232",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p232.txt",
+      "sha256": "0beddc6884237f6f70a22370649144574770c9d78da55f19b3a05431b3bdee95",
+      "start": 0,
+      "end": 2501,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 232"
+    },
+    {
+      "id": "annual2026-p233",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p233.txt",
+      "sha256": "964de80ee1723d4495a0cd2682b66434ce2d267193c41ff0b311a38226b1b2ab",
+      "start": 0,
+      "end": 4133,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 233"
+    },
+    {
+      "id": "annual2026-p237",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p237.txt",
+      "sha256": "a7d2f31d520ee8372a332763b9954717a5ee99185d7468cf63ebd1b4c7a9c0e9",
+      "start": 0,
+      "end": 2572,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 237"
+    },
+    {
+      "id": "annual2026-p238",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p238.txt",
+      "sha256": "3705d251cf95968b45a8718b056b7c99e954a174e98957910c3d214ddbf3c9fe",
+      "start": 0,
+      "end": 2306,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 238"
+    },
+    {
+      "id": "annual2026-p249",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p249.txt",
+      "sha256": "c0b11adb3e5cb7bcce0af62c4e835f9f7ceb606cb58eb2df654fb1744368cabd",
+      "start": 0,
+      "end": 1587,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 249"
+    },
+    {
+      "id": "annual2026-p250",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p250.txt",
+      "sha256": "3e0847eabc3be771e90f44562f46356265abb00a443590b3aa3c467cc64b4e0a",
+      "start": 0,
+      "end": 5074,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 250"
+    },
+    {
+      "id": "annual2026-p251",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/annual2026-p251.txt",
+      "sha256": "d7bd2c4ba0f9211766fc0277bcd42d52da5d7915007ab3e0a1ee7bb778327638",
+      "start": 0,
+      "end": 3372,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 251"
+    },
+    {
+      "id": "june2026-p4",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p4.txt",
+      "sha256": "f51f80df8a7cfdd83d30fc1f650244ff33532dd30ea47e67faf80feb92735186",
+      "start": 0,
+      "end": 3823,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 4"
+    },
+    {
+      "id": "june2026-p7",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p7.txt",
+      "sha256": "a233611908958db760c72ab3ce98b0964da3404d133f0bdaaf0eb55ab6985873",
+      "start": 0,
+      "end": 3038,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 7"
+    },
+    {
+      "id": "june2026-p8",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p8.txt",
+      "sha256": "4f928a4a93f1608731515ea09516b5624776eddccaaf72227e14bba3b234516d",
+      "start": 0,
+      "end": 2878,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 8"
+    },
+    {
+      "id": "june2026-p14",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p14.txt",
+      "sha256": "072c0fb94047fe4572063a4f32c5d914ca1cefa879cd5805c7cc2306b7d103f0",
+      "start": 0,
+      "end": 3242,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 14"
+    },
+    {
+      "id": "june2026-p15",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p15.txt",
+      "sha256": "b2d10514fbcfedcc89b6fcd31fe891bfa06f8b3b0a7b707dce36c166c2570251",
+      "start": 0,
+      "end": 3155,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 15"
+    },
+    {
+      "id": "june2026-p20",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p20.txt",
+      "sha256": "eda89c258f0c12ab756e48f2f8ebc866353f98e64df0ef347d77d4b6fa66b672",
+      "start": 0,
+      "end": 1309,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 20"
+    },
+    {
+      "id": "june2026-p21",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p21.txt",
+      "sha256": "5e80e901b850fef58e022d3b1e5c41cbdadfc153aec7dc7c36199873d2278011",
+      "start": 0,
+      "end": 1202,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 21"
+    },
+    {
+      "id": "june2026-p23",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p23.txt",
+      "sha256": "3a8cdc4dc747eb3db5475bca265089ef78d4161081cbbcd98a0d06d7d92cf4a2",
+      "start": 0,
+      "end": 1106,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 23"
+    },
+    {
+      "id": "june2026-p24",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p24.txt",
+      "sha256": "df0ca4889bde76803bbaf335567bfb0e442ed72644cf527afa037a66a98f7ae0",
+      "start": 0,
+      "end": 999,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 24"
+    },
+    {
+      "id": "june2026-p25",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p25.txt",
+      "sha256": "84679b9b0db56ef3c9d2674c070a48338960b957ff83dcde89801ebe14fb9160",
+      "start": 0,
+      "end": 2634,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 25"
+    },
+    {
+      "id": "june2026-p26",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/june2026-p26.txt",
+      "sha256": "0a53bc75cacc8c3b8f045e35c4af729c969fda330d3072f7307817a5a2574227",
+      "start": 0,
+      "end": 694,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 26"
+    },
+    {
+      "id": "placing20260826-p1",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/placing20260826-p1.txt",
+      "sha256": "21e3dd95c698c80fe338ec398b8dc113cfc1072a06532226e5006c4fc3872065",
+      "start": 0,
+      "end": 3773,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "title": "placing20260826 PDF page 1"
+    },
+    {
+      "id": "placing20260826-p2",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/09988/output/precise-source-review/jev/materials/placing20260826-p2.txt",
+      "sha256": "16b7936dde3ad109682b0602453acc7b7fbed2627985a028f9f10628d97734d9",
+      "start": 0,
+      "end": 2225,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "title": "placing20260826 PDF page 2"
+    }
+  ]
+}

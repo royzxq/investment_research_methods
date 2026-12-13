@@ -1,0 +1,260 @@
+{
+  "as_of": "2026-06-23",
+  "target_date": "2031-12-31",
+  "old_exact": {
+    "bear": 16.669800000000002,
+    "middle": 58.59375,
+    "bull": 128.04225
+  },
+  "old_pv_at_trial_rate": {
+    "bear": 9.848040797852727,
+    "middle": 34.61551071393677,
+    "bull": 75.64369709587747
+  },
+  "hkd_per_usd": 7.839982519292031,
+  "years": 5.522245037645448,
+  "peak_bn_usd": {
+    "post_tki": 0.392,
+    "first_line": 2.5
+  },
+  "old_middle_anchored": {
+    "base": 48.57343819356283,
+    "implied_residual_growth": 0.17424629048563678,
+    "targets": {
+      "neither": 48.57343819356283,
+      "only_post_tki": 51.18465211047801,
+      "first_line_only_delayed": 55.98253608308482,
+      "first_line_only_timely": 61.222217861808744,
+      "both_delayed_first_line": 58.59375,
+      "both_timely": 63.83343177872393
+    },
+    "paired_changes": {
+      "bear": {
+        "target_2031": 48.57343819356283,
+        "equivalent_2026": 28.6957972514478,
+        "delta_2031": 31.903638193562827,
+        "delta_2026": 18.847756453595075,
+        "delta_pct": 191.38584862183603,
+        "bridge": {
+          "normalize_pe_on_original_eps": 18.058950000000003,
+          "replace_old_earnings_at_common_pe": 13.844688193562824,
+          "add_post_tki": 0.0,
+          "add_first_line": 0.0
+        }
+      },
+      "middle": {
+        "target_2031": 58.59375,
+        "equivalent_2026": 34.61551071393677,
+        "delta_2031": 0.0,
+        "delta_2026": 0.0,
+        "delta_pct": 0.0,
+        "bridge": {
+          "normalize_pe_on_original_eps": 0.0,
+          "replace_old_earnings_at_common_pe": -10.02031180643717,
+          "add_post_tki": 2.6112139169151862,
+          "add_first_line": 7.409097889521989
+        }
+      },
+      "bull": {
+        "target_2031": 63.83343177872393,
+        "equivalent_2026": 37.71096476405368,
+        "delta_2031": -64.20881822127606,
+        "delta_2026": -37.932732331823786,
+        "delta_pct": -50.146586943978306,
+        "bridge": {
+          "normalize_pe_on_original_eps": -36.583499999999994,
+          "replace_old_earnings_at_common_pe": -42.885311806437166,
+          "add_post_tki": 2.6112139169151862,
+          "add_first_line": 12.648779668245917
+        }
+      }
+    },
+    "required_timely_first_line_peak_bn_usd": 17.635098995489386
+  },
+  "old_bear_earnings_25x": {
+    "base": 34.728750000000005,
+    "paths": {
+      "neither": {
+        "post_tki": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 0.0,
+          "total": 0.0
+        },
+        "first_line": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 0.0,
+          "total": 0.0
+        },
+        "target_2031": 34.728750000000005,
+        "equivalent_2026": 20.516751662193183
+      },
+      "only_post_tki": {
+        "post_tki": {
+          "retained_to_2031": 0.743576464813597,
+          "post_2031_pv": 1.8676374521015893,
+          "total": 2.6112139169151862
+        },
+        "first_line": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 0.0,
+          "total": 0.0
+        },
+        "target_2031": 37.33996391691519,
+        "equivalent_2026": 22.05938211880943
+      },
+      "first_line_only_delayed": {
+        "post_tki": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 0.0,
+          "total": 0.0
+        },
+        "first_line": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 7.409097889521989,
+          "total": 7.409097889521989
+        },
+        "target_2031": 42.13784788952199,
+        "equivalent_2026": 24.893834668065903
+      },
+      "first_line_only_timely": {
+        "post_tki": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 0.0,
+          "total": 0.0
+        },
+        "first_line": {
+          "retained_to_2031": 1.6494597711038086,
+          "post_2031_pv": 10.999319897142108,
+          "total": 12.648779668245917
+        },
+        "target_2031": 47.37752966824592,
+        "equivalent_2026": 27.989288718182806
+      },
+      "both_delayed_first_line": {
+        "post_tki": {
+          "retained_to_2031": 0.743576464813597,
+          "post_2031_pv": 1.8676374521015893,
+          "total": 2.6112139169151862
+        },
+        "first_line": {
+          "retained_to_2031": 0.0,
+          "post_2031_pv": 7.409097889521989,
+          "total": 7.409097889521989
+        },
+        "target_2031": 44.749061806437176,
+        "equivalent_2026": 26.43646512468215
+      },
+      "both_timely": {
+        "post_tki": {
+          "retained_to_2031": 0.743576464813597,
+          "post_2031_pv": 1.8676374521015893,
+          "total": 2.6112139169151862
+        },
+        "first_line": {
+          "retained_to_2031": 1.6494597711038086,
+          "post_2031_pv": 10.999319897142108,
+          "total": 12.648779668245917
+        },
+        "target_2031": 49.9887435851611,
+        "equivalent_2026": 29.531919174799054
+      }
+    },
+    "paired_changes": {
+      "bear": {
+        "new_case": "neither",
+        "delta_2031": 18.058950000000003,
+        "pct": 108.33333333333333,
+        "bridge": {
+          "normalize_pe_on_original_eps": 18.058950000000003,
+          "replace_old_earnings_at_common_pe": 0.0,
+          "add_post_tki": 0.0,
+          "add_first_line": 0.0
+        }
+      },
+      "middle": {
+        "new_case": "both_delayed_first_line",
+        "delta_2031": -13.844688193562824,
+        "pct": -23.62826785034722,
+        "bridge": {
+          "normalize_pe_on_original_eps": 0.0,
+          "replace_old_earnings_at_common_pe": -23.865,
+          "add_post_tki": 2.6112139169151862,
+          "add_first_line": 7.409097889521989
+        }
+      },
+      "bull": {
+        "new_case": "both_timely",
+        "delta_2031": -78.05350641483889,
+        "pct": -60.9591805945607,
+        "bridge": {
+          "normalize_pe_on_original_eps": -36.583499999999994,
+          "replace_old_earnings_at_common_pe": -56.72999999999999,
+          "add_post_tki": 2.6112139169151862,
+          "add_first_line": 12.648779668245917
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "timely_grid": [
+      {
+        "discount": 0.08,
+        "royalty": 0.1,
+        "target_2031": 48.41384929024676
+      },
+      {
+        "discount": 0.08,
+        "royalty": 0.12,
+        "target_2031": 51.15086914829612
+      },
+      {
+        "discount": 0.08,
+        "royalty": 0.14,
+        "target_2031": 53.88788900634546
+      },
+      {
+        "discount": 0.1,
+        "royalty": 0.1,
+        "target_2031": 47.445411320967594
+      },
+      {
+        "discount": 0.1,
+        "royalty": 0.12,
+        "target_2031": 49.9887435851611
+      },
+      {
+        "discount": 0.1,
+        "royalty": 0.14,
+        "target_2031": 52.53207584935463
+      },
+      {
+        "discount": 0.12,
+        "royalty": 0.1,
+        "target_2031": 46.59397079791651
+      },
+      {
+        "discount": 0.12,
+        "royalty": 0.12,
+        "target_2031": 48.96701495749981
+      },
+      {
+        "discount": 0.12,
+        "royalty": 0.14,
+        "target_2031": 51.34005911708311
+      }
+    ],
+    "common_base_by_pe": {
+      "12": 16.669800000000002,
+      "25": 34.728750000000005,
+      "35": 48.620250000000006
+    },
+    "base_shift_if_remaining_earnings_follow_old_middle": 23.864999999999995,
+    "milestone_100m_usd_paid_by_2031_after_tax": 0.7234472680279862,
+    "timely_2031_hkd_per_first_line_peak_bn_usd": 5.059511867298367,
+    "market_equivalent_target_hkd": 140.40964475913808,
+    "required_timely_first_line_peak_bn_usd": 20.37146735605131,
+    "market_test_max_accessible_bn_usd": 10.0,
+    "conditional_max_at_accessible_market_2026": 51.94953034276793
+  },
+  "unconditional_new_v50": null
+}

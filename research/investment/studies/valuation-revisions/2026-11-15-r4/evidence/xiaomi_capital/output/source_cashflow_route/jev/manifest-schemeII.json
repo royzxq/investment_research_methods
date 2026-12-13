@@ -1,0 +1,17 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "annual_sections",
+  "query": "精确定位历史XMF第二期权计划；授权上限不等于授出",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "bond2020-schemeII",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/output/source_cashflow_route/jev/materials/bond2020-schemeII.txt",
+      "sha256": "5b85fb153c7a7b011c02313cd57b3c628d29baaa75a7ac3cca8de023ff3209bb",
+      "start": 0,
+      "end": 3460,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1218/2020121800220_c.pdf",
+      "title": "bond2020 PDF163 / printed150"
+    }
+  ]
+}

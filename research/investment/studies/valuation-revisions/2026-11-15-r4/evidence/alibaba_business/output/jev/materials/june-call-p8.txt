@@ -1,0 +1,55 @@
+June Quarter 2026 Results Conference Call                               Thursday, 20 August 2026
+
+
+
+Taobao Instant Commerce continued to improve its UE quarter-over-quarter while maintaining
+market share, driven by higher average order value and enhanced fulfillment logistics efficiency.
+
+In addition, AliExpress achieved operating profit this quarter.
+
+We aim to maintain steady profit in our conventional e-commerce business, while continuing to
+drive profitability improvement in our quick commerce business.
+
+Now let's review the business update and results of AI Cloud and Compute Services, which
+comprises the Cloud Intelligence Group and T-Head.
+
+The year-over-year growth of total revenue and revenue from external customers both
+accelerated to 45%. Revenue from Alibaba Cloud also accelerated, growing 45% year-over-
+year. We are confident the growth rate will further accelerate in the coming quarters.
+
+This quarter's Al-related product revenue was RMB12.4 billion, implying an annual revenue run
+rate of RMB49.5 billion. It delivered the twelfth consecutive quarter of triple-digit growth and
+accounted for 35% of external cloud revenue.
+
+The adjusted EBITA margin expanded to 12%, driven by improved economies of scale and
+stronger pricing power for Al-related products amid tight market supply.
+
+We expect adjusted EBITA margin to further expand steadily in the coming quarters. By
+improving resource utilization, optimizing model portfolio, and innovating new scenarios, we
+are accelerating the growth of Al+Cloud business and driving greater benefits of scale.
+
+Al Labs and Applications comprises Al model labs, Qwen Consumer Business Group, and
+QwenWork.
+
+Its adjusted EBITA was a loss of RMB13.9 billion, primarily due to our increased investment in
+Al capabilities and higher inference costs related to Qwen app. The loss significantly narrowed
+quarter-over-quarter due to the reduction in marketing expenses for Qwen app. We expect the
+segment loss to narrow over the coming quarters, driven by improving efficiency in both model
+training and marketing spend on Qwen app.
+
+We have launched our frontier language, coding, video, audio, image and music models, all
+delivering top-tier performance.
+
+250 million users have had their first Al-driven shopping experience through Qwen app's agentic
+features across an expanding range of e-commerce and other services since the launch of Qwen
+app.
+
+All Others segment revenue remained stable at RMB28.8 billion.
+
+All Others adjusted EBITA was a loss of RMB3.3 billion, primarily due to our increased
+investment in technology.
+
+Al has progressed from incubation to commercialization at scale. As we expand our market
+share, strengthen AI leadership and improve operating efficiency, we are gaining greater
+                                                                                               8
+

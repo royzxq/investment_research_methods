@@ -1,0 +1,190 @@
+
+=== fy2026.pdf: PDF page 31 ===
+ALIBABA GROUP HOLDING LIMITED
+UNAUDITED CONSOLIDATED INCOME STATEMENTS
+
+                                              Three months ended March 31,                Year ended March 31,
+                                              2025                2026                2025                2026
+                                             RMB           RMB          US$          RMB           RMB          US$
+                                           (in millions, except per share data)    (in millions, except per share data)
+ Revenue                                      236,454        243,380      35,283      996,347    1,023,670       148,401
+ Cost of revenue                            (145,626)      (159,392)    (23,107)    (598,285)    (616,136)       (89,321)
+ Product development expenses                (14,934)       (18,957)     (2,748)     (57,151)     (66,533)        (9,645)
+ Sales and marketing expenses                (36,179)       (53,415)     (7,744)    (144,021)    (245,023)       (35,521)
+ General and administrative expenses         (10,331)         (9,949)    (1,442)     (44,239)     (33,082)        (4,796)
+ Amortization and impairment of
+    intangible assets                             (833)      (2,605)      (378)       (6,336)      (5,079)          (736)
+ Impairment of goodwill                               –            –          –       (6,171)      (9,515)        (1,380)
+ Other (losses) gains, net                         (86)           90         13           761        1,848            268
+
+ Income (Loss) from operations                   28,465        (848)      (123)       140,905      50,150           7,270
+ Interest and investment income, net             (7,516)     33,823       4,903        20,759      87,512         12,687
+ Interest expense                                (2,496)     (2,241)      (325)        (9,596)     (9,793)        (1,420)
+ Other income, net                                    20         623         91          3,387       1,518            220
+
+ Income before income tax and share
+    of results of equity method
+    investees                                    18,473      31,357        4,546     155,455      129,387         18,757
+ Income tax expenses                             (6,854)     (7,170)     (1,040)     (35,445)     (30,045)        (4,356)
+ Share of results of equity method
+    investees                                       354        (685)        (99)        5,966        2,785           404
+
+ Net income                                      11,973      23,502       3,407       125,976      102,127        14,805
+ Net loss attributable to noncontrolling
+   interests                                        586        2,039         296        4,133        1,465           213
+
+ Net income attributable to Alibaba
+   Group Holding Limited                         12,559      25,541       3,703       130,109      103,592        15,018
+
+ (Accretion) Reversal of accretion of
+   mezzanine equity                               (177)         (65)        (10)        (639)        2,312           335
+
+ Net income attributable to ordinary
+   shareholders                                  12,382      25,476       3,693       129,470      105,904        15,353
+
+ Earnings per share attributable to
+    ordinary shareholders(1)
+ Basic                                             0.67         1.37       0.20          6.89         5.70          0.83
+ Diluted                                           0.65         1.30       0.19          6.70         5.50          0.80
+
+ Earnings per ADS attributable to
+    ordinary shareholders(1)
+ Basic                                             5.36        10.97       1.59         55.12        45.63          6.61
+ Diluted                                           5.17        10.36       1.50         53.59        44.00          6.38
+
+ Weighted average number of shares
+    used in calculating earnings per
+    ordinary share (million shares)(1)
+ Basic                                           18,487      18,579                    18,791       18,568
+ Diluted                                         19,153      19,319                    19,318       19,235
+
+
+(1) Each ADS represents eight ordinary shares.
+                                                              31
+
+=== fy2026.pdf: PDF page 37 ===
+ALIBABA GROUP HOLDING LIMITED
+RECONCILIATIONS OF NON-GAAP MEASURES TO THE NEAREST COMPARABLE U.S.
+GAAP MEASURES (CONTINUED)
+
+The table below sets forth a reconciliation of our net income to non-GAAP net income for the periods
+indicated:
+                                         Three months ended March 31,                    Year ended March 31,
+                                         2025               2026                    2025                2026
+                                         RMB         RMB         US$                RMB          RMB          US$
+                                                 (in millions)                               (in millions)
+ Net income                               11,973      23,502       3,407            125,976      102,127       14,805
+ Adjustments to reconcile net
+    income to non-GAAP net
+    income:
+  Non-cash share-based
+     compensation expense                   2,781          2,708           393        13,970         11,180         1,621
+  Amortization and impairment of
+     intangible assets                        833          2,605           378          6,336         5,079              736
+  Loss (Gain) on deemed
+     disposals/disposals/revaluation
+     of investments                        12,306       (30,827)        (4,469)       (8,764)      (74,416)       (10,788)
+  Impairment of goodwill and
+     investments, and others                  897          2,161           313        22,435        17,746          2,573
+  Tax effects(1)                            1,057           (63)           (10)       (1,831)       (1,058)         (153)
+
+ Non-GAAP net income                       29,847             86            12       158,122         60,658         8,794
+
+
+(1) Tax effects primarily comprise tax effects relating to non-cash share-based compensation expense, amortization and
+    impairment of intangible assets and certain gains and losses from investments, and others.
+
+
+
+
+                                                              37
+
+=== fy2026.pdf: PDF page 38 ===
+ALIBABA GROUP HOLDING LIMITED
+RECONCILIATIONS OF NON-GAAP MEASURES TO THE NEAREST COMPARABLE U.S.
+GAAP MEASURES (CONTINUED)
+
+The table below sets forth a reconciliation of our diluted earnings per share/ADS to non-GAAP diluted
+earnings per share/ADS for the periods indicated:
+                                                      Three months ended March 31,                  Year ended March 31,
+                                                      2025                 2026                 2025                 2026
+                                                      RMB           RMB           US$           RMB           RMB           US$
+                                                    (in millions, except per share data)      (in millions, except per share data)
+ Net income attributable to ordinary
+    shareholders – basic                               12,382          25,476       3,693       129,470      105,904         15,353
+ Dilution effect on earnings arising from non-
+    cash share-based awards operated by equity
+    method investees and subsidiaries                     (82)            (86)        (12)        (300)         (410)          (59)
+ Adjustments for interest expense attributable
+    to convertible unsecured senior notes                  70              82          12           235           309              45
+ Dilution effect on earnings arising from
+    assumed exchange of exchangeable bonds                  –           (453)         (66)            –             –                –
+ Net income attributable to ordinary
+    shareholders – diluted                             12,370          25,019       3,627       129,405      105,803         15,339
+ Non-GAAP adjustments to net income
+    attributable to ordinary shareholders(1)           17,610         (23,513)    (3,409)        28,535      (41,365)       (5,997)
+
+ Non-GAAP net income attributable to
+   ordinary shareholders for computing
+   non-GAAP diluted earnings per
+   share/ADS                                           29,980           1,506         218       157,940        64,438         9,342
+
+ Weighted average number of shares on a
+   diluted basis for computing non-GAAP
+   diluted earnings per share/ADS (million
+   shares)(2)                                          19,153          19,319                    19,318        19,235
+
+ Diluted earnings per share(2)(3)                        0.65            1.30        0.19          6.70          5.50          0.80
+
+ Non-GAAP diluted earnings per share(2)(4)               1.57            0.08        0.01          8.18          3.35          0.49
+
+ Diluted earnings per ADS(2)(3)                          5.17           10.36        1.50         53.59         44.00          6.38
+
+ Non-GAAP diluted earnings per ADS(2)(4)                12.52            0.62        0.09         65.41         26.80          3.89
+
+
+(1) Non-GAAP adjustments exclude the attributions to the noncontrolling interests for computing non-GAAP diluted earnings
+    per share/ADS. See the table above for items regarding the reconciliation of net income to non-GAAP net income (before
+    taking into account the dilutive impact and excluding the attributions to the noncontrolling interests).
+(2) Each ADS represents eight ordinary shares.
+(3) Diluted earnings per share is derived from dividing net income attributable to ordinary shareholders by the weighted average
+    number of outstanding ordinary shares, on a diluted basis. Diluted earnings per ADS is derived from the diluted earnings per
+    share after adjusting for the ordinary share-to-ADS ratio.
+(4) Non-GAAP diluted earnings per share is derived from dividing non-GAAP net income attributable to ordinary shareholders
+    by the weighted average number of outstanding ordinary shares, in each case for computing non-GAAP diluted earnings per
+    share. Non-GAAP diluted earnings per ADS is derived from the non-GAAP diluted earnings per share after adjusting for the
+    ordinary share-to-ADS ratio.
+
+                                                                 38
+
+=== fy2026.pdf: PDF page 39 ===
+ALIBABA GROUP HOLDING LIMITED
+RECONCILIATIONS OF NON-GAAP MEASURES TO THE NEAREST COMPARABLE U.S.
+GAAP MEASURES (CONTINUED)
+
+The table below sets forth a reconciliation of net cash provided by operating activities to free cash flow for
+the periods indicated:
+                                        Three months ended March 31,              Year ended March 31,
+                                       2025                 2026             2025                 2026
+                                       RMB          RMB          US$         RMB          RMB          US$
+                                                (in millions)                         (in millions)
+ Net cash provided by operating
+    activities                           27,520       9,410        1,364      163,509        76,213       11,049
+ Less: Purchase of property and
+    equipment (excluding land use
+    rights and construction in
+    progress relating to office
+    campuses)                          (23,993)     (26,588)     (3,854)      (84,278)    (122,021)      (17,689)
+ Less: Purchase of intangible assets
+    (excluding those acquired
+    through acquisitions)                    –        (874)        (127)            –         (874)         (127)
+ Less: Changes in the buyer
+    protection fund deposits               216          752            109     (5,361)           73              10
+
+ Free cash flow                           3,743     (17,300)     (2,508)       73,870      (46,609)       (6,757)
+
+
+
+
+                                                        39
+

@@ -1,0 +1,52 @@
+F-44Fiscal Year 2026 Annual Report
+For the Years Ended March 31, 2024, 2025 and 2026
+Notes to Consolidated Financial Statements (Continued)
+Alibaba Group Holding Limited
+7. Income tax expenses (Continued)
+Composition of deferred tax assets and liabilities (Continued)
+As of March 31, 2026, the accumulated tax losses of subsidiaries incorporated in Singapore, Hong Kong 
+SAR. and Türkiye, subject to the agreement of the relevant tax authorities, of RMB41,453 million, 
+RMB7,458 million and RMB7,259 million, respectively, are allowed to be carried forward to offset against 
+future taxable profits. The carry forward of tax losses in Singapore and Hong Kong SAR. generally 
+has no time limit, while the tax losses in Türkiye will expire, if unused, in the years ending March 31, 
+2027 through 2031. The accumulated tax losses of subsidiaries incorporated in the PRC, subject to the 
+agreement of the PRC tax authorities, of RMB200,082 million as of March 31, 2026 will expire, if unused, 
+in the years ending March 31, 2027 through 2036. In general, the PRC tax authorities have up to five 
+years to review a company’s tax filings. Accordingly, tax filings of the Company’s PRC subsidiaries for 
+tax years 2021 through 2025 remain subject to the review by the relevant PRC tax authorities.
+Reconciliation of the differences between the statutory EIT rate applicable to profits of the 
+consolidated entities and the income tax expenses of the Company
+The reconciliation prior to the adoption of ASU 2023-09 is as follows:
+Year ended March 31,
+2024 2025
+RMB RMB
+(in millions, except per share data)
+Income before income tax and share of results of 
+ equity method investees 101,596 155,455
+Income tax computed at statutory EIT rate (25%) 25,399 38,864
+Effect of different tax rates available to different 
+ jurisdictions (1,095) (1,089)
+Effect of tax holiday and preferential tax benefit on 
+ assessable profits of subsidiaries incorporated in 
+ the PRC (14,135) (20,258)
+Non-deductible expenses and non-taxable 
+ income, net (i) 11,006 10,673
+Additional deductions of certain research and 
+ development expenses incurred by subsidiaries in 
+ the PRC (ii) (9,415) (9,320)
+Withholding tax on the earnings distributed and 
+ anticipated to be remitted 6,127 5,938
+Change in valuation allowance and others (iii) 4,642 10,637
+Income tax expenses 22,529 35,445
+Effect of tax holidays inside the PRC on basic earnings 
+ per share 0.70 1.08
+Effect of tax holidays inside the PRC on basic earnings 
+ per ADS 5.60 8.62
+(i) Expenses not deductible for tax purposes and non-taxable income generally represent impairment of goodwill, investment 
+income or loss and share-based compensation expense.
+(ii) This amount represents tax incentives relating to the research and development expenses of certain major operating 
+subsidiaries in the PRC.
+(iii) Change in valuation allowance generally represents valuation allowance for temporary differences associated with tax 
+losses, property and equipment and investments in equity securities and other investments. Besides, others primarily 
+represent other tax benefits which were not previously recognized as well as deferred tax effect for temporary differences in 
+relation to certain investments in equity method investees.

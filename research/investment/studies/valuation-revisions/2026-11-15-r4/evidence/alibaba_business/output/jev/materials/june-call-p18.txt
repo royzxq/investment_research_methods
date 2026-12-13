@@ -1,0 +1,57 @@
+June Quarter 2026 Results Conference Call                                   Thursday, 20 August 2026
+
+
+
+hosted open-weight models have similar gross-margin profiles. Therefore, a more competitive,
+or a more open and vibrant model ecosystem is actually beneficial to cloud providers such as
+Alibaba Cloud.
+
+
+
+
+Alex Yao (JP Morgan):
+
+(Translation)
+
+Eddie just spent quite some time discussing the full-stack AI ecosystem. My question is: at
+which layer of this full-stack AI ecosystem will value ultimately accrue or be monetized?
+
+We saw that the company opened the weights of Qwen3.8-Max within three months of the
+flagship model’s release, while the commercialization of your proprietary chips has also been
+quite successful, with the chips now serving more than 650 external customers. Does this mean
+management believes value will ultimately accrue to the compute and scheduling and
+orchestration layer, rather than the model layer?
+
+Or does management believe that at different stages of AI development, the value of the full-
+stack ecosystem may accrue to different layers? If you believe long-term value will accrue to
+the hardware or compute layer, how do you think about protecting returns at that layer once
+government-led compute supply expands, or competitors that also have compliant chips expand
+their supply?
+
+
+
+
+Eddie Wu:
+
+(Translation)
+
+This involves making a long-term judgment. On that judgment, I think some uncertainty still
+remains. But overall, because we invest across the full AI stack, we believe that we have the
+opportunity to capture value within our ecosystem regardless of which layer it accrues to, or
+how that distribution shifts across different layers at different stages.
+
+Let me share my own near-term assessment. For now, we believe most of the value remains
+concentrated in the chips and cloud infrastructure layer. We see the same pattern across many
+companies both in China and overseas: when a technology is in its early stages, especially when
+its supply is scarce, a large share of the value typically accrues to providers of infrastructure
+and critical hardware such as chips and storage. Under our new segment structure, compute,
+cloud infrastructure, and AI inference are grouped together within a single segment.
+
+As for your question on how commercial value will be realized at the model layer, there is
+considerable debate within the industry, and views also differ within our company.
+
+In my view, API-based monetization of foundation models is a short-term, transitional business
+model, not the ultimate one. We are not making such large investments in compute and full-
+
+                                                                                                 18
+

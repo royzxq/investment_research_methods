@@ -1,0 +1,56 @@
+                                                              Management Discussion and Analysis
+
+
+The following table sets forth a reconciliation of net cash provided by operating activities to free cash flow for the
+periods indicated:
+
+                                                                                        Year ended March 31,
+                                                                             2024            2025                 2026
+                                                                             RMB              RMB             RMB              US$
+                                                                                              (in millions)
+ Net cash provided by operating activities                               182,593          163,509          76,213           11,049
+    Less: Purchase of property and equipment
+      (excluding land use rights and construction
+      in progress relating to office campuses)                            (27,579)         (84,278)      (122,021)         (17,689)
+    Less: Purchase of intangible assets (excluding
+       those acquired through acquisitions)                                  (842)                —           (874)            (127)
+    Less: Changes in the buyer protection fund
+       deposits                                                             2,038           (5,361)              73              10
+ Free cash flow                                                          156,210           73,870         (46,609)          (6,757)
+
+
+Comparison of Fiscal Years 2025 and 2026
+
+      Revenue
+                                                                                Year ended March 31,
+                                                                             2025                 2026                      YoY %
+                                                                             RMB             RMB               US$         Change
+                                                                                    (in millions, except percentages)
+ Alibaba China E-commerce Group:
+    E-commerce
+    — Customer management                                                326,769         343,867           49,850                5%
+    — Direct sales, logistics and others       (2)
+                                                                         103,722         105,518           15,297                2%
+                                                                         430,491         449,385           65,147                4%
+    Quick commerce     (3)
+                                                                           53,588          78,520          11,383              47%
+    China commerce wholesale                                               24,301          26,312             3,815              8%
+ Total Alibaba China E-commerce Group                                    508,380         554,217           80,345                9%
+
+ Alibaba International Digital Commerce Group:
+    International commerce retail                                        108,465         117,731           17,067                9%
+    International commerce wholesale                                       23,835          26,439             3,833            11%
+ Total Alibaba International Digital Commerce Group                      132,300         144,170           20,900                9%
+
+ Cloud Intelligence Group                                                118,028         158,132           22,924              34%
+ All others(4)                                                           338,347         254,367           36,876             (25)%
+ Unallocated                                                                1,924           2,340              339
+ Inter-segment elimination                                              (102,632)         (89,556)        (12,983)
+ Consolidated revenue                                                    996,347       1,023,670          148,401                3%
+
+(1) During fiscal year 2026, to advance our “user first” strategy and enhance user experience, we undertook a strategic combination of
+    Taobao and Tmall Group, Ele.me and Fliggy into Alibaba China E-commerce Group. We simplified the financial reporting structure
+    by reclassifying Cainiao, Amap and Hujing Digital Media and Entertainment Group into “All others”. The above presentation has
+    been updated to conform with the new reporting structure, as reviewed by our chief operating decision maker.
+                                                                                                 Fiscal Year 2026 Annual Report          75
+

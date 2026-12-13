@@ -1,0 +1,16 @@
+[
+  {
+    "name": "june2026-call",
+    "url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+    "exit_code": 0,
+    "bytes": 219646,
+    "pdf_header": "%PDF-"
+  },
+  {
+    "name": "march2026-call",
+    "url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+    "exit_code": 0,
+    "bytes": 255318,
+    "pdf_header": "%PDF-"
+  }
+]

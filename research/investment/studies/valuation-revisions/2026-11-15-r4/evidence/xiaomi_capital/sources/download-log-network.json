@@ -1,0 +1,21 @@
+[
+  {
+    "file": "xiaomi-bond-20260413.pdf",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-13/245028_20260413_ZK01.pdf",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='static.sse.com.cn', port=443): Read timed out. (read timeout=45)"
+  },
+  {
+    "file": "xiaomi-bond-20201218.pdf",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1218/2020121800220_c.pdf",
+    "bytes": 3710899,
+    "sha256": "bdfc73b4099e05a2c63df62556561647ca503451a2416028d0dc16e9864ed148",
+    "status": "downloaded"
+  },
+  {
+    "file": "xiaomi-communications-audit-2025.pdf",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/245028_20260430_9RHD.pdf",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='static.sse.com.cn', port=443): Read timed out. (read timeout=45)"
+  }
+]

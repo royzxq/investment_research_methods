@@ -1,0 +1,214 @@
+{
+  "baseline_v50": 130.30750078517568,
+  "baseline_p1": 97.73062558888176,
+  "factor_hkd_per_cny_bn": 0.05862225665702505,
+  "cases": [
+    {
+      "name": "cloud_labs_separate_positive_tax_no_loss_offset",
+      "v50": 128.4403031846925,
+      "p1_at_25pct": 96.33022738851938,
+      "delta_v50": -1.8671976004831663,
+      "tax_extra_pv_cny_bn": 31.851342936308104,
+      "annual_tax": [
+        {
+          "year": 1,
+          "combined_tax": 0.0,
+          "separated_tax": 6.538995,
+          "extra_tax": 6.538995
+        },
+        {
+          "year": 2,
+          "combined_tax": 0.0,
+          "separated_tax": 10.200832199999999,
+          "extra_tax": 10.200832199999999
+        },
+        {
+          "year": 3,
+          "combined_tax": 4.501213625000002,
+          "separated_tax": 14.876213625000002,
+          "extra_tax": 10.375
+        },
+        {
+          "year": 4,
+          "combined_tax": 12.526664400000001,
+          "separated_tax": 20.4016644,
+          "extra_tax": 7.875
+        },
+        {
+          "year": 5,
+          "combined_tax": 21.019653317499998,
+          "separated_tax": 26.394653317499998,
+          "extra_tax": 5.375
+        },
+        {
+          "year": 6,
+          "combined_tax": 28.329345699800005,
+          "separated_tax": 31.204345699800005,
+          "extra_tax": 2.875
+        },
+        {
+          "year": 7,
+          "combined_tax": 35.75634765240001,
+          "separated_tax": 36.13134765240001,
+          "extra_tax": 0.375
+        },
+        {
+          "year": 8,
+          "combined_tax": 39.896855464592015,
+          "separated_tax": 39.896855464592015,
+          "extra_tax": 0.0
+        },
+        {
+          "year": 9,
+          "combined_tax": 43.48816679246754,
+          "separated_tax": 43.48816679246754,
+          "extra_tax": 0.0
+        },
+        {
+          "year": 10,
+          "combined_tax": 46.39269346416624,
+          "separated_tax": 46.39269346416624,
+          "extra_tax": 0.0
+        }
+      ],
+      "condition": "No proven cross-entity offset or carryforward benefit; terminal unchanged because both businesses profitable."
+    },
+    {
+      "name": "commerce_pre_hq_margin_16%_all_years",
+      "v50": 120.36437052406748,
+      "p1_at_25pct": 90.27327789305062,
+      "delta_v50": -9.943130261108195,
+      "condition": "Maintains original HQ charge; unlike R2 sensitivity, input is pre-HQ margin."
+    },
+    {
+      "name": "commerce_pre_hq_margin_17%_all_years",
+      "v50": 125.33593565462162,
+      "p1_at_25pct": 94.00195174096622,
+      "delta_v50": -4.971565130554055,
+      "condition": "Maintains original HQ charge; unlike R2 sensitivity, input is pre-HQ margin."
+    },
+    {
+      "name": "commerce_pre_hq_margin_18%_all_years",
+      "v50": 130.30750078517568,
+      "p1_at_25pct": 97.73062558888176,
+      "delta_v50": 0.0,
+      "condition": "Maintains original HQ charge; unlike R2 sensitivity, input is pre-HQ margin."
+    },
+    {
+      "name": "commerce_pre_hq_margin_20%_all_years",
+      "v50": 140.25063104628393,
+      "p1_at_25pct": 105.18797328471294,
+      "delta_v50": 9.943130261108251,
+      "condition": "Maintains original HQ charge; unlike R2 sensitivity, input is pre-HQ margin."
+    },
+    {
+      "name": "commerce_14_16_17_then18_pre_hq",
+      "v50": 127.98509953754527,
+      "p1_at_25pct": 95.98882465315896,
+      "delta_v50": -2.3224012476304097,
+      "condition": "Competitive spending stress only; no evidence establishes this as the neutral forecast."
+    },
+    {
+      "name": "terminal_vintage_60%_5yr_rest20yr_fixed_EBITDA",
+      "v50": 133.8609091988472,
+      "p1_at_25pct": 100.3956818991354,
+      "delta_v50": 3.5534084136715194,
+      "terminal_capex": 166.79133465620578,
+      "terminal_da": 141.29133465620578,
+      "terminal_margin": 0.20810081594032495,
+      "terminal_roic": 0.16429011784762496,
+      "condition": "Conditional mature asset mix; fixes EBITDA and invested capital rather than double-counting maintenance in both EBIT and FCFF. Mix is not company disclosed."
+    },
+    {
+      "name": "terminal_vintage_70%_5yr_rest20yr_fixed_EBITDA",
+      "v50": 129.766750963375,
+      "p1_at_25pct": 97.32506322253124,
+      "delta_v50": -0.5407498218006879,
+      "terminal_capex": 187.9437810286485,
+      "terminal_da": 162.4437810286485,
+      "terminal_margin": 0.18724545792245012,
+      "terminal_roic": 0.14782536151772377,
+      "condition": "Conditional mature asset mix; fixes EBITDA and invested capital rather than double-counting maintenance in both EBIT and FCFF. Mix is not company disclosed."
+    },
+    {
+      "name": "terminal_vintage_80%_4yr_rest20yr_fixed_EBITDA",
+      "v50": 120.36130988255894,
+      "p1_at_25pct": 90.2709824119192,
+      "delta_v50": -9.946190902616735,
+      "terminal_capex": 236.53694148527745,
+      "terminal_da": 211.03694148527745,
+      "terminal_margin": 0.13933479356244857,
+      "terminal_roic": 0.11000115281245938,
+      "condition": "Conditional mature asset mix; fixes EBITDA and invested capital rather than double-counting maintenance in both EBIT and FCFF. Mix is not company disclosed."
+    },
+    {
+      "name": "terminal_vintage_80%_3yr_rest20yr_fixed_EBITDA",
+      "v50": 115.22387725756057,
+      "p1_at_25pct": 86.41790794317043,
+      "delta_v50": -15.083623527615103,
+      "terminal_capex": 263.079459346652,
+      "terminal_da": 237.57945934665202,
+      "terminal_margin": 0.11316506818184338,
+      "terminal_roic": 0.0893408433014553,
+      "condition": "Conditional mature asset mix; fixes EBITDA and invested capital rather than double-counting maintenance in both EBIT and FCFF. Mix is not company disclosed."
+    },
+    {
+      "name": "equity_method_adjustment_recurring_share_0%_PE12",
+      "v50": 130.30750078517568,
+      "p1_at_25pct": 97.73062558888176,
+      "delta_v50": 0.0,
+      "recurring_expense": 0.0,
+      "ttm_mixed_adjustment": 4.117,
+      "condition": "Scale illustration, not supported expense allocation; do not subtract all mixed adjustment as a fact."
+    },
+    {
+      "name": "equity_method_adjustment_recurring_share_25%_PE12",
+      "v50": 129.58345729320476,
+      "p1_at_25pct": 97.18759296990356,
+      "delta_v50": -0.7240434919709173,
+      "recurring_expense": 1.02925,
+      "ttm_mixed_adjustment": 4.117,
+      "condition": "Scale illustration, not supported expense allocation; do not subtract all mixed adjustment as a fact."
+    },
+    {
+      "name": "equity_method_adjustment_recurring_share_50%_PE12",
+      "v50": 128.85941380123384,
+      "p1_at_25pct": 96.64456035092539,
+      "delta_v50": -1.4480869839418347,
+      "recurring_expense": 2.0585,
+      "ttm_mixed_adjustment": 4.117,
+      "condition": "Scale illustration, not supported expense allocation; do not subtract all mixed adjustment as a fact."
+    },
+    {
+      "name": "equity_method_adjustment_recurring_share_100%_PE12",
+      "v50": 127.41132681729201,
+      "p1_at_25pct": 95.55849511296901,
+      "delta_v50": -2.8961739678836693,
+      "recurring_expense": 4.117,
+      "ttm_mixed_adjustment": 4.117,
+      "condition": "Scale illustration, not supported expense allocation; do not subtract all mixed adjustment as a fact."
+    },
+    {
+      "name": "ant_TTM_instead_of_quarter_annualized_same14PE",
+      "v50": 129.33249541245604,
+      "p1_at_25pct": 96.99937155934202,
+      "delta_v50": -0.9750053727196359,
+      "condition": "Alternative normalizing convention; neither observation uniquely establishes sustainable profit."
+    }
+  ],
+  "terminal_review": {
+    "revenue": 1014.245181229363,
+    "ebit": 192.70658443357897,
+    "implied_da_if_last_year_grows_3pct": 159.65,
+    "implied_ebitda": 352.356584433579,
+    "ppe_begin": 850,
+    "invested_capital_begin": 963.5329221678949,
+    "note": "R2 does not disclose terminal DA. 155*1.03 is an explicit review assumption, not a reported fact."
+  },
+  "cash_claim_unit_sensitivity": {
+    "each_unsettled_cny_bn_v50": 0.05862225665702505,
+    "historical_ppe_payables_33_685_max_if_wholly_unpaid": 1.974690715491889,
+    "historical_investment_consideration_7_13_max_if_wholly_unpaid": 0.4179766899645886,
+    "note": "These are NOT cumulative corrections. July-November forecast cash flows may already settle all or part; current balance unobserved."
+  }
+}

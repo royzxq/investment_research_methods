@@ -1,0 +1,50 @@
+AI Labs and Applications
+
+Model
+
+Our model development has demonstrated a combination of capability and fast iteration, with our frontier
+language, coding, video, audio, image and music models all delivering top-tier performance. In August, we
+launched our flagship foundation model Qwen3.8-Max within three months of its prior version, and we
+opened its model weights with 2.4 trillion parameters. Qwen3.8-Max delivers comprehensive improvements
+across coding, real-world work, research, long-horizon tasks and multimodal agents, enabling it to complete
+complex tasks with greater reliability.
+
+QwenWork
+
+QwenWork is our flagship unified AI-native workforce agent. Through advanced AI models and agentic
+capabilities, QwenWork is designed to unlock productivity at the organizational level and drive operating
+efficiency. It also supports individual users with everyday workplace tasks. On distribution, QwenWork is
+deeply integrated with Alibaba Cloud and DingTalk’s ecosystem, providing a natural gateway to Alibaba's
+extensive enterprise user base and established workplace workflows. Its reach is further extended through
+broad integration with third-party business workflows and productivity platforms.
+
+Qwen App
+
+Qwen app, our flagship consumer-facing AI application, is adding diverse value-added offerings to meet
+user demands. Qwen app deepens its integration with core services across our ecosystem, including Taobao
+and Tmall, and Taobao Instant Commerce, to further expand the customer reach of our e-commerce business
+and enable a wider range of agentic use cases. 250 million users have had their first AI-driven shopping
+experience through Qwen app’s agentic features across an expanding range of e-commerce and other
+services since the launch of Qwen app. The integration also creates a flywheel across our AI and e-
+commerce businesses: broader AI adoption unlocks new growth opportunities, while feedback from real-
+world use cases enables us to enhance our models and user experiences.
+
+Share Repurchases
+
+During the quarter ended June 30, 2026, we repurchased a total of 13.4 million ordinary shares (equivalent
+to approximately 1.7 million ADSs) for a total of US$162 million. These purchases were made in the U.S.
+market under our share repurchase program.
+
+Capital Expenditures
+
+During the quarter ended June 30, 2026, capital expenditures were RMB67,678 million (US$9,975 million),
+an increase of 75% compared to RMB38,676 million in the same quarter of 2025, reflecting our continued
+investments in AI infrastructure to meet strong and growing customer demand. The significant year-over-
+year increase was due to several reasons, including fluctuations in procurement cycles, increase in CPU-
+compute capacity driven by anticipated growing customer adoption of AI agents, and higher pricing of a
+broad range of chip components.
+
+
+
+
+                                                     4

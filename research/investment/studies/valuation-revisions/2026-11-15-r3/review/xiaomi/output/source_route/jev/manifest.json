@@ -1,0 +1,44 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "annual_sections",
+  "query": "Historical economic claims, subsidiary finance perimeter, residual risks and capital treatment",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "M1",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/xiaomi/output/source_route/jev/materials/M1.txt",
+      "sha256": "184258e09b213b6054e9db2c3de9e05e1532aa0727c79dfe31f2b20b0705546a",
+      "start": 0,
+      "end": 10595,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "title": "2026 Interim PDF 29-32: cash resources and operating finance definition"
+    },
+    {
+      "id": "M2",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/xiaomi/output/source_route/jev/materials/M2.txt",
+      "sha256": "4db2393b347935009992370c260a142ad3a53eed474110a9bbf36179a0baa60a",
+      "start": 0,
+      "end": 13519,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "title": "2026 Interim PDF 78-82: segment revenue gross profit and geography"
+    },
+    {
+      "id": "M3",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/xiaomi/output/source_route/jev/materials/M3.txt",
+      "sha256": "dd8be1ce876b33f92cf0dc8e244ecb6a3d945df4910adc58354264c782832951",
+      "start": 0,
+      "end": 30730,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "title": "2026 Interim PDF 85-94: tax EPS capital investment definitions"
+    },
+    {
+      "id": "M4",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/xiaomi/output/source_route/jev/materials/M4.txt",
+      "sha256": "556b54bf69901dc42c44cb8fe0115b567f8897211fb0659d71edbd15e5120605",
+      "start": 0,
+      "end": 43280,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "title": "2026 Interim PDF 100-116: treasury shares historic awards LP and liabilities"
+    }
+  ]
+}

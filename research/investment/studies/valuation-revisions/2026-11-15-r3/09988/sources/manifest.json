@@ -1,0 +1,253 @@
+{
+  "schema": "valuation-evidence-frozen/v1",
+  "valuation_date": "2026-11-09",
+  "files": [
+    {
+      "path": "frozen/inputs/investment-09988-2026-11-09-research-codex.md",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-codex.md",
+      "sha256": "27ff0a31345175ba23ee7c573efb768847d8a0933e82f9d7bc3ec896d400f67a",
+      "bytes": 86633,
+      "role": "report",
+      "generator": "codex",
+      "valuation_date": "2026-11-09"
+    },
+    {
+      "path": "frozen/inputs/investment-09988-2026-11-09-price-map-codex.json",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-price-map-codex.json",
+      "sha256": "6d8d8cd21b33eb6879fb20e65396f4d4ec854c94fe2e11e5a8afc6edf9c04991",
+      "bytes": 7835,
+      "role": "path",
+      "generator": "codex",
+      "valuation_date": "2026-11-09"
+    },
+    {
+      "path": "frozen/inputs/investment-09988-2026-11-09-research-dsh.md",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-dsh.md",
+      "sha256": "d6073639f63c685e5e47480d84f2fdc34db8df25eba0e0faa8efb54fbc40f686",
+      "bytes": 101305,
+      "role": "report",
+      "generator": "dsh",
+      "valuation_date": "2026-11-09"
+    },
+    {
+      "path": "frozen/inputs/investment-09988-2026-11-09-price-map-dsh.json",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-price-map-dsh.json",
+      "sha256": "74cf5970146256f2faeabdd8a8ee183facb09165d452278ba7b4d56d430bcb28",
+      "bytes": 7984,
+      "role": "path",
+      "generator": "dsh",
+      "valuation_date": "2026-11-09"
+    },
+    {
+      "path": "frozen/inputs/batch/request.json",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/request.json",
+      "sha256": "17ec15db813eafd36bfd8e4a1517b10703148afa577a8c7b2f376af3cd5e15f2",
+      "bytes": 593551,
+      "role": "frozen_batch"
+    },
+    {
+      "path": "frozen/inputs/batch/packs/HK-09988.md",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/packs/HK-09988.md",
+      "sha256": "8816b3490e0597bd0f17641b88f7def6fad01f839261550d1e84dbb7e88be76b",
+      "bytes": 4022,
+      "role": "frozen_batch"
+    },
+    {
+      "path": "frozen/inputs/batch/framework-snapshot/investment_framework.md",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/framework-snapshot/investment_framework.md",
+      "sha256": "4e8c0e7e4df1027a5affaad3c7c18263a8cc83bc9448f9a969851729bf154782",
+      "bytes": 105401,
+      "role": "frozen_batch"
+    },
+    {
+      "path": "frozen/inputs/batch/framework-snapshot/investment_framework_compact.md",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/framework-snapshot/investment_framework_compact.md",
+      "sha256": "434a1c84337dc916fbdac23c9b3b02e40e790cf59424c83bd93699548bac0eef",
+      "bytes": 69695,
+      "role": "frozen_batch"
+    },
+    {
+      "path": "frozen/inputs/original-bundle.json",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/bundle.json",
+      "sha256": "1f80d0c540cf39bfb829ed48d7e8b8561a9bca0b6883767227ef644632256af6",
+      "bytes": 31910,
+      "role": "source_navigation_not_verification"
+    },
+    {
+      "path": "sources/june2026.pdf",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/june2026.pdf",
+      "sha256": "20f681e2561f5af21de9a513e3233160e1492fcbcdfdf69c0b2676aa7c44924a",
+      "bytes": 564451,
+      "source_id": "S1",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "Alibaba Group Announces June Quarter 2026 Results",
+      "published_at": "2026-08-20",
+      "format": "original"
+    },
+    {
+      "path": "sources/june2026.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/june2026.txt",
+      "sha256": "78b42cb0016707b023ba6d4102bf135f419e59c2d2756404e3798d84d81316ac",
+      "bytes": 64422,
+      "source_id": "S1",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "Alibaba Group Announces June Quarter 2026 Results",
+      "published_at": "2026-08-20",
+      "format": "text"
+    },
+    {
+      "path": "sources/fy2026.pdf",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/fy2026.pdf",
+      "sha256": "5b4d97e9f9cd008a297f746ea2ad951c4aa17f8d5e05b7da631675700f14268e",
+      "bytes": 715243,
+      "source_id": "S2",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300653.pdf",
+      "title": "Alibaba Group Announces March Quarter and Full Fiscal Year 2026 Results",
+      "published_at": "2026-05-13",
+      "format": "original"
+    },
+    {
+      "path": "sources/fy2026.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/fy2026.txt",
+      "sha256": "4cb44a23046bd9820b41da7eb32a3a9c91c66ed0cd2c38e149f0254642e1f1c7",
+      "bytes": 117926,
+      "source_id": "S2",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300653.pdf",
+      "title": "Alibaba Group Announces March Quarter and Full Fiscal Year 2026 Results",
+      "published_at": "2026-05-13",
+      "format": "text"
+    },
+    {
+      "path": "sources/annual2026.pdf",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/annual2026.pdf",
+      "sha256": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+      "bytes": 3572394,
+      "source_id": "S12",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "Alibaba Group Holding Limited Fiscal Year 2026 Annual Report",
+      "published_at": "2026-06-18",
+      "format": "original"
+    },
+    {
+      "path": "sources/annual2026.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/annual2026.txt",
+      "sha256": "58f382e73ee9b81641abb32228fa8dc9cd7cb33d408df15455e31e2b66c94082",
+      "bytes": 922715,
+      "source_id": "S12",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "Alibaba Group Holding Limited Fiscal Year 2026 Annual Report",
+      "published_at": "2026-06-18",
+      "format": "text"
+    },
+    {
+      "path": "sources/board20261106.pdf",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/board20261106.pdf",
+      "sha256": "12cbaef6f0eba03ab7f686a14f827bdfb0d5c50370e43b435ec5f5198690b645",
+      "bytes": 62612,
+      "source_id": "S13",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110600669.pdf",
+      "title": "Date of Board Meeting",
+      "published_at": "2026-11-06",
+      "format": "original"
+    },
+    {
+      "path": "sources/board20261106.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/board20261106.txt",
+      "sha256": "10bacacbd16ea2e14f1bf9cbbfca0d66a62e3a5b68f73b30efbdd743e91b6093",
+      "bytes": 2452,
+      "source_id": "S13",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110600669.pdf",
+      "title": "Date of Board Meeting",
+      "published_at": "2026-11-06",
+      "format": "text"
+    },
+    {
+      "path": "sources/shares202610.pdf",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/shares202610.pdf",
+      "sha256": "7ceb7892777f4134a9ed4d1d4db011ad7b5617a2c6822574c04f6e4106deac10",
+      "bytes": 73904,
+      "source_id": "S14",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501539.pdf",
+      "title": "October 2026 Monthly Return",
+      "published_at": "2026-11-05",
+      "format": "original"
+    },
+    {
+      "path": "sources/shares202610.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/shares202610.txt",
+      "sha256": "e7638e11769fbf6cc9841c6ef96ecf593ca66596c7820fc9bb46d20a340d44f1",
+      "bytes": 23322,
+      "source_id": "S14",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501539.pdf",
+      "title": "October 2026 Monthly Return",
+      "published_at": "2026-11-05",
+      "format": "text"
+    },
+    {
+      "path": "sources/safe20261106.html",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/safe20261106.html",
+      "sha256": "c54a892005c6d88dccf99483f4fbed547bbaef2c05cbd744eddd302f2d511efc",
+      "bytes": 36855,
+      "source_id": "S15",
+      "url": "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do?COLLCC=546877760",
+      "title": "人民币汇率中间价2026-11-06",
+      "published_at": "2026-11-06",
+      "format": "original"
+    },
+    {
+      "path": "sources/safe20261106.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/safe20261106.txt",
+      "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287",
+      "bytes": 2172,
+      "source_id": "S15",
+      "url": "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do?COLLCC=546877760",
+      "title": "人民币汇率中间价2026-11-06",
+      "published_at": "2026-11-06",
+      "format": "text"
+    },
+    {
+      "path": "sources/placing20260826.pdf",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/placing20260826.pdf",
+      "sha256": "3399b91ac91eec4445e1da7de043643bb925146116cfa8ad1593554f97dfb8da",
+      "bytes": 78116,
+      "source_id": "S17",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "title": "Completion of Placing of New Shares",
+      "published_at": "2026-08-26",
+      "format": "original"
+    },
+    {
+      "path": "sources/placing20260826.txt",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-09/5fcec3e82e044caaa8e6daa055b722e5/execution/HK-09988/codex/runner/shared-evidence/sources/placing20260826.txt",
+      "sha256": "deaed7599d96a1845089181ab9ae332de58aaaf691650c90998a1194d787d1e1",
+      "bytes": 16842,
+      "source_id": "S17",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "title": "Completion of Placing of New Shares",
+      "published_at": "2026-08-26",
+      "format": "text"
+    },
+    {
+      "path": "engine/research_valuation.py",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/scripts/research_valuation.py",
+      "sha256": "5eb95e82401dc2235a0d6c3ed63e9720806991a6246b4171f637a78b77cb1ffd",
+      "bytes": 12883,
+      "role": "method_engine"
+    },
+    {
+      "path": "engine/stock_price_map.py",
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/scripts/stock_price_map.py",
+      "sha256": "7b8d2d934bb295a9fd0531ba42a6f41cd7434696a769676539fd2243bc0c6c1e",
+      "bytes": 27085,
+      "role": "method_engine"
+    },
+    {
+      "path": "sources/web_primary_snapshot.json",
+      "sha256": "ef29abee10674a98968cd6661d63345c929e93bfec1f4b5161e9053dc1d34322",
+      "bytes": 25254,
+      "role": "web_tool_snapshot",
+      "published_at": "2026-08-28",
+      "note": "Primary pages dated 2026-03-23, 2026-05-13, 2026-08-28; retrieval wrapper, not raw HTML. Direct download DNS unavailable."
+    }
+  ]
+}

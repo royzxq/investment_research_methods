@@ -1,0 +1,196 @@
+                                                                                                            2026 INTERIM REPORT                           27
+
+
+
+
+Other than the funds raised through our Global Offering in July 2018, the 2020 Placing and Subscription, the 2025
+Placing and Subscription and the issuance of debt securities as described in “Issuance of Debt Securities” below,
+we have historically funded our cash requirements principally from cash generated from our operations and bank
+borrowings. We had cash and cash equivalents of RMB37.3 billion and cash resources17 of RMB219.3 billion as of June
+30, 2026.
+
+
+Our gearing ratio was -31.5%, which represented a net cash position, as of June 30, 2026. Our gearing ratio is
+calculated as net debt divided by total capital at the end of each financial period. Net debt equals to our total
+borrowings less our cash and cash equivalents, restricted cash and short-term bank deposits. Total capital is
+calculated as total equity plus net debt.
+
+
+
+Issuance of Debt Securities
+On April 29, 2020, Xiaomi Best Time International Limited, a wholly-owned subsidiary of the Company, issued
+US$600 million 3.375% senior notes due 2030 unconditionally and irrevocably guaranteed by the Company
+(the “2030 Notes”). For further details, please refer to the announcements of the Company dated April 20, 2020,
+April 23, 2020 and May 3, 2020.
+
+
+On December 17, 2020, Xiaomi Best Time International Limited issued zero coupon guaranteed convertible bonds
+due 2027 guaranteed by the Company in the aggregate principal amount of US$855 million at an initial conversion
+price of HK$36.74 per conversion share (subject to adjustments) (the “2027 Bonds”). The 2027 Bonds are listed on
+the Stock Exchange. For further details, please refer to the announcements of the Company dated December 2, 2020,
+December 3, 2020, December 17, 2020 and December 18, 2020.
+
+
+As of June 30, 2026, 12,112,587 Class B Shares were issued pursuant to conversion of the 2027 Bonds.
+
+
+On July 14, 2021, Xiaomi Best Time International Limited issued US$800 million 2.875% senior bonds due 2031
+(the “2031 Bonds”) and US$400 million 4.100% senior green bonds due 2051 (the “Green Bonds”), both of which were
+unconditionally and irrevocably guaranteed by the Company. For further details of the 2031 Bonds and Green Bonds,
+please refer to the announcements of the Company dated July 6, 2021, July 8, 2021, July 14, 2021 and July 15, 2021.
+
+
+
+
+17
+     Including (i) cash and cash equivalents, (ii) restricted cash, (iii) term bank deposits, (iv) short-term investments measured at fair value through profit
+
+     or loss, (v) short-term investments measured at amortized cost, (vi) long-term investments measured at amortized cost, and (vii) treasury investments
+
+     included in long-term investments measured at fair value through profit or loss.
+28            XIAOMI CORPORATION
+
+
+
+
+MANAGEMENT DISCUSSION AND ANALYSIS
+
+
+
+
+Consolidated Statement of Cash Flows
+
+                                                                                                                         Unaudited
+                                                                                                                    Six months ended
+                                                                                                           June 30, 2026                 June 30, 2025
+                                                                                                                        (RMB in millions)
+
+
+  Net cash generated from operating activities(1)                                                                   2,050.2                      28,054.7
+  Net cash generated from/(used in) investing activities                                                          18,222.7                      (60,128.6)
+                                                                          (1)
+  Net cash (used in)/generated from financing activities                                                           (9,704.5)                     34,434.3
+  Net increase in cash and cash equivalents                                                                        10,568.4                       2,360.4
+  Cash and cash equivalents at the beginning of the period                                                         26,914.4                      33,661.4
+  Effects of exchange rate changes on cash and cash equivalents                                                       (230.4)                        (13.8)
+
+
+  Cash and cash equivalents at the end of the period                                                               37,252.4                      36,008.0
+
+
+Note:
+
+
+(1)     Excluding (1) the change of trade payables related to the finance factoring business; (2) the change of loan and interest receivables and
+        impairment provision for loan receivables mainly resulting from the fintech business; (3) the change of restricted cash resulting from the fintech
+        business; and (4) the change of deposits from customers resulting from the Airstar Bank, the net cash generated from operating activities was
+        RMB6.0 billion and RMB25.9 billion in the first half of 2026 and 2025, respectively. Excluding the change of borrowings for the finance factoring
+        business, the net cash used in financing activities was RMB12.1 billion in the first half of 2026 and the net cash generated from financing activities
+        was RMB34.8 billion in the first half of 2025. The information in this footnote is based on the management accounts of the Group, which have not
+        been audited or reviewed by the Group’s auditor. The accounting policies applied in the preparation of the management accounts are consistent
+
+        with those used for other figures in this interim report.
+
+
+
+
+Net Cash Generated from Operating Activities
+Net cash generated from our operating activities represents the cash generated from our operations minus the
+income tax paid. Cash generated from our operations primarily comprises our profit before income tax adjusted by
+non-cash items and changes in working capital.
+
+
+In the first half of 2026, our net cash generated from operating activities was RMB2.1 billion, representing cash
+generated from operations of RMB8.7 billion minus income tax paid of RMB6.6 billion. Cash generated from
+operations was primarily attributed to our profit before income tax of RMB17.3 billion, mainly adjusted by a fair
+value gain on financial instruments measured at fair value through profit or loss of RMB7.3 billion, an increase in
+inventories of RMB9.3 billion and an increase in prepayments and other receivables of RMB2.5 billion, partially offset
+by an increase in trade payables of RMB10.4 billion.
+                                                                                  2026 INTERIM REPORT                 29
+
+
+
+
+Net Cash Generated from Investing Activities
+In the first half of 2026, our net cash generated from investing activities was RMB18.2 billion, which was primarily
+attributed to the net decrease of term bank deposits of RMB13.3 billion and the net decrease of short-term
+investments measured at fair value through profit or loss of RMB10.9 billion, partially offset by the purchase of
+property, plant and equipment of RMB3.6 billion and the purchase of long-term investments measured at amortized
+cost of RMB2.8 billion.
+
+
+
+Net Cash Used in Financing Activities
+In the first half of 2026, our net cash used in financing activities was RMB9.7 billion, which was primarily attributed to
+the payments for shares repurchase.
+
+
+
+Borrowings
+As of June 30, 2026, we had total borrowings of RMB39.3 billion.
+
+
+
+Capital Expenditure
+
+                                                                                             Unaudited
+                                                                                         Six months ended
+                                                                                   June 30, 2026          June 30, 2025
+                                                                                            (RMB in millions)
+
+
+ Capital expenditures
+   Smartphone × AIoT                                                                      3,017.9                3,287.4
+   Smart EV, AI and other new initiatives                                                 3,876.7                4,310.1
+
+
+ Total                                                                                    6,894.6                7,597.5
+30          XIAOMI CORPORATION
+
+
+
+
+MANAGEMENT DISCUSSION AND ANALYSIS
+
+
+
+
+Off-Balance Sheet Commitments and Arrangements
+As of June 30, 2026, we had not entered into any significant off-balance sheet commitments or arrangements.
+
+
+
+Future Plans for Material Investments and Capital Assets
+As of June 30, 2026, we did not have plans for material investments and capital assets.
+
+
+
+Investment Held
+As of June 30, 2026, we had invested in about 410 companies with an aggregate book value of RMB92.0 billion. In the
+first half of 2026, we recorded a net gain on disposal of investments (after tax) of RMB1.0 billion.
+
+
+The Group did not make or hold any significant investments (including any investment in an investee company with a
+value of 5% or more of the Group’s total assets as of June 30, 2026) during the six months ended June 30, 2026.
+
+
+
+Material Acquisitions and Disposals of Subsidiaries, Associates and Joint Ventures
+In the first half of 2026, we did not conduct any material acquisitions or disposals of subsidiaries, associates or joint
+ventures.
+
+
+
+Employee and Remuneration Policy
+As of June 30, 2026, we had 52,876 full-time employees, 50,118 of whom were based in the Chinese Mainland,
+primarily at our headquarters in Beijing. As of June 30, 2026, our research and development personnel, totaling
+24,961 employees, were staffed across our various departments.
+
+
+Our success depends on our ability to attract, retain and motivate qualified personnel. As part of our human resources
+strategy, we offer employees competitive compensation packages. The remuneration policy and package of the
+Group’s employees are periodically reviewed. Apart from social security plans and in-house training programmes,
+discretionary bonuses and share-based awards may be awarded to employees according to the assessment of
+individual performance. As of June 30, 2026, 15,842 employees held share-based awards. The total remuneration
+expenses, including share-based compensation expenses, for the first half of 2026 were RMB16.0 billion.
+

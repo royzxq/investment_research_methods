@@ -1,0 +1,28 @@
+[
+  {
+    "id": "xiaomi-q22026-presentation",
+    "url": "https://ir.mi.com/static-files/bdeea0b9-246c-45be-8cb4-ab4faaddf80a",
+    "status": "failed",
+    "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "itat-202609-causelist",
+    "url": "https://itat.gov.in/public/files/upload/1790247721-jrA44ewy-CMS.pdf",
+    "status": "failed",
+    "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "xiaomi-q22026-presentation",
+    "url": "https://ir.mi.com/static-files/bdeea0b9-246c-45be-8cb4-ab4faaddf80a",
+    "attempt": 2,
+    "status": "failed",
+    "reason": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "itat-202609-causelist",
+    "url": "https://itat.gov.in/public/files/upload/1790247721-jrA44ewy-CMS.pdf",
+    "attempt": 2,
+    "status": "failed",
+    "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1006)>"
+  }
+]

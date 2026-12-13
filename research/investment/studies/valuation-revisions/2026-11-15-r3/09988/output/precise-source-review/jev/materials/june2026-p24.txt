@@ -1,0 +1,30 @@
+=== PDF page 24 ===
+
+ 
+23 
+ 
+ 
+ALIBABA GROUP HOLDING LIMITED 
+RECONCILIATIONS OF NON-GAAP MEASURES TO THE NEAREST COMPARABLE U.S. 
+GAAP MEASURES (CONTINUED) 
+The table below sets forth a reconciliation of our net income to non-GAAP net income for the periods 
+indicated: 
+ Three months ended June 30, 
+ 2025 2026 
+ RMB RMB US$ 
+ (in millions) 
+Net income 42,382 10,444 1,539 
+Adjustments to reconcile net income to non-GAAP net income:    
+Non-cash share-based compensation expense 3,194 2,962 437 
+Amortization of intangible assets 807 665 98 
+Gain on deemed disposals/disposals/revaluation of investments (13,128) (5,364) (791) 
+Impairment of goodwill and investments, and others 1,013 9,202 1,356 
+Tax effects(1) (758) 2,806 414 
+    
+Non-GAAP net income 33,510 20,715 3,053 
+  
+(1) Tax effects primarily comprise tax effects relating to non-cash share-based compensation expense, amortization and 
+impairment of intangible assets and certain gains and losses from investments, and others. 
+ 
+ 
+

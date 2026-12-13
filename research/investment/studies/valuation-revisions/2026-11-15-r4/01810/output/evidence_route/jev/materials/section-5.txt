@@ -1,0 +1,50 @@
+102         XIAOMI CORPORATION
+
+
+
+
+NOTES TO THE INTERIM FINANCIAL INFORMATION
+(Expressed in RMB unless otherwise indicated)
+
+
+
+
+25 Deferred income tax
+
+      The amount of offsetting deferred income tax assets and liabilities is RMB1,037,644,000 as of June 30, 2026
+      (December 31, 2025: RMB1,213,677,000).
+
+
+      The gross movement on the deferred income tax assets is as follows:
+
+
+                                                                                  Six months ended June 30,
+                                                                                         2026              2025
+                                                                                     RMB’000           RMB’000
+                                                                                  (Unaudited)       (Unaudited)
+
+
+        At the beginning of the period                                               4,849,685        4,006,868
+        Credited/(debited) to the interim condensed consolidated
+           income statements                                                          228,220            (63,628)
+        Currency translation differences                                               (23,476)          29,713
+
+
+        At the end of the period                                                    5,054,429         3,972,953
+
+
+      The gross movement on the deferred income tax liabilities is as follows:
+
+
+                                                                                  Six months ended June 30,
+                                                                                         2026              2025
+                                                                                     RMB’000           RMB’000
+                                                                                  (Unaudited)       (Unaudited)
+
+
+        At the beginning of the period                                              (3,614,435)       (2,507,082)
+        Debited to the interim condensed consolidated income statements              (245,249)         (689,025)
+
+
+        At the end of the period                                                    (3,859,684)       (3,196,107)
+

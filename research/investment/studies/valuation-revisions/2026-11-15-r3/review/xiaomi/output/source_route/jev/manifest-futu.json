@@ -1,0 +1,17 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "announcements",
+  "query": "Independent corporate filing of Airstar control; not a valuation decision",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "F1",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/xiaomi/output/source_route/jev/materials/F1-futu-related-party-tool-snapshot.txt",
+      "sha256": "48ab7012d984d9c125dd486aab87f3ac4078ceb54cb5dfeaf7af78eb87ba710e",
+      "start": 0,
+      "end": 5083,
+      "public_url": "https://www.sec.gov/Archives/edgar/data/1754581/000110465926043451/R62.htm",
+      "title": "Futu 2025 Form20F Note27 related parties; full extracted web tool text"
+    }
+  ]
+}

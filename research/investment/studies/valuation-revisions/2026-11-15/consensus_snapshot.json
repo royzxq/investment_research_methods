@@ -1,0 +1,814 @@
+{
+  "source": "/Users/xinquanzhou/Workspace/ai_investment/investment_prediction.csv",
+  "source_sha256": "839ca6a76e7d570d096f6a60cec158e112dbfb269fee2e85f616fb9b52ccbf00",
+  "latest": {
+    "601567": {
+      "stock_name": "三星电气",
+      "code": "601567",
+      "initial_purchase_price": "12.86",
+      "selling_price": "18.12",
+      "update_time": "2026-07-01",
+      "available_at": ""
+    },
+    "601600": {
+      "stock_name": "中国铝业",
+      "code": "601600",
+      "initial_purchase_price": "8.11",
+      "selling_price": "10.92",
+      "update_time": "2026-07-05",
+      "available_at": ""
+    },
+    "01810": {
+      "stock_name": "小米集团-W",
+      "code": "01810",
+      "initial_purchase_price": "11.85",
+      "selling_price": "27.22",
+      "update_time": "2026-11-08",
+      "available_at": "2026-11-08T07:30:25.080474+08:00"
+    },
+    "601899": {
+      "stock_name": "紫金矿业",
+      "code": "601899",
+      "initial_purchase_price": "21.08",
+      "selling_price": "46.45",
+      "update_time": "2026-10-26",
+      "available_at": "2026-10-26T07:39:20.293093+08:00"
+    },
+    "00700": {
+      "stock_name": "腾讯控股",
+      "code": "00700",
+      "initial_purchase_price": "400.59",
+      "selling_price": "645.2",
+      "update_time": "2026-11-14",
+      "available_at": "2026-11-14T07:30:15.349352+08:00"
+    },
+    "600988": {
+      "stock_name": "赤峰黄金",
+      "code": "600988",
+      "initial_purchase_price": "13.02",
+      "selling_price": "32.39",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:23:06.093592+08:00"
+    },
+    "09988": {
+      "stock_name": "阿里巴巴-W",
+      "code": "09988",
+      "initial_purchase_price": "37.92",
+      "selling_price": "85.73",
+      "update_time": "2026-11-09",
+      "available_at": "2026-11-09T12:26:23.320416+08:00"
+    },
+    "603129": {
+      "stock_name": "春风动力",
+      "code": "603129",
+      "initial_purchase_price": "231.47",
+      "selling_price": "319.04",
+      "update_time": "2026-08-01",
+      "available_at": ""
+    },
+    "600660": {
+      "stock_name": "福耀玻璃",
+      "code": "600660",
+      "initial_purchase_price": "45.94",
+      "selling_price": "77.1",
+      "update_time": "2026-10-21",
+      "available_at": "2026-10-21T07:35:23.174304+08:00"
+    },
+    "605499": {
+      "stock_name": "东鹏饮料",
+      "code": "605499",
+      "initial_purchase_price": "91.31",
+      "selling_price": "153.18",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:44.092047+08:00"
+    },
+    "688208": {
+      "stock_name": "道通科技",
+      "code": "688208",
+      "initial_purchase_price": "14.95",
+      "selling_price": "31.04",
+      "update_time": "2026-11-07",
+      "available_at": "2026-11-07T07:30:47.736604+08:00"
+    },
+    "600066": {
+      "stock_name": "宇通客车",
+      "code": "600066",
+      "initial_purchase_price": "16.45",
+      "selling_price": "35.66",
+      "update_time": "2026-11-13",
+      "available_at": "2026-11-13T07:31:02.869642+08:00"
+    },
+    "603993": {
+      "stock_name": "洛阳钼业",
+      "code": "603993",
+      "initial_purchase_price": "8.79",
+      "selling_price": "17.02",
+      "update_time": "2026-11-03",
+      "available_at": "2026-11-03T07:32:06.907444+08:00"
+    },
+    "601058": {
+      "stock_name": "赛轮轮胎",
+      "code": "601058",
+      "initial_purchase_price": "8.9",
+      "selling_price": "18.55",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:33.479742+08:00"
+    },
+    "603337": {
+      "stock_name": "杰克科技",
+      "code": "603337",
+      "initial_purchase_price": "20.23",
+      "selling_price": "41.08",
+      "update_time": "2026-11-05",
+      "available_at": "2026-11-05T22:20:56.830803+08:00"
+    },
+    "601717": {
+      "stock_name": "中创智领",
+      "code": "601717",
+      "initial_purchase_price": "11.52",
+      "selling_price": "18.33",
+      "update_time": "2026-10-31",
+      "available_at": "2026-10-31T07:47:45.766262+08:00"
+    },
+    "600900": {
+      "stock_name": "长江电力",
+      "code": "600900",
+      "initial_purchase_price": "21.32",
+      "selling_price": "31.39",
+      "update_time": "2026-11-04",
+      "available_at": "2026-11-04T22:43:24.775275+08:00"
+    },
+    "603369": {
+      "stock_name": "今世缘",
+      "code": "603369",
+      "initial_purchase_price": "40.26",
+      "selling_price": "53.64",
+      "update_time": "2025-08-07",
+      "available_at": ""
+    },
+    "600809": {
+      "stock_name": "山西汾酒",
+      "code": "600809",
+      "initial_purchase_price": "247.63",
+      "selling_price": "313.07",
+      "update_time": "2025-10-09",
+      "available_at": ""
+    },
+    "600519": {
+      "stock_name": "贵州茅台",
+      "code": "600519",
+      "initial_purchase_price": "1368.81",
+      "selling_price": "1655.93",
+      "update_time": "2025-09-08",
+      "available_at": ""
+    },
+    "600726": {
+      "stock_name": "华电能源",
+      "code": "600726",
+      "initial_purchase_price": "2.46",
+      "selling_price": "3.45",
+      "update_time": "2025-08-08",
+      "available_at": ""
+    },
+    "02607": {
+      "stock_name": "上海医药",
+      "code": "02607",
+      "initial_purchase_price": "11.43",
+      "selling_price": "13.64",
+      "update_time": "2025-08-03",
+      "available_at": ""
+    },
+    "06618": {
+      "stock_name": "京东健康",
+      "code": "06618",
+      "initial_purchase_price": "29.74",
+      "selling_price": "53.83",
+      "update_time": "2026-10-29",
+      "available_at": "2026-10-29T07:50:10.237092+08:00"
+    },
+    "01258": {
+      "stock_name": "中国有色矿业",
+      "code": "01258",
+      "initial_purchase_price": "10.12",
+      "selling_price": "16",
+      "update_time": "2026-08-14",
+      "available_at": ""
+    },
+    "605090": {
+      "stock_name": "九丰能源",
+      "code": "605090",
+      "initial_purchase_price": "31.09",
+      "selling_price": "37.35",
+      "update_time": "2026-08-13",
+      "available_at": ""
+    },
+    "300750": {
+      "stock_name": "宁德时代-A",
+      "code": "300750",
+      "initial_purchase_price": "187.5",
+      "selling_price": "411.01",
+      "update_time": "2026-10-21",
+      "available_at": "2026-10-21T07:35:45.031776+08:00"
+    },
+    "02367": {
+      "stock_name": "巨子生物",
+      "code": "02367",
+      "initial_purchase_price": "20.18",
+      "selling_price": "31.5",
+      "update_time": "2026-08-27",
+      "available_at": ""
+    },
+    "600036": {
+      "stock_name": "招商银行",
+      "code": "600036",
+      "initial_purchase_price": "36.32",
+      "selling_price": "57.21",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:23:00.427144+08:00"
+    },
+    "002594": {
+      "stock_name": "比亚迪-A",
+      "code": "002594",
+      "initial_purchase_price": "51.53",
+      "selling_price": "106.64",
+      "update_time": "2026-10-31",
+      "available_at": "2026-10-31T07:48:02.462580+08:00"
+    },
+    "01308": {
+      "stock_name": "海丰国际",
+      "code": "01308",
+      "initial_purchase_price": "27.25",
+      "selling_price": "39",
+      "update_time": "2026-07-05",
+      "available_at": ""
+    },
+    "02099": {
+      "stock_name": "中国黄金国际",
+      "code": "02099",
+      "initial_purchase_price": "109.02",
+      "selling_price": "159.02",
+      "update_time": "2025-09-09",
+      "available_at": ""
+    },
+    "600029": {
+      "stock_name": "南方航空",
+      "code": "600029",
+      "initial_purchase_price": "4.68",
+      "selling_price": "7.22",
+      "update_time": "2026-07-15",
+      "available_at": ""
+    },
+    "00288": {
+      "stock_name": "万洲国际",
+      "code": "00288",
+      "initial_purchase_price": "7.7",
+      "selling_price": "10.48",
+      "update_time": "2026-06-29",
+      "available_at": ""
+    },
+    "02020": {
+      "stock_name": "安踏体育",
+      "code": "02020",
+      "initial_purchase_price": "78.27",
+      "selling_price": "108.7",
+      "update_time": "2026-11-15",
+      "available_at": "2026-11-15T07:30:04.807149+08:00"
+    },
+    "01880": {
+      "stock_name": "中国中免",
+      "code": "01880",
+      "initial_purchase_price": "66.54",
+      "selling_price": "79.87",
+      "update_time": "2025-12-24",
+      "available_at": ""
+    },
+    "600406": {
+      "stock_name": "国电南瑞",
+      "code": "600406",
+      "initial_purchase_price": "15.09",
+      "selling_price": "24.51",
+      "update_time": "2026-11-14",
+      "available_at": "2026-11-14T07:31:13.342024+08:00"
+    },
+    "600875": {
+      "stock_name": "东方电气",
+      "code": "600875",
+      "initial_purchase_price": "17.1",
+      "selling_price": "30.89",
+      "update_time": "2026-11-05",
+      "available_at": "2026-11-05T22:20:47.470768+08:00"
+    },
+    "09896": {
+      "stock_name": "名创优品",
+      "code": "09896",
+      "initial_purchase_price": "22",
+      "selling_price": "36.25",
+      "update_time": "2026-07-05",
+      "available_at": ""
+    },
+    "300502": {
+      "stock_name": "新易盛",
+      "code": "300502",
+      "initial_purchase_price": "296.23",
+      "selling_price": "455.23",
+      "update_time": "2026-02-28",
+      "available_at": ""
+    },
+    "601288": {
+      "stock_name": "农业银行",
+      "code": "601288",
+      "initial_purchase_price": "6.56",
+      "selling_price": "8.06",
+      "update_time": "2025-09-10",
+      "available_at": ""
+    },
+    "600938": {
+      "stock_name": "中国海油",
+      "code": "600938",
+      "initial_purchase_price": "21.09",
+      "selling_price": "36.09",
+      "update_time": "2026-11-08",
+      "available_at": "2026-11-08T07:31:37.149806+08:00"
+    },
+    "000333": {
+      "stock_name": "美的集团",
+      "code": "000333",
+      "initial_purchase_price": "49.7",
+      "selling_price": "90.98",
+      "update_time": "2026-11-07",
+      "available_at": "2026-11-07T07:31:35.219002+08:00"
+    },
+    "300598": {
+      "stock_name": "诚迈科技",
+      "code": "300598",
+      "initial_purchase_price": "49.66",
+      "selling_price": "67.31",
+      "update_time": "2025-08-19",
+      "available_at": ""
+    },
+    "03750": {
+      "stock_name": "宁德时代-H",
+      "code": "03750",
+      "initial_purchase_price": "378.84",
+      "selling_price": "435.66",
+      "update_time": "2026-01-20",
+      "available_at": ""
+    },
+    "01211": {
+      "stock_name": "比亚迪-H",
+      "code": "01211",
+      "initial_purchase_price": "44.18",
+      "selling_price": "89.23",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:54.940496+08:00"
+    },
+    "002601": {
+      "stock_name": "龙柏集团",
+      "code": "002601",
+      "initial_purchase_price": "15",
+      "selling_price": "20",
+      "update_time": "2025-12-22",
+      "available_at": ""
+    },
+    "300316": {
+      "stock_name": "晶盛机电",
+      "code": "300316",
+      "initial_purchase_price": "32.5",
+      "selling_price": "35.37",
+      "update_time": "2026-08-13",
+      "available_at": ""
+    },
+    "600861": {
+      "stock_name": "北京人力",
+      "code": "600861",
+      "initial_purchase_price": "18",
+      "selling_price": "22.6",
+      "update_time": "2025-09-26",
+      "available_at": ""
+    },
+    "601939": {
+      "stock_name": "建设银行",
+      "code": "601939",
+      "initial_purchase_price": "8.85",
+      "selling_price": "11.25",
+      "update_time": "2026-07-04",
+      "available_at": ""
+    },
+    "600941": {
+      "stock_name": "中国移动-A",
+      "code": "600941",
+      "initial_purchase_price": "82.32",
+      "selling_price": "99.55",
+      "update_time": "2026-07-24",
+      "available_at": ""
+    },
+    "600276": {
+      "stock_name": "恒瑞医药-A",
+      "code": "600276",
+      "initial_purchase_price": "21.74",
+      "selling_price": "46.07",
+      "update_time": "2026-11-05",
+      "available_at": "2026-11-05T22:20:42.696857+08:00"
+    },
+    "03690": {
+      "stock_name": "美团",
+      "code": "03690",
+      "initial_purchase_price": "65.72",
+      "selling_price": "95.38",
+      "update_time": "2026-07-06",
+      "available_at": ""
+    },
+    "002371": {
+      "stock_name": "北方华创",
+      "code": "002371",
+      "initial_purchase_price": "236.79",
+      "selling_price": "498.35",
+      "update_time": "2026-11-07",
+      "available_at": "2026-11-07T07:32:30.279294+08:00"
+    },
+    "002085": {
+      "stock_name": "万丰奥威",
+      "code": "002085",
+      "initial_purchase_price": "14.2",
+      "selling_price": "18.63",
+      "update_time": "2025-10-09",
+      "available_at": ""
+    },
+    "688018": {
+      "stock_name": "乐鑫科技",
+      "code": "688018",
+      "initial_purchase_price": "79.11",
+      "selling_price": "162.77",
+      "update_time": "2026-11-13",
+      "available_at": "2026-11-13T07:31:40.742033+08:00"
+    },
+    "688200": {
+      "stock_name": "华峰测控",
+      "code": "688200",
+      "initial_purchase_price": "216.8",
+      "selling_price": "302.5",
+      "update_time": "2026-08-17",
+      "available_at": ""
+    },
+    "300498": {
+      "stock_name": "温氏股份",
+      "code": "300498",
+      "initial_purchase_price": "11.45",
+      "selling_price": "17.77",
+      "update_time": "2026-06-30",
+      "available_at": ""
+    },
+    "300760": {
+      "stock_name": "迈瑞医疗",
+      "code": "300760",
+      "initial_purchase_price": "115.84",
+      "selling_price": "204.77",
+      "update_time": "2026-11-13",
+      "available_at": "2026-11-13T07:32:54.366104+08:00"
+    },
+    "300748": {
+      "stock_name": "金力永磁",
+      "code": "300748",
+      "initial_purchase_price": "12.87",
+      "selling_price": "28.19",
+      "update_time": "2026-10-28",
+      "available_at": "2026-10-28T07:48:08.619582+08:00"
+    },
+    "688608": {
+      "stock_name": "恒玄科技",
+      "code": "688608",
+      "initial_purchase_price": "72.71",
+      "selling_price": "101.06",
+      "update_time": "2026-08-15",
+      "available_at": ""
+    },
+    "01276": {
+      "stock_name": "恒瑞医药-H",
+      "code": "01276",
+      "initial_purchase_price": "45.88",
+      "selling_price": "67.98",
+      "update_time": "2026-07-25",
+      "available_at": ""
+    },
+    "00001": {
+      "stock_name": "长和",
+      "code": "00001",
+      "initial_purchase_price": "49.98",
+      "selling_price": "65",
+      "update_time": "2025-12-19",
+      "available_at": ""
+    },
+    "600030": {
+      "stock_name": "中信证券",
+      "code": "600030",
+      "initial_purchase_price": "26.35",
+      "selling_price": "35.26",
+      "update_time": "2025-12-01",
+      "available_at": ""
+    },
+    "06886": {
+      "stock_name": "华泰证券-H",
+      "code": "06886",
+      "initial_purchase_price": "13.81",
+      "selling_price": "21.1",
+      "update_time": "2026-11-08",
+      "available_at": "2026-11-08T07:30:48.570144+08:00"
+    },
+    "601318": {
+      "stock_name": "中国平安",
+      "code": "601318",
+      "initial_purchase_price": "46.61",
+      "selling_price": "68.91",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:38.747377+08:00"
+    },
+    "02318": {
+      "stock_name": "中国平安",
+      "code": "02318",
+      "initial_purchase_price": "50.93",
+      "selling_price": "82.61",
+      "update_time": "2026-11-09",
+      "available_at": "2026-11-09T12:26:12.553256+08:00"
+    },
+    "002475": {
+      "stock_name": "立讯精密",
+      "code": "002475",
+      "initial_purchase_price": "33.6",
+      "selling_price": "59.59",
+      "update_time": "2026-11-08",
+      "available_at": "2026-11-08T07:32:02.204310+08:00"
+    },
+    "00941": {
+      "stock_name": "中国移动-H",
+      "code": "00941",
+      "initial_purchase_price": "54.19",
+      "selling_price": "88.44",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:49.514478+08:00"
+    },
+    "600019": {
+      "stock_name": "宝钢股份",
+      "code": "600019",
+      "initial_purchase_price": "5.02",
+      "selling_price": "6.9",
+      "update_time": "2026-07-06",
+      "available_at": ""
+    },
+    "601877": {
+      "stock_name": "正泰电器",
+      "code": "601877",
+      "initial_purchase_price": "18.56",
+      "selling_price": "30.79",
+      "update_time": "2026-11-14",
+      "available_at": "2026-11-14T07:31:43.287524+08:00"
+    },
+    "09961": {
+      "stock_name": "携程集团",
+      "code": "09961",
+      "initial_purchase_price": "262.07",
+      "selling_price": "516",
+      "update_time": "2026-11-08",
+      "available_at": "2026-11-08T07:31:11.576072+08:00"
+    },
+    "600031": {
+      "stock_name": "三一重工",
+      "code": "600031",
+      "initial_purchase_price": "15.44",
+      "selling_price": "27.6",
+      "update_time": "2026-10-30",
+      "available_at": "2026-10-30T07:50:16.288363+08:00"
+    },
+    "601021": {
+      "stock_name": "春秋航空",
+      "code": "601021",
+      "initial_purchase_price": "30.39",
+      "selling_price": "60.52",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:23:11.683234+08:00"
+    },
+    "002241": {
+      "stock_name": "歌尔股份",
+      "code": "002241",
+      "initial_purchase_price": "18.66",
+      "selling_price": "26.2",
+      "update_time": "2026-08-26",
+      "available_at": ""
+    },
+    "601985": {
+      "stock_name": "中国核电",
+      "code": "601985",
+      "initial_purchase_price": "4.57",
+      "selling_price": "9.4",
+      "update_time": "2026-10-30",
+      "available_at": "2026-10-30T07:50:59.010522+08:00"
+    },
+    "000415": {
+      "stock_name": "渤海租赁",
+      "code": "000415",
+      "initial_purchase_price": "3.6",
+      "selling_price": "5.03",
+      "update_time": "2026-06-30",
+      "available_at": ""
+    },
+    "000623": {
+      "stock_name": "吉林敖东",
+      "code": "000623",
+      "initial_purchase_price": "16.2",
+      "selling_price": "21.27",
+      "update_time": "2026-07-19",
+      "available_at": ""
+    },
+    "688099": {
+      "stock_name": "晶晨股份",
+      "code": "688099",
+      "initial_purchase_price": "71.04",
+      "selling_price": "168.04",
+      "update_time": "2026-11-01",
+      "available_at": "2026-11-01T22:23:43.361851+08:00"
+    },
+    "601919": {
+      "stock_name": "中远海控",
+      "code": "601919",
+      "initial_purchase_price": "11.7",
+      "selling_price": "23.53",
+      "update_time": "2026-11-03",
+      "available_at": "2026-11-03T07:31:39.539284+08:00"
+    },
+    "600887": {
+      "stock_name": "伊利股份",
+      "code": "600887",
+      "initial_purchase_price": "25.64",
+      "selling_price": "39.33",
+      "update_time": "2026-11-05",
+      "available_at": "2026-11-05T22:20:52.093510+08:00"
+    },
+    "601111": {
+      "stock_name": "中国国航",
+      "code": "601111",
+      "initial_purchase_price": "5.05",
+      "selling_price": "5.62",
+      "update_time": "2026-08-13",
+      "available_at": ""
+    },
+    "02158": {
+      "stock_name": "医渡科技",
+      "code": "02158",
+      "initial_purchase_price": "1.6",
+      "selling_price": "4.72",
+      "update_time": "2026-10-29",
+      "available_at": "2026-10-29T07:49:48.764332+08:00"
+    },
+    "688111": {
+      "stock_name": "金山办公",
+      "code": "688111",
+      "initial_purchase_price": "115.26",
+      "selling_price": "212.51",
+      "update_time": "2026-11-02",
+      "available_at": "2026-11-02T08:01:57.324838+08:00"
+    },
+    "600011": {
+      "stock_name": "华能国际",
+      "code": "600011",
+      "initial_purchase_price": "3.23",
+      "selling_price": "6.79",
+      "update_time": "2026-10-28",
+      "available_at": "2026-10-28T07:47:26.234075+08:00"
+    },
+    "09992": {
+      "stock_name": "泡泡玛特",
+      "code": "09992",
+      "initial_purchase_price": "125.12",
+      "selling_price": "210.09",
+      "update_time": "2026-08-15",
+      "available_at": ""
+    },
+    "601088": {
+      "stock_name": "中国神华",
+      "code": "601088",
+      "initial_purchase_price": "21.73",
+      "selling_price": "40.14",
+      "update_time": "2026-10-30",
+      "available_at": "2026-10-30T07:50:37.212304+08:00"
+    },
+    "601816": {
+      "stock_name": "京沪高铁",
+      "code": "601816",
+      "initial_purchase_price": "4.48",
+      "selling_price": "5.8",
+      "update_time": "2026-06-23",
+      "available_at": ""
+    },
+    "000988": {
+      "stock_name": "华工科技",
+      "code": "000988",
+      "initial_purchase_price": "32.81",
+      "selling_price": "72.16",
+      "update_time": "2026-11-07",
+      "available_at": "2026-11-07T07:32:01.772677+08:00"
+    },
+    "688356": {
+      "stock_name": "键凯科技",
+      "code": "688356",
+      "initial_purchase_price": "39.62",
+      "selling_price": "91.88",
+      "update_time": "2026-11-07",
+      "available_at": "2026-11-07T07:31:14.326439+08:00"
+    },
+    "01952": {
+      "stock_name": "云顶新耀-B",
+      "code": "01952",
+      "initial_purchase_price": "16.15",
+      "selling_price": "41.25",
+      "update_time": "2026-11-04",
+      "available_at": "2026-11-04T22:28:33.113149+08:00"
+    },
+    "01093": {
+      "stock_name": "石药集团",
+      "code": "01093",
+      "initial_purchase_price": "5",
+      "selling_price": "9.8",
+      "update_time": "2026-11-04",
+      "available_at": "2026-11-04T22:28:28.920536+08:00"
+    },
+    "02513": {
+      "stock_name": "智谱",
+      "code": "02513",
+      "initial_purchase_price": "",
+      "selling_price": "",
+      "update_time": "2026-11-01",
+      "available_at": "2026-11-01T22:23:32.005796+08:00"
+    },
+    "600048": {
+      "stock_name": "保利发展",
+      "code": "600048",
+      "initial_purchase_price": "2.03",
+      "selling_price": "5.69",
+      "update_time": "2026-11-02",
+      "available_at": "2026-11-02T08:00:56.115872+08:00"
+    },
+    "01109": {
+      "stock_name": "华润置地",
+      "code": "01109",
+      "initial_purchase_price": "20.87",
+      "selling_price": "33.07",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:22.811889+08:00"
+    },
+    "600050": {
+      "stock_name": "中国联通",
+      "code": "600050",
+      "initial_purchase_price": "2.43",
+      "selling_price": "3.93",
+      "update_time": "2026-11-03",
+      "available_at": "2026-11-03T07:30:43.188168+08:00"
+    },
+    "00788": {
+      "stock_name": "中国铁塔",
+      "code": "00788",
+      "initial_purchase_price": "6.8",
+      "selling_price": "11.51",
+      "update_time": "2026-11-09",
+      "available_at": "2026-11-09T12:26:06.712000+08:00"
+    },
+    "600089": {
+      "stock_name": "特变电工",
+      "code": "600089",
+      "initial_purchase_price": "10.79",
+      "selling_price": "20.63",
+      "update_time": "2026-11-12",
+      "available_at": "2026-11-13T00:22:28.106331+08:00"
+    },
+    "601988": {
+      "stock_name": "中国银行",
+      "code": "601988",
+      "initial_purchase_price": "4.78",
+      "selling_price": "7.99",
+      "update_time": "2026-11-09",
+      "available_at": "2026-11-09T12:26:28.872154+08:00"
+    },
+    "000651": {
+      "stock_name": "格力电器",
+      "code": "000651",
+      "initial_purchase_price": "24.21",
+      "selling_price": "41.16",
+      "update_time": "2026-11-13",
+      "available_at": "2026-11-13T07:32:17.102693+08:00"
+    },
+    "002439": {
+      "stock_name": "启明星辰",
+      "code": "002439",
+      "initial_purchase_price": "4.64",
+      "selling_price": "11.59",
+      "update_time": "2026-11-14",
+      "available_at": "2026-11-14T07:32:13.341151+08:00"
+    },
+    "300454": {
+      "stock_name": "深信服",
+      "code": "300454",
+      "initial_purchase_price": "51.09",
+      "selling_price": "118.27",
+      "update_time": "2026-11-14",
+      "available_at": "2026-11-14T07:32:43.237917+08:00"
+    }
+  }
+}

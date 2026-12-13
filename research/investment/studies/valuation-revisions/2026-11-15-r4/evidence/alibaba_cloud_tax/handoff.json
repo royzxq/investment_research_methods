@@ -1,0 +1,389 @@
+{
+  "schema": "valuation-incremental-evidence-handoff/v1",
+  "security": "09988.HK",
+  "valuation_date": "2026-11-09",
+  "research_date": "2026-11-15",
+  "generator": "codex",
+  "mode": "backend",
+  "research_mode": "incremental",
+  "production_eligible": false,
+  "scope": "R3 F2/F3: cloud and AI asset purchases/leases, economic lives and depreciation; entity cash taxes. No commerce/Labs growth rerun, no quotation.",
+  "notes_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/notes.md",
+  "source_index": [
+    {
+      "id": "CT-S1",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/09988/sources/annual2026.pdf",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "Alibaba FY2026 Annual Report",
+      "published_at": "2026-06-18",
+      "read_pages": [
+        95,
+        206,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        238,
+        251,
+        263
+      ],
+      "sha256": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+      "bytes": 3572394,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_original"
+    },
+    {
+      "id": "CT-S2",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/09988/sources/june2026.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "Alibaba June Quarter 2026 Results",
+      "published_at": "2026-08-20",
+      "read_pages": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        15,
+        23,
+        26
+      ],
+      "sha256": "20f681e2561f5af21de9a513e3233160e1492fcbcdfdf69c0b2676aa7c44924a",
+      "bytes": 564451,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_original"
+    },
+    {
+      "id": "CT-S3",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/sources/june2026-call.pdf",
+      "url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "June Quarter 2026 Results Conference Call",
+      "published_at": null,
+      "publication_basis": "Public earnings call 2026-08-20; PDF creation metadata 2026-08-27 is not proof of web publication date. Exact transcript upload date unverified. Historical facts attributed to the public call.",
+      "read_pages": [
+        7,
+        10,
+        11,
+        12,
+        16,
+        17
+      ],
+      "sha256": "3e003216cdf8b780861f2c861cff5b090b500787b22de01ebd56bbc63a7b36b5",
+      "bytes": 219646,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_original",
+      "public_event_date": "2026-08-20",
+      "artifact_created_at": "2026-08-27"
+    },
+    {
+      "id": "CT-S4",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/primary_final.json",
+      "url": "https://12366.chinatax.gov.cn/bzds/058/058-5-1.html",
+      "title": "中华人民共和国企业所得税法",
+      "published_at": "2020-03-23",
+      "read_location": "articles 1,4,5,11,17,18,21,28; articles 41,50,52 separately in capex_plan_read.json",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "af8a0b73425c024c7b836cefcf99264ec4124fec8147edbc5ae9e589b5606c13",
+      "bytes": 29220,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body",
+      "secondary_artifact": {
+        "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/capex_plan_read.json",
+        "sha256": "55a96c64a8d71b38f27c70678ed23e306f72d5bcbf4731c61b8611b8a8ba5a78",
+        "read_location": "EIT law articles 41,50,52"
+      }
+    },
+    {
+      "id": "CT-S5",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/primary_final.json",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202426/content.html",
+      "title": "财税〔2018〕76号",
+      "published_at": "2018-07-11",
+      "read_location": "body clauses 1–3; document date",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "af8a0b73425c024c7b836cefcf99264ec4124fec8147edbc5ae9e589b5606c13",
+      "bytes": 29220,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    },
+    {
+      "id": "CT-S6",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/tax_full.json",
+      "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810765/c102408/202301/c5196137/content.html",
+      "title": "研发费用加计扣除：2023年第7号",
+      "published_at": "2023-03-26",
+      "read_location": "body clauses 1–3; signature date",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "96265cb7535418d9c73211f5c08c6c3fb95e6e01fd7750679c454150c9fcfb52",
+      "bytes": 26383,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    },
+    {
+      "id": "CT-S7",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/tax_full.json",
+      "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/qysds/202309/t468599.html",
+      "title": "设备器具扣除：2023年第37号",
+      "published_at": "2023-09-07",
+      "read_location": "body clauses 1–2; promulgated 2023-08-18",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "96265cb7535418d9c73211f5c08c6c3fb95e6e01fd7750679c454150c9fcfb52",
+      "bytes": 26383,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    },
+    {
+      "id": "CT-S8",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/primary_final.json",
+      "url": "https://www.alibabacloud.com/blog/603595",
+      "title": "2026 Apsara: Eddie Wu full-stack AI roadmap",
+      "published_at": "2026-09-23",
+      "read_location": "lines 85–102; management speech 2026-09-22",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "af8a0b73425c024c7b836cefcf99264ec4124fec8147edbc5ae9e589b5606c13",
+      "bytes": 29220,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    },
+    {
+      "id": "CT-S9",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/capex_plan_read.json",
+      "url": "https://home.alibabagroup.com/en-US/document-1830678592242057216",
+      "title": "Alibaba to Invest RMB380 billion in AI and Cloud Infrastructure",
+      "published_at": "2025-02-24",
+      "read_location": "lines 9–12",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "55a96c64a8d71b38f27c70678ed23e306f72d5bcbf4731c61b8611b8a8ba5a78",
+      "bytes": 32342,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    },
+    {
+      "id": "CT-S10",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/capex_plan_read.json",
+      "url": "https://home.alibabagroup.com/en-US/document-1911884625546838016",
+      "title": "Apsara Conference 2025: Full Stack AI + Cloud",
+      "published_at": "2025-09-29",
+      "read_location": "lines 9–13",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "pre_cutoff",
+      "sha256": "55a96c64a8d71b38f27c70678ed23e306f72d5bcbf4731c61b8611b8a8ba5a78",
+      "bytes": 32342,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    },
+    {
+      "id": "CT-X1",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/sources/tax_full.json",
+      "url": "https://stbrain.kjt.zj.gov.cn/CarrierList.aspx?Code=HT",
+      "title": "浙江省高新技术企业名录",
+      "published_at": null,
+      "read_location": "row 1 阿里云计算有限公司; date/certification validity absent; excluded from historical tax-rate proof",
+      "format": "web_tool_snapshot_not_original_html",
+      "historical_admissibility": "excluded_date_unknown",
+      "sha256": "96265cb7535418d9c73211f5c08c6c3fb95e6e01fd7750679c454150c9fcfb52",
+      "bytes": 26383,
+      "retrieved_at": "2026-11-15",
+      "verification": "read_official_web_body"
+    }
+  ],
+  "baseline": {
+    "r2_inputs": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/09988/inputs.json",
+    "r2_inputs_sha256": "82d3114de5d1e3f9be4c987f9412e6c378e2d33973d56e25cede902089b81451",
+    "r3_review": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/studies/valuation-revisions/2026-11-15-r3/review/alibaba/review.md",
+    "treatment": "read_only"
+  },
+  "inputs": [
+    {
+      "id": "CT-I1",
+      "name": "Forward twelve-month cloud+Labs infrastructure cash capex",
+      "status": "research_assumption_range",
+      "value": 200,
+      "range": [
+        180,
+        230
+      ],
+      "unit": "CNY billion",
+      "evidence": [
+        "CT-E3",
+        "CT-E4"
+      ],
+      "basis": "Group TTM155.065, non-annualizable quarter67.678, proactive capex and at-least380 plan; forward interpolation, not company guidance",
+      "condition": "Assumes most incremental group infrastructure capex assigned here. Remove commerce/other overlaps; match cash payments to new-asset delivery before depreciation. R2 220 lies within upper portion."
+    },
+    {
+      "id": "CT-I2",
+      "name": "New-equipment useful life",
+      "status": "evidence_supported_research_component",
+      "value": 5,
+      "range": [
+        3,
+        5
+      ],
+      "unit": "years",
+      "evidence": [
+        "CT-E1",
+        "CT-E2"
+      ],
+      "basis": "5-year CFO discussion and accounting3–5 years; 4 downside/3 stress, not probability bounds. Old V100/A100 usage refutes forced immediate obsolescence, not proof all new chips last8 years."
+    },
+    {
+      "id": "CT-I3",
+      "name": "New-capital equipment share",
+      "status": "research_assumption_range",
+      "value": 0.7,
+      "range": [
+        0.65,
+        0.8
+      ],
+      "evidence": [
+        "CT-E1"
+      ],
+      "basis": "Group ex-CIP stock63.2% and gross increase80.1% are anchors, not segment procurement mix. Long-lived share remainder; 20-year reference,10–30 sensitivity, policy permits10–50."
+    },
+    {
+      "id": "CT-I4",
+      "name": "Depreciation and EBIT linkage",
+      "status": "implementable_method",
+      "value": null,
+      "evidence": [
+        "CT-E1",
+        "CT-E2",
+        "CT-E5"
+      ],
+      "implementation": "Track vintages and commissioning. EBIT = pre-depreciation economic operating surplus minus economic depreciation. Cash FCFF = EBIT - explicit cash tax + depreciation - cash capex - deltaNWC. Preserve R&D, inference, rents and SBC economic charges once. Derive terminal ROIC from NOPAT/capital; do not set all margin/ROIC/PPE/DA independently."
+    },
+    {
+      "id": "CT-I5",
+      "name": "Statutory operating tax rate conditions",
+      "status": "facts_and_conditional_range",
+      "range": [
+        0.15,
+        0.25
+      ],
+      "evidence": [
+        "CT-E6",
+        "CT-E7",
+        "CT-E9"
+      ],
+      "basis": "15% documented for five major-profit PRC entities in2023–25 tax years; most other PRC entities25%. Not group cash-tax bound. Cloud eligibility/earnings share not verified. R&D/NOL/tax timing/WHT separate."
+    },
+    {
+      "id": "CT-I6",
+      "name": "Loss utilization",
+      "status": "restricted_by_entity_and_expiry",
+      "value": null,
+      "evidence": [
+        "CT-E6",
+        "CT-E8",
+        "CT-E9"
+      ],
+      "implementation": "No automatic cloud/Labs cross-offset. Recognize only mapped same-taxpayer losses; ordinary5 years,10 only qualified HNTE/SME. Historical PRC200.082 remains unmapped. New simulated loss pool also requires same-entity assumption, must show no-utilization alternative."
+    },
+    {
+      "id": "CT-I7",
+      "name": "R&D and accelerated tax depreciation",
+      "status": "policy_verified_amount_unallocated",
+      "value": null,
+      "evidence": [
+        "CT-E8",
+        "CT-E9"
+      ],
+      "basis": "FY26 R&D tax effect10.821 and preference11.950 established. Eligible R&D extra100%; qualifying new units<=CNY5m2024–2027 expensible for tax. Do not carry historical group benefit forever or treat financial depreciation as tax depreciation."
+    }
+  ],
+  "conditional_cohort_result": {
+    "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/cohort_check.json",
+    "basis": "R2 original capex; year-end placed in service; excludes ALL opening assets; not a valuation",
+    "equipment_70pct_five_year_long_20_year": {
+      "year10_depreciation": 156.525,
+      "year10_net_ppe": 835.05,
+      "unit": "CNY billion"
+    },
+    "interpretation": "R2 DA155/PPE850 leaves only14.95 PPE for opening assets under this specific composition; not universal error, since composition/land/timing/payables can differ."
+  },
+  "counterevidence": [
+    "Five-year server framing and older accelerators near full load argue against automatic short obsolescence penalty.",
+    "At-least380 and later expansion language mean remaining-plan arithmetic cannot cap capex.",
+    "15% main profit entities, existing R&D relief and own-taxpayer loss carryforwards oppose blanket25% as a neutral cash-tax rate.",
+    "Rental/joint-build/prepayments mean operated capacity is not all owned PPE.",
+    "Capitalizing a full future maintenance charge after depreciation and growth reinvestment double counts unless additional unrecoverable loss is independently shown."
+  ],
+  "unavailable": [
+    {
+      "name": "Cloud/Labs opening gross asset vintages and remaining lives",
+      "impact": "prevents exact full depreciation path; new-purchase cohort lower bound remains usable"
+    },
+    {
+      "name": "Cloud versus Labs capex and rental/joint-build ownership shares",
+      "impact": "cash capex interval is allocation assumption, not measured division"
+    },
+    {
+      "name": "Taxpayer-to-business mapping, tax basis, eligible R&D, NOL expiry by entity",
+      "impact": "cash-tax central rate not proven; conditional/no-benefit scenario only"
+    },
+    {
+      "name": "Cloud HNTE certificate public date and validity",
+      "impact": "current undated CT-X1 is excluded from historical15% proof"
+    }
+  ],
+  "continuation": {
+    "carry_forward": [
+      "group accounting lives and original source financial numbers, independently read"
+    ],
+    "update": [
+      "server5-year framing, capex at-least380/expanded plan, joint-build/prepayments,20GW operated target, official tax laws"
+    ],
+    "correct": [
+      "automatic cross-segment loss tax netting cannot be default",
+      "Chinese transcript EBITDA mistranslations resolved by financial EBITA reconciliation"
+    ],
+    "still_unresolved": [
+      "asset/business and tax/legal-entity mapping"
+    ]
+  },
+  "execution": {
+    "agents_spawned": 0,
+    "jev": {
+      "schema_version": "research-jev/v1",
+      "mode": "auto",
+      "status": "skipped",
+      "reason": null,
+      "route_requests": 2,
+      "backend_tool_submissions": 0,
+      "submitted_candidate_requests": null,
+      "decisions": 1,
+      "jev_batches_started": 0,
+      "jev_batches_finished": 0,
+      "decision_reasons": [
+        "declared_precise_location"
+      ],
+      "unfinished_route_ids": [],
+      "failed_route_requests": 0,
+      "fallback_batches": 0,
+      "usage_records": [],
+      "cost": null,
+      "tool_response_bytes": 9257,
+      "tool_response_seconds": 0.010442541097290814,
+      "cache_returns": 1,
+      "usage_scope": "successful_items_only; unreported and failed usage unknown",
+      "backend_available": true,
+      "calls_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/output/source_review/jev/calls.jsonl"
+    },
+    "jev_manifest": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_cloud_tax/output/source_review/manifest.json",
+    "cohort_invariants": "all80 annual balance checks pass",
+    "network": "shell direct HTTP DNS failed; built-in web read official pages; local shared PDF reused",
+    "disclosure_completeness": "targeted F2/F3 evidence, not full-period HKEX pagination audit",
+    "token_usage": "unavailable"
+  },
+  "valuation_conclusion": "Evidence supports component ranges and conditions, not a newly verified neutral V50. Parent must link operating assumptions and tax/asset scenarios and independently re-read primary passages."
+}

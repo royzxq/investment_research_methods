@@ -1,0 +1,466 @@
+                                                                                      2026 INTERIM REPORT                57
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED
+INCOME STATEMENTS
+For the three months and six months ended June 30, 2026
+(Expressed in Renminbi (“RMB”))
+
+
+
+
+                                                                   Unaudited                          Unaudited
+                                                           Three months ended June 30,         Six months ended June 30,
+                                                      Note        2026           2025                2026           2025
+                                                               RMB’000       RMB’000              RMB’000        RMB’000
+
+ Revenue                                                   6     108,921,609    115,956,091    208,063,227     227,249,428
+ Cost of sales                                            6, 8   (87,312,691)   (89,855,133)   (164,644,189)   (175,742,560)
+
+ Gross profit                                                     21,608,918     26,100,958     43,419,038      51,506,868
+
+ Research and development expenses                         8      (9,231,284)    (7,763,377)    (18,185,665)    (14,475,085)
+ Selling and marketing expenses                            8      (8,648,495)    (7,777,971)    (16,924,978)    (14,977,788)
+ Administrative expenses                                   8      (1,481,686)    (1,627,144)     (3,112,071)     (3,157,238)
+ Fair value changes on financial instruments
+   measured at fair value through profit
+   or loss                                                         6,457,659      3,363,497       7,306,176       6,190,519
+ Share of net profits of investments
+   accounted for using the equity method                  10          42,431        86,864           86,198        150,395
+ Other income                                              7       2,159,635       299,446        3,245,020        461,212
+ Other (losses)/gains, net                                           (37,010)      754,446          349,095        863,243
+
+ Operating profit                                                 10,870,168     13,436,719     16,182,813      26,562,126
+
+ Finance income                                            9       1,288,098      1,478,526       2,566,152       2,482,491
+ Finance costs                                             9        (592,935)      (512,462)     (1,454,927)     (1,473,866)
+
+ Profit before income tax                                         11,565,331     14,402,783     17,294,038      27,570,751
+
+ Income tax expenses                                      11      (2,101,955)    (2,529,620)     (3,096,085)     (4,804,842)
+
+ Profit for the period                                             9,463,376     11,873,163     14,197,953      22,765,909
+
+ Attributable to:
+ — Owners of the Company                                           9,462,405     11,904,405     14,185,525      22,828,726
+ — Non-controlling interests                                             971        (31,242)        12,428         (62,817)
+
+                                                                   9,463,376     11,873,163     14,197,953      22,765,909
+
+ Earnings per share
+   (expressed in RMB per share):                          12
+ Basic                                                                  0.37           0.46            0.55            0.90
+
+
+ Diluted                                                                0.36           0.45            0.53            0.87
+
+
+
+The above interim condensed consolidated income statements should be read in conjunction with the accompanying notes.
+58          XIAOMI CORPORATION
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED
+STATEMENTS OF COMPREHENSIVE INCOME
+For the three months and six months ended June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                       Unaudited                     Unaudited
+                                                               Three months ended June 30,    Six months ended June 30,
+                                                      Note            2026           2025           2026           2025
+                                                                   RMB’000       RMB’000        RMB’000        RMB’000
+
+
+ Profit for the period                                            9,463,376     11,873,163     14,197,953     22,765,909
+
+
+ Other comprehensive loss:
+ Items that may be reclassified subsequently
+    to profit or loss
+ Share of other comprehensive (loss)/income
+    of investments accounted for using the
+    equity method                                         10        (38,314)         4,666        (23,123)        13,395
+ Transfer from other comprehensive
+    income to profit or loss upon
+    disposal of investments accounted for
+    using the equity method                                              —          (2,256)            —          (2,256)
+ Net gains from changes in fair value
+    of financial assets at fair value through
+    other comprehensive income                                           —          23,776             —          56,278
+ Currency translation differences                                  (614,009)      (112,140)    (1,383,226)       (70,286)
+ Item that will not be reclassified subsequently
+    to profit or loss
+ Currency translation differences                                  (961,733)      (199,805)    (2,018,547)      (263,393)
+
+ Other comprehensive loss for
+   the period, net of tax                                        (1,614,056)      (285,759)    (3,424,896)      (266,262)
+
+ Total comprehensive income for the period                        7,849,320     11,587,404     10,773,057     22,499,647
+
+
+ Attributable to:
+ — Owners of the Company                                          7,848,349     11,633,637     10,760,629     22,580,000
+ — Non-controlling interests                                            971        (46,233)        12,428        (80,353)
+
+                                                                  7,849,320     11,587,404     10,773,057     22,499,647
+
+
+
+The above interim condensed consolidated statements of comprehensive income should be read in conjunction with the
+accompanying notes.
+                                                                    2026 INTERIM REPORT            59
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED
+BALANCE SHEET
+As of June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                        Unaudited             Audited
+                                                                    As of June 30, As of December 31,
+                                                            Note            2026                2025
+                                                                        RMB’000             RMB’000
+
+
+ Assets
+ Non-current assets
+    Property, plant and equipment                            13        29,077,133          27,950,293
+    Intangible assets                                        14        10,863,229           8,319,373
+    Investments accounted for using the equity method        10         6,614,910           6,268,209
+    Long-term investments measured at fair value through
+      profit or loss                                         15        85,343,013          80,881,337
+    Deferred income tax assets                               25         4,016,785           3,636,008
+    Term bank deposits                                                 65,710,773          92,045,627
+    Long-term investments measured at amortized cost         15        16,008,606          13,405,600
+    Other non-current assets                                 22        20,631,893          20,778,731
+
+
+                                                                      238,266,342         253,285,178
+
+
+ Current assets
+    Inventories                                              19        84,882,115          80,989,452
+    Trade and notes receivables                              17        19,773,065          15,239,877
+    Loan receivables                                         16        13,089,949          12,580,269
+    Prepayments and other receivables                        18        34,167,707          33,725,967
+    Short-term investments measured at amortized cost        15          500,000              200,000
+    Short-term investments measured at fair value through
+      profit or loss                                         15        21,505,612          29,273,546
+    Term bank deposits                                                 62,465,572          51,308,666
+    Restricted cash                                         20(b)       4,138,063           4,578,635
+    Cash and cash equivalents                               20(a)      37,252,369          26,914,377
+
+
+                                                                      277,774,452         254,810,789
+
+ Total assets                                                         516,040,794         508,095,967
+60           XIAOMI CORPORATION
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED BALANCE SHEET
+As of June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                                     Unaudited             Audited
+                                                                                 As of June 30, As of December 31,
+                                                                     Note                  2026                     2025
+                                                                                       RMB’000              RMB’000
+
+ Equity and liabilities
+ Equity attributable to owners of the Company
+   Share capital                                                      23                   422                   426
+   Reserves                                                                        269,699,490           266,218,235
+
+                                                                                   269,699,912           266,218,661
+
+ Non-controlling interests                                                              119,490               104,608
+
+ Total equity                                                                      269,819,402           266,323,269
+
+ Liabilities
+ Non-current liabilities
+   Borrowings                                                         24             29,570,360            22,921,433
+   Deferred income tax liabilities                                    25              2,822,040             2,400,758
+   Provisions                                                                         3,443,191             3,652,246
+   Other non-current liabilities                                      27             24,146,991            20,392,784
+
+                                                                                     59,982,582            49,367,221
+
+ Current liabilities
+   Trade payables                                                     28           118,328,052           110,699,472
+   Other payables and accruals                                        29            27,866,977            35,351,923
+   Advance from customers                                                           18,563,761            19,272,778
+   Borrowings                                                         24             9,706,402            13,202,226
+   Income tax liabilities                                                            3,531,512             6,649,117
+   Provisions                                                                        8,242,106             7,229,961
+
+                                                                                   186,238,810           192,405,477
+
+ Total liabilities                                                                 246,221,392           241,772,698
+
+ Total equity and liabilities                                                      516,040,794           508,095,967
+
+
+The above interim condensed consolidated balance sheet should be read in conjunction with the accompanying notes.
+
+On behalf of the Board
+
+
+
+
+                 Lei Jun                                                                Lin Bin
+                 Director                                                               Director
+                                                                                                            2026 INTERIM REPORT                      61
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED
+STATEMENT OF CHANGES IN EQUITY
+For the six months ended June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                                         Unaudited
+                                                                 Attributable to owners of the Company
+                                                                                Reserves
+                                                                                                                                     Non-
+                                                  Share     Treasury         Share         Other       Retained                controlling       Total
+                                                 capital      shares      premium       reserves       earnings      Sub-total   interests      equity
+                                       Note     RMB’000     RMB’000       RMB’000       RMB’000        RMB’000       RMB’000     RMB’000      RMB’000
+
+ Balance at January 1, 2026                          426    (4,728,092) 101,896,507     16,678,050    152,371,770   266,218,661    104,608   266,323,269
+
+ Comprehensive income
+ Profit for the period                                —             —             —             —      14,185,525    14,185,525     12,428    14,197,953
+ Other comprehensive loss
+ Items that may be
+    reclassified subsequently
+    to profit or loss
+ Share of other comprehensive
+    loss of investments accounted
+    for using the equity method         10            —             —             —        (23,123)            —        (23,123)        —        (23,123)
+ Currency translation differences                     —             —             —     (1,383,226)            —     (1,383,226)        —     (1,383,226)
+ Item that will not be reclassified
+    subsequently to profit or loss
+ Currency translation differences                     —             —             —     (2,018,547)            —     (2,018,547)        —     (2,018,547)
+
+ Total comprehensive income                           —             —             —     (3,424,896)    14,185,525    10,760,629     12,428    10,773,057
+
+ Transactions with owners in
+   their capacity as owners
+ Purchase of own shares                  23           —     (9,665,955)         —               —              —     (9,665,955)        —     (9,665,955)
+ Cancellation of shares                  23           (7)   12,342,546 (12,342,539)             —              —             —          —             —
+ Release of ordinary shares from
+   Share Scheme Trusts                   23            3      395,857      2,264,655    (2,655,722)            —          4,793         —          4,793
+ Share of other reserves of
+   investments accounted
+   for using the equity method           10           —             —             —        32,705              —        32,705          —        32,705
+ Employees share-based
+   compensation scheme:
+   — value of employee services          26           —             —             —      2,318,648             —      2,318,648      2,454     2,321,102
+   — exercise of share options and
+      restricted shares units (“RSUs”) 23, 26         —             —       248,372       (217,941)           —         30,431          —        30,431
+ Appropriation to general reserves                    —             —            —         (24,191)       24,191            —           —            —
+
+ Total transactions with owners
+   in their capacity as owners                        (4)    3,072,448    (9,829,512)     (546,501)       24,191     (7,279,378)     2,454    (7,276,924)
+
+ Balance at June 30, 2026                            422    (1,655,644)   92,066,995    12,706,653    166,581,486   269,699,912    119,490   269,819,402
+62             XIAOMI CORPORATION
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED STATEMENT OF
+CHANGES IN EQUITY
+For the six months ended June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                                          Unaudited
+                                                             Attributable to owners of the Company
+                                                                           Reserves
+                                                                                                                                   Non-
+                                             Share    Treasury        Share         Other       Retained                     controlling        Total
+                                            capital     shares     premium       reserves       earnings      Sub-total        interests       equity
+                                      Note RMB’000    RMB’000      RMB’000       RMB’000        RMB’000       RMB’000          RMB’000       RMB’000
+ Balance at January 1, 2025                     407     (34,678)   60,117,658    17,113,248    111,541,142    188,737,777        467,342    189,205,119
+ Comprehensive income
+ Profit for the period                           —           —             —             —      22,828,726     22,828,726        (62,817)    22,765,909
+ Other comprehensive loss
+ Items that may be reclassified
+    subsequently to profit or loss
+ Share of other comprehensive
+    income of investments
+    accounted for using the
+    equity method                      10        —           —             —        13,395               —        13,395              —         13,395
+ Transfer from other
+    comprehensive income to
+    profit or loss upon
+    disposal of investments
+    accounted for using the
+    equity method                                —           —             —         (2,256)             —         (2,256)            —          (2,256)
+ Net gains from changes in
+    fair value of financial assets
+    at fair value through other
+    comprehensive income                         —           —             —         56,278              —         56,278             —          56,278
+ Currency translation differences                —           —             —        (52,750)             —        (52,750)       (17,536)       (70,286)
+ Item that will not be reclassified
+    subsequently to profit or loss
+ Currency translation differences                —           —             —       (263,393)             —       (263,393)            —        (263,393)
+ Total comprehensive income                      —           —             —       (248,726)    22,828,726     22,580,000        (80,353)    22,499,647
+ Transactions with owners in
+   their capacity as owners
+ Purchase of own shares              23          —     (599,317)           —             —               —       (599,317)            —        (599,317)
+ Cancellation of shares              23          —      207,072      (207,072)           —               —             —              —              —
+ Issuance of shares
+   upon placement                    23          14          —     39,225,977            —               —     39,225,991             —      39,225,991
+ Release of ordinary shares from
+   Share Scheme Trusts               23          —      382,850     1,487,537    (1,863,009)             —          7,378             —           7,378
+ Share of other reserves of
+   investments accounted for
+   using the equity method           10          —           —              —       79,121               —        79,121              —         79,121
+ Transfer from other reserves
+   to profit or loss upon
+   disposal of investments
+   accounted for using the
+   equity method                                 —           —             —        (20,144)             —        (20,144)            —         (20,144)
+ Employees share-based
+   compensation scheme:
+   — value of employee services      26          —           —            —       2,363,735              —      2,363,735             —       2,363,735
+   — exercise of share options     23, 26        4           —       322,381       (265,858)             —         56,527             —          56,527
+ Conversion of convertible bonds     23          —           —        54,520        (13,004)             —         41,516             —          41,516
+ Appropriation to general reserves               —           —            —          (8,253)          8,253            —              —              —
+ Others                                          —           —            —           1,122              —          1,122             —          1,122
+ Total transactions with owners
+   in their capacity as owners                   18      (9,395)   40,883,343      273,710            8,253    41,155,929             —      41,155,929
+ Balance at June 30, 2025                       425     (44,073) 101,001,001     17,138,232    134,378,121    252,473,706        386,989    252,860,695
+The above interim condensed consolidated statement of changes in equity should be read in conjunction with the
+accompanying notes.
+                                                                        2026 INTERIM REPORT            63
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED
+STATEMENT OF CASH FLOWS
+For the six months ended June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                                Unaudited
+                                                                         Six months ended June 30,
+                                                                 Note           2026                 2025
+                                                                            RMB’000             RMB’000
+
+ Cash flows from operating activities
+ Cash generated from operations                                             8,660,216         32,008,513
+ Income tax paid                                                           (6,609,982)        (3,953,773)
+
+ Net cash generated from operating activities                              2,050,234          28,054,740
+
+ Cash flows from investing activities
+ Purchase of property, plant and equipment, land use rights
+   and intangible assets                                                   (3,773,539)         (5,085,940)
+ Proceeds from disposal of property, plant and equipment                        3,412               7,634
+ Placement of term bank deposits                                          (30,625,231)        (88,987,742)
+ Proceeds from maturity/disposal of term bank deposits                     43,895,570          32,957,784
+ Purchase of short-term investments measured at fair value
+   through profit or loss                                                 (15,951,076)        (30,067,307)
+ Proceeds from maturity of short-term investments measured
+   at fair value through profit or loss                                   26,841,737          40,862,185
+ Purchase of short-term investments measured at fair value
+   through other comprehensive income                                              —           (2,160,086)
+ Proceeds from maturity of short-term investments measured
+   at fair value through other comprehensive income                                —           2,369,778
+ Purchase of long-term investments measured at
+   amortized cost                                                          (2,775,280)         (7,504,610)
+ Purchase of short-term investments measured at
+   amortized cost                                                           (500,000)                  —
+ Proceeds from maturity of short-term investments measured at
+   amortized cost                                                            200,000             700,000
+ Interest income received                                                  2,180,630           1,829,829
+ Investment income received                                                  264,499             227,608
+ Purchase of long-term investments measured at fair value
+   through profit or loss                                                  (5,241,707)        (12,009,478)
+ Proceeds from disposal of long-term investments measured at
+   fair value through profit or loss                                       3,871,009           6,005,705
+ Purchase of investments accounted for using the equity method              (225,500)                  —
+ Proceeds from disposal of investments accounted for using the
+   equity method                                                                  —              545,159
+ Dividends received                                                           58,140             180,842
+
+
+ Net cash generated from/(used in) investing activities                   18,222,664          (60,128,639)
+64          XIAOMI CORPORATION
+
+
+
+
+INTERIM CONDENSED CONSOLIDATED STATEMENT OF CASH
+FLOWS
+For the six months ended June 30, 2026
+(Expressed in RMB)
+
+
+
+
+                                                                                            Unaudited
+                                                                                     Six months ended June 30,
+                                                                      Note                   2026                    2025
+                                                                                         RMB’000                RMB’000
+
+
+ Cash flows from financing activities
+ Proceeds from borrowings                                                              33,703,538             11,721,938
+ Repayment of borrowings                                                              (29,939,415)            (12,920,591)
+ Finance expenses paid                                                                   (295,361)               (387,820)
+ Contribution from fund investors                                                         600,000               1,082,914
+ Distribution to fund investors                                                        (1,368,395)             (1,991,175)
+ Net proceeds from exercise of share options                                               28,078                103,631
+ Payments for shares repurchase                                                        (9,685,177)               (207,072)
+ Issuance of shares upon placement                                                              —             39,225,991
+ Proceeds from financial assets sold under repurchase
+     agreements                                                                           380,677                367,840
+ Payments of lease liabilities                                                         (1,407,339)             (1,254,754)
+ Payments of deferred consideration for acquisition of
+     intangible assets                                                                 (1,721,099)             (1,306,598)
+
+
+ Net cash (used in)/generated from financing activities                                (9,704,493)            34,434,304
+
+
+ Net increase in cash and cash equivalents                                             10,568,405               2,360,405
+ Cash and cash equivalents at the beginning of the period             20(a)            26,914,377             33,661,442
+ Effects of exchange rate changes on cash and cash equivalents                           (230,413)                (13,817)
+
+
+ Cash and cash equivalents at the end of the period                   20(a)            37,252,369             36,008,030
+
+
+The above interim condensed consolidated statement of cash flows should be read in conjunction with the accompanying notes.
+

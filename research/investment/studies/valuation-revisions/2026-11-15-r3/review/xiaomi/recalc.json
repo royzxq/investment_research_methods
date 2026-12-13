@@ -1,0 +1,125 @@
+{
+  "unit_hkd_per_100m_cny": "0.004522729558315536317431809508548495575250",
+  "baseline_verified": {
+    "ev": "3267.246512629219318830919166700050910086",
+    "capital": "1966.386968474293088",
+    "v": "23.67030884237669145540914332555654324307",
+    "segments": [
+      {
+        "id": "phone",
+        "explicit_pv": "167.8215615067520835961069098226076214950",
+        "terminal_pv": "294.2413546376825896476399830212023051341",
+        "terminal_reinvestment": "7.709084951973890756274774109891124585893",
+        "ev": "462.0629161444346732437468928438099266291"
+      },
+      {
+        "id": "iot",
+        "explicit_pv": "156.7370188862489489729414722605721045572",
+        "terminal_pv": "427.7223820435890243479861143329169084832",
+        "terminal_reinvestment": "8.6202079898108097582548789363917728720",
+        "ev": "584.4594009298379733209275865934890130404"
+      },
+      {
+        "id": "internet",
+        "explicit_pv": "646.6600520076486341694593415394154311047",
+        "terminal_pv": "1248.854212570550602718631237193829031596",
+        "terminal_reinvestment": "14.22600730229099574044384114065480681986",
+        "ev": "1895.514264578199236888090578733244462701"
+      },
+      {
+        "id": "ev_ai",
+        "explicit_pv": "-163.1375603904334244709821712314394375161",
+        "terminal_pv": "488.3474913671808598491362797609469452315",
+        "terminal_reinvestment": "12.79464031039639017874773229283363305255",
+        "ev": "325.2099309767474353781541085295075077154"
+      },
+      {
+        "id": "other",
+        "explicit_pv": "0",
+        "terminal_pv": "0E+42",
+        "terminal_reinvestment": "0E+1",
+        "ev": "0"
+      }
+    ]
+  },
+  "hurdle_diagnostic_before_india": "19.50498473567617062711277717479877101646",
+  "hurdle_diagnostic_after_one_india_case": "19.28785413618040427753270282886505164126",
+  "finance_option": {
+    "diluted_fraction_q": "0.2961216301823044977827831350742591680158",
+    "pre_exercise_shares": 100000000,
+    "option_shares": 42070000,
+    "strike_cny": "3.8325",
+    "exercise_proceeds_100m_cny": "1.61233275",
+    "formula": "intrinsic_C(E)=42.07/142.07 * max(E-3.8325,0); full option FV also has time value; E in CNY 100m",
+    "illustrative_E_values_not_estimated_range": [
+      {
+        "subsidiary_equity_E": 50,
+        "intrinsic_claim_C": "13.67119536144154290138664038854086013937",
+        "delta_hkd": "-0.06183111935869791820846653807976593231941",
+        "conditional_v50": "23.60847772301799353720067678747677731075"
+      },
+      {
+        "subsidiary_equity_E": 100,
+        "intrinsic_claim_C": "28.47727687055676779052579714225381854016",
+        "delta_hkd": "-0.1287950218428024486773749022751045713181",
+        "conditional_v50": "23.54151382053388900673176842328143867175"
+      },
+      {
+        "subsidiary_equity_E": 200,
+        "intrinsic_claim_C": "58.08943988878721756880411064967973534174",
+        "delta_hkd": "-0.2627228268110115096151916306657818493154",
+        "conditional_v50": "23.40758601556567994579395169489076139375"
+      }
+    ],
+    "h1_eps_numerator_dilution_100m_cny": "0.779",
+    "annualized_16x_crosscheck_claim": "24.928",
+    "annualized_16x_crosscheck_hkd": "0.1127426024296896893209401474290968976998"
+  },
+  "wht_sensitivity_per_100_cny_100m_undistributed_mainland_earnings": [
+    {
+      "tax_rate": ".05",
+      "delta_hkd": "-0.02261364779157768158715904754274247787625"
+    },
+    {
+      "tax_rate": ".10",
+      "delta_hkd": "-0.04522729558315536317431809508548495575250"
+    }
+  ],
+  "internet_margin_45_to_40pct": {
+    "v50": "22.70621120081483653034656496924244689700",
+    "delta": "-0.96409764156185492506257835631409634607",
+    "hurdle_delta": "-0.72048663002195327361631489694700651888"
+  },
+  "ev_terminal_transition": {
+    "last_net_investment": "53.46189377536000000000",
+    "terminal_net_investment": "12.79464031039639017874773229283363305255",
+    "implied_terminal_gross_capex_ratio": "0.02480322207054434538757082916205170027286",
+    "keep_4pct_capex_is_sensitivity_not_correction": {
+      "v50": "22.37821557269357481436515308546871299179",
+      "delta": "-1.29209326968311664104399024008783025128",
+      "hurdle_delta": "-0.84354474883683645973145345722023461348"
+    }
+  },
+  "loan_funding_5pct_growth_illustration_not_claim": {
+    "v50": "23.53311711004034533686512571787483364345",
+    "delta": "-0.13719173233634611854401760768170959962",
+    "hurdle_delta": "-0.12683162513194243732832202711940894739"
+  },
+  "legacy_opex_conditional_reconciliation": {
+    "assumption": "Use H1 segment gross margins unchanged; actual 2027 margins not disclosed. H1 EV operating loss rounded to57. No finding of mathematical error.",
+    "h1_annualized_revenue": "3266.05948",
+    "h1_annualized_opex": "474.73722",
+    "2027_revenue": "3350",
+    "2027_gp_at_h1_margins": "721.1601696916950434073422067305092786596",
+    "2027_modeled_ebit": "262.75",
+    "implied_2027_opex": "458.4101696916950434073422067305092786596",
+    "implied_opex_change": "-0.0343917637389058237158186022774677775221"
+  },
+  "source_sha256": {
+    "inputs.json": "777af0bfd2abe54375fbb665b6f606f31dbae239d3faed7739cea3fb758734a7",
+    "replay.py": "a79ddf676d17684074077b75e65d9c99315dedadfdf25043bf9a0880eacaf96d",
+    "results.json": "3acf5cda5f41858d956626eb8e54756fe4c9d442543062c15d4e3a693f0c48aa",
+    "sources/interim-2026.pdf": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce"
+  },
+  "qualification": "No formal quote change. Independent residuals, subsidiary option FV and WHT tax-base unknown; illustrations are not probability bands."
+}

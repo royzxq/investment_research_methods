@@ -1,0 +1,35 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "announcements",
+  "query": "Already-located court order, dated CNY yield, EV disclosed operating history",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "W1",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/01810/output/evidence_route/jev/materials/addendum-0.txt",
+      "sha256": "cdc986d7278c729f3d99a9396aee9b68026f989ba2b803f0789d6e23c24e9c17",
+      "start": 0,
+      "end": 12939,
+      "public_url": "https://indiankanoon.org/doc/157766335/",
+      "title": "Exact identified public source read snapshot; source provenance listed in evidence"
+    },
+    {
+      "id": "W2",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/01810/output/evidence_route/jev/materials/addendum-1.txt",
+      "sha256": "75f2d37a9b0cfb315177f0c9c9cfb7b7c54843dd4eda9fc561271fe4d997b95f",
+      "start": 0,
+      "end": 6041,
+      "public_url": "https://www.ithome.com/1/020/656.htm",
+      "title": "Exact identified public source read snapshot; source provenance listed in evidence"
+    },
+    {
+      "id": "W3",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115/01810/output/evidence_route/jev/materials/addendum-2.txt",
+      "sha256": "9ef344df05aab1fc695e37d2dacfa7f10714fca78761b883e872f1d0c9b02ada",
+      "start": 0,
+      "end": 10978,
+      "public_url": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/03/24/5-35-52/25Q4%20CN%20AC%20Xiaomi.pdf",
+      "title": "Exact identified public source read snapshot; source provenance listed in evidence"
+    }
+  ]
+}

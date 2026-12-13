@@ -1,0 +1,54 @@
+{
+  "new_research_v50": 130.3075007851758,
+  "new_research_p1": 97.73062558888185,
+  "scenario_summary": {
+    "low": {
+      "v50_hkd": 44.727915876195716,
+      "conditional_p1_at_base_discount": 33.54593690714679,
+      "enterprise_cny_bn": 518.6603812864704,
+      "capital_bridge_cny_bn": 244.324846967033,
+      "explicit_pv_cny_bn": 67.37869271426592,
+      "terminal_pv_cny_bn": 451.2816885722044,
+      "terminal_share_of_ev": 0.8700909204841484,
+      "first_forward_revenue_cny_bn": 1134.4862799999999,
+      "first_forward_nopat_cny_bn": 39.99537759999998
+    },
+    "base": {
+      "v50_hkd": 130.3075007851758,
+      "conditional_p1_at_base_discount": 97.73062558888185,
+      "enterprise_cny_bn": 1810.324308204338,
+      "capital_bridge_cny_bn": 412.50893323076923,
+      "explicit_pv_cny_bn": 608.3849972732655,
+      "terminal_pv_cny_bn": 1201.9393109310724,
+      "terminal_share_of_ev": 0.6639359066681687,
+      "first_forward_revenue_cny_bn": 1179.89972,
+      "first_forward_nopat_cny_bn": 68.26879919999996
+    },
+    "high": {
+      "v50_hkd": 242.3247098405038,
+      "conditional_p1_at_base_discount": 181.74353238037784,
+      "enterprise_cny_bn": 3559.4595219117714,
+      "capital_bridge_cny_bn": 574.2044422417582,
+      "explicit_pv_cny_bn": 1093.9205482409805,
+      "terminal_pv_cny_bn": 2465.5389736707903,
+      "terminal_share_of_ev": 0.6926722887261714,
+      "first_forward_revenue_cny_bn": 1217.07868,
+      "first_forward_nopat_cny_bn": 88.7035006
+    }
+  },
+  "pe_crosscheck": {
+    "first_forward_common_profit_cny_bn": 81.34329919999996,
+    "first_forward_common_margin": 0.0689408581264855,
+    "ordinary_PE15_v50": 71.52791644547366,
+    "pe_range": {
+      "12": 57.22233315637893,
+      "15": 71.52791644547366,
+      "18": 85.8334997345684
+    },
+    "asset_carveout_operating15_capitalization_v50": 85.8120167662597,
+    "implied_first_year_PE_of_DCF": 27.326568547088247,
+    "net_financial_income_cny_bn": 15.074500000000004,
+    "nci_profit_allowance_cny_bn": 2,
+    "warning": "NCI profit allowance and cash yield are research assumptions; capital-only waterfall replaces matched net financial income with financial NAV, hence remaining15 is operating earnings capitalization NOT ordinary equity PE."
+  }
+}

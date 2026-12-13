@@ -1,0 +1,251 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "annual_sections",
+  "query": "电商利润桥与新分部重分类、补贴、快电商UE与FY29目标、Labs收入归属与研发营销成本、其他业务与权益法调整",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "june-call-p7",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-call-p7.txt",
+      "sha256": "aaf6f098b9d886117d1d56c61d93775ca3aea468b5ab2756fabf8062ffde08e6",
+      "start": 0,
+      "end": 2748,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "june-call PDF page 7"
+    },
+    {
+      "id": "june-call-p8",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-call-p8.txt",
+      "sha256": "c9b138c15ab4fe3e3259d48a973782c2394b80dd84776b75615c8370c27acba7",
+      "start": 0,
+      "end": 2867,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "june-call PDF page 8"
+    },
+    {
+      "id": "june-call-p13",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-call-p13.txt",
+      "sha256": "4514af585cc9eac9c942a9f933fe73fee5878cdbde9611d9f65d06a7906369f5",
+      "start": 0,
+      "end": 3206,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "june-call PDF page 13"
+    },
+    {
+      "id": "june-call-p14",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-call-p14.txt",
+      "sha256": "90f658fb1a3255dbe148f1b61c0c403f4ca18bd62fc9c907b9c98e0febae10e2",
+      "start": 0,
+      "end": 3356,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "june-call PDF page 14"
+    },
+    {
+      "id": "june-call-p17",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-call-p17.txt",
+      "sha256": "115d5acd17ca9ac27f7647e39e6005010e1a914f6b01218cc4ce8f2575b21a70",
+      "start": 0,
+      "end": 2571,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "june-call PDF page 17"
+    },
+    {
+      "id": "june-call-p18",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-call-p18.txt",
+      "sha256": "9042bb8e060e6a90736a16cbc1370b02df420440468c2389d7ac9587e077c2c9",
+      "start": 0,
+      "end": 2724,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1567773279/9a0e4864-83fe-4a69-aa1e-e5c14f5b2e73/EN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "june-call PDF page 18"
+    },
+    {
+      "id": "march-call-p7",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p7.txt",
+      "sha256": "447a1a545b81c3594faae312740fbf78d7a2aaba7f6301e9c97500f75ec97a76",
+      "start": 0,
+      "end": 2836,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 7"
+    },
+    {
+      "id": "march-call-p8",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p8.txt",
+      "sha256": "5525da6573ff21393e21128599f4e0752f1f96275c2e80c9e5fd0bd365f8b677",
+      "start": 0,
+      "end": 1137,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 8"
+    },
+    {
+      "id": "march-call-p10",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p10.txt",
+      "sha256": "8b761393ee58c9110024d05fce2dcbd01410cef925505ccfbe4205cec218f3ca",
+      "start": 0,
+      "end": 2406,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 10"
+    },
+    {
+      "id": "march-call-p11",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p11.txt",
+      "sha256": "8c9b53363de0bb473e38c0bb5243acde5fd25261f8395517e07e2349a3fd373e",
+      "start": 0,
+      "end": 2671,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 11"
+    },
+    {
+      "id": "march-call-p12",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p12.txt",
+      "sha256": "02dd56d52338e8661f3d1a1480357260697bcc9b855425dd04877393c6d1a602",
+      "start": 0,
+      "end": 2450,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 12"
+    },
+    {
+      "id": "march-call-p13",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p13.txt",
+      "sha256": "54ff805f80de25a860fe4ecd238055d95dc632bbaa54172a56765d76d72fd771",
+      "start": 0,
+      "end": 2479,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 13"
+    },
+    {
+      "id": "march-call-p14",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/march-call-p14.txt",
+      "sha256": "4871111cff208b0740eb3c701ae351d978c6d366b8f8eff2936df79431e49a91",
+      "start": 0,
+      "end": 3377,
+      "public_url": "https://data.alibabagroup.com/ecms-files/1508695866/9e0f30c9-651f-41f9-a269-90db4b7d0dd7/EN%20Mar%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf",
+      "title": "march-call PDF page 14"
+    },
+    {
+      "id": "june-results-p7",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p7.txt",
+      "sha256": "ee459e8a49da1f161b66e1d0e94cbfb1bcda2e0f33709c518aafde1d8f7b1e0c",
+      "start": 0,
+      "end": 4562,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 7"
+    },
+    {
+      "id": "june-results-p8",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p8.txt",
+      "sha256": "bca7647fe2f4bba06433353cb6bfe248cdacc5599d4c804738d0b6b3967c583d",
+      "start": 0,
+      "end": 4250,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 8"
+    },
+    {
+      "id": "june-results-p9",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p9.txt",
+      "sha256": "78221f806161eb37d929ec71353abe953700da068506c0f9de1ab41f5744fb90",
+      "start": 0,
+      "end": 2839,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 9"
+    },
+    {
+      "id": "june-results-p10",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p10.txt",
+      "sha256": "05eb40df6120655bd4019b278f9ae886c313b080fe4597924749d98c7bc5a61b",
+      "start": 0,
+      "end": 1226,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 10"
+    },
+    {
+      "id": "june-results-p11",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p11.txt",
+      "sha256": "478c755bad3079c60ccf1d5d9d2b3ae0e8b3d513c699bc04cfe617f2f08ebd0f",
+      "start": 0,
+      "end": 3716,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 11"
+    },
+    {
+      "id": "june-results-p12",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p12.txt",
+      "sha256": "fbc8c72cbd78160dc2a79f5aa72d533399a640bea855cf5b25efed17bfc23a15",
+      "start": 0,
+      "end": 3963,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 12"
+    },
+    {
+      "id": "june-results-p14",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p14.txt",
+      "sha256": "49d400f6177ea16ccd24f2d8674f315b643c6d83a23d6be20f0d7bb4b5b7f44c",
+      "start": 0,
+      "end": 3989,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 14"
+    },
+    {
+      "id": "june-results-p23",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/june-results-p23.txt",
+      "sha256": "113dedcf7c8209e9a66143e95875c585160a7e42ea6e829ce281072d07e99f54",
+      "start": 0,
+      "end": 2327,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june-results PDF page 23"
+    },
+    {
+      "id": "annual-p71",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/annual-p71.txt",
+      "sha256": "97d2c92d6d537d04d44bcfb601e1d9e657663ad8df419b5fd89fcdfb50de12f2",
+      "start": 0,
+      "end": 4446,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual PDF page 71"
+    },
+    {
+      "id": "annual-p72",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/annual-p72.txt",
+      "sha256": "638920bf0def7b63bc6b54f2aeeda9af88c034bff5a45f93558543e847e0660e",
+      "start": 0,
+      "end": 4739,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual PDF page 72"
+    },
+    {
+      "id": "annual-p76",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/annual-p76.txt",
+      "sha256": "e71e8b33baabeea9f47cdccaaeb5e0b910797972f0b2720f06b2ca107188bdf5",
+      "start": 0,
+      "end": 4732,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual PDF page 76"
+    },
+    {
+      "id": "annual-p77",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/annual-p77.txt",
+      "sha256": "039d212ac96a1e74d5793ca39f40f3f6c88fb2019e3506c6959ad570dccec6f1",
+      "start": 0,
+      "end": 4607,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual PDF page 77"
+    },
+    {
+      "id": "annual-p78",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/annual-p78.txt",
+      "sha256": "9bea782926dd40e8d6ccd89c3ebce5bbe142e3e14bc889dcbe7b2afa92ef2b45",
+      "start": 0,
+      "end": 3648,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual PDF page 78"
+    },
+    {
+      "id": "annual-p83",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/alibaba_business/output/jev/materials/annual-p83.txt",
+      "sha256": "af561ea5bb62b5031561e21bf62d1e8d541d98a8db35ecdfa0f939eec469de60",
+      "start": 0,
+      "end": 3585,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual PDF page 83"
+    }
+  ]
+}

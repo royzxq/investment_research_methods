@@ -1,0 +1,14 @@
+[
+  {
+    "file": "xiaomi-bond-20260413.pdf",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-13/245028_20260413_ZK01.pdf",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='static.sse.com.cn', port=443): Max retries exceeded with url: /disclosure/bond/announcement/company/c/new/2026-04-13/245028_20260413_ZK01.pdf (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x1051e5910>: Failed to resolve 'static.sse.com.cn' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  },
+  {
+    "file": "xiaomi-bond-20201218.pdf",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1218/2020121800220_c.pdf",
+    "status": "failed",
+    "error": "HTTPSConnectionPool(host='www1.hkexnews.hk', port=443): Max retries exceeded with url: /listedco/listconews/sehk/2020/1218/2020121800220_c.pdf (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x1051e6450>: Failed to resolve 'www1.hkexnews.hk' ([Errno 8] nodename nor servname provided, or not known)\"))"
+  }
+]

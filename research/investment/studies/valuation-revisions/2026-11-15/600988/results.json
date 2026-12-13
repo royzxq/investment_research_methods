@@ -1,0 +1,1335 @@
+{
+  "schema": "isolated-targeted-valuation-review/1",
+  "production_compatible": false,
+  "stock_code": "600988",
+  "valuation_date": "2026-11-12",
+  "data_pack_sha256": "dc79db00546015869139a07e76ea49fe9bbe4d144268e837de9d5907cbaa7ee5",
+  "latest_source": "codex-r2 and dsh-r2; actual publication selection, not unsuffixed filename latest",
+  "units": {
+    "money": "CNY 100 million",
+    "shares": "100 million",
+    "price": "CNY/share"
+  },
+  "constants": {
+    "shares": 22.11313909,
+    "net_proceeds_hkd_100m": 91.8,
+    "hkd_cny": 0.85643,
+    "net_proceeds_cny_100m": 78.620274,
+    "compensation_reserve_cny_100m": 0.7805,
+    "q_max_diagnostic_cny_100m": 77.839774
+  },
+  "formula": "profit=[tonnes*(gold_price-unit_cost)/100+other_gross-(tonnes*gold_price/100+other_revenue)*revenue_tax-opex-finance]*(1-income_tax)*parent_share; V50=(profit*PE+q)/shares; P1=V50*product(1-discount)",
+  "operating_inputs_unchanged": {
+    "codex": {
+      "low": {
+        "tonnes": 12.0,
+        "gold_price": 850.0,
+        "unit_cost": 430.0,
+        "other_revenue": 15.0,
+        "other_gross": 3.0,
+        "revenue_tax": 0.075,
+        "opex": 7.0,
+        "finance": 1.5,
+        "income_tax": 0.35,
+        "parent_share": 0.8,
+        "pe": 12.0
+      },
+      "base": {
+        "tonnes": 13.0,
+        "gold_price": 900.0,
+        "unit_cost": 420.0,
+        "other_revenue": 16.5,
+        "other_gross": 4.0,
+        "revenue_tax": 0.075,
+        "opex": 6.8,
+        "finance": 1.0,
+        "income_tax": 0.34,
+        "parent_share": 0.82,
+        "pe": 15.0
+      },
+      "high": {
+        "tonnes": 14.7,
+        "gold_price": 1000.0,
+        "unit_cost": 400.0,
+        "other_revenue": 18.0,
+        "other_gross": 5.0,
+        "revenue_tax": 0.08,
+        "opex": 7.0,
+        "finance": 1.0,
+        "income_tax": 0.33,
+        "parent_share": 0.82,
+        "pe": 18.0
+      }
+    },
+    "dsh": {
+      "low": {
+        "tonnes": 12.5,
+        "gold_price": 800.0,
+        "unit_cost": 425.0,
+        "other_revenue": 16.0,
+        "other_gross": 5.0,
+        "revenue_tax": 0.08,
+        "opex": 7.8,
+        "finance": 0.0,
+        "income_tax": 0.35,
+        "parent_share": 0.81,
+        "pe": 12.0
+      },
+      "base": {
+        "tonnes": 13.5,
+        "gold_price": 845.0,
+        "unit_cost": 405.0,
+        "other_revenue": 17.0,
+        "other_gross": 6.0,
+        "revenue_tax": 0.075,
+        "opex": 7.5,
+        "finance": 0.0,
+        "income_tax": 0.345,
+        "parent_share": 0.815,
+        "pe": 15.0
+      },
+      "high": {
+        "tonnes": 15.0,
+        "gold_price": 900.0,
+        "unit_cost": 385.0,
+        "other_revenue": 18.0,
+        "other_gross": 7.0,
+        "revenue_tax": 0.072,
+        "opex": 7.3,
+        "finance": 0.0,
+        "income_tax": 0.34,
+        "parent_share": 0.82,
+        "pe": 18.0
+      }
+    }
+  },
+  "original": {
+    "codex": {
+      "discounts": {
+        "d_base": 0.2,
+        "r_chip": 0.03,
+        "r_v5": 0.12,
+        "r_gov": 0.0,
+        "r_terminal": 0.0
+      },
+      "discount_factor": 0.68288,
+      "scenarios": {
+        "low": {
+          "revenue_cny_100m": 117.0,
+          "gross_cny_100m": 53.4,
+          "pretax_profit_cny_100m": 36.125,
+          "parent_profit_cny_100m": 18.785,
+          "operating_equity_cny_100m": 225.42,
+          "capital_adjustment_cny_100m": 77.839774,
+          "v50_unrounded": 13.714008344348546,
+          "v50_display": 13.71,
+          "p1_unrounded": 9.365022018188734,
+          "p1_display": 9.37
+        },
+        "base": {
+          "revenue_cny_100m": 133.5,
+          "gross_cny_100m": 66.4,
+          "pretax_profit_cny_100m": 48.5875,
+          "parent_profit_cny_100m": 26.295555,
+          "operating_equity_cny_100m": 394.433325,
+          "capital_adjustment_cny_100m": 77.839774,
+          "v50_unrounded": 21.357126054236744,
+          "v50_display": 21.36,
+          "p1_unrounded": 14.584354239917188,
+          "p1_display": 14.58
+        },
+        "high": {
+          "revenue_cny_100m": 165.0,
+          "gross_cny_100m": 93.2,
+          "pretax_profit_cny_100m": 72.0,
+          "parent_profit_cny_100m": 39.5568,
+          "operating_equity_cny_100m": 712.0224,
+          "capital_adjustment_cny_100m": 77.839774,
+          "v50_unrounded": 35.719133804806184,
+          "v50_display": 35.72,
+          "p1_unrounded": 24.391882092626044,
+          "p1_display": 24.39
+        }
+      },
+      "p1_interval_status": "original quoted interval",
+      "original_controls_unchanged": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R4-EARNINGS-600988",
+            "TEMP-600988",
+            "MARGIN_COST_QUALITY",
+            "METHOD_COMPATIBILITY"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R4-EARNINGS-600988",
+            "TEMP-600988",
+            "ADD-PLAN-20261007",
+            "R17-GOLD-600988",
+            "R14-ENERGY-600988",
+            "MARGIN_COST_QUALITY",
+            "R14_OIL_COST_UNKNOWN",
+            "R17_PRECIOUS_METAL",
+            "METHOD_COMPATIBILITY"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD-Q3-20261024",
+            "HOLDING_MARGIN_REVIEW"
+          ]
+        }
+      },
+      "original_mode": "frozen"
+    },
+    "dsh": {
+      "discounts": {
+        "d_base": 0.2,
+        "r_chip": 0.02,
+        "r_v5": 0.16,
+        "r_gov": 0.0,
+        "r_terminal": 0.0
+      },
+      "discount_factor": 0.65856,
+      "scenarios": {
+        "low": {
+          "revenue_cny_100m": 116.0,
+          "gross_cny_100m": 51.875,
+          "pretax_profit_cny_100m": 34.795,
+          "parent_profit_cny_100m": 18.3195675,
+          "operating_equity_cny_100m": 219.83481,
+          "capital_adjustment_cny_100m": 0.0,
+          "v50_unrounded": 9.941366040582347,
+          "v50_display": 9.94,
+          "p1_unrounded": 6.546986019685909,
+          "p1_display": 6.55
+        },
+        "base": {
+          "revenue_cny_100m": 131.075,
+          "gross_cny_100m": 65.4,
+          "pretax_profit_cny_100m": 48.069375,
+          "parent_profit_cny_100m": 25.660634109375,
+          "operating_equity_cny_100m": 384.909511640625,
+          "capital_adjustment_cny_100m": 0.0,
+          "v50_unrounded": 17.40637139187031,
+          "v50_display": 17.41,
+          "p1_unrounded": 11.46313994383011,
+          "p1_display": 11.46
+        },
+        "high": {
+          "revenue_cny_100m": 153.0,
+          "gross_cny_100m": 84.25,
+          "pretax_profit_cny_100m": 65.934,
+          "parent_profit_cny_100m": 35.6834808,
+          "operating_equity_cny_100m": 642.3026544,
+          "capital_adjustment_cny_100m": 0.0,
+          "v50_unrounded": 29.046199717997613,
+          "v50_display": 29.05,
+          "p1_unrounded": 19.12866528628451,
+          "p1_display": 19.13
+        }
+      },
+      "p1_interval_status": "low/high are original sensitivity only; official map has base only",
+      "original_controls_unchanged": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "MARGIN_COST_QUALITY",
+            "R4-EARNINGS-600988",
+            "TEMP-600988",
+            "METHOD_COMPATIBILITY"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "MARGIN_COST_QUALITY",
+            "R4-EARNINGS-600988",
+            "TEMP-600988",
+            "ADD-PLAN-20261007",
+            "R17_PRECIOUS_METAL",
+            "R17-GOLD-600988",
+            "R14_OIL_COST_UNKNOWN",
+            "R14-ENERGY-600988",
+            "METHOD_COMPATIBILITY"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD-Q3-20261024",
+            "HOLDING_MARGIN_REVIEW"
+          ]
+        }
+      },
+      "original_mode": "frozen"
+    }
+  },
+  "deterministic_corrections": {
+    "codex_equivalent_pe_replaced_by_true_operating_pe_plus_explicit_capital": {
+      "low": 16.143719669949427,
+      "base": 17.960187529793533,
+      "high": 19.96779754681875
+    },
+    "codex_v50_delta": 0,
+    "codex_p1_delta": 0,
+    "dsh_withdraw_unsupported_all_technical_upgrade_financed_by_october_raise_claim": true,
+    "dsh_unique_corrected_v50": null,
+    "dsh_unique_corrected_p1": null,
+    "official_base_price_delta_from_certain_numeric_error": 0,
+    "dsh_old_full_cash_sensitivity_arithmetic_correction": {
+      "old_report_v50": 20.96,
+      "old_report_p1": 13.81,
+      "same_gross_cash_recomputed": {
+        "revenue_cny_100m": 131.075,
+        "gross_cny_100m": 65.4,
+        "pretax_profit_cny_100m": 48.069375,
+        "parent_profit_cny_100m": 25.660634109375,
+        "operating_equity_cny_100m": 384.909511640625,
+        "capital_adjustment_cny_100m": 78.620274,
+        "v50_unrounded": 20.96173608613724,
+        "v50_display": 20.96,
+        "p1_unrounded": 13.80456091688654,
+        "p1_display": 13.8
+      },
+      "same_compensation_reserve_as_codex_conditional": {
+        "revenue_cny_100m": 131.075,
+        "gross_cny_100m": 65.4,
+        "pretax_profit_cny_100m": 48.069375,
+        "parent_profit_cny_100m": 25.660634109375,
+        "operating_equity_cny_100m": 384.909511640625,
+        "capital_adjustment_cny_100m": 77.839774,
+        "v50_unrounded": 20.926440328405903,
+        "v50_display": 20.93,
+        "p1_unrounded": 13.781316542674992,
+        "p1_display": 13.78
+      },
+      "scope": "sensitivity only; original official base P1 11.46 is unaffected; compensation reserve is a harmonized assumption, not observed payment"
+    },
+    "explanation": "Deterministic evidence/encoding correction is not proof of free cash value. Numerical adoption remains conditional."
+  },
+  "adoptable_p1": {
+    "codex": null,
+    "dsh": null
+  },
+  "conditional_capital_cases": [
+    {
+      "case": "q_zero_original_dsh",
+      "q_cny_100m": 0.0,
+      "K_cny_100m": 77.839774,
+      "status": "zero contribution is an unproven endpoint, not a default conservative fact",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 0.0,
+            "v50_unrounded": 10.19393940781295,
+            "v50_display": 10.19,
+            "p1_unrounded": 6.9612373428073075,
+            "p1_display": 6.96
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 0.0,
+            "v50_unrounded": 17.83705711770115,
+            "v50_display": 17.84,
+            "p1_unrounded": 12.18056956453576,
+            "p1_display": 12.18
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 0.0,
+            "v50_unrounded": 32.19906486827059,
+            "v50_display": 32.2,
+            "p1_unrounded": 21.988097417244617,
+            "p1_display": 21.99
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 0.0,
+            "v50_unrounded": 9.941366040582347,
+            "v50_display": 9.94,
+            "p1_unrounded": 6.546986019685909,
+            "p1_display": 6.55
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 0.0,
+            "v50_unrounded": 17.40637139187031,
+            "v50_display": 17.41,
+            "p1_unrounded": 11.46313994383011,
+            "p1_display": 11.46
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 0.0,
+            "v50_unrounded": 29.046199717997613,
+            "v50_display": 29.05,
+            "p1_unrounded": 19.12866528628451,
+            "p1_display": 19.13
+          }
+        }
+      }
+    },
+    {
+      "case": "q_10",
+      "q_cny_100m": 10.0,
+      "K_cny_100m": 67.839774,
+      "status": "diagnostic",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 10.0,
+            "v50_unrounded": 10.646159237810863,
+            "v50_display": 10.65,
+            "p1_unrounded": 7.270049220316282,
+            "p1_display": 7.27
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 10.0,
+            "v50_unrounded": 18.28927694769906,
+            "v50_display": 18.29,
+            "p1_unrounded": 12.489381442044735,
+            "p1_display": 12.49
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 10.0,
+            "v50_unrounded": 32.6512846982685,
+            "v50_display": 32.65,
+            "p1_unrounded": 22.296909294753593,
+            "p1_display": 22.3
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 10.0,
+            "v50_unrounded": 10.393585870580258,
+            "v50_display": 10.39,
+            "p1_unrounded": 6.844799910929336,
+            "p1_display": 6.84
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 10.0,
+            "v50_unrounded": 17.85859122186822,
+            "v50_display": 17.86,
+            "p1_unrounded": 11.760953835073535,
+            "p1_display": 11.76
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 10.0,
+            "v50_unrounded": 29.498419547995525,
+            "v50_display": 29.5,
+            "p1_unrounded": 19.426479177527934,
+            "p1_display": 19.43
+          }
+        }
+      }
+    },
+    {
+      "case": "q_20",
+      "q_cny_100m": 20.0,
+      "K_cny_100m": 57.839774,
+      "status": "diagnostic",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 20.0,
+            "v50_unrounded": 11.098379067808775,
+            "v50_display": 11.1,
+            "p1_unrounded": 7.578861097825257,
+            "p1_display": 7.58
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 20.0,
+            "v50_unrounded": 18.741496777696973,
+            "v50_display": 18.74,
+            "p1_unrounded": 12.79819331955371,
+            "p1_display": 12.8
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 20.0,
+            "v50_unrounded": 33.10350452826641,
+            "v50_display": 33.1,
+            "p1_unrounded": 22.605721172262566,
+            "p1_display": 22.61
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 20.0,
+            "v50_unrounded": 10.845805700578172,
+            "v50_display": 10.85,
+            "p1_unrounded": 7.142613802172761,
+            "p1_display": 7.14
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 20.0,
+            "v50_unrounded": 18.310811051866132,
+            "v50_display": 18.31,
+            "p1_unrounded": 12.05876772631696,
+            "p1_display": 12.06
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 20.0,
+            "v50_unrounded": 29.95063937799344,
+            "v50_display": 29.95,
+            "p1_unrounded": 19.72429306877136,
+            "p1_display": 19.72
+          }
+        }
+      }
+    },
+    {
+      "case": "reserve_50pct_planned_overseas_proceeds",
+      "q_cny_100m": 38.529637,
+      "K_cny_100m": 39.310137,
+      "status": "assume all overseas 50% budget is required for already-valued output; NOT established",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 38.529637,
+            "v50_unrounded": 11.936325997215079,
+            "v50_display": 11.94,
+            "p1_unrounded": 8.151078296978234,
+            "p1_display": 8.15
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 38.529637,
+            "v50_unrounded": 19.579443707103277,
+            "v50_display": 19.58,
+            "p1_unrounded": 13.370410518706686,
+            "p1_display": 13.37
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 38.529637,
+            "v50_unrounded": 33.94145145767271,
+            "v50_display": 33.94,
+            "p1_unrounded": 23.177938371415543,
+            "p1_display": 23.18
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 38.529637,
+            "v50_unrounded": 11.683752629984475,
+            "v50_display": 11.68,
+            "p1_unrounded": 7.694452132002576,
+            "p1_display": 7.69
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 38.529637,
+            "v50_unrounded": 19.148757981272436,
+            "v50_display": 19.15,
+            "p1_unrounded": 12.610606056146775,
+            "p1_display": 12.61
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 38.529637,
+            "v50_unrounded": 30.788586307399743,
+            "v50_display": 30.79,
+            "p1_unrounded": 20.276131398601173,
+            "p1_display": 20.28
+          }
+        }
+      }
+    },
+    {
+      "case": "q_40",
+      "q_cny_100m": 40.0,
+      "K_cny_100m": 37.839774,
+      "status": "diagnostic",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 40.0,
+            "v50_unrounded": 12.002818727804602,
+            "v50_display": 12.0,
+            "p1_unrounded": 8.196484852843206,
+            "p1_display": 8.2
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 40.0,
+            "v50_unrounded": 19.6459364376928,
+            "v50_display": 19.65,
+            "p1_unrounded": 13.41581707457166,
+            "p1_display": 13.42
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 40.0,
+            "v50_unrounded": 34.007944188262236,
+            "v50_display": 34.01,
+            "p1_unrounded": 23.223344927280518,
+            "p1_display": 23.22
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 40.0,
+            "v50_unrounded": 11.750245360573997,
+            "v50_display": 11.75,
+            "p1_unrounded": 7.738241584659612,
+            "p1_display": 7.74
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 40.0,
+            "v50_unrounded": 19.21525071186196,
+            "v50_display": 19.22,
+            "p1_unrounded": 12.65439550880381,
+            "p1_display": 12.65
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 40.0,
+            "v50_unrounded": 30.855079037989263,
+            "v50_display": 30.86,
+            "p1_unrounded": 20.31992085125821,
+            "p1_display": 20.32
+          }
+        }
+      }
+    },
+    {
+      "case": "q_60",
+      "q_cny_100m": 60.0,
+      "K_cny_100m": 17.839774,
+      "status": "diagnostic",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 60.0,
+            "v50_unrounded": 12.907258387800427,
+            "v50_display": 12.91,
+            "p1_unrounded": 8.814108607861156,
+            "p1_display": 8.81
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 60.0,
+            "v50_unrounded": 20.550376097688627,
+            "v50_display": 20.55,
+            "p1_unrounded": 14.033440829589608,
+            "p1_display": 14.03
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 60.0,
+            "v50_unrounded": 34.91238384825806,
+            "v50_display": 34.91,
+            "p1_unrounded": 23.840968682298467,
+            "p1_display": 23.84
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 60.0,
+            "v50_unrounded": 12.654685020569822,
+            "v50_display": 12.65,
+            "p1_unrounded": 8.333869367146463,
+            "p1_display": 8.33
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 60.0,
+            "v50_unrounded": 20.119690371857786,
+            "v50_display": 20.12,
+            "p1_unrounded": 13.250023291290661,
+            "p1_display": 13.25
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 60.0,
+            "v50_unrounded": 31.75951869798509,
+            "v50_display": 31.76,
+            "p1_unrounded": 20.91554863374506,
+            "p1_display": 20.92
+          }
+        }
+      }
+    },
+    {
+      "case": "reserve_h1_all_commitments",
+      "q_cny_100m": 70.828068405,
+      "K_cny_100m": 7.011705595,
+      "status": "6/30 capital+investment commitment magnitude only; NOT verified unpaid at 11/12",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 70.828068405,
+            "v50_unrounded": 13.396925113131914,
+            "v50_display": 13.4,
+            "p1_unrounded": 9.148492221255522,
+            "p1_display": 9.15
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 70.828068405,
+            "v50_unrounded": 21.040042823020112,
+            "v50_display": 21.04,
+            "p1_unrounded": 14.367824442983974,
+            "p1_display": 14.37
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 70.828068405,
+            "v50_unrounded": 35.40205057358955,
+            "v50_display": 35.4,
+            "p1_unrounded": 24.175352295692832,
+            "p1_display": 24.18
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 70.828068405,
+            "v50_unrounded": 13.144351745901309,
+            "v50_display": 13.14,
+            "p1_unrounded": 8.656344285780767,
+            "p1_display": 8.66
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 70.828068405,
+            "v50_unrounded": 20.60935709718927,
+            "v50_display": 20.61,
+            "p1_unrounded": 13.572498209924966,
+            "p1_display": 13.57
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 70.828068405,
+            "v50_unrounded": 32.249185423316575,
+            "v50_display": 32.25,
+            "p1_unrounded": 21.238023552379364,
+            "p1_display": 21.24
+          }
+        }
+      }
+    },
+    {
+      "case": "reserve_h1_capital_commitments",
+      "q_cny_100m": 73.470648405,
+      "K_cny_100m": 4.369125595,
+      "status": "6/30 capital commitment magnitude only; NOT verified unpaid at 11/12",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 73.470648405,
+            "v50_unrounded": 13.516427820967502,
+            "v50_display": 13.52,
+            "p1_unrounded": 9.230098230382287,
+            "p1_display": 9.23
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 73.470648405,
+            "v50_unrounded": 21.159545530855702,
+            "v50_display": 21.16,
+            "p1_unrounded": 14.449430452110741,
+            "p1_display": 14.45
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 73.470648405,
+            "v50_unrounded": 35.52155328142514,
+            "v50_display": 35.52,
+            "p1_unrounded": 24.256958304819598,
+            "p1_display": 24.26
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 73.470648405,
+            "v50_unrounded": 13.263854453736899,
+            "v50_display": 13.26,
+            "p1_unrounded": 8.735043989052972,
+            "p1_display": 8.74
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 73.470648405,
+            "v50_unrounded": 20.72885980502486,
+            "v50_display": 20.73,
+            "p1_unrounded": 13.651197913197171,
+            "p1_display": 13.65
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 73.470648405,
+            "v50_unrounded": 32.36868813115217,
+            "v50_display": 32.37,
+            "p1_unrounded": 21.31672325565157,
+            "p1_display": 21.32
+          }
+        }
+      }
+    },
+    {
+      "case": "q_full_original_codex",
+      "q_cny_100m": 77.839774,
+      "K_cny_100m": 0.0,
+      "status": "full net contribution is conditional on no unaccounted required investment/uses, NOT verified free cash",
+      "models": {
+        "codex": {
+          "low": {
+            "revenue_cny_100m": 117.0,
+            "gross_cny_100m": 53.4,
+            "pretax_profit_cny_100m": 36.125,
+            "parent_profit_cny_100m": 18.785,
+            "operating_equity_cny_100m": 225.42,
+            "capital_adjustment_cny_100m": 77.839774,
+            "v50_unrounded": 13.714008344348546,
+            "v50_display": 13.71,
+            "p1_unrounded": 9.365022018188734,
+            "p1_display": 9.37
+          },
+          "base": {
+            "revenue_cny_100m": 133.5,
+            "gross_cny_100m": 66.4,
+            "pretax_profit_cny_100m": 48.5875,
+            "parent_profit_cny_100m": 26.295555,
+            "operating_equity_cny_100m": 394.433325,
+            "capital_adjustment_cny_100m": 77.839774,
+            "v50_unrounded": 21.357126054236744,
+            "v50_display": 21.36,
+            "p1_unrounded": 14.584354239917188,
+            "p1_display": 14.58
+          },
+          "high": {
+            "revenue_cny_100m": 165.0,
+            "gross_cny_100m": 93.2,
+            "pretax_profit_cny_100m": 72.0,
+            "parent_profit_cny_100m": 39.5568,
+            "operating_equity_cny_100m": 712.0224,
+            "capital_adjustment_cny_100m": 77.839774,
+            "v50_unrounded": 35.719133804806184,
+            "v50_display": 35.72,
+            "p1_unrounded": 24.391882092626044,
+            "p1_display": 24.39
+          }
+        },
+        "dsh": {
+          "low": {
+            "revenue_cny_100m": 116.0,
+            "gross_cny_100m": 51.875,
+            "pretax_profit_cny_100m": 34.795,
+            "parent_profit_cny_100m": 18.3195675,
+            "operating_equity_cny_100m": 219.83481,
+            "capital_adjustment_cny_100m": 77.839774,
+            "v50_unrounded": 13.461434977117941,
+            "v50_display": 13.46,
+            "p1_unrounded": 8.86516261853079,
+            "p1_display": 8.87
+          },
+          "base": {
+            "revenue_cny_100m": 131.075,
+            "gross_cny_100m": 65.4,
+            "pretax_profit_cny_100m": 48.069375,
+            "parent_profit_cny_100m": 25.660634109375,
+            "operating_equity_cny_100m": 384.909511640625,
+            "capital_adjustment_cny_100m": 77.839774,
+            "v50_unrounded": 20.926440328405903,
+            "v50_display": 20.93,
+            "p1_unrounded": 13.781316542674992,
+            "p1_display": 13.78
+          },
+          "high": {
+            "revenue_cny_100m": 153.0,
+            "gross_cny_100m": 84.25,
+            "pretax_profit_cny_100m": 65.934,
+            "parent_profit_cny_100m": 35.6834808,
+            "operating_equity_cny_100m": 642.3026544,
+            "capital_adjustment_cny_100m": 77.839774,
+            "v50_unrounded": 32.56626865453321,
+            "v50_display": 32.57,
+            "p1_unrounded": 21.44684188512939,
+            "p1_display": 21.45
+          }
+        }
+      }
+    }
+  ],
+  "cross_model_decomposition": {
+    "path": "DSH original -> add q=77.839774 with DSH assumptions/discounts -> switch to Codex operating assumptions -> switch to Codex discounts; diagnostic attribution only",
+    "v50_cash_delta": 3.520068936535595,
+    "v50_operating_delta": 0.4306857258308413,
+    "v50_total_delta": 3.9507546623664367,
+    "p1_cash_delta": 2.3181765988448815,
+    "p1_operating_delta": 0.28363239160315884,
+    "p1_discount_delta": 0.5194053056390376,
+    "p1_total_delta": 3.121214296087078
+  },
+  "operating_assumption_waterfall_dsh_to_codex": [
+    {
+      "parameter_group": "gold_price",
+      "before": {
+        "gold_price": 845.0
+      },
+      "after": {
+        "gold_price": 900.0
+      },
+      "v50_delta": 2.4870124588844615,
+      "p1_delta_at_dsh_discounts": 1.6378469249229508
+    },
+    {
+      "parameter_group": "production",
+      "before": {
+        "tonnes": 13.5
+      },
+      "after": {
+        "tonnes": 13.0
+      },
+      "v50_delta": -0.7740087914628135,
+      "p1_delta_at_dsh_discounts": -0.5097312297057505
+    },
+    {
+      "parameter_group": "unit_cost",
+      "before": {
+        "unit_cost": 405.0
+      },
+      "after": {
+        "unit_cost": 420.0
+      },
+      "v50_delta": -0.7061132834397597,
+      "p1_delta_at_dsh_discounts": -0.46501796394208816
+    },
+    {
+      "parameter_group": "other_revenue",
+      "before": {
+        "other_revenue": 17.0
+      },
+      "after": {
+        "other_revenue": 16.5
+      },
+      "v50_delta": 0.013579101604610764,
+      "p1_delta_at_dsh_discounts": 0.008942653152732464
+    },
+    {
+      "parameter_group": "other_gross",
+      "before": {
+        "other_gross": 6.0
+      },
+      "after": {
+        "other_gross": 4.0
+      },
+      "v50_delta": -0.7242187522459074,
+      "p1_delta_at_dsh_discounts": -0.4769415014790648
+    },
+    {
+      "parameter_group": "revenue_tax",
+      "before": {
+        "revenue_tax": 0.075
+      },
+      "after": {
+        "revenue_tax": 0.075
+      },
+      "v50_delta": 0.0,
+      "p1_delta_at_dsh_discounts": 0.0
+    },
+    {
+      "parameter_group": "operating_and_financing_expenses",
+      "before": {
+        "opex": 7.5,
+        "finance": 0.0
+      },
+      "after": {
+        "opex": 6.8,
+        "finance": 1.0
+      },
+      "v50_delta": -0.10863281283688611,
+      "p1_delta_at_dsh_discounts": -0.07154122522185971
+    },
+    {
+      "parameter_group": "income_tax",
+      "before": {
+        "income_tax": 0.345
+      },
+      "after": {
+        "income_tax": 0.34
+      },
+      "v50_delta": 0.13430526192651918,
+      "p1_delta_at_dsh_discounts": 0.08844807329432847
+    },
+    {
+      "parameter_group": "parent_share",
+      "before": {
+        "parent_share": 0.815
+      },
+      "after": {
+        "parent_share": 0.82
+      },
+      "v50_delta": 0.10876254340061677,
+      "p1_delta_at_dsh_discounts": 0.07162666058191017
+    },
+    {
+      "parameter_group": "pe",
+      "before": {
+        "pe": 15.0
+      },
+      "after": {
+        "pe": 15.0
+      },
+      "v50_delta": 0.0,
+      "p1_delta_at_dsh_discounts": 0.0
+    }
+  ],
+  "sensitivities_not_new_forecasts": {
+    "codex": {
+      "per_10_cny_100m_capital_v50": 0.45221982999791277,
+      "per_10_cny_100m_capital_p1": 0.3088118775089747,
+      "per_100_cny_gram_gold_price_v50": 4.414522497357475,
+      "per_100_cny_gram_gold_price_p1": 3.0145891229954724,
+      "per_1x_pe_v50": 1.1891371411800766,
+      "per_1x_pe_p1": 0.8120379709690507,
+      "pe_12_15_18_at_original_capital": {
+        "12": {
+          "revenue_cny_100m": 133.5,
+          "gross_cny_100m": 66.4,
+          "pretax_profit_cny_100m": 48.5875,
+          "parent_profit_cny_100m": 26.295555,
+          "operating_equity_cny_100m": 315.54666,
+          "capital_adjustment_cny_100m": 77.839774,
+          "v50_unrounded": 17.789714630696515,
+          "v50_display": 17.79,
+          "p1_unrounded": 12.148240327010036,
+          "p1_display": 12.15
+        },
+        "15": {
+          "revenue_cny_100m": 133.5,
+          "gross_cny_100m": 66.4,
+          "pretax_profit_cny_100m": 48.5875,
+          "parent_profit_cny_100m": 26.295555,
+          "operating_equity_cny_100m": 394.433325,
+          "capital_adjustment_cny_100m": 77.839774,
+          "v50_unrounded": 21.357126054236744,
+          "v50_display": 21.36,
+          "p1_unrounded": 14.584354239917188,
+          "p1_display": 14.58
+        },
+        "18": {
+          "revenue_cny_100m": 133.5,
+          "gross_cny_100m": 66.4,
+          "pretax_profit_cny_100m": 48.5875,
+          "parent_profit_cny_100m": 26.295555,
+          "operating_equity_cny_100m": 473.31999,
+          "capital_adjustment_cny_100m": 77.839774,
+          "v50_unrounded": 24.924537477776973,
+          "v50_display": 24.92,
+          "p1_unrounded": 17.02046815282434,
+          "p1_display": 17.02
+        }
+      },
+      "rv5_zero_diagnostic_not_adopted_p1": 16.573129818087715
+    },
+    "dsh": {
+      "per_10_cny_100m_capital_v50": 0.45221982999791277,
+      "per_10_cny_100m_capital_p1": 0.29781389124342544,
+      "per_100_cny_gram_gold_price_v50": 4.521840834335384,
+      "per_100_cny_gram_gold_price_p1": 2.9779034998599108,
+      "per_1x_pe_v50": 1.1604247594580206,
+      "per_1x_pe_p1": 0.7642093295886739,
+      "pe_12_15_18_at_original_capital": {
+        "12": {
+          "revenue_cny_100m": 131.075,
+          "gross_cny_100m": 65.4,
+          "pretax_profit_cny_100m": 48.069375,
+          "parent_profit_cny_100m": 25.660634109375,
+          "operating_equity_cny_100m": 307.9276093125,
+          "capital_adjustment_cny_100m": 0.0,
+          "v50_unrounded": 13.925097113496246,
+          "v50_display": 13.93,
+          "p1_unrounded": 9.170511955064088,
+          "p1_display": 9.17
+        },
+        "15": {
+          "revenue_cny_100m": 131.075,
+          "gross_cny_100m": 65.4,
+          "pretax_profit_cny_100m": 48.069375,
+          "parent_profit_cny_100m": 25.660634109375,
+          "operating_equity_cny_100m": 384.909511640625,
+          "capital_adjustment_cny_100m": 0.0,
+          "v50_unrounded": 17.40637139187031,
+          "v50_display": 17.41,
+          "p1_unrounded": 11.46313994383011,
+          "p1_display": 11.46
+        },
+        "18": {
+          "revenue_cny_100m": 131.075,
+          "gross_cny_100m": 65.4,
+          "pretax_profit_cny_100m": 48.069375,
+          "parent_profit_cny_100m": 25.660634109375,
+          "operating_equity_cny_100m": 461.89141396875,
+          "capital_adjustment_cny_100m": 0.0,
+          "v50_unrounded": 20.887645670244368,
+          "v50_display": 20.89,
+          "p1_unrounded": 13.75576793259613,
+          "p1_display": 13.76
+        }
+      },
+      "rv5_zero_diagnostic_not_adopted_p1": 13.646595171226322,
+      "rv5_16_to_12_original_capital_p1": 12.009003750679163,
+      "rv5_16_to_12_original_capital_delta": 0.5458638068490529
+    }
+  },
+  "reverse_pe_diagnostic_not_dcf": {
+    "market_date": "2026-11-11",
+    "price_a_cny": 39.3,
+    "a_price_equivalent_equity_cny_100m": 869.046366237,
+    "combined_a_h_market_cap": null,
+    "cash_cases": {
+      "q_zero_original_dsh": {
+        "required_parent_profit_at_15pe_cny_100m": 57.9364244158,
+        "codex_other_inputs_fixed_required_gold_price_cny_gram": 1386.189455261504
+      },
+      "q_full_original_codex": {
+        "required_parent_profit_at_15pe_cny_100m": 52.74710614913333,
+        "codex_other_inputs_fixed_required_gold_price_cny_gram": 1306.4510704499485
+      }
+    }
+  },
+  "unresolved": [
+    "11/12 actual post-issue cash, final issue costs/FX, paid compensation and parent ownership/restrictions",
+    "mine-by-mine budget and remaining cost to achieve original 2027 production, separating existing funded projects, incremental capital and maintenance",
+    "rolling 6/30 commitments through 9/30 and 11/12 to avoid deducting already-paid capex twice",
+    "remaining old IPO cash use and old cash/assets/debt treatment already implicit in net-profit PE",
+    "independent loss calibration for r_v5 beyond lower gold-price assumptions and PE; no mechanical discount removal",
+    "mine-life and sustaining/growth capex schedule needed for a defensible DCF; 12/15/18 PE remains original research judgment"
+  ],
+  "control_policy": "retain original frozen mode and all entry/add/holding constraints; isolated diagnostics do not reopen any gate",
+  "diagnostic_interval_warning": "q in 0..77.839774 is a diagnostic parameter interval, NOT a confidence interval or credible fair-value bound; neither endpoint is verified. K may exceed this interval in adverse cases; new assets omitted from operating PE could also add value.",
+  "checks_passed": [
+    "11 frozen original files and 6 source extracts match SHA-256; all disclosure dates <= valuation date",
+    "share count, HKD/CNY direction, compensation reserve and all five original discounts reconcile",
+    "9M cash-flow statement reconciles; 9M OCF and paid capex are not added/deducted a second time",
+    "both r2 maps fully reconstructed to displayed precision, including Codex P1 interval and DSH base-only scope",
+    "old equivalent PE encoding equals explicit operating PE + capital bridge; representation correction has zero price delta",
+    "sequential attribution reconciles exactly; path and interactions disclosed",
+    "operating assumption waterfall reconciles; finance grouped with operating expenses to avoid artificial classification effects",
+    "reverse-price check uses only original 11/11 A-share price; no current quotes or new company data"
+  ]
+}

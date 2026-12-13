@@ -1,0 +1,89 @@
+{
+  "schema_version": "research-jev-candidates/v1",
+  "purpose": "annual_sections",
+  "query": "Entity taxation, equity-method earnings reconciliation, capital payables and placement allocation",
+  "selection_complete": true,
+  "candidates": [
+    {
+      "id": "annual2026-83-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p83_extra.txt",
+      "sha256": "62e57c74ec364be166bd27b7fdb7fb7ae25780d534a95a6940fd50a035ce3404",
+      "start": 0,
+      "end": 2490,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 83"
+    },
+    {
+      "id": "annual2026-219-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p219_extra.txt",
+      "sha256": "3159889fed23d8c4fa893883109d0741ddb0323373a346e8678dbb815f222cec",
+      "start": 0,
+      "end": 1998,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 219"
+    },
+    {
+      "id": "annual2026-220-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p220_extra.txt",
+      "sha256": "413ea111d82b37eb582ee2d53832007c6446d6e160b4e692ddd28f86bd436e0c",
+      "start": 0,
+      "end": 3425,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 220"
+    },
+    {
+      "id": "annual2026-221-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p221_extra.txt",
+      "sha256": "0934d50d2e9a5bd975eacd588990e58e5acc8a891f00880086a714935fddfb7b",
+      "start": 0,
+      "end": 2315,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 221"
+    },
+    {
+      "id": "annual2026-222-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p222_extra.txt",
+      "sha256": "42f5e0e2ff79dad4acaf72c9fde574353d1f141b2afdd08559b1b803ad9a0a68",
+      "start": 0,
+      "end": 3259,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 222"
+    },
+    {
+      "id": "annual2026-235-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p235_extra.txt",
+      "sha256": "bf72c6b8cad283849e4436d4b98799f352fda8c06156e3d1660e3fd4ff596d23",
+      "start": 0,
+      "end": 2249,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 235"
+    },
+    {
+      "id": "annual2026-241-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/annual2026_p241_extra.txt",
+      "sha256": "41dd7d13bd006303bade5284abd343196bb59a2b360be13a1cab25290f2d1a77",
+      "start": 0,
+      "end": 1934,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "annual2026 PDF page 241"
+    },
+    {
+      "id": "june2026-14-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/june2026_p14_extra.txt",
+      "sha256": "5041e2367357f44c735399f6b3a66c213348925c0b441eb549c348409333a083",
+      "start": 0,
+      "end": 3175,
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "june2026 PDF page 14"
+    },
+    {
+      "id": "placing20260826-2-extra",
+      "path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_review_20261115_r3/review/alibaba/output/source_review/jev/materials/placing20260826_p2_extra.txt",
+      "sha256": "6e80d9eb028b544682712a5693cf6aa5210d7b7506a6938ff78b74a83149694b",
+      "start": 0,
+      "end": 2173,
+      "public_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "title": "placing20260826 PDF page 2"
+    }
+  ]
+}

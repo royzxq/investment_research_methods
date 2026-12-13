@@ -1,0 +1,58 @@
+28            XIAOMI CORPORATION
+
+
+
+
+MANAGEMENT DISCUSSION AND ANALYSIS
+
+
+
+
+Consolidated Statement of Cash Flows
+
+                                                                                                                         Unaudited
+                                                                                                                    Six months ended
+                                                                                                           June 30, 2026                 June 30, 2025
+                                                                                                                        (RMB in millions)
+
+
+  Net cash generated from operating activities(1)                                                                   2,050.2                      28,054.7
+  Net cash generated from/(used in) investing activities                                                          18,222.7                      (60,128.6)
+                                                                          (1)
+  Net cash (used in)/generated from financing activities                                                           (9,704.5)                     34,434.3
+  Net increase in cash and cash equivalents                                                                        10,568.4                       2,360.4
+  Cash and cash equivalents at the beginning of the period                                                         26,914.4                      33,661.4
+  Effects of exchange rate changes on cash and cash equivalents                                                       (230.4)                        (13.8)
+
+
+  Cash and cash equivalents at the end of the period                                                               37,252.4                      36,008.0
+
+
+Note:
+
+
+(1)     Excluding (1) the change of trade payables related to the finance factoring business; (2) the change of loan and interest receivables and
+        impairment provision for loan receivables mainly resulting from the fintech business; (3) the change of restricted cash resulting from the fintech
+        business; and (4) the change of deposits from customers resulting from the Airstar Bank, the net cash generated from operating activities was
+        RMB6.0 billion and RMB25.9 billion in the first half of 2026 and 2025, respectively. Excluding the change of borrowings for the finance factoring
+        business, the net cash used in financing activities was RMB12.1 billion in the first half of 2026 and the net cash generated from financing activities
+        was RMB34.8 billion in the first half of 2025. The information in this footnote is based on the management accounts of the Group, which have not
+        been audited or reviewed by the Group’s auditor. The accounting policies applied in the preparation of the management accounts are consistent
+
+        with those used for other figures in this interim report.
+
+
+
+
+Net Cash Generated from Operating Activities
+Net cash generated from our operating activities represents the cash generated from our operations minus the
+income tax paid. Cash generated from our operations primarily comprises our profit before income tax adjusted by
+non-cash items and changes in working capital.
+
+
+In the first half of 2026, our net cash generated from operating activities was RMB2.1 billion, representing cash
+generated from operations of RMB8.7 billion minus income tax paid of RMB6.6 billion. Cash generated from
+operations was primarily attributed to our profit before income tax of RMB17.3 billion, mainly adjusted by a fair
+value gain on financial instruments measured at fair value through profit or loss of RMB7.3 billion, an increase in
+inventories of RMB9.3 billion and an increase in prepayments and other receivables of RMB2.5 billion, partially offset
+by an increase in trade payables of RMB10.4 billion.

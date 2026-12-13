@@ -1,0 +1,43 @@
+=== PDF page 20 ===
+
+ 
+19 
+ 
+ 
+ALIBABA GROUP HOLDING LIMITED 
+UNAUDITED CONSOLIDATED BALANCE SHEETS 
+ 
+ As of March 31, As of June 30, 
+ 2026 2026 
+ RMB RMB US$ 
+ (in millions) 
+Assets    
+Current assets:    
+Cash and cash equivalents 131,530 142,914 21,063 
+Short-term investments 155,310 154,653 22,793 
+Restricted cash and escrow receivables 42,038 42,585 6,276 
+Equity securities and other investments 30,054 88,130 12,989 
+Prepayments, receivables and other assets 251,837 296,572 43,709 
+Total current assets 610,769 724,854 106,830 
+    
+Equity securities and other investments 449,942 343,018 50,555 
+Prepayments, receivables and other assets 94,996 119,377 17,594 
+Investment in equity method investees 206,803 203,207 29,949 
+Property and equipment, net 282,699 312,497 46,056 
+Intangible assets, net 16,983 16,700 2,461 
+Goodwill 247,378 242,456 35,734 
+Total assets 1,909,570 1,962,109 289,179 
+    
+Liabilities, Mezzanine Equity and Shareholders’ 
+Equity    
+Current liabilities:    
+Current bank borrowings 28,224 30,614 4,512 
+Income tax payable 10,630 9,204 1,357 
+Accrued expenses, accounts payable and other 
+liabilities 359,893 412,767 60,834 
+Merchant deposits 236 233 34 
+Deferred revenue and customer advances 77,415 79,439 11,708 
+Total current liabilities 476,398 532,257 78,445 
+ 
+ 
+
