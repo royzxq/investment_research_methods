@@ -72,10 +72,11 @@ def atomic_json(path, value):
 
 
 @contextmanager
-def queue_lock(root):
+def queue_lock(root, *, shared=False):
     root.mkdir(parents=True, exist_ok=True)
     with (root / 'queue.lock').open('a') as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        mode = fcntl.LOCK_SH if shared else fcntl.LOCK_EX
+        fcntl.flock(stream, mode | fcntl.LOCK_NB)
         try:
             yield
         finally:

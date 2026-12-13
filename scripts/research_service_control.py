@@ -29,6 +29,16 @@ def _known_calendar(value):
                     for item, minute in zip(value, (0, 15, 30, 45))))
 
 
+def _loaded_service(target):
+    current = subprocess.run(['launchctl', 'print', target], capture_output=True,
+                             text=True, timeout=30)
+    if current.returncode == 0:
+        return current.stdout
+    if current.returncode == 113 and 'Could not find service' in current.stderr:
+        return None
+    raise RuntimeError(f'无法确认服务状态：{current.stderr.strip()}')
+
+
 def manage(action):
     if action not in {'start', 'stop'}:
         raise ValueError('unknown service action')
@@ -52,18 +62,20 @@ def manage(action):
                 or 'StartInterval' in settings):
             raise ValueError('已安装 plist 不符合每日05:00排期，请按 deploy/README.md 重新安装。')
     try:
-        # Prevent a scheduled invocation from claiming work between print and bootout.
-        with queue_lock(ROOT / 'output/research_queue'):
-            current = subprocess.run(['launchctl', 'print', target], capture_output=True,
-                                     text=True, timeout=30)
-            loaded = current.returncode == 0
-            if not loaded and not (current.returncode == 113 and 'Could not find service' in current.stderr):
-                raise RuntimeError(f'无法确认服务状态：{current.stderr.strip()}')
+        # A shared lock lets a backup continue while excluding new queue writers.
+        with queue_lock(ROOT / 'output/research_queue', shared=(action == 'stop')):
+            current = _loaded_service(target)
+            loaded = current is not None
             if loaded:
-                if re.search(r'^\s*(?:pid = [1-9]\d*|state = running)\s*$', current.stdout, re.M):
+                if re.search(r'^\s*(?:pid = [1-9]\d*|state = running)\s*$', current, re.M):
                     raise RuntimeError('研究仍在运行，本次未启停服务；请等待完成后重试。')
-                subprocess.run(['launchctl', 'bootout', '--wait', target], check=True,
-                               capture_output=True, text=True, timeout=30)
+                try:
+                    subprocess.run(['launchctl', 'bootout', '--wait', target], check=True,
+                                   capture_output=True, text=True, timeout=30)
+                except subprocess.CalledProcessError:
+                    # Two stops can hold shared locks. Confirm the first unloaded it.
+                    if action != 'stop' or _loaded_service(target) is not None:
+                        raise
             if action == 'stop':
                 return '研究定时服务已停止，plist和全部台账保留。' if loaded else '研究定时服务未加载，plist和全部台账保留。'
             subprocess.run(['launchctl', 'enable', target], check=True,
