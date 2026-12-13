@@ -1,6 +1,8 @@
 # 股票投研闭环设计
 
-**状态　提议中，未实施、未采纳**　｜　2026-12-12 · Asia/Shanghai　｜　本地基线 `investment_research_methods@6311914`、`ai_investment@f170361`
+**状态　逐项对账已在本地 dev 实施，后续阶段仍为提案**　｜　2026-12-12 · Asia/Shanghai　｜　设计基线 `investment_research_methods@6311914`、`ai_investment@f170361`
+
+2026-12-13 已将只读对账接入周更，实际核验 42 项，按限定问题接纳三份正式季度复评。见[变化判断及逐项清单](../../research/investment/weekly/2026-12-13/investment-2026-12-13-change-decision-r2.md)和[执行验证](../../research/investment/weekly/2026-12-13/investment-2026-12-13-validation-r2.md)。下文历史样本保留原时点。尚未合入 main，未自动销项、改变调度或按模型表现调权。
 
 **首版要让研究者在周更时查清每项待办的去向。** 哪份报告回答了原问题？哪些证据还缺？谁能确认完成？下次披露后要验证什么？
 
@@ -67,7 +69,7 @@ flowchart LR
 
 ### 3.1 入口和输出
 
-建议新增本地命令 `scripts/investment_review_reconcile.py`。以下是拟议接口，当前仓库尚未提供。先按需运行，验收后可作为完整周更或定向 `refresh` 的只读附件。单独的研究、比较和适配阶段保持原边界。
+现有[只读对账命令](../../scripts/investment_review_reconcile.py)可用于完整周更或定向 `refresh`，见[执行说明](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#逐项对账)。单独的研究、比较和适配阶段保持原边界。
 
 ```sh
 python3 scripts/investment_review_reconcile.py --as-of 2026-12-12 \
@@ -75,8 +77,8 @@ python3 scripts/investment_review_reconcile.py --as-of 2026-12-12 \
 ```
 
 - `--as-of` 以北京时间为界，过去日期取日终，当天取实际运行时点，拒绝未来日期。回放须绑定当时的方法文件及可得证据。拿今天的文件检查旧交接时标明“跨版本诊断”，不当作当时已知。
-- `--compare-handoff` 只指定历史对照，绝不覆盖当前选择器结果。未指定时，展示截至该日可核验的历史分支与差异。多个有效分支不按日期擅自合为一份。
-- 本地输出到 `output/audits/investment/<日期>/<run-id>/`，包含 `investment-review.json` 和同源的 `investment-review.md`。首屏列交接缺口、需要核对的事项和每项下一步。全部可由输入重建。
+- `--compare-handoff` 只指定历史对照，不覆盖当前选择器结果。未指定时按当前方法选取可用交接，无匹配时保留诊断和 `issues=null`，不得报告零待办。
+- 标准输出为 JSON。用 `--data-root` 指定完整本机归档根。原文、回执、指纹、触发日和缺口可复查，人工结论按日期另存周更证据，清单汇入变化报告。
 - 只读本仓材料，无网络、模型调用、生产写入或发信。正式采纳理由与不可重建的判断按[输出契约](../../research/README.md)保存在周更证据或持续跟踪目录，不依赖可清理的审计输出。
 
 ### 3.2 先检查接续，再查个股

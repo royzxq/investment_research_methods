@@ -1,0 +1,164 @@
+{
+  "status": "local_replay_only",
+  "historical": {
+    "SH-600036/codex": {
+      "valuation_date": "2026-12-11",
+      "report_sha256": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104",
+      "map_sha256": "fdcb829d579079fc6e8254f350ecb20f0e1fb295fcb12e745507453f7f57a4e4",
+      "v50": {
+        "low": 38.3,
+        "base": 50.92,
+        "high": 65.66
+      },
+      "p1": 37.26,
+      "t1": "股价≥50.92元/股",
+      "control_states": [
+        "blocked",
+        "blocked",
+        "review_required"
+      ]
+    },
+    "SH-600036/dsh": {
+      "valuation_date": "2026-12-11",
+      "report_sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+      "map_sha256": "76ab05f5976b607a411d241cc37e96e9e55169cc86919841d6e675bd039ab738",
+      "v50": {
+        "low": 39.32,
+        "base": 43.87,
+        "high": 49.14
+      },
+      "p1": 34.36,
+      "t1": "接近V50上沿时复核",
+      "control_states": [
+        "eligible",
+        "blocked",
+        "normal"
+      ]
+    },
+    "HK-01810/codex": {
+      "valuation_date": "2026-12-09",
+      "report_sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "map_sha256": "94729e4f6f3c7e6fb0fcbaa848c1a4a9beac7c67f17c0b786d63451448d676c0",
+      "v50": {
+        "low": 8.165,
+        "base": 15.354,
+        "high": 29.205
+      },
+      "p1": 10.426,
+      "t1": "股价≥13.374港元/股",
+      "control_states": [
+        "blocked",
+        "blocked",
+        "review_required"
+      ]
+    },
+    "HK-01810/dsh": {
+      "valuation_date": "2026-12-09",
+      "report_sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+      "map_sha256": "66b204afa270dba3f7c3b05ffe0a1a6a0df9713b4769ff8502c4d29f2c056942",
+      "v50": {
+        "low": 7.136,
+        "base": 14.454,
+        "high": 21.835
+      },
+      "p1": 10.762,
+      "t1": "股价≥21.835港元/股",
+      "control_states": [
+        "blocked",
+        "blocked",
+        "review_required"
+      ]
+    },
+    "HK-01810/grok": {
+      "valuation_date": "2026-12-09",
+      "report_sha256": "163da66f2f996c8ea55b9ac0164b608203919846d0011e4964bd1e468de3d656",
+      "map_sha256": "30cd2e86079a0fc4f021552ea5f0aaebb5e9957c12d1cc542e4583f83d394878",
+      "v50": {
+        "low": 11.613,
+        "base": 16.25,
+        "high": 22.814
+      },
+      "p1": 12.219,
+      "t1": "接近V50基准时复核",
+      "control_states": [
+        "blocked",
+        "blocked",
+        "review_required"
+      ]
+    }
+  },
+  "pair": {
+    "batch": "c2f7a01a5ed6478e97b37ea58f718905",
+    "created": "2026-12-13T15:47:46.711475+08:00",
+    "methods": {
+      "investment_framework.md": "54b4f747ca89896b17afe7f9e9941bc9586c28a88f86c6fc54f6b5369eb274e2",
+      "investment_framework_compact.md": "96222bf4b34b4be572c7e989c9b563f3ab70a14b3542557f52a17fdd00863ae8",
+      "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+      "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+      "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+      "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+      "ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+      "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+    },
+    "packs": {
+      "SH-600036": {
+        "sha256": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+        "strategy": "dividend",
+        "spread_pp": 3.2251
+      },
+      "HK-01810": {
+        "sha256": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+        "strategy": "non_dividend",
+        "spread_pp": -1.5173
+      }
+    },
+    "maintenance_hash": "4695bbbea53b74b70ac08a071a414a88c59ea837c19f737a2e95d9868a831a7b",
+    "source_count": 99,
+    "prior": {
+      "SH-600036/codex": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104",
+      "SH-600036/dsh": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+      "SH-600036/grok": null,
+      "HK-01810/codex": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5",
+      "HK-01810/dsh": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+      "HK-01810/grok": "163da66f2f996c8ea55b9ac0164b608203919846d0011e4964bd1e468de3d656"
+    },
+    "launch_records": 0,
+    "accepted_records": 0
+  },
+  "independent": {
+    "batch": "0c6adac3acb946519f9f16d3fe3b3ce3",
+    "created": "2026-12-13T15:47:46.711475+08:00",
+    "methods": {
+      "investment_framework.md": "54b4f747ca89896b17afe7f9e9941bc9586c28a88f86c6fc54f6b5369eb274e2",
+      "investment_framework_compact.md": "96222bf4b34b4be572c7e989c9b563f3ab70a14b3542557f52a17fdd00863ae8",
+      "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+      "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+      "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+      "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+      "ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+      "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+    },
+    "packs": {
+      "SH-600036": {
+        "sha256": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+        "strategy": "dividend",
+        "spread_pp": 3.2251
+      },
+      "HK-01810": {
+        "sha256": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+        "strategy": "non_dividend",
+        "spread_pp": -1.5173
+      }
+    },
+    "maintenance_hash": "4695bbbea53b74b70ac08a071a414a88c59ea837c19f737a2e95d9868a831a7b",
+    "source_count": 99,
+    "prior": {
+      "SH-600036/dsh": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+      "HK-01810/dsh": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4"
+    },
+    "launch_records": 0,
+    "accepted_records": 0
+  },
+  "local_links": 36,
+  "replay_sha256": "4f92995b3251c40c0b5d5103015b52f491c21bd7f6bf7f5b9c4cdb6071dce211"
+}

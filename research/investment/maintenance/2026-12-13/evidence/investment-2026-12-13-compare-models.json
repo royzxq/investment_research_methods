@@ -1,0 +1,910 @@
+{
+  "isolated": true,
+  "inputs_created": "2026-12-13T15:47:46.711475+08:00",
+  "methods": {
+    "investment_framework.md": "54b4f747ca89896b17afe7f9e9941bc9586c28a88f86c6fc54f6b5369eb274e2",
+    "investment_framework_compact.md": "96222bf4b34b4be572c7e989c9b563f3ab70a14b3542557f52a17fdd00863ae8",
+    "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+    "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+    "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+    "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+    "ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+    "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+  },
+  "handoff": "4695bbbea53b74b70ac08a071a414a88c59ea837c19f737a2e95d9868a831a7b",
+  "review_guidance_at_freeze": null,
+  "xiaomi_unit_cost_check": {
+    "source": "Q3 2026 pp 10–11, rounded units, includes mix",
+    "currency": "CNY",
+    "unit_cost_delta": 404.4659710676968,
+    "asp_delta": 423.3,
+    "coverage": 1.046565175514236
+  },
+  "window_at_batch_creation": [
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": null,
+      "event_id": null,
+      "as_of": "2026-12-13T15:47:46.711475+08:00",
+      "scheduled_at": "2026-12-15T09:30:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 150133.288525,
+      "remaining_range_seconds": null,
+      "phase": "in_window",
+      "exposure": "unknown",
+      "basis": null,
+      "plan": "unknown",
+      "restriction": "retain_pending_evidence"
+    },
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": null,
+      "event_id": null,
+      "as_of": "2026-12-13T15:47:46.711475+08:00",
+      "scheduled_at": "2026-12-15T10:00:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 151933.288525,
+      "remaining_range_seconds": null,
+      "phase": "in_window",
+      "exposure": "unknown",
+      "basis": null,
+      "plan": "unknown",
+      "restriction": "retain_pending_evidence"
+    }
+  ],
+  "verified_count": 6,
+  "reports": [
+    {
+      "security": "SH-600036",
+      "generator": "codex",
+      "date": "2026-12-13",
+      "batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "isolated_root": "output/dual-stock-20261213/mainpair",
+      "route": "dividend",
+      "pack": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+      "prior": {
+        "date": "2026-12-11",
+        "reverse": {
+          "status": "not_applicable",
+          "model": "other"
+        },
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 38.3,
+          "base": 50.92,
+          "high": 65.66
+        },
+        "p1": 37.26,
+        "t1": "股价≥50.92元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "ADD_PLAN_20261013",
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_BANK_TRANSMISSION",
+              "R14_OIL_CREDIT_EXPOSURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_EVENT_REVIEW"
+            ]
+          }
+        }
+      },
+      "status": "verified",
+      "model": null,
+      "attempt": 1,
+      "configured_profile": "codex-6-2-astra-xhigh-disclosures-v1",
+      "issued_at": "2026-12-13T17:06:21.395721+08:00",
+      "receipt": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/SH-600036/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-codex.md",
+        "sha256": "0aa88018cdc3b8b587eea4b0aba065f8189de274b4dda72d5804626d20f97ea7"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-price-map-codex.json",
+        "sha256": "12d79ce874d9f6c2094d2270e910fbba29cea89e911f0e33d4a0a3fa11dde543"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "原文的人民币T1条件“股价≥50.94元/股”与输入一致。报告选取V50基准价作为复评起点。触价时，评估成熟期ROE和可持续分红能否支撑继续持有的10.5%税前回报要求，据此判断是否减仓或退出。",
+        "citation": "到50.94元，需要成熟ROE达到10.5%，对应分配约6.71元，亦需RWA增速放缓以释放留存。若到65.70元仍以同一ke与近端路径衡量，则须成熟ROE约13.33%、首年分配约9.17元。后两项在上沿还需长期超额回报，而目前能确认的只是1.043元中期方案。故在50.94元即评估存量回报，主要查年度普通利润、留存效率、资本与股息；触价本身只启动评估。",
+        "value": 50.94
+      },
+      "forecasts": 2,
+      "current": {
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 38.32,
+          "base": 50.94,
+          "high": 65.7
+        },
+        "p1": 37.28,
+        "t1": "股价≥50.94元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210",
+              "R6_CN_HOUSING_20261215",
+              "R6_CN_ACTIVITY_20261215"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "ADD_PLAN_20261013",
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_BANK_TRANSMISSION",
+              "R14_OIL_CREDIT_EXPOSURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210",
+              "R6_CN_HOUSING_20261215",
+              "R6_CN_ACTIVITY_20261215"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_EVENT_REVIEW"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "v50_change": 0.02,
+      "p1_change": 0.02,
+      "scope_changes": {}
+    },
+    {
+      "security": "HK-01810",
+      "generator": "codex",
+      "date": "2026-12-13",
+      "batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "isolated_root": "output/dual-stock-20261213/mainpair",
+      "route": "non_dividend",
+      "pack": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+      "prior": {
+        "date": "2026-12-09",
+        "reverse": {
+          "status": "not_applicable",
+          "model": "other"
+        },
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 8.165,
+          "base": 15.354,
+          "high": 29.205
+        },
+        "p1": 10.426,
+        "t1": "股价≥13.374港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_PPI_20261209",
+              "R6_FOMC_SEP_20261209",
+              "R6_US_CPI_20261210"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "ADD_PLAN_20261015",
+              "R14",
+              "R14_ADD",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_PPI_20261209",
+              "R6_FOMC_SEP_20261209",
+              "R6_US_CPI_20261210"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "OCF_REVIEW",
+              "SELL_ALERT_20261023",
+              "THESIS_REVIEW_Q3"
+            ]
+          }
+        }
+      },
+      "status": "verified",
+      "model": null,
+      "attempt": 1,
+      "configured_profile": "codex-6-2-astra-xhigh-disclosures-v1",
+      "issued_at": "2026-12-13T17:09:56.913172+08:00",
+      "receipt": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/HK-01810/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-codex.md",
+        "sha256": "cc5d911a71a519fa881fd62082f890c7d2ebdac8b44a9a6559cf844278d55633"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-price-map-codex.json",
+        "sha256": "7c55a9a5f6e41fedb0fbc9be4be7b3d6aa634fdf0bf1ba6b99dcff891cff23c3"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "报告明确将“股价≥13.712港元/股”设为存量持仓开始评估减仓的条件。在其余假设维持基准时，新业务经营利润率为−7.4667%恰能支持从该价继续持有至2027年末取得10.6416%的年化股东回报。股价超过该点后，维持相同回报需要更高的经营利润率。",
+        "citation": "复评起点取可以对照下一季成本披露的经营边界。固定新业务收入120、毛利率19.2%、费用32，经营率−7.4667%。其余业务、税、股本及资本保持基准，以年度利润及当期留存现金重算的2027期末普通股价值15.247000。以当前人民币资本结构推算的10.6416%股东年回报、固定汇率和零分派计，15.247000/(1.106416)^(383/365)＝13.711983，即**13.712港元**。",
+        "value": 13.712
+      },
+      "forecasts": 2,
+      "current": {
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 8.165,
+          "base": 15.832,
+          "high": 29.952
+        },
+        "p1": 10.75,
+        "t1": "股价≥13.712港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_RETAIL_20261215"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "ADD_PLAN_20261015",
+              "R14",
+              "R14_ADD",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_RETAIL_20261215"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "OCF_REVIEW",
+              "SELL_ALERT_20261023",
+              "THESIS_REVIEW_Q3"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "v50_change": 0.478,
+      "p1_change": 0.324,
+      "scope_changes": {}
+    },
+    {
+      "security": "SH-600036",
+      "generator": "grok",
+      "date": "2026-12-13",
+      "batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "isolated_root": "output/dual-stock-20261213/mainpair",
+      "route": "dividend",
+      "pack": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+      "prior": null,
+      "status": "verified",
+      "model": "grok-4.7",
+      "attempt": 1,
+      "configured_profile": "grok-build-reviewed-pricing-v2",
+      "issued_at": "2026-12-13T17:32:55.286480+08:00",
+      "receipt": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/SH-600036/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-grok.md",
+        "sha256": "07fc74f85078e2de5c4c0816156470172dc6aa6d4838a1fc2cfcf76960280fb4"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-price-map-grok.json",
+        "sha256": "9ad050f0984ca9bad553cc443373898ec0da074c6112b9b3f73bade04fff8b37"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "报告明确选定人民币33.33元/股的V50基准作为持仓复评起点。股价接近该价时，开始评估更高的派息率或股息增速能否支撑继续持有的回报，据此判断是否减仓或退出。",
+        "citation": "T1 取 V50 基准而不是上沿。基准以上的持有回报，依赖更高派息率、更高增速或低于 8.5% 的成本，这些都还没有被最近两年的股息增速证实。上沿 53.44 元要第四季度增 6%、派息率 38%、阶段增长 4% 和 7.5% 成本同时成立。较早的复评起点因此是基准。正式条件是接近 V50 基准时复核，交付时按基准 33.33 元执行。2026-12-11 收盘 42.51 元已经高于该起点，也高于 P1。到价后的判断是：现金分红机制没有被证伪，所以不要求退出；但按 8.5% 成本，42.51 元上的前瞻回报不足，不能把到价写成继续加仓。",
+        "value": 33.33
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 19.76,
+          "base": 33.33,
+          "high": 53.44
+        },
+        "p1": 29.13,
+        "t1": "接近V50基准时复核",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "D5/deepening",
+              "R6_US_EMPLOYMENT_20261204"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5/deepening",
+              "R6_US_EMPLOYMENT_20261204"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "original_basis_test": {
+        "source": "L78–92, L172",
+        "dps": 2.054596967398914,
+        "explicit_pv": 8.820387147499433,
+        "terminal_pv": 24.50771388659583,
+        "terminal_share": 0.7353468432397029,
+        "value": 33.32810103409526,
+        "value_at_codex_cost_only": 25.68630396404719,
+        "cost_at_price": 0.07067768198109359,
+        "cost_price_check": 42.51,
+        "growth_at_price": 0.03693049891493698,
+        "growth_price_check": 42.510000000000005
+      }
+    },
+    {
+      "security": "HK-01810",
+      "generator": "grok",
+      "date": "2026-12-13",
+      "batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "isolated_root": "output/dual-stock-20261213/mainpair",
+      "route": "non_dividend",
+      "pack": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+      "prior": {
+        "date": "2026-12-09",
+        "reverse": {
+          "model": "profit_pe",
+          "horizon": "未来12个月，以2026年第三季度年化，不外推毛利率或汽车亏损恢复。",
+          "profit_basis": "归母口径的经常性税后经营利润：毛利减研发、销售及管理费用，加其他收入与权益法收益，不含投资公允价值、基金投资人负债公允价值和财务利息；现金税率18%。少数股东损益按九个月年化扣除。",
+          "currency": "CNY",
+          "quote_currency": "HKD",
+          "as_of": "2026-12-08",
+          "market_price": 24.96,
+          "base_profit": 91.9032,
+          "multiple": 13.0,
+          "net_assets": 2385.8124,
+          "required_profit": 239.52078625742323,
+          "price_check": 24.96,
+          "status": "calculated",
+          "implied_ratio": 2.6062290133251422,
+          "implied_multiple": 33.880977173226846
+        },
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 11.613,
+          "base": 16.25,
+          "high": 22.814
+        },
+        "p1": 12.219,
+        "t1": "接近V50基准时复核",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion",
+              "R14_oil"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "ocf_review"
+            ]
+          }
+        }
+      },
+      "status": "verified",
+      "model": "grok-4.7",
+      "attempt": 1,
+      "configured_profile": "grok-build-reviewed-pricing-v2",
+      "issued_at": "2026-12-13T17:36:11.449418+08:00",
+      "receipt": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/HK-01810/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-grok.md",
+        "sha256": "04040daafa9db0c69739d9fe29d719cb0504123cd56e1e76d6c259eca2815d40"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-price-map-grok.json",
+        "sha256": "69e4e2f10e3621698baec4a02b2bc089e72c83851c8e54ff3cfae73cb7358a9a"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "15.717 港元/股与「接近V50基准时复核」一致。正文选取该价作为评估是否继续持有的起点，按零现金分配和期末经营价值衡量未来 12 个月的持有回报，并检验支撑该估值的盈利水平能否维持。",
+        "citation": "T1 的正式字段是「接近V50基准时复核」，解析为舍入后的基准 V50，即 15.717 港元/股。三问按持仓回报单独计算。第一问：在 15.717 港元继续持有，回报来自未来 12 个月的经常性 NOPAT，已披露期间没有宣派股息，路由 TTM 毛收益率为 0，持有期现金分配按 0 列示。期末价值是同一净金融资产，加上按约 22.8% 的增量资本回报和 2% 名义增长再投资之后的剩余经营价值，汇率用 2026-12-11 的 1 港元对 0.85653 元人民币。最影响回报的一项是第三季度运行率能否维持在 NOPAT 91.90322453 亿元附近。",
+        "value": 15.717
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 11.262,
+          "base": 15.717,
+          "high": 22.277
+        },
+        "p1": 11.818,
+        "t1": "接近V50基准时复核",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion",
+              "R14_oil"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "ocf_review"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "model": "profit_pe",
+        "horizon": "未来四个季度，以2026年第三季度经常性经营利润年化",
+        "profit_basis": "第三季度毛利减研发、销售和管理，加其他收入与权益法收益；不含公允价值变动、其他收益净额和财务损益；税率18%；少数股东损益按九个月年化并从利润中扣除。",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-11",
+        "market_price": 24.1,
+        "base_profit": 91.90322453333333,
+        "multiple": 13.0,
+        "net_assets": 2270.58903,
+        "required_profit": 234.07673485604212,
+        "price_check": 24.1,
+        "status": "calculated",
+        "implied_ratio": 2.546991534243093,
+        "implied_multiple": 33.11088994516021
+      },
+      "original_basis_test": {
+        "source": "L52–54, L68–74, L151",
+        "component_sum": 2051.64732,
+        "unresolved_resource_gap": 82.64732,
+        "exact_duplicate_amount": null,
+        "financial_assets_net": 2270.58903,
+        "value": 15.717157246381305,
+        "value_if_all_restricted_cash_excluded": 15.682078586405796,
+        "buyback_outflow_only_hkd_per_issued_share": 0.0037606362007263634
+      },
+      "v50_change": -0.533,
+      "p1_change": -0.401,
+      "scope_changes": {}
+    },
+    {
+      "security": "SH-600036",
+      "generator": "dsh",
+      "date": "2026-12-13",
+      "batch": "0c6adac3acb946519f9f16d3fe3b3ce3",
+      "isolated_root": "output/dual-stock-20261213/deepseek",
+      "route": "dividend",
+      "pack": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+      "prior": {
+        "date": "2026-12-11",
+        "reverse": {
+          "model": "profit_pe",
+          "horizon": "FY2026E（2026-01-01至2026-12-31）：1—9月实际＋四季度有依据外推",
+          "profit_basis": "归属于本行普通股股东的净利润（归母净利润扣减当期宣告的优先股股息与永续债利息），人民币亿元",
+          "currency": "CNY",
+          "quote_currency": "CNY",
+          "as_of": "2026-12-10",
+          "market_price": 42.47,
+          "base_profit": 1475.136216,
+          "multiple": 7.5,
+          "net_assets": 0.0,
+          "required_profit": 1428.1157902326268,
+          "price_check": 42.47,
+          "status": "calculated",
+          "implied_ratio": 0.9681246889220342,
+          "implied_multiple": 7.260935166915257
+        },
+        "currency": "CNY",
+        "mode": "buy_candidate",
+        "v50": {
+          "low": 39.32,
+          "base": 43.87,
+          "high": 49.14
+        },
+        "p1": 34.36,
+        "t1": "接近V50上沿时复核",
+        "controls": {
+          "entry": {
+            "status": "eligible",
+            "refs": []
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_OIL_CREDIT_EXPOSURE"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "status": "verified",
+      "model": "deepseek-flash",
+      "attempt": 1,
+      "configured_profile": "dsh-deepseek-flash-high-tushare-v1",
+      "issued_at": "2026-12-13T17:01:34.385215+08:00",
+      "receipt": "output/dual-stock-20261213/deepseek/output/runs/investment/2026-12-13/0c6adac3acb946519f9f16d3fe3b3ce3/execution/SH-600036/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-dsh.md",
+        "sha256": "c0c5b4e4d1ac0074182a6247dec298fc273819298a075f4cd86d31a96b3eb9b9"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-price-map-dsh.json",
+        "sha256": "dd8bbcf6e626eee80364b06a1c0c785776be61e72ff6b64d9802514c4195b826"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "49.14 元人民币/股是招商银行 A 股的 V50 上沿。报告明确选定股价接近该上沿时开始评估减仓或卖出。按该价计算，前瞻股息率为 4.17%，继续持有的回报依赖四季度收入同比增长 7.5%、净利率达到 42.3%，以及必要回报率较基准低约 0.5 个百分点。",
+        "citation": "**V50 上沿 49.14 元**：前瞻股息率 4.17%、PE 8.40×、隐含 ke 约 12.28%；继续持有开始同时依赖高档利润（Q4 +7.5%、净利率 42.3%）与低于基准约 0.5pp 的必要回报，属尚未验证的多项有利条件同时兑现。故以 V50 上沿作为复评起点，不设固定折数，也不以现价或旧 T1 反推。",
+        "value": 49.14
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "CNY",
+        "mode": "buy_candidate",
+        "v50": {
+          "low": 39.32,
+          "base": 43.87,
+          "high": 49.14
+        },
+        "p1": 34.36,
+        "t1": "接近V50上沿时复核",
+        "controls": {
+          "entry": {
+            "status": "eligible",
+            "refs": []
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_OIL_CREDIT_EXPOSURE"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "reverse": {
+        "model": "profit_pe",
+        "horizon": "FY2026E（2026-01-01至2026-12-31）：1—9月实际＋四季度有依据外推",
+        "profit_basis": "归属于本行普通股股东的净利润（归母净利润扣减当期宣告的优先股股息与永续债利息），人民币亿元",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "as_of": "2026-12-11",
+        "market_price": 42.51,
+        "base_profit": 1475.136216,
+        "multiple": 7.5,
+        "net_assets": 0.0,
+        "required_profit": 1429.46084866468,
+        "price_check": 42.51,
+        "status": "calculated",
+        "implied_ratio": 0.9690365087373599,
+        "implied_multiple": 7.267773815530199
+      },
+      "v50_change": 0.0,
+      "p1_change": 0.0,
+      "scope_changes": {}
+    },
+    {
+      "security": "HK-01810",
+      "generator": "dsh",
+      "date": "2026-12-13",
+      "batch": "0c6adac3acb946519f9f16d3fe3b3ce3",
+      "isolated_root": "output/dual-stock-20261213/deepseek",
+      "route": "non_dividend",
+      "pack": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+      "prior": {
+        "date": "2026-12-09",
+        "reverse": {
+          "model": "profit_pe",
+          "horizon": "FY2027E（2027年12月止年度，估值年）",
+          "profit_basis": "经常经营利润（税后，扣除净财务收入与权益法收益，保留股份支付作为真实薪酬成本）；按分部收入×毛利率−经营费用＋其他收入重建，PE作用于经营利润（EV口径），净现金单列权益调整",
+          "currency": "CNY",
+          "quote_currency": "HKD",
+          "as_of": "2026-12-08",
+          "market_price": 24.96,
+          "base_profit": 140.25,
+          "multiple": 15.0,
+          "net_assets": 1080.98441,
+          "required_profit": 294.57321316686347,
+          "price_check": 24.96,
+          "status": "calculated",
+          "implied_ratio": 2.1003437658956394,
+          "implied_multiple": 31.505156488434594
+        },
+        "currency": "HKD",
+        "mode": "tracking",
+        "v50": {
+          "low": 7.136,
+          "base": 14.454,
+          "high": 21.835
+        },
+        "p1": 10.762,
+        "t1": "股价≥21.835港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY",
+              "R14_ADD"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_CASHFLOW",
+              "AUTO_TRACTION"
+            ]
+          }
+        }
+      },
+      "status": "verified",
+      "model": "deepseek-flash",
+      "attempt": 1,
+      "configured_profile": "dsh-deepseek-flash-high-tushare-v1",
+      "issued_at": "2026-12-13T17:04:16.966735+08:00",
+      "receipt": "output/dual-stock-20261213/deepseek/output/runs/investment/2026-12-13/0c6adac3acb946519f9f16d3fe3b3ce3/execution/HK-01810/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-dsh.md",
+        "sha256": "9a77886f22db305529bdc481e42f7e29c6d838ac40dccf6f35d099504d376a3f"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-price-map-dsh.json",
+        "sha256": "037473f77775a98e19e09021712ee406bef29696c13fa6f7a9d5a41e1dcc4a9a"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "报告明确选定 V50 上沿作为减仓评估起点，原始条件为股价≥21.821港元/股。按报告估算，从该价继续持有两年的年化回报约为 -9.5%，若要达到 10% 年化回报，2028 年归母利润需约 316.0 亿元，高于高情景的 238.7 亿元。",
+        "citation": "在 V50 上沿 21.821 港元，市值恰等于“高情景 207.2 亿元×18 倍＋净现金 1,081 亿元”，继续持有两年年化约 **-9.5%**；要取得 10% 年化仍需 2028 年归母约 316.0 亿元（1.84 倍基准），高于高情景 238.7 亿元。也就是说：**上沿以下可由“基准至高情景利润＋15–18 倍＋净现金”解释，上沿以上连高情景都不足以解释价格**，从该点起持有回报依赖多项有利条件同时兑现（汽车满产、费用杠杆、存储缓解、投资组合接近账面）。因此“从哪个价格起持有回报依赖尚未验证的多项有利条件同时兑现”落在 V50 上沿：取 **21.821** 为唯一评估起点；到价进入评估，不自动清仓，也不据此认定经营证伪。",
+        "value": 21.821
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "HKD",
+        "mode": "tracking",
+        "v50": {
+          "low": 7.132,
+          "base": 14.445,
+          "high": 21.821
+        },
+        "p1": 10.755,
+        "t1": "股价≥21.821港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY",
+              "R14_ADD"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_CASHFLOW",
+              "AUTO_TRACTION"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "model": "profit_pe",
+        "horizon": "FY2027E（2027年12月止年度，估值年）",
+        "profit_basis": "经常经营利润（税后，扣除净财务收入与权益法收益，保留股份支付作为真实薪酬成本）；按分部收入×毛利率−经营费用＋其他收入重建，PE作用于经营利润（EV口径），净现金单列权益调整",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-11",
+        "market_price": 24.1,
+        "base_profit": 140.25,
+        "multiple": 15.0,
+        "net_assets": 1080.98441,
+        "required_profit": 282.1610709686994,
+        "price_check": 24.1,
+        "status": "calculated",
+        "implied_ratio": 2.0118436432705837,
+        "implied_multiple": 30.17765464905876
+      },
+      "original_basis_test": {
+        "inputs": [
+          {
+            "shares": 25741161557,
+            "fx_to_quote": 1.1675423234092235,
+            "multiple": 15.0,
+            "net_assets": 1080.98441,
+            "kind": "reverse",
+            "id": "market",
+            "source": "L493–494,1397",
+            "price": 24.1,
+            "base_profit": 140.25,
+            "reported_ratio": 1.51,
+            "model_basis": "after_tax",
+            "base_basis": "after_tax",
+            "tolerance": 0.005
+          },
+          {
+            "shares": 25741161557,
+            "fx_to_quote": 1.1675423234092235,
+            "multiple": 15.0,
+            "net_assets": 1080.98441,
+            "kind": "holding",
+            "id": "holding",
+            "source": "L1420–1422, conditional NOPAT growth",
+            "price": 21.821,
+            "annual_return": 0.1,
+            "distributions": [
+              0,
+              0
+            ],
+            "reported_profit": 155.6775,
+            "tolerance": 0.005
+          }
+        ],
+        "checks": [
+          {
+            "id": "market",
+            "source": "L493–494,1397",
+            "kind": "reverse",
+            "required_profit": 282.1610709686994,
+            "model_basis": "after_tax",
+            "reported_ratio": 1.51,
+            "price_check": 24.1,
+            "model_base_profit": 140.25,
+            "implied_ratio": 2.0118436432705837,
+            "implied_multiple": 30.17765464905876,
+            "price_from_reported_ratio": 19.311416676166665,
+            "status": "mismatch",
+            "gap": 0.501843643270584,
+            "tolerance": 0.005
+          },
+          {
+            "id": "holding",
+            "source": "L1420–1422, conditional NOPAT growth",
+            "kind": "holding",
+            "years": 2,
+            "terminal_price": 26.40341,
+            "required_profit": 316.01705931458673,
+            "reported_profit": 155.6775,
+            "price_check": 21.821,
+            "price_from_reported_profit": 12.805474071687247,
+            "status": "mismatch",
+            "gap": 160.33955931458675,
+            "tolerance": 0.005
+          }
+        ],
+        "terminal_price_hkd": 15.494623626741568,
+        "annual_at_t1": -0.15733842434696413,
+        "annual_at_market": -0.19817056617779769
+      },
+      "v50_change": -0.009,
+      "p1_change": -0.007,
+      "scope_changes": {}
+    }
+  ]
+}

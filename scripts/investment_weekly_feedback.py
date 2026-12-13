@@ -1,6 +1,6 @@
 """Offline index for the weekly stock review. Research evidence only, never an adoption.
 
-Group comparable formal deliveries by frozen batch, security and data pack.
+Group comparable formal deliveries by frozen batch, security, data pack and method.
 The interval applies to verified research receipt times in Asia/Shanghai,
 not valuation dates, peer availability, price publication or trade times.
 """
@@ -14,16 +14,22 @@ import hashlib
 import json
 
 if __package__:
+    from . import investment_valuation_reconcile as reconcile
     from . import earnings_scorecard as cards, research_exchange as exchange, research_paths as paths
     from . import research_runner as runner
     from .stock_ai_watchlist import ZONE, cutoff
 else:
+    import investment_valuation_reconcile as reconcile
     import earnings_scorecard as cards, research_exchange as exchange, research_paths as paths
     import research_runner as runner
     from stock_ai_watchlist import ZONE, cutoff
 
 
 SCOPES = ("entry", "add", "holding")
+
+
+class NoPairedReceipt(ValueError):
+    """This batch has no matching acceptance by the cutoff."""
 
 
 def _receipt(run, root, task_id, generator, report, price, by):
@@ -45,7 +51,7 @@ def _receipt(run, root, task_id, generator, report, price, by):
         accepted = exchange.load_results(path, run / "request.json", root, grok_supplement=generator == "grok")
         exchange.require(accepted == raw, "acceptance manifest changed during review")
         return path.relative_to(root).as_posix(), max(cutoff(raw["created_at"]), cutoff(candidate[0]["completed_at"]))
-    raise ValueError("no verified paired acceptance within cutoff")
+    raise NoPairedReceipt("no verified paired acceptance within cutoff")
 
 
 def _descriptor(root, path, raw):
@@ -81,23 +87,47 @@ def _delivery(root, item, by, batches):
     body = report_raw.decode()
     exchange.require(cards.extract(body) == card, "scorecard changed during review")
     runner.validate_research_report(body, document, frozen, request, root, new_delivery=False)
+    # Read the original forward model even when all three control statuses agree.
+    # A diagnostic gap must not discard an otherwise valid historical receipt.
+    try:
+        reverse = json.loads(json.dumps(reconcile.report_reverse(body), default=reconcile.json_number,
+                                       allow_nan=False))
+    except ValueError as exc:
+        reverse = dict(status="unknown", reason=str(exc))
     controls = document["research_controls"]
+    route = (task.get("data_pack_meta") or {}).get("research_route") or {}
+    # Preserve the sealed terms verbatim, including refusals and relative T1
+    # conditions. A research receipt supplies neither an execution nor a return.
     return dict(batch_id=run.name, security=security, valuation_date=request["valuation_date"],
                 pack_sha256=task["data_pack"]["sha256"], method_file_sha256=hashes[runner.FRAMEWORKS[0]],
                 generator=generator, research_at=max(available, accepted_at).isoformat(),
-                receipt=receipt, report=ref, price_map=price_ref,
+                receipt=receipt, report=ref, price_map=price_ref, baseline=baseline, reverse_check=reverse,
+                strategy=route.get("strategy") if route.get("status") == "classified" else None,
+                currency=document["meta"]["currency"], valuation=document["price_map"],
                 controls={scope: controls[scope] for scope in SCOPES},
                 n_forecasts=len(card["forecasts"]), review_statuses=[r["status"] for r in card["reviews"]])
 
 
+def _review_evidence(row, scopes, after):
+    """Keep the original restrictions and provenance, including gaps in older exports."""
+    return dict(generator=row["generator"], research_at=row["research_at"],
+                new_in_window=cutoff(row["research_at"]) > after,
+                receipt=row.get("receipt"), report=row.get("report"), price_map=row.get("price_map"),
+                baseline=row.get("baseline"), controls={s: row["controls"][s] for s in scopes})
+
+
 def summarize(rows, after, by):
-    """Include a prior seat for a delayed peer, but never count the old report twice."""
+    """Include a prior seat for a delayed peer, but never count the old report twice.
+
+    Review each disagreement once regardless of prices. Only entry and add
+    distinguish eligible from other states. Holding retains its own vocabulary.
+    """
     groups = defaultdict(list)
     for row in rows:
         if cutoff(row["research_at"]) <= by:
             key = tuple(row[k] for k in ("batch_id", "security", "pack_sha256", "method_file_sha256"))
             groups[key].append(row)
-    comparisons, fresh = [], []
+    comparisons, reviews, fresh = [], [], []
     for key, members in sorted(groups.items()):
         new = [r for r in members if after < cutoff(r["research_at"])]
         if not new:
@@ -106,17 +136,24 @@ def summarize(rows, after, by):
         fresh.extend(new)
         if len(members) < 2:
             continue
-        differences = [s for s in SCOPES if len({r["controls"][s]["status"] for r in members}) > 1]
-        comparisons.append(dict(batch_id=key[0], security=key[1], pack_sha256=key[2],
-                                generators=sorted(r["generator"] for r in members), different_scopes=differences,
-                                eligibility_diff=len({r["controls"]["entry"]["status"] == "eligible"
-                                                       for r in members}) > 1))
+        members.sort(key=lambda r: r["generator"])
+        states = {s: {r["controls"][s]["status"] for r in members} for s in SCOPES}
+        differences = [s for s in SCOPES if len(states[s]) > 1]
+        flips = [s for s in ("entry", "add") if s in differences and "eligible" in states[s]]
+        group = dict(batch_id=key[0], security=key[1], pack_sha256=key[2], method_file_sha256=key[3],
+                     different_scopes=differences)
+        comparisons.append(dict(**group, generators=[r["generator"] for r in members],
+                                eligibility_diff="entry" in flips))
+        if differences:
+            reviews.append(dict(**group, eligibility_flips=flips,
+                                evidence=[_review_evidence(r, differences, after) for r in members]))
     return dict(new_reports=len(fresh), new_forecasts=sum(r["n_forecasts"] for r in fresh),
                 review_records=dict(Counter(s for r in fresh for s in r["review_statuses"])),
                 comparable_groups=len(comparisons),
                 different_groups={s: sum(s in g["different_scopes"] for g in comparisons) for s in SCOPES},
                 entry_eligibility_diff=sum(g["eligibility_diff"] for g in comparisons),
-                groups=comparisons)
+                add_eligibility_diff=sum("add" in r["eligibility_flips"] for r in reviews),
+                groups=comparisons, control_reviews=reviews)
 
 
 def collect(root, after, by):

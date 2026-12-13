@@ -9,11 +9,13 @@ try:
     from . import earnings_scorecard, research_acceptance, research_consistency, research_control_links, research_neutral, research_valuation, stock_price_map
     from .research_exchange import _strict_json, _report_sections
     from .research_quota import quota_message, log_tail
+    from .research_prompt_inputs import review_instructions
     from .research_shared_evidence import regular_bytes
 except ImportError:
     import earnings_scorecard, research_acceptance, research_consistency, research_control_links, research_neutral, research_valuation, stock_price_map
     from research_exchange import _strict_json, _report_sections
     from research_quota import quota_message, log_tail
+    from research_prompt_inputs import review_instructions
     from research_shared_evidence import regular_bytes
 
 CONTRACT = 'local-draft/v1'
@@ -206,6 +208,8 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
         control_check += ('本批另核 D5 重建阶段。保留旧计划完整 ID，新计划用 D5:<实例>。'
                           'R21 只退出深化时填 clearance.stage=waiting_review，保留相应限制。'
                           '重建及逐股复评完成并附证据才可填 rebuild_review_complete 解除。')
+    # The stock-only workspace has the frozen evidence, not the repo's scripts.
+    control_check += review_instructions(frozen.get('review_guidance'), scoped=True)
     previous = folder.parent / SUBMITTED
     if not previous.is_file():
         previous = folder.parent / DRAFT

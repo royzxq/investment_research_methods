@@ -90,6 +90,21 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertNotIn(b'clearance.stage=waiting_review', limited)
         frozen['d5_instances'] = True
         self.assertIn(b'clearance.stage=waiting_review', prompt())
+        self.assertNotIn('按主模型原式回代'.encode(), prompt())
+        frozen['review_guidance'] = runner.REVIEW_GUIDANCE
+        old_draft = self.root/research_grok_draft.DRAFT
+        old_draft.parent.mkdir(parents=True, exist_ok=True)
+        old_draft.write_text('{}')
+        resumed = research_grok_draft.prompt(run, self.root/'retry-1', self.request, self.task,
+                                             frozen, bundle, digest, resumed=True, error='test')
+        self.assertIn('接续同股原会话'.encode(), resumed)
+        for text in (prompt(), prompt(questions=['review'], limit=1), resumed):
+            self.assertEqual(text.count('按主模型原式回代'.encode()), 1)
+            self.assertIn('逐公司重核48小时'.encode(), text)
+            self.assertIn('监管下限、公司目标和研究预警线'.encode(), text)
+            self.assertIn('每件价差与成本差'.encode(), text)
+            self.assertNotIn(b'investment_valuation_reconcile.py', text)
+            self.assertNotIn(b'investment_event_window.py', text)
         bundle.write_text('{}')
         with self.assertRaisesRegex(ValueError, 'shared evidence SHA256 mismatch'):
             prompt()

@@ -1,0 +1,167 @@
+diff --git a/framework/ai_business_supplement.md b/framework/ai_business_supplement.md
+index e11acfa..74de7a1 100644
+--- a/framework/ai_business_supplement.md
++++ b/framework/ai_business_supplement.md
+@@ -19,5 +19,5 @@
+ | 内嵌 AI 的成熟业务 | 面向哪组客户或流程，转化率、单位人工/履约成本、收入流失是否变化；核实施费、推理费及与其他经营变化的可区分程度 | 将可归因的增量毛利和可兑现的节约，减实施及持续服务成本，放回原业务。经营贡献无法量化时用有依据的情景范围。只销售内部服务的部门在集团层抵消 |
+ 
+-对每个决定结论的输入，按「指标及单位｜主体、期间、币种｜截至估值日可得的来源及页码｜事实或假设及区间｜下一项可证伪披露」记录。资料只能支持集团数时按集团口径对账；代理值注明边界，无法设界则写明影响。表中可选运营指标的缺失按共享 §4.1D 处理，研究资格沿用原框架适用的 R7、R8 等规则。
++对每个决定结论的输入，按「指标及单位｜主体、期间、币种｜截至估值日可得的来源及页码｜事实或假设及区间｜下一项可证伪披露」记录。资料只能支持集团数时按集团口径对账；代理值注明边界，无法设界则写明影响。表中可选运营指标的缺失按共享 §4.1D 处理，研究资格沿用原框架适用的 R7、R8 等规则。兼供算力和传统用途时，把本节证据与主营对照交回[普通股框架 §2.1](investment_framework.md#21-混合供应商的-r8-适用性)，分别判断首笔和追加。
+ 
+ ## 3. 将专项结果并入公司估值（报告 §5–6）
+diff --git a/framework/investment_framework.md b/framework/investment_framework.md
+index ad7891c..1e06687 100644
+--- a/framework/investment_framework.md
++++ b/framework/investment_framework.md
+@@ -1,4 +1,4 @@
+-<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335", "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97", "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d"} -->
+-<!-- investment-method-version: stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1 -->
++<!-- stock-framework-dependencies: {"ai_business_supplement.md": "c5050c828e6870fb1b673b8929e08728dc14d76762dca5047c7fbfb57bd5c54c", "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335", "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97", "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d"} -->
++<!-- investment-method-version: stock-strategy-split-v6-common-v8-dcf-v4-ai-v2-pipeline-v1 -->
+ <!-- stock-strategy-scope: non_dividend; migrated-rules: R9=dividend-HD6 -->
+ <!-- d5-instance-stage: v1 -->
+@@ -16,5 +16,5 @@
+ 
+ > 两价初始采纳日期：2026-10-18。用户当时明确授权根据回测本地生产采纳，不要求前瞻影子期；该日期的记录不代表当前发布状态，后续方法采纳见下文。以下既有状态与观测未重算。原整理日期：2026-10-11。当时状态和证据边界见 [本期市场研究](../research/investment/weekly/2026-10-11/investment-2026-10-11-market-research.md)与[变化决策](../research/investment/weekly/2026-10-11/investment-2026-10-11-change-decision.md)；历史状态留在日期报告及 git。
+-> 本次方法修订日期为 2026-12-12。方法采纳看匹配正文指纹的 adopted 记录。
++> 本次方法修订日期为 2026-12-13。方法采纳看匹配正文指纹的 adopted 记录。
+ > 阅读顺序：数据契约 → Precheck → 适用机制 → Gate 与风险 → 估值、Terminal、Price Map。个股按条款的适用对象核验，条件与例外以对应权威定义为准。
+ > 控制语义采纳接续：`stock-two-price-controls-v2` 最初于2026-10-19隔离验证，后随 PR #51（2026-10-20，合并提交 `346caada9172b4346c6b9246cb66978b06024ba4`）进入 main，并由10/25、11/01 adopted handoff 接续；原“仅隔离、未采纳”注记已不代表当前生产状态。以下历史市场状态未刷新。
+@@ -635,5 +635,5 @@
+ | 3 | 经营现金流质量 | `[脚本已供]` OCF / OCF·净利比 / 应收 · 存货 · 合同负债 | OCF 与净利匹配度；应收/存货/合同资产变化是否异常扩张；合同负债是否支撑未来收入；是否「利润增但现金流恶化」 |
+ | 4 | **海外流动性紧缩体制**（首要宏观-海外约束闸，带硬阈值） | `[脚本部分供]` 美国 CPI 最新值；`[需人工补充]` SEP/降息预期/沃什路径/隐含降息 bp、同口径 CMT | 9/16 已加息 25bp 至 3.75%-4.00%；9 月 SEP 年底中值 4.10%为估值压力情景，不是后续决议。美国最近已核 8 月 CPI 3.4%，9 月 CPI 待 10/14；沃什路径与 PCE 黏性逐期核。10/9 CMT 十年期 5.24%、三十年期 5.60%；美元当期连续值 `null`。10/27—28 FOMC 无 SEP；不加息且官方声明/发布会或正式 SEP 支持紧缩路径回撤才进入常态化复核，不加单项不放宽，不机械等待 12 月 SEP。隐含降息按无降息、年内可能再加一次压力情景从严，`d_base` 上沿、`cap_final` 下调一档；**硬阈值**：CPI>4% 且降息预期归零（或点阵图转加息）且估值依赖降息扩张→高估值成长冻结，另按 §0 独立判隐含降息三项合取，盈利对冲不豁免已命中的 CPI 硬阈值。 |
+-| 5 | 海外 AI capex 联动与 AI 链裂缝（AI 结构阿尔法筛选闸） | `[需人工补充]` | 海外大厂 capex 指引方向（上修/维持/下修）；订单递延/砍单/交付放缓；在手真实订单与 capex 相关性。**脱钩证伪条件**：capex 指引转弱 且 在手订单同步转弱。**结构阿尔法门槛**：仅当逐季兑现 + 订单可见度（1.6T 光模块/存储合约价——2026-09-19 合约级外部锚：苹果接受三星 2027Q1 报价 DRAM≈2.0 美元/Gb、NAND≈0.33 美元/Gb 较 2026Q3 +30%-40%，美光 9 月起 NAND 晶圆合约 +10% 且海力士/西数/铠侠跟进，三星 Q4 手机客户合约 +10%-20%，2027 年 DRAM/HBM 产能已分配完毕、毛利率、中报）+ 2027 估值合理 同时成立，方保留买入型 Price Map，否则只给跟踪价位。存储量价锚须以最新合约价/当期 A/H 正式报表现验（Q3 涨幅收窄部分 <10%、PC 整机厂采购保守为对称提示，见机制归类节）；美光 FY26Q4 实绩与 FY27Q1 指引仅为海外锚，不代替 A/H 订单、利润率或 OCF。光模块相关标的须核 S.5548 的委员会/两院/成法阶段及美国联邦关键系统订单敞口；9/24 提案拟在成法五年后生效且有例外，既非现行全面禁令，也不能忽视命名式风险。**AI 减速争论观察项（2026-09-19）**：9/12 Anthropic CEO 长文呼吁放慢前沿 AI、9/14 费半 -5.86%（ARM -9.74%/ASML -7.25%/康宁 -13.74%）——海外 capex 指引方向新增不确定性，10 月下旬财报季为验证点；脱钩证伪条件结构不变（指引转弱 且 在手订单同步转弱），本项只作观察不预判 |
++| 5 | 海外 AI capex 联动与 AI 链裂缝（AI 结构阿尔法筛选闸） | `[需人工补充]` | 海外大厂 capex 指引方向（上修/维持/下修）；订单递延/砍单/交付放缓；在手真实订单与 capex 相关性。**脱钩证伪条件**：capex 指引转弱 且 在手订单同步转弱。混合供应商先按 §2.1 判断 R8 适用性。**结构阿尔法门槛**：仅当逐季兑现 + 订单可见度（1.6T 光模块/存储合约价——2026-09-19 合约级外部锚：苹果接受三星 2027Q1 报价 DRAM≈2.0 美元/Gb、NAND≈0.33 美元/Gb 较 2026Q3 +30%-40%，美光 9 月起 NAND 晶圆合约 +10% 且海力士/西数/铠侠跟进，三星 Q4 手机客户合约 +10%-20%，2027 年 DRAM/HBM 产能已分配完毕、毛利率、中报）+ 2027 估值合理 同时成立，方保留买入型 Price Map，否则只给跟踪价位。存储量价锚须以最新合约价/当期 A/H 正式报表现验（Q3 涨幅收窄部分 <10%、PC 整机厂采购保守为对称提示，见机制归类节）；美光 FY26Q4 实绩与 FY27Q1 指引仅为海外锚，不代替 A/H 订单、利润率或 OCF。光模块相关标的须核 S.5548 的委员会/两院/成法阶段及美国联邦关键系统订单敞口；9/24 提案拟在成法五年后生效且有例外，既非现行全面禁令，也不能忽视命名式风险。**AI 减速争论观察项（2026-09-19）**：9/12 Anthropic CEO 长文呼吁放慢前沿 AI、9/14 费半 -5.86%（ARM -9.74%/ASML -7.25%/康宁 -13.74%）——海外 capex 指引方向新增不确定性，10 月下旬财报季为验证点；脱钩证伪条件结构不变（指引转弱 且 在手订单同步转弱），本项只作观察不预判 |
+ | 6 | 政策受益真实性（含反内卷/供给出清） | `[需人工补充]`（`[脚本部分供]` PPI 走势可参考反内卷主线） | 文件/试点/财政资金/央企动作/反内卷落地的实锤；能否映射到订单/份额/利润。**规划 ≠ 实锤（2026-09-19）**："十五五"专项规划（电子信息 9/15、医药工业 9/18、住建部新模式 9/18）及 10/9 新质生产力《意见》为方向性文件，只满足政策重估链 (a) 政策落地；须有设备招标/大基金出资/财政资金/集采规则等第二环证据方可映射到订单/份额，4-8 周内未出现第二环证据者只给观察价位 |
+ | 7 | 供给冲击 / 库存 / 价格传导 | `[脚本部分供]` PPI；`[需人工补充]` 公司层供给与库存 | 上游供给是否扰动；库存/产能紧平衡或去化；原料/运价如何传导到利润；是否具备提价/利润保护能力。**区分**：反内卷/供给侧政策驱动（归事件驱动重估）vs 需求拉动（周期反转）vs 外生供给中断驱动（归供给冲击重估，霍尔木兹类油价/资源涨价按此处理，油价回落对称情景强制入 V5），不得混装。（2026-09-12）油价已升为一级约束：供给受益标的必答布油回落至 85 美元下方情景；中下游制造必答购进-出厂剪刀差（8 月 2 个百分点）能否通过提价/结构转嫁。（2026-09-19 历史背景）油价动能逆转（布油周 -5.24%、9/18 盘中破 100、沙特管道恢复预期）：85 美元回落情景由压测项升为**必答基准候选**（上游资源标的须以 85 美元情景作为主情景之一给出现金流稳态），一级约束层级不变。布伦特现货、远月与主力结算不得混作同一阈值序列；本期主力完整连续结算 `null`，不能用 EIA 10/2 现货 135.51 触发期货 130；IEA 10/7 约 1 亿桶是 3 月承诺尚未释放余额，并非新增独立释储。 |
+@@ -727,4 +727,13 @@
+ 任意 3 项以上指向「正反馈」→ 强制按正反馈强化型处理（即使基本面看似改善）。AI 算力链默认按正反馈强化型，须以证据反证方可归他类；反内卷供给出清归事件驱动重估型。即使归正反馈强化型，在当前体制下亦按**结构阿尔法**对待，须逐季业绩与订单能见度背书方给买入型 Price Map。
+ 
++#### 2.1 混合供应商的 R8 适用性
++
++先执行上面的算力链默认归类、反证要求和五项鉴别，逐项接续旧控制。已适用 R8 的对象不得用本节豁免。对同时供应 AI 算力和传统用途、尚不能确定 R8 是否适用的普通股公司，按取证截止日分别核首笔与追加计划。名单、专项模板和产品名称都不能单独决定资格。未单列 AI 收入或估值溢价，也可能已在主营量价中计入 AI 收益。
++
++1. **原计划是否明确依赖待兑现的 AI 算力增量？** 从客户、产品、验收及回款追到销量、实现单价或产品组合。区分已兑现业务、待兑现增量、提前备货及传统需求。只解释市价的 AI 叙事不算计划依赖，仍按原条件做估值对照。
++2. **去掉该增量后，原计划是否失效？** 固定原计划的价格、币种、持有期、收益要求和模型口径，只移除待兑现增量。保留已签采购、研发、不可避免的资本开支与共同费用，联动可变成本、税、营运资本及必要投入，复核普通股可得现金与原收益条件。不得改用更低价格证明原计划成立。区间跨界记 unknown，恰等沿用原条件的比较符。缺计划不代造，无法判断的项记 unknown。
++
++两问按共享 C1 取 OR。任一为真即适用 R8。两项均有证据为假才排除这条间接传导。其余记 unknown，补证前保留对应首笔或追加限制。适用时按 §1.1 第 5 项核逐季兑现、订单可见度、2027 估值合理，三项均真方可通过。适用性未知或门槛未通过时，可估才列跟踪价。新增合同、分用途交付或回款等证据支持排除该传导，或三项均已通过，才复核该项限制。其他约束及原计划取消条件各自处理。持有按原收益路径独立复评，不因本项自动退出或重复扣价。
++
+ ---
+ 
+@@ -927,4 +936,5 @@ V5 核心 = 看最坏情况下能否活下来、会不会因现金流/融资/供
+ - **高估值成长估值依赖隐含降息扩张、降息预期归零/转加息、且盈利无法对冲估值压缩（三项合取，判据与例外口径见 §0「隐含降息前置否决检查」）→ 只给跟踪/观察价位**；至少一项已证为假（如盈利足额对冲，未决按 C1）→ 不适用本条，但仍按当期档位从严（全面执行期 `d_base` 取上沿、`cap_final` 下调一档）并过追高否决三重过滤
+ - **追高否决三项成立 → 只给跟踪价位，禁止追高新开**
++- 混合供应商按 §2.1 分别映射首笔、追加的 R8 结论。
+ - AI 主线即使联动通过、2027 估值不合理 → 上调 `r_terminal`，`cap_final` 下调，加仓判断从严
+ - AI 主线脱钩假设未验证 → 只给跟踪价位
+@@ -1014,5 +1024,5 @@ V5 核心 = 看最坏情况下能否活下来、会不会因现金流/融资/供
+ - 对 d_base / cap_final / 加仓约束的影响：
+ - 正反馈强化 vs 周期反转鉴别清单结果（仅当归此两类时填）：
+-- 若为 AI 正反馈强化型：是否满足结构阿尔法门槛（逐季兑现 + 订单可见度 + 2027 估值合理）：
++- AI 正反馈强化型及适用 §2.1 的混合供应商，列 R8 适用依据与三项核验（逐季兑现 + 订单可见度 + 2027 估值合理）。涉及 §2.1 时，分列首笔与追加的两问结论、原计划对照、证据缺口及复核条件，估值计算引用报告 §5。
+ 
+ #### 4. Gate & Non-Price Risk
+diff --git a/framework/investment_framework_compact.md b/framework/investment_framework_compact.md
+index 8d8106e..804b6a7 100644
+--- a/framework/investment_framework_compact.md
++++ b/framework/investment_framework_compact.md
+@@ -1,6 +1,6 @@
+-<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335", "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97", "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d"} -->
++<!-- stock-framework-dependencies: {"ai_business_supplement.md": "c5050c828e6870fb1b673b8929e08728dc14d76762dca5047c7fbfb57bd5c54c", "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335", "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97", "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d"} -->
+ # 个股调研框架 · 精简版
+ 
+-<!-- investment-method-version: stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1 -->
++<!-- investment-method-version: stock-strategy-split-v6-common-v8-dcf-v4-ai-v2-pipeline-v1 -->
+ <!-- stock-strategy-scope: non_dividend; migrated-rules: R9=dividend-HD6 -->
+ <!-- d5-instance-stage: v1 -->
+@@ -18,5 +18,5 @@
+ 对 **{{COMPANY_NAME}}（{{TICKER_OR_CODE}}）** 在 **{{VALUATION_DATE}}** 的中长期投资价值给出：评级 + 买入/观望/回避 + 增配/降配/观察 + Price Map（P1/T1/cap）+ 独立加仓约束、逻辑失效及持仓处置条件。市场范围：中国 A 股 + 港股。 先说明普通股回报来源、必要投入与反证，再核现价要求。机制权重只分配研究精力。分判价值、能否新增、持有理由及下一项关键证据。
+ 
+-本次方法修订日期为 2026-12-12。2026-11-17 已同步 canonical §4.1D 已给价报告的中性校准，接续有依据假设、留空复核、观察用途及 §4.1B–D/§5.2A；实际采纳以匹配正文指纹的 adopted handoff 为准。历史市场状态不刷新，隔离估值不提升正式报价。下述采纳记录保留历史接续依据。
++本次方法修订日期为 2026-12-13。2026-11-17 已同步 canonical §4.1D 已给价报告的中性校准，接续有依据假设、留空复核、观察用途及 §4.1B–D/§5.2A；实际采纳以匹配正文指纹的 adopted handoff 为准。历史市场状态不刷新，隔离估值不提升正式报价。下述采纳记录保留历史接续依据。
+ 
+ 两价初始采纳日期：2026-10-18；当前方法由已采纳的两价及控制语义接续R22与共享股东分配一致性，版本身份见文件头及最新 adopted 方法副本。未涉及的固定核心参数沿用 canonical。业务数据取证适配日期为 2026-11-22。T1 持仓复评选价修订日期为 2026-11-27。正文历史状态日期：2026-10-11（A/H 最近实际交易日10/9），受限观测按块内日期。与[完整版](investment_framework.md)同步；方法、参数及歧义以完整版为准。
+@@ -596,4 +596,7 @@
+ - **R7 AI 脱钩证伪**：海外 capex 指引转弱 且 在手订单同步转弱 → 冻结。
+ - **R8 AI 结构阿尔法门槛**：逐季兑现 + 订单可见度（1.6T 光模块/CPO 交付/**存储合约价**、毛利率、正式报表；存储锚引用须以最新合约价+当期报表现验，当期锚值见 D5）+ 2027 估值合理 三者同时成立方保留买入型 Price Map（仍须过 [R1][R3]），否则只给跟踪价位；窄门通过者不得外推至同板块其他标的（当期验证见 D5）。
++  - **混合供应商（正文 §2.1）**。先执行算力链默认正反馈及反证、五项鉴别（≥3 项强制正反馈）与旧控制，不豁免原已适用者。仅对兼供 AI 算力和传统用途且适用性未定的普通股，按取证截止日分首笔、追加核两问。名单、模板、产品名或未单列 AI 收入和溢价均不能单独定资格。
++  - ① 原计划明确依赖待兑现的 AI 算力销量、实现单价或组合增量？查客户、产品、验收与回款，分清已兑现、提前备货及传统需求。仅解释市价不算依赖，仍按原条件做估值对照。② 去掉该增量后原计划失效？固定原价、币种、持有期、收益要求与模型口径，保留已签采购、研发、不可避免的资本开支及共同费用，联动变动成本、税、营运资本和必要投入，核普通股可得现金与原收益条件。不得降价替代原计划。区间跨界或缺证记 unknown，等号沿用原比较符，缺计划不代造。
++  - 两问按 C1 取 OR，任一真即适用，均有据为假仅排除此间接传导，其余 unknown。适用性未知或三项未全真，仅限制对应首笔或追加，可估才列跟踪价。补合同、分用途交付或回款等证据排除传导，或三项全真，才复核本项限制。其他约束及计划取消独立，持有另核原收益路径，不自动退出、不重复扣价。
+ - **R9 已迁出：红利专用规则索引**：现行定义见[红利HD6](dividend_framework.md#hd6-利差估值与拥挤的角色)。非红利新研究不执行旧红利三项数据门槛；此编号仅供历史追溯，不再列入强制映射。旧冻结批次与既有效力控制按原方法逐项复核，不自动解除。
+ - **R10 主线消化≠主线终结**：仅适用于已验证近端业绩的主线龙头之减仓判断——单周/单日回调不自动触发减仓或退出，先以"海外 capex 指引 + 在手真实订单"定性。不得反用为对高拥挤/高估值/无近端业绩标的的追高理由。
+@@ -815,5 +818,5 @@ AI capex 转弱/订单递延；capex 回收期延长；回款弱于利润表；
+ 1. DCS：评级；动作；组合倾向（增配/降配/观察）；Gate；价值可估性与买入资格分别判定（冻结观察价无执行含义）；Precheck；机制类型/当前权重（查 D4；负反馈修复须按截止日重判是否仍处“回退深化”、[R21] 解除三项合取是否满足及真实账户执行证据状态（本期缺证填 `null`，后续取得可核证据如实填写），供给冲击重估须注明贵金属/油气分支，事件驱动重估须注明"规划型/实锤型"，内需暴露程度须标注）；收益验证主线；叙事依赖度；[R4] 成立性；温度；cap_final；P1/T1；新建仓/加仓/持仓处置研究判断及依据；三条核心理由；双轴定位（[R5]）；[R2][R3][R18] 结果；[R1] 三项命中情况；AI 联动验证（仅 AI 标的）；[R6] 各窗口实质暴露与预案（无暴露注明依据后不适用，当期重点查 D6，含油价一级三层暴露 [R14]）
+ 2. Precheck Gate 表（项目/来源/结论/证据/是否约束）
+-3. 机制归类（类型/权重/理由/对 d_base·cap_final·加仓约束影响/鉴别清单结果/[R8] 判定）
++3. 机制归类（类型/权重/理由/对 d_base·cap_final·加仓约束影响/鉴别清单结果/[R8] 适用依据与三项核验。混合供应商分列首笔、追加的两问结论、原计划对照、缺口及复核条件，引用报告 §5 计算）
+ 4. Gate & Non-Price Risk（温度影响 + 模块/结论/风险等级/Price Map 影响表；[R22] ETF/指数身份日期来源、实际流动性/被动资金覆盖、缺口及容量/风险归属）
+ 5. Valuation（方法/V50/V5 假设；§7经济损失归属与股本—资金—用途—收益桥及条件情景；§7资本配置与所用模型实际涉及的股东分配/留存及期末价值桥、去重与敏感性；不对称性与 `r_v5`；验证链选择；[R3] 压测明细；[R22] 基准/固定窗口/含分红同口径相对表现及盈利/估值/风险/资金归因与未知部分）
+diff --git a/projects/investment_change_analysis/INSTRUCTIONS.md b/projects/investment_change_analysis/INSTRUCTIONS.md
+index 7b248e0..a5a6dca 100644
+--- a/projects/investment_change_analysis/INSTRUCTIONS.md
++++ b/projects/investment_change_analysis/INSTRUCTIONS.md
+@@ -35,4 +35,6 @@
+    - `method_change`：现有模板的定义缺失或含糊，并能说明它如何导致经营事实相同却算出错误结果时，用具体案例说明旧算法、建议改法和影响范围，交方法审议。单家公司改变价格或更新披露只按相应事实处理。
+ 
++   已采纳[普通股框架 §2.1](../../framework/investment_framework.md#21-混合供应商的-r8-适用性)时，按同一生成端、原证据时点和原计划分别核首笔、追加。记录两问各自的新旧依据、适用性和三项门槛，区别未适用、未知及未通过。新合同、验收或回款改变判断时交逐股复核。混用单年与全期增速、以降价替代原计划等属证据纠错。只有排除该间接传导或原三项全通过才复核本项解除，其他控制及持有理由另核。旧冻结按原版，不能凭模板启用、产品分类或披露缺口增删资格。
++
+    无实质变化时保留周报检查结论；来源不足时保留缺口和原披露日期。两种情形均不据此新增或关闭待复评。旧报告没有检查记录时按当期未研究处理。
+ 
+diff --git a/projects/meta_investment_analysis/INSTRUCTIONS.md b/projects/meta_investment_analysis/INSTRUCTIONS.md
+index cf252dd..a5c8394 100644
+--- a/projects/meta_investment_analysis/INSTRUCTIONS.md
++++ b/projects/meta_investment_analysis/INSTRUCTIONS.md
+@@ -49,4 +49,6 @@ ETF纳入、资金流变化或短期相对强弱本身只提供复评线索，
+ 本轮已采纳的普通股票框架包含 [AI 业务补充模板](../../framework/ai_business_supplement.md) 时，每周在产业研究中检查自上期证据截止以来的新披露。以此前公司报告中可验证的关键假设和待补证事项为线索，也纳入本周首次出现实质暴露的公司。按模板中相关业务行核对原始披露，例如供应商的订单与回款、云服务的收费与设备投入、应用的付费续订与推理成本、内嵌 AI 的可归因节约。只在能说明对普通股公司的利润、现金流或现价隐含预期有实质影响时，交出具体公司和待复核假设。
+ 
++[普通股框架 §2.1](../../framework/investment_framework.md#21-混合供应商的-r8-适用性)已采纳时，跟踪混合供应商。对照同一生成端的首笔、追加原计划，查客户和产品用途、合同、验收、实现单价、产品组合及回款。区分 AI 算力增量、提前备货、传统客户需求与国产替代，核实哪些采购、研发和产能承诺不能撤回。只有集团数据时注明可归属范围与缺口。名单与专项启用仍用原条件，周报不代做个股估值。
++
+ 在第 3 节简记检查结果。有变化时给出披露主体、原文和披露日、指标所属期间及口径，说明原报告的哪项假设得到支持、受到挑战或仍待验证。经检查无实质变化时简记一句；尚未到季度披露日时保留最近实绩及其原日期，关键原文未取得则注明缺口。首次覆盖或旧报告缺项，注明可核基线；周内股价或板块涨跌本身不证明经营假设改变。
+ 
+@@ -121,4 +123,5 @@ ETF纳入、资金流变化或短期相对强弱本身只提供复评线索，
+ ## 3. 当前主导收益来源
+ 
++- 涉及已采纳的混合供应商 R8 判断时，列原计划及用途、待兑现增量计入位置、传统业务独立支撑与反证、不可取消投入和待核假设
+ - 主导项及证据，竞争解释和未归因部分
+ - 行业与宽基比较、可投资替代、窗口与回报口径、盈利和估值或资金贡献，详见 BENCHMARK_CONTEXT
+@@ -153,5 +156,5 @@ ETF纳入、资金流变化或短期相对强弱本身只提供复评线索，
+ ## 8. 当前最需要前置验证的事项
+ 
+-只列影响判断或仍待核的重点，最多 3 项。用原文位置或上文证据编号逐行定位。无符合项时说明已核范围和无待验证重点，不凑数。其余事项按第 3、4 节随全文交阶段②裁决。
++只列影响判断或仍待核的重点，最多 3 项。若混合供应商入选，注明首笔或追加、下一份能区分需求来源的披露和待复核条件。用原文位置或上文证据编号逐行定位。无符合项时说明已核范围和无待验证重点，不凑数。其余事项按第 3、4 节随全文交阶段②裁决。
+ 
+ | 原假设或规则与来源 | 可见新证据和反证 | 适用对象及传导 | 受影响判断 | 缺口与下一验证 |
+diff --git a/scripts/investment_framework_governance.py b/scripts/investment_framework_governance.py
+index b74e3f1..2a8cff3 100644
+--- a/scripts/investment_framework_governance.py
++++ b/scripts/investment_framework_governance.py
+@@ -45,5 +45,6 @@ def check(root=ROOT):
+     # The canonical snapshot controls validation. Compact instructions must not
+     # silently enable, duplicate or omit the corresponding stage contract.
+-    if versions[0].startswith("stock-strategy-split-v5-") or any("d5-instance-stage:" in t for t in texts.values()):
++    split = re.match(r"stock-strategy-split-v(\d+)-", versions[0])
++    if (split and int(split[1]) >= 5) or any("d5-instance-stage:" in t for t in texts.values()):
+         marker = D5_INSTANCE_MARKER.decode("ascii")
+         if any(t.splitlines().count(marker) != 1 or t.count("d5-instance-stage:") != 1 for t in texts.values()):
+diff --git a/tests/test_investment_framework_governance.py b/tests/test_investment_framework_governance.py
+index 101762c..58e28ab 100644
+--- a/tests/test_investment_framework_governance.py
++++ b/tests/test_investment_framework_governance.py
+@@ -29,4 +29,17 @@ class InvestmentGovernanceTests(unittest.TestCase):
+         self.assertEqual(check(self.root)["status"], "passed")
+ 
++    def test_mixed_supplier_review_is_reachable_from_both_editions_and_ai_template(self):
++        folder = self.root / "framework"
++        canonical, compact = [(folder / name).read_text() for name in FILES]
++        heading = "混合供应商的 R8 适用性"
++        self.assertEqual(canonical.count("#### 2.1 " + heading), 1)
++        link = "investment_framework.md#21-" + heading.lower().replace(" ", "-")
++        self.assertIn(link, (folder / AI_SUPPLEMENT).read_text())
++        r8 = compact.split("- **R8 ", 1)[1].split("- **R9 ", 1)[0]
++        self.assertIn("正文 §2.1", r8)
++        for body in (canonical.split("#### 2.1 ", 1)[1].split("\n---", 1)[0], r8):
++            for term in ("首笔", "追加", "C1", "OR", "unknown", "持有"):
++                self.assertIn(term, body)
++
+     def test_d5_stage_marker_is_part_of_both_editions(self):
+         marker = "<!-- d5-instance-stage: v1 -->"

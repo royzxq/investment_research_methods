@@ -13,5 +13,7 @@ __pycache__/
 .migration-backups/
 # 公司研究按既有策略仅本地保存；本机导航使用 index --local
 research/investment/companies/
+# 已验收个股交接涉及本地配对和原批次证据，离线备份仍限本机
+/research/investment/weekly/*/evidence/investment-*-local-sources.zip
 # 跨 worktree 本地采纳存储：含独有计划/纠错，不是可丢弃缓存；由 continuity 工具冻结备份
 /research/futures/local-continuity/

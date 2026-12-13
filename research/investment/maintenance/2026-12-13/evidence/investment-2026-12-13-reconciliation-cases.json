@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "id": "HK-01810-DSH-20261209-reverse",
+      "source": "investment-01810-2026-12-09-research-dsh.md L320–326、1402–1403。2027 税后经营利润与原始 24.96 港元，原文精度为 0.01 倍",
+      "kind": "reverse",
+      "price": 24.96,
+      "shares": 25741070557,
+      "fx_to_quote": 1.1682652429407574,
+      "net_assets": 1080.98441,
+      "multiple": 15,
+      "model_basis": "after_tax",
+      "base_profit": 187,
+      "base_basis": "pre_tax",
+      "tax_rate": 0.25,
+      "reported_ratio": 1.58,
+      "tolerance": 0.005
+    },
+    {
+      "id": "HK-01810-DSH-20261209-hold",
+      "source": "investment-01810-2026-12-09-research-dsh.md L1426。按正向模型的税后经营口径试算，假定净现金和股本不变。原文利润若指归母，另需投资收益到经营利润的桥接",
+      "kind": "holding",
+      "price": 21.835,
+      "shares": 25741070557,
+      "fx_to_quote": 1.1682652429407574,
+      "net_assets": 1080.98441,
+      "multiple": 15,
+      "annual_return": 0.1,
+      "distributions": [
+        0,
+        0
+      ],
+      "reported_profit": 220,
+      "tolerance": 0.5
+    },
+    {
+      "id": "HK-01810-Grok-20261209-cash",
+      "source": "investment-01810-2026-12-09-research-grok.md L68–78。第三季度业绩 p27 注13、p34、42，汇总与明细未对平，财资交叉确数待查",
+      "kind": "assets",
+      "items": [
+        {
+          "id": "cash_resources",
+          "amount": 1969,
+          "includes": [
+            "treasury"
+          ]
+        },
+        {
+          "id": "long_fv",
+          "amount": 905.95675,
+          "includes": [
+            "treasury"
+          ]
+        }
+      ],
+      "overlaps": [
+        {
+          "component": "treasury",
+          "amount": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "diagnostic_only": true,
+  "policy": "base-divergence/v3",
+  "pair": [
+    "codex",
+    "grok"
+  ],
+  "thresholds": {
+    "p1": 15,
+    "t1": 20
+  },
+  "notes": "No production seal, publication or price change. Raw T1 for routing and reviewed T1 for pricing are distinct.",
+  "rounds": {
+    "compare-models": {
+      "SH-600036": {
+        "result": {
+          "status": "triggered",
+          "reasons": [
+            "p1_gap_gt_15pct",
+            "t1_gap_gt_20pct"
+          ],
+          "gaps": [],
+          "p1_spread_pct": 27.9780295228287,
+          "t1_spread_pct": 52.83528352835283
+        },
+        "observations": {
+          "codex": {
+            "p1": 37.28,
+            "purpose": "holding_return",
+            "original_t1": 50.94,
+            "eligible_t1": 50.94
+          },
+          "grok": {
+            "p1": 29.13,
+            "purpose": "holding_return",
+            "original_t1": 33.33,
+            "eligible_t1": 33.33
+          },
+          "dsh": {
+            "p1": 34.36,
+            "purpose": "holding_return",
+            "original_t1": 49.14,
+            "eligible_t1": 49.14
+          }
+        }
+      },
+      "HK-01810": {
+        "result": {
+          "status": "skipped",
+          "reasons": [],
+          "gaps": [],
+          "p1_spread_pct": 9.934883720930232,
+          "t1_spread_pct": 14.622228704784131
+        },
+        "observations": {
+          "codex": {
+            "p1": 10.75,
+            "purpose": "holding_return",
+            "original_t1": 13.712,
+            "eligible_t1": 13.712
+          },
+          "grok": {
+            "p1": 11.818,
+            "purpose": "holding_return",
+            "original_t1": 15.717,
+            "eligible_t1": 15.717
+          },
+          "dsh": {
+            "p1": 10.755,
+            "purpose": "holding_return",
+            "original_t1": 21.821,
+            "eligible_t1": 21.821
+          }
+        }
+      }
+    },
+    "guided-comparison": {
+      "SH-600036": {
+        "result": {
+          "status": "triggered",
+          "reasons": [
+            "p1_gap_gt_15pct",
+            "t1_gap_gt_20pct"
+          ],
+          "gaps": [],
+          "p1_spread_pct": 25.81842726965913,
+          "t1_spread_pct": 41.53931647679911
+        },
+        "observations": {
+          "codex": {
+            "p1": 37.28,
+            "purpose": "holding_return",
+            "original_t1": 50.94,
+            "eligible_t1": 50.94
+          },
+          "grok": {
+            "p1": 29.63,
+            "purpose": "other_purpose",
+            "original_t1": 35.99,
+            "eligible_t1": null
+          },
+          "dsh": {
+            "p1": 34.36,
+            "purpose": "holding_return",
+            "original_t1": 49.14,
+            "eligible_t1": 49.14
+          }
+        }
+      },
+      "HK-01810": {
+        "result": {
+          "status": "skipped",
+          "reasons": [],
+          "gaps": [],
+          "p1_spread_pct": 10.687092095721537,
+          "t1_spread_pct": 7.778072736925936
+        },
+        "observations": {
+          "codex": {
+            "p1": 11.032,
+            "purpose": "holding_return",
+            "original_t1": 15.068,
+            "eligible_t1": 15.068
+          },
+          "grok": {
+            "p1": 12.211,
+            "purpose": "holding_return",
+            "original_t1": 16.24,
+            "eligible_t1": 16.24
+          },
+          "dsh": {
+            "p1": 10.755,
+            "purpose": "holding_return",
+            "original_t1": 21.821,
+            "eligible_t1": 21.821
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5182 @@
+{
+  "diagnostic_only": true,
+  "after_exclusive": "2026-12-06T23:59:59.999999+08:00",
+  "through_inclusive": "2026-12-13T02:00:00+08:00",
+  "scope": "formal v4 scorecard pairs with verifiable research receipts, not publication or returns",
+  "new_reports": 77,
+  "new_forecasts": 215,
+  "review_records": {
+    "scored": 1
+  },
+  "comparable_groups": 29,
+  "different_groups": {
+    "entry": 14,
+    "add": 6,
+    "holding": 18
+  },
+  "entry_eligibility_diff": 12,
+  "groups": [
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-00941",
+      "pack_sha256": "70ed6473579f85f4531a665104533e089da017c22ee1463e92b0d367b3bf9779",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-01810",
+      "pack_sha256": "4f776f697964a1348947d4bf624f408d928a6f6d3f85e71887eaf97fe4f34ad3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-02513",
+      "pack_sha256": "9cf770e340f81f270db68b9f3ff143ab5f746f9d9f480828262e314b3d6b8e01",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-601877",
+      "pack_sha256": "30cb5741adbda486efef0b675303f2bb04061c21c95119d0d9f3f5b0f6e0cdec",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-605499",
+      "pack_sha256": "27095e17e4e09da8586c214ae47b387ca654a71a39589307be30393ff1bd7f1c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "11022d6b5d52466081b428560e63dc91",
+      "security": "SH-601899",
+      "pack_sha256": "13cf75ef5c8fbca86bb80d48e8434e66f0c63878d558e1d880d7a58e99556e5f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "45a21572f2aa412e83e3247139e0c73b",
+      "security": "SH-688256",
+      "pack_sha256": "3e3f481e8808ac3f9cf102bef9b0424a4320f1d65842d2eb4211ee6b8a9999e1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "4cfb10ac75e24cec9d70a3d15c28868f",
+      "security": "SH-601919",
+      "pack_sha256": "a1e14cd5d3836cd2551c62451764b1da04ca529519fac07ee7d7407a48cec06a",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SH-688356",
+      "pack_sha256": "09ba60642167be3091b50f7fc71832754f62a8c7b6d7ec9e3240eae80086d926",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-000333",
+      "pack_sha256": "7eaaf36e2e3a21e9ebdb1eb5e001e48c64674558a56d9d3ae92be9e07a4b8254",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-300750",
+      "pack_sha256": "d1c1f7cc18df4d0881725c6f1a4fac9fd89409be8067f2d67d114e9b232fdeb1",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "8532c2bd96fd41078987d2660e1c2390",
+      "security": "SZ-000651",
+      "pack_sha256": "bb5bd9cf110c12ffa83b9eda2d2f3700d198dd865959cec099bf63943d677158",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "HK-09988",
+      "pack_sha256": "fd8cb6ec2dc2e7c4e1534038e45070f4431b871bbc0b777045ab0525c8ec3b09",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600036",
+      "pack_sha256": "dcbdd892acf43f43993e53378147b1275a68cf6e1742037379f0d2166b5f3bc1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600050",
+      "pack_sha256": "8008efe27918ddc74c2867ab3c728bdcd6695b54e131f3d1e8825fd2e4aeab2c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600089",
+      "pack_sha256": "f47e383a02ca2c94e5a2e396e4b7d00756ed77896406dfb2b81da32f9bbbb8f9",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-688041",
+      "pack_sha256": "4b65c4624ed6b3b9403488fa67647532953f7a9f68438dcf315246e149a3edcc",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a8da960f7e514a57a611166744845604",
+      "security": "SH-600875",
+      "pack_sha256": "912352b13dcbe0763b86dae1e6b87e3f34d88fa2d0fc5b75d05aec904c119a1f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "b1ba3b80ecc941468673b9a951dd4caa",
+      "security": "HK-01211",
+      "pack_sha256": "c8b9a39f5ceeed533256759955ca3be3a32944d35b20563a1321b3e41150d8ea",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "bcd456f030334a0c8ea5513df7573dcb",
+      "security": "HK-02318",
+      "pack_sha256": "2f3a66e37ff4ca6010a434330127b4990cf503df52da590cd8bfb2cc5244b0a7",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "c9fec7ca6ee544ebbff092421e38d04c",
+      "security": "SZ-002439",
+      "pack_sha256": "4151e7472fafbdfbb00d74ec2bbc3988e1b57d8fae968c9c11aeb34084f12c69",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "d2a49a19bdcb4f1e9ab87e75a298a75a",
+      "security": "SH-601988",
+      "pack_sha256": "ee564c547d38ad85512df0e63d7097554f3e5493dcf4be9e81c7e48df46a0a70",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [
+        "entry"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-01952",
+      "pack_sha256": "dc77651f29b5d4d01d08b339db29c68a4c69d6774dd215d382384d36ce4e2a6f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-06886",
+      "pack_sha256": "b4b52e30f2a86af64d0ef9550fd6f2295e7c379367ee3b7506e4eb70bfb6136f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600900",
+      "pack_sha256": "f82a340c5ba23d03a9a6b358350c79b0539b1fb914abef8c19accf043be0ba95",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600938",
+      "pack_sha256": "473d20eebb97f8c4ca2a4ae2ebff9816a83cb8920f45c47842da82e62d51dc26",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-601717",
+      "pack_sha256": "7568146f806c3f80dda3f26d0d058ba69cd73e8d573fbe9698f47b19745b69c3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "f5db3513d9024bae99978e1022bdacd6",
+      "security": "SH-688981",
+      "pack_sha256": "f80cb71cfa0572c8f64e10f1c3e0d6a3fd24eed3f4824afe383abcf89987f4db",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "fe7e8e6d44d247489fc1939e6aff0b6b",
+      "security": "SH-600066",
+      "pack_sha256": "8103d6c8036ee6c3ccb66d97f8e6e437f880e00ec703a5b9d72820f280ac6c97",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_diff": true
+    }
+  ],
+  "gaps": [],
+  "deliveries": [
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-00941",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "70ed6473579f85f4531a665104533e089da017c22ee1463e92b0d367b3bf9779",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-09T05:42:35.346543+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-00941/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-research-codex.md",
+        "sha256": "57e2be5d1c07d45c2c1e8fa1e3f41e02a02e19fa50099503265f3bc6c49da3a1"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-price-map-codex.json",
+        "sha256": "0fc3a74347b9e93edc7859fe5b027dc944bc056724270955f74b13ff58a03a91"
+      },
+      "strategy": "dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "12月议息窗口及未解除的方法兼容、拥挤复核冻结首笔和追加。无降息经营验证和温度上限待核，追加另受油价成本与原计划取消限制，存量复评现金覆盖及已触及的持有回报价。",
+        "v50": {
+          "low": 45.291,
+          "base": 68.599,
+          "high": 86.822
+        },
+        "p1": {
+          "base": 54.285
+        },
+        "t1": {
+          "price_condition": "股价≥70.072港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWDING_20261030",
+            "R4",
+            "TEMPERATURE",
+            "METHOD_COMPATIBILITY",
+            "R6_WINDOW"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWDING_20261030",
+            "R4",
+            "TEMPERATURE",
+            "METHOD_COMPATIBILITY",
+            "R14",
+            "R14_OIL_STRESS",
+            "ADD_PLAN_CANCELLED",
+            "R6_WINDOW"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-00941",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "70ed6473579f85f4531a665104533e089da017c22ee1463e92b0d367b3bf9779",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-09T05:53:06.488939+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-00941/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-research-dsh.md",
+        "sha256": "fa4e5aae153100f57f61e9b248f1ad9d711a238ebf5a926462dcdcf8eaec6544"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-price-map-dsh.json",
+        "sha256": "31d6c4dc34e437d40f4fdc9267bc7853a34d5909c16853aae20008d9b477523d"
+      },
+      "strategy": "dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "临时事件冻结与持续资格缺口并存：估值日2026-12-09仍在FOMC 2026-12-08/09（含SEP）在册窗口内，按R6冻结新开仓并暂停追加；同时R4（紧缩下独立成立性）、TEMPERATURE（温度/仓位上限不可得）、PRECHECK_CROWDING_20261030（拥挤/价格复核）与R14_OIL_STRESS（能源成本传导缺证）、ADD_PLAN_CANCELLED（追加计划已取消）均未解除。V50与观察P1照常披露，仅作跟踪与持仓复核参考，不构成买入或加仓许可。",
+        "v50": {
+          "low": 55.062,
+          "base": 69.681,
+          "high": 86.488
+        },
+        "p1": {
+          "base": 52.942
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWDING_20261030",
+            "R4",
+            "R6_WINDOW",
+            "TEMPERATURE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_PLAN_CANCELLED",
+            "PRECHECK_CROWDING_20261030",
+            "R14_OIL_STRESS",
+            "R4",
+            "R6_WINDOW",
+            "TEMPERATURE"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-00941",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "70ed6473579f85f4531a665104533e089da017c22ee1463e92b0d367b3bf9779",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-09T06:17:00.551049+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-00941/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-research-grok.md",
+        "sha256": "0fd1eb01a352a2404ea6ed37de5e150aa7bcc335663992219f39a46ac6ffd5b0"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-00941/investment-00941-2026-12-09-price-map-grok.json",
+        "sha256": "4a52fd2fada6a9770218b102a8f9d2ef52c077ebf1798a16d97be9287278a321"
+      },
+      "strategy": "dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "分红质量可估。P1是基准股利折现经6%估计误差和2%治理残余后的新建仓参考。2026-12-08收盘77.50港元高于P1。追加买入另受现金覆盖约束。",
+        "v50": {
+          "low": 55.329,
+          "base": 78.113,
+          "high": 97.153
+        },
+        "p1": {
+          "base": 71.957
+        },
+        "t1": {
+          "price_condition": "股价≥78.113港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_CASH_COVER"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "b1ba3b80ecc941468673b9a951dd4caa",
+      "security": "HK-01211",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "c8b9a39f5ceeed533256759955ca3be3a32944d35b20563a1321b3e41150d8ea",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:06:28.019379+08:00",
+      "receipt": "output/runs/investment/2026-12-11/b1ba3b80ecc941468673b9a951dd4caa/execution/HK-01211/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/HK-01211/investment-01211-2026-12-11-research-codex.md",
+        "sha256": "9f0f7e2ce23b5340392be1767ec78883fff151de0a88227421dc897b34437be8"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/HK-01211/investment-01211-2026-12-11-price-map-codex.json",
+        "sha256": "723fce6e6393a26a47989b82687f427fe89d5cce61dd562fda73818bd42293fc"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "原修复承接用途继续命中D5回退深化。公司经常盈利与资金回收、紧缩承受力、欧洲配额传导及追加压力条件未齐，原持仓仍须复评。",
+        "v50": {
+          "low": 42.289,
+          "base": 69.677,
+          "high": 100.574
+        },
+        "p1": {
+          "low": 27.894,
+          "base": 45.959,
+          "high": 66.339
+        },
+        "t1": {
+          "price_condition": "股价≥73.158港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "REPAIR_QUALITY",
+            "R4",
+            "TEMP_HK_01211_20261008",
+            "EU_R6_20261030"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "REPAIR_QUALITY",
+            "R4",
+            "TEMP_HK_01211_20261008",
+            "R14",
+            "ADD_PLAN_20261008",
+            "EU_R6_20261030"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "LIQUIDITY_REVIEW",
+            "EU_TRADE_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "b1ba3b80ecc941468673b9a951dd4caa",
+      "security": "HK-01211",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "c8b9a39f5ceeed533256759955ca3be3a32944d35b20563a1321b3e41150d8ea",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T00:23:58.299614+08:00",
+      "receipt": "output/runs/investment/2026-12-11/b1ba3b80ecc941468673b9a951dd4caa/execution/HK-01211/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/HK-01211/investment-01211-2026-12-11-research-dsh.md",
+        "sha256": "5d178c8e7714eceba42d0772ad575431583442691f684d672297bbc68fe776ce"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/HK-01211/investment-01211-2026-12-11-price-map-dsh.json",
+        "sha256": "e01ab9a0cda8e308c468ffcc94fb66fcf05e1e24eb052c002604a020c1e05f6e"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "研究资格成立（FCFF DCF可估、Gate通过、entry无未解研究约束）；现价56.15港元高于P1 44.081港元27.4%、高于基准V50 3.3%，运行时应按价格条件给HOLD；add因R14油价成本缺证与本轮追加取消而阻断；holding正常。",
+        "v50": {
+          "low": 34.414,
+          "base": 54.359,
+          "high": 69.414
+        },
+        "p1": {
+          "base": 44.081
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_R14_COST_GAP",
+            "ADD_PLAN_CANCELLED"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-01810",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "4f776f697964a1348947d4bf624f408d928a6f6d3f85e71887eaf97fe4f34ad3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-09T05:20:30.075124+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-01810/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-codex.md",
+        "sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-price-map-codex.json",
+        "sha256": "94729e4f6f3c7e6fb0fcbaa848c1a4a9beac7c67f17c0b786d63451448d676c0"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5低位修复深化、盈利资格及三个宏观披露窗口限制新增，R14和原追加计划另限制加仓。滚动经营现金为负，汽车交付环比下降且分部经营亏损扩大，已有持仓须复评。",
+        "v50": {
+          "low": 8.165,
+          "base": 15.354,
+          "high": 29.205
+        },
+        "p1": {
+          "base": 10.426
+        },
+        "t1": {
+          "price_condition": "股价≥13.374港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R4_PARTIAL",
+            "BUY_QUAL_20261023",
+            "EARNINGS_QUALITY",
+            "R6_NBS_PPI_20261209",
+            "R6_FOMC_SEP_20261209",
+            "R6_US_CPI_20261210"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R4_PARTIAL",
+            "ADD_PLAN_20261015",
+            "R14",
+            "R14_ADD",
+            "BUY_QUAL_20261023",
+            "EARNINGS_QUALITY",
+            "R6_NBS_PPI_20261209",
+            "R6_FOMC_SEP_20261209",
+            "R6_US_CPI_20261210"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_REVIEW",
+            "SELL_ALERT_20261023",
+            "THESIS_REVIEW_Q3"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-01810",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "4f776f697964a1348947d4bf624f408d928a6f6d3f85e71887eaf97fe4f34ad3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-09T05:38:41.461640+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-01810/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-dsh.md",
+        "sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-price-map-dsh.json",
+        "sha256": "66b204afa270dba3f7c3b05ffe0a1a6a0df9713b4769ff8502c4d29f2c056942"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "现价24.96港元高于V50上沿21.835约14%、高于基准14.454约73%，落在全部估值情景之外；entry受EARNINGS_QUALITY阻断、add另受R14_ADD限制，仅给跟踪价位与减仓评估，不赋予任何新增资格。",
+        "v50": {
+          "low": 7.136,
+          "base": 14.454,
+          "high": 21.835
+        },
+        "p1": {
+          "base": 10.762
+        },
+        "t1": {
+          "price_condition": "股价≥21.835港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_QUALITY"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_QUALITY",
+            "R14_ADD"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLDING_CASHFLOW",
+            "AUTO_TRACTION"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-01810",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "4f776f697964a1348947d4bf624f408d928a6f6d3f85e71887eaf97fe4f34ad3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-09T05:56:10.836063+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-01810/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-grok.md",
+        "sha256": "163da66f2f996c8ea55b9ac0164b608203919846d0011e4964bd1e468de3d656"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-price-map-grok.json",
+        "sha256": "30cd2e86079a0fc4f021552ea5f0aaebb5e9957c12d1cc542e4583f83d394878"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "新开仓与追加被经营现金弱于利润的持续限制冻结；价值仍可观察。",
+        "v50": {
+          "low": 11.613,
+          "base": 16.25,
+          "high": 22.814
+        },
+        "p1": {
+          "base": 12.219
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "cash_conversion"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "cash_conversion",
+            "R14_oil"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "ocf_review"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-01952",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "dc77651f29b5d4d01d08b339db29c68a4c69d6774dd215d382384d36ce4e2a6f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-08T05:28:56.691351+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/HK-01952/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/HK-01952/investment-01952-2026-12-08-research-codex.md",
+        "sha256": "5748dcd49c9ab7ec9211f69e502d0dfbee7b5bd7ae116cd54281007ea3fcfe83"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/HK-01952/investment-01952-2026-12-08-price-map-codex.json",
+        "sha256": "0b96e1facfce176f40c0a1860386b572d3dfa11d47ad964a417fa2d708b86019"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "12月FOMC和经济预测已进入前48小时，浮息及美元债务使公司有实质暴露；持续盈利资格尚待正式财报核验。",
+        "v50": {
+          "low": 4.884,
+          "base": 16.525,
+          "high": 35.248
+        },
+        "p1": {
+          "base": 11.154
+        },
+        "t1": {
+          "price_condition": "股价≥15.521港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "QUAL_R4_EARNINGS_2026H1",
+            "R6_SEP_20261209"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "QUAL_R4_EARNINGS_2026H1",
+            "R14_COST_BRIDGE_20261104",
+            "ADD_PLAN_20261104",
+            "ADD_EVIDENCE",
+            "R6_SEP_20261209"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_REVIEW_2026H1"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-01952",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "dc77651f29b5d4d01d08b339db29c68a4c69d6774dd215d382384d36ce4e2a6f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-08T05:46:43.744723+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/HK-01952/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/HK-01952/investment-01952-2026-12-08-research-dsh.md",
+        "sha256": "69bcedbcdce1d006cf7b19f8e3c4b28646afbef33aa00adb8dc7694f6bb9c670"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/HK-01952/investment-01952-2026-12-08-price-map-dsh.json",
+        "sha256": "7011e551f46a1868f4ed04b8c0d4af174fbc14f672746fdcb44cd7acc87a1c9f"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": null,
+        "v50": {
+          "low": 8.597,
+          "base": 16.777,
+          "high": 28.25
+        },
+        "p1": {
+          "base": 11.144
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "unknown",
+          "refs": [
+            "ADD_EVIDENCE"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "bcd456f030334a0c8ea5513df7573dcb",
+      "security": "HK-02158",
+      "valuation_date": "2026-12-12",
+      "pack_sha256": "321e21ac819f2059c016a2eeebc0b475f84a619fbab07650df02943d52ef8ac6",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T18:46:24.185980+08:00",
+      "receipt": "output/runs/investment/2026-12-12/bcd456f030334a0c8ea5513df7573dcb/execution/HK-02158/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-12/HK-02158/investment-02158-2026-12-12-research-codex.md",
+        "sha256": "9db0a4258cb82e99a0f77936ffcebd4e82ca8e701772b30cdbf07ded151737a3"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-12/HK-02158/investment-02158-2026-12-12-price-map-codex.json",
+        "sha256": "e1def3aba248107fbadf3c89b0b660905b2646d62a24c593ade1291c5eb53229"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "observation",
+        "reason": "主营现金回收与库务整改待核，修复尚未确认。观察报价保留，首次和追加资格受阻，已有持仓须复评。",
+        "v50": {
+          "low": 2.417,
+          "base": 2.947,
+          "high": 4.351
+        },
+        "p1": {
+          "base": 1.916
+        },
+        "t1": {
+          "price_condition": "股价≥2.861港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R8_EARNINGS_FY27H1",
+            "GOV_DISCLOSURE_20261009",
+            "REPAIR_UNVERIFIED"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8_EARNINGS_FY27H1",
+            "GOV_DISCLOSURE_20261009",
+            "ADD_PLAN_20261029",
+            "R14_COST_20261029",
+            "REPAIR_UNVERIFIED"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_REVIEW_20261029"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "bcd456f030334a0c8ea5513df7573dcb",
+      "security": "HK-02318",
+      "valuation_date": "2026-12-12",
+      "pack_sha256": "2f3a66e37ff4ca6010a434330127b4990cf503df52da590cd8bfb2cc5244b0a7",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T18:43:47.112285+08:00",
+      "receipt": "output/runs/investment/2026-12-12/bcd456f030334a0c8ea5513df7573dcb/execution/HK-02318/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-12/HK-02318/investment-02318-2026-12-12-research-codex.md",
+        "sha256": "2a77b575005485ff775b5a8f715712e818d4822be2a1f79b91a4016a9c63832a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-12/HK-02318/investment-02318-2026-12-12-price-map-codex.json",
+        "sha256": "2c3d50c04859b1bbc78a1f4da4cef6f52eaea135a931712a703c2a09ca56e523"
+      },
+      "strategy": "dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "盈利和拥挤条件持续冻结，温度容量待核。追加另受R14及已取消的追加计划限制。持仓复评，保留股东分红观察报价。",
+        "v50": {
+          "low": 36.117,
+          "base": 42.433,
+          "high": 52.958
+        },
+        "p1": {
+          "base": 33.946
+        },
+        "t1": {
+          "price_condition": "股价≥46.94港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R5_HK02318_2026Q3_CROWD",
+            "TEMP_HK02318_20261101"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R5_HK02318_2026Q3_CROWD",
+            "TEMP_HK02318_20261101",
+            "R14_HK02318_OIL_20261101",
+            "ADD_2026Q3_VALUE_REVIEW"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "H_2026Q3_EARNINGS",
+            "NBV_AND_YIELD_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "bcd456f030334a0c8ea5513df7573dcb",
+      "security": "HK-02318",
+      "valuation_date": "2026-12-12",
+      "pack_sha256": "2f3a66e37ff4ca6010a434330127b4990cf503df52da590cd8bfb2cc5244b0a7",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T19:18:28.256248+08:00",
+      "receipt": "output/runs/investment/2026-12-12/bcd456f030334a0c8ea5513df7573dcb/execution/HK-02318/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-12/HK-02318/investment-02318-2026-12-12-research-dsh.md",
+        "sha256": "014fe1f2ef31487c80cf7f0b2a2d81aba8f98ce0fdabccb8b144ab52643623a2"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-12/HK-02318/investment-02318-2026-12-12-price-map-dsh.json",
+        "sha256": "b1f1290da74fd525681fa192379386760a04c6f1d82f44d4450df2cedea2e380"
+      },
+      "strategy": "dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "observation",
+        "reason": "可估但边际转弱、不新增暴露：观察P1=47.120港元低于现价51.25港元；entry受R9上游实例、R5筹码与TEMP证据缺口限制，add另受ADD_2026Q3_VALUE_REVIEW与R14限制，holding为持仓复评。观察价不构成买入或执行许可。",
+        "v50": {
+          "low": 44.557,
+          "base": 58.352,
+          "high": 72.588
+        },
+        "p1": {
+          "base": 47.12
+        },
+        "t1": {
+          "price_condition": "股价≥72.588港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R9_HK02318_20261101",
+            "R5_HK02318_2026Q3_CROWD",
+            "TEMP_HK02318_20261101"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R9_HK02318_20261101",
+            "R5_HK02318_2026Q3_CROWD",
+            "TEMP_HK02318_20261101",
+            "ADD_2026Q3_VALUE_REVIEW",
+            "R14_HK02318_OIL_20261101"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "H_2026Q3_EARNINGS",
+            "NBV_AND_YIELD_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "bcd456f030334a0c8ea5513df7573dcb",
+      "security": "HK-02318",
+      "valuation_date": "2026-12-12",
+      "pack_sha256": "2f3a66e37ff4ca6010a434330127b4990cf503df52da590cd8bfb2cc5244b0a7",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T19:03:07.095261+08:00",
+      "receipt": "output/runs/investment/2026-12-12/bcd456f030334a0c8ea5513df7573dcb/execution/HK-02318/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-12/HK-02318/investment-02318-2026-12-12-research-grok.md",
+        "sha256": "acb402525b2fe6ac00011438cc65296a7878e5b9de09237d13044041c0bcb21a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-12/HK-02318/investment-02318-2026-12-12-price-map-grok.json",
+        "sha256": "d26f3d80b9107c51a95cbd718f77cc70b679b007995ac9bcb9c1981a8454bf5e"
+      },
+      "strategy": "dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "普通股息由子公司上收和高于底线的偿付支持，股利折现可以给出港元三情景。现价高于按9%权益成本计算的P1，买入资格只在价格落到P1时满足价格条件；没有治理或偿付硬失败。",
+        "v50": {
+          "low": 26.112,
+          "base": 38.281,
+          "high": 58.656
+        },
+        "p1": {
+          "base": 35.276
+        },
+        "t1": {
+          "price_condition": "股价≥38.281港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "eligible",
+          "refs": []
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-02513",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "9cf770e340f81f270db68b9f3ff143ab5f746f9d9f480828262e314b3d6b8e01",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-09T05:24:27.038524+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-02513/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-research-codex.md",
+        "sha256": "fbc8804cbd379d6fa3d3b1bfdb9e505b0f26c21c37b74c9bb44ab9e402961e55"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-price-map-codex.json",
+        "sha256": "acc08c91b0da0c1aebb32f91de8e15efd4916d6aba4b82e177ee045c6c916b1f"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "经常盈利兑现偏弱、经营现金外流与融资依赖触发冻结。渠道净收益、持续投入和可用资金不足以设定中性估值。",
+        "v50": null,
+        "p1": null,
+        "t1": {
+          "price_condition": "本轮不提供T1报价"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "HF_EARNINGS",
+            "HF_CASH",
+            "MODEL_INPUTS",
+            "R8",
+            "QUAL_DATA",
+            "R3",
+            "R6_CN_PRICE_20261109",
+            "R6_CN_PRICE_20261209",
+            "R6_FOMC_20261209",
+            "R6_US_CPI_20261210"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "HF_EARNINGS",
+            "HF_CASH",
+            "MODEL_INPUTS",
+            "R8",
+            "QUAL_DATA",
+            "R3",
+            "R14",
+            "R6_CN_PRICE_20261109",
+            "R13",
+            "R6_CN_PRICE_20261209",
+            "R6_FOMC_20261209",
+            "R6_US_CPI_20261210"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_REVIEW",
+            "SHARE_REVIEW",
+            "SHARE_REVIEW_20261028"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-02513",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "9cf770e340f81f270db68b9f3ff143ab5f746f9d9f480828262e314b3d6b8e01",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-09T05:41:19.164677+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-02513/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-research-dsh.md",
+        "sha256": "43b493b97818027c7fbd128be6f2320f6dc607086a61748a5cd9179eabc9a6ac"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-price-map-dsh.json",
+        "sha256": "577f72eb8924c0122f588d097f04082610ed4f21cc3ebb10e9587a8952e417f6"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "公司级两项硬失败（盈利兑现不足；经营现金流为负且依赖融资）与R8三项未齐仍未解除，entry/add均blocked，故mode=frozen；因2026H1财务事实可靠、经营路径与资本桥可设界，按冻结框架保留观察V50（45.831/94.639/195.685港元）与观察P1 77.604港元，P1不是买入许可，也不解除任何资格限制。",
+        "v50": {
+          "low": 45.831,
+          "base": 94.639,
+          "high": 195.685
+        },
+        "p1": {
+          "base": 77.604
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "HF_EARNINGS",
+            "HF_CASH",
+            "R8",
+            "R3",
+            "QUAL_DATA"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "HF_EARNINGS",
+            "HF_CASH",
+            "R8",
+            "R3",
+            "QUAL_DATA",
+            "R14"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_REVIEW",
+            "SHARE_REVIEW_20261028"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "HK-02513",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "9cf770e340f81f270db68b9f3ff143ab5f746f9d9f480828262e314b3d6b8e01",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-09T05:56:01.285770+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/HK-02513/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-research-grok.md",
+        "sha256": "b9351b252c43a4cb297f4d748f3dd7e45f057c0bdf9e8c1adfc2edbf115e0584"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/HK-02513/investment-02513-2026-12-09-price-map-grok.json",
+        "sha256": "c58cf19abad94ff4f659a594ebb42f10ec59e8bacdc5b68c9ae39a8693e6c248"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "盈利弱且估值依赖远景、经营现金流依赖外部融资两项硬失败已经成立；付费单位经济与9月融资后的现金存量无法把V50设界，因此冻结新开仓和追加，不提供P1。存量持仓因现金转换差于会计亏损而复评，但尚未确认核心假设被证伪。",
+        "v50": null,
+        "p1": null,
+        "t1": {
+          "price_condition": "本轮不提供T1报价"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "HF_PROFIT_VISION",
+            "HF_CASH_FINANCE",
+            "VALUATION_UNAVAILABLE",
+            "R3_RATE_PATH",
+            "R6_FOMC_DEC2026"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "HF_PROFIT_VISION",
+            "HF_CASH_FINANCE",
+            "VALUATION_UNAVAILABLE",
+            "R3_RATE_PATH",
+            "R6_FOMC_DEC2026"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_OCF_GAP"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-06886",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "b4b52e30f2a86af64d0ef9550fd6f2295e7c379367ee3b7506e4eb70bfb6136f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-08T05:16:22.682649+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/HK-06886/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-research-codex.md",
+        "sha256": "ae838f110e2019f713d568909c7475210b33e5bf194cdd8ec03afe64cedb3cb2"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-price-map-codex.json",
+        "sha256": "e8f7c15064d474522d85aa0686519bdf31090516a88d967baa88eb84b25286c5"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "市场重建D5仍处深化，国内价格公告和FOMC两个实质窗口已进入48小时；普通股价值可估。R4、TEMP及追加和持仓条件依各自范围继续。",
+        "v50": {
+          "low": 13.734,
+          "base": 16.806,
+          "high": 20.034
+        },
+        "p1": {
+          "base": 12.773
+        },
+        "t1": {
+          "price_condition": "股价≥16.806港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R4",
+            "TEMP",
+            "R6_NBS_20261209",
+            "R6_FOMC_20261209"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R4",
+            "TEMP",
+            "R14",
+            "ADD_PLAN_20261108",
+            "R6_NBS_20261209",
+            "R6_FOMC_20261209"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_Q3_20260930"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-06886",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "b4b52e30f2a86af64d0ef9550fd6f2295e7c379367ee3b7506e4eb70bfb6136f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-08T05:32:49.969861+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/HK-06886/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-research-dsh.md",
+        "sha256": "89f04a2892e04ad87b4a835b43712434b47de966b800180dcec400853640cd1c"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-price-map-dsh.json",
+        "sha256": "5434452edb82349961953f237c7527889950ff18257f68b69534d68978cfa4a5"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5负反馈修复处于回退深化：科创50 2026-12-04收1,361点，低于1,516.2点深化线，规则层冻结新承接与存量追加；另处 FOMC 2026-12-08/09 会前48小时窗口（R6），临时冻结新开仓与追加买入。公司事实可靠、估值可算，故保留观察V50 15.788/18.426/21.581港元与P1 14.191港元、T1（接近V50上沿时复核），但不得据此新建仓或加仓。现价13.24港元低于P1约6.7%，价格条件不构成阻断。",
+        "v50": {
+          "low": 15.788,
+          "base": 18.426,
+          "high": 21.581
+        },
+        "p1": {
+          "base": 14.191
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "TEMP_FOMC_202612"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "TEMP_FOMC_202612"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "HK-06886",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "b4b52e30f2a86af64d0ef9550fd6f2295e7c379367ee3b7506e4eb70bfb6136f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-08T05:59:08.056184+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/HK-06886/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-research-grok.md",
+        "sha256": "a4054be798995468c0050095b9df61e0a94b4516ad42c7bac1fc2fecb2374cc0"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/HK-06886/investment-06886-2026-12-08-price-map-grok.json",
+        "sha256": "4660023db859f26706a62af851430867454974a9dc812d8f5f2988758316bf29"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5负反馈修复候选池仍处回退深化，且2026-12-08至12-09 FOMC窗口对利率敞口已进入会前48小时、结果未公布。V50与P1只作观察，不授权新建或追加。",
+        "v50": {
+          "low": 14.053,
+          "base": 21.752,
+          "high": 28.174
+        },
+        "p1": {
+          "low": 13.351,
+          "base": 20.664,
+          "high": 26.765
+        },
+        "t1": {
+          "price_condition": "股价≥25.445港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R6_FOMC_202612"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R6_FOMC_202612"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "HK-09988",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "fd8cb6ec2dc2e7c4e1534038e45070f4431b871bbc0b777045ab0525c8ec3b09",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-11T05:17:59.803348+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/HK-09988/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-codex.md",
+        "sha256": "125247f518baf15ad7e0bf1782c22a6b482a941c57e3e313c38dee7d52120da5"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-price-map-codex.json",
+        "sha256": "46939710131adcba10055ce2b4f2d41118f59f9a68555f9aa07cb4f28553c2c3"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "长端利率、拥挤验证及国会询问后的算力履约证据继续限制新增和追加，追加另缺能源成本现金流桥。存量持仓因境外供应和治理事件需复评。",
+        "v50": {
+          "low": 47.138,
+          "base": 106.07,
+          "high": 181.335
+        },
+        "p1": {
+          "base": 79.553
+        },
+        "t1": {
+          "price_condition": "股价≥102.98港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWD_VERIFY",
+            "R13",
+            "R8",
+            "R3",
+            "BIS_COMPUTE_20261119",
+            "R6_NVIDIA_CONGRESS_20261201",
+            "APEX_ENTITY_LIST_20261125"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_CROWD_VERIFY",
+            "R13",
+            "R8",
+            "R3",
+            "R14_COST_BRIDGE",
+            "BIS_COMPUTE_20261119",
+            "R6_NVIDIA_CONGRESS_20261201",
+            "APEX_ENTITY_LIST_20261125"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "ALERT_GOV_202610",
+            "R6_BIS_20261116",
+            "R6_BIS_APEX_20261123",
+            "US_ADS_DISCLOSURE_SUIT_20261119",
+            "SEC_LITIGATION_20261119"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "HK-09988",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "fd8cb6ec2dc2e7c4e1534038e45070f4431b871bbc0b777045ab0525c8ec3b09",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-11T05:25:31.822637+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/HK-09988/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-dsh.md",
+        "sha256": "c4bf0638f2a7c476048551f76cb84a202d47093dfd92bdaefce6aea9e71e4f02"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-price-map-dsh.json",
+        "sha256": "a7ec356a58431e984160566b14ff3679687b0a0b4cae28787da96befda68be29"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "R13长端未确认趋势逆转且12-09 FOMC加息25bp，持续冻结entry/add；叠加R8订单可见度、R3隐含降息bp、BIS远程访问规则与Apex实体清单资格缺证；价值可估，保留观察P1与T1，买入资格未恢复。",
+        "v50": {
+          "low": 38.043,
+          "base": 61.491,
+          "high": 93.384
+        },
+        "p1": {
+          "base": 46.118
+        },
+        "t1": {
+          "price_condition": "股价≥61.491港元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R13",
+            "R8",
+            "R3",
+            "BIS_COMPUTE_20261119",
+            "APEX_ENTITY_LIST_20261125"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R13",
+            "R8",
+            "R3",
+            "BIS_COMPUTE_20261119",
+            "APEX_ENTITY_LIST_20261125",
+            "R14_COST_BRIDGE"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "ALERT_GOV_202610",
+            "SEC_LITIGATION_20261119"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "HK-09988",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "fd8cb6ec2dc2e7c4e1534038e45070f4431b871bbc0b777045ab0525c8ec3b09",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-11T06:01:34.982288+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/HK-09988/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-research-grok.md",
+        "sha256": "7ccb5675e24de1d18a2c2a695126d3001970530eb86656c2ef3f0b1a0ee90ac5"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/HK-09988/investment-09988-2026-12-11-price-map-grok.json",
+        "sha256": "cbb092c17abbdd6c007f909f064eb0c549cbbcd347e6fa0e57120380bfa7b9ac"
+      },
+      "strategy": "non_dividend",
+      "currency": "HKD",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "云订单可见度不足且前置检查为警惕，R8要求跟踪价。P1是折扣后的观察价，不开放进入和追加。",
+        "v50": {
+          "low": 54.252,
+          "base": 99.595,
+          "high": 125.555
+        },
+        "p1": {
+          "base": 74.89
+        },
+        "t1": {
+          "price_condition": "接近V50下沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R8_order_visibility"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8_order_visibility"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600036",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "dcbdd892acf43f43993e53378147b1275a68cf6e1742037379f0d2166b5f3bc1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-11T05:18:01.330026+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600036/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-codex.md",
+        "sha256": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-price-map-codex.json",
+        "sha256": "fdcb829d579079fc6e8254f350ecb20f0e1fb295fcb12e745507453f7f57a4e4"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "中期股息已获决议，普通股价值可估。宏观事件的公司影响、方法兼容与温度条件尚待复核，新增与加仓仍冻结；原追加计划和油价信用限制另行保留，存量继续复评。",
+        "v50": {
+          "low": 38.3,
+          "base": 50.92,
+          "high": 65.66
+        },
+        "p1": {
+          "base": 37.26
+        },
+        "t1": {
+          "price_condition": "股价≥50.92元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R6_CPI_20261014",
+            "R6_FOMC_20261028",
+            "R6_CN_PRICE_20261109",
+            "R6_CPI_20261110",
+            "R4_INDEPENDENCE",
+            "TEMP_MARKET_TEMPERATURE",
+            "METHOD_COMPATIBILITY",
+            "R6_US_EMPLOYMENT_20261204",
+            "R6_CN_POLITBURO_20261207",
+            "R6_CN_PRICE_20261209",
+            "R6_FOMC_20261209",
+            "R6_CN_CEWC_20261210",
+            "R6_CPI_20261210"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R6_CPI_20261014",
+            "R6_FOMC_20261028",
+            "R6_CN_PRICE_20261109",
+            "R6_CPI_20261110",
+            "R4_INDEPENDENCE",
+            "TEMP_MARKET_TEMPERATURE",
+            "ADD_PLAN_20261013",
+            "D5_DEEPENING_ADD_PAUSE",
+            "R14_BANK_TRANSMISSION",
+            "R14_OIL_CREDIT_EXPOSURE",
+            "METHOD_COMPATIBILITY",
+            "R6_US_EMPLOYMENT_20261204",
+            "R6_CN_POLITBURO_20261207",
+            "R6_CN_PRICE_20261209",
+            "R6_FOMC_20261209",
+            "R6_CN_CEWC_20261210",
+            "R6_CPI_20261210"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLDING_EVENT_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600036",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "dcbdd892acf43f43993e53378147b1275a68cf6e1742037379f0d2166b5f3bc1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-11T05:30:12.146140+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600036/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-dsh.md",
+        "sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-price-map-dsh.json",
+        "sha256": "76ab05f5976b607a411d241cc37e96e9e55169cc86919841d6e675bd039ab738"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "研究资格成立（HD6三项缺值不再机械阻断、无冻结/否决）；现价42.47元高于P1 34.36元，价格条件由运行时判断；追加受D5回退深化与R14缺证两项独立限制。",
+        "v50": {
+          "low": 39.32,
+          "base": 43.87,
+          "high": 49.14
+        },
+        "p1": {
+          "base": 34.36
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_DEEPENING_ADD_PAUSE",
+            "R14_OIL_CREDIT_EXPOSURE"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": [
+        "scored"
+      ]
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600050",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "8008efe27918ddc74c2867ab3c728bdcd6695b54e131f3d1e8825fd2e4aeab2c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-11T05:13:29.388275+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600050/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-research-codex.md",
+        "sha256": "af0e7af1438cd4fa8cd89f66b2e879955bb10e878af5eb6ab9d4590776c6d10e"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-price-map-codex.json",
+        "sha256": "a54da07de11d78210f5f5b163447625c69a4ebc99d36e8e4d56d3cf9d16f83e8"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "盘前处于三季度业绩说明会前48小时，新增暂冻、追加暂停。盈利与回款、温度和旧拥挤等资格待核，分派中断触发存量复评。",
+        "v50": {
+          "low": 1.95,
+          "base": 2.87,
+          "high": 3.88
+        },
+        "p1": {
+          "base": 2.36
+        },
+        "t1": {
+          "price_condition": "股价≥2.80元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_CHAIN",
+            "EARNINGS_INFLECTION",
+            "R9_20261026",
+            "R9_CROWDING_INPUT",
+            "TEMP_20261026",
+            "D5",
+            "R6_Q3_BRIEFING_20261211"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_CHAIN",
+            "EARNINGS_INFLECTION",
+            "R9_20261026",
+            "R9_CROWDING_INPUT",
+            "TEMP_20261026",
+            "D5",
+            "ADD_PLAN_CANCELLED",
+            "R20_DOMESTIC_DEMAND",
+            "R14_20261026",
+            "R6_Q3_BRIEFING_20261211"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_REVIEW_2026H1",
+            "DIVIDEND_INTERRUPT"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600050",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "8008efe27918ddc74c2867ab3c728bdcd6695b54e131f3d1e8825fd2e4aeab2c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-11T05:23:25.052020+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600050/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-research-dsh.md",
+        "sha256": "5e70bf8ad5ac62e93ee47948c8c6b755641cca8b09c874cfa720ad010b521996"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-price-map-dsh.json",
+        "sha256": "168625ba2f6ae4f37f74755c3135f1cc4b823bda64a392be3ae8ab4abc6393f0"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "可估但只给跟踪价位：盈利兑现链未达标、红利底仓锚未修复、终局可达性困难，现价高于 V50 上沿；entry/add 由独立资格约束阻断，跟踪价不赋予任何买入资格。",
+        "v50": {
+          "low": 2.53,
+          "base": 3.18,
+          "high": 3.98
+        },
+        "p1": {
+          "base": 2.49
+        },
+        "t1": {
+          "price_condition": "股价≥3.98元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "EARNINGS_INFLECTION",
+            "R9_CROWDING_INPUT"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "EARNINGS_INFLECTION",
+            "R9_CROWDING_INPUT",
+            "R20_DOMESTIC_DEMAND",
+            "ADD_PLAN_CANCELLED"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "DIVIDEND_INTERRUPT"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600050",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "8008efe27918ddc74c2867ab3c728bdcd6695b54e131f3d1e8825fd2e4aeab2c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-11T05:50:15.947846+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600050/grok/retry-1/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-research-grok.md",
+        "sha256": "dbd9d8b7334b133d316ddc70618af54442d86d8380bf83cf5c08a2585eda6864"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600050/investment-600050-2026-12-11-price-map-grok.json",
+        "sha256": "c43ed1c16fecb6ddde2580437a5112fc87fab24f679271393fa697867f72ce9d"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "流量、短信和宽带增值税由6%调至9%后收入几乎未升，前三季度归母净利润下降33.8%，成本与税负尚未传导回利润。经营现金流仍覆盖资本开支，价值可复算，但不给新的买入报价。",
+        "v50": {
+          "low": 2.32,
+          "base": 2.85,
+          "high": 3.25
+        },
+        "p1": null,
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "margin_passthrough"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "margin_passthrough"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "profit_pass_through"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "fe7e8e6d44d247489fc1939e6aff0b6b",
+      "security": "SH-600066",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "8103d6c8036ee6c3ccb66d97f8e6e437f880e00ec703a5b9d72820f280ac6c97",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:46:59.275772+08:00",
+      "receipt": "output/runs/investment/2026-12-11/fe7e8e6d44d247489fc1939e6aff0b6b/execution/SH-600066/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-research-codex.md",
+        "sha256": "8199582072475947202e3cc92e326a7f214f1b147d32974482fa84a787dc8a2f"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-price-map-codex.json",
+        "sha256": "6a1ddd0b9df3f8de22f3d276ea58ed9632e01889c10bd410376b284e41fa4cc9"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "原低位承接计划D5未重建，R4无降息条件下订单、盈利和回款尚待共同验证。P1仅供观察，追加与持仓另按各自条件复核。",
+        "v50": {
+          "low": 16.26,
+          "base": 23.5,
+          "high": 35.66
+        },
+        "p1": {
+          "base": 16.45
+        },
+        "t1": {
+          "price_condition": "股价≥25.57元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R4"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R4",
+            "ADD_PLAN_20261015",
+            "R14_COST_20261113"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_FINANCE_CASH"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "fe7e8e6d44d247489fc1939e6aff0b6b",
+      "security": "SH-600066",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "8103d6c8036ee6c3ccb66d97f8e6e437f880e00ec703a5b9d72820f280ac6c97",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T01:00:52.534081+08:00",
+      "receipt": "output/runs/investment/2026-12-11/fe7e8e6d44d247489fc1939e6aff0b6b/execution/SH-600066/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-research-dsh.md",
+        "sha256": "28b2512fff14889ddf2efed99f04c73b98d81ae801f153bcb076a297f0a61294"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-price-map-dsh.json",
+        "sha256": "55ecaddd7a0f1be716db54391408906a7bde080838d3cb8ef699277a25da191d"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "红利主策略研究资格成立：股息率6.21%减十年国债1.52%为4.69个百分点，超过A股2个百分点阈值；V50基准33.34元，P1 28.81元。现价32.20元高于P1约11.8%，未到买入价，本报价不构成执行许可。加仓受R14成本暴露缺证限制（add=unknown），建仓不受该限制但仍须价格、账户与组合核验。",
+        "v50": {
+          "low": 24.29,
+          "base": 33.34,
+          "high": 41.41
+        },
+        "p1": {
+          "base": 28.81
+        },
+        "t1": {
+          "price_condition": "股价≥37.50元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "unknown",
+          "refs": [
+            "R14"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "fe7e8e6d44d247489fc1939e6aff0b6b",
+      "security": "SH-600066",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "8103d6c8036ee6c3ccb66d97f8e6e437f880e00ec703a5b9d72820f280ac6c97",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T01:39:08.086234+08:00",
+      "receipt": "output/runs/investment/2026-12-11/fe7e8e6d44d247489fc1939e6aff0b6b/execution/SH-600066/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-research-grok.md",
+        "sha256": "bffcd313b52bc8767159612627583e68dc3c06eaa26794408cbe2e64787e783a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600066/investment-600066-2026-12-11-price-map-grok.json",
+        "sha256": "438b252ae15ceeea52351f9ffd56f3aae1c7a1df0808a4cec099e4211977723b"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "分红质量足以在18.55元给出新建仓研究资格；估值日收盘价32.2元高于P1，价格条件未满足，本结论不是按现价买入的指令。",
+        "v50": {
+          "low": 9.98,
+          "base": 22.09,
+          "high": 38.3
+        },
+        "p1": {
+          "base": 18.55
+        },
+        "t1": {
+          "price_condition": "股价≥19.34元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "eligible",
+          "refs": []
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600089",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "f47e383a02ca2c94e5a2e396e4b7d00756ed77896406dfb2b81da32f9bbbb8f9",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-11T05:41:38.126256+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600089/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600089/investment-600089-2026-12-11-research-codex.md",
+        "sha256": "cf9b6d99435cfbcc9a09a4403ed0d83d9828559726c8284b17a20c7a158550d0"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600089/investment-600089-2026-12-11-price-map-codex.json",
+        "sha256": "a978d0e9703b8bd1de924754081c2595c63364c4dec10a60acebad05b100a486"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "原低位承接计划尚待重建，美国准入专项尚待逐股复评；新增及加仓冻结，现有持仓须复核现金回收和普通股回报。",
+        "v50": {
+          "low": 9.18,
+          "base": 13.94,
+          "high": 19.31
+        },
+        "p1": {
+          "base": 9.95
+        },
+        "t1": {
+          "price_condition": "股价≥14.61元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R6-UFLPA-20260803",
+            "R4-INDEPENDENCE-2026Q3",
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R6-UFLPA-20260803",
+            "R4-INDEPENDENCE-2026Q3",
+            "R14-COST-20261105",
+            "R14-RESOURCE-20261105",
+            "R17-GOLD-20261105",
+            "ADD-CAPEX-2026Q3",
+            "D5",
+            "R14-2026Q4"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD-UFLPA-20260803",
+            "HOLD-FCF-2026Q3",
+            "HOLD-MINORITY-2026Q3",
+            "HOLD-REGION-2026H1",
+            "HOLD-SILICON-SOURCE-20261105",
+            "HOLD-CB-20261105",
+            "HOLD-CASHFLOW",
+            "HOLD-MARGIN-MIX"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-600089",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "f47e383a02ca2c94e5a2e396e4b7d00756ed77896406dfb2b81da32f9bbbb8f9",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-11T05:55:24.846044+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600089/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600089/investment-600089-2026-12-11-research-dsh.md",
+        "sha256": "d4c38a2ad60c7f7d3988755a1db070eece92697ded190def9c56f1c86f5ffe6a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600089/investment-600089-2026-12-11-price-map-dsh.json",
+        "sha256": "08ac7c20d0498a1713bcf758897117476096ed998951607a90fe60e9eac48dd4"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5负反馈修复仍处回退深化，科创50跌破1516.2点，新承接与追加买入均受阻；另有R14购进价格资格缺证；持有端三项复核未解除。V50与P1为观察价，不构成买入许可；现价18.20元高于V50基准12.75元与P1 9.58元。",
+        "v50": {
+          "low": 8.63,
+          "base": 12.75,
+          "high": 21.44
+        },
+        "p1": {
+          "base": 9.58
+        },
+        "t1": {
+          "price_condition": "股价≥16.29元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R14-2026Q4"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD-CASHFLOW",
+            "HOLD-MARGIN-MIX",
+            "HOLD-UFLPA-20260803"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a8da960f7e514a57a611166744845604",
+      "security": "SH-600875",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "912352b13dcbe0763b86dae1e6b87e3f34d88fa2d0fc5b75d05aec904c119a1f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:04:22.494218+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a8da960f7e514a57a611166744845604/execution/SH-600875/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-research-codex.md",
+        "sha256": "107f9b059d0159aa4d9dd875812a5039cd5ba03499576072bfd082e383b44ed0"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-price-map-codex.json",
+        "sha256": "f817bbbac14f02e923ead35b8bb2018a5d7fa977afc3becaa45d1f8c98435b1b"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "新增与加仓仍受回款、市场重建及事件复核等约束。现有持仓须独立复核工业现金。",
+        "v50": {
+          "low": 9.61,
+          "base": 19.28,
+          "high": 33.05
+        },
+        "p1": {
+          "base": 13.74
+        },
+        "t1": {
+          "price_condition": "股价≥22.57元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "TEMP",
+            "CASH_QUAL_2026H1",
+            "R14_CASH_TEST",
+            "D5",
+            "R6_Q3_BRIEFING_20261105"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "TEMP",
+            "CASH_QUAL_2026H1",
+            "R14_CASH_TEST",
+            "ADD_CANCEL_2026H1",
+            "D5",
+            "R6_Q3_BRIEFING_20261105",
+            "R14_COST_TRANSFER"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CF_REVIEW_2026H1"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a8da960f7e514a57a611166744845604",
+      "security": "SH-600875",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "912352b13dcbe0763b86dae1e6b87e3f34d88fa2d0fc5b75d05aec904c119a1f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T00:16:49.236349+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a8da960f7e514a57a611166744845604/execution/SH-600875/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-research-dsh.md",
+        "sha256": "3a795e2f54a8796d45faf544bf797cb8bbd614dddf457251782234508ba8cf5a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-price-map-dsh.json",
+        "sha256": "419742c96adb713c63d21a1f886d3b081d5f906a804a958d3557a257dab31e14"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "用途冻结：D5负反馈修复处于回退深化（科创50 2026-12-11收1,347.97点，低于1,516.2深化线与1,577.36重建线，已独立满足深化条件；同日沪深成交额约1.7142万亿元高于1.6万亿元，该项未命中），规则层冻结低位承接候选池并暂停存量追加；R14成本转嫁证据不足使追加资格unknown。公司事实可靠、价值可估，故保留完整V50与观察P1/T1，新建仓与追加均无研究资格。",
+        "v50": {
+          "low": 18.3,
+          "base": 23.07,
+          "high": 28.48
+        },
+        "p1": {
+          "base": 18.15
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R14_COST_TRANSFER"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CF_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a8da960f7e514a57a611166744845604",
+      "security": "SH-600875",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "912352b13dcbe0763b86dae1e6b87e3f34d88fa2d0fc5b75d05aec904c119a1f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T00:42:50.149541+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a8da960f7e514a57a611166744845604/execution/SH-600875/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-research-grok.md",
+        "sha256": "a44384f05b74022708e33ad2c04ec0e9a2a0f28260835f0c296c8c2730b59e69"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-600875/investment-600875-2026-12-11-price-map-grok.json",
+        "sha256": "7669e4888ebac9cc8b996385074be78157fec02bb648bacec5cde765f47b58ce"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "observation",
+        "reason": "利润有报表但经营现金转化未过线，现价高于整个V50区间，只保留观察价，不开放新开仓和追加。",
+        "v50": {
+          "low": 10.15,
+          "base": 14.31,
+          "high": 20.03
+        },
+        "p1": {
+          "base": 13.45
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "CASH_GATE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "CASH_GATE",
+            "R14_COST_STRESS"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600900",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "f82a340c5ba23d03a9a6b358350c79b0539b1fb914abef8c19accf043be0ba95",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-08T05:17:44.377106+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-600900/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-600900/investment-600900-2026-12-08-research-codex.md",
+        "sha256": "9964f6d54889d3c133388192f386c6a3fc0a69b5f99a1e19a724207d35ff088d"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-600900/investment-600900-2026-12-08-price-map-codex.json",
+        "sha256": "05f75758a5c775273c02fb549107d39e4f7ddf82a1a1b5b610c5f9df3a756902"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "两笔公司债务仍待兑付后现金复核，12月联储决议进入48小时窗口。R4仅部分成立，旧拥挤资格证据仍缺，追加另受计划及工程成本约束。",
+        "v50": {
+          "low": 21.19,
+          "base": 26.09,
+          "high": 32.04
+        },
+        "p1": {
+          "base": 21.42,
+          "low": 17.4,
+          "high": 26.31
+        },
+        "t1": {
+          "price_condition": "股价≥26.78元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R6_DEBT_MATURITY",
+            "R9",
+            "R4",
+            "R4_PARTIAL_STANDING",
+            "R6_FOMC_20261209",
+            "R6_SCP001_20261207"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R6_DEBT_MATURITY",
+            "R9",
+            "R4",
+            "ADD_PLAN_CANCELLED",
+            "R14_INPUT_COST",
+            "R4_PARTIAL_STANDING",
+            "R6_FOMC_20261209",
+            "R6_SCP001_20261207"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HYDRO_Q3",
+            "RESERVOIR_DEADLINE",
+            "PB_REVIEW",
+            "HOLD_REVIEW_Q3",
+            "CASH_QUALITY"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600900",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "f82a340c5ba23d03a9a6b358350c79b0539b1fb914abef8c19accf043be0ba95",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-08T05:36:26.995557+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-600900/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-600900/investment-600900-2026-12-08-research-dsh.md",
+        "sha256": "0f28b6bc407802b9b6d66e338eb156bb668b7f703e99e3c32bdcab68cf134f8e"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-600900/investment-600900-2026-12-08-price-map-dsh.json",
+        "sha256": "5f9c7a3bb271ca6caf2307035fce2367394895d3b39e50f3d0d96ce88d9aef58"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "2026-12-08/09 FOMC（含SEP）会前48小时窗口按R6冻结新开仓与追加；entry另受R4限制，add另受R4、R4_PARTIAL_STANDING、ADD_PLAN_CANCELLED限制，holding需PB复评。V50与P1为观察价，不构成买入或执行许可。",
+        "v50": {
+          "low": 21.48,
+          "base": 25.83,
+          "high": 30.74
+        },
+        "p1": {
+          "base": 21.21,
+          "low": 17.64,
+          "high": 25.24
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R4",
+            "R6_FOMC_202612"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R4",
+            "R4_PARTIAL_STANDING",
+            "ADD_PLAN_CANCELLED",
+            "R6_FOMC_202612"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "PB_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600938",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "473d20eebb97f8c4ca2a4ae2ebff9816a83cb8920f45c47842da82e62d51dc26",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-08T05:51:26.177667+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-600938/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-600938/investment-600938-2026-12-08-research-codex.md",
+        "sha256": "89c5c2d893b25e33b6d0b14679f78ee74bbafd52f2a0dc0a43639ddfb8a97b5e"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-600938/investment-600938-2026-12-08-price-map-codex.json",
+        "sha256": "a50b3a3ead07cb40f3034ba0a0e6f527e635fc841556bee8f7288ad79b1d08e7"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "10月FOMC紧缩路径未回撤，12月FOMC和国内PPI已入窗。无降息现金验证及上划余额待补，加仓另受R14、D5和取消计划限制；海外资产减值要求持仓复评。",
+        "v50": {
+          "low": 20.45,
+          "base": 28.4,
+          "high": 38.19
+        },
+        "p1": {
+          "base": 20.9
+        },
+        "t1": {
+          "price_condition": "股价≥28.33元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R6_FOMC_20261028",
+            "R6_FOMC_20261209",
+            "R6_CN_PPI_20261209",
+            "R4_PARTIAL",
+            "CASH_PAYMENT_20261016"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R6_FOMC_20261028",
+            "R6_FOMC_20261209",
+            "R6_CN_PPI_20261209",
+            "R4_PARTIAL",
+            "CASH_PAYMENT_20261016",
+            "R14_85_EVIDENCE",
+            "ADD_PLAN_20261014",
+            "D5_ADD_SUSPENSION"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "Q3_IMPAIRMENT_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-600938",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "473d20eebb97f8c4ca2a4ae2ebff9816a83cb8920f45c47842da82e62d51dc26",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-08T06:08:45.486241+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-600938/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-600938/investment-600938-2026-12-08-research-dsh.md",
+        "sha256": "79cdeaa661e1663267d92d1388afc7748ac817b8b201fb955bae13613b083d2d"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-600938/investment-600938-2026-12-08-price-map-dsh.json",
+        "sha256": "8f72a202918f6f5a4fdb6f8b47fb5b1674ee84553c59225616f6739603ac27b1"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "R6 事件窗口冻结：2026-12-08—09 FOMC 决议与 2027 年点阵图于北京时间 2026-12-10 03:00 公布，市场共识为加息 25bp 至 4.00%–4.25%；公司估值对要求回报（ke 8%→PE 9）与美元/油价存在可追溯传导，窗口在估值日后 48 小时内且结果未定，故新建仓与追加买入在窗口内冻结，事实可靠故保留观察价 V50/P1 与 T1。追加买入另有 D5 规则层暂停。现价 30.24 元（2026-12-07）高于 P1 21.65 元 39.7%，解冻后仍须另行满足价格与账户条件。",
+        "v50": {
+          "low": 21.54,
+          "base": 27.87,
+          "high": 34.0
+        },
+        "p1": {
+          "base": 21.65
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R6_FOMC_20261210"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_ADD_SUSPENSION",
+            "R6_FOMC_20261210"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-601717",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "7568146f806c3f80dda3f26d0d058ba69cd73e8d573fbe9698f47b19745b69c3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-08T05:25:27.440884+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-601717/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-research-codex.md",
+        "sha256": "918d8d62aaa95d4d897a32735e2b51172087c1d667ad710b70ef295ee29c61be"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-price-map-codex.json",
+        "sha256": "96b93c2787374ec0bdaee68020f7cf11ae53f1b76090a29a647a50d45f61e207"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "已进入12月FOMC/SEP前48小时，公司有浮息及汇率敞口。保留观察价，订单现金验证及R14追加限制另列，存量需复评。",
+        "v50": {
+          "low": 7.33,
+          "base": 11.15,
+          "high": 15.76
+        },
+        "p1": {
+          "base": 10.43
+        },
+        "t1": {
+          "price_condition": "股价≥11.15元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_VISIBILITY_20261031",
+            "R6_SEP_20261209"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_VISIBILITY_20261031",
+            "R14_COST_20261031",
+            "R6_SEP_20261209"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_EARNINGS_2026Q3"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-601717",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "7568146f806c3f80dda3f26d0d058ba69cd73e8d573fbe9698f47b19745b69c3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-08T05:42:11.010033+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-601717/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-research-dsh.md",
+        "sha256": "43ef6523a6823934839272cad91c2b684500b414120122df1c0af0f283990bbc"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-price-map-dsh.json",
+        "sha256": "2bc8cf168a76f06c67da25ccdf0fb87b644642e97111aeb1f021fcb5bd158a72"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "市场层D5负反馈修复=回退深化（沿用2026-10-25已采纳接续，本批快照无新的兼容维护接续），entry/add研究资格被冻结；公司事实可靠、价值可估，故保留V50/V5与观察P1、可论证T1，价格无执行许可。公司层另有盈利兑现、分红现金流覆盖、R14成本压测与追加计划取消等独立限制。",
+        "v50": {
+          "low": 11.32,
+          "base": 16.02,
+          "high": 21.79
+        },
+        "p1": {
+          "base": 11.81
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5_ROTATION_FREEZE",
+            "PRECHECK1_EARNINGS",
+            "DIVIDEND_COVERAGE_GAP"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_ROTATION_FREEZE",
+            "PRECHECK1_EARNINGS",
+            "DIVIDEND_COVERAGE_GAP",
+            "R14_COST_STRESS",
+            "ADD_PLAN_CANCELLED"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_EARNINGS_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "e1f23971c24a4dbd815e22bcb53cd2ec",
+      "security": "SH-601717",
+      "valuation_date": "2026-12-08",
+      "pack_sha256": "7568146f806c3f80dda3f26d0d058ba69cd73e8d573fbe9698f47b19745b69c3",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-08T06:05:03.960747+08:00",
+      "receipt": "output/runs/investment/2026-12-08/e1f23971c24a4dbd815e22bcb53cd2ec/execution/SH-601717/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-research-grok.md",
+        "sha256": "9eaa559a1eba61d4c316115b5dc098a84a90373520d93bb960a41bc2b92a3a28"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-08/SH-601717/investment-601717-2026-12-08-price-map-grok.json",
+        "sha256": "63589547a35c7200aebc188f29c887e987bf8dda91daee47127d1036b8300d03"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "红利路由成立且季报可见，但15.63元高于P1 10.95元和T1 11.65元；新建仓只是研究候选，追加因现金争用和R14未知而关闭。",
+        "v50": {
+          "low": 4.66,
+          "base": 11.65,
+          "high": 16.26
+        },
+        "p1": {
+          "low": 4.38,
+          "base": 10.95,
+          "high": 15.29
+        },
+        "t1": {
+          "price_condition": "股价≥11.65元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "add_payout_capacity",
+            "r14_cost_pass"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-601877",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "30cb5741adbda486efef0b675303f2bb04061c21c95119d0d9f3f5b0f6e0cdec",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-09T05:19:58.460480+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/SH-601877/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/SH-601877/investment-601877-2026-12-09-research-codex.md",
+        "sha256": "91e96e6be75a59dba84204e723c639570976d5dcab3b450bc3c46ac5a5c64995"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/SH-601877/investment-601877-2026-12-09-price-map-codex.json",
+        "sha256": "6f11c7fa6b76f93afa8c9525998a58f253eddebae4b98bae28fb820f65d8cafd"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "低位承接的市场重建、融资与成本核验尚未完成。12月国内PPI、FOMC及美国CPI进入事件窗口。新增、追加冻结，存量持仓继续复核现金。",
+        "v50": {
+          "low": 18.9,
+          "base": 25.29,
+          "high": 32.89
+        },
+        "p1": {
+          "low": 13.75,
+          "base": 18.39,
+          "high": 23.92
+        },
+        "t1": {
+          "price_condition": "股价≥24.22元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5_REPAIR_20261011",
+            "R4_INDEPENDENCE",
+            "TEMP_INPUT",
+            "R6_FOMC_20261029",
+            "R6_PPI_20261014",
+            "R6_BRIEFING_20261016",
+            "PROFIT_QUALITY_MARGIN",
+            "LEVERAGE_INVENTORY_TAIL",
+            "R6_PPI_20261109",
+            "R6_PPI_20261209",
+            "R6_FOMC_20261210",
+            "R6_CPI_20261210"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_REPAIR_20261011",
+            "R4_INDEPENDENCE",
+            "TEMP_INPUT",
+            "R14_COST_STRESS",
+            "ADD_PLAN_20261007",
+            "R6_FOMC_20261029",
+            "R6_PPI_20261014",
+            "R6_BRIEFING_20261016",
+            "PROFIT_QUALITY_MARGIN",
+            "LEVERAGE_INVENTORY_TAIL",
+            "ADD_PLAN_CANCELLED",
+            "R14_COST_PASSTHROUGH",
+            "H_SHARE_DILUTION",
+            "R6_PPI_20261109",
+            "R6_PPI_20261209",
+            "R6_FOMC_20261210",
+            "R6_CPI_20261210"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_BRIDGE_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-601877",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "30cb5741adbda486efef0b675303f2bb04061c21c95119d0d9f3f5b0f6e0cdec",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-09T05:31:57.667895+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/SH-601877/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/SH-601877/investment-601877-2026-12-09-research-dsh.md",
+        "sha256": "a87f886d2c2f97e1f5da76d3472939ac68147fb75e3286633d68302de7964a56"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/SH-601877/investment-601877-2026-12-09-price-map-dsh.json",
+        "sha256": "c71fc991900498840aae357cb4d840b74079eb4c7bd0be5563d6fb57a9a50acd"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "价值可估但研究资格不成立：利润率趋势未过 Precheck#1 合格线、杠杆与存货/担保尾部未定量，entry 与 add 均阻断；成本传导与 H 股摊薄缺证，持仓按现金桥复评。仅出跟踪价位，不赋予新增资格。",
+        "v50": {
+          "low": 16.81,
+          "base": 23.34,
+          "high": 28.69
+        },
+        "p1": {
+          "base": 18.74
+        },
+        "t1": {
+          "price_condition": "股价≥23.60元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PROFIT_QUALITY_MARGIN",
+            "LEVERAGE_INVENTORY_TAIL"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "PROFIT_QUALITY_MARGIN",
+            "LEVERAGE_INVENTORY_TAIL",
+            "R14_COST_PASSTHROUGH",
+            "H_SHARE_DILUTION",
+            "ADD_PLAN_CANCELLED"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_BRIDGE_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "11022d6b5d52466081b428560e63dc91",
+      "security": "SH-601899",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "13cf75ef5c8fbca86bb80d48e8434e66f0c63878d558e1d880d7a58e99556e5f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:06:29.294233+08:00",
+      "receipt": "output/runs/investment/2026-12-11/11022d6b5d52466081b428560e63dc91/execution/SH-601899/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601899/investment-601899-2026-12-11-research-codex.md",
+        "sha256": "41b905ef03e5f661ce813fd59252986e9b860826e3caa2c96e87ce88d784ee22"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601899/investment-601899-2026-12-11-price-map-codex.json",
+        "sha256": "2b4174c4a83c915d646e99d3071e8f4c12e4b73a39ea79ad29fee45ce7bfb140"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5历史市场深化限制仍有效，紧缩下盈利独立性仅部分成立。卡莫阿融资与现金回收须另作持仓复核。",
+        "v50": {
+          "low": 17.33,
+          "base": 27.56,
+          "high": 41.38
+        },
+        "p1": {
+          "base": 18.74
+        },
+        "t1": {
+          "price_condition": "股价≥27.35元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5_MARKET_STATE",
+            "R4_TIGHTENING_INDEPENDENCE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_MARKET_STATE",
+            "R14_OIL_20261026",
+            "R14_OIL_COST_UNKNOWN",
+            "R17_GOLD_20261026",
+            "R4_TIGHTENING_INDEPENDENCE"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "KAMOA_20261103_OUTLOOK"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "11022d6b5d52466081b428560e63dc91",
+      "security": "SH-601899",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "13cf75ef5c8fbca86bb80d48e8434e66f0c63878d558e1d880d7a58e99556e5f",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T00:17:24.388683+08:00",
+      "receipt": "output/runs/investment/2026-12-11/11022d6b5d52466081b428560e63dc91/execution/SH-601899/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601899/investment-601899-2026-12-11-research-dsh.md",
+        "sha256": "2e9a2726e78974b790ea10a9ed91880b22bd8d56ae207223dd356b266de27a36"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601899/investment-601899-2026-12-11-price-map-dsh.json",
+        "sha256": "1e278acfe568237af20b1335414abb35925377ec5f02723eb3b9607f1afef07e"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5负反馈修复=回退深化（2026-12-11科创50收1,347.97，低于1,516.2深化线），低位价值轮动承接与新开仓冻结、存量追加暂停；add另有R14能源成本证据缺口（燃料及动力进入销售成本，但能源占比/单位能耗/传导桥未披露）。公司事实可靠，V50与观察P1/T1保留，entry/add不得eligible。",
+        "v50": {
+          "low": 18.24,
+          "base": 29.59,
+          "high": 48.0
+        },
+        "p1": {
+          "base": 19.77
+        },
+        "t1": {
+          "price_condition": "股价≥25.67元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5_MARKET_STATE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_MARKET_STATE",
+            "R14_OIL_COST_UNKNOWN"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "4cfb10ac75e24cec9d70a3d15c28868f",
+      "security": "SH-601919",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "a1e14cd5d3836cd2551c62451764b1da04ca529519fac07ee7d7407a48cec06a",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:38:47.161438+08:00",
+      "receipt": "output/runs/investment/2026-12-11/4cfb10ac75e24cec9d70a3d15c28868f/execution/SH-601919/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-research-codex.md",
+        "sha256": "878782005a6f6df61b27c6dfa46b6c202bda561a67b73c3d8246be119de12555"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-price-map-codex.json",
+        "sha256": "9e517c86a61bce5c7454637841edc277e082cedb0eba3ca6905173dca6366cc9"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "observation",
+        "reason": "船舶付款高峰的实际融资与母公司上划尚待核验，追加另需补全燃油传导。12月11日收盘已达持仓复评条件。",
+        "v50": {
+          "low": 6.78,
+          "base": 12.73,
+          "high": 18.78
+        },
+        "p1": {
+          "base": 9.67
+        },
+        "t1": {
+          "price_condition": "股价≥13.78元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "unknown",
+          "refs": [
+            "HD2_UPSTREAM_20261117"
+          ]
+        },
+        "add": {
+          "status": "unknown",
+          "refs": [
+            "HD2_UPSTREAM_20261117",
+            "R14_FUEL_20261103"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "VALUATION_REVIEW_20261102"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "4cfb10ac75e24cec9d70a3d15c28868f",
+      "security": "SH-601919",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "a1e14cd5d3836cd2551c62451764b1da04ca529519fac07ee7d7407a48cec06a",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T00:53:51.978796+08:00",
+      "receipt": "output/runs/investment/2026-12-11/4cfb10ac75e24cec9d70a3d15c28868f/execution/SH-601919/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-research-dsh.md",
+        "sha256": "090ceae3bb6b2794692c3a5ab6ff1edbc1a6e06a28342785b87fafa6537b47c2"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-price-map-dsh.json",
+        "sha256": "4be0f7d7573459042388349a11ab89223b1a80a9a753af31e929d0511b918710"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": null,
+        "v50": {
+          "low": 13.17,
+          "base": 18.16,
+          "high": 23.79
+        },
+        "p1": {
+          "base": 12.96
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_DEEPENING",
+            "R14_FUEL"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "4cfb10ac75e24cec9d70a3d15c28868f",
+      "security": "SH-601919",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "a1e14cd5d3836cd2551c62451764b1da04ca529519fac07ee7d7407a48cec06a",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T01:14:55.687448+08:00",
+      "receipt": "output/runs/investment/2026-12-11/4cfb10ac75e24cec9d70a3d15c28868f/execution/SH-601919/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-research-grok.md",
+        "sha256": "a5f381d3f61f64573a2449f34282c2a1a3dcd838238cd324d5ebcb6979e0c82d"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601919/investment-601919-2026-12-11-price-map-grok.json",
+        "sha256": "e03e2a95b89ad1423c6279f668058e22b54154970416a8660ef161ebeb1f33e2"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "周期高派息的股利折现可以约束价值。基准路径下研究买价为11.48元，现价17.42元未到该价格。追加因造船付款表缺失而取消，持有因现价高于基准价值12.59元而复评。盈利和经营现金流未被证伪，不冻结、不否决。",
+        "v50": {
+          "low": 4.55,
+          "base": 12.59,
+          "high": 19.79
+        },
+        "p1": {
+          "base": 11.48
+        },
+        "t1": {
+          "price_condition": "股价≥12.59元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD-FCFE-2027"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD-PAYOUT-PATH"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "d2a49a19bdcb4f1e9ab87e75a298a75a",
+      "security": "SH-601988",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "ee564c547d38ad85512df0e63d7097554f3e5493dcf4be9e81c7e48df46a0a70",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:04:49.843937+08:00",
+      "receipt": "output/runs/investment/2026-12-11/d2a49a19bdcb4f1e9ab87e75a298a75a/execution/SH-601988/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601988/investment-601988-2026-12-11-research-codex.md",
+        "sha256": "b948869e6337e67e08be429c47308ad4a1c483e66462a54b2b7f04b4615fb359"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601988/investment-601988-2026-12-11-price-map-codex.json",
+        "sha256": "4d16539f6e797532547bd8aa59885dbd31f1f0fe878b35df8e6f4dc3d2631d7c"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "observation",
+        "reason": "除息后经营价值可估。旧公募分位及11月信贷窗口待核，追加另受资本与信用计划、油价压力核验约束。已触及持仓回报复评起点。",
+        "v50": {
+          "low": 4.71,
+          "base": 6.27,
+          "high": 7.74
+        },
+        "p1": {
+          "base": 4.97
+        },
+        "t1": {
+          "price_condition": "股价≥6.86元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "unknown",
+          "refs": [
+            "R6_CN_CREDIT_202611_RELEASE",
+            "R9_DIVIDEND_20261109"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_PLAN_CANCELLED",
+            "R14_OIL_20261109",
+            "R6_CN_CREDIT_202611_RELEASE",
+            "R9_DIVIDEND_20261109"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "d2a49a19bdcb4f1e9ab87e75a298a75a",
+      "security": "SH-601988",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "ee564c547d38ad85512df0e63d7097554f3e5493dcf4be9e81c7e48df46a0a70",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T00:16:08.263299+08:00",
+      "receipt": "output/runs/investment/2026-12-11/d2a49a19bdcb4f1e9ab87e75a298a75a/execution/SH-601988/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-601988/investment-601988-2026-12-11-research-dsh.md",
+        "sha256": "87839e7298374c61fa5be6adbd544de322a27b13907938fc93dfc6d3d6ed052f"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-601988/investment-601988-2026-12-11-price-map-dsh.json",
+        "sha256": "7e13ab69ecf8c403f002b05af5acb94c94e95b24255c9b14bddbb470d948016d"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "可估但无买入型资格：V50基准6.52元/股低于2026-12-11收盘7.04元约8.0%；entry/add受R9拥挤证据缺口与本轮取消追加限制，holding无强制处置要求；T1=6.52元/股已在运行时触发持有回报评估（3年IRR约6.2%，低于要求回报9.0%）",
+        "v50": {
+          "low": 4.47,
+          "base": 6.52,
+          "high": 8.41
+        },
+        "p1": {
+          "base": 4.66
+        },
+        "t1": {
+          "price_condition": "股价≥6.52元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R9_DIVIDEND_CROWDING"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_PLAN_CANCELLED",
+            "R9_DIVIDEND_CROWDING"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-605499",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "27095e17e4e09da8586c214ae47b387ca654a71a39589307be30393ff1bd7f1c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-09T05:16:13.859971+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/SH-605499/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-research-codex.md",
+        "sha256": "89521cb5ae5661b8832150cb1f82d467f615e6aa3e4619d6a00b29db4cbb5818"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-price-map-codex.json",
+        "sha256": "e68f61c8389d116268b7a560a608eeb9dc1ebb02cce2ba17b6fd294df68f2537"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5及方法兼容限制持续，公司说明会与FOMC均在事前窗口，新增和追加冻结。存量持仓按主品类、应收与三季度盈利独立复评。",
+        "v50": {
+          "low": 103.24,
+          "base": 144.25,
+          "high": 182.58
+        },
+        "p1": {
+          "base": 115.4
+        },
+        "t1": {
+          "price_condition": "股价≥130.19元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "METHOD_COMPATIBILITY",
+            "METHOD_HANDOFF",
+            "R4",
+            "R6_FOMC_SEP_20261209",
+            "R6_Q3_BRIEFING_20261209",
+            "TEMPERATURE",
+            "TERMINAL_DIFFICULT"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_PLAN_20261016_CANCELLED",
+            "D5",
+            "METHOD_COMPATIBILITY",
+            "METHOD_HANDOFF",
+            "R14_COST_EVIDENCE",
+            "R14_PET_COST_2027",
+            "R4",
+            "R6_FOMC_SEP_20261209",
+            "R6_Q3_BRIEFING_20261209",
+            "TEMPERATURE",
+            "TERMINAL_DIFFICULT"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_INTEGRITY",
+            "HOLD_CORE_CATEGORY_DECLINE",
+            "Q3_EARNINGS_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-605499",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "27095e17e4e09da8586c214ae47b387ca654a71a39589307be30393ff1bd7f1c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-09T05:30:44.718064+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/SH-605499/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-research-dsh.md",
+        "sha256": "7a1cc4a15c991adbdc49da032817bc56dab664d4028fc4144af51dc3ece08ace"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-price-map-dsh.json",
+        "sha256": "62d14ddedb76e73125fdd6d042b71feafc700cdcda4e82d0a3362a602b311f6f"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5市场体制“回退深化”冻结新承接与追加：科创50 2026-12-08收1,366.16点，仍低于R21对称退出线1,516.2点，三项合取未满足；R14_PET_COST_2027缺证限制追加。公司事实可估、无硬失败，交付V50与观察P1；现价119.98元高于V50上沿116.76元与P1 78.91元，观察价无执行含义。",
+        "v50": {
+          "low": 72.31,
+          "base": 95.31,
+          "high": 116.76
+        },
+        "p1": {
+          "base": 78.91
+        },
+        "t1": {
+          "price_condition": "股价≥116.76元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R14_PET_COST_2027"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_INTEGRITY",
+            "HOLD_CORE_CATEGORY_DECLINE"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "048b6da020204b398c53291ba9c14880",
+      "security": "SH-605499",
+      "valuation_date": "2026-12-09",
+      "pack_sha256": "27095e17e4e09da8586c214ae47b387ca654a71a39589307be30393ff1bd7f1c",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-09T05:58:37.091902+08:00",
+      "receipt": "output/runs/investment/2026-12-09/048b6da020204b398c53291ba9c14880/execution/SH-605499/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-research-grok.md",
+        "sha256": "d59fe05b5f16e717e0b857a0e7d36eff8cb50b9844e4b015a21bb597b8a9ca4c"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-09/SH-605499/investment-605499-2026-12-09-price-map-grok.json",
+        "sha256": "f99cb9d9b2acf04156441a9f11ed7ccebbe75d52612f9a42fd18920f8c2143ed"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "红利质量六项在有界假设下通过。多阶段股利折现给出基准每股93.84元，五项折扣后P1为80.53元。2026-12-08收盘119.98元高于P1，研究资格保留，执行等待该价格。",
+        "v50": {
+          "low": 57.61,
+          "base": 93.84,
+          "high": 134.32
+        },
+        "p1": {
+          "base": 80.53
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "eligible",
+          "refs": []
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-688041",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "4b65c4624ed6b3b9403488fa67647532953f7a9f68438dcf315246e149a3edcc",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-11T05:24:37.038667+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-688041/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-research-codex.md",
+        "sha256": "e82480197467c957e4fb5a2681d534b5cd3f976ccd212eff47c939a36d87a736"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-price-map-codex.json",
+        "sha256": "71a7f3de4d6413cdc70231bcc3b6c04c8aab36aea48954db3188714d73485d26"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "集团FCFF与普通股资本桥可作有界估值。国内合约/现金兑现与紧缩下回报仍待验证，原追加计划维持取消，持仓须复评。",
+        "v50": {
+          "low": 19.51,
+          "base": 31.62,
+          "high": 51.05
+        },
+        "p1": {
+          "base": 30.44
+        },
+        "t1": {
+          "price_condition": "股价≥30.96元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "unknown",
+          "refs": [
+            "R8_AI_2027",
+            "R3_TIGHT_202611",
+            "R4_STANDALONE_202611",
+            "R5_DUAL_202611",
+            "R20_DOMESTIC_202611",
+            "R6_NBS_20261116",
+            "R6_CNPRICE_20261109"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8_AI_2027",
+            "R3_TIGHT_202611",
+            "R4_STANDALONE_202611",
+            "R5_DUAL_202611",
+            "R20_DOMESTIC_202611",
+            "R6_NBS_20261116",
+            "R13_LEFT_ADD_202611",
+            "R14_COST",
+            "R6_CNPRICE_20261109",
+            "D5_DEEPENING",
+            "ADD_PLAN_CANCELLED",
+            "R14_COST_PASSTHROUGH"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_CASH_Q3",
+            "HOLD_UST10Y_20261009",
+            "OCF_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-688041",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "4b65c4624ed6b3b9403488fa67647532953f7a9f68438dcf315246e149a3edcc",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-11T05:40:49.510658+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-688041/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-research-dsh.md",
+        "sha256": "0f44b882a600502f5ba0dc971de531bbe941545f0d8c3c79764a4842abcbe0e4"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-price-map-dsh.json",
+        "sha256": "20cc7bbee4e2a1d2aa05bcdbe34d2940a538d92491de47b0b956523c30d8d62b"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "R8三项合取不成立（订单可见度缺可核证据、2027年估值不合理），按规则只给跟踪价位；新建与追加另受追加计划取消、D5回深与R14成本传导约束，持仓处于OCF复核。现价210.80元高于V50上沿133.12元，价格条件由运行时判断。",
+        "v50": {
+          "low": 37.49,
+          "base": 76.1,
+          "high": 133.12
+        },
+        "p1": {
+          "base": 55.78
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R8_GATE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8_GATE",
+            "ADD_PLAN_CANCELLED",
+            "D5_DEEPENING",
+            "R14_COST_PASSTHROUGH"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+      "security": "SH-688041",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "4b65c4624ed6b3b9403488fa67647532953f7a9f68438dcf315246e149a3edcc",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-11T06:04:51.532217+08:00",
+      "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-688041/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-research-grok.md",
+        "sha256": "7b5859960e4c6b2bf931633f8bdc9f80e41f9f109a56f60a89f9f318331d4ec8"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688041/investment-688041-2026-12-11-price-map-grok.json",
+        "sha256": "6db6ef36b97c31b98309008239069074c22a6f4e804925605a683501890dbfca"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "盈利兑现合格线未通过：毛利率下行、经营现金流为负且没有CPU与DCU的合同级订单，约143倍市盈率依赖远期利润。正式报表仍足以约束观察用FCFF，故冻结新建仓和追加并保留观察价。",
+        "v50": {
+          "low": 13.59,
+          "base": 30.0,
+          "high": 45.36
+        },
+        "p1": {
+          "base": 23.46
+        },
+        "t1": {
+          "price_condition": "股价≥30.00元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_QUALITY_FREEZE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_QUALITY_FREEZE"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_HOLD_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "45a21572f2aa412e83e3247139e0c73b",
+      "security": "SH-688256",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "3e3f481e8808ac3f9cf102bef9b0424a4320f1d65842d2eb4211ee6b8a9999e1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T01:37:44.505218+08:00",
+      "receipt": "output/runs/investment/2026-12-11/45a21572f2aa412e83e3247139e0c73b/execution/SH-688256/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-research-codex.md",
+        "sha256": "4560680c0b176a32d57f42e0def495f6f4bdf8750adb50edaf8556d3528eee9e"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-price-map-codex.json",
+        "sha256": "4cc83a54344b008daf4a1f2c727479ec1ee08aa9331c66bdeaca5f1fc653448a"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "unavailable",
+        "reason": "经营现金流与投入可以设界。未决劳动案的赔付金额、时点及概率缺乏可支持的中性估计，影响普通股归属；订单与现金兑现仍待复核。",
+        "v50": null,
+        "p1": null,
+        "t1": {
+          "price_condition": "本轮不提供T1报价"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "VAL_INPUT_V8_20261116",
+            "R8_ORDER_2026Q3"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "VAL_INPUT_V8_20261116",
+            "R8_ORDER_2026Q3",
+            "R14_COST_2026Q3",
+            "ADD_PLAN_20261116"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_OCF_2026Q3",
+            "HOLD_LITIGATION_20261001"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "45a21572f2aa412e83e3247139e0c73b",
+      "security": "SH-688256",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "3e3f481e8808ac3f9cf102bef9b0424a4320f1d65842d2eb4211ee6b8a9999e1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T01:59:00.583998+08:00",
+      "receipt": "output/runs/investment/2026-12-11/45a21572f2aa412e83e3247139e0c73b/execution/SH-688256/dsh/retry-1/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-research-dsh.md",
+        "sha256": "0e4bfb218e30ba26d9fe7bf4451ef8033706e800e1d21ee986b823db02f162a8"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-price-map-dsh.json",
+        "sha256": "48ea5c35d042b899ea3de9e5039f16e57c05db441a84a566b68d2654ba0b2c8c"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "R8结构阿尔法三条件未全部成立（订单可见度缺证、2027年估值不合理），只给跟踪价位；现价1,001.55元高于V50上沿754.43元32.8%、为P1 184.57元的5.43倍，entry/add研究资格阻断，holding进入现金流复核与高估评估。",
+        "v50": {
+          "low": 165.13,
+          "base": 315.88,
+          "high": 754.43
+        },
+        "p1": {
+          "base": 184.57
+        },
+        "t1": {
+          "price_condition": "当前不适用"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R8_ALPHA_GATE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8_ALPHA_GATE",
+            "D5_DEEPENING"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_CONVERSION_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "45a21572f2aa412e83e3247139e0c73b",
+      "security": "SH-688256",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "3e3f481e8808ac3f9cf102bef9b0424a4320f1d65842d2eb4211ee6b8a9999e1",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T02:29:56.224212+08:00",
+      "receipt": "output/runs/investment/2026-12-11/45a21572f2aa412e83e3247139e0c73b/execution/SH-688256/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-research-grok.md",
+        "sha256": "232a4125566aa7abed32d2c851fde3b390295707dc782a0fffb8a8ba9a7bc183"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688256/investment-688256-2026-12-11-price-map-grok.json",
+        "sha256": "73cc3f3683f281f63977e1c95ffb221fd3fc8cf80fa5a2b6ab1f480c56035c6a"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "订单可见度不足且现价隐含的收入远高于已披露季度的平坦外推，R8 不通过，只保留跟踪价。",
+        "v50": {
+          "low": 85.87,
+          "base": 146.57,
+          "high": 200.32
+        },
+        "p1": {
+          "low": 74.19,
+          "base": 126.64,
+          "high": 173.07
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R8-buy-map"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8-buy-map",
+            "ADD-INVENTORY"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SH-688356",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "09ba60642167be3091b50f7fc71832754f62a8c7b6d7ec9e3240eae80086d926",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "codex",
+      "research_at": "2026-12-07T05:17:12.490460+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SH-688356/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SH-688356/investment-688356-2026-12-07-research-codex.md",
+        "sha256": "4f3b91923d6b5048eb362ba6ca80dfd94c06356d073a772224fb8e5b4bcfea94"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SH-688356/investment-688356-2026-12-07-price-map-codex.json",
+        "sha256": "2d4fd00a7df057d89845ec100e36a297411d95ddedfd5078aa8c5dc29364e291"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "低位修复承接仍处D5深化，R4跨年兑现证据不足，12月货币政策窗口亦已进入。加仓另受取消计划、R14限制，持仓须专项复核资金义务。",
+        "v50": {
+          "low": 23.68,
+          "base": 39.87,
+          "high": 58.27
+        },
+        "p1": {
+          "base": 28.11
+        },
+        "t1": {
+          "price_condition": "股价≥40.76元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5_REPAIR",
+            "R4_EARNINGS_VISIBILITY",
+            "R6_FED_POLICY_20261208"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5_REPAIR",
+            "R4_EARNINGS_VISIBILITY",
+            "ADD_PLAN_CANCELLED_20261014",
+            "R14_COST_CASH_20261107",
+            "R6_FED_POLICY_20261208"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_CASH_COMMITMENTS"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SH-688356",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "09ba60642167be3091b50f7fc71832754f62a8c7b6d7ec9e3240eae80086d926",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "dsh",
+      "research_at": "2026-12-07T05:26:54.125709+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SH-688356/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SH-688356/investment-688356-2026-12-07-research-dsh.md",
+        "sha256": "e13abc61595aa6cbf2f09a25f989055f39a484b38fe92fa3b7ad247df192b66a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SH-688356/investment-688356-2026-12-07-price-map-dsh.json",
+        "sha256": "c5e960ba378f611b293195aff17aab21860ce6ea650d72dbc079de0520217bc8"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5负反馈修复=回退深化：科创50（000688）2026-12-04收1,361.08点，低于R21退出线1,516.2点，三项合取未满足；规则层冻结新建仓并暂停追加。公司事实可靠、估值可估，保留观察P1与可论证T1。",
+        "v50": {
+          "low": 40.4,
+          "base": 61.63,
+          "high": 84.83
+        },
+        "p1": {
+          "base": 44.27
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "ORDER_VISIBILITY",
+            "ADD_PLAN_CANCELLED"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SH-688356",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "09ba60642167be3091b50f7fc71832754f62a8c7b6d7ec9e3240eae80086d926",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "grok",
+      "research_at": "2026-12-07T05:54:20.461235+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SH-688356/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SH-688356/investment-688356-2026-12-07-research-grok.md",
+        "sha256": "0e718dc4bdc0849d62648e63e690879893bac8d9006e2f1bf7b2f610b0d882c7"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SH-688356/investment-688356-2026-12-07-price-map-grok.json",
+        "sha256": "373160344e5aa5f56b93836ade6bb6d722f15e44b6a67dff5597c6bff92588af"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "2026-12-04 收盘 59.77 元高于研究买价 28.91 元，也高于 V50 上沿 39.25 元。本次给出的是经常利润加净金融资产的研究买价，不是按现价执行的买入。客户集中和订单不可按户验证，加仓资格取消。持有复核因价格已越过上沿而开始，现金主业未被证伪，不自动退出。",
+        "v50": {
+          "low": 22.75,
+          "base": 30.76,
+          "high": 39.25
+        },
+        "p1": {
+          "base": 28.91
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_CUSTOMER"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "f5db3513d9024bae99978e1022bdacd6",
+      "security": "SH-688981",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "f80cb71cfa0572c8f64e10f1c3e0d6a3fd24eed3f4824afe383abcf89987f4db",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T01:18:39.630111+08:00",
+      "receipt": "output/runs/investment/2026-12-11/f5db3513d9024bae99978e1022bdacd6/execution/SH-688981/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-research-codex.md",
+        "sha256": "f95f3487127c1d42b1f8d217dc7317922615d7e63e1b163d6073126cefbea3b3"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-price-map-codex.json",
+        "sha256": "26cb5dddb8d94e3bf655a24936b8ce5ed28850ca13ed98d84f4834e531777e69"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "observation",
+        "reason": "近端量价改善，必要投入仍高。无降息下的盈利对冲缺证，加仓另有油价现金流约束，现有持仓需复核普通股现金回报。",
+        "v50": {
+          "low": 7.85,
+          "base": 17.79,
+          "high": 33.09
+        },
+        "p1": {
+          "base": 17.68
+        },
+        "t1": {
+          "price_condition": "股价≥18.09元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "unknown",
+          "refs": [
+            "R3_NO_CUT_20261116"
+          ]
+        },
+        "add": {
+          "status": "unknown",
+          "refs": [
+            "R3_NO_CUT_20261116",
+            "R14_COST_20261116"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD_CASH_ATTRIBUTION_2026Q3"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "f5db3513d9024bae99978e1022bdacd6",
+      "security": "SH-688981",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "f80cb71cfa0572c8f64e10f1c3e0d6a3fd24eed3f4824afe383abcf89987f4db",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T01:33:51.948218+08:00",
+      "receipt": "output/runs/investment/2026-12-11/f5db3513d9024bae99978e1022bdacd6/execution/SH-688981/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-research-dsh.md",
+        "sha256": "9da73d59504575a0536029439ff08003a263b803b2b52bac9e517f3864c0b3af"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-price-map-dsh.json",
+        "sha256": "9ecb9eb5973c3110785613c817dab81237b8fdd76aec488a7aadddfe0949031b"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "研究资格存在（entry eligible）；A股119.34元显著高于P1 13.32元，价格条件由运行时判断；add因R14_COST（购进成本压力测试必要输入缺失）暂停。",
+        "v50": {
+          "low": 10.82,
+          "base": 18.84,
+          "high": 30.61
+        },
+        "p1": {
+          "base": 13.32
+        },
+        "t1": {
+          "price_condition": "股价≥30.61元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R14_COST"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "f5db3513d9024bae99978e1022bdacd6",
+      "security": "SH-688981",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "f80cb71cfa0572c8f64e10f1c3e0d6a3fd24eed3f4824afe383abcf89987f4db",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T01:55:40.846447+08:00",
+      "receipt": "output/runs/investment/2026-12-11/f5db3513d9024bae99978e1022bdacd6/execution/SH-688981/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-research-grok.md",
+        "sha256": "73eca6ac7ea3698c3cce6e2384bcf3a6aa51247e651d7fac13f399542e102314"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SH-688981/investment-688981-2026-12-11-price-map-grok.json",
+        "sha256": "cabbf8bc663617024af2fc11729b2fc60ccfb37b58498231c9afecddda139c85"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "近端利润和经营现金可以估值，R8的订单可见度与2027年估值合理性未同时成立，119.34元高于跟踪区间。P1基准14.08元只作跟踪参考。",
+        "v50": {
+          "low": 15.03,
+          "base": 16.85,
+          "high": 22.42
+        },
+        "p1": {
+          "low": 12.57,
+          "base": 14.08,
+          "high": 18.74
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R8_ai_alpha"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R8_ai_alpha",
+            "R14_oil_passthrough"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-000333",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "7eaaf36e2e3a21e9ebdb1eb5e001e48c64674558a56d9d3ae92be9e07a4b8254",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "codex",
+      "research_at": "2026-12-07T05:23:13.632948+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SZ-000333/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SZ-000333/investment-000333-2026-12-07-research-codex.md",
+        "sha256": "f53fa0e70340cc9ce8075a682410c43fb7021301d44fd8357d38c61654d5651a"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SZ-000333/investment-000333-2026-12-07-price-map-codex.json",
+        "sha256": "73f8dcf773ac5eac1037b4c461069f61dacef52a619dc48f0762e404070229c9"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "12月美联储货币政策事件已进入前48小时。新增与追加冻结，R4与温度分别待证，追加另受成本压力和独立计划约束。持仓现金和盈利质量复评中。",
+        "v50": {
+          "low": 58.95,
+          "base": 77.77,
+          "high": 97.36
+        },
+        "p1": {
+          "base": 59.15
+        },
+        "t1": {
+          "price_condition": "股价≥78.62元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "R4_PARTIAL",
+            "TEMPERATURE",
+            "R6_FOMC_20261208"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "R4_PARTIAL",
+            "TEMPERATURE",
+            "R14_COST_STRESS",
+            "ADD_PLAN_CANCELLED",
+            "R6_FOMC_20261208"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "Q3_QUALITY"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-000333",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "7eaaf36e2e3a21e9ebdb1eb5e001e48c64674558a56d9d3ae92be9e07a4b8254",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "dsh",
+      "research_at": "2026-12-07T05:39:06.752988+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SZ-000333/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SZ-000333/investment-000333-2026-12-07-research-dsh.md",
+        "sha256": "0f7062aa0171125e2028d3c1a1eb0f58c7eb50d38c3e7344bc5f65be783327c4"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SZ-000333/investment-000333-2026-12-07-price-map-dsh.json",
+        "sha256": "42cd72e15cecf09037278cd0c29113ea1c8995425709eb249ea760b2b3192144"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": null,
+        "v50": {
+          "low": 57.9,
+          "base": 74.21,
+          "high": 92.74
+        },
+        "p1": {
+          "base": 50.93
+        },
+        "t1": {
+          "price_condition": "股价≥74.21元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R14",
+            "R20"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "OCF_QUALITY_2026Q3",
+            "GOODWILL_2026"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-000333",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "7eaaf36e2e3a21e9ebdb1eb5e001e48c64674558a56d9d3ae92be9e07a4b8254",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "grok",
+      "research_at": "2026-12-07T06:03:57.931548+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SZ-000333/grok/retry-1/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SZ-000333/investment-000333-2026-12-07-research-grok.md",
+        "sha256": "0be6677bd1562582b2661e4525d400cf42c777c2250db42b3349e3254e8762d3"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SZ-000333/investment-000333-2026-12-07-price-map-grok.json",
+        "sha256": "c00c258cc6f30ca05be167412206ac53179eac8f70a75ee14d74393ccd676971"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "buy_candidate",
+        "reason": "普通现金分红可在有界区间内用股利折现定价，且没有治理或偿付硬失败。基准P1为51.52元，2026-12-04收盘93.56元高于P1，运行时不买入。本轮追加因扣非利润和经营现金流同时走弱而阻塞，R14油价压力因缺少石油相关采购占比而为unknown，同样限制追加。已持有则因母公司可分配利润尚未覆盖中性末期分红，需要复评。",
+        "v50": {
+          "low": 38.59,
+          "base": 61.97,
+          "high": 98.89
+        },
+        "p1": {
+          "base": 51.52
+        },
+        "t1": {
+          "price_condition": "股价≥61.97元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "eligible",
+          "refs": []
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD-EARNINGS-ROUND",
+            "ADD-R14-OIL"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLD-UPSTREAM"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "8532c2bd96fd41078987d2660e1c2390",
+      "security": "SZ-000651",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "bb5bd9cf110c12ffa83b9eda2d2f3700d198dd865959cec099bf63943d677158",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T00:37:24.812767+08:00",
+      "receipt": "output/runs/investment/2026-12-11/8532c2bd96fd41078987d2660e1c2390/execution/SZ-000651/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SZ-000651/investment-000651-2026-12-11-research-codex.md",
+        "sha256": "2f74de7c4c7b520f56b98f967f64e99f515cbeffc8e246fb76f52d4a0d680cb4"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SZ-000651/investment-000651-2026-12-11-price-map-codex.json",
+        "sha256": "40e94ff1cb51562d7342d98f1884be57d88b5e97e79ca21e3f372140e3a4eab3"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "observation",
+        "reason": "经营现金流与盈利走弱，新增与追加受限。股东会已批准中期每股1元，现价达到持仓复评条件。",
+        "v50": {
+          "low": 24.64,
+          "base": 33.42,
+          "high": 44.01
+        },
+        "p1": {
+          "base": 24.64
+        },
+        "t1": {
+          "price_condition": "股价≥33.23元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_EARNINGS_WEAK",
+            "TERMINAL_SCOPE"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "ADD_PLAN_20261027",
+            "ADD_PLAN_CANCELLED",
+            "PRECHECK_EARNINGS_WEAK",
+            "R14_ADD_2026Q3",
+            "R14_COST_STRESS",
+            "TERMINAL_SCOPE"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLDING_EARNINGS_REVIEW",
+            "HOLD_REVIEW_2026Q3"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "8532c2bd96fd41078987d2660e1c2390",
+      "security": "SZ-000651",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "bb5bd9cf110c12ffa83b9eda2d2f3700d198dd865959cec099bf63943d677158",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T00:50:26.411438+08:00",
+      "receipt": "output/runs/investment/2026-12-11/8532c2bd96fd41078987d2660e1c2390/execution/SZ-000651/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SZ-000651/investment-000651-2026-12-11-research-dsh.md",
+        "sha256": "8df37ebfa6badf242cbd9639d6c28e66352d5d73ca03b07e21f94819991a80cb"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SZ-000651/investment-000651-2026-12-11-price-map-dsh.json",
+        "sha256": "c82812a2e840a6e55dce681d1b3f8bc7dbdbe301aac059dd7b3845fe3fd45346"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "tracking",
+        "reason": "价值可估但买入资格未通过：2026 三季报盈利兑现链偏弱（9M 归母 -19.51%、Q3 单季 -43.31%、合同负债较年初 -48.76%），entry/add 仍被 PRECHECK_EARNINGS_WEAK 阻断；现价 39.75 元（2026-12-11）高于经营价值 V50 上沿 38.31 元 3.8%，只给跟踪价位与观察 P1，不构成买入许可；非 frozen/rejected/unavailable（无冻结 Gate、无硬否决、核心估值输入可约束）。",
+        "v50": {
+          "low": 23.76,
+          "base": 31.61,
+          "high": 38.31
+        },
+        "p1": {
+          "base": 23.52,
+          "low": 17.68,
+          "high": 28.51
+        },
+        "t1": {
+          "price_condition": "股价≥38.31元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_EARNINGS_WEAK"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "PRECHECK_EARNINGS_WEAK",
+            "R14_COST_STRESS",
+            "ADD_PLAN_CANCELLED"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "HOLDING_EARNINGS_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "c9fec7ca6ee544ebbff092421e38d04c",
+      "security": "SZ-002439",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "4151e7472fafbdfbb00d74ec2bbc3988e1b57d8fae968c9c11aeb34084f12c69",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "codex",
+      "research_at": "2026-12-12T01:05:53.607194+08:00",
+      "receipt": "output/runs/investment/2026-12-11/c9fec7ca6ee544ebbff092421e38d04c/execution/SZ-002439/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-research-codex.md",
+        "sha256": "8d728d40fa10b875be6564ed1f32c783efd0dfdc677010b80a279806008e31cc"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-price-map-codex.json",
+        "sha256": "07fc4c39d38d94226be855aec601c70138932521157f5727f551427f3cf36ca2"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "负反馈修复承接仍受D5冻结，盈利回款、研发调节和紧缩下的估值依据待补齐。追加另受硬件成本传导和原计划约束，存量按独立持有条件复评。",
+        "v50": {
+          "low": 3.91,
+          "base": 7.73,
+          "high": 12.02
+        },
+        "p1": {
+          "base": 5.46
+        },
+        "t1": {
+          "price_condition": "股价≥7.04元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "refs": [
+            "PROFIT_CHAIN_2026Q3",
+            "RND_BRIDGE_2025_2026",
+            "R3_MARKET_PATH_20261106",
+            "D5"
+          ],
+          "status": "blocked"
+        },
+        "add": {
+          "refs": [
+            "PROFIT_CHAIN_2026Q3",
+            "RND_BRIDGE_2025_2026",
+            "R3_MARKET_PATH_20261106",
+            "R14_HARDWARE_2026Q3",
+            "ADD_PLAN_20261106",
+            "D5"
+          ],
+          "status": "blocked"
+        },
+        "holding": {
+          "refs": [
+            "HOLD_REVIEW_2026Q3"
+          ],
+          "status": "review_required"
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "c9fec7ca6ee544ebbff092421e38d04c",
+      "security": "SZ-002439",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "4151e7472fafbdfbb00d74ec2bbc3988e1b57d8fae968c9c11aeb34084f12c69",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "dsh",
+      "research_at": "2026-12-12T01:23:14.234529+08:00",
+      "receipt": "output/runs/investment/2026-12-11/c9fec7ca6ee544ebbff092421e38d04c/execution/SZ-002439/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-research-dsh.md",
+        "sha256": "46d3c7d14010ffc3cc8d782aae9542b2a8db79a74b8280406a07ce54e9665f90"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-price-map-dsh.json",
+        "sha256": "2bff68726c0289beec6a769c45d8c0f6a7b3a530309560e11f718063bc3a289b"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "研究资格冻结（D5回退深化）：现价15.33元高于V50上沿11.59元32.3%、高于P1 6.20元147.3%，无安全边际；D5未解除前新承接与追加均受阻，已确认的2027-01-05解禁与关联交易表决分歧使筹码风险收紧。冻结不等于公司不可估，也不等于必须卖出。",
+        "v50": {
+          "low": 5.09,
+          "base": 8.87,
+          "high": 11.59
+        },
+        "p1": {
+          "base": 6.2
+        },
+        "t1": {
+          "price_condition": "接近V50上沿时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R14-OIL"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "GOV-MILPROC",
+            "ORDER-VISIBILITY"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "c9fec7ca6ee544ebbff092421e38d04c",
+      "security": "SZ-002439",
+      "valuation_date": "2026-12-11",
+      "pack_sha256": "4151e7472fafbdfbb00d74ec2bbc3988e1b57d8fae968c9c11aeb34084f12c69",
+      "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+      "generator": "grok",
+      "research_at": "2026-12-12T01:56:37.950671+08:00",
+      "receipt": "output/runs/investment/2026-12-11/c9fec7ca6ee544ebbff092421e38d04c/execution/SZ-002439/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-research-grok.md",
+        "sha256": "9e242ed269bf99dc59fff468c541e36abb97dc1e53e8e4706e25753259a56302"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-11/SZ-002439/investment-002439-2026-12-11-price-map-grok.json",
+        "sha256": "5fff7bef2a30b7f2abf3c5fa86e1cb4a801a49c853553637ce52c0cd67d52fd5"
+      },
+      "strategy": "non_dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "observation",
+        "reason": "前三季度核心经营EBIT仍为负，基准经营价值取零，15.33元落在0至50%终值EBIT利润率的反解区间之外。新建仓和追加买入受盈利质量限制，已有持仓尚未被证伪。",
+        "v50": {
+          "low": 4.28,
+          "base": 4.42,
+          "high": 5.1
+        },
+        "p1": {
+          "low": 3.78,
+          "base": 3.91,
+          "high": 4.51
+        },
+        "t1": {
+          "price_condition": "接近V50基准时复核"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_QUALITY"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "EARNINGS_QUALITY"
+          ]
+        },
+        "holding": {
+          "status": "normal",
+          "refs": []
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-300750",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "d1c1f7cc18df4d0881725c6f1a4fac9fd89409be8067f2d67d114e9b232fdeb1",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "codex",
+      "research_at": "2026-12-07T05:20:03.298410+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SZ-300750/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SZ-300750/investment-300750-2026-12-07-research-codex.md",
+        "sha256": "c088c7f4264e2fc28383bba195e7f87d991beff70ba3eaf3dcd9bb0a160ce129"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SZ-300750/investment-300750-2026-12-07-price-map-codex.json",
+        "sha256": "2b42dd3165456a3e2e4635f112c268d386dba234826857e438776ff35fc210a8"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "低位承接的市场重建条件尚未满足，12月货币政策会议也已进入冻结窗口。首笔和追加按各自条件恢复，持仓继续复评现金回收。",
+        "v50": {
+          "low": 186.25,
+          "base": 267.59,
+          "high": 363.64
+        },
+        "p1": {
+          "base": 182.21,
+          "low": 126.82,
+          "high": 247.62
+        },
+        "t1": {
+          "price_condition": "股价≥253.32元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "TEMP",
+            "R4",
+            "R6_FOMC_202612"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "TEMP",
+            "R4",
+            "ADD_PLAN_20261013",
+            "R14_OIL_COST",
+            "R6_FOMC_202612"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CF_Q3_2026",
+            "CASH_CONVERSION_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 2,
+      "review_statuses": []
+    },
+    {
+      "batch_id": "62e3f4d13ee243a7bab71f78dd6f382e",
+      "security": "SZ-300750",
+      "valuation_date": "2026-12-07",
+      "pack_sha256": "d1c1f7cc18df4d0881725c6f1a4fac9fd89409be8067f2d67d114e9b232fdeb1",
+      "method_file_sha256": "a152cc2a9da18548e4a9baba5853bcdbeda1eb3b2e62a7d53f90bf42c52561b0",
+      "generator": "dsh",
+      "research_at": "2026-12-07T05:30:05.776235+08:00",
+      "receipt": "output/runs/investment/2026-12-07/62e3f4d13ee243a7bab71f78dd6f382e/execution/SZ-300750/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-07/SZ-300750/investment-300750-2026-12-07-research-dsh.md",
+        "sha256": "925612070747dbfc255f37294b2b0423ac58d47c4fd56ae719e4758b107aaeef"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-07/SZ-300750/investment-300750-2026-12-07-price-map-dsh.json",
+        "sha256": "62b4093f0af565d6365f65f05c5c4a320a247b7b6c5794d5c992acdb90a6fce3"
+      },
+      "strategy": "dividend",
+      "currency": "CNY",
+      "valuation": {
+        "mode": "frozen",
+        "reason": "D5负反馈修复回退深化（科创50 2026-12-04收1,361.08点<1,516.2点）继续冻结新承接与追加；R14油价成本缺证限制加仓；CASH_CONVERSION_REVIEW要求持仓复评。价值可估，保留观察用V50与P1，不构成新建仓或追加许可。",
+        "v50": {
+          "low": 213.74,
+          "base": 339.04,
+          "high": 511.96
+        },
+        "p1": {
+          "base": 282.42
+        },
+        "t1": {
+          "price_condition": "股价≥339.04元/股"
+        }
+      },
+      "controls": {
+        "entry": {
+          "status": "blocked",
+          "refs": [
+            "D5"
+          ]
+        },
+        "add": {
+          "status": "blocked",
+          "refs": [
+            "D5",
+            "R14_OIL_COST"
+          ]
+        },
+        "holding": {
+          "status": "review_required",
+          "refs": [
+            "CASH_CONVERSION_REVIEW"
+          ]
+        }
+      },
+      "n_forecasts": 3,
+      "review_statuses": []
+    }
+  ]
+}

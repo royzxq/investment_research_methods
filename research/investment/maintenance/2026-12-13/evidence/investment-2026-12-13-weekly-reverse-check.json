@@ -1,0 +1,113 @@
+{
+  "isolated": true,
+  "after_exclusive": "2026-12-06T23:59:59.999999+08:00",
+  "through_inclusive": "2026-12-13T02:00:00+08:00",
+  "verified": 77,
+  "check_counts": {
+    "not_applicable": 41,
+    "calculated": 36
+  },
+  "groups_unchanged": true,
+  "controls_unchanged": true,
+  "selected": [
+    {
+      "security": "HK-01810",
+      "generator": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-codex.md",
+        "sha256": "e054dc385723ec8872916e25d7003764dea733e3f36d7f4f9bf9ca199302c8a5"
+      },
+      "reverse_check": {
+        "status": "not_applicable",
+        "model": "other"
+      }
+    },
+    {
+      "security": "HK-01810",
+      "generator": "dsh",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-dsh.md",
+        "sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4"
+      },
+      "reverse_check": {
+        "model": "profit_pe",
+        "horizon": "FY2027E（2027年12月止年度，估值年）",
+        "profit_basis": "经常经营利润（税后，扣除净财务收入与权益法收益，保留股份支付作为真实薪酬成本）；按分部收入×毛利率−经营费用＋其他收入重建，PE作用于经营利润（EV口径），净现金单列权益调整",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-08",
+        "market_price": 24.96,
+        "base_profit": 140.25,
+        "multiple": 15.0,
+        "net_assets": 1080.98441,
+        "required_profit": 294.57321316686347,
+        "price_check": 24.96,
+        "status": "calculated",
+        "implied_ratio": 2.1003437658956394,
+        "implied_multiple": 31.505156488434594
+      }
+    },
+    {
+      "security": "HK-01810",
+      "generator": "grok",
+      "report": {
+        "path": "research/investment/companies/2026-12-09/HK-01810/investment-01810-2026-12-09-research-grok.md",
+        "sha256": "163da66f2f996c8ea55b9ac0164b608203919846d0011e4964bd1e468de3d656"
+      },
+      "reverse_check": {
+        "model": "profit_pe",
+        "horizon": "未来12个月，以2026年第三季度年化，不外推毛利率或汽车亏损恢复。",
+        "profit_basis": "归母口径的经常性税后经营利润：毛利减研发、销售及管理费用，加其他收入与权益法收益，不含投资公允价值、基金投资人负债公允价值和财务利息；现金税率18%。少数股东损益按九个月年化扣除。",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-08",
+        "market_price": 24.96,
+        "base_profit": 91.9032,
+        "multiple": 13.0,
+        "net_assets": 2385.8124,
+        "required_profit": 239.52078625742323,
+        "price_check": 24.96,
+        "status": "calculated",
+        "implied_ratio": 2.6062290133251422,
+        "implied_multiple": 33.880977173226846
+      }
+    },
+    {
+      "security": "SH-600036",
+      "generator": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-codex.md",
+        "sha256": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104"
+      },
+      "reverse_check": {
+        "status": "not_applicable",
+        "model": "other"
+      }
+    },
+    {
+      "security": "SH-600036",
+      "generator": "dsh",
+      "report": {
+        "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-dsh.md",
+        "sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025"
+      },
+      "reverse_check": {
+        "model": "profit_pe",
+        "horizon": "FY2026E（2026-01-01至2026-12-31）：1—9月实际＋四季度有依据外推",
+        "profit_basis": "归属于本行普通股股东的净利润（归母净利润扣减当期宣告的优先股股息与永续债利息），人民币亿元",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "as_of": "2026-12-10",
+        "market_price": 42.47,
+        "base_profit": 1475.136216,
+        "multiple": 7.5,
+        "net_assets": 0.0,
+        "required_profit": 1428.1157902326268,
+        "price_check": 42.47,
+        "status": "calculated",
+        "implied_ratio": 0.9681246889220342,
+        "implied_multiple": 7.260935166915257
+      }
+    }
+  ]
+}
