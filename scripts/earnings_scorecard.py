@@ -80,23 +80,19 @@ def completion(root, report_path, report_hash, card):
             for entry in accepted['results']:
                 if matches(entry):
                     return _timestamp(entry['completed_at'], 'forecast completion').isoformat()
-    wrapper = root/'output/research_queue/sealed'/f'{batch}-{task}-publication-restore.json'
-    if card['generator'] == 'codex' and wrapper.is_file():
-        # The candidate's completion predates publication. Only the sealed result
-        # created after publish_pair can date a restored report.
+    if card['generator'] == 'codex':
         try:
-            from .research_recovery import publication_seals
+            from .research_recovery import load_restored_receipt
         except ImportError:
-            from research_recovery import publication_seals
+            from research_recovery import load_restored_receipt
         try:
-            _, _, seal, result = publication_seals(wrapper, root)
-            restored = load_results(result, run/'request.json', root)
+            restored = load_restored_receipt(run, task, root)
         except FileNotFoundError:
             return None
-        require((seal['batch_id'], seal['task_id'], seal['request_sha256']) ==
-                (batch, task, restored['request_sha256']), 'earnings publication restore identity mismatch')
-        if len(restored['results']) == 1 and matches(restored['results'][0]):
-            return _timestamp(restored['created_at'], 'restored forecast publication').isoformat()
+        if restored is not None:
+            _, entry, published_at = restored
+            if matches(entry):
+                return published_at.isoformat()
     return None
 
 
