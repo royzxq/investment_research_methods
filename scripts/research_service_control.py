@@ -1,5 +1,7 @@
 """Reload or pause the installed research schedule without cancelling research."""
 import argparse
+from contextlib import contextmanager
+import fcntl
 import os
 from pathlib import Path
 import plistlib
@@ -14,6 +16,18 @@ except ImportError:
     from research_scheduler import queue_lock
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@contextmanager
+def _service_control_lock():
+    path = ROOT / 'output/locks/research-service.lock'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('a') as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError('另一个启停命令正在执行，请稍后重试。') from exc
+        yield
 
 
 def _known_calendar(value):
@@ -62,8 +76,8 @@ def manage(action):
                 or 'StartInterval' in settings):
             raise ValueError('已安装 plist 不符合每日05:00排期，请按 deploy/README.md 重新安装。')
     try:
-        # A shared lock lets a backup continue while excluding new queue writers.
-        with queue_lock(ROOT / 'output/research_queue', shared=(action == 'stop')):
+        # Serialize launchctl changes while the shared queue lock excludes research writers.
+        with _service_control_lock(), queue_lock(ROOT / 'output/research_queue', shared=True):
             current = _loaded_service(target)
             loaded = current is not None
             if loaded:
@@ -73,7 +87,7 @@ def manage(action):
                     subprocess.run(['launchctl', 'bootout', '--wait', target], check=True,
                                    capture_output=True, text=True, timeout=30)
                 except subprocess.CalledProcessError:
-                    # Two stops can hold shared locks. Confirm the first unloaded it.
+                    # Another launchctl caller may already have unloaded the service.
                     if action != 'stop' or _loaded_service(target) is not None:
                         raise
             if action == 'stop':

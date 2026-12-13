@@ -97,14 +97,28 @@ class ResearchServiceControlTests(unittest.TestCase):
         self.assertTrue(self.plist.exists())
         self.assertEqual(self.state.read_bytes(), b'{"existing": "preserve"}\n')
 
-    def test_stop_allows_shared_backup_lock_while_start_still_requires_exclusive_access(self):
+    def test_start_and_stop_allow_shared_backup_lock(self):
         with queue_lock(self.queue, shared=True):
-            with self.assertRaisesRegex(RuntimeError, '被占用'):
-                control.manage('start')
-            self.assertEqual(self.calls, [])
+            self.assertIn('已加载', control.manage('start'))
+            self.assertEqual([call[1] for call in self.calls], ['print', 'bootout', 'enable', 'bootstrap'])
+            self.calls.clear()
             self.assertIn('已停止', control.manage('stop'))
         self.assertEqual([call[1] for call in self.calls], ['print', 'bootout'])
         self.assertEqual(self.state.read_bytes(), b'{"existing": "preserve"}\n')
+
+    def test_start_holds_both_locks_until_bootstrap_finishes(self):
+        def launchctl_with_contenders(args, **kwargs):
+            if args[1] == 'bootstrap':
+                for action in ('start', 'stop'):
+                    with self.assertRaisesRegex(RuntimeError, '另一个启停命令正在执行'):
+                        control.manage(action)
+                with self.assertRaises(BlockingIOError), queue_lock(self.queue):
+                    self.fail('research writer acquired the queue during bootstrap')
+            return self.launchctl(args, **kwargs)
+
+        with patch.object(control.subprocess, 'run', side_effect=launchctl_with_contenders):
+            control.manage('start')
+        self.assertEqual([call[1] for call in self.calls], ['print', 'bootout', 'enable', 'bootstrap'])
 
     def test_concurrent_stop_succeeds_only_if_service_is_confirmed_unloaded(self):
         self.fail = 'bootout'
