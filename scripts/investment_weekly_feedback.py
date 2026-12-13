@@ -16,11 +16,12 @@ import json
 if __package__:
     from . import investment_valuation_reconcile as reconcile
     from . import earnings_scorecard as cards, research_exchange as exchange, research_paths as paths
-    from . import research_runner as runner
+    from . import research_recovery as recovery, research_runner as runner
     from .stock_ai_watchlist import ZONE, cutoff
 else:
     import investment_valuation_reconcile as reconcile
     import earnings_scorecard as cards, research_exchange as exchange, research_paths as paths
+    import research_recovery as recovery
     import research_runner as runner
     from stock_ai_watchlist import ZONE, cutoff
 
@@ -51,6 +52,12 @@ def _receipt(run, root, task_id, generator, report, price, by):
         accepted = exchange.load_results(path, run / "request.json", root, grok_supplement=generator == "grok")
         exchange.require(accepted == raw, "acceptance manifest changed during review")
         return path.relative_to(root).as_posix(), max(cutoff(raw["created_at"]), cutoff(candidate[0]["completed_at"]))
+    if generator == "codex":
+        restored = recovery.load_restored_receipt(run, task_id, root)
+        if restored is not None:
+            path, entry, published_at = restored
+            if published_at <= by and (entry["report"], entry["price_map"]) == (report, price):
+                return path.relative_to(root).as_posix(), published_at.astimezone(ZONE)
     raise NoPairedReceipt("no verified paired acceptance within cutoff")
 
 

@@ -13,6 +13,7 @@ import test_research_runner as fixture
 import test_research_dsh as dsh_fixture
 from scripts import research_runner as runner, research_recovery as recovery, earnings_scorecard as scores
 from scripts import research_runtime as runtime, research_coze as coze
+from scripts import investment_review_reconcile as reconcile, investment_weekly_feedback as feedback
 
 
 class PublicationRestoreTests(unittest.TestCase):
@@ -179,6 +180,51 @@ class PublicationRestoreTests(unittest.TestCase):
         result.write_bytes(runner.encode(doc))
         with self.assertRaisesRegex(ValueError, 'result binding'):
             scores.completion(self.f.methods, report, digest, card)
+        with self.assertRaisesRegex(ValueError, 'result binding'):
+            feedback._receipt(self.run, self.f.methods, 'SH-600066', 'codex',
+                              candidate['report'], candidate['price_map'], later)
+
+    def test_weekly_and_reconcile_use_sealed_restoration_at_publication(self):
+        root = self.f.methods
+        candidate, = recovery.read(self.folder / 'candidate-result.json')['results']
+        published_at = scores.cutoff(candidate['completed_at']) + timedelta(days=2)
+        with patch.object(runner, 'stamp', return_value=published_at.isoformat()):
+            wrapper = self.restore()
+        _, _, _, receipt = recovery.publication_seals(wrapper, root)
+        self.assertFalse((self.folder / 'accepted.json').exists())
+        self.assertFalse((self.folder / 'retry-1' / 'accepted.json').exists())
+
+        after = scores.cutoff('2026-10-05')
+        before_publication = published_at - timedelta(microseconds=1)
+        early = feedback.collect(root, after, before_publication)
+        self.assertEqual([row['generator'] for row in early['deliveries']], ['dsh'])
+        self.assertEqual(early['gaps'], [])
+
+        weekly = feedback.collect(root, after, published_at)
+        self.assertEqual(weekly['gaps'], [])
+        self.assertEqual((weekly['new_reports'], weekly['new_forecasts'], weekly['comparable_groups']),
+                         (2, 4, 1))
+        self.assertEqual(weekly['groups'][0]['generators'], ['codex', 'dsh'])
+        codex, = (row for row in weekly['deliveries'] if row['generator'] == 'codex')
+        self.assertEqual(codex['receipt'], receipt.relative_to(root).as_posix())
+        self.assertEqual(codex['research_at'], published_at.isoformat())
+        self.assertEqual((codex['report'], codex['price_map']), (candidate['report'], candidate['price_map']))
+
+        price = root / candidate['price_map']['path']
+        with self.assertRaisesRegex(ValueError, 'found 0'):
+            reconcile._delivery(root, price, before_publication, {})
+        delivery = reconcile._delivery(root, price, published_at, {})
+        self.assertEqual(delivery['receipt'], recovery.descriptor(receipt, root))
+        self.assertEqual(delivery['research_at'], published_at.isoformat())
+
+        with self.assertRaises(feedback.NoPairedReceipt):
+            feedback._receipt(self.run, root, 'SH-600066', 'codex', candidate['report'],
+                              dict(candidate['price_map'], sha256='0' * 64), published_at)
+
+        wrapper.unlink()
+        with self.assertRaises(feedback.NoPairedReceipt):
+            feedback._receipt(self.run, root, 'SH-600066', 'codex',
+                              candidate['report'], candidate['price_map'], published_at)
 
     def test_changed_native_runtime_or_occupied_target_is_rejected(self):
         runtime_path=self.folder/'jev-runtime-prompt.txt';original=runtime_path.read_bytes()
