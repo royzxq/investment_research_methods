@@ -1794,6 +1794,10 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             '接续上次实际覆盖区间，补齐更早缺口及港股中文栏目。对照财报、更正、'
                             '减值及分配原文，记录对既有假设的更新。R22 选定实际境内场内 ETF 后'
                             '查询持仓，核定披露日；已核实的公开事实才进入共享包。\n').encode('utf-8')
+                if generator == 'codex' and any(re.search(r'股东大?会.*决议|债券预案', row['title'])
+                                                for row in index['filings']):
+                    payload += ('股东会决议只列议案名称时，联查同次会议资料或相关预案。偿债保障涉及分配或投资限制时，'
+                                '在报告中列明原页、触发条件及是否触发的证据，缺证时保留缺口。\n').encode()
                 if generator == 'codex' and profile['models']['main']['model'] == research_sol_pilot.ASTRA:
                     try:
                         group = research_sol_pilot.group_for(root, run, request_raw, task)
@@ -1801,6 +1805,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             process['sol_facts_pilot'] = group
                             process['sol_pilot_t1_requested'] = False
                         if group == 'sol_astra':
+                            process['sol_candidates_supplied'] = False
                             cutoff = (frozen['earnings_input'] or {}).get('cutoff') or request['valuation_date']
                             note = research_sol_pilot.instructions(run, folder, task, cutoff[:10], cli, attempt,
                                                                   timeout, cancelled, wait_for_process, stop_group)

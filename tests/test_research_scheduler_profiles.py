@@ -25,6 +25,7 @@ profile_capture=Path(os.environ['MOCK_PROFILE_CAPTURES'])
 profile_capture.mkdir(exist_ok=True)
 (profile_capture/f'{os.getpid()}.json').write_text(json.dumps({
  'generator':generator,'argv':args,'executable':sys.argv[0],
+ 'meeting_followup':'联查同次会议资料' in payload.decode(),
  'subagent_model':os.environ.get('CLAUDE_CODE_SUBAGENT_MODEL')}))
 print(json.dumps({'type':'turn.started','model':'observed-codex'}) if generator=='codex'
       else json.dumps({'type':'system','subtype':'init','model':'observed-claude'}),flush=True)
@@ -98,7 +99,9 @@ class SchedulerProfileTests(unittest.TestCase):
         codex['tools'] = {'stock_disclosures': 'stock-analysis-v1'}
         scheduler.atomic_json(self.methods/pilot.STATE, dict(schema=pilot.SCHEMA, status='armed', start_on=self.day))
         self.now = max(self.now, self.now.replace(hour=5, minute=0, second=0, microsecond=0))
-        index = dict(status='indexed', start_date=self.day, end_date=self.day, filings=[])
+        index = dict(status='indexed', start_date=self.day, end_date=self.day,
+                     filings=[dict(title='2026年第三次临时股东会决议公告', date=self.day,
+                                   document_url='https://static.cninfo.com.cn/example.pdf')])
         with patch.object(runner.stock_disclosure_evidence, 'filings', return_value=index), \
                 patch.object(pilot, 'instructions', side_effect=ValueError('offline extraction failed')) as extract:
             result = self.run_tick(runtime_config=config, once_daily=True)
@@ -110,6 +113,8 @@ class SchedulerProfileTests(unittest.TestCase):
         self.assertEqual(record['execution_profile']['models']['main']['model'], pilot.ASTRA)
         self.assertEqual(record['sol_facts_pilot'], 'sol_astra')
         self.assertEqual(record['sol_pilot_error'], 'offline extraction failed')
+        self.assertFalse(record['sol_candidates_supplied'])
+        self.assertTrue(next(c['meeting_followup'] for c in self.captured() if c['generator']=='codex'))
         self.assertEqual(pilot.read(self.methods/pilot.STATE)['batch_id'], self.run_root.name)
 
     def test_tick_freezes_explicit_profiles_and_preserves_seal_production_identity(self):

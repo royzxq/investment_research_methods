@@ -206,11 +206,15 @@ def evidence_score(path, batch, task):
             or row.get('sol') not in ('present','missing','out_of_scope','unassessed')
             or row.get('astra') not in ('present','missing','unassessed') for row in rows)):
         raise ValueError('counterevidence review missing evidence, coverage or verdict')
+    sol = [r['sol'] for r in rows if r['sol'] in ('present', 'missing')]
+    final = [r['astra'] for r in rows if r['astra'] in ('present', 'missing')]
     return dict(coverage=audit['coverage'], material_items=len(rows),
-                sol_in_scope_missed=sum(r['sol']=='missing' for r in rows),
+                sol_in_scope_assessed=len(sol),
+                sol_in_scope_missed=sol.count('missing') if sol else None,
                 outside_sol_corpus=sum(r['sol']=='out_of_scope' for r in rows),
                 sol_unassessed=sum(r['sol']=='unassessed' for r in rows),
-                final_missed=sum(r['astra']=='missing' for r in rows),
+                final_assessed=len(final),
+                final_missed=final.count('missing') if final else None,
                 final_unassessed=sum(r['astra']=='unassessed' for r in rows))
 
 
