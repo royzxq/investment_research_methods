@@ -1,0 +1,20 @@
+{
+  "method_use": "2026-11-14 capital/DCF/dedup methodology only; later market observations excluded, original stock controls retained",
+  "files": [
+    {
+      "original": "/Users/xinquanzhou/Workspace/investment_research_methods/framework/investment_framework.md",
+      "copy": "method/investment_framework.md",
+      "sha256": "0a9f32372bc5de6f81ec406655b5c9a7f3f2fef3dbbe3ba5f1d35b8402b4a6b7"
+    },
+    {
+      "original": "/Users/xinquanzhou/Workspace/investment_research_methods/framework/investment_framework_compact.md",
+      "copy": "method/investment_framework_compact.md",
+      "sha256": "5bdfff9838f397aac736919ba8710c4a29f580d1f0ee0351aafa7b4ab1d80ec1"
+    },
+    {
+      "original": "/Users/xinquanzhou/Workspace/investment_research_methods/.agents/skills/stock-research/references/valuation-and-output.md",
+      "copy": "method/valuation-and-output.md",
+      "sha256": "d6c3710d7099355f7a3a4d1d5ae2354bff013f1ba9f0c097f2113ca2b2f2882f"
+    }
+  ]
+}

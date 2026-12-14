@@ -1,0 +1,1264 @@
+{
+  "schema": "isolated-review-archive/v1",
+  "date": "2026-11-15",
+  "production_eligible": false,
+  "formal_quotes_updated": false,
+  "r2_preserved": true,
+  "files": [
+    {
+      "path": "01810/build_inputs.py",
+      "bytes": 11598,
+      "sha256": "52560be601aa012e33c2374ed69c64f8d888d2a732b34a94dfea3b72ab18af93"
+    },
+    {
+      "path": "01810/delivery-manifest.json",
+      "bytes": 1061,
+      "sha256": "34165d95b63e8ef09643f79381e0baf9b03a94283c162e56af1f2b6f6911d136"
+    },
+    {
+      "path": "01810/evidence.md",
+      "bytes": 22761,
+      "sha256": "3a042ada842c92051cc888b5af8bd3b6be5518e1cf78811d4aa799f368a42c2d"
+    },
+    {
+      "path": "01810/inputs.json",
+      "bytes": 74398,
+      "sha256": "777af0bfd2abe54375fbb665b6f606f31dbae239d3faed7739cea3fb758734a7"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/addendum-manifest.json",
+      "bytes": 1694,
+      "sha256": "fc437a008533c59fcf9374e0c128d35eae5f95980de70cb06ae32f06443270cc"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/calls.jsonl",
+      "bytes": 6614,
+      "sha256": "a50fd340b8f1955c3bf861f07063f2f59b60e76c9746c1838a9326afc8bfe22b"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/config.json",
+      "bytes": 874,
+      "sha256": "1fd5f4739543450a744c66ec849c5be9fccbb06579e581bed597c77240db30e0"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/manifest.json",
+      "bytes": 2991,
+      "sha256": "72aa338c6bdc23ef4cfec548ed67d83172d71be2caf1b4fbb9741b706f071cad"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/addendum-0.txt",
+      "bytes": 18442,
+      "sha256": "cdc986d7278c729f3d99a9396aee9b68026f989ba2b803f0789d6e23c24e9c17"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/addendum-1.txt",
+      "bytes": 10526,
+      "sha256": "75f2d37a9b0cfb315177f0c9c9cfb7b7c54843dd4eda9fc561271fe4d997b95f"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/addendum-2.txt",
+      "bytes": 21436,
+      "sha256": "9ef344df05aab1fc695e37d2dacfa7f10714fca78761b883e872f1d0c9b02ada"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/section-1.txt",
+      "bytes": 23191,
+      "sha256": "a7ba345a1b18ffb31d7140aba35fdda0bd442c96e4742569524dd81ad9b22ce4"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/section-2.txt",
+      "bytes": 28503,
+      "sha256": "d72abe4e94173a21b78d97dd59a4086faaf742ff9f41364686f13fd24bfc1370"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/section-3.txt",
+      "bytes": 31923,
+      "sha256": "bc55a7b771fb5c31d1952b75a40bca7516bf5b0282fd474e4f92cc3c8cf61fad"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/section-4.txt",
+      "bytes": 35462,
+      "sha256": "3530a2859d4f5db8331b60b0be93ec9944f3a0b07af495446382f721b2ea649c"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/section-5.txt",
+      "bytes": 2231,
+      "sha256": "acc69de6f547df2bccd5af37304ea97aaeec3f711588de95dfc0f82ee015ad0a"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/materials/section-6.txt",
+      "bytes": 11535,
+      "sha256": "84efc796a884c2bfd851bdd89dee5fb037d1d0d32be577be9e1c856870ae1dc9"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/result-bc9ea23784095f28ee9f23fed1d6a2b9a8ffe914ae6ad4e871c7a838a10ffc23.json",
+      "bytes": 2211,
+      "sha256": "3e26ce7afdabd91ee54075e6c31f9e67e10bfd6d9761839a1d2ff45f144b82f1"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/result-cb14b78d9a9bfa53938041055bfabf1a35788b35bcb63b7cad1cc9e0e9dde19c.json",
+      "bytes": 1346,
+      "sha256": "5af1ececd8acb1522588eb9f886b9ed5ae803bb020e0a97f5b3c7e2a0240e678"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/route.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01810/output/evidence_route/jev/summary.json",
+      "bytes": 711,
+      "sha256": "47591d92c05e83a91c68b7241f29acc1a0a738dab3943d969f9e9643833fd4ed"
+    },
+    {
+      "path": "01810/output/jev-current-summary.json",
+      "bytes": 842,
+      "sha256": "074269a98b12a60b1525e9d81e162d6d62a513cb41eafcfb243c054a0a89e443"
+    },
+    {
+      "path": "01810/output/jev-route-replay.json",
+      "bytes": 2331,
+      "sha256": "89d3a52b59a5dbaee7372549a5efbb71b9191e8724bd04a1f2d4f4d7de4c88af"
+    },
+    {
+      "path": "01810/output/replay-summary.json",
+      "bytes": 5194,
+      "sha256": "893700bc86dbfe37c23529878c12476fc47c2ae2e01040b6a421d66c599079af"
+    },
+    {
+      "path": "01810/replay.py",
+      "bytes": 14765,
+      "sha256": "a79ddf676d17684074077b75e65d9c99315dedadfdf25043bf9a0880eacaf96d"
+    },
+    {
+      "path": "01810/results.json",
+      "bytes": 164573,
+      "sha256": "3acf5cda5f41858d956626eb8e54756fe4c9d442543062c15d4e3a693f0c48aa"
+    },
+    {
+      "path": "01810/sources/check-investments.png",
+      "bytes": 131906,
+      "sha256": "1842eacea6b3562b97133b6d145eef123fbaa8244ab40e0efd974bf4c5ffdd9c"
+    },
+    {
+      "path": "01810/sources/check-lp.png",
+      "bytes": 125565,
+      "sha256": "5746edad8c7ac3aef2595b5a14da486a6557256850d4529a67fdbf5f7d67fcf9"
+    },
+    {
+      "path": "01810/sources/ev-2025q4-excerpt.json",
+      "bytes": 21696,
+      "sha256": "91f8e178b93a46f07040aba3332373418de4a7f7fa68a4800fe46416e2dc0552"
+    },
+    {
+      "path": "01810/sources/ev-2025q4-locators.json",
+      "bytes": 9367,
+      "sha256": "520443c64487a8fdc183f920c3f8472af07c85e0795d7c88d77724b70c7c3353"
+    },
+    {
+      "path": "01810/sources/ev-research-source-snapshots.json",
+      "bytes": 10705,
+      "sha256": "8c667cd785c790c082b0cc5be7f6cfe9b639907cc9c01969bce44702106e6be9"
+    },
+    {
+      "path": "01810/sources/india-followup-search.json",
+      "bytes": 15703,
+      "sha256": "327e8c77c57adfcb84f0c68cc2562d71aabddfee609fb501efd390a9e55f8629"
+    },
+    {
+      "path": "01810/sources/interim-2026.pdf",
+      "bytes": 839008,
+      "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce"
+    },
+    {
+      "path": "01810/sources/interim-2026.txt",
+      "bytes": 346890,
+      "sha256": "14a3689b6dec0bc8029b5a33334ea66b5518e5e3642aec4fa2e833b2d7c747a7"
+    },
+    {
+      "path": "01810/sources/monthly-202610.pdf",
+      "bytes": 74278,
+      "sha256": "c2be44af84ad70b86b29f402a85f03759753c22d279cbcfc5ab8bf964a63a88a"
+    },
+    {
+      "path": "01810/sources/original-codex.md",
+      "bytes": 84056,
+      "sha256": "53b86f3c484517a44aa6a0cf9a566dd756b3499c75b53ee7597f0fac81d974be"
+    },
+    {
+      "path": "01810/sources/original-dsh.md",
+      "bytes": 79186,
+      "sha256": "2a9b5d2fab06406bcb58a1406a2c2caa737545fee5ab6df7f66856f205582ce7"
+    },
+    {
+      "path": "01810/sources/pack.md",
+      "bytes": 4016,
+      "sha256": "4c53ea20a25e661b8583382093f7297e95f7d39c0393469bb3501b144eb62264"
+    },
+    {
+      "path": "01810/sources/previous-inputs.json",
+      "bytes": 21513,
+      "sha256": "cdab16896fa1656b232cf73156f1fc88b10e2c9e3991f7f0bdb901333a52a0e8"
+    },
+    {
+      "path": "01810/sources/safe-fx.txt",
+      "bytes": 2172,
+      "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287"
+    },
+    {
+      "path": "01810/sources/web-read-snapshots.json",
+      "bytes": 18766,
+      "sha256": "617616d81170484378ef05c7ed7608e3bf2dec364eceeccfd08c98c3752d1831"
+    },
+    {
+      "path": "01810/validation.json",
+      "bytes": 36985,
+      "sha256": "6be25ba5d94d1095523d07d510978024139c172f0b313afebc2f695a1c511f9d"
+    },
+    {
+      "path": "01810/verify_with_canonical.py",
+      "bytes": 1956,
+      "sha256": "69536a3560e31e36e69ec93e54a29ac276f9e9691b0a472ec35ac0c0bf26d8f1"
+    },
+    {
+      "path": "09988/artifact_manifest.json",
+      "bytes": 1289,
+      "sha256": "5958f2207fdb81c8d2a6598e17cdc891b77ebbb207e80ef338f1c18487a0a3bd"
+    },
+    {
+      "path": "09988/build_inputs.py",
+      "bytes": 7956,
+      "sha256": "f4619a6c600dd2f7145cb0c434d4c7a2c0805d274322ac32652321552716032e"
+    },
+    {
+      "path": "09988/engine/research_valuation.py",
+      "bytes": 12883,
+      "sha256": "5eb95e82401dc2235a0d6c3ed63e9720806991a6246b4171f637a78b77cb1ffd"
+    },
+    {
+      "path": "09988/engine/stock_price_map.py",
+      "bytes": 27085,
+      "sha256": "7b8d2d934bb295a9fd0531ba42a6f41cd7434696a769676539fd2243bc0c6c1e"
+    },
+    {
+      "path": "09988/evidence.md",
+      "bytes": 23947,
+      "sha256": "c588fa172f693965cda3384f642dea7176c6141e890a14d5e9d3b44c5af47a64"
+    },
+    {
+      "path": "09988/frozen/inputs/batch/framework-snapshot/investment_framework.md",
+      "bytes": 105401,
+      "sha256": "4e8c0e7e4df1027a5affaad3c7c18263a8cc83bc9448f9a969851729bf154782"
+    },
+    {
+      "path": "09988/frozen/inputs/batch/framework-snapshot/investment_framework_compact.md",
+      "bytes": 69695,
+      "sha256": "434a1c84337dc916fbdac23c9b3b02e40e790cf59424c83bd93699548bac0eef"
+    },
+    {
+      "path": "09988/frozen/inputs/batch/packs/HK-09988.md",
+      "bytes": 4022,
+      "sha256": "8816b3490e0597bd0f17641b88f7def6fad01f839261550d1e84dbb7e88be76b"
+    },
+    {
+      "path": "09988/frozen/inputs/batch/request.json",
+      "bytes": 593551,
+      "sha256": "17ec15db813eafd36bfd8e4a1517b10703148afa577a8c7b2f376af3cd5e15f2"
+    },
+    {
+      "path": "09988/frozen/inputs/investment-09988-2026-11-09-price-map-codex.json",
+      "bytes": 7835,
+      "sha256": "6d8d8cd21b33eb6879fb20e65396f4d4ec854c94fe2e11e5a8afc6edf9c04991"
+    },
+    {
+      "path": "09988/frozen/inputs/investment-09988-2026-11-09-price-map-dsh.json",
+      "bytes": 7984,
+      "sha256": "74cf5970146256f2faeabdd8a8ee183facb09165d452278ba7b4d56d430bcb28"
+    },
+    {
+      "path": "09988/frozen/inputs/investment-09988-2026-11-09-research-codex.md",
+      "bytes": 86633,
+      "sha256": "27ff0a31345175ba23ee7c573efb768847d8a0933e82f9d7bc3ec896d400f67a"
+    },
+    {
+      "path": "09988/frozen/inputs/investment-09988-2026-11-09-research-dsh.md",
+      "bytes": 101305,
+      "sha256": "d6073639f63c685e5e47480d84f2fdc34db8df25eba0e0faa8efb54fbc40f686"
+    },
+    {
+      "path": "09988/frozen/inputs/original-bundle.json",
+      "bytes": 31910,
+      "sha256": "1f80d0c540cf39bfb829ed48d7e8b8561a9bca0b6883767227ef644632256af6"
+    },
+    {
+      "path": "09988/inputs.json",
+      "bytes": 50559,
+      "sha256": "82d3114de5d1e3f9be4c987f9412e6c378e2d33973d56e25cede902089b81451"
+    },
+    {
+      "path": "09988/output/model-run.txt",
+      "bytes": 2262,
+      "sha256": "8a5988b26ad3e9db36528c1b5cfbebdf8c75287f68f1351e03377e76e68eec2f"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/calls.jsonl",
+      "bytes": 2787,
+      "sha256": "76cfff5310dee70cb28d54f782f9574f48be99697ecc80d4eb77dc922f094f0c"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/candidates.json",
+      "bytes": 11434,
+      "sha256": "815eed84e687c33160a92db20bd1d24bdef2f1d2da2d259744af38087fbca129"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/config.json",
+      "bytes": 896,
+      "sha256": "94f03b03afd977f68092c9a1b17bd6334ca1a0e9b89a3afc2231ae010111e87a"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p206.txt",
+      "bytes": 3164,
+      "sha256": "fb7e255cf4fd6cb7de41a6e143dada6e07c92aef497439cc4b9fac049741c454"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p210.txt",
+      "bytes": 4943,
+      "sha256": "6827832e1e192642af53139968438977ce2d434989dff6b94114df235e73d0c0"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p215.txt",
+      "bytes": 4065,
+      "sha256": "b4dfa5b19a44044ea56e4d71d40ff8f24292f5c6c1392ce3c25279e331c7db6d"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p232.txt",
+      "bytes": 2514,
+      "sha256": "0beddc6884237f6f70a22370649144574770c9d78da55f19b3a05431b3bdee95"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p233.txt",
+      "bytes": 4159,
+      "sha256": "964de80ee1723d4495a0cd2682b66434ce2d267193c41ff0b311a38226b1b2ab"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p237.txt",
+      "bytes": 2577,
+      "sha256": "a7d2f31d520ee8372a332763b9954717a5ee99185d7468cf63ebd1b4c7a9c0e9"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p238.txt",
+      "bytes": 2313,
+      "sha256": "3705d251cf95968b45a8718b056b7c99e954a174e98957910c3d214ddbf3c9fe"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p249.txt",
+      "bytes": 1590,
+      "sha256": "c0b11adb3e5cb7bcce0af62c4e835f9f7ceb606cb58eb2df654fb1744368cabd"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p250.txt",
+      "bytes": 5109,
+      "sha256": "3e0847eabc3be771e90f44562f46356265abb00a443590b3aa3c467cc64b4e0a"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p251.txt",
+      "bytes": 3383,
+      "sha256": "d7bd2c4ba0f9211766fc0277bcd42d52da5d7915007ab3e0a1ee7bb778327638"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/annual2026-p63.txt",
+      "bytes": 2737,
+      "sha256": "ef7e7596eb5c2a8de2cc1bae1b332d229988521721844020b510648e872e5f4d"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p14.txt",
+      "bytes": 3246,
+      "sha256": "072c0fb94047fe4572063a4f32c5d914ca1cefa879cd5805c7cc2306b7d103f0"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p15.txt",
+      "bytes": 3155,
+      "sha256": "b2d10514fbcfedcc89b6fcd31fe891bfa06f8b3b0a7b707dce36c166c2570251"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p20.txt",
+      "bytes": 1311,
+      "sha256": "eda89c258f0c12ab756e48f2f8ebc866353f98e64df0ef347d77d4b6fa66b672"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p21.txt",
+      "bytes": 1208,
+      "sha256": "5e80e901b850fef58e022d3b1e5c41cbdadfc153aec7dc7c36199873d2278011"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p23.txt",
+      "bytes": 1106,
+      "sha256": "3a8cdc4dc747eb3db5475bca265089ef78d4161081cbbcd98a0d06d7d92cf4a2"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p24.txt",
+      "bytes": 999,
+      "sha256": "df0ca4889bde76803bbaf335567bfb0e442ed72644cf527afa037a66a98f7ae0"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p25.txt",
+      "bytes": 2640,
+      "sha256": "84679b9b0db56ef3c9d2674c070a48338960b957ff83dcde89801ebe14fb9160"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p26.txt",
+      "bytes": 694,
+      "sha256": "0a53bc75cacc8c3b8f045e35c4af729c969fda330d3072f7307817a5a2574227"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p4.txt",
+      "bytes": 3839,
+      "sha256": "f51f80df8a7cfdd83d30fc1f650244ff33532dd30ea47e67faf80feb92735186"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p7.txt",
+      "bytes": 3042,
+      "sha256": "a233611908958db760c72ab3ce98b0964da3404d133f0bdaaf0eb55ab6985873"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/june2026-p8.txt",
+      "bytes": 2884,
+      "sha256": "4f928a4a93f1608731515ea09516b5624776eddccaaf72227e14bba3b234516d"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/placing20260826-p1.txt",
+      "bytes": 3811,
+      "sha256": "21e3dd95c698c80fe338ec398b8dc113cfc1072a06532226e5006c4fc3872065"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/materials/placing20260826-p2.txt",
+      "bytes": 2237,
+      "sha256": "16b7936dde3ad109682b0602453acc7b7fbed2627985a028f9f10628d97734d9"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/result-fc054011f3bcec02b24ab7fa1a18e6bf97cf6c46e122e1e6ac651596ec75bc83.json",
+      "bytes": 7908,
+      "sha256": "ee820b90df5f057779982933d510905a4682bd21b068a8433c5478aac8af95b7"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/route.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "09988/output/precise-source-review/jev/summary.json",
+      "bytes": 814,
+      "sha256": "88eebfc3fae3ba35242beaedafa9d24bb74299cbd0426bc69619d44aa8ab6bdb"
+    },
+    {
+      "path": "09988/replay.py",
+      "bytes": 9204,
+      "sha256": "5ddc3b087152ea449ff06918381b215377fd29a912b4c7588fa2f7b00023fd2c"
+    },
+    {
+      "path": "09988/results.json",
+      "bytes": 38360,
+      "sha256": "398bdd3e24c2a8503ec1ded6957bddbbe4cde2f960e6550e4dce671334aae137"
+    },
+    {
+      "path": "09988/sources/annual2026.pdf",
+      "bytes": 3572394,
+      "sha256": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+    },
+    {
+      "path": "09988/sources/annual2026.txt",
+      "bytes": 922715,
+      "sha256": "58f382e73ee9b81641abb32228fa8dc9cd7cb33d408df15455e31e2b66c94082"
+    },
+    {
+      "path": "09988/sources/board20261106.pdf",
+      "bytes": 62612,
+      "sha256": "12cbaef6f0eba03ab7f686a14f827bdfb0d5c50370e43b435ec5f5198690b645"
+    },
+    {
+      "path": "09988/sources/board20261106.txt",
+      "bytes": 2452,
+      "sha256": "10bacacbd16ea2e14f1bf9cbbfca0d66a62e3a5b68f73b30efbdd743e91b6093"
+    },
+    {
+      "path": "09988/sources/fy2026.pdf",
+      "bytes": 715243,
+      "sha256": "5b4d97e9f9cd008a297f746ea2ad951c4aa17f8d5e05b7da631675700f14268e"
+    },
+    {
+      "path": "09988/sources/fy2026.txt",
+      "bytes": 117926,
+      "sha256": "4cb44a23046bd9820b41da7eb32a3a9c91c66ed0cd2c38e149f0254642e1f1c7"
+    },
+    {
+      "path": "09988/sources/june2026.pdf",
+      "bytes": 564451,
+      "sha256": "20f681e2561f5af21de9a513e3233160e1492fcbcdfdf69c0b2676aa7c44924a"
+    },
+    {
+      "path": "09988/sources/june2026.txt",
+      "bytes": 64422,
+      "sha256": "78b42cb0016707b023ba6d4102bf135f419e59c2d2756404e3798d84d81316ac"
+    },
+    {
+      "path": "09988/sources/manifest.json",
+      "bytes": 13678,
+      "sha256": "3a9bed268734b601134031272fbeef004dce20261119ed73919b751a35fbac0a"
+    },
+    {
+      "path": "09988/sources/placing20260826.pdf",
+      "bytes": 78116,
+      "sha256": "3399b91ac91eec4445e1da7de043643bb925146116cfa8ad1593554f97dfb8da"
+    },
+    {
+      "path": "09988/sources/placing20260826.txt",
+      "bytes": 16842,
+      "sha256": "deaed7599d96a1845089181ab9ae332de58aaaf691650c90998a1194d787d1e1"
+    },
+    {
+      "path": "09988/sources/safe20261106.html",
+      "bytes": 36855,
+      "sha256": "c54a892005c6d88dccf99483f4fbed547bbaef2c05cbd744eddd302f2d511efc"
+    },
+    {
+      "path": "09988/sources/safe20261106.txt",
+      "bytes": 2172,
+      "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287"
+    },
+    {
+      "path": "09988/sources/shares202610.pdf",
+      "bytes": 73904,
+      "sha256": "7ceb7892777f4134a9ed4d1d4db011ad7b5617a2c6822574c04f6e4106deac10"
+    },
+    {
+      "path": "09988/sources/shares202610.txt",
+      "bytes": 23322,
+      "sha256": "e7638e11769fbf6cc9841c6ef96ecf593ca66596c7820fc9bb46d20a340d44f1"
+    },
+    {
+      "path": "09988/sources/web_primary_snapshot.json",
+      "bytes": 25254,
+      "sha256": "ef29abee10674a98968cd6661d63345c929e93bfec1f4b5161e9053dc1d34322"
+    },
+    {
+      "path": "600988/baseline/codex-price-map.json",
+      "bytes": 6953,
+      "sha256": "fe501ccc5895de02dbbfbc00a365f7fd6baea3bcfe7d6ef7328b9f9134853662"
+    },
+    {
+      "path": "600988/baseline/codex-research.md",
+      "bytes": 103698,
+      "sha256": "7ba8166c29956d94ba638a00f20dd6ed1a2f167befa858af1ca1b5c91b9f87d9"
+    },
+    {
+      "path": "600988/baseline/data-pack.md",
+      "bytes": 6170,
+      "sha256": "dc79db00546015869139a07e76ea49fe9bbe4d144268e837de9d5907cbaa7ee5"
+    },
+    {
+      "path": "600988/baseline/dsh-price-map.json",
+      "bytes": 7416,
+      "sha256": "97e749cc68dd094357bb9d92e612ad7cf522cd2d3d622ad70b20a9bfa8f55b50"
+    },
+    {
+      "path": "600988/baseline/dsh-research.md",
+      "bytes": 117760,
+      "sha256": "26d4b3241b0312ef868e4336df1acb1ff8211ea2e6108450df5b6a2f285bccef"
+    },
+    {
+      "path": "600988/evidence.md",
+      "bytes": 19535,
+      "sha256": "dfc7e7b8b1a8bfcfd40d86dc0b26b35691a149607c7b37dc7f2c6d71a06df9dd"
+    },
+    {
+      "path": "600988/freeze_manifest.json",
+      "bytes": 927,
+      "sha256": "3cf96ad43382ce7849d6eff1d48e0a9f82635a0fec163abd684cc335807db7bd"
+    },
+    {
+      "path": "600988/inputs.json",
+      "bytes": 15094,
+      "sha256": "5cfb36c54e9c63bd44789139572188f9ca77eaf3453f6d5c5f8da8d34ec87783"
+    },
+    {
+      "path": "600988/output/execution/jev/calls.jsonl",
+      "bytes": 3308,
+      "sha256": "f5f16b1d614d1b7d998561e9e665bf4c3d71fd67062b86b512b7bb0d6ac968a9"
+    },
+    {
+      "path": "600988/output/execution/jev/config.json",
+      "bytes": 861,
+      "sha256": "203312dfe5f03818eb95a8e21ca8b2d041ccdd8cf653581ea1dab0d57ae85831"
+    },
+    {
+      "path": "600988/output/execution/jev/latest-route.json",
+      "bytes": 2539,
+      "sha256": "2f6c67e3958dc8d700a0719d8be3d79f3f4da4d8eb4d06f6f2d26903efc62760"
+    },
+    {
+      "path": "600988/output/execution/jev/manifest.json",
+      "bytes": 3387,
+      "sha256": "1c20de3ca31258a177f5426a22a117de7a6084f9e307c87f0c523e1768fdaf07"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/annual2025.txt",
+      "bytes": 52366,
+      "sha256": "d0e69e6eb57b47b344c87df67cd6fd3f4a5577f0d3846c70f4f2028c969f4690"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/completion.txt",
+      "bytes": 3643,
+      "sha256": "8cb83356c93ce153c799efb29cd5b32b96e008661461d625ce6821c343af1068"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/h1-report.txt",
+      "bytes": 64345,
+      "sha256": "b09d900914a1f37d7f40d26af654db10464c17c9db9dbeb16147b99e0b5d9e78"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/proceeds-use.txt",
+      "bytes": 1453,
+      "sha256": "3e9b9350931057413d3d3e27e822a67e3bd997dd075e4c95be1b90d12bc2f840"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/prospectus2025.txt",
+      "bytes": 66411,
+      "sha256": "42f99cf42a40734951f5e0e82d4f276cd531c7bb5ab1091146feaebd71a58ba0"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/q3-report.txt",
+      "bytes": 30076,
+      "sha256": "30a1233093492d9c2eb667c98731b122b09790c91dbbff9a0c98c28a50bd5407"
+    },
+    {
+      "path": "600988/output/execution/jev/materials/share-count.txt",
+      "bytes": 5355,
+      "sha256": "8f0f8403369099b1455bf8e4a997740374f9d406213e262bf611c3f9acaa69a6"
+    },
+    {
+      "path": "600988/output/execution/jev/result-796896e59ead72ff77646c59caeb300579bc70f43d0a0b8451d53b38f87bc5c0.json",
+      "bytes": 2535,
+      "sha256": "d5f5c8c5307dbd9f55f06ac5b37f91ee2ded48964a2146d4a12283bc5606ef4d"
+    },
+    {
+      "path": "600988/output/execution/jev/result-e4f110c9f6bf8be589b0d60394c9986c4e3c186af84022352927e215f519b003.json",
+      "bytes": 2535,
+      "sha256": "58bcb9ac541a731e16fb0676734375c6c1f34a16927cf2dc28837a25412ff6d5"
+    },
+    {
+      "path": "600988/output/execution/jev/route.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "600988/output/execution/jev/summary.json",
+      "bytes": 737,
+      "sha256": "6c9b2cbe74c8fffa3210e3999e0aeefdac75501849a025d84df71a2a84de891c"
+    },
+    {
+      "path": "600988/replay.py",
+      "bytes": 15159,
+      "sha256": "72728656865b8412545ad5b7135a758dc9cb17d607b143538ed55cbd250cdd99"
+    },
+    {
+      "path": "600988/results.json",
+      "bytes": 610240,
+      "sha256": "213dc39de2cc17b1570f898d224bee9ee23b576465025f2d2a38120d359d7a7a"
+    },
+    {
+      "path": "600988/sources/annual2025-read-pages.txt",
+      "bytes": 52366,
+      "sha256": "d0e69e6eb57b47b344c87df67cd6fd3f4a5577f0d3846c70f4f2028c969f4690"
+    },
+    {
+      "path": "600988/sources/annual2025.pdf",
+      "bytes": 12852886,
+      "sha256": "53a691ec525ef8708ea0f13b7ba6913f2b6ce6b039601ef1ae8d6d5546d428e4"
+    },
+    {
+      "path": "600988/sources/annual2025.txt",
+      "bytes": 1116133,
+      "sha256": "53800b6875d53e1bcd3e4c1dd5665f04be9986bb458d0399496006fe8bdae70f"
+    },
+    {
+      "path": "600988/sources/compensation-read-pages.txt",
+      "bytes": 3541,
+      "sha256": "57ab44d45a36a910c007d95506ac3d939adffbd7bc0dddb93e78728640edf6d1"
+    },
+    {
+      "path": "600988/sources/compensation.pdf",
+      "bytes": 416120,
+      "sha256": "e42a044093bb5fe4f316e2c29fbd00e9a2b862697892a3c05208243bbeadefce"
+    },
+    {
+      "path": "600988/sources/compensation.txt",
+      "bytes": 9389,
+      "sha256": "96ca4bbc2d4db3252da9bddf6364a27055bc3421021c4066cc2ce5e652080e21"
+    },
+    {
+      "path": "600988/sources/completion-read-pages.txt",
+      "bytes": 3643,
+      "sha256": "8cb83356c93ce153c799efb29cd5b32b96e008661461d625ce6821c343af1068"
+    },
+    {
+      "path": "600988/sources/completion.pdf",
+      "bytes": 232429,
+      "sha256": "785051cd1277cb23d3503555470a25d17e0a2886eaa38904dc126e24275f3e74"
+    },
+    {
+      "path": "600988/sources/completion.txt",
+      "bytes": 7866,
+      "sha256": "954194a85e8ba4f477d256890724bf341bb9053c0be5757df21f8ded7667d411"
+    },
+    {
+      "path": "600988/sources/h1-report-read-pages.txt",
+      "bytes": 64345,
+      "sha256": "b09d900914a1f37d7f40d26af654db10464c17c9db9dbeb16147b99e0b5d9e78"
+    },
+    {
+      "path": "600988/sources/h1-report.pdf",
+      "bytes": 3021922,
+      "sha256": "c86d474d3cd66c7a1aff9bf1de6372072ce54acf1edfe6e52635772394f172ed"
+    },
+    {
+      "path": "600988/sources/h1-report.txt",
+      "bytes": 391837,
+      "sha256": "6d405e8c111d5d6aae3c8c13e970f309887e3aeeba08010464d8ef88c7d51589"
+    },
+    {
+      "path": "600988/sources/proceeds-use-read-pages.txt",
+      "bytes": 1453,
+      "sha256": "3e9b9350931057413d3d3e27e822a67e3bd997dd075e4c95be1b90d12bc2f840"
+    },
+    {
+      "path": "600988/sources/proceeds-use.pdf",
+      "bytes": 87366,
+      "sha256": "6d765f7468c4889bae400e49f45d1c4b3eab308eba0e03a1e1812aa183a45e64"
+    },
+    {
+      "path": "600988/sources/proceeds-use.txt",
+      "bytes": 8774,
+      "sha256": "990bc1e2f1ecc173bc69432020861f86cf989e8a913628756d6ed61e7136cd3a"
+    },
+    {
+      "path": "600988/sources/prospectus2025-read-pages.txt",
+      "bytes": 66411,
+      "sha256": "42f99cf42a40734951f5e0e82d4f276cd531c7bb5ab1091146feaebd71a58ba0"
+    },
+    {
+      "path": "600988/sources/prospectus2025.pdf",
+      "bytes": 32291594,
+      "sha256": "b32cb7db4b969b1bb83b2d41071c19621b82927b6fe62d8f4d905413b4282d6e"
+    },
+    {
+      "path": "600988/sources/prospectus2025.txt",
+      "bytes": 7490936,
+      "sha256": "412610faaadf3ebeabb79f4b851b0a2fddd658d609bc3eef2c0013197ab9609c"
+    },
+    {
+      "path": "600988/sources/q3-report-read-pages.txt",
+      "bytes": 30076,
+      "sha256": "30a1233093492d9c2eb667c98731b122b09790c91dbbff9a0c98c28a50bd5407"
+    },
+    {
+      "path": "600988/sources/q3-report.pdf",
+      "bytes": 391444,
+      "sha256": "4bfdbb8d55d56df4c0d810ded91cf1ad232b59231db65a459961295e8ba602fc"
+    },
+    {
+      "path": "600988/sources/q3-report.txt",
+      "bytes": 37520,
+      "sha256": "ed24c860a5cbaa34825e049dd35dc5bfa82ed16f01d8535beb7d27b8dfb8ab86"
+    },
+    {
+      "path": "600988/sources/share-count-read-pages.txt",
+      "bytes": 5355,
+      "sha256": "8f0f8403369099b1455bf8e4a997740374f9d406213e262bf611c3f9acaa69a6"
+    },
+    {
+      "path": "600988/sources/share-count.pdf",
+      "bytes": 159062,
+      "sha256": "a9a41e0c4f237874a38e91825235393c560c199208afe3e06abf5a8da098ed1a"
+    },
+    {
+      "path": "600988/sources/share-count.txt",
+      "bytes": 13124,
+      "sha256": "732826af6ce2a536698791b473707301f43f9d4f2306b3165637755b7749cae2"
+    },
+    {
+      "path": "600988/sources/zijin_acquisition-read-pages.txt",
+      "bytes": 7667,
+      "sha256": "54b553b48a89f0b37a874f9ad45b40ff31a624e2f71a3c9c866d934f3e27666d"
+    },
+    {
+      "path": "600988/sources/zijin_acquisition.pdf",
+      "bytes": 424186,
+      "sha256": "4abac978a016331947535d8d727b212d0323005cae46f12947490c3430695155"
+    },
+    {
+      "path": "600988/sources/zijin_acquisition.txt",
+      "bytes": 56490,
+      "sha256": "44b40b2f54e26feceedeb684d8a25466325f7ff68449e75d4e88dee47d4b5281"
+    },
+    {
+      "path": "comparison.json",
+      "bytes": 15723,
+      "sha256": "a6aaef7a375cf594c2c907bd21ce90b43a99cbb2613024ef9714133e73e6d2e0"
+    },
+    {
+      "path": "historical_reference/01810-both-20260923.md",
+      "bytes": 24934,
+      "sha256": "2343236b1cd731429a23b3166bc375bd5cea939e397c0765c9ba4aff1f11ac68"
+    },
+    {
+      "path": "historical_reference/09988-claude-20261001.md",
+      "bytes": 4170,
+      "sha256": "2ad13595aa6505aad7aa25707b0b0e1dbc8bc7c0b359c21172474fb38e14d209"
+    },
+    {
+      "path": "historical_reference/09988-gemini-20261001.md",
+      "bytes": 3423,
+      "sha256": "cada0952b7f0a46c67c5397dff4c5e83069ff0a8f862e8c4cadabf629547b146"
+    },
+    {
+      "path": "historical_reference/assessment.md",
+      "bytes": 3148,
+      "sha256": "6a37ba6ea4a3995847de9562dd795f98dd605bf3a35f9e6d8ae67201f3d0f5d3"
+    },
+    {
+      "path": "historical_reference/latest_pre_switch_quotes.json",
+      "bytes": 2482,
+      "sha256": "62b019c84940818c46321da48598320e5abe5932afaec57ddde7d083922c9f0b"
+    },
+    {
+      "path": "historical_reference/manifest.json",
+      "bytes": 2244,
+      "sha256": "14be4346c95dd81aadacbc19155894a7afd03f5051eb1f5a5f61e7ceaf49f0cc"
+    },
+    {
+      "path": "method/investment_framework.md",
+      "bytes": 127456,
+      "sha256": "0a9f32372bc5de6f81ec406655b5c9a7f3f2fef3dbbe3ba5f1d35b8402b4a6b7"
+    },
+    {
+      "path": "method/investment_framework_compact.md",
+      "bytes": 85900,
+      "sha256": "5bdfff9838f397aac736919ba8710c4a29f580d1f0ee0351aafa7b4ab1d80ec1"
+    },
+    {
+      "path": "method/valuation-and-output.md",
+      "bytes": 26443,
+      "sha256": "d6c3710d7099355f7a3a4d1d5ae2354bff013f1ba9f0c097f2113ca2b2f2882f"
+    },
+    {
+      "path": "method_manifest.json",
+      "bytes": 970,
+      "sha256": "0bcb60d2950a1a9a858d98a204f0d515e83d2b26cfaf32c2d8e9faca9e9550e7"
+    },
+    {
+      "path": "previous_study_manifest.json",
+      "bytes": 25259,
+      "sha256": "0d530d2cd7caa9d5f67cfce94cede3bfed9b2ee8dac2ad09e4260ea082bace48"
+    },
+    {
+      "path": "production_before.json",
+      "bytes": 1364573,
+      "sha256": "f8f42117a02dcb30ba0269387fb063bad94e656f0f11a19da46d3c058fc52190"
+    },
+    {
+      "path": "r2_archive_manifest.json",
+      "bytes": 31546,
+      "sha256": "8e35bdfcf12561d24d0a7ce4ccd893c4e20d1196ce9520d25e752731862a23be"
+    },
+    {
+      "path": "r2_build_comparison.py.txt",
+      "bytes": 3647,
+      "sha256": "e240cb48810a095c5cdef5384916a4a25d5d679cb7cf402d6170e1438b6060d3"
+    },
+    {
+      "path": "r2_comparison.json",
+      "bytes": 15024,
+      "sha256": "949140dc06d07a59638fc1c818a8ab2d414b838ae6974183ae783e7d802c9381"
+    },
+    {
+      "path": "r2_protected_manifest.json",
+      "bytes": 41804,
+      "sha256": "152597a863130fc73f8dc40179ea1ee7a99dab01bf5a41d3c0eff1e12c4bf09a"
+    },
+    {
+      "path": "r2_report.md",
+      "bytes": 12542,
+      "sha256": "251f6f332c70f809a872e328fd6152f1541ba5ed3d33ae91066a9eae24ed722c"
+    },
+    {
+      "path": "r2_review_notes.md",
+      "bytes": 7316,
+      "sha256": "c42c571b575e1850a46cf2aeb24f619e0871a0f421b964ac2be3f56b573552b3"
+    },
+    {
+      "path": "r2_validation.json",
+      "bytes": 806,
+      "sha256": "68ebb2bf6cb7eccdc51211d1c73870aba9ce3e3c40c852deff920b3a3a90b3d3"
+    },
+    {
+      "path": "report.md",
+      "bytes": 10274,
+      "sha256": "d89f1e6bacfb1334af12326d3a57963e46cd4e51eb3519a053be01b3459992ed"
+    },
+    {
+      "path": "review/alibaba/acceptance.md",
+      "bytes": 3046,
+      "sha256": "48a157f0bca1d98ab34c8a46d7c0cd50fb40f780fbefc774cc8566e819f0c399"
+    },
+    {
+      "path": "review/alibaba/annual_p238.png",
+      "bytes": 297575,
+      "sha256": "dc2dca99f7b3dbcad55bd8f0562f046fe34491726afc2f6fe45ae02c3624480d"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/calls.jsonl",
+      "bytes": 3411,
+      "sha256": "1ab21437ec9901c9b05f4ec00dad882daeb21e779401a24387678be0fa618520"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/config.json",
+      "bytes": 903,
+      "sha256": "07006138e0fc75e0f39eec1f4ccaedb1b533689c57d66f6c8a6eb1db80ddac4c"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/manifest.json",
+      "bytes": 7720,
+      "sha256": "79a58818f1b5c4bfa7db486f1b215dc752572abcc06b8ae8f2c2a976fe8bc776"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/manifest_extra.json",
+      "bytes": 4602,
+      "sha256": "ab758bb3542e235726777bbf1b305157084803ed4e636fafc0c32d3a393ef30d"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p206.txt",
+      "bytes": 7067,
+      "sha256": "8a349e289c5add262350ab372db2670e3274d014cf404ed779a876e7742928a6"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p210.txt",
+      "bytes": 5838,
+      "sha256": "ed5e3b9df2113745e8d7ea0f5f39a3684ec52f7f5006decd6d0f279c2f2626ad"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p219_extra.txt",
+      "bytes": 2013,
+      "sha256": "3159889fed23d8c4fa893883109d0741ddb0323373a346e8678dbb815f222cec"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p220_extra.txt",
+      "bytes": 3459,
+      "sha256": "413ea111d82b37eb582ee2d53832007c6446d6e160b4e692ddd28f86bd436e0c"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p221_extra.txt",
+      "bytes": 2315,
+      "sha256": "0934d50d2e9a5bd975eacd588990e58e5acc8a891f00880086a714935fddfb7b"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p222_extra.txt",
+      "bytes": 3270,
+      "sha256": "42f5e0e2ff79dad4acaf72c9fde574353d1f141b2afdd08559b1b803ad9a0a68"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p232.txt",
+      "bytes": 16353,
+      "sha256": "e38bb82664037014958423fc2165f10a14a25e3b5090a94e56d269447400efdb"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p233.txt",
+      "bytes": 5774,
+      "sha256": "fbeac364b5aaf1bd20cd17a987629f4ef22c173a4e1192f8276c6a9c80d2dead"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p235_extra.txt",
+      "bytes": 2293,
+      "sha256": "bf72c6b8cad283849e4436d4b98799f352fda8c06156e3d1660e3fd4ff596d23"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p237.txt",
+      "bytes": 39179,
+      "sha256": "afb81648657cb20c6c1a75e10326d84d3fa3c27495a7e4a2b53cb9c668788ff6"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p238.txt",
+      "bytes": 31285,
+      "sha256": "59ac870cd09d704df00e4a0d48319f1b42a0541fddf322b09cf817cd16aa5cc2"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p241_extra.txt",
+      "bytes": 1938,
+      "sha256": "41dd7d13bd006303bade5284abd343196bb59a2b360be13a1cab25290f2d1a77"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p251.txt",
+      "bytes": 15096,
+      "sha256": "64a86e22cf6261f42fde61313719d4ce64d8eb8da33bcbc30ec5ac682c8d3879"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/annual2026_p83_extra.txt",
+      "bytes": 2508,
+      "sha256": "62e57c74ec364be166bd27b7fdb7fb7ae25780d534a95a6940fd50a035ce3404"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p10.txt",
+      "bytes": 1279,
+      "sha256": "318391bdf95b0c40a5139771b534de2eb0e523259ec9074b708008200cb7c3e5"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p14_extra.txt",
+      "bytes": 3179,
+      "sha256": "5041e2367357f44c735399f6b3a66c213348925c0b441eb549c348409333a083"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p15.txt",
+      "bytes": 3169,
+      "sha256": "6335946182290e2ad7138c3f7ac85c8144d137b81caf55e4f10daf0b747af4db"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p20.txt",
+      "bytes": 3627,
+      "sha256": "4d21f3f8d8ba1845d44c75aaea0b3628adee4363c1a0660f74e42d9a99fb7b4a"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p21.txt",
+      "bytes": 3404,
+      "sha256": "3e43c1c2640af41a7cf634ddb2b249bb1fddb5a89b8eeeb9cc4137f166f7413f"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p23.txt",
+      "bytes": 2781,
+      "sha256": "3f16826741ff67a55cd2d838a53c1953707814d9f67a673a57116d1959158386"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p26.txt",
+      "bytes": 1486,
+      "sha256": "6c36e983cfbcf9512dd8200bc9f918c586f8bf449cfd31e42139f950453030b5"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p7.txt",
+      "bytes": 4900,
+      "sha256": "3431d7c3b5c97a21d30e5c9ff1d494ee8c9efd3e0bd19427e8025f97ce7ece86"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p8.txt",
+      "bytes": 4502,
+      "sha256": "99504ca59e424ba688e298b340e554aced86e55849fd6e3a4b1f206cdd14f075"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/june2026_p9.txt",
+      "bytes": 2750,
+      "sha256": "8494fdcf5cac3942908aca47544492fa39bc4f3c8b68feac0954a1a78d508979"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/materials/placing20260826_p2_extra.txt",
+      "bytes": 2185,
+      "sha256": "6e80d9eb028b544682712a5693cf6aa5210d7b7506a6938ff78b74a83149694b"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/result-521a792f25e0e2612d81feeaf7c6a91789191a27d9c897f3cdba81172140294e.json",
+      "bytes": 5437,
+      "sha256": "fef1a3e351ec787e1d75c3256920b62321bbcaa55feb4125f789a563d87099e7"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/result-5d0e3bbfed34fe88a0511c3086023898adab70340eaadb5e3c12d76f314fd8b4.json",
+      "bytes": 3406,
+      "sha256": "3474b66b8012d56def0b4dfffdb3e124afbc64220e9d055603ee5b0b15119200"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/route.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "review/alibaba/output/source_review/jev/summary.json",
+      "bytes": 750,
+      "sha256": "072631ab1ff40905b9ffd6b79511498d476c6c47c32219480162665cf0af1406"
+    },
+    {
+      "path": "review/alibaba/recalc.json",
+      "bytes": 8292,
+      "sha256": "c398d3ef44e21c8a0d38bd93fc64e8f524e7599ca7a2694faeedb5637cc18400"
+    },
+    {
+      "path": "review/alibaba/recalc.py",
+      "bytes": 7131,
+      "sha256": "8e294b3619df74d50f96c011e0e005e87f3fbc7522158face3a6f4c0a0b645bd"
+    },
+    {
+      "path": "review/alibaba/review.md",
+      "bytes": 14686,
+      "sha256": "d05c4f0b8e8b7807fc803198d59e6c3677edaa249322200be3d20f124005653c"
+    },
+    {
+      "path": "review/financial_rigor_calculations.txt",
+      "bytes": 1066,
+      "sha256": "f59031cf0505437c16a74e7ab42e589137c98c6281c8b5f2e6adc349e4adb07e"
+    },
+    {
+      "path": "review/root_portability.json",
+      "bytes": 779,
+      "sha256": "749d7a7803c6a715052db3ea84aa26293d32cf6e0238f3e3231309cf0420d218"
+    },
+    {
+      "path": "review/scope.md",
+      "bytes": 2067,
+      "sha256": "186520ec686b32bfbb4570915192865c51483999b2f520d441297a739484d953"
+    },
+    {
+      "path": "review/xiaomi/acceptance-manifest.json",
+      "bytes": 591,
+      "sha256": "ae41677a23bf35f3f45c74d0254e7b59bc37c3199d49db77158d5f5094b5b324"
+    },
+    {
+      "path": "review/xiaomi/acceptance.md",
+      "bytes": 3889,
+      "sha256": "78677b7dfbf4e4d6dd69674a3789a82073549c154c46273bba3fa9374f10cb23"
+    },
+    {
+      "path": "review/xiaomi/award-original.png",
+      "bytes": 81747,
+      "sha256": "a603fac44f51e10235055fea3ea62be2d6c455c88a33eb4cb72995c8687331a6"
+    },
+    {
+      "path": "review/xiaomi/original-discount-excerpts.md",
+      "bytes": 4273,
+      "sha256": "10d8727664ee96617dce3762f4946565e9cb5892b367266886c9ec6b1bd1cbe4"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/calls.jsonl",
+      "bytes": 4227,
+      "sha256": "dc915a4ff969ffc95a07d528f3e9a6d17e50000c853aa8468e5062636f88aec0"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/config.json",
+      "bytes": 896,
+      "sha256": "a6b6bf09ee13cd4ee07f6fc86d4755430d94d2e4350c708d893d0ec10014e7dc"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/current-summary.json",
+      "bytes": 881,
+      "sha256": "8249233a3ef1e40a4d3e6f8b126c37db3d909a9f765ac3633899c262b08e8038"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/manifest-finance-ownership.json",
+      "bytes": 698,
+      "sha256": "b45e235e89e3904f5400bb9d94f4041611af5cb71cba89356445ffb3ec835a8e"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/manifest-futu.json",
+      "bytes": 745,
+      "sha256": "55f0c5c1b0d77d3a9331cde442079d3b440d409310fb816787cce8ef190d4973"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/manifest.json",
+      "bytes": 2216,
+      "sha256": "fffceed89288923425485caac341b3da46da15d83116520d0686d010ec29e5e7"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/materials/F1-futu-related-party-tool-snapshot.txt",
+      "bytes": 5567,
+      "sha256": "48ab7012d984d9c125dd486aab87f3ac4078ceb54cb5dfeaf7af78eb87ba710e"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/materials/M1.txt",
+      "bytes": 10622,
+      "sha256": "184258e09b213b6054e9db2c3de9e05e1532aa0727c79dfe31f2b20b0705546a"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/materials/M2.txt",
+      "bytes": 13631,
+      "sha256": "4db2393b347935009992370c260a142ad3a53eed474110a9bbf36179a0baa60a"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/materials/M3.txt",
+      "bytes": 30976,
+      "sha256": "dd8be1ce876b33f92cf0dc8e244ecb6a3d945df4910adc58354264c782832951"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/materials/M4.txt",
+      "bytes": 43536,
+      "sha256": "556b54bf69901dc42c44cb8fe0115b567f8897211fb0659d71edbd15e5120605"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/materials/M5.txt",
+      "bytes": 10789,
+      "sha256": "49a17e83f8d32f79271ad688a28d3e3ebaf27a1daec245e92e13bb3164dd20a0"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/result-104f2e077ea49618db4329f2824cb35cc2b6afe151e3d1b98f4d9ad328a3be78.json",
+      "bytes": 770,
+      "sha256": "f68b2a78643031ee89bb70f1f99013863fe225f577fc246e8ca717e6f68d3df3"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/result-559f19e09f780b297b87f6c582fd9f01658bd100f377a6447ea238cb4a8328f4.json",
+      "bytes": 1631,
+      "sha256": "8425b625dd608d72481d10046d6b3b59e22581d9d6c82b3fc815bc616f0f4d07"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/result-fa7eee6d34f4f36c0bc9d69bd5f31a8b384a1116c8b0e46371b4e426dd112e8a.json",
+      "bytes": 801,
+      "sha256": "fedf550a416351e51d5c39e9d38dd091dfa3bbbb416209869bb3dcf41d1c0b0b"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/route.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "review/xiaomi/output/source_route/jev/summary.json",
+      "bytes": 719,
+      "sha256": "ab6f3a527f9022ba26fc66ed76148bd0f1747c85188e4c1b949ec561b0596cb6"
+    },
+    {
+      "path": "review/xiaomi/portability-check.json",
+      "bytes": 497,
+      "sha256": "855e7a63212339c4ecc72172a4b38fe82a8f66ec253110a8d576231d757dc1e7"
+    },
+    {
+      "path": "review/xiaomi/recalc.json",
+      "bytes": 5611,
+      "sha256": "a1640ecf5cd22dfee6ab94c71fcfcfb04e728f73d43d603f188679aa7b06667f"
+    },
+    {
+      "path": "review/xiaomi/recalc.py",
+      "bytes": 7492,
+      "sha256": "5a8f41b157dca0455be0d1b8acccfe8c3b39684889d58207a609f599d4d40ba0"
+    },
+    {
+      "path": "review/xiaomi/review.md",
+      "bytes": 15306,
+      "sha256": "fe95697ba1c484f4131de54c0c3bc678e0aa34f9ba024338aa552a98cd6d85e0"
+    },
+    {
+      "path": "review_adjustments.py",
+      "bytes": 14341,
+      "sha256": "463bef5d3181e1c8167f8d4b4ba9b3bbd8965c42f1af695edd4fc1e7ef14db18"
+    },
+    {
+      "path": "review_notes.md",
+      "bytes": 4061,
+      "sha256": "2ba88729dbf6867197f06f17058cc69d18f36cd28a150107e8822660035bfeb6"
+    },
+    {
+      "path": "test_review_adjustments.py",
+      "bytes": 4543,
+      "sha256": "e0622c1b7dd322cc815dbde3cd85b2032a1bdbe5a6ea468e20d552f5deba60bb"
+    },
+    {
+      "path": "validate.py",
+      "bytes": 9336,
+      "sha256": "9d0f5e8324101f7494e1e9ee94f4ccb96ddfcccb1503ea0aae6d588ee66654be"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 937,
+      "sha256": "9b167b10db2028f2e6efb33aef3569913c713734f0456ebd6209b8f3c1163092"
+    }
+  ]
+}

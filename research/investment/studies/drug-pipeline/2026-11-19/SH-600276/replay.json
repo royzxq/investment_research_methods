@@ -1,0 +1,87 @@
+{
+  "valuation_date": "2026-11-19",
+  "evidence_cutoff": "2026-11-19T04:31+08:00",
+  "market_date": "2026-11-18",
+  "run_date": "2026-11-21",
+  "route": "non_dividend",
+  "old_accepted_sha256": "3efd1bd6a83f7a4cb21cf42624ca8cc81fa7f12ad3a90e6e582c81e80f57208d",
+  "old_request_sha256": "c4837fec54564df453cc96988e485b47c86e59b52dcab6ca0de3b2fbbb4004dc",
+  "pack_sha256": "70d6ffa56bb7283b106e447455e815361e1b89cedd21420ab8ed439ee1d8e90e",
+  "facts_sha256": "608be971dccca68051a3d7fb87bd2dfcbe63efd1fc5e03ac4bbf5aded9bd9386",
+  "archived_sources_checked": 36,
+  "old_report_sha256": "538f388dc8302da2bc908713c033aa78dcaa6766d4c7207fcddf133210c2b09e",
+  "old_quotes_sha256": "8c6f9a090af5db64ef3d7dcffa2443b40318901896bbfa5d4c9afda87b611aac",
+  "old_frameworks": {
+    "investment_framework.md": "52eb43d361f7a7c78a5a7998676ba22150e9a3dfbb8ac4ee67b24b8cdc672c8b",
+    "investment_framework_compact.md": "eac21425b517a46ebbb9f8bde9cc8bef043e7e6a8ea0b94febb8cb5831860607",
+    "stock_research_common.md": "09d19db4ca7ad22949d4f73a3296de55b69383d4e07087a6141cbf7f82e493bb",
+    "dividend_framework.md": "2982e01707fbe6eee314cd4ac36b5570a325cc541592ef4d8f636814528ccbc5",
+    "dividend_framework_compact.md": "38fcac0db1adea1af5aed4a9000164a14206ab50e59e4fc8050f25bb8231c595",
+    "dividend_report_template.md": "e56b205fcb0902f105f1a6ea40a15d82f67f28b9999e599e8739a560d1a4d3f2"
+  },
+  "dated_supplement_sha256": "b46e798612996a92b5be8665681ecd49c5595df32846131d62fa8e21cb63eb0d",
+  "researcher_gate": {
+    "status": "not_activated",
+    "basis": "material_value_spread_not_established",
+    "separate_pipeline_value": null
+  },
+  "replay": {
+    "low": {
+      "equity_cny_100m": "1614.80",
+      "v50": "24.33",
+      "p1": "18.88"
+    },
+    "base": {
+      "equity_cny_100m": "2281.12",
+      "v50": "34.37",
+      "p1": "26.67"
+    },
+    "high": {
+      "equity_cny_100m": "3351.816",
+      "v50": "50.50",
+      "p1": "39.19"
+    }
+  },
+  "p1_factor": "0.776",
+  "t1": {
+    "price_condition": "接近V50上沿时复核"
+  },
+  "share_count": 6637199874,
+  "price_gap_equity_cny_100m": "831.73",
+  "annual_profit_equivalent_cny_100m": "29.70",
+  "v50_per_cny_100m_recurring_attributable_profit": "0.42",
+  "normalized_licensing_delta_5_cny_100m": "0.49",
+  "novo_undiscounted_pretax_per_share": {
+    "3": "0.30",
+    "23": "2.33",
+    "26": "2.63"
+  },
+  "kailera_group_undiscounted_pretax_per_share": {
+    "2": "0.20",
+    "57": "5.76"
+  },
+  "royalty_only_conditional_delta_per_share_per_usd_1bn_annual_sales": {
+    "years_4_to_13": {
+      "0.05": "0.22",
+      "0.10": "0.44"
+    },
+    "years_6_to_13": {
+      "0.05": "0.16",
+      "0.10": "0.32"
+    }
+  },
+  "joint_scale_test": {
+    "domestic_incremental_annual_sales_cny_100m": "24.3639221539",
+    "overseas_annual_net_sales_usd_100m": 50,
+    "domestic_delta_per_share": "2.36",
+    "combined_delta_per_share_by_royalty_rate": {
+      "0.05": "3.47",
+      "0.10": "4.57"
+    }
+  },
+  "research_controls": {
+    "entry": "blocked",
+    "add": "blocked",
+    "holding": "review_required"
+  }
+}

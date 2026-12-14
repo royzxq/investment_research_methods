@@ -1,0 +1,93 @@
+{
+  "schema": "r4-validation/v1",
+  "economic_inputs_certified": false,
+  "adopted_neutral_prices": false,
+  "hash_protection": {
+    "production_before.json": {
+      "checked": 5734,
+      "changed": []
+    },
+    "previous_study_manifest.json": {
+      "checked": 113,
+      "changed": []
+    },
+    "r2_protected_manifest.json": {
+      "checked": 178,
+      "changed": []
+    },
+    "r3_protected_manifest.json": {
+      "checked": 252,
+      "changed": []
+    },
+    "09988_baseline_copy": {
+      "checked": 64,
+      "changed": [],
+      "input_sha256": "82d3114de5d1e3f9be4c987f9412e6c378e2d33973d56e25cede902089b81451",
+      "pack_sha256": "8816b3490e0597bd0f17641b88f7def6fad01f839261550d1e84dbb7e88be76b"
+    },
+    "01810_baseline_copy": {
+      "checked": 43,
+      "changed": [],
+      "input_sha256": "777af0bfd2abe54375fbb665b6f606f31dbae239d3faed7739cea3fb758734a7",
+      "pack_sha256": "4c53ea20a25e661b8583382093f7297e95f7d39c0393469bb3501b144eb62264"
+    }
+  },
+  "source_entries_verified": 27,
+  "review": "PASS-WITH-ISSUES for isolated conditional research; not price release",
+  "method_fingerprints_unchanged": true,
+  "tests": {
+    "portable_pytest": ".........                                                                [100%]\n9 passed in 0.13s",
+    "portable_replay_bytes_equal": true,
+    "results_sha256": "f53003d3894bb162ca252036ac91728184948560b9465ce8e315e7e6de6dae50",
+    "script_sha256": "32fd793156134b8240ca84091f5f88d3b39a0b7a90bc8e32e6201043df3b08ac",
+    "test_sha256": "e08bc2fa93425824f315accc0f9e3d2bfeb818d1a6172bbd734ab6127b896342",
+    "initial_failures": "3 failing boundary tests before NWC/tax-only/capex-shield fixes; then9 passed",
+    "validation_harness_correction": "First check used incorrect Alibaba pack path and stopped; corrected to frozen/inputs/batch/packs/HK-09988.md; no research result modified."
+  },
+  "independent_precision_calculations": [
+    {
+      "expression": "1e8 / 25796319757 / 0.85712",
+      "tool_output": "============================================================\n精确计算 (Exact Calculator)\n============================================================\n  表达式: 1e8 / 25796319757 / 0.85712\n  结果:   0.00\n  精确值: 0.004522729558315536"
+    },
+    {
+      "expression": "42.07 / 142.07",
+      "tool_output": "============================================================\n精确计算 (Exact Calculator)\n============================================================\n  表达式: 42.07 / 142.07\n  结果:   0.30\n  精确值: 0.29612163018230453"
+    },
+    {
+      "expression": "912.6018282943 * 0.05",
+      "tool_output": "============================================================\n精确计算 (Exact Calculator)\n============================================================\n  表达式: 912.6018282943 * 0.05\n  结果:   45.63\n  精确值: 45.630091414715004"
+    },
+    {
+      "expression": "(20.502-60)+(-97.045+121)",
+      "tool_output": "============================================================\n精确计算 (Exact Calculator)\n============================================================\n  表达式: (20.502-60)+(-97.045+121)\n  结果:   -15.54\n  精确值: -15.543000000000006"
+    }
+  ],
+  "financial_skill_report_audit": {
+    "sampling_saved": "evidence/root/report-audit-sampling.txt",
+    "verdict_submitted": false,
+    "reason": "Extract is a sampling aid; complete independent dual-source evidence unavailable; no blanket pass submitted.",
+    "manual_sample_disposition": {
+      "2": "25% is the legacy research discount, checked against frozen Alibaba original.d_base; not new external fact",
+      "5": "Regex captured the digit1 in P1, not a numerical claim",
+      "8": "23.67 is the retained R2 calculated control, verified against01810/results.json",
+      "18": "17.81% is derived from149.996+15 over year3 revenue, not public guidance",
+      "34": "2200 is R2 first-year CapEx condition, verified against09988/inputs.json",
+      "31": "3% is old r_chip counterexample, not a newly adopted haircut"
+    }
+  },
+  "protected_tree_inventory": {
+    "/Users/xinquanzhou/Workspace/ai_investment/data/model_quotes": {
+      "files": 467,
+      "same_set": true
+    },
+    "/Users/xinquanzhou/Workspace/investment_research_methods/output/indexes/investment": {
+      "files": 80,
+      "same_set": true
+    },
+    "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies": {
+      "files": 750,
+      "same_set": true
+    }
+  },
+  "protection_scope_note": "5734 enumerated production/frozen files byte-identical; execution scratch outside that set is not claimed fully snapshotted."
+}

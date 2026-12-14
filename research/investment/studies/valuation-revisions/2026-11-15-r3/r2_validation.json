@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "independent_arithmetic": {
+    "09988": "independent FCFF, terminal reinvestment, CNY billion/100m bridge, FX, original controls",
+    "01810": "independent cash-rent FCFF, calendar timing, terminal reinvestment, capital arithmetic and per-share units",
+    "600988": "independent dated PV, finite physical inventory, equity denominator, closed attribution; not full-company valuation certification"
+  },
+  "all_three_replays_byte_identical": true,
+  "protected_original_files_unchanged": 5734,
+  "previous_study_files_unchanged": 113,
+  "historical_and_method_hashes_verified": true,
+  "economic_limitation": "Arithmetic and isolation checks do not prove forecast accuracy, investment-asset realizability, future margins or geological conversion. No quote or control update."
+}

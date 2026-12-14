@@ -1,0 +1,216 @@
+{
+  "diagnostic_only": true,
+  "prior_sha256": "870023f3b89a8d02be1276366b84c87e1501dfb239a319f351da20ff502f081e",
+  "old_group_totals_unchanged": true,
+  "reports": 77,
+  "comparable": 29,
+  "scopes": {
+    "entry": 14,
+    "add": 6,
+    "holding": 18
+  },
+  "entry_flips": 12,
+  "add_flips": 3,
+  "both_flips": 3,
+  "distinct_disagreement_groups": 21,
+  "cmb_review": {
+    "batch_id": "a685fdd928ed4dceb3f237dd438197b7",
+    "security": "SH-600036",
+    "pack_sha256": "dcbdd892acf43f43993e53378147b1275a68cf6e1742037379f0d2166b5f3bc1",
+    "method_file_sha256": "07e06315a9b776676681e9923851c40d89c915e5d7896e0b1d0dc0f882b4d827",
+    "different_scopes": [
+      "entry",
+      "holding"
+    ],
+    "eligibility_flips": [
+      "entry"
+    ],
+    "evidence": [
+      {
+        "generator": "codex",
+        "research_at": "2026-12-11T05:18:01.330026+08:00",
+        "new_in_window": true,
+        "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600036/codex/accepted.json",
+        "report": {
+          "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-codex.md",
+          "sha256": "8aee01e81fc660db88a643fb39d6def7caa2cfb74008d2a43ff2c93e025ea104"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-price-map-codex.json",
+          "sha256": "fdcb829d579079fc6e8254f350ecb20f0e1fb295fcb12e745507453f7f57a4e4"
+        },
+        "baseline": {
+          "report_path": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/framework-snapshot/research-baselines/SH-600036-codex.md",
+          "sha256": "32d8e54fe4bd23b3ca92798e9be6c510bc9d76b685d5896b20ccb8c8ffb39d71"
+        },
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_EVENT_REVIEW"
+            ]
+          }
+        }
+      },
+      {
+        "generator": "dsh",
+        "research_at": "2026-12-11T05:30:12.146140+08:00",
+        "new_in_window": true,
+        "receipt": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/execution/SH-600036/dsh/accepted.json",
+        "report": {
+          "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-research-dsh.md",
+          "sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-11/SH-600036/investment-600036-2026-12-11-price-map-dsh.json",
+          "sha256": "76ab05f5976b607a411d241cc37e96e9e55169cc86919841d6e675bd039ab738"
+        },
+        "baseline": {
+          "report_path": "output/runs/investment/2026-12-11/a685fdd928ed4dceb3f237dd438197b7/framework-snapshot/research-baselines/SH-600036-dsh.md",
+          "sha256": "f95998d00445b4326e01db435b7d13f5c7d167e02d9048ad47905abd34d9ff62"
+        },
+        "controls": {
+          "entry": {
+            "status": "eligible",
+            "refs": []
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": "HK-01810",
+      "event_id": "CN-NBS-20261215",
+      "as_of": "2026-12-13T02:00:00+08:00",
+      "scheduled_at": "2026-12-15T10:00:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 201600.0,
+      "remaining_range_seconds": null,
+      "phase": "outside_window",
+      "exposure": "material",
+      "basis": "手机与汽车销售影响存货回收。固定同一份可用预案，仅比较时点。",
+      "plan": "ready",
+      "restriction": "not_triggered"
+    },
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": "HK-01810",
+      "event_id": "CN-NBS-20261215",
+      "as_of": "2026-12-13T15:47:46.711475+08:00",
+      "scheduled_at": "2026-12-15T10:00:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 151933.288525,
+      "remaining_range_seconds": null,
+      "phase": "in_window",
+      "exposure": "material",
+      "basis": "手机与汽车销售影响存货回收。固定同一份可用预案，仅比较时点。",
+      "plan": "ready",
+      "restriction": "freeze"
+    },
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": "SH-600036",
+      "event_id": "CN-NBS-20261215",
+      "as_of": "2026-12-13T15:47:46.711475+08:00",
+      "scheduled_at": "2026-12-15T10:00:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 151933.288525,
+      "remaining_range_seconds": null,
+      "phase": "in_window",
+      "exposure": "unknown",
+      "basis": "单月社零向招行借款人实际信用损失的传导程度待核",
+      "plan": "unknown",
+      "restriction": "retain_pending_evidence"
+    }
+  ],
+  "calculations": [
+    {
+      "id": "HK-01810-DSH-20261209-reverse",
+      "source": "investment-01810-2026-12-09-research-dsh.md L320–326、1402–1403。2027 税后经营利润与原始 24.96 港元，原文精度为 0.01 倍",
+      "kind": "reverse",
+      "required_profit": 294.57321316686347,
+      "model_basis": "after_tax",
+      "reported_ratio": 1.58,
+      "price_check": 24.96,
+      "model_base_profit": 140.25,
+      "implied_ratio": 2.1003437658956394,
+      "implied_multiple": 31.505156488434594,
+      "price_from_reported_ratio": 19.991796963573655,
+      "status": "mismatch",
+      "gap": 0.5203437658956396,
+      "tolerance": 0.005
+    },
+    {
+      "id": "HK-01810-DSH-20261209-hold",
+      "source": "investment-01810-2026-12-09-research-dsh.md L1426。按正向模型的税后经营口径试算，假定净现金和股本不变。原文利润若指归母，另需投资收益到经营利润的桥接",
+      "kind": "holding",
+      "years": 2,
+      "terminal_price": 26.42035,
+      "required_profit": 316.02437625678584,
+      "reported_profit": 220.0,
+      "price_check": 21.835,
+      "price_from_reported_profit": 16.43240720922733,
+      "status": "mismatch",
+      "gap": 96.02437625678583,
+      "tolerance": 0.5
+    },
+    {
+      "id": "HK-01810-Grok-20261209-cash",
+      "source": "investment-01810-2026-12-09-research-grok.md L68–78。第三季度业绩 p27 注13、p34、42，汇总与明细未对平，财资交叉确数待查",
+      "kind": "assets",
+      "status": "possible_overlap",
+      "shared": [
+        {
+          "component": "treasury",
+          "items": [
+            "cash_resources",
+            "long_fv"
+          ],
+          "amount": null
+        }
+      ],
+      "known_duplicate_amount": null,
+      "duplicate_amount": null
+    }
+  ],
+  "preserved": [
+    {
+      "batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "preceding_v11_prompts_verified": 6
+    },
+    {
+      "batch": "0c6adac3acb946519f9f16d3fe3b3ce3",
+      "preceding_v11_prompts_verified": 2
+    }
+  ]
+}

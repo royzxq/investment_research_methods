@@ -5,6 +5,12 @@
 
 正式研究、必要证据及持续状态保存在本目录；缓存和中间文件保存在被 Git 忽略的 `output/`。公司研究按日期优先组织，打开一天即可查看当天研究的公司；程序使用 `scripts/research_paths.py`。以下路径均相对仓库根，日期采用 Asia/Shanghai，目录按需创建。公司研究目录目前整体被 Git 忽略，只在本地保留，正式交付不等于自动入库。
 
+股票研究入库时逐项选择正式研究结论、维护验收记录及复核所需证据。嵌套 `output/`、批量下载与提取、可重建的诊断明细留本地。共享周更交接应能在干净 checkout 中核验全部关联文件及内容哈希。依赖本地公司档案或冻结批次的交接连同必要凭证在本机保留，后续接续仍按原路径和指纹核验。
+
+2026-11-15 估值回放的报告、计算输入、已核页摘录和结果仍可从 `investment/studies/valuation-revisions/` 查阅。各轮完整下载、提取、机械盘点与回放日志原位留本地，Git 历史中的完整新增归档见 `5b63e1b`。校验历史整包清单需要这些原件。
+
+2026-12-13 周更已共享首版交接。r2、r3 的本地交接与证据及当天维护的本机诊断仍原位保留。共享的适配、验证与维护报告可能引用这些本地文件。已提交过的附件可从 `f180a9e` 查回，完整核验另需本机公司档案与原批次。
+
 ## 阅读入口
 
 - 期货：[周更](futures/weekly/)、轻量刷新（`futures/refresh/`）、[快照](futures/snapshots/)、[维护](futures/maintenance/)、[基线](futures/baselines/)、[旧输出](futures/archive/)
@@ -166,7 +172,7 @@ Codex 运行要求 CLI 支持顶层 `--no-daemon` 和 `exec --approve-for-me`，
 
 ### 两价正式交付（2026-10-18，已本地采纳）
 
-本工作区普通新交付使用`stock-research/v4`：`meta/price_map/research_controls/monitoring`四顶层，price_map仅`mode/reason/v50/p1/t1`；P1显式单价或原报告实际区间，T1仅价格表达式，无P2/T2占位。报告保留全部加仓、逻辑失效、复评/减仓与退出条件，重点monitoring仍1–10项，不截断完整条件；entry/add/holding摘要与audit-v2按稳定ID/scope一致。V50换算、P1原估值式、首笔/预留60/40及已有自动个股研究七天冷却期保留。新批次正式使用本协议，完成验收后更新本端latest并交原定时下游消费；不批量重写旧历史，调度节奏不变。
+本工作区普通新交付使用`stock-research/v4`：`meta/price_map/research_controls/monitoring`四顶层，price_map仅`mode/reason/v50/p1/t1`；P1显式单价或原报告实际区间，T1仅价格表达式，无P2/T2占位。报告保留全部加仓、逻辑失效、复评/减仓与退出条件，当时的 monitoring 为1–10项，当前新交付为0–7项，旧冻结沿原契约，均不截断完整条件；entry/add/holding摘要与audit-v2按稳定ID/scope一致。V50换算、P1原估值式、首笔/预留60/40及已有自动个股研究七天冷却期保留。新批次正式使用本协议，完成验收后更新本端latest并交原定时下游消费；不批量重写旧历史，调度节奏不变。
 
 新批次冻结delivery_contract、prompt_template及`research_validation=stock-research-audit/v2`，继续冻结本端折扣基线。审计保留收入/利润/PE/股本桥、风险唯一归属、参数变化依据和P1算式，升级constraints的scope/action与按scope精确覆盖的release_all_of。only-add阻断不冻结entry；全局freeze/reject/unavailable同时限制entry+add；holding失效/退出阻断新增但不屏蔽卖出。clear必须有解除证据，来源缺席/遗漏/unknown不解除。具体见[输出契约](../.agents/skills/stock-research/references/valuation-and-output.md)与[研究一致性](../.agents/skills/stock-research/references/research-consistency.md)。
 

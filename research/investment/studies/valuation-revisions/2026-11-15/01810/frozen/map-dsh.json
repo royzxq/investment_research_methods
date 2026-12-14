@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "code": "01810.HK",
+    "name": "小米集团-W",
+    "valuation_date": "2026-11-08",
+    "currency": "HKD",
+    "report_path": "research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-dsh.md",
+    "generator": "dsh",
+    "schema_version": "stock-research/v4"
+  },
+  "price_map": {
+    "mode": "tracking",
+    "reason": "研究资格受限：EARNINGS_QUALITY（盈利与现金流门槛未达）阻断entry/add，R14_ADD缺证限制加仓；仅给跟踪与观察价位。现价30.38港元已高于V50上沿27.977，属减仓评估区而非买入区",
+    "v50": {
+      "low": 13.746,
+      "base": 19.414,
+      "high": 27.977
+    },
+    "p1": {
+      "base": 14.455
+    },
+    "t1": {
+      "price_condition": "股价≥27.977港元/股"
+    }
+  },
+  "research_controls": {
+    "entry": {
+      "status": "blocked",
+      "refs": [
+        "EARNINGS_QUALITY"
+      ]
+    },
+    "add": {
+      "status": "blocked",
+      "refs": [
+        "EARNINGS_QUALITY",
+        "R14_ADD"
+      ]
+    },
+    "holding": {
+      "status": "review_required",
+      "refs": [
+        "THESIS_REVIEW_Q3"
+      ]
+    }
+  },
+  "monitoring": [
+    {
+      "id": "EARNINGS_QUALITY",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "经常归母净利率与OCF/归母净利（2026H1）",
+      "current": "经常净利率4.34%；OCF/归母0.145（报表口径）/0.42（剔除金融业务口径）",
+      "as_of": "2026-06-30",
+      "trigger": "2026Q3与2026年报经常净利率均≥5.0%且环比改善、同期同口径OCF/归母≥0.8 → 解除；任一未达则维持entry/add阻断",
+      "action": "维持新增阻断；两期门槛均达并完成分部/现金流复评后解除",
+      "source": "小米集团2026中期报告 印p25–30、p57、p63（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf）",
+      "next_check": "2026-11-24（Q3业绩）",
+      "public_search": "小米集团 2026年第三季度 业绩 11月24日"
+    },
+    {
+      "id": "R14_ADD",
+      "kind": "add_constraint",
+      "state": "unknown",
+      "variable": "油敏采购/能源成本占比与100→130美元情景的利润率—OCF桥",
+      "current": "手机毛利率9.3%（H1；Q2 8.5%、Q1 10.1%）；油敏采购与能源成本占比未披露",
+      "as_of": "2026-06-30",
+      "trigger": "取得可定位的成本占比、传导/套保证据并完成同口径100→130美元桥接 → 转passed/not_applicable；否则维持加仓限制",
+      "action": "维持仅加仓限制、不冻结首笔；取得证据后重跑R14验收",
+      "source": "小米集团2026中期报告 附注6/8（PDF p80，印p19–21）；东方财富2026-08-18业绩报道",
+      "next_check": "2026年报（预计2027-03）",
+      "public_search": "小米集团 2026 中期报告 营业成本 存储 占比"
+    },
+    {
+      "id": "THESIS_REVIEW_Q3",
+      "kind": "thesis_invalidation",
+      "state": "unknown",
+      "variable": "2026Q3分部毛利率、汽车经营亏损与OCF",
+      "current": null,
+      "as_of": null,
+      "trigger": "Q3手机毛利率<8%或汽车及新业务经营亏损>60亿元/季 → 复评V50与持有；确认结构性下移则升级invalidated",
+      "action": "复评持有，不扩大entry/add",
+      "source": "董事会2026-10-23公告（2026-11-24审议Q3业绩） https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301169.pdf",
+      "next_check": "2026-11-24",
+      "public_search": "小米集团 2026年第三季度 业绩 发布时间 11月24日"
+    },
+    {
+      "id": "MON_AUTO",
+      "kind": "general",
+      "state": "watching",
+      "variable": "小米汽车月度交付量",
+      "current": "2026年10月交付超5万辆（8月3万+、9月4万+），为年内新高",
+      "as_of": "2026-11-01",
+      "trigger": "单月交付跌破4万辆或Q4合计低于12万辆 → 重估汽车盈亏与终局份额；持续>5.5万辆/月 → 重估高情景",
+      "action": "重估V50与Terminal份额假设",
+      "source": "小米汽车2026-11-01公布，新京报贝壳财经报道 https://m.bjnews.com.cn/detail/1793500176129814.html",
+      "next_check": "2026-12-01",
+      "public_search": "小米汽车 2026年10月 交付量"
+    },
+    {
+      "id": "MON_MEMORY",
+      "kind": "general",
+      "state": "watching",
+      "variable": "DRAM/NAND合约价环比与手机存储BOM占比",
+      "current": "4Q26常规DRAM合约价环比+10%–15%、NAND+15%–20%；存储占手机BOM 30%–40%",
+      "as_of": "2026-09-30",
+      "trigger": "DRAM合约价环比转跌或手机毛利率连续两季≥11% → 上调2027利润率并重算V50；涨幅再扩大 → 下调",
+      "action": "重算V50利润率假设与r_v5论证",
+      "source": "TrendForce 2026-09-30新闻稿 https://www.trendforce.com/presscenter/news/20260930-13258.html",
+      "next_check": "2027-01（4Q26实际合约价）",
+      "public_search": "DRAM contract price Q4 2026 TrendForce"
+    },
+    {
+      "id": "MON_FLOW",
+      "kind": "general",
+      "state": "watching",
+      "variable": "南向资金净买卖与港股通持股比例",
+      "current": "连续6日净卖出合计75.15亿港元（截至11/6）；港股通持股48.90亿股、占18.95%（181日新低，11/3）",
+      "as_of": "2026-11-06",
+      "trigger": "南向连续5日净买入或持股比例回升至20%以上 → 复评r_chip；股价新高而南向继续净卖出 → 维持/上调筹码风险",
+      "action": "复评r_chip与减仓节奏",
+      "source": "格隆汇/搜狐2026-11-06资金动向 https://www.sohu.com/a/1098149251_313170；证券时报港股通数据页2026-11-03",
+      "next_check": "2026-11-30",
+      "public_search": "南下资金 小米集团 净卖出 2026年11月"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "comparison_byte_identical": true,
+  "tests_passed": 9,
+  "records": [
+    {
+      "program": "review_adjustments.py",
+      "returncode": 0,
+      "stdout": "{\"status\": \"review overlay rebuilt\", \"adopted_prices\": {\"09988\": [null, null], \"01810\": [null, null], \"600988\": [null, null]}}\n",
+      "stderr": ""
+    },
+    {
+      "program": "pytest",
+      "returncode": 0,
+      "stdout": ".........                                                                [100%]\n9 passed in 0.07s\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "R3 overlay and regression tests from a relocated full archive, with no dependency on original absolute paths. Production protection manifests intentionally refer to original workstation for guard checks."
+}

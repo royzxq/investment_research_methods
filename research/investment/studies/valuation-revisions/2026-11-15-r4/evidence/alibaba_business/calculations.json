@@ -1,0 +1,247 @@
+{
+  "unit": "CNY billion",
+  "commerce_anchor": {
+    "adjusted_ebita": 158.996,
+    "allocated_sbc": 7,
+    "allocated_amortization": 2,
+    "economic_ebit_pre_hq": 149.996,
+    "hq_separately_deducted": 3.376,
+    "label": "annualized observed quarter, SBC/amortization allocation remains research assumption; not audited realized EBIT"
+  },
+  "commerce_paths": [
+    {
+      "year": 1,
+      "revenue": 856.38592,
+      "r2_economic_ebit_pre_hq": 154.1494656,
+      "r2_increment_vs_current": 4.153465600000004,
+      "alternative_ebit": {
+        "R10_g0.01": 152.496,
+        "R15_g0.02": 153.746,
+        "R25_g0.03": 156.246
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.17806925176910895,
+        "R15_g0.02": 0.17952887408517879,
+        "R25_g0.03": 0.18244811871731847
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 4.153465600000004
+    },
+    {
+      "year": 2,
+      "revenue": 890.6413568,
+      "r2_economic_ebit_pre_hq": 160.315444224,
+      "r2_increment_vs_current": 10.319444223999994,
+      "alternative_ebit": {
+        "R10_g0.01": 155.996,
+        "R15_g0.02": 158.996,
+        "R25_g0.03": 164.996
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.1751501867827928,
+        "R15_g0.02": 0.17851854597372319,
+        "R25_g0.03": 0.18525526435558398
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 10.319444223999994
+    },
+    {
+      "year": 3,
+      "revenue": 926.2670110720001,
+      "r2_economic_ebit_pre_hq": 166.72806199296,
+      "r2_increment_vs_current": 16.732061992959984,
+      "alternative_ebit": {
+        "R10_g0.01": 159.996,
+        "R15_g0.02": 164.996,
+        "R25_g0.03": 174.996
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.1727320503564423,
+        "R15_g0.02": 0.17813006188036923,
+        "R25_g0.03": 0.18892608492822305
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 16.732061992959984
+    },
+    {
+      "year": 4,
+      "revenue": 963.31769151488,
+      "r2_economic_ebit_pre_hq": 173.3971844726784,
+      "r2_increment_vs_current": 23.40118447267838,
+      "alternative_ebit": {
+        "R10_g0.01": 161.59596000000002,
+        "R15_g0.02": 168.29592000000002,
+        "R25_g0.03": 180.24588000000003
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.16774939505769879,
+        "R15_g0.02": 0.1747044837672852,
+        "R25_g0.03": 0.1871094879577594
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 20.001239679096443
+    },
+    {
+      "year": 5,
+      "revenue": 1001.8503991754753,
+      "r2_economic_ebit_pre_hq": 180.33307185158554,
+      "r2_increment_vs_current": 30.337071851585534,
+      "alternative_ebit": {
+        "R10_g0.01": 163.21191960000002,
+        "R15_g0.02": 171.66183840000002,
+        "R25_g0.03": 185.6532564
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.16291047020026514,
+        "R15_g0.02": 0.17134478215637586,
+        "R25_g0.03": 0.18531035826585782
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 23.33451888849052
+    },
+    {
+      "year": 6,
+      "revenue": 1031.9059111507397,
+      "r2_economic_ebit_pre_hq": 185.74306400713314,
+      "r2_increment_vs_current": 35.74706400713313,
+      "alternative_ebit": {
+        "R10_g0.01": 164.84403879600004,
+        "R15_g0.02": 175.09507516800002,
+        "R25_g0.03": 191.222854092
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.15974716009928913,
+        "R15_g0.02": 0.1696812405820421,
+        "R25_g0.03": 0.1853103582658578
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 25.033837701122792
+    },
+    {
+      "year": 7,
+      "revenue": 1062.8630884852619,
+      "r2_economic_ebit_pre_hq": 191.31535592734713,
+      "r2_increment_vs_current": 41.31935592734712,
+      "alternative_ebit": {
+        "R10_g0.01": 166.49247918396,
+        "R15_g0.02": 178.59697667136,
+        "R25_g0.03": 196.95953971476004
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.1566452734954194,
+        "R15_g0.02": 0.16803384989677955,
+        "R25_g0.03": 0.18531035826585784
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 26.749816502114214
+    },
+    {
+      "year": 8,
+      "revenue": 1094.7489811398198,
+      "r2_economic_ebit_pre_hq": 197.05481660516756,
+      "r2_increment_vs_current": 47.05881660516755,
+      "alternative_ebit": {
+        "R10_g0.01": 168.15740397579964,
+        "R15_g0.02": 182.16891620478722,
+        "R25_g0.03": 202.8683259062028
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.15360361769939188,
+        "R15_g0.02": 0.16640245329583994,
+        "R25_g0.03": 0.18531035826585782
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 28.482618624683965
+    },
+    {
+      "year": 9,
+      "revenue": 1127.5914505740143,
+      "r2_economic_ebit_pre_hq": 202.96646110332256,
+      "r2_increment_vs_current": 52.97046110332255,
+      "alternative_ebit": {
+        "R10_g0.01": 169.83897801555761,
+        "R15_g0.02": 185.81229452888297,
+        "R25_g0.03": 208.95437568338892
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.15062102318095708,
+        "R15_g0.02": 0.16478689549685122,
+        "R25_g0.03": 0.18531035826585784
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 30.232409003357304
+    },
+    {
+      "year": 10,
+      "revenue": 1161.4191940912347,
+      "r2_economic_ebit_pre_hq": 209.05545493642222,
+      "r2_increment_vs_current": 59.05945493642221,
+      "alternative_ebit": {
+        "R10_g0.01": 171.53736779571318,
+        "R15_g0.02": 189.52854041946063,
+        "R25_g0.03": 215.2230069538906
+      },
+      "alternative_pre_hq_margin": {
+        "R10_g0.01": 0.14769634311919091,
+        "R15_g0.02": 0.16318702272503713,
+        "R25_g0.03": 0.18531035826585787
+      },
+      "recovery_needed_for_r2_given_2pct_post_y3": 31.99935418966473
+    }
+  ],
+  "alternative_parameter_status": "Research conditional range R10-25 net annual earnings recovery by year3 and 1-3pct later growth; midpoint R15/g2 not probability claim. R lower floor not observable; stress includes zero/negative recovery. weights0.25/0.6/1 timing assumption only.",
+  "labs": [
+    {
+      "year": 1,
+      "revenue": 16.69,
+      "r2_ebit": -56.944,
+      "implied_cost": 73.634,
+      "cost_cagr_from_anchor": 0.04748492090588363
+    },
+    {
+      "year": 3,
+      "revenue": 26.078125,
+      "r2_ebit": -41.5,
+      "implied_cost": 67.578125,
+      "cost_cagr_from_anchor": -0.013057521848840237
+    },
+    {
+      "year": 5,
+      "revenue": 40.7470703125,
+      "r2_ebit": -21.5,
+      "implied_cost": 62.2470703125,
+      "cost_cagr_from_anchor": -0.024027320661463847
+    },
+    {
+      "year": 8,
+      "revenue": 79.58412170410156,
+      "r2_ebit": 3.5,
+      "implied_cost": 76.08412170410156,
+      "cost_cagr_from_anchor": 0.00993966032110194
+    },
+    {
+      "year": 10,
+      "revenue": 124.35019016265869,
+      "r2_ebit": 13.5,
+      "implied_cost": 110.85019016265869,
+      "cost_cagr_from_anchor": 0.046599644554076614
+    }
+  ],
+  "labs_anchor": {
+    "annualized_revenue": 13.352,
+    "annualized_economic_loss": 56.944,
+    "implied_economic_expense": 70.296
+  },
+  "cmr_contra_revenue_approx": 7.543990000000008,
+  "old_scope_china_ebita_fy26_decline": 85.71400000000001,
+  "march_china_ebita_yoy_decline": 15.731999999999996,
+  "labs_cost_envelope": {
+    "year3_cost_range": [
+      65,
+      75
+    ],
+    "revenue_cagr_range": [
+      0.2,
+      0.25
+    ],
+    "cost_growth_after_year3_range": [
+      0.06,
+      0.08
+    ],
+    "year10_low_ebit": -45.86475544657928,
+    "year10_high_ebit": 26.61422332822025,
+    "example_year10_ebit_rev25_cost67_5_growth7": 15.959940500364624,
+    "example_year10_ebit_rev20_cost67_5_growth7": -25.718184950409295
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "code": "600276.SH",
+    "name": "恒瑞医药-A",
+    "valuation_date": "2026-11-19",
+    "currency": "CNY",
+    "generator": "codex",
+    "report_path": "research/investment/studies/drug-pipeline/2026-11-19/SH-600276/investment-600276-2026-11-19-research-codex.md",
+    "schema_version": "stock-research/v4"
+  },
+  "price_map": {
+    "mode": "frozen",
+    "reason": "D5低位承接仍冻结。青海、湖北执行和江苏网签已进入48小时窗口，北京进入切价窗口且本地厂牌敞口待核。新增与加仓受阻，产品增长及经营现金兑现触发持仓复评。",
+    "v50": {
+      "low": 24.33,
+      "base": 34.37,
+      "high": 50.5
+    },
+    "p1": {
+      "base": 26.67,
+      "low": 18.88,
+      "high": 39.19
+    },
+    "t1": {
+      "price_condition": "接近V50上沿时复核"
+    }
+  },
+  "research_controls": {
+    "entry": {
+      "status": "blocked",
+      "refs": [
+        "D5",
+        "R4",
+        "TEMP",
+        "R19-20260918-PHARMA",
+        "R6-20261120-QH-VBP12",
+        "R6-20261120-JS-VBP12",
+        "R6-20261120-HB-VBP12",
+        "R6-20261121-BJ-VBP12"
+      ]
+    },
+    "add": {
+      "status": "blocked",
+      "refs": [
+        "D5",
+        "R4",
+        "TEMP",
+        "R19-20260918-PHARMA",
+        "ADD_PLAN_CANCELLED",
+        "R13-LONG-DURATION",
+        "R14-COST-BRIDGE",
+        "BD_SETTLEMENT",
+        "R14_STRESS",
+        "R6-20261120-QH-VBP12",
+        "R6-20261120-JS-VBP12",
+        "R6-20261120-HB-VBP12",
+        "R6-20261121-BJ-VBP12"
+      ]
+    },
+    "holding": {
+      "status": "review_required",
+      "refs": [
+        "GROWTH_MISS"
+      ]
+    }
+  },
+  "monitoring": [
+    {
+      "id": "GROWTH_MISS",
+      "kind": "general",
+      "state": "triggered",
+      "variable": "产品销售与创新药收入增速",
+      "current": "2026年前三季产品销售+2.52%，创新药+17.05%；公司提示全年创新增速与年初目标有差距。",
+      "as_of": "2026-09-30",
+      "trigger": "全年实际增速持续低于原目标或产品销售转负。",
+      "action": "重估2027收入并复评持仓；后续正式报表证实增长及现金兑现后复核解除。",
+      "source": "江苏恒瑞医药2026三季报，港交所10月27日披露，印刷第1、4–5、10页 https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700568_c.pdf",
+      "public_search": "恒瑞医药 2026年第三季度报告 43.43 香港中央结算 产品销售 经营现金流",
+      "next_check": "11月26日业绩说明会，随后以年报销售拆分确认。"
+    },
+    {
+      "id": "CASH_QUALITY",
+      "kind": "general",
+      "state": "watching",
+      "variable": "经营现金与许可实收",
+      "current": "前三季OCF 78.44亿元，许可实收43.43亿元；合并OCF/归母1.133，剔款混合口径0.506。",
+      "as_of": "2026-09-30",
+      "trigger": "累计合并比率低于0.8，或多期同口径产品现金持续弱于盈利。",
+      "action": "复核许可成本、税与回款，重做现金压力及持仓评估；正式披露证实利润与现金匹配后解除告警。",
+      "source": "江苏恒瑞医药2026三季报，港交所10月27日披露，印刷第1、4–5、10页 https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700568_c.pdf",
+      "public_search": "恒瑞医药 2026年第三季度报告 43.43 香港中央结算 产品销售 经营现金流",
+      "next_check": "下一正式现金流量表、许可及合同履约附注。"
+    },
+    {
+      "id": "VBP_EXECUTION",
+      "kind": "general",
+      "state": "watching",
+      "variable": "第十二批集采执行与净价",
+      "current": "青海清单含恒瑞托伐普坦等品规，11月20日执行；成交价差及采购量尚待观察。",
+      "as_of": "2026-10-30",
+      "trigger": "公司品规落地后实际净价或销售较基准明显转弱。",
+      "action": "按品种重算量价、毛利及回款并复评；取得执行结果与公司影响证据后审议该窗口解除。",
+      "source": "青海医保局10月30日执行通知第二、三节及供应清单 https://ybj.qinghai.gov.cn/20261030/7f122d06747b46a1beb581f1fa8c7774/c.html",
+      "public_search": "第十二批 国家组织药品集中采购 江苏 山西 青海 2026年11月20日 恒瑞 中选 采购 官方",
+      "next_check": "11月20日青海执行，然后查省级平台及下一份公司说明。"
+    },
+    {
+      "id": "BD_SETTLEMENT",
+      "kind": "add_constraint",
+      "state": "unknown",
+      "variable": "诺和HRS-1596交割与到账",
+      "current": null,
+      "as_of": null,
+      "trigger": "附条件的3亿美元首付款出现交割、收款、延期或终止的正式披露。",
+      "action": "核到账与履约确认后更新许可情景；批准、交割、款项及会计影响证据齐全并复评后解除相应追加限制。",
+      "source": "恒瑞临2026-154第三至五节、诺和9月29日交易条款 https://static.cninfo.com.cn/finalpage/2026-09-29/1225586487.PDF",
+      "public_search": "恒瑞医药 2026年11月 18日 11月 公告 HRS-1596 首付款 已收到 卡瑞利珠 受理",
+      "next_check": "2026Q4交割公告或年报合同附注。"
+    },
+    {
+      "id": "CHIP",
+      "kind": "general",
+      "state": "triggered",
+      "variable": "A股托管持股与公开减持",
+      "current": "6月底5.48%到9月底4.20%，降1.28个百分点，已计入上期筹码风险。",
+      "as_of": "2026-09-30",
+      "trigger": "原单季下降超过1个百分点已发生；下一期再降或国家队正式披露连续减持。",
+      "action": "核同名持有人及分母后复评抛压和容量；后续正式股东表回稳且复核通过再调整。",
+      "source": "恒瑞2026中报第71页及2026三季报第3–4页 https://static.cninfo.com.cn/finalpage/2026-08-20/1225483600.PDF 、https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700568_c.pdf",
+      "public_search": "恒瑞医药 2026年第三季度报告 43.43 香港中央结算 产品销售 经营现金流",
+      "next_check": "下一份定期股东表或正式权益变动公告。"
+    },
+    {
+      "id": "FDA_REVIEW",
+      "kind": "general",
+      "state": "watching",
+      "variable": "卡瑞利珠联合阿帕替尼美国审评",
+      "current": "公司11月4日披露重提交BLA获受理，PDUFA目标日2027-04-09。",
+      "as_of": "2026-11-04",
+      "trigger": "FDA或公司披露批准、补充审评、现场检查结果或CRL。",
+      "action": "按正式结果调整项目时间及高情景权益；监管与生产问题关闭后复核，不提前计入美国销售。",
+      "source": "恒瑞临2026-169，受理、目标审评日期与风险提示 https://static.cninfo.com.cn/finalpage/2026-11-05/1225657217.PDF",
+      "public_search": "恒瑞医药 2026年11月 FDA 卡瑞利珠单抗 2027年4月9日 公司公告",
+      "next_check": "下一份发行人或FDA公告，目标日2027-04-09。"
+    }
+  ]
+}

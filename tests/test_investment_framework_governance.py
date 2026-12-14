@@ -28,6 +28,18 @@ class InvestmentGovernanceTests(unittest.TestCase):
     def test_current_pair_has_complete_structure(self):
         self.assertEqual(check(self.root)["status"], "passed")
 
+    def test_d5_stage_marker_is_part_of_both_editions(self):
+        marker = "<!-- d5-instance-stage: v1 -->"
+        self.replace(FILES[1], marker, marker + "\n" + marker)
+        with self.assertRaisesRegex(ValueError, "D5 stage marker"):
+            check(self.root)
+        self.replace(FILES[1], marker + "\n" + marker, "")
+        with self.assertRaisesRegex(ValueError, "D5 stage marker"):
+            check(self.root)
+        self.replace(FILES[0], marker, "")
+        with self.assertRaisesRegex(ValueError, "D5 stage marker"):
+            check(self.root)
+
     def test_missing_and_duplicate_rule_definition_are_rejected(self):
         self.replace(FILES[1], "- **R21 ", "- **R20 ")
         with self.assertRaisesRegex(ValueError, "definitions"):

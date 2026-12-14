@@ -393,6 +393,24 @@ def publication_seals(path, methods):
     return base_path, private, wrapper, result
 
 
+def load_restored_receipt(run, task_id, methods):
+    """Read the Codex pair and its publication time from the sealed restore."""
+    batch = run.name
+    wrapper = methods / 'output/research_queue/sealed' / f'{batch}-{task_id}-publication-restore.json'
+    if not wrapper.is_file():
+        return None
+    _, _, seal, result = publication_seals(wrapper, methods)
+    restored = load_results(result, run / 'request.json', methods)
+    require((seal['batch_id'], seal['task_id'], seal['request_sha256']) ==
+            (batch, task_id, restored['request_sha256']), 'publication restore identity mismatch')
+    if len(restored['results']) != 1:
+        return None
+    entry = restored['results'][0]
+    if (entry['task_id'], entry['generator'], entry['status']) != (task_id, 'codex', 'completed'):
+        return None
+    return result, entry, _timestamp(restored['created_at'], 'restored research publication')
+
+
 def load_publication_restore(path, methods, exchange):
     """Validate the immutable supplement without rewriting its failed parent."""
     methods = Path(methods).resolve()

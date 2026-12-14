@@ -1,0 +1,484 @@
+{
+  "schema": "xiaomi-capital-evidence-handoff/v1",
+  "research_date": "2026-11-15",
+  "valuation_cutoff": "2026-11-08",
+  "security": "01810.HK",
+  "scope": "incremental capital attribution evidence only; isolated, no quote publication",
+  "output_dir": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital",
+  "baseline": {
+    "capital_cny_1e8": 1966.386968,
+    "v50_hkd": 23.6703,
+    "shares": 25796319757,
+    "hkd_cny": 0.85712
+  },
+  "conclusion": {
+    "supported_finite_neutral_capital_range": false,
+    "capital_range": null,
+    "incremental_capital_adjustment_cny_1e8": null,
+    "null_is_not_zero": true,
+    "no_arbitrary_haircut": true,
+    "statement": "新证据解决母持与科目性质，提供法人分配和已发生资金变动；尚不支持FinanceE、期权当前FV、WHT及储备的整体中性区间"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "2026 小米中报",
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "disclosure_date": "2026-09-23",
+      "disclosure_date_basis": "官方HKEX/SSE公告路径日期；审计报告日期与披露日分开",
+      "local_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/01810/sources/interim-2026.pdf",
+      "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce",
+      "bytes": 839008,
+      "target_pages": [
+        {
+          "printed": "28",
+          "pdf": 30
+        },
+        {
+          "printed": "84",
+          "pdf": 86
+        },
+        {
+          "printed": "86",
+          "pdf": 88
+        },
+        {
+          "printed": "91",
+          "pdf": 93
+        },
+        {
+          "printed": "94–95",
+          "pdf": "96–97"
+        },
+        {
+          "printed": "109",
+          "pdf": 111
+        },
+        {
+          "printed": "112",
+          "pdf": 114
+        },
+        {
+          "printed": "123",
+          "pdf": 125
+        }
+      ],
+      "reading_status": "R2原件只读；全文文本精读指定页；并非全报告逐页审阅",
+      "download_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "cutoff_eligible": true
+    },
+    {
+      "id": "S2",
+      "title": "2025 小米年报",
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf",
+      "disclosure_date": "2026-04-28",
+      "disclosure_date_basis": "官方HKEX/SSE公告路径日期；审计报告日期与披露日分开",
+      "local_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/sources/xiaomi-annual-2025.pdf",
+      "sha256": "b787f0290513e48a95078ed2a68dc1e240da68d204e5dd9aedc59b66a7c75ec2",
+      "bytes": 3556507,
+      "target_pages": [
+        {
+          "printed": "80–81",
+          "pdf": "82–83"
+        },
+        {
+          "printed": "296–297",
+          "pdf": "298–299"
+        },
+        {
+          "printed": "344",
+          "pdf": 346
+        },
+        {
+          "printed": "347",
+          "pdf": 349
+        },
+        {
+          "printed": "369–370",
+          "pdf": "371–372"
+        },
+        {
+          "printed": "380",
+          "pdf": 382
+        },
+        {
+          "printed": "387",
+          "pdf": 389
+        },
+        {
+          "printed": "389",
+          "pdf": 391
+        }
+      ],
+      "reading_status": "原始PDF及文本已读指定页；PDF349、391渲染图目检",
+      "download_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf",
+      "cutoff_eligible": true
+    },
+    {
+      "id": "S3",
+      "title": "2020 小米债券文件附2018审计报表",
+      "public_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1218/2020121800220_c.pdf",
+      "disclosure_date": "2020-12-18",
+      "disclosure_date_basis": "官方HKEX/SSE公告路径日期；审计报告日期与披露日分开",
+      "local_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/sources/xiaomi-bond-20201218.pdf",
+      "sha256": "bdfc73b4099e05a2c63df62556561647ca503451a2416028d0dc16e9864ed148",
+      "bytes": 3710899,
+      "target_pages": [
+        {
+          "printed": "150正文",
+          "pdf": 163
+        },
+        {
+          "printed": "280附2018年报 / F-119",
+          "pdf": 350
+        }
+      ],
+      "reading_status": "原始PDF下载；全文文本精读指定页",
+      "download_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/1218/2020121800220_c.pdf",
+      "cutoff_eligible": true
+    },
+    {
+      "id": "S4",
+      "title": "小米通讯2026募集说明书",
+      "public_url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-13/245028_20260413_ZK01.pdf",
+      "disclosure_date": "2026-04-13",
+      "disclosure_date_basis": "官方HKEX/SSE公告路径日期；审计报告日期与披露日分开",
+      "local_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/sources/sse-bond-http.pdf",
+      "sha256": "11b044b97c0d84460cc6407064ad65131602271794c95b82b90bc42f0d30c04e",
+      "bytes": 6649982,
+      "target_pages": [
+        {
+          "printed": "45",
+          "pdf": 46
+        },
+        {
+          "printed": "116",
+          "pdf": 117
+        },
+        {
+          "printed": "127–128",
+          "pdf": "128–129"
+        }
+      ],
+      "reading_status": "官方HTTPS超时，使用同官方域名路径HTTP下载；全文文本精读指定页",
+      "download_url": "http://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-13/245028_20260413_ZK01.pdf",
+      "cutoff_eligible": true
+    },
+    {
+      "id": "S5",
+      "title": "小米通讯2025审计财报",
+      "public_url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/245028_20260430_9RHD.pdf",
+      "disclosure_date": "2026-04-30",
+      "disclosure_date_basis": "官方HKEX/SSE公告路径日期；审计报告日期与披露日分开",
+      "local_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/sources/sse-audit-http.pdf",
+      "sha256": "69e08aaad5273dffb5a984444aebfdcb4137f00ca10c7c712a77ddd363ce1011",
+      "bytes": 11976764,
+      "target_pages": [
+        {
+          "printed": "47",
+          "pdf": 53
+        },
+        {
+          "printed": "59",
+          "pdf": 65
+        },
+        {
+          "printed": "60",
+          "pdf": 66
+        },
+        {
+          "printed": "67",
+          "pdf": 73
+        }
+      ],
+      "reading_status": "同官方路径HTTP下载；101页扫描件完整Vision OCR；PDF53/65/66/73图像目检关键表格",
+      "download_url": "http://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/245028_20260430_9RHD.pdf",
+      "cutoff_eligible": true
+    },
+    {
+      "id": "S6",
+      "title": "小米通讯2026半年财务报表",
+      "public_url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-08-30/241298_20260830_9GJY.pdf",
+      "disclosure_date": "2026-08-30",
+      "disclosure_date_basis": "官方HKEX/SSE公告路径日期；审计报告日期与披露日分开",
+      "local_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/sources/sse-h1-http.pdf",
+      "sha256": "8bdd477750800344582e8cf728a62beb24d92cc836085d080d65e9c1aeb08539",
+      "bytes": 20276938,
+      "target_pages": [
+        {
+          "printed": "1–8",
+          "pdf": "1–8"
+        },
+        {
+          "printed": "4单体资产负债表",
+          "pdf": 4
+        },
+        {
+          "printed": "8受限资金",
+          "pdf": 8
+        }
+      ],
+      "reading_status": "同官方路径HTTP下载；8页完整Vision OCR；PDF1/2/4/8图像目检；半年财报未经审计",
+      "download_url": "http://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-08-30/241298_20260830_9GJY.pdf",
+      "cutoff_eligible": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2_parent",
+      "status": "verified",
+      "claim": "Finance Inc行权前为小米直接全资子公司",
+      "value": 1.0,
+      "unit": "proportion",
+      "sources": [
+        "S1:printed123/PDF125",
+        "S2:printed344/PDF346"
+      ],
+      "impact": "父公司行权前比例解决；完整摊薄资本结构未解决"
+    },
+    {
+      "id": "F2_grant",
+      "status": "verified_historical",
+      "claim": "Lei 2018-06-17授予42.07m、立即归属、每份3.8325元、20年，2025及2026H1未行权；授予日FV1.02608亿",
+      "share_options": 42070000,
+      "exercise_cny_each": 3.8325,
+      "grant_fv_cny_1e8": 1.02608,
+      "sources": [
+        "S1:printed109/PDF111",
+        "S2:printed387/PDF389",
+        "S3:PDF350"
+      ],
+      "not_current_fair_value": true
+    },
+    {
+      "id": "F2_schemeII",
+      "status": "verified_historical_authorisation_only",
+      "claim": "2018年另批准SchemeII，历史授权上限150m股、有效10年；不是当前授予数",
+      "sources": [
+        "S3:printed150/PDF163"
+      ],
+      "current_grants_or_expiry_bridge": null
+    },
+    {
+      "id": "F2_framework",
+      "status": "verified",
+      "claim": "2023框架续接2020协议；2025金融服务实际43.08亿元、上限88.53亿元，服务/资金交易不是股权出售证明",
+      "sources": [
+        "S2:printed80–81/PDF82–83"
+      ]
+    },
+    {
+      "id": "F2_consumer",
+      "status": "verified_scope_exclusion",
+      "claim": "重庆小米消金为通讯联营；2025通讯账面投资9.150792992亿元，不是Finance Inc合并净资产",
+      "associate_investment_cny_1e8": 9.150792992,
+      "sources": [
+        "S4:printed45/PDF46",
+        "S5:printed47/PDF53"
+      ]
+    },
+    {
+      "id": "F3_path",
+      "status": "verified",
+      "claim": "通讯2025向Xiaomi HK分红80万元；H1单体未分配利润912.6018282943亿元",
+      "dividend_cny": 800000,
+      "retained_earnings_cny_1e8": 912.6018282943,
+      "sources": [
+        "S5:printed67/PDF73",
+        "S6:PDF4"
+      ],
+      "tax_base_equivalence_proven": false
+    },
+    {
+      "id": "F3_geography",
+      "status": "verified_stale_balance",
+      "claim": "2025末境内现金等价物、定存和受限现金1126.61878亿元，披露资金/外汇途径限制",
+      "mainland_bank_assets_cny_1e8": 1126.61878,
+      "balance_date": "2025-12-31",
+      "sources": [
+        "S2:printed347/PDF349"
+      ],
+      "current_region_rollforward": null
+    },
+    {
+      "id": "F4_deposits",
+      "status": "verified_distinct_lines",
+      "claim": "2025集团应付押金91.71591亿元；银行客户存款0（2024为22.22025）；H1应付押金79.13044",
+      "group_deposits_payable_2025_cny_1e8": 91.71591,
+      "group_deposits_from_customers_2025_cny_1e8": 0,
+      "group_deposits_payable_h1_2026_cny_1e8": 79.13044,
+      "sources": [
+        "S1:printed112/PDF114",
+        "S2:printed389/PDF391"
+      ]
+    },
+    {
+      "id": "F4_comms_guarantees",
+      "status": "verified_entity_scope",
+      "claim": "通讯2025合并应付押金保证金85.4746667087亿元；单体70.4640280958；H1保证金存款4.8695809395",
+      "guarantees_payable_2025_cny_1e8": 85.4746667087,
+      "standalone_guarantees_payable_2025_cny_1e8": 70.4640280958,
+      "restricted_guarantee_deposits_h1_cny_1e8": 4.8695809395,
+      "sources": [
+        "S5:printed59–60/PDF65–66",
+        "S6:PDF8"
+      ],
+      "group_ifrs_elimination_reconciliation": null
+    },
+    {
+      "id": "F4_funding",
+      "status": "derived_from_rounded_management_disclosure",
+      "claim": "报告列示金融调整项目对H1经营现金流约−39.498亿元，保理借款融资约+23.955亿元；合计约−15.543亿元",
+      "operating_difference_cny_1e8": -39.498,
+      "financing_difference_cny_1e8": 23.955,
+      "net_difference_cny_1e8": -15.543,
+      "approx_rounding_uncertainty_cny_1e8": 1.0,
+      "is_finance_total_fcf": false,
+      "is_future_scenario_range": false,
+      "sources": [
+        "S1:printed28/PDF30"
+      ],
+      "limitations": "调整后数来自未经审计/审阅管理账，6.0与12.1十亿按一位小数列报；通常四舍五入推算±1亿不是经济区间"
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "finance_E",
+      "value": null,
+      "reason": "缺Finance完整当前权益及内部余额/外部债务抵销；不能拼通讯、消金或贷款本金"
+    },
+    {
+      "id": "option_current_full_fv",
+      "value": null,
+      "reason": "缺E、完整当前奖励资本结构及估值条款/输入；历史FV不可外推"
+    },
+    {
+      "id": "award_payables_overlap",
+      "value": null,
+      "reason": "3.47152亿元未按计划分解；不能证明Lei期权已覆盖或完全不重叠"
+    },
+    {
+      "id": "wht_taxable_base_and_timing",
+      "value": null,
+      "reason": "单体留存不等于应税可分配基础；实际分配比例、税率资格、时点未知"
+    },
+    {
+      "id": "current_geographic_funds",
+      "value": null,
+      "reason": "未取得6/30、11/8集团同口径地域及去向桥"
+    },
+    {
+      "id": "operating_and_financial_reserve",
+      "value": null,
+      "reason": "储备300=220+80未按主体、用途、期限与匹配资产论证；科目纠正不自动释放80"
+    },
+    {
+      "id": "post_h1_cash_rollforward",
+      "value": null,
+      "reason": "截至11/8金融借贷、保证金、内部调拨、分红/税金结算桥缺失"
+    }
+  ],
+  "conditional_sensitivities": [
+    {
+      "id": "option_intrinsic",
+      "status": "conditional_formula_not_valuation_range",
+      "formula": "42.07/142.07*max(E-3.8325,0)",
+      "units": "CNY_1e8",
+      "pre_exercise_equity_E": null,
+      "lei_post_exercise_fraction": 0.29612163018230453,
+      "parent_post_exercise_fraction": 0.7038783698176956,
+      "exercise_cash_inflow_cny_1e8": 1.61233275,
+      "conditions": [
+        "100m existing ordinary shares",
+        "only Lei 42.07m options exercised",
+        "no other relevant preferential/awarded rights"
+      ],
+      "full_option_time_value_included": false
+    },
+    {
+      "id": "single_entity_WHT",
+      "status": "conditional_sensitivity_not_expected_tax_or_group_range",
+      "identified_standalone_retained_earnings_cny_1e8": 912.6018282943,
+      "assumed_tax_rates": [
+        0.05,
+        0.1
+      ],
+      "conditional_tax_cny_1e8": [
+        45.630091414715,
+        91.26018282943
+      ],
+      "conditional_hkd_share_decrease": [
+        0.20637256318997,
+        0.41274512637994
+      ],
+      "conditions_not_proven": [
+        "whole retained earnings equal taxable basis",
+        "all distributed offshore immediately",
+        "5% or10% applicable without credits"
+      ],
+      "cannot_use_as_lower_or_upper_bound": true
+    },
+    {
+      "id": "generic_capital",
+      "capital_deduction_cny_1e8": 1,
+      "hkd_share_decrease": 0.004522729558315536
+    }
+  ],
+  "dedup_rules": [
+    "Do not apply both a pre-option ownership haircut and the same Lei option deduction",
+    "Do not conflate Xiaomi Consumer Finance associate investment with Finance Inc equity",
+    "Historical option grant expense is not a current liability settlement",
+    "Do not add all loan receivables as equity or subtract intragroup service funding twice",
+    "WHT only on actual contemplated taxable distribution path; bank cash is not tax base",
+    "Do not deduct communications restricted deposits again where group restricted cash already excluded",
+    "Deposits payable, operating NWC and300 reserve require matched-item reconciliation; neither automatic release80 nor automatic add79.13",
+    "H1 observed financing cash flow is in6/30 balances; never deduct it again as a future rollforward"
+  ],
+  "counterevidence": [
+    "Parent100% contradicts an existing57.93% ownership assumption",
+    "2020 SchemeII historical authority prevents assuming the Lei option formula exhausts all potential dilution",
+    "2023/2020 services framework is not an equity transfer record",
+    "Separate2025 deposits-from-customers zero contradicts treating79.13 as bank client deposits",
+    "Tiny2025 upstream dividend proves a path but not a wholesale payout plan",
+    "Domestic1126.62 bank balance does not measure taxable undistributed earnings",
+    "Past−15.543 net finance adjustment contradicts automatic zero future funding, without supporting annualisation"
+  ],
+  "jev": {
+    "mode": "auto",
+    "route_requests": 4,
+    "candidate_count": 23,
+    "backend_inference_submissions": 0,
+    "status": "skipped",
+    "reason": "declared_precise_location",
+    "candidates_dropped": 0,
+    "executions": [
+      "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/output/source_route",
+      "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/output/source_ocr_route",
+      "/Users/xinquanzhou/Workspace/ai_investment/outputs/valuation_evidence_20261115_r4/evidence/xiaomi_capital/output/source_cashflow_route"
+    ],
+    "facts_verified_by": "current agent against original targeted pages; no Jev valuation judgment"
+  },
+  "fetch_limitations": [
+    "SSE HTTPS timed out, same official public PDF downloaded through HTTP; exact SHA saved",
+    "Scanned SSE financial tables required offline Vision OCR plus visual verification",
+    "Search for standalone Finance/factoring/ABS did not locate a complete current consolidated Finance Inc equity bridge; absence of hit not proof of nonexistence",
+    "NFRA page access not relied upon; secondary consumer-finance news not used as verified financial input"
+  ],
+  "recommended_root_checks": [
+    "Read S3 PDF350 for grantFV and PDF163 for SchemeII authority",
+    "Read S1 PDF125 and S2 PDF346 for direct100% ownership",
+    "Read S5 PDF73 for800,000yuan distribution, S6 PDF4 for retained balance, before adopting any tax sensitivity",
+    "Read S2 PDF391 and S5 PDF65/66 for deposits distinction",
+    "Read S6 PDF8 alongside group restricted cash reconciliation",
+    "Read S1 PDF30 for rounded funding adjustment and no-double-count interpretation"
+  ],
+  "validation": {
+    "source_sha256_verified": 6,
+    "source_disclosure_cutoff_checked": true,
+    "json_parsed": true,
+    "formula_arithmetic_checked": true,
+    "jev_routes_checked": 4,
+    "candidate_hashes_checked": 23,
+    "current_option_E_and_WHT_base_remain_null": true
+  }
+}

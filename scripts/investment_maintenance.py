@@ -240,6 +240,20 @@ def _method_pair(root, methods):
     return tuple(result)
 
 
+def _review_triggers(record, review):
+    company = review["company"]
+    scopes = {company, "all", company.split("-")[0], "A" if company.startswith(("SH-", "SZ-", "BJ-")) else "HK"}
+    matches = [item for item in record.get("rule_evaluations", [])
+               if item["rule_id"] == review["trigger_id"] and item["rule_status"] == "adopted"
+               and any(scope in scopes for scope in item["affected_objects"])]
+    day = review.get("trigger_date")
+    if day is not None:
+        # A legacy undated trigger cannot override an explicit invalidation.
+        exact = [item for item in matches if item.get("trigger_date") == day]
+        matches = exact or [item for item in matches if item.get("trigger_date") is None]
+    return [item for item in matches if item["result"] == "triggered"]
+
+
 def validate_handoff(record, root):
     """Validate provenance/shape, not investment semantics or permission to trade."""
     if record.get("schema") != SCHEMA:
@@ -309,14 +323,9 @@ def validate_handoff(record, root):
                 _check_dated_ref(root, review[field], as_of, "reviews." + field)
         if review.get("status") not in {"pending", "completed", "cancelled"} or not review.get("company") or not review.get("trigger_id"):
             raise ValueError("Company review needs scope, trigger and research status")
-        applicable = [item for item in record.get("rule_evaluations", [])
-                      if item["rule_id"] == review["trigger_id"] and item["rule_status"] == "adopted"
-                      and item["result"] == "triggered" and any(scope in {
-                          review["company"], "all", review["company"].split("-")[0],
-                          "A" if review["company"].startswith(("SH-", "SZ-", "BJ-")) else "HK"}
-                          for scope in item["affected_objects"])]
+        applicable = _review_triggers(record, review)
         if review["status"] in {"pending", "completed"} and not applicable:
-            raise ValueError("Company review must link to an adopted triggered rule with matching scope")
+            raise ValueError("Company review must link to an adopted triggered rule with matching scope and trigger date")
         completion = review.get("completion")
         if review["status"] == "completed":
             if not completion or not {"report", "price_map"}.issubset(completion):
@@ -333,11 +342,11 @@ def validate_handoff(record, root):
             try:
                 from .research_exchange import _report_sections, _validate_pair
                 from .stock_price_map import SUPPORTED_SCHEMAS, validate_price_references
-                from .research_consistency import CAPITAL_SCHEMAS, extract_audit, validate_report
+                from .research_consistency import CAPITAL_SCHEMAS, d5_instances_enabled, extract_audit, validate_report
             except ImportError:
                 from research_exchange import _report_sections, _validate_pair
                 from stock_price_map import SUPPORTED_SCHEMAS, validate_price_references
-                from research_consistency import CAPITAL_SCHEMAS, extract_audit, validate_report
+                from research_consistency import CAPITAL_SCHEMAS, d5_instances_enabled, extract_audit, validate_report
             if meta.get("schema_version") not in SUPPORTED_SCHEMAS:
                 raise ValueError("Company completion requires a stock-research/v4, v3 or v2 pair")
             market, code = review["company"].split("-")
@@ -353,7 +362,9 @@ def validate_handoff(record, root):
                 # delivery contracts require both gates. audit-v2 spans older
                 # frozen contracts, so do not infer new requirements by date.
                 strict = extract_audit(text)["schema_version"] in CAPITAL_SCHEMAS
+                canonical = _check_ref(root, review.get("methods", {}).get("canonical"))
                 validate_report(text, document, root=Path(root),
+                                d5_instances=d5_instances_enabled(canonical),
                                 require_lifecycle=strict, require_acceptance=strict)
             report_input = _report_sections(report_raw)[0]
             if any(ref["sha256"] not in report_input for ref in review.get("methods", {}).values()):
@@ -380,28 +391,34 @@ def validate_handoff(record, root):
 
 
 def write_handoff(root, record):
-    validate_handoff(record, root)
     path = weekly_path(root, record["as_of"], "handoff", record.get("revision"))
-    path.parent.mkdir(parents=True, exist_ok=True)
+    exists = path.exists()
+    if not exists and record.get("status") == "adopted":
+        check_continuity(root, record)
+    else:
+        validate_handoff(record, root)
     raw = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
-    if path.exists():
+    if exists:
         if path.read_text() != raw:
             raise ValueError("Immutable handoff already exists; allocate a new revision")
         return path
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
         stream.write(raw)
     return path
 
 
-def select_adopted(root, as_of, methods):
-    """Choose explicit compatible adoption; withdrawal applies across method versions."""
-    _date(as_of)
-    expected_methods = _method_pair(root, methods)
+def _adoption_history(root, as_of, *, before_revision=None):
+    """Validate the entire dated history before looking for a method match."""
     records = []
-    seen, inactive, withdrawn_sources = set(), set(), set()
+    seen, inactive, withdrawn_sources = set(), set(), {}
     for path in discover_reports(root, "handoff"):
         if path.parent.name > as_of:
             continue
+        if before_revision is not None and path.parent.name == as_of:
+            # Omit the candidate itself and later revisions even during a replay.
+            if int(path.stem.partition("-handoff-r")[2] or 1) >= before_revision:
+                continue
         record = validate_handoff(_load_json(path.read_text()), root)
         if path != weekly_path(root, record["as_of"], "handoff", record.get("revision")):
             raise ValueError("Handoff filename differs from identity")
@@ -410,19 +427,148 @@ def select_adopted(root, as_of, methods):
         seen.add(record["id"])
         if record["status"] in {"adopted", "withdrawn"}:
             inactive.update(record.get("supersedes", []))
-            withdrawn_sources.update(ref["sha256"] for ref in record.get("withdrawn_sources", []))
+            for ref in record.get("withdrawn_sources", []):
+                withdrawn_sources[ref["sha256"]] = ref
         records.append((path, record))
-    for path, record in reversed(records):
-        if record["status"] != "adopted" or record["id"] in inactive:
-            continue
-        sources = _used_sources(record)
-        if any(ref["sha256"] in withdrawn_sources for ref in sources):
-            continue
+    candidates = [(path, record) for path, record in reversed(records)
+                  if record["status"] == "adopted" and record["id"] not in inactive
+                  and not _uses_withdrawn(record, withdrawn_sources)]
+    return records, candidates, withdrawn_sources
+
+
+def _select_compatible(root, expected_methods, candidates):
+    for path, record in candidates:
         compatible = [_method_pair(root, item["methods"]) for item in record.get("compatibility", [])]
         if expected_methods != _method_pair(root, record["methods"]) and expected_methods not in compatible:
             continue
         return {"path": path.relative_to(Path(root)).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "record": record}
     return None
+
+
+def select_adopted(root, as_of, methods):
+    """Choose explicit compatible adoption; withdrawal applies across method versions."""
+    _date(as_of)
+    expected_methods = _method_pair(root, methods)
+    _, candidates, _ = _adoption_history(root, as_of)
+    return _select_compatible(root, expected_methods, candidates)
+
+
+def diagnose_adoption(root, as_of, methods):
+    """Inventory review obligations only. Never return a consumable handoff."""
+    _date(as_of)
+    expected = _method_pair(root, methods)
+    records, candidates, withdrawn = _adoption_history(root, as_of)
+    selected = _select_compatible(root, expected, candidates)
+    comparison = None
+    roles = ("canonical", "compact")
+    if candidates:
+        path, latest = candidates[0]
+        comparison = {**file_ref(root, path.resolve(), as_of=latest["as_of"]), "id": latest["id"],
+                      "fingerprints": dict(zip(roles, _method_pair(root, latest["methods"])))}
+        reason = "compatible" if selected else "method_mismatch"
+    elif any(record["status"] == "adopted" for _, record in records):
+        reason = "no_active_adoption"
+    else:
+        reason = "no_adoption" if records else "no_history"
+
+    pending, revoked = _open_items(records, withdrawn)
+    return {"diagnostic_only": True, "as_of": as_of, "reason": reason,
+            "selected_id": selected["record"]["id"] if selected else None,
+            "requested_fingerprints": dict(zip(roles, expected)), "latest_comparison": comparison,
+            "pending_reviews": list(pending.values()), "withdrawn_handoffs": sorted(revoked),
+            "withdrawn_sources": list(withdrawn.values())}
+
+
+def _review_key(row):
+    return row["company"], row["trigger_id"], row.get("trigger_date")
+
+
+def _uses_withdrawn(value, withdrawn):
+    return any(ref["sha256"] in withdrawn for ref in _used_sources(value))
+
+
+def _open_items(records, withdrawn):
+    """Supersession is not completion. Audit omissions without reviving withdrawn evidence."""
+    revoked = {target for _, record in records if record["status"] == "withdrawn"
+               for target in record.get("supersedes", [])}
+    pending = {}
+    for path, record in records:
+        if record["status"] != "adopted" or record["id"] in revoked:
+            continue
+        if withdrawn and hashlib.sha256(path.read_bytes()).hexdigest() in withdrawn:
+            continue
+        affected = _uses_withdrawn(record, withdrawn)
+        for row in record.get("reviews", []):
+            if affected:
+                # A partially withdrawn package cannot establish closure. Keep
+                # only outstanding tasks supported by an independent trigger.
+                if (row["status"] != "pending" or _uses_withdrawn(row, withdrawn)
+                        or _uses_withdrawn(record["methods"], withdrawn)
+                        or not any(not _uses_withdrawn(item, withdrawn) for item in _review_triggers(record, row))):
+                    continue
+            key = _review_key(row)
+            previous_cutoff = pending.get(key, {}).get("evidence_cutoff")
+            # A repeated trigger with a shorter review window cannot silently
+            # replace or close an outstanding obligation.
+            if previous_cutoff and row["status"] != "cancelled" and (
+                    not row.get("evidence_cutoff") or _date(row["evidence_cutoff"]) < _date(previous_cutoff)):
+                continue
+            if row["status"] == "pending":
+                summary = {k: row.get(k) for k in ("company", "trigger_id", "trigger_date",
+                                                    "identified_at", "evidence_cutoff")}
+                pending[key] = {**summary, "last_pending_id": record["id"], "needs_recheck": affected}
+            elif row["status"] == "completed" or (
+                    row["status"] == "cancelled" and isinstance(row.get("reason"), str) and row["reason"].strip()):
+                pending.pop(key, None)
+    return pending, revoked
+
+
+def check_continuity(root, record):
+    """Preflight one adoption against strictly earlier history. Never adopt or write."""
+    validate_handoff(record, root)
+    if record["status"] != "adopted":
+        raise ValueError("Continuity check requires an adopted candidate")
+    as_of = record["as_of"]
+    records, _, withdrawn = _adoption_history(root, as_of, before_revision=record.get("revision") or 1)
+    if set(record.get("supersedes", [])) - {prior["id"] for _, prior in records}:
+        raise ValueError("Supersession target is missing or not earlier")
+    pending, revoked = _open_items(records, withdrawn)
+    carried = {ref["sha256"] for ref in record.get("withdrawn_sources", [])}
+    missing = withdrawn.keys() - carried
+    if missing:
+        raise ValueError(f"Missing withdrawn sources: {sorted(missing)}")
+    # Explicitly withdrawn handoffs stay revoked by ID. They need not be
+    # superseded again, but their contents cannot be reused as evidence.
+    blocked = carried | {hashlib.sha256(path.read_bytes()).hexdigest() for path, prior in records
+                         if prior["id"] in revoked}
+    for ref in _used_sources(record):
+        if ref["sha256"] in blocked:
+            raise ValueError(f"Reused withdrawn source: {ref['path']}")
+
+    seen = set()
+    for row in record.get("reviews", []):
+        key = _review_key(row)
+        if key in seen:
+            raise ValueError(f"Duplicate review: {key}")
+        seen.add(key)
+        old = pending.get(key, {})
+        for field in ("trigger_date", "identified_at", "evidence_cutoff"):
+            if row.get(field) is not None and _date(row[field]) > as_of:
+                raise ValueError(f"Future review {field}: {key}")
+        if row["status"] == "cancelled":
+            if not isinstance(row.get("reason"), str) or not row["reason"].strip():
+                raise ValueError(f"Cancelled review requires a reason: {key}")
+        if row["status"] == "pending" and old.get("identified_at") and row.get("identified_at") != old["identified_at"]:
+            raise ValueError(f"Pending review must retain identified_at: {key}")
+        cutoff = row.get("evidence_cutoff")
+        if (old.get("evidence_cutoff") and not cutoff and row["status"] != "cancelled") or (
+                cutoff and cutoff < max(old.get("evidence_cutoff") or "", row.get("trigger_date") or "")):
+            raise ValueError(f"Missing or regressed review evidence_cutoff: {key}")
+    omitted = [key for key in pending if key not in seen]
+    if omitted:
+        raise ValueError(f"Missing pending reviews: {omitted}")
+    return {"id": record["id"], "checked_pending": len(pending),
+            "checked_withdrawn_sources": len(withdrawn), "checked_withdrawn_handoffs": len(revoked)}
 
 
 def _used_sources(record):
@@ -510,10 +656,14 @@ def main():
     path_parser.add_argument("--next", action="store_true")
     validate_parser = sub.add_parser("validate")
     validate_parser.add_argument("file", type=Path)
-    select_parser = sub.add_parser("select")
-    select_parser.add_argument("--date", required=True)
-    select_parser.add_argument("--canonical", default="framework/investment_framework.md")
-    select_parser.add_argument("--compact", default="framework/investment_framework_compact.md")
+    continuity = sub.add_parser("check-continuity", help="Check a proposed adoption file without writing it")
+    continuity.add_argument("file", type=Path)
+    for command, help_text in (("select", "Select a compatible adopted handoff"),
+                               ("diagnose", "Read-only method comparison, pending reviews and withdrawals")):
+        method_parser = sub.add_parser(command, help=help_text)
+        method_parser.add_argument("--date", required=True)
+        method_parser.add_argument("--canonical", default="framework/investment_framework.md")
+        method_parser.add_argument("--compact", default="framework/investment_framework_compact.md")
     args = parser.parse_args()
     if args.command == "path":
         revision = next_revision(args.root, args.date) if args.next else args.revision
@@ -521,9 +671,16 @@ def main():
     elif args.command == "validate":
         validate_handoff(_load_json(args.file.read_text()), args.root)
         print("valid: provenance and structure checked; semantics require review")
+    elif args.command == "check-continuity":
+        try:
+            result = check_continuity(args.root, _load_json(args.file.read_text()))
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({"read_only": True, "passed": True, **result}, ensure_ascii=False, indent=2))
     else:
         methods = {role: file_ref(args.root, getattr(args, role)) for role in ("canonical", "compact")}
-        print(json.dumps(select_adopted(args.root, args.date, methods), ensure_ascii=False, indent=2))
+        lookup = select_adopted if args.command == "select" else diagnose_adoption
+        print(json.dumps(lookup(args.root, args.date, methods), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

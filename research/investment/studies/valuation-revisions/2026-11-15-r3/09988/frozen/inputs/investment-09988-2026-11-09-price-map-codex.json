@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "code": "09988.HK",
+    "name": "阿里巴巴-W",
+    "valuation_date": "2026-11-09",
+    "currency": "HKD",
+    "report_path": "research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-codex.md",
+    "generator": "codex",
+    "schema_version": "stock-research/v4"
+  },
+  "price_map": {
+    "mode": "frozen",
+    "reason": "拥挤与兑现弱、R13及实质暴露R6限制仍有效；价值可条件估计，entry/add阻断，holding须独立复评。",
+    "v50": {
+      "low": 25.852,
+      "base": 50.562,
+      "high": 85.735
+    },
+    "p1": {
+      "base": 37.921
+    },
+    "t1": {
+      "price_condition": "接近V50上沿时复核"
+    }
+  },
+  "research_controls": {
+    "entry": {
+      "status": "blocked",
+      "refs": [
+        "PRECHECK_CROWD_VERIFY",
+        "R13",
+        "R1",
+        "R8",
+        "R6_COMPANY",
+        "R3",
+        "R6_CN_PRICE_20261109",
+        "R6_US_CPI_20261110",
+        "R6_APPLE_CN_20261104"
+      ]
+    },
+    "add": {
+      "status": "blocked",
+      "refs": [
+        "PRECHECK_CROWD_VERIFY",
+        "R13",
+        "R1",
+        "R8",
+        "R6_COMPANY",
+        "R3",
+        "R14_COST_BRIDGE",
+        "R6_CN_PRICE_20261109",
+        "R6_US_CPI_20261110",
+        "R6_APPLE_CN_20261104"
+      ]
+    },
+    "holding": {
+      "status": "review_required",
+      "refs": [
+        "ALERT_FCF_202609",
+        "ALERT_GOV_202610"
+      ]
+    }
+  },
+  "monitoring": [
+    {
+      "id": "ALERT_FCF_202609",
+      "kind": "thesis_invalidation",
+      "state": "unknown",
+      "variable": "九月季度集团自由现金流与资本回收",
+      "current": null,
+      "as_of": null,
+      "trigger": "11月19日正式披露后，按可比口径检验是否较六月FCF−44,670百万元进一步流出且缺资本回收支持；未披露不算恶化。",
+      "action": "取得新季财报并核OCF、PPE及回收后复评持仓；只有闭合实际影响才关闭告警，核心现金流证伪转退出研究。",
+      "source": "阿里巴巴2026-11-06 September Quarter Results预告及2026-08-20六月季公告PDF p15/p26；https://www.alibabagroup.com/en-US/document-2054756418245885952",
+      "public_search": "site.alibabagroup.com \"2026\" \"September Quarter\" results",
+      "next_check": "2026-11-19正式业绩公告及电话会"
+    },
+    {
+      "id": "MON_AI_SEGMENTS",
+      "kind": "general",
+      "state": "watching",
+      "variable": "AI云利润与AI实验室亏损",
+      "current": "2026六月季云收入48,437、调整EBITA5,628；AI Labs调整EBITA−13,861，均人民币百万元",
+      "as_of": "2026-06-30",
+      "trigger": "九月季同口径AI Labs亏损较−13,861百万元进一步扩大，或云增长不能转化集团利润及回款时复评。",
+      "action": "按分部抵销与集团现金桥重估经常利润率；利润/回款及回收改善才支持撤销相应弱化判断，不以产品发布替代。",
+      "source": "阿里巴巴2026-08-20 June Quarter 2026 Results，HKEX PDF p7–9分部表及注释；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "public_search": "site.alibabagroup.com \"2026\" \"June Quarter\" results",
+      "next_check": "2026-11-19九月季度分部披露"
+    },
+    {
+      "id": "ALERT_GOV_202610",
+      "kind": "thesis_invalidation",
+      "state": "unknown",
+      "variable": "AliExpress整改与NPA履行",
+      "current": "EC 7/20罚款及10/20方案期限已核；11/6监管目录未提供本案履约闭环",
+      "as_of": "2026-11-06",
+      "trigger": "监管正式确认新违规、整改未履行或NPA重大违约则升级治理复评；缺提交/支付证明本身不等于违约。",
+      "action": "补具体告警原文及提交、支付、整改接受证据后才关闭本项；若确认红线或核心逻辑失效，进入否决及持仓退出研究。",
+      "source": "欧盟委员会2026-07-20 AliExpress DSA处罚公告Next steps及11/6监管目录；DOJ 2026-07-01 NPA；https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en",
+      "public_search": "site.ec.europa.eu \"AliExpress\" \"2026\" \"November\"",
+      "next_check": "下一次EC/DOJ正式披露及2026-11-19公司业绩"
+    },
+    {
+      "id": "R13",
+      "kind": "entry_constraint",
+      "state": "unknown",
+      "variable": "美国长端利率与公司久期暴露",
+      "current": "2026-11-06十年CMT4.86%、三十年5.26%；最新五日十年并非全部>5%",
+      "as_of": "2026-11-06",
+      "trigger": "30年CMT突破旧5.60%高锚或十年连续5交易日严格>5%再次复评；既有低敏感性核验仍未完成。",
+      "action": "按30年连续趋势及公司久期适用性复评R13是否仍命中；完成合法解除路径只关闭R13，D1/R18政策条件与其它Gate独立保留，单周末值不自动恢复资格。",
+      "source": "美国财政部Daily Treasury Par Yield Curve Rates，2026-11-02至06，10年及30年列；https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+      "public_search": "site.home.treasury.gov November 6 2026 4.86 5.26",
+      "next_check": "2026-11-10美国CPI后及其后完整五交易日"
+    },
+    {
+      "id": "R6_CN_PRICE_20261109",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "中国十月价格数据发布事件",
+      "current": null,
+      "as_of": null,
+      "trigger": "11月9日09:30计划披露前48小时已触发，物流/云成本和国内消费存在实质暴露；截点尚无本次结果。",
+      "action": "取得CPI/PPI及购进出厂原文，桥接公司影响后事后复评；支持解除本事件也须其它entry/add条件全部解除。",
+      "source": "国家统计局2026主要统计信息发布日程表，11月CPI/PPI栏；https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+      "public_search": "site.stats.gov.cn 2026年 11月 9日 发布日程",
+      "next_check": "2026-11-09 09:30正式数据发布后"
+    },
+    {
+      "id": "R6_US_CPI_20261110",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "美国十月CPI发布事件",
+      "current": null,
+      "as_of": null,
+      "trigger": "11月10日08:30EST即北京21:30计划披露，11月8日21:30已进入48小时，资本久期及估值有实质暴露。",
+      "action": "读BLS实际数据并按R2/R3合取与盈利对冲复评；事后影响闭合且其它独立约束全部解除才恢复对应资格，不以日期过去自动解除。",
+      "source": "美国BLS November 2026 Release Schedule，November 10 CPI 08:30及后续正式CPI稿；https://www.bls.gov/schedule/2026/11_sched.htm",
+      "public_search": "site.bls.gov schedule 2026 November CPI November 10 2026",
+      "next_check": "2026-11-10 21:30北京时间及发布后"
+    },
+    {
+      "id": "MON_D8_RETAIL",
+      "kind": "general",
+      "state": "watching",
+      "variable": "中国社会消费品零售总额同比",
+      "current": "2026年9月同比+1.1%",
+      "as_of": "2026-09-30",
+      "trigger": "最新公布月份社零同比严格>2%时启动与同月贷款的联合复核；当前1.1%尚未达线。",
+      "action": "按新社零刷新收入假设；R20解除仍须取得同月贷款同比不少增原文，单项改善或月份错配不解除其它控制。",
+      "source": "国家统计局2026-10-19九月社会消费品零售总额正文单月段及发布日历；https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965614.html",
+      "public_search": "site.stats.gov.cn 2026 1—9月份 全国网上零售额",
+      "next_check": "2026-11-16十月社零及央行同月贷款均披露后"
+    }
+  ]
+}

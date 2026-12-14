@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "09988-gemini-20261001.md",
+      "sha256": "cada0952b7f0a46c67c5397dff4c5e83069ff0a8f862e8c4cadabf629547b146",
+      "source_path": "/Users/xinquanzhou/.claude/projects/-Users-xinquanzhou-Workspace-ai-investment/45de0659-ea24-4e6d-8e96-72730293731e.jsonl",
+      "source_sha256": "996556fe7cbe81df999b032741c3e1b4840d7c67221289b539f6d8c7a7213764",
+      "source_line": 8,
+      "date": "2026-10-01",
+      "type": "user-supplied report excerpt; not independently restated economic facts"
+    },
+    {
+      "path": "09988-claude-20261001.md",
+      "sha256": "2ad13595aa6505aad7aa25707b0b0e1dbc8bc7c0b359c21172474fb38e14d209",
+      "source_path": "/Users/xinquanzhou/.claude/projects/-Users-xinquanzhou-Workspace-ai-investment/45de0659-ea24-4e6d-8e96-72730293731e.jsonl",
+      "source_sha256": "996556fe7cbe81df999b032741c3e1b4840d7c67221289b539f6d8c7a7213764",
+      "source_line": 89,
+      "date": "2026-10-01",
+      "type": "user-supplied report excerpt; not independently restated economic facts"
+    },
+    {
+      "path": "01810-both-20260923.md",
+      "sha256": "2343236b1cd731429a23b3166bc375bd5cea939e397c0765c9ba4aff1f11ac68",
+      "source_path": "/Users/xinquanzhou/Workspace/ai_investment/outputs/price_map_cause_audit_20261114/old_2026-09-23_62c37119_11.txt",
+      "source_sha256": "2343236b1cd731429a23b3166bc375bd5cea939e397c0765c9ba4aff1f11ac68",
+      "date": "2026-09-23",
+      "type": "user-supplied report excerpts; not independently restated economic facts"
+    },
+    {
+      "path": "latest_pre_switch_quotes.json",
+      "sha256": "62b019c84940818c46321da48598320e5abe5932afaec57ddde7d083922c9f0b",
+      "source_path": "/Users/xinquanzhou/Workspace/ai_investment/data/model_quotes/snapshots/71bda01d10269a785034efbfa6d6d90251beec9ff964e8ba2ec4f8d21fb8544b.json",
+      "source_sha256": "71bda01d10269a785034efbfa6d6d90251beec9ff964e8ba2ec4f8d21fb8544b",
+      "type": "filtered local model quote store snapshot"
+    }
+  ],
+  "missing": [
+    "600988 original pre-switch full reports not recovered; only recorded quotes available",
+    "09988 Claude SOTP component earnings/multiples absent from recovered excerpt; cannot claim identical-pack replay of that full model"
+  ]
+}

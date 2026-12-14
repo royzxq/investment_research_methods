@@ -35,6 +35,14 @@ SCOPED_SCHEMAS = {SCOPED_SCHEMA, CAPITAL_SCHEMA, *VALUATION_SCHEMAS}
 CAPITAL_SCHEMAS = {CAPITAL_SCHEMA, *VALUATION_SCHEMAS}
 SUPPORTED_SCHEMAS = {LEGACY_SCHEMA, *SCOPED_SCHEMAS}
 PUBLICATION_PRICE_ID = 'PUBLICATION_PRICE_UNAVAILABLE'
+D5_INSTANCE_MARKER = b'<!-- d5-instance-stage: v1 -->'
+# Existing rebuilding plans retain their exact identities. Other D5_* names
+# include applicability checks, so a shared prefix alone is not a restriction.
+D5_REBUILD_IDS = {
+    'D5_ADD_SUSPENSION', 'D5_DEEPENING', 'D5_DEEPENING_ADD_PAUSE',
+    'D5_MARKET_STATE', 'D5_REPAIR', 'D5_REPAIR_20261011', 'D5_REPAIR_20261013',
+    'D5_ROTATION_FREEZE',
+}
 DISCOUNTS = ('d_base', 'r_chip', 'r_v5', 'r_gov', 'r_terminal')
 SCENARIOS = ('low', 'base', 'high')
 START, END = '<!-- research-audit:start -->', '<!-- research-audit:end -->'
@@ -267,7 +275,7 @@ def validate_valuation_review(audit, document):
             raise ValueError('reverse no_solution claim has a solution')
 
 
-def validate_audit(audit, document, *, root=None):
+def validate_audit(audit, document, *, root=None, d5_instances=False):
     validate_document(document)
     require(document['meta'].get('generator') in REPORT_GENERATORS, 'research audit requires declared generator')
     fields(audit, {'schema_version', 'identity', 'valuation', 'discounts', 'risks',
@@ -435,7 +443,7 @@ def validate_audit(audit, document, *, root=None):
                 'research audit P1 formula disagrees with explicit report quote: ' + quote)
 
     if audit['schema_version'] in SCOPED_SCHEMAS:
-        unresolved = validate_scoped_controls(audit, document, root=root)
+        unresolved = validate_scoped_controls(audit, document, root=root, d5_instances=d5_instances)
         return {'schema_version': audit['schema_version'], 'status': 'passed', 'discount_factor': float(factor) if factor is not None else None,
                 'unresolved_constraints': unresolved,
                 'scope': 'declared calculations, typed controls and state consistency; not economic truth or execution'}
@@ -518,7 +526,24 @@ def preserves_active_action(previous, current):
     return True
 
 
-def validate_scoped_controls(audit, document, *, root=None):
+def d5_instances_enabled(canonical):
+    """Use the report's verified method bytes, independent of the live method."""
+    return D5_INSTANCE_MARKER in canonical.splitlines()
+
+
+def _requires_d5_stage(ident, d5_instances):
+    if not d5_instances:
+        return ident == 'D5'
+    # Whitespace cannot bypass the stage check. Keep the full original ID in
+    # the scope, evidence and baseline lookups below.
+    ident = ident.strip()
+    if ident.startswith('D5:'):
+        string(ident[3:], 'D5 instance')
+        return True
+    return ident == 'D5' or ident in D5_REBUILD_IDS
+
+
+def validate_scoped_controls(audit, document, *, root=None, d5_instances=False):
     """Audit is authoritative; lightweight controls are a checked projection."""
     scopes = {'entry', 'add', 'holding'}
     actions = {'freeze', 'eligibility', 'reject', 'unavailable', 'review_holding', 'invalidated', 'exit_required'}
@@ -554,7 +579,7 @@ def validate_scoped_controls(audit, document, *, root=None):
             if 'covers' in clearance:
                 coverage = text_list(clearance['covers'], 'clearance.covers', empty=True)
                 require(all(re.fullmatch(r'[0-9a-f]{64}', item) for item in coverage), 'invalid clearance claim coverage')
-        if ident == 'D5' and status != 'not_applicable':
+        if _requires_d5_stage(ident, d5_instances) and status != 'not_applicable':
             fields(clearance, {'stage', 'evidence'}, 'D5.clearance', optional={'covers'})
             require(clearance['stage'] in {'deepening', 'unknown', 'waiting_review', 'rebuild_pending_company_review', 'rebuild_review_complete'}, 'invalid D5 stage')
             if status == 'clear':
@@ -593,7 +618,7 @@ def validate_scoped_controls(audit, document, *, root=None):
                     if 'lifecycle' in old or 'covers' in clearance:
                         require(constraint_claim_sha256(old) in clearance.get('covers', []),
                                 'baseline release coverage misses unresolved claim: ' + ident)
-                    if ident == 'D5':
+                    if _requires_d5_stage(ident, d5_instances):
                         require(clearance.get('stage') == 'rebuild_review_complete',
                                 'D5 baseline release requires completed rebuilding and company review')
     pm = document['price_map']
@@ -764,14 +789,14 @@ def _validate_delivery_control_ownership(audit, document):
 
 
 def validate_report(report, document, *, root=None, expected_baseline=None, require_lifecycle=False,
-                    require_acceptance=False, expected_schema=None, new_delivery=False):
+                    require_acceptance=False, expected_schema=None, new_delivery=False, d5_instances=False):
     audit = extract_audit(report)
     require(isinstance(audit, dict), 'research audit must be an object')
     if new_delivery and document.get('meta', {}).get('schema_version') == 'stock-research/v4':
         _validate_delivery_control_ownership(audit, document)
     if expected_schema is not None:
         require(audit.get('schema_version') == expected_schema, 'frozen audit contract mismatch')
-    result = validate_audit(audit, document, root=root)
+    result = validate_audit(audit, document, root=root, d5_instances=d5_instances)
     if require_lifecycle:
         require(audit['schema_version'] in SCOPED_SCHEMAS, 'new controls semantics require scoped audit')
         for rule in audit['constraints']:
@@ -826,13 +851,13 @@ def isolate_report(report, document, *, root=None):
     return report
 
 
-def render_report_block(audit, document, *, root=None):
-    validate_audit(audit, document, root=root)
+def render_report_block(audit, document, *, root=None, d5_instances=False):
+    validate_audit(audit, document, root=root, d5_instances=d5_instances)
     encoded = json.dumps(audit, ensure_ascii=False, indent=2, allow_nan=False, default=json_number)
     # The visible table must bind to the exact serialized inputs, including any
     # Decimal-to-JSON precision loss, rather than a higher-precision transient object.
     serialized = json.loads(encoded, parse_float=Decimal) if audit['schema_version'] in VALUATION_SCHEMAS else audit
-    validate_audit(serialized, document, root=root)
+    validate_audit(serialized, document, root=root, d5_instances=d5_instances)
     return (render_checks(serialized, document) + '\n\n<details><summary>计算、风险归属与解除条件审计输入</summary>\n\n'
             + START + '\n```json\n' + encoded
             + '\n```\n' + END + '\n\n</details>\n')
@@ -848,6 +873,7 @@ def main(argv=None):
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--require-lifecycle', action='store_true', help='new controls semantics; legacy check remains readable')
     parser.add_argument('--require-acceptance', action='store_true', help='new evidence/all-of gate; preserve legacy checks')
+    parser.add_argument('--d5-instances', action='store_true', help='apply D5 stages to named plans for d5-instance-stage v1')
     parser.add_argument('--expected-schema', choices=sorted(SUPPORTED_SCHEMAS), help='enforce frozen audit version')
     args = parser.parse_args(argv)
     try:
@@ -861,12 +887,13 @@ def main(argv=None):
         if args.command == 'check':
             require(args.report is not None, 'check requires --report')
             print(json.dumps(validate_report(args.report.read_text(), document, root=args.root,
+                                            d5_instances=args.d5_instances,
                                             require_lifecycle=args.require_lifecycle,
                                             require_acceptance=args.require_acceptance, expected_schema=args.expected_schema), ensure_ascii=False))
         else:
             require(args.audit is not None, 'render requires --audit')
             audit = load_json(args.audit)
-            rendered = render_report_block(audit, document, root=args.root)
+            rendered = render_report_block(audit, document, root=args.root, d5_instances=args.d5_instances)
             if args.acceptance is not None:
                 try:
                     from . import research_acceptance

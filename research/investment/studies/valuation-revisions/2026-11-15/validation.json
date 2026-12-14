@@ -1,0 +1,57 @@
+{
+  "status": "passed_for_isolated_arithmetic_and_source_preservation",
+  "valuation_assumptions_validated_as_fair_value": false,
+  "execution_date": "2026-11-15",
+  "interpreter": "/Users/xinquanzhou/Workspace/ai_investment/myenv/bin/python",
+  "offline_runs_from_unrelated_cwd": [
+    {
+      "script": "screen.py",
+      "exit_code": 0
+    },
+    {
+      "script": "09988/replay.py",
+      "exit_code": 0
+    },
+    {
+      "script": "01810/replay.py",
+      "exit_code": 0
+    },
+    {
+      "script": "600988/replay.py",
+      "exit_code": 0
+    },
+    {
+      "script": "build_comparison.py",
+      "exit_code": 0
+    }
+  ],
+  "replayed_artifacts_byte_stable": {
+    "screening.json": "493a730a7bc918b663eedfdae4e8ee030bb41a82e5bff773a86eda6104002c02",
+    "screening.md": "a0f027079db7dbcf7bdcf7ad57dfe852f0ffafdcb1b297255eeedd24175f551e",
+    "screening_sources.json": "fd783f2b93f096972d713088816c960382d52a506b1f885833a5357558010814",
+    "09988/results.json": "ad09549ba802bbe7ae3aee1145797cf7f71d9842964183805e7bf1642670419b",
+    "01810/results.json": "649bd2beffa3b68d07787314de4d1ee32fce6f6258f16ba67944c7b85bb930fa",
+    "600988/results.json": "a3ec754b6513f3126a5e53d26f8266ca767f76fbc8c9eae9c13d322e95ee6aef",
+    "600988/conditional_capital_table.csv": "40805db7e1d901d0748738d72a4ce94484ed638cc4600d0103a8da32f64f28e0",
+    "comparison.json": "2ba76073eb22fe6429ffa12d40387d9cd78082729ab9c94a5ea1f8f32d17f7e3",
+    "comparison.md": "5af17aa7bc151e2b0e49534ec99bf065ccc002444886180f45df57fe3f255dfa"
+  },
+  "target_frozen_and_original_files_verified": 60,
+  "baseline_reports_validated_under_original_contract": 118,
+  "supplemental_isolated_report_validated": 1,
+  "latest_source_report_and_map_hashes_verified": 236,
+  "protected_original_files_unchanged": 5734,
+  "changed_protected_files": [],
+  "numeric_checks": [
+    "six original five-discount waterfalls reconcile",
+    "Xiaomi cash and terminal corrections sequentially reconcile with interactions",
+    "Chifeng shared-capital scenarios monotone and cross-model attribution reconciles"
+  ],
+  "independent_source_review": [
+    "Alibaba original June PDF8,15,18,24-26",
+    "Xiaomi interim PDF27,51,83,112 and original DSH terminal reason",
+    "Chifeng completion PDF2-3, proceeds-use PDF4, interim PDF142"
+  ],
+  "production_action": "none: no quote publication, no source report replacement, no gate reset, no latest/framework change",
+  "remaining_limit": "No unique new fair value selected; conditional scenarios do not resolve unknown capital ownership, reinvestment or independent risk calibration."
+}

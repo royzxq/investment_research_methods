@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-06-23T15:35:00+08:00",
+  "target_year": 2031,
+  "units": "CNY 100 million unless explicitly marked; vectors are cautious, central, constructive",
+  "shares": 921143176, "cny_per_hkd": 0.86953, "cny_per_usd": 6.8171,
+  "opening_net_cash": 45.72053, "summit_shares": 32057147, "summit_usd_share_reference": 14.28,
+  "summit_quote_date": "2026-06-22", "cash_yield_net_of_financing_assumed": 0,
+  "summit_realizable_fraction": [0.70,0.85,1.0],
+  "opening_deferred_revenue": 6.59583, "reserved_fulfilment_cost_fraction": [0.50,0.35,0.20],
+  "domestic_start_proxy_2025": 26.5,
+  "products": {
+    "依沃西两项国内已批": {"patients_10000":[4,6.7,9.1],"net_cny_10000":[3.44,4.968,6.756]},
+    "卡度尼利三项国内已批": {"patients_10000":[3.1,5.2,7.4],"net_cny_10000":[2.808,4.32,6.12]},
+    "派安普利": {"patients_10000":[1.7,2.8,4],"net_cny_10000":[0.56763,0.901,1.29744]},
+    "已批银屑病两药": {"patients_10000":[1.5,3,5],"net_cny_10000":[1,1.2,1.35]},
+    "伊努西": {"patients_10000":[1.5,4,8],"net_cny_10000":[0.3,0.4,0.5]}
+  },
+  "volume_price_distance_from_central": 0.5,
+  "growth_progress_2026_to_2031": [0.24,0.44,0.62,0.77,0.90,1],
+  "gross_margin_2031": [0.77,0.785,0.80], "selling_cost_2031": [0.32,0.30,0.29],
+  "admin_cost_2031": [0.075,0.068,0.065], "group_rd_2031": [15.5,16.8,20.5],
+  "gross_margin_2026": 0.78, "selling_cost_2026": 0.43, "admin_cost_2026": 0.092, "group_rd_2026": 16.3,
+  "tax_rate": 0.15, "net_reinvestment_2026": 5.2, "net_reinvestment_share_2031": [0.035,0.035,0.04],
+  "penpulimab_minority_share": 0.5, "penpulimab_after_tax_margin": 0.12,
+  "post_2031_growth_to_2035": [0.02,0.05,0.07], "annual_decline_from_2039": [0.25,0.20,0.15],
+  "discount_rate": [0.11,0.10,0.09], "jumpcan_net_cash_once": [0.55,0.65,0.72],
+  "supply_service_incremental_annual_cash": [0,0.45,0.90], "service_end_year": 2035,
+  "supply_cash_scope": "After-tax net new cash from orders outside year-end 2025 contract liabilities; excludes historical prepayments and sales royalties.",
+  "research_projects": [
+    {"name":"依沃西中国鳞癌联合净扩容","launch":2027,"erosion_from":2039,"mature_cash_if_success":[1.6,4.86,9.92],"realization":[0.55,0.75,0.85]},
+    {"name":"依沃西中国胆道及其他晚期新增人群","launch":2029,"erosion_from":2039,"mature_cash_if_success":[0.6,2.1,4.5],"realization":[0.20,0.40,0.55]},
+    {"name":"卡度尼利中国肝癌辅助","launch":2029,"erosion_from":2037,"mature_cash_if_success":[0.77,1.8,3.57],"realization":[0.20,0.35,0.50]},
+    {"name":"曼多奇中国特应性皮炎","launch":2027,"mature_cash_if_success":[0.3,0.9,1.84],"realization":[0.60,0.75,0.90]},
+    {"name":"古莫奇中国强直性脊柱炎","launch":2027,"mature_cash_if_success":[0.2,0.75,1.8],"realization":[0.60,0.75,0.90]},
+    {"name":"莱法利等中国后期项目额外净贡献","launch":2030,"mature_cash_if_success":[0.25,1.2,3.0],"realization":[0.15,0.30,0.45]},
+    {"name":"卡度尼利海外胃癌","launch":2031,"mature_cash_if_success":[0.29,1.0,2.14],"realization":[0.15,0.30,0.45]},
+    {"name":"AK139中国自免新增人群","launch":2033,"mature_cash_if_success":[1,3,6],"realization":[0.08,0.15,0.25]},
+    {"name":"两项ADC仅计新增药物收入","launch":2033,"mature_cash_if_success":[2,5,10],"realization":[0.04,0.10,0.18]}
+  ],
+  "project_ramp": [0.12,0.30,0.55,0.77,1], "full_project_life": 10, "project_tail":[0.75,0.50,0.30,0.15],
+  "royalty": {
+    "post_tki_peak_usd_bn":0.392,"frontline_peak_usd_bn":2.5,"non_lung_peak_usd_bn":[0.3,0.8,1.5],
+    "non_lung_probability":[0.10,0.25,0.40],"non_lung_first_sale":2033,
+    "rate":[0.10,0.12,0.14],"incremental_fulfilment_rate":0.05,
+    "ramp":[0.10,0.25,0.45,0.65,0.85,1],"last_full_year":2039,"tail":[0.60,0.35,0.15],
+    "joint_lung_paths":[
+      {"name":"两条均无销售","post_tki":null,"frontline":null,"weight":[0.55,0.35,0.15]},
+      {"name":"仅后线","post_tki":2027,"frontline":null,"weight":[0.15,0.20,0.20]},
+      {"name":"仅一线延期","post_tki":null,"frontline":2032,"weight":[0.10,0.10,0.05]},
+      {"name":"仅一线按期","post_tki":null,"frontline":2029,"weight":[0.03,0.05,0.10]},
+      {"name":"后线加延期一线","post_tki":2027,"frontline":2032,"weight":[0.12,0.15,0.15]},
+      {"name":"两项按期","post_tki":2027,"frontline":2029,"weight":[0.05,0.15,0.35]}
+    ],
+    "first_launch_milestone_usd_bn":[0,0.10,0.25],
+    "sales_milestone_usd_bn":[0,0.10,0.30], "illustrative_sales_trigger_usd_bn":1
+  }
+}

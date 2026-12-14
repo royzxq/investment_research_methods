@@ -1,0 +1,23 @@
+{
+  "read_on": "2026-11-15",
+  "valuation_cutoff": "2026-11-09",
+  "searches": 0,
+  "new_market_quotes": 0,
+  "attempts": [
+    {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "status": "read_official_original",
+      "same_historical_release": true
+    },
+    {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501539.pdf",
+      "status": "tool_internal_error",
+      "fallback": "byte-verified original batch PDF p1-2 directly read"
+    },
+    {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "status": "tool_internal_error",
+      "fallback": "byte-verified original batch PDF p1-2 directly read"
+    }
+  ]
+}

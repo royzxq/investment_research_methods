@@ -1,0 +1,484 @@
+{
+  "kind": "conditional_cohort_reconciliation_not_valuation",
+  "currency": "CNY",
+  "unit": "billion",
+  "cash_capex_assumed_equal_to_placed_in_service_cost": true,
+  "convention": "end-year commissioning; zero salvage; no disposals except fully depreciated retirement; excludes all opening assets",
+  "source_schedule": "R2 base only, retained unchanged for diagnosis",
+  "capex": [
+    220,
+    210,
+    200,
+    195,
+    190,
+    185,
+    185,
+    185,
+    185,
+    185
+  ],
+  "cases": [
+    {
+      "equipment_weight": 0.6,
+      "equipment_life": 5,
+      "long_asset_life": 20,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 30.799999999999997,
+          "new_cohort_net_ppe": 399.2
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 60.199999999999996,
+          "new_cohort_net_ppe": 539.0
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 88.19999999999999,
+          "new_cohort_net_ppe": 645.8
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 115.49999999999999,
+          "new_cohort_net_ppe": 720.3
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 142.1,
+          "new_cohort_net_ppe": 763.2
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 141.6,
+          "new_cohort_net_ppe": 806.6
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 142.3,
+          "new_cohort_net_ppe": 849.3
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 144.20000000000002,
+          "new_cohort_net_ppe": 890.1
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 146.70000000000002,
+          "new_cohort_net_ppe": 928.4000000000001
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.65,
+      "equipment_life": 5,
+      "long_asset_life": 20,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 32.45,
+          "new_cohort_net_ppe": 397.55
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 63.425000000000004,
+          "new_cohort_net_ppe": 534.125
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 92.92500000000001,
+          "new_cohort_net_ppe": 636.2
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 121.68750000000001,
+          "new_cohort_net_ppe": 704.5125
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 149.7125,
+          "new_cohort_net_ppe": 739.8
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 148.4,
+          "new_cohort_net_ppe": 776.4
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 148.3875,
+          "new_cohort_net_ppe": 813.0125
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 149.67499999999998,
+          "new_cohort_net_ppe": 848.3375
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 151.61249999999998,
+          "new_cohort_net_ppe": 881.7249999999999
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.7,
+      "equipment_life": 5,
+      "long_asset_life": 20,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 34.099999999999994,
+          "new_cohort_net_ppe": 395.9
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 66.64999999999999,
+          "new_cohort_net_ppe": 529.25
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 97.64999999999999,
+          "new_cohort_net_ppe": 626.6
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 127.87499999999999,
+          "new_cohort_net_ppe": 688.725
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 157.325,
+          "new_cohort_net_ppe": 716.4
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 155.2,
+          "new_cohort_net_ppe": 746.2
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 154.475,
+          "new_cohort_net_ppe": 776.7249999999999
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 155.14999999999998,
+          "new_cohort_net_ppe": 806.575
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 156.52499999999998,
+          "new_cohort_net_ppe": 835.05
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.8,
+      "equipment_life": 5,
+      "long_asset_life": 20,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 37.400000000000006,
+          "new_cohort_net_ppe": 392.6
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 73.10000000000001,
+          "new_cohort_net_ppe": 519.5
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 107.10000000000001,
+          "new_cohort_net_ppe": 607.4
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 140.25,
+          "new_cohort_net_ppe": 657.15
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 172.55,
+          "new_cohort_net_ppe": 669.6
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 168.8,
+          "new_cohort_net_ppe": 685.8
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 166.64999999999998,
+          "new_cohort_net_ppe": 704.15
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 166.10000000000002,
+          "new_cohort_net_ppe": 723.05
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 166.35000000000002,
+          "new_cohort_net_ppe": 741.6999999999999
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.7,
+      "equipment_life": 4,
+      "long_asset_life": 20,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 41.8,
+          "new_cohort_net_ppe": 388.2
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 81.69999999999999,
+          "new_cohort_net_ppe": 506.5
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 119.69999999999999,
+          "new_cohort_net_ppe": 581.8
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 156.75,
+          "new_cohort_net_ppe": 615.05
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 154.35,
+          "new_cohort_net_ppe": 645.7
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 152.75,
+          "new_cohort_net_ppe": 677.95
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 152.9,
+          "new_cohort_net_ppe": 710.0500000000001
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 153.925,
+          "new_cohort_net_ppe": 741.1250000000001
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 155.82500000000002,
+          "new_cohort_net_ppe": 770.3000000000001
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.8,
+      "equipment_life": 3,
+      "long_asset_life": 20,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 60.86666666666667,
+          "new_cohort_net_ppe": 369.1333333333333
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 118.96666666666667,
+          "new_cohort_net_ppe": 450.1666666666667
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 174.3,
+          "new_cohort_net_ppe": 470.8666666666667
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 169.58333333333334,
+          "new_cohort_net_ppe": 491.2833333333333
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 166.15,
+          "new_cohort_net_ppe": 510.1333333333333
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 164.0,
+          "new_cohort_net_ppe": 531.1333333333333
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 163.18333333333334,
+          "new_cohort_net_ppe": 552.9499999999999
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 163.70000000000002,
+          "new_cohort_net_ppe": 574.25
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 165.55,
+          "new_cohort_net_ppe": 593.7
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.7,
+      "equipment_life": 5,
+      "long_asset_life": 10,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 37.4,
+          "new_cohort_net_ppe": 392.6
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 73.1,
+          "new_cohort_net_ppe": 519.5
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 107.1,
+          "new_cohort_net_ppe": 607.4
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 140.25,
+          "new_cohort_net_ppe": 657.15
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 172.55,
+          "new_cohort_net_ppe": 669.6
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 173.2,
+          "new_cohort_net_ppe": 681.4000000000001
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 175.25,
+          "new_cohort_net_ppe": 691.1500000000001
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 178.7,
+          "new_cohort_net_ppe": 697.45
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 182.85,
+          "new_cohort_net_ppe": 699.6
+        }
+      ]
+    },
+    {
+      "equipment_weight": 0.7,
+      "equipment_life": 5,
+      "long_asset_life": 50,
+      "rows": [
+        {
+          "year": 1,
+          "new_cohort_depreciation": 0,
+          "new_cohort_net_ppe": 220.0
+        },
+        {
+          "year": 2,
+          "new_cohort_depreciation": 32.12,
+          "new_cohort_net_ppe": 397.88
+        },
+        {
+          "year": 3,
+          "new_cohort_depreciation": 62.78,
+          "new_cohort_net_ppe": 535.1
+        },
+        {
+          "year": 4,
+          "new_cohort_depreciation": 91.97999999999999,
+          "new_cohort_net_ppe": 638.12
+        },
+        {
+          "year": 5,
+          "new_cohort_depreciation": 120.44999999999999,
+          "new_cohort_net_ppe": 707.67
+        },
+        {
+          "year": 6,
+          "new_cohort_depreciation": 148.19,
+          "new_cohort_net_ppe": 744.48
+        },
+        {
+          "year": 7,
+          "new_cohort_depreciation": 144.39999999999998,
+          "new_cohort_net_ppe": 785.08
+        },
+        {
+          "year": 8,
+          "new_cohort_depreciation": 142.01,
+          "new_cohort_net_ppe": 828.07
+        },
+        {
+          "year": 9,
+          "new_cohort_depreciation": 141.01999999999998,
+          "new_cohort_net_ppe": 872.0500000000001
+        },
+        {
+          "year": 10,
+          "new_cohort_depreciation": 140.73,
+          "new_cohort_net_ppe": 916.3200000000002
+        }
+      ]
+    }
+  ],
+  "derived_facts": {
+    "ttm_group_capex": 155.065,
+    "gross_equipment_share": 0.5507448295588229,
+    "ex_cip_equipment_share": 0.6318324357939584,
+    "gross_net_increase_equipment_share": 0.8010063189755985
+  }
+}

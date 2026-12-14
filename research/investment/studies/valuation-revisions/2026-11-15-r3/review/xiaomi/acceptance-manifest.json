@@ -1,0 +1,11 @@
+{
+  "status": "accepted_with_unresolved_conditions_preserved",
+  "reviewed_sha256": {
+    "review_adjustments.py": "463bef5d3181e1c8167f8d4b4ba9b3bbd8965c42f1af695edd4fc1e7ef14db18",
+    "test_review_adjustments.py": "e0622c1b7dd322cc815dbde3cd85b2032a1bdbe5a6ea468e20d552f5deba60bb",
+    "report.md": "d89f1e6bacfb1334af12326d3a57963e46cd4e51eb3519a053be01b3459992ed",
+    "comparison.json": "a6aaef7a375cf594c2c907bd21ce90b43a99cbb2613024ef9714133e73e6d2e0",
+    "validation.json": "9b167b10db2028f2e6efb33aef3569913c713734f0456ebd6209b8f3c1163092"
+  },
+  "shared_files_modified": false
+}

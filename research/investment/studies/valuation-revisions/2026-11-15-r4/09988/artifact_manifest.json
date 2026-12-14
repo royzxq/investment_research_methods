@@ -1,0 +1,45 @@
+{
+  "schema": "isolated-research-artifact-hashes/v1",
+  "files": [
+    {
+      "path": "inputs.json",
+      "bytes": 50559,
+      "sha256": "82d3114de5d1e3f9be4c987f9412e6c378e2d33973d56e25cede902089b81451"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 9204,
+      "sha256": "5ddc3b087152ea449ff06918381b215377fd29a912b4c7588fa2f7b00023fd2c"
+    },
+    {
+      "path": "results.json",
+      "bytes": 38360,
+      "sha256": "398bdd3e24c2a8503ec1ded6957bddbbe4cde2f960e6550e4dce671334aae137"
+    },
+    {
+      "path": "evidence.md",
+      "bytes": 23947,
+      "sha256": "c588fa172f693965cda3384f642dea7176c6141e890a14d5e9d3b44c5af47a64"
+    },
+    {
+      "path": "build_inputs.py",
+      "bytes": 7956,
+      "sha256": "f4619a6c600dd2f7145cb0c434d4c7a2c0805d274322ac32652321552716032e"
+    },
+    {
+      "path": "engine/research_valuation.py",
+      "bytes": 12883,
+      "sha256": "5eb95e82401dc2235a0d6c3ed63e9720806991a6246b4171f637a78b77cb1ffd"
+    },
+    {
+      "path": "engine/stock_price_map.py",
+      "bytes": 27085,
+      "sha256": "7b8d2d934bb295a9fd0531ba42a6f41cd7434696a769676539fd2243bc0c6c1e"
+    },
+    {
+      "path": "sources/manifest.json",
+      "bytes": 13678,
+      "sha256": "3a9bed268734b601134031272fbeef004dce20261119ed73919b751a35fbac0a"
+    }
+  ]
+}

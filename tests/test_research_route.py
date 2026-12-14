@@ -110,6 +110,42 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(self.classify(4.01, threshold_pp=3)['strategy'], 'non_dividend')
         self.assertEqual(self.classify(0)['strategy'], 'non_dividend')
 
+    def test_a_same_day_yield_conflict_stays_pending(self):
+        for window, exact in [(3.99, 4.01), (4.01, 3.99), (4, 4.00000000001), (0, 4), (5, 6)]:
+            with self.subTest(window=window, exact=exact), tempfile.TemporaryDirectory() as cache:
+                def call(endpoint, params):
+                    if endpoint == 'daily_basic':
+                        value = window if 'start_date' in params else exact
+                        return [dict(ts_code='600001.SH', trade_date='20261113', dv_ttm=value)]
+                    return [{'trade_date': '20261113', 'yield': 2}]
+
+                route = dd.classify('600001.SH', '20261116', cache, call)
+                self.assertEqual(route['status'], 'pending')
+                for field in ('strategy', 'trailing_yield', 'spread_pp'):
+                    self.assertIsNone(route[field])
+                self.assertEqual(route['government_10y']['value'], 2)
+                self.assertIn('conflicting dv_ttm', route['gaps'][0])
+                self.assertNotEqual(route['sources']['quote_search']['rows_sha256'],
+                                    route['sources']['daily_basic']['rows_sha256'])
+                with self.assertRaisesRegex(ValueError, 'pending research_route'):
+                    dd.validate_route(route, '600001.SH', '2026-11-16')
+
+    def test_a_recheck_compares_only_same_security_day_and_numeric_yield(self):
+        def call(endpoint, params):
+            if endpoint == 'chinabond_10y':
+                return [{'trade_date': '20261113', 'yield': 2}]
+            if 'start_date' in params:
+                return [dict(ts_code='600001.SH', trade_date='20261112', dv_ttm=5),
+                        dict(ts_code='600002.SH', trade_date='20261113', dv_ttm=6),
+                        dict(ts_code='600001.SH', trade_date='20261113', dv_ttm='4.000')]
+            return [dict(ts_code='600001.SH', trade_date='20261113', dv_ttm=4)]
+
+        with tempfile.TemporaryDirectory() as cache:
+            route = dd.classify('600001.SH', '20261116', cache, call)
+        self.assertEqual((route['status'], route['strategy'], route['spread_pp']),
+                         ('classified', 'non_dividend', 2))
+        self.assertEqual(route['gaps'], [])
+
     def test_missing_is_pending_and_hk_not_substituted(self):
         for value in (None, float('nan'), True, -1):
             self.assertEqual(self.classify(value)['status'], 'pending')

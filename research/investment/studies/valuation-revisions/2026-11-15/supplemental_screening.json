@@ -1,0 +1,409 @@
+{
+  "code": "000333",
+  "name": "美的集团",
+  "valuation_date": "2026-11-07",
+  "scope": "Supplemental isolated, not promoted or published; retained alongside selected production baseline, not a third model vote",
+  "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-research-codex-r2.md",
+  "price_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-price-map-codex-r2.json",
+  "source_hashes": {
+    "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-research-codex-r2.md": "d3a9d4a59a152695ff288384bc61fea80a0b065bbfc7868dda83dc0a2025b9b9",
+    "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-price-map-codex-r2.json": "0533799f69c17ebd3644bc2ad6f4da2998df26840aa3c6245b9e9702a544d28b"
+  },
+  "audit": {
+    "schema_version": "stock-research-audit/v2",
+    "identity": {
+      "code": "000333.SZ",
+      "generator": "codex",
+      "valuation_date": "2026-11-07",
+      "currency": "CNY"
+    },
+    "valuation": {
+      "kind": "profit_pe",
+      "currency": "CNY",
+      "amount_unit": "100_million",
+      "shares": 7630564517,
+      "fx_to_quote": 1,
+      "horizon": "2027年度",
+      "profit_basis": "预测经常归母利润；不等同于2026已核正常化利润，后者净额调节桥尚缺。预测率含股份支付经济成本，不加回金融收益。",
+      "scenarios": {
+        "low": {
+          "revenue": 4500,
+          "net_margin": 0.075,
+          "adjustments": [],
+          "profit": 337.5,
+          "pe": 11,
+          "equity_value": 3712.5
+        },
+        "base": {
+          "revenue": 4800,
+          "net_margin": 0.085,
+          "adjustments": [],
+          "profit": 408.0,
+          "pe": 13,
+          "equity_value": 5304.0
+        },
+        "high": {
+          "revenue": 5200,
+          "net_margin": 0.095,
+          "adjustments": [],
+          "profit": 494.0,
+          "pe": 15,
+          "equity_value": 7410.0
+        }
+      }
+    },
+    "baseline": {
+      "report_path": "output/stock-research-SZ-000333-2026-11-07-codex-r2/baseline-20261107-codex.md",
+      "sha256": "b6c643f795a35df8c0acc5b2c91d2b14a9f72dd52b966f70175726785291ccde",
+      "discounts": {
+        "d_base": {
+          "value": 0.2,
+          "range": [
+            0.15,
+            0.2
+          ],
+          "quote": "多业务正常化建模余量15%–20%，Precheck警惕取20%上侧；非框架默认"
+        },
+        "r_chip": {
+          "value": 0.02,
+          "range": [
+            0,
+            0.02
+          ],
+          "quote": "集中外资与低换手下突发再平衡的短期折价上限2%，不使用未知基金分位罚价"
+        },
+        "r_v5": {
+          "value": 0.03,
+          "range": [
+            0,
+            0.03
+          ],
+          "quote": "未完全清分的质押/期限与2027融资时点尾部，现金和回购灵活性限制区间0%–3%"
+        },
+        "r_gov": {
+          "value": 0,
+          "range": [
+            0,
+            0
+          ],
+          "quote": "未取得独立治理损失依据，不能虚构风险扣价"
+        },
+        "r_terminal": {
+          "value": 0,
+          "range": [
+            0,
+            0
+          ],
+          "quote": "无单列终局溢价，TAM/成长不确定性已在倍数，禁止重复收费"
+        }
+      }
+    },
+    "discounts": {
+      "d_base": {
+        "value": 0.2,
+        "range": [
+          0.15,
+          0.2
+        ],
+        "risk_ids": [
+          "MODEL_RESIDUAL"
+        ],
+        "reason": "多业务正常化建模余量15%–20%，Precheck警惕取20%上侧；非框架默认",
+        "change": {
+          "kind": "unchanged",
+          "reason": "直接承接2026-11-07正式同端基线的数值和区间；本次补ETF身份/量价、纠正证据强度，不将历史超额当alpha奖励，也不凭缺口自动清零旧折扣。",
+          "evidence": []
+        }
+      },
+      "r_chip": {
+        "value": 0.02,
+        "range": [
+          0,
+          0.02
+        ],
+        "risk_ids": [
+          "FLOW_DISLOCATION"
+        ],
+        "reason": "承接0%–2%区间上侧2%为待实测的历史交易冲击假设；名义结算持有人及单日换手不证明真实集中或2%幅度；多日量价亦不代表压力冲击为零。",
+        "change": {
+          "kind": "unchanged",
+          "reason": "直接承接2026-11-07正式同端基线的数值和区间；本次补ETF身份/量价、纠正证据强度，不将历史超额当alpha奖励，也不凭缺口自动清零旧折扣。",
+          "evidence": []
+        }
+      },
+      "r_v5": {
+        "value": 0.03,
+        "range": [
+          0,
+          0.03
+        ],
+        "risk_ids": [
+          "FUNDING_TIMING"
+        ],
+        "reason": "承接0%–3%区间上侧3%为待复核的质押/期限尾部假设；有资产受限及到期事实，但净融资缺口、额外成本与3%幅度未量化闭合。",
+        "change": {
+          "kind": "unchanged",
+          "reason": "直接承接2026-11-07正式同端基线的数值和区间；本次补ETF身份/量价、纠正证据强度，不将历史超额当alpha奖励，也不凭缺口自动清零旧折扣。",
+          "evidence": []
+        }
+      },
+      "r_gov": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "risk_ids": [],
+        "reason": "未取得独立治理损失依据，不能虚构风险扣价",
+        "change": {
+          "kind": "unchanged",
+          "reason": "直接承接2026-11-07正式同端基线的数值和区间；本次补ETF身份/量价、纠正证据强度，不将历史超额当alpha奖励，也不凭缺口自动清零旧折扣。",
+          "evidence": []
+        }
+      },
+      "r_terminal": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "risk_ids": [],
+        "reason": "无单列终局溢价，TAM/成长不确定性已在倍数，禁止重复收费",
+        "change": {
+          "kind": "unchanged",
+          "reason": "直接承接2026-11-07正式同端基线的数值和区间；本次补ETF身份/量价、纠正证据强度，不将历史超额当alpha奖励，也不凭缺口自动清零旧折扣。",
+          "evidence": []
+        }
+      }
+    },
+    "risks": [
+      {
+        "id": "DEMAND",
+        "description": "国内消费和单季收入偏弱",
+        "owner": "revenue",
+        "scope": "仅2027收入4500/4800/5200，不再残余扣价",
+        "source": "S1第2页；S2第52页；冻结11/01维护社零证据"
+      },
+      {
+        "id": "OPERATING_MARGIN",
+        "description": "日常材料、工资、汇兑净敞口、减值和经营资本配置成本",
+        "owner": "margin",
+        "scope": "预测经常归母率7.5%/8.5%/9.5%，包括股份支付经济成本，不声称已精确剔除季报金融项目",
+        "source": "S1第2–4/8页，S2第174/177页，S4"
+      },
+      {
+        "id": "DURATION_QUALITY",
+        "description": "成熟制造估值及终局增长兑现",
+        "owner": "multiple",
+        "scope": "PE11/13/15，终局不另给期权溢价",
+        "source": "S10历史利润；S11行业规模；无降息压力假设"
+      },
+      {
+        "id": "MODEL_RESIDUAL",
+        "description": "跨业务长期正常化模型剩余误差",
+        "owner": "d_base",
+        "scope": "保留基线15%–20%范围的20%；不重复收入和成本已知减损",
+        "source": "冻结基线§7及审计"
+      },
+      {
+        "id": "FLOW_DISLOCATION",
+        "description": "历史模型的短期交易冲击假设，实际程度仍待证",
+        "owner": "r_chip",
+        "scope": "拟只覆盖成交冲击；名义结算账户不证明真实投资者集中，多日成交不能识别压力冲击；未因ETF身份或相对强势增减折扣。",
+        "source": "今日基线及本次S13/E1；独立核验纠正S1名义持有人解释，价差/冲击和计划规模缺失。"
+      },
+      {
+        "id": "FUNDING_TIMING",
+        "description": "质押及融资支付时点尾部研究假设，净缺口待核",
+        "owner": "r_v5",
+        "scope": "拟排除正常融资成本、普通营运资本、借款本金与内部20亿划拨；与margin/d_base的经济边界未量化闭合，不声称全面去重已通过。",
+        "source": "S2第164/168/177/194–196页及S8第5页；保留现金充裕和受限资产下降反证。"
+      },
+      {
+        "id": "QUALIFICATION",
+        "description": "R9、温度、R4、R14必要资格缺证与追加计划限制",
+        "owner": "eligibility",
+        "scope": "非定价损失；不另加通用折扣；Q3持仓复评不直接等于退出",
+        "source": "本报告§4/7、冻结基线及acceptance"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "R6",
+        "scope": [
+          "entry",
+          "add"
+        ],
+        "status": "clear",
+        "action": "freeze",
+        "reason": "原基线财报预约未知；本次正式季报已落地且逐股复评完成，解除的是该财报实例，不是靠过窗。",
+        "release_conditions": [
+          "后续实质暴露窗口另按R6核48h与预案。"
+        ],
+        "lifecycle": "persistent",
+        "clearance": {
+          "evidence": [
+            "S1：2026-10-30正式三季报已读取第1–11页。",
+            "本报告§2/5完成盈利、现金、股本、价值情景及持仓影响复评；§4列未来股东会和宏观窗口预案。"
+          ]
+        }
+      },
+      {
+        "id": "R9",
+        "scope": [
+          "entry",
+          "add"
+        ],
+        "status": "blocking",
+        "action": "eligibility",
+        "reason": "沿用：红利与同期10年国债利差、公募持仓分位缺必要同口径数据，不能把缺项视作低拥挤。",
+        "release_conditions": [
+          "补齐同期红利利差、公募持仓分位和相关换手分位，并按R9完成拥挤度资格复评。"
+        ],
+        "lifecycle": "persistent"
+      },
+      {
+        "id": "R4_PARTIAL",
+        "scope": [
+          "entry",
+          "add"
+        ],
+        "status": "blocking",
+        "action": "eligibility",
+        "reason": "沿用：无降息经营可存活，但现有经常盈利与现金证据不足以证明全面对冲估值压缩。",
+        "release_conditions": [
+          "正式经常盈利及回款兑现证据齐备，并在无降息、倍数压缩情景下重评R4为成立。"
+        ],
+        "lifecycle": "persistent"
+      },
+      {
+        "id": "TEMPERATURE",
+        "scope": [
+          "entry",
+          "add"
+        ],
+        "status": "unknown",
+        "action": "eligibility",
+        "reason": "沿用：未取得估值截止内China-MM或可追溯50ETF波指与沪深300温度组合，无等价运行时接替。",
+        "release_conditions": [
+          "取得可追溯温度观测，并完成d_base与cap资格复评。"
+        ],
+        "lifecycle": "persistent"
+      },
+      {
+        "id": "D5",
+        "scope": [
+          "entry",
+          "add"
+        ],
+        "status": "not_applicable",
+        "action": "freeze",
+        "reason": "本轮独立财报及持有逻辑复评，不是低位轮动新承接；延续基线用途不适用，不宣告市场D5已解除。",
+        "release_conditions": [],
+        "lifecycle": "observation"
+      },
+      {
+        "id": "R14_COST_STRESS",
+        "scope": [
+          "add"
+        ],
+        "status": "unknown",
+        "action": "eligibility",
+        "reason": "R14：制造业购进成本暴露适用；成本权重、传导/套保净覆盖和100→130美元现金流桥不能约束，未知不得判通过。",
+        "release_conditions": [
+          "取得公司成本暴露和传导/套保边界，完成同口径100→130美元压力情景的现金流/融资检验，并按R14复评为通过；与其余加仓约束全部合取。"
+        ],
+        "lifecycle": "persistent"
+      },
+      {
+        "id": "ADD_PLAN_CANCELLED",
+        "scope": [
+          "add"
+        ],
+        "status": "blocking",
+        "action": "eligibility",
+        "reason": "接续基线本轮取消追加计划的含义；盈利兑现警惕和收入/现金流恶化尚未形成新的追加依据，不把取消预算转给首笔。",
+        "release_conditions": [
+          "完成独立的新追加计划研究，确认经营兑现改善、尾部风险可承受，且该scope其他持续约束全部解除；不是价格下跌自动恢复。"
+        ],
+        "lifecycle": "persistent"
+      },
+      {
+        "id": "Q3_QUALITY",
+        "scope": [
+          "holding"
+        ],
+        "status": "blocking",
+        "action": "review_holding",
+        "reason": "三季报归母与扣非差扩大、OCF同比下降29.58%、应收账款同比快于收入；已触发持仓复评，正常化利润净额桥及现金变化解释仍未闭合。",
+        "release_conditions": [
+          "补齐匹配汇兑/金融收益税后归母桥与现金/应收变化解释，并以随后正式披露验证；或有足够原始证据完成替代风险复评并明确承受依据。若确认核心盈利/现金流证伪则升级失效/退出，不按改善自动撤销其他约束。"
+        ],
+        "lifecycle": "persistent"
+      },
+      {
+        "id": "PRICE_ENTRY",
+        "scope": [
+          "entry",
+          "add"
+        ],
+        "status": "not_applicable",
+        "action": "eligibility",
+        "reason": "现价相对P1仅运行时价格判断，不制造永久研究阻断。",
+        "release_conditions": [],
+        "lifecycle": "runtime"
+      },
+      {
+        "id": "PRICE_T1",
+        "scope": [
+          "holding"
+        ],
+        "status": "not_applicable",
+        "action": "review_holding",
+        "reason": "接近V50上沿时才触发价格复核；本次89.60未到97.11附近不作为已触发持续债务。",
+        "release_conditions": [],
+        "lifecycle": "runtime"
+      }
+    ],
+    "release_all_of": {
+      "entry": [
+        "R9",
+        "R4_PARTIAL",
+        "TEMPERATURE"
+      ],
+      "add": [
+        "R9",
+        "R4_PARTIAL",
+        "TEMPERATURE",
+        "R14_COST_STRESS",
+        "ADD_PLAN_CANCELLED"
+      ],
+      "holding": [
+        "Q3_QUALITY"
+      ]
+    },
+    "p1_basis": {
+      "base": "base"
+    }
+  },
+  "validation": "passed_original_schema",
+  "price_map_equal_to_production_baseline": false,
+  "price_map_values": {
+    "mode": "observation",
+    "reason": "价值可估；R9、R4和温度限制首笔/加仓，R14成本压力缺证及取消追加计划另限制加仓；持仓现金与利润质量待复评。原财报R6已凭实际结果和公司复评解除。 R22机会成本未量化；原流动性/期限尾部折扣幅度仍待证，本版保持观察报价。",
+    "v50": {
+      "low": 48.65,
+      "base": 69.51,
+      "high": 97.11
+    },
+    "p1": {
+      "base": 52.86
+    },
+    "t1": {
+      "price_condition": "接近V50上沿时复核"
+    }
+  },
+  "reading": "R22定向复评没有改变价格；r_chip=2%、r_v5=3%仍待实证归因，不能判全面去重验证通过。",
+  "numerical_prices_unchanged": true,
+  "only_price_map_change": "reason adds R22 evidence limitation; numbers and mode unchanged"
+}

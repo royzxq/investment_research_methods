@@ -10,9 +10,11 @@ import re
 try:
     from .investment_maintenance import method_fingerprint
     from . import stock_framework_bundle
+    from .research_consistency import D5_INSTANCE_MARKER
 except ImportError:
     from investment_maintenance import method_fingerprint
     import stock_framework_bundle
+    from research_consistency import D5_INSTANCE_MARKER
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +42,12 @@ def check(root=ROOT):
                 raise ValueError(f"{name}: missing {placeholder} placeholder")
     if len(set(versions)) != 1:
         raise ValueError("Canonical and compact method versions differ")
+    # The canonical snapshot controls validation. Compact instructions must not
+    # silently enable, duplicate or omit the corresponding stage contract.
+    if versions[0].startswith("stock-strategy-split-v5-") or any("d5-instance-stage:" in t for t in texts.values()):
+        marker = D5_INSTANCE_MARKER.decode("ascii")
+        if any(t.splitlines().count(marker) != 1 or t.count("d5-instance-stage:") != 1 for t in texts.values()):
+            raise ValueError("D5 stage marker missing, duplicated or unsupported")
     if states[0] != states[1]:
         raise ValueError("Canonical and compact observation snapshots differ")
     compact = texts[FILES[1]]

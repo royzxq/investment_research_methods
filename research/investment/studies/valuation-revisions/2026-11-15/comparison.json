@@ -1,0 +1,549 @@
+{
+  "schema": "isolated-valuation-comparison/1",
+  "production_eligible": false,
+  "execution_date": "2026-11-15",
+  "same_input_policy": "Each stock retains its own original valuation date and frozen pack; no cross-stock date alignment or later financial outcomes.",
+  "rounding_policy": "Unrounded values used in attribution; original map display precision retained separately.",
+  "waterfall_limit": "Sequential arithmetic attribution in listed order; interactions make order matter; this does not prove economic overlap.",
+  "screening_summary": {
+    "scope": "latest valuation date per security, all available generators on that date; published r2 sources included by committed quote provenance",
+    "execution_date": "2026-11-15",
+    "start_date": "2026-10-05",
+    "stock_count": 60,
+    "report_count": 118,
+    "published_report_count": 116,
+    "report_only_without_quote_provenance": [
+      {
+        "code": "02513",
+        "date": "2026-11-09",
+        "generator": "codex"
+      },
+      {
+        "code": "02513",
+        "date": "2026-11-09",
+        "generator": "dsh"
+      }
+    ],
+    "schema_counts": {
+      "stock-research-audit/v2": 116,
+      "stock-research-audit/v4": 2
+    },
+    "model_counts": {
+      "profit_pe": 104,
+      "other": 10,
+      "unavailable": 3,
+      "dcf_fcff": 1
+    },
+    "audit_counts": {
+      "passed_original_schema": 118
+    },
+    "priced_reports": 115,
+    "comparable_to_original_price": 115,
+    "market_above_v50_high_reports": 25,
+    "large_haircut_reports": 4,
+    "median_haircut": "0.27056",
+    "median_v50_to_original_price": "0.8839208942390369",
+    "median_p1_to_original_price": "0.6562012914718326",
+    "terminal_discount_reports": 46,
+    "published_revisions": 13,
+    "limits": "Read-only declared arithmetic / provenance screening, not a full fundamental review, not proof of underpricing, no current-market fetch, no gate clearance or production write.",
+    "errors": []
+  },
+  "supplemental_isolated_review": "Supplemental isolated, not promoted or published; retained alongside selected production baseline, not a third model vote",
+  "rows": [
+    {
+      "code": "09988",
+      "name": "阿里巴巴",
+      "valuation_date": "2026-11-09",
+      "generator": "codex",
+      "currency": "HKD",
+      "original_v50_scenarios_display": {
+        "low": "25.852",
+        "base": "50.562",
+        "high": "85.735"
+      },
+      "original_p1_display": "37.921",
+      "original_v50_base_unrounded": "50.5616963666841",
+      "original_p1_base_unrounded": "37.92127227501308",
+      "five_discounts_unchanged_in_known_numeric_replay": {
+        "d_base": "0.25",
+        "r_chip": "0",
+        "r_v5": "0",
+        "r_gov": "0",
+        "r_terminal": "0"
+      },
+      "original_discount_waterfall_order": [
+        "d_base",
+        "r_chip",
+        "r_v5",
+        "r_gov",
+        "r_terminal"
+      ],
+      "original_discount_waterfall": [
+        {
+          "discount": "d_base",
+          "rate": "0.25",
+          "before": "50.5616963666841",
+          "p1_reduction": "12.640424091671025",
+          "after": "37.921272275013075"
+        },
+        {
+          "discount": "r_chip",
+          "rate": "0",
+          "before": "37.921272275013075",
+          "p1_reduction": "0E-15",
+          "after": "37.921272275013075"
+        },
+        {
+          "discount": "r_v5",
+          "rate": "0",
+          "before": "37.921272275013075",
+          "p1_reduction": "0E-15",
+          "after": "37.921272275013075"
+        },
+        {
+          "discount": "r_gov",
+          "rate": "0",
+          "before": "37.921272275013075",
+          "p1_reduction": "0E-15",
+          "after": "37.921272275013075"
+        },
+        {
+          "discount": "r_terminal",
+          "rate": "0",
+          "before": "37.921272275013075",
+          "p1_reduction": "0E-15",
+          "after": "37.921272275013075"
+        }
+      ],
+      "known_numeric_replay": {
+        "v50": "50.5616963666841",
+        "p1": "37.92127227501308",
+        "delta_v50": "0E-13",
+        "delta_p1": "0E-14",
+        "explanation": "修正历史利润、税效、capex及资本归属的论证；独立的未来5%净利率与15倍PE未发生可确定数值变化。"
+      },
+      "adopted_new_v50": null,
+      "adopted_new_p1": null,
+      "control_reassessment": false,
+      "original_report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-codex.md",
+      "original_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-price-map-codex.json"
+    },
+    {
+      "code": "09988",
+      "name": "阿里巴巴",
+      "valuation_date": "2026-11-09",
+      "generator": "dsh",
+      "currency": "HKD",
+      "original_v50_scenarios_display": {
+        "low": "25.852",
+        "base": "50.562",
+        "high": "85.735"
+      },
+      "original_p1_display": "37.921",
+      "original_v50_base_unrounded": "50.5616963666841",
+      "original_p1_base_unrounded": "37.92127227501308",
+      "five_discounts_unchanged_in_known_numeric_replay": {
+        "d_base": "0.25",
+        "r_chip": "0.0",
+        "r_v5": "0.0",
+        "r_gov": "0.0",
+        "r_terminal": "0.0"
+      },
+      "original_discount_waterfall_order": [
+        "d_base",
+        "r_chip",
+        "r_v5",
+        "r_gov",
+        "r_terminal"
+      ],
+      "original_discount_waterfall": [
+        {
+          "discount": "d_base",
+          "rate": "0.25",
+          "before": "50.5616963666841",
+          "p1_reduction": "12.640424091671025",
+          "after": "37.921272275013075"
+        },
+        {
+          "discount": "r_chip",
+          "rate": "0.0",
+          "before": "37.921272275013075",
+          "p1_reduction": "0E-16",
+          "after": "37.9212722750130750"
+        },
+        {
+          "discount": "r_v5",
+          "rate": "0.0",
+          "before": "37.9212722750130750",
+          "p1_reduction": "0E-17",
+          "after": "37.92127227501307500"
+        },
+        {
+          "discount": "r_gov",
+          "rate": "0.0",
+          "before": "37.92127227501307500",
+          "p1_reduction": "0E-18",
+          "after": "37.921272275013075000"
+        },
+        {
+          "discount": "r_terminal",
+          "rate": "0.0",
+          "before": "37.921272275013075000",
+          "p1_reduction": "0E-19",
+          "after": "37.9212722750130750000"
+        }
+      ],
+      "known_numeric_replay": {
+        "v50": "50.5616963666841",
+        "p1": "37.92127227501308",
+        "delta_v50": "0E-13",
+        "delta_p1": "0E-14",
+        "explanation": "修正历史利润、税效、capex及资本归属的论证；独立的未来5%净利率与15倍PE未发生可确定数值变化。"
+      },
+      "adopted_new_v50": null,
+      "adopted_new_p1": null,
+      "control_reassessment": false,
+      "original_report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-dsh.md",
+      "original_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-price-map-dsh.json"
+    },
+    {
+      "code": "01810",
+      "name": "小米集团",
+      "valuation_date": "2026-11-08",
+      "generator": "codex",
+      "currency": "HKD",
+      "original_v50_scenarios_display": {
+        "low": "9.977",
+        "base": "16.959",
+        "high": "26.464"
+      },
+      "original_p1_display": "9.248",
+      "original_v50_base_unrounded": "16.95852559219636337367093480978936743900",
+      "original_p1_base_unrounded": "9.248257992532704789687135093242860851217",
+      "five_discounts_unchanged_in_known_numeric_replay": {
+        "d_base": "0.3",
+        "r_chip": "0.03",
+        "r_v5": "0.1",
+        "r_gov": "0.03",
+        "r_terminal": "0.08"
+      },
+      "original_discount_waterfall_order": [
+        "d_base",
+        "r_chip",
+        "r_v5",
+        "r_gov",
+        "r_terminal"
+      ],
+      "original_discount_waterfall": [
+        {
+          "discount": "d_base",
+          "rate": "0.3",
+          "before": "16.95852559219636337367093480978936743900",
+          "p1_reduction": "5.087557677658909012101280440",
+          "after": "11.87096791453745436156965437"
+        },
+        {
+          "discount": "r_chip",
+          "rate": "0.03",
+          "before": "11.87096791453745436156965437",
+          "p1_reduction": "0.35612903743612363084708963",
+          "after": "11.51483887710133073072256474"
+        },
+        {
+          "discount": "r_v5",
+          "rate": "0.1",
+          "before": "11.51483887710133073072256474",
+          "p1_reduction": "1.15148388771013307307225647",
+          "after": "10.36335498939119765765030827"
+        },
+        {
+          "discount": "r_gov",
+          "rate": "0.03",
+          "before": "10.36335498939119765765030827",
+          "p1_reduction": "0.31090064968173592972950925",
+          "after": "10.05245433970946172792079902"
+        },
+        {
+          "discount": "r_terminal",
+          "rate": "0.08",
+          "before": "10.05245433970946172792079902",
+          "p1_reduction": "0.804196347176756938233663922",
+          "after": "9.248257992532704789687135098"
+        }
+      ],
+      "known_numeric_replay": {
+        "v50": "16.95864787354239825140834129455978183964",
+        "p1": "9.248324678131618241549162784620132745599",
+        "delta_v50": "0.0001222813460348777374064847704",
+        "delta_p1": "0.00006668559891345186202769137727",
+        "explanation": "已知十月行权现金微调；H2回购原来已扣。"
+      },
+      "adopted_new_v50": null,
+      "adopted_new_p1": null,
+      "control_reassessment": false,
+      "original_report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-codex.md",
+      "original_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-price-map-codex.json"
+    },
+    {
+      "code": "01810",
+      "name": "小米集团",
+      "valuation_date": "2026-11-08",
+      "generator": "dsh",
+      "currency": "HKD",
+      "original_v50_scenarios_display": {
+        "low": "13.746",
+        "base": "19.414",
+        "high": "27.977"
+      },
+      "original_p1_display": "14.455",
+      "original_v50_base_unrounded": "19.41425949474778989989224523823149432545",
+      "original_p1_base_unrounded": "14.45549292292459552222649632856037049611",
+      "five_discounts_unchanged_in_known_numeric_replay": {
+        "d_base": "0.15",
+        "r_chip": "0.03",
+        "r_v5": "0.05",
+        "r_gov": "0.02",
+        "r_terminal": "0.03"
+      },
+      "original_discount_waterfall_order": [
+        "d_base",
+        "r_chip",
+        "r_v5",
+        "r_gov",
+        "r_terminal"
+      ],
+      "original_discount_waterfall": [
+        {
+          "discount": "d_base",
+          "rate": "0.15",
+          "before": "19.41425949474778989989224523823149432545",
+          "p1_reduction": "2.912138924212168484983836788",
+          "after": "16.50212057053562141490840845"
+        },
+        {
+          "discount": "r_chip",
+          "rate": "0.03",
+          "before": "16.50212057053562141490840845",
+          "p1_reduction": "0.49506361711606864244725225",
+          "after": "16.00705695341955277246115620"
+        },
+        {
+          "discount": "r_v5",
+          "rate": "0.05",
+          "before": "16.00705695341955277246115620",
+          "p1_reduction": "0.80035284767097763862305781",
+          "after": "15.20670410574857513383809839"
+        },
+        {
+          "discount": "r_gov",
+          "rate": "0.02",
+          "before": "15.20670410574857513383809839",
+          "p1_reduction": "0.30413408211497150267676197",
+          "after": "14.90257002363360363116133642"
+        },
+        {
+          "discount": "r_terminal",
+          "rate": "0.03",
+          "before": "14.90257002363360363116133642",
+          "p1_reduction": "0.44707710070900810893484009",
+          "after": "14.45549292292459552222649633"
+        }
+      ],
+      "known_numeric_replay": {
+        "v50": "19.34289918246689387231663769654145202413",
+        "p1": "14.40235937490370653672557696080563564599",
+        "delta_v50": "-0.07136031228089602757560754169",
+        "delta_p1": "-0.05313354802088898550091936775",
+        "explanation": "补入已知H2回购和十月行权现金；完整H2现金流缺口仍未闭合。"
+      },
+      "adopted_new_v50": null,
+      "adopted_new_p1": null,
+      "control_reassessment": false,
+      "original_report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-dsh.md",
+      "original_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-price-map-dsh.json",
+      "withdraw_unsupported_terminal_reason_conditional": {
+        "v50": "19.34289918246689387231663769654145202413",
+        "p1": "14.84779317000382117188203810",
+        "five_discounts": {
+          "d_base": "0.15",
+          "r_chip": "0.03",
+          "r_v5": "0.05",
+          "r_gov": "0.02",
+          "r_terminal": "0"
+        },
+        "cash_effect_at_original_discounts": "-0.05313354802088898550091936775",
+        "terminal_reason_withdrawal_effect_after_cash": "0.4454337951001146351564611392",
+        "total_delta": "0.3923002470792256496555417714",
+        "limit": "其他原输入不变，取消市场隐含要求这项无效计价依据；不等于已证全部独立终局风险为零，不是可发布新价。"
+      }
+    },
+    {
+      "code": "600988",
+      "name": "赤峰黄金",
+      "valuation_date": "2026-11-12",
+      "generator": "codex",
+      "currency": "CNY",
+      "original_v50_scenarios_display": {
+        "low": "13.71",
+        "base": "21.36",
+        "high": "35.72"
+      },
+      "original_p1_display": "14.58",
+      "original_v50_base_unrounded": "21.357126054236744",
+      "original_p1_base_unrounded": "14.584354239917188",
+      "five_discounts_unchanged_in_known_numeric_replay": {
+        "d_base": "0.2",
+        "r_chip": "0.03",
+        "r_v5": "0.12",
+        "r_gov": "0",
+        "r_terminal": "0"
+      },
+      "original_discount_waterfall_order": [
+        "d_base",
+        "r_chip",
+        "r_v5",
+        "r_gov",
+        "r_terminal"
+      ],
+      "original_discount_waterfall": [
+        {
+          "discount": "d_base",
+          "rate": "0.2",
+          "before": "21.357126054236744",
+          "p1_reduction": "4.2714252108473488",
+          "after": "17.0857008433893952"
+        },
+        {
+          "discount": "r_chip",
+          "rate": "0.03",
+          "before": "17.0857008433893952",
+          "p1_reduction": "0.512571025301681856",
+          "after": "16.573129818087713344"
+        },
+        {
+          "discount": "r_v5",
+          "rate": "0.12",
+          "before": "16.573129818087713344",
+          "p1_reduction": "1.98877557817052560128",
+          "after": "14.58435423991718774272"
+        },
+        {
+          "discount": "r_gov",
+          "rate": "0",
+          "before": "14.58435423991718774272",
+          "p1_reduction": "0E-20",
+          "after": "14.58435423991718774272"
+        },
+        {
+          "discount": "r_terminal",
+          "rate": "0",
+          "before": "14.58435423991718774272",
+          "p1_reduction": "0E-20",
+          "after": "14.58435423991718774272"
+        }
+      ],
+      "known_numeric_replay": {
+        "v50": "21.357126054236744",
+        "p1": "14.584354239917188",
+        "delta_v50": "0E-15",
+        "delta_p1": "0E-15",
+        "explanation": "拆开等价PE与资本桥；撤销全部技改依赖10月募资的无证断言；基准报价无确定数值修正。"
+      },
+      "adopted_new_v50": null,
+      "adopted_new_p1": null,
+      "control_reassessment": false,
+      "original_report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-research-codex-r2.md",
+      "original_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-price-map-codex-r2.json"
+    },
+    {
+      "code": "600988",
+      "name": "赤峰黄金",
+      "valuation_date": "2026-11-12",
+      "generator": "dsh",
+      "currency": "CNY",
+      "original_v50_scenarios_display": {
+        "low": "9.94",
+        "base": "17.41",
+        "high": "29.05"
+      },
+      "original_p1_display": "11.46",
+      "original_v50_base_unrounded": "17.40637139187031",
+      "original_p1_base_unrounded": "11.46313994383011",
+      "five_discounts_unchanged_in_known_numeric_replay": {
+        "d_base": "0.2",
+        "r_chip": "0.02",
+        "r_v5": "0.16",
+        "r_gov": "0.0",
+        "r_terminal": "0.0"
+      },
+      "original_discount_waterfall_order": [
+        "d_base",
+        "r_chip",
+        "r_v5",
+        "r_gov",
+        "r_terminal"
+      ],
+      "original_discount_waterfall": [
+        {
+          "discount": "d_base",
+          "rate": "0.2",
+          "before": "17.40637139187031",
+          "p1_reduction": "3.481274278374062",
+          "after": "13.925097113496248"
+        },
+        {
+          "discount": "r_chip",
+          "rate": "0.02",
+          "before": "13.925097113496248",
+          "p1_reduction": "0.27850194226992496",
+          "after": "13.64659517122632304"
+        },
+        {
+          "discount": "r_v5",
+          "rate": "0.16",
+          "before": "13.64659517122632304",
+          "p1_reduction": "2.1834552273962116864",
+          "after": "11.4631399438301113536"
+        },
+        {
+          "discount": "r_gov",
+          "rate": "0.0",
+          "before": "11.4631399438301113536",
+          "p1_reduction": "0E-20",
+          "after": "11.46313994383011135360"
+        },
+        {
+          "discount": "r_terminal",
+          "rate": "0.0",
+          "before": "11.46313994383011135360",
+          "p1_reduction": "0E-21",
+          "after": "11.463139943830111353600"
+        }
+      ],
+      "known_numeric_replay": {
+        "v50": "17.40637139187031",
+        "p1": "11.46313994383011",
+        "delta_v50": "0E-14",
+        "delta_p1": "0E-14",
+        "explanation": "拆开等价PE与资本桥；撤销全部技改依赖10月募资的无证断言；基准报价无确定数值修正。"
+      },
+      "adopted_new_v50": null,
+      "adopted_new_p1": null,
+      "control_reassessment": false,
+      "original_report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-research-dsh-r2.md",
+      "original_map": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-price-map-dsh-r2.json"
+    }
+  ],
+  "chifeng_cross_model_decomposition": {
+    "path": "DSH original -> add q=77.839774 with DSH assumptions/discounts -> switch to Codex operating assumptions -> switch to Codex discounts; diagnostic attribution only",
+    "v50_cash_delta": "3.520068936535595",
+    "v50_operating_delta": "0.4306857258308413",
+    "v50_total_delta": "3.9507546623664367",
+    "p1_cash_delta": "2.3181765988448815",
+    "p1_operating_delta": "0.28363239160315884",
+    "p1_discount_delta": "0.5194053056390376",
+    "p1_total_delta": "3.121214296087078"
+  },
+  "all_new_adopted_prices_null": true
+}

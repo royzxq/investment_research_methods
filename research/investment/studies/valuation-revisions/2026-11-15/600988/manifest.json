@@ -1,0 +1,159 @@
+{
+  "stock_code": "600988",
+  "valuation_date": "2026-11-12",
+  "data_pack_batch": "f2941611d994405f9dcb5ee31a490cfe",
+  "scope": "isolated valuation-only; no production quote or research-control mutation",
+  "sources_rechecked": "original local PDFs independently extracted; completion web open failed; Q3 web open succeeded; no post-cutoff company facts used",
+  "files": [
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-research-codex-r2.md",
+      "frozen_relative_path": "inputs/codex-research.md",
+      "sha256": "7ba8166c29956d94ba638a00f20dd6ed1a2f167befa858af1ca1b5c91b9f87d9",
+      "bytes": 103698
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-price-map-codex-r2.json",
+      "frozen_relative_path": "inputs/codex-price-map.json",
+      "sha256": "fe501ccc5895de02dbbfbc00a365f7fd6baea3bcfe7d6ef7328b9f9134853662",
+      "bytes": 6953
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-research-dsh-r2.md",
+      "frozen_relative_path": "inputs/dsh-research.md",
+      "sha256": "26d4b3241b0312ef868e4336df1acb1ff8211ea2e6108450df5b6a2f285bccef",
+      "bytes": 117760
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-price-map-dsh-r2.json",
+      "frozen_relative_path": "inputs/dsh-price-map.json",
+      "sha256": "97e749cc68dd094357bb9d92e612ad7cf522cd2d3d622ad70b20a9bfa8f55b50",
+      "bytes": 7416
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/packs/SH-600988.md",
+      "frozen_relative_path": "inputs/data-pack.md",
+      "sha256": "dc79db00546015869139a07e76ea49fe9bbe4d144268e837de9d5907cbaa7ee5",
+      "bytes": 6170
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/execution/SH-600988/codex/agent/shared-evidence/sources/EVC-S02-original.pdf",
+      "frozen_relative_path": "sources/completion.pdf",
+      "sha256": "785051cd1277cb23d3503555470a25d17e0a2886eaa38904dc126e24275f3e74",
+      "bytes": 232429,
+      "publication_date": "2026-10-22",
+      "original_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201421_c.pdf",
+      "pdf_pages_1_based": [
+        [
+          2,
+          4
+        ]
+      ],
+      "excerpts_relative_path": "sources/completion.txt",
+      "excerpts_sha256": "6c5affe6b787339e7705b85bb75eda5c674596cebf5aff1815e2b0cc5834de6c"
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/execution/SH-600988/codex/agent/shared-evidence/sources/EVC-S01-original.pdf",
+      "frozen_relative_path": "sources/share-count.pdf",
+      "sha256": "a9a41e0c4f237874a38e91825235393c560c199208afe3e06abf5a8da098ed1a",
+      "bytes": 159062,
+      "publication_date": "2026-11-02",
+      "original_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110200470_c.pdf",
+      "pdf_pages_1_based": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "excerpts_relative_path": "sources/share-count.txt",
+      "excerpts_sha256": "9b48f430b268980ef6dcdb7b1e2406d13b84985a66120465f415360c55c11602"
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/execution/SH-600988/codex/agent/shared-evidence/sources/EVC-S07-original.pdf",
+      "frozen_relative_path": "sources/proceeds-use.pdf",
+      "sha256": "6d765f7468c4889bae400e49f45d1c4b3eab308eba0e03a1e1812aa183a45e64",
+      "bytes": 87366,
+      "publication_date": "2026-05-19",
+      "original_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051900598.pdf",
+      "pdf_pages_1_based": [
+        [
+          4,
+          4
+        ]
+      ],
+      "excerpts_relative_path": "sources/proceeds-use.txt",
+      "excerpts_sha256": "fd29c1ada0337c2551f150a36917114369503e9bbb558a070528307fa90d1e4b"
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/execution/SH-600988/codex/agent/shared-evidence/sources/FIN_S_2026H1-original.pdf",
+      "frozen_relative_path": "sources/h1-report.pdf",
+      "sha256": "c86d474d3cd66c7a1aff9bf1de6372072ce54acf1edfe6e52635772394f172ed",
+      "bytes": 3021922,
+      "publication_date": "2026-08-31",
+      "original_url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534832.PDF",
+      "pdf_pages_1_based": [
+        [
+          23,
+          24
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          117,
+          117
+        ],
+        [
+          123,
+          125
+        ],
+        [
+          141,
+          142
+        ]
+      ],
+      "excerpts_relative_path": "sources/h1-report.txt",
+      "excerpts_sha256": "b2ce5286d02e934f739d5f0fdcd87f2c08c88f8171de5fd36c76f40fd64f8222"
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/execution/SH-600988/codex/agent/shared-evidence/sources/FIN_S_2026Q3-original.pdf",
+      "frozen_relative_path": "sources/q3-report.pdf",
+      "sha256": "4bfdbb8d55d56df4c0d810ded91cf1ad232b59231db65a459961295e8ba602fc",
+      "bytes": 391444,
+      "publication_date": "2026-10-23",
+      "original_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301134_c.pdf",
+      "pdf_pages_1_based": [
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "excerpts_relative_path": "sources/q3-report.txt",
+      "excerpts_sha256": "d6c8e9d688b6dd51256cad4e4ce3041d26c2b294c1612b385118706cd2f8fb4a"
+    },
+    {
+      "original_path": "/Users/xinquanzhou/Workspace/investment_research_methods/output/runs/investment/2026-11-12/f2941611d994405f9dcb5ee31a490cfe/execution/SH-600988/codex/agent/shared-evidence/sources/EVC-S03-original.pdf",
+      "frozen_relative_path": "sources/compensation.pdf",
+      "sha256": "e42a044093bb5fe4f316e2c29fbd00e9a2b862697892a3c05208243bbeadefce",
+      "bytes": 416120,
+      "publication_date": "2026-10-23",
+      "original_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201506_c.pdf",
+      "pdf_pages_1_based": [
+        [
+          4,
+          5
+        ]
+      ],
+      "excerpts_relative_path": "sources/compensation.txt",
+      "excerpts_sha256": "e6641bc6b3024e23679cc118e345a4eef1addcf98f4c08c53b161bd6072234ee"
+    }
+  ]
+}

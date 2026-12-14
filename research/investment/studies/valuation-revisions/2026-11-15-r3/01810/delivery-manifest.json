@@ -1,0 +1,38 @@
+{
+  "code": "01810.HK",
+  "valuation_date": "2026-11-08",
+  "execution_date": "2026-11-15",
+  "batch": "142ea5b77a734fabb28da81c20cd7f7d",
+  "files": [
+    {
+      "path": "evidence.md",
+      "sha256": "3a042ada842c92051cc888b5af8bd3b6be5518e1cf78811d4aa799f368a42c2d",
+      "bytes": 22761
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "777af0bfd2abe54375fbb665b6f606f31dbae239d3faed7739cea3fb758734a7",
+      "bytes": 74398
+    },
+    {
+      "path": "replay.py",
+      "sha256": "a79ddf676d17684074077b75e65d9c99315dedadfdf25043bf9a0880eacaf96d",
+      "bytes": 14765
+    },
+    {
+      "path": "results.json",
+      "sha256": "3acf5cda5f41858d956626eb8e54756fe4c9d442543062c15d4e3a693f0c48aa",
+      "bytes": 164573
+    },
+    {
+      "path": "validation.json",
+      "sha256": "6be25ba5d94d1095523d07d510978024139c172f0b313afebc2f695a1c511f9d",
+      "bytes": 36985
+    },
+    {
+      "path": "output/jev-current-summary.json",
+      "sha256": "074269a98b12a60b1525e9d81e162d6d62a513cb41eafcfb243c054a0a89e443",
+      "bytes": 842
+    }
+  ]
+}

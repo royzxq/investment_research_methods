@@ -13,6 +13,25 @@ from test_valuation_neutral import current
 
 
 class AuthoringTests(unittest.TestCase):
+    def test_generated_check_and_render_options_follow_frozen_method(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = dict(code='09988.HK', name='Test', data_pack_meta={})
+            for marked in (False, True):
+                frozen = dict(targets=dict(report_path='report.md', price_map_path='price.json'),
+                              frameworks={}, research_baseline=None, d5_instances=marked)
+                for generator in ('codex', 'dsh'):
+                    folder = root/str(marked)/generator
+                    for attempt in (folder, folder/'retry-1'):
+                        note = authoring.prepare(attempt, root, root, root, dict(valuation_date='2026-12-11'),
+                                                 task, generator, frozen, research_runner.write_new)
+                        guide = (attempt/'runner/authoring/format.md').read_text()
+                        for command in ('render', 'check'):
+                            expected = command + ' --d5-instances'
+                            self.assertEqual(expected in note, marked)
+                            self.assertEqual('research_consistency.py ' + expected in guide, marked)
+                        self.assertNotIn('stock_price_map.py check --d5-instances', guide)
+
     def test_section_addresses_partition_original_sed_lines(self):
         text = ('# 历史报告\r\n## 0. 范围\n保留\u2028同一行\n'
                 '```markdown\n## 示例标题\n```\n## 7. 条件\n'

@@ -1,0 +1,3332 @@
+[
+  {
+    "code": "000333",
+    "market": "SZ",
+    "date": "2026-11-07",
+    "generator": "codex",
+    "name": "美的集团",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "价值可估；R9、R4和温度限制首笔/加仓，R14成本压力缺证及取消追加计划另限制加仓；持仓现金与利润质量待复评。原财报R6已凭实际结果和公司复评解除。",
+      "v50": {
+        "low": 48.65,
+        "base": 69.51,
+        "high": 97.11
+      },
+      "p1": {
+        "base": 52.86
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "b5ba19543b13210660539a9fa045d57d3e8161acd1b8e55232c4f25e962e7892",
+    "available_at": "2026-11-07T07:31:35.219002+08:00",
+    "original_market_price": 89.6
+  },
+  {
+    "code": "000333",
+    "market": "SZ",
+    "date": "2026-11-07",
+    "generator": "dsh",
+    "name": "美的集团",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000333/investment-000333-2026-11-07-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "价值可估但当前无买入资格：现价89.60元高于V50上沿84.84元与P1 46.54元；entry因R9红利拥挤度两项现值缺证记unknown，add因D5回退深化、R14成本暴露缺证与D8内需约束记blocked；仅给跟踪价位，无新建仓或追加含义，持仓按T1与现金流复核评估减仓。",
+      "v50": {
+        "low": 53.54,
+        "base": 67.81,
+        "high": 84.84
+      },
+      "p1": {
+        "base": 46.54
+      },
+      "t1": {
+        "price_condition": "股价≥84.84元/股"
+      }
+    },
+    "published": true,
+    "source_id": "b5ba19543b13210660539a9fa045d57d3e8161acd1b8e55232c4f25e962e7892",
+    "available_at": "2026-11-07T07:31:35.219002+08:00",
+    "original_market_price": 89.6
+  },
+  {
+    "code": "000651",
+    "market": "SZ",
+    "date": "2026-11-13",
+    "generator": "codex",
+    "name": "格力电器",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-000651/investment-000651-2026-11-13-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-000651/investment-000651-2026-11-13-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "近端价值可估，但正式盈利与回款弱化仍阻断新增；R9、终局口径与R14加仓必要证据缺失，追加计划取消，存量持仓需复评。非全局冻结或核心逻辑失效。",
+      "v50": {
+        "low": 24.64,
+        "base": 33.42,
+        "high": 44.01
+      },
+      "p1": {
+        "base": 24.64
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "80be8ff22d7876b6fc651976ba3cdd6bad1d4f4108f4a437d8c54f8fa2cd64ca",
+    "available_at": "2026-11-13T07:32:17.102693+08:00",
+    "original_market_price": 38.89
+  },
+  {
+    "code": "000651",
+    "market": "SZ",
+    "date": "2026-11-13",
+    "generator": "dsh",
+    "name": "格力电器",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-000651/investment-000651-2026-11-13-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-000651/investment-000651-2026-11-13-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "价值可估但买入资格未通过：V50 23.76/31.61/38.31 元、现价 38.89 元（2026-11-12）已高于 V50 高情景；entry 受 PRECHECK_EARNINGS_WEAK 阻断（Q3 单季归母 -43.31%、毛利率 -5.62pp、OCF -47.38%、合同负债较年初 -48.76%），add 另受 R14_COST_STRESS 与 ADD_PLAN_CANCELLED 限制，holding 为 review_required。P1 仅作跟踪参考，不构成买入许可。",
+      "v50": {
+        "low": 23.76,
+        "base": 31.61,
+        "high": 38.31
+      },
+      "p1": {
+        "base": 23.77,
+        "low": 17.86,
+        "high": 28.81
+      },
+      "t1": {
+        "price_condition": "股价≥38.31元/股"
+      }
+    },
+    "published": true,
+    "source_id": "80be8ff22d7876b6fc651976ba3cdd6bad1d4f4108f4a437d8c54f8fa2cd64ca",
+    "available_at": "2026-11-13T07:32:17.102693+08:00",
+    "original_market_price": 38.89
+  },
+  {
+    "code": "000988",
+    "market": "SZ",
+    "date": "2026-11-07",
+    "generator": "codex",
+    "name": "华工科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000988/investment-000988-2026-11-07-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000988/investment-000988-2026-11-07-research-codex.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "股东会事件正式结果及费用/股本复评已解除原R6冻结；R8季度现金订单闭环和R13长久期资格仍未知，加仓另受原取消计划及R14成本现金桥缺证限制，持仓现金复评持续。",
+      "v50": {
+        "low": 20.91,
+        "base": 36.46,
+        "high": 60.76
+      },
+      "p1": {
+        "base": 25.98
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "70c338987f28154f28fc3cd101e8778859a2dea23ff3ec8789cbc07e26d7bb92",
+    "available_at": "2026-11-07T07:32:01.772677+08:00",
+    "original_market_price": 63.26
+  },
+  {
+    "code": "000988",
+    "market": "SZ",
+    "date": "2026-11-07",
+    "generator": "dsh",
+    "name": "华工科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000988/investment-000988-2026-11-07-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-000988/investment-000988-2026-11-07-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复=回退深化延续（11/01 adopted handoff；本轮新增核验科创50 11/06收1,253.20远低于1,516.20，R21三项合取与D5重建三项均未满足），承接候选池冻结、存量追加暂停；叠加R8三项未同成立、R14成本传导与R20内需暴露缺证。公司事实与估值可核，保留观察P1/T1；新建仓与追加均不安排。",
+      "v50": {
+        "low": 31.33,
+        "base": 53.54,
+        "high": 83.56
+      },
+      "p1": {
+        "base": 39.64
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "70c338987f28154f28fc3cd101e8778859a2dea23ff3ec8789cbc07e26d7bb92",
+    "available_at": "2026-11-07T07:32:01.772677+08:00",
+    "original_market_price": 63.26
+  },
+  {
+    "code": "002371",
+    "market": "SZ",
+    "date": "2026-11-07",
+    "generator": "codex",
+    "name": "北方华创",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-002371/investment-002371-2026-11-07-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-002371/investment-002371-2026-11-07-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "特定R13及Q3事件冻结已按原文和逐股重估解除；R8及研发定义来源冲突仍限制新增，R14另限制追加，持仓质量须复评。",
+      "v50": {
+        "low": 240.4,
+        "base": 369.25,
+        "high": 536.57
+      },
+      "p1": {
+        "base": 255.2
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "c5a79cd6bdf700533d38731c10497b5f28d825118dd90552db2f6c0481825088",
+    "available_at": "2026-11-07T07:32:30.279294+08:00",
+    "original_market_price": 560.0
+  },
+  {
+    "code": "002371",
+    "market": "SZ",
+    "date": "2026-11-07",
+    "generator": "dsh",
+    "name": "北方华创",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-002371/investment-002371-2026-11-07-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SZ-002371/investment-002371-2026-11-07-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D2紧缩体制下高估值长久期资产仍处下跌后的左侧承接（R13），且R8三项合取未成立、R14油价压力证据缺口未解；价值可估，故保留观察用V50与P1，entry/add受阻，holding需继续复评。",
+      "v50": {
+        "low": 204.74,
+        "base": 315.98,
+        "high": 460.13
+      },
+      "p1": {
+        "base": 218.38
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "c5a79cd6bdf700533d38731c10497b5f28d825118dd90552db2f6c0481825088",
+    "available_at": "2026-11-07T07:32:30.279294+08:00",
+    "original_market_price": 560.0
+  },
+  {
+    "code": "002439",
+    "market": "SZ",
+    "date": "2026-11-14",
+    "generator": "codex",
+    "name": "启明星辰",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SZ-002439/investment-002439-2026-11-14-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SZ-002439/investment-002439-2026-11-14-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5既有entry/add冻结未解除；盈利闭环、研发调节及市场路径仍缺证，另有R14加仓限制和取消原追加计划；价值可估，存量独立复核。",
+      "v50": {
+        "low": 1.55,
+        "base": 4.36,
+        "high": 7.72
+      },
+      "p1": {
+        "base": 3.01
+      },
+      "t1": {
+        "price_condition": "股价≥7.72元/股"
+      }
+    },
+    "published": true,
+    "source_id": "864dfc42423c67c91f2f4acce85e68715b3fa634de47cbb988736d0ffd071b4a",
+    "available_at": "2026-11-14T07:32:13.341151+08:00",
+    "original_market_price": 13.66
+  },
+  {
+    "code": "002439",
+    "market": "SZ",
+    "date": "2026-11-14",
+    "generator": "dsh",
+    "name": "启明星辰",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SZ-002439/investment-002439-2026-11-14-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SZ-002439/investment-002439-2026-11-14-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复回退深化（11/13科创50收1280，低于1516.2与1577.36）叠加现价13.66元高于V50上沿11.59元、TTM亏损与恢复质量不足，研究资格冻结：entry/add受限（D5、R14-OIL），holding需复评（ORDER-VISIBILITY、GOV-MILPROC）。V50 5.09/8.87/11.59元、观察P1 6.27元，非执行许可。",
+      "v50": {
+        "low": 5.09,
+        "base": 8.87,
+        "high": 11.59
+      },
+      "p1": {
+        "base": 6.27
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "864dfc42423c67c91f2f4acce85e68715b3fa634de47cbb988736d0ffd071b4a",
+    "available_at": "2026-11-14T07:32:13.341151+08:00",
+    "original_market_price": 13.66
+  },
+  {
+    "code": "002475",
+    "market": "SZ",
+    "date": "2026-11-08",
+    "generator": "codex",
+    "name": "立讯精密",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SZ-002475/investment-002475-2026-11-08-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SZ-002475/investment-002475-2026-11-08-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "11月9日中国CPI/PPI直接成本窗口前48小时，R6冻结新增；R8等资格及R14加仓补证独立保留，持仓需复评。可估价值不等于可执行。",
+      "v50": {
+        "low": 27.48,
+        "base": 39.05,
+        "high": 55.79
+      },
+      "p1": {
+        "base": 29.68
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "1d7383637939e356f29fc91216a7bea50c79975346e63ad8e5da0c28c1d7ace9",
+    "available_at": "2026-11-08T07:32:02.204310+08:00",
+    "original_market_price": 50.05
+  },
+  {
+    "code": "002475",
+    "market": "SZ",
+    "date": "2026-11-08",
+    "generator": "dsh",
+    "name": "立讯精密",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SZ-002475/investment-002475-2026-11-08-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SZ-002475/investment-002475-2026-11-08-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "Precheck硬失败#3成立：2026年前三季度经营现金流-64.34亿元、自由现金流约-212.73亿元，扩张由借款净增468.5亿元与H股募资约229亿元支撑，资产负债率65.64%；价值可估，故保留V50与观察P1，entry/add受阻，holding需继续复评。",
+      "v50": {
+        "low": 37.07,
+        "base": 49.83,
+        "high": 63.39
+      },
+      "p1": {
+        "base": 37.52
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "1d7383637939e356f29fc91216a7bea50c79975346e63ad8e5da0c28c1d7ace9",
+    "available_at": "2026-11-08T07:32:02.204310+08:00",
+    "original_market_price": 50.05
+  },
+  {
+    "code": "002594",
+    "market": "SZ",
+    "date": "2026-10-31",
+    "generator": "codex",
+    "name": "比亚迪-A",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SZ-002594/investment-002594-2026-10-31-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SZ-002594/investment-002594-2026-10-31-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "负反馈修复新承接用途受D5深化冻结；R4仅部分成立、温度缺证；R14加仓压力测试未闭合，持仓须复核现金与资本占用。观察报价不是执行许可。",
+      "v50": {
+        "low": 45.31,
+        "base": 69.5,
+        "high": 99.5
+      },
+      "p1": {
+        "base": 50.04
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "ba7c73018e28123ccfb4dde2a980bf63505e2698236de3ab1477650e8f25a072",
+    "available_at": "2026-10-31T07:48:02.462580+08:00",
+    "original_market_price": 81.65
+  },
+  {
+    "code": "002594",
+    "market": "SZ",
+    "date": "2026-10-31",
+    "generator": "dsh",
+    "name": "比亚迪-A",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SZ-002594/investment-002594-2026-10-31-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SZ-002594/investment-002594-2026-10-31-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5 负反馈修复回退深化：科创50 2026-10-30 单日跌超 5%、10 月跌超 23%，远低于 1516.2，本公司 PB 2.99x 处近 5 年 0.1% 分位、距 52 周高点 -27.0%，属「低位价值轮动」新承接候选，规则层冻结；同时 R4 紧缩下独立成立性仅部分成立、R14 成本压测缺公司级输入。估值完整（V50 39.04/72.34/113.78 元），P1 为观察价，新建仓与追加买入均受阻。",
+      "v50": {
+        "low": 39.04,
+        "base": 72.34,
+        "high": 113.78
+      },
+      "p1": {
+        "base": 53.02,
+        "low": 28.62,
+        "high": 83.4
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "ba7c73018e28123ccfb4dde2a980bf63505e2698236de3ab1477650e8f25a072",
+    "available_at": "2026-10-31T07:48:02.462580+08:00",
+    "original_market_price": 81.65
+  },
+  {
+    "code": "00700",
+    "market": "HK",
+    "date": "2026-11-14",
+    "generator": "codex",
+    "name": "腾讯控股",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/HK-00700/investment-00700-2026-11-14-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/HK-00700/investment-00700-2026-11-14-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "经济价值有条件可估；R9及公告现金覆盖证据未齐，现金转换/AI回报及R14限制追加，独立持仓告警继续复评；当前证据截止在11月14日10:00国内数据R6窗口之前，进入窗口须另行冻结。",
+      "v50": {
+        "low": 388.506,
+        "base": 500.741,
+        "high": 645.197
+      },
+      "p1": {
+        "base": 400.593
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "e9957f193b227cae2598669ea8880426b1e55af40e7992e223d36e27c985ddad",
+    "available_at": "2026-11-14T07:30:15.349352+08:00",
+    "original_market_price": 386.6
+  },
+  {
+    "code": "00700",
+    "market": "HK",
+    "date": "2026-11-14",
+    "generator": "dsh",
+    "name": "腾讯控股",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/HK-00700/investment-00700-2026-11-14-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/HK-00700/investment-00700-2026-11-14-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "公司事实可估并给观察价，但entry受R9三项缺证与上游披露主张未决限制、add另受现金转换、AI资本回报与R14证据缺口限制；观察价不构成新建仓或追加资格。",
+      "v50": {
+        "low": 388.506,
+        "base": 500.741,
+        "high": 645.197
+      },
+      "p1": {
+        "base": 400.593
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "e9957f193b227cae2598669ea8880426b1e55af40e7992e223d36e27c985ddad",
+    "available_at": "2026-11-14T07:30:15.349352+08:00",
+    "original_market_price": 386.6
+  },
+  {
+    "code": "00788",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "codex",
+    "name": "中国铁塔",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-00788/investment-00788-2026-11-09-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-00788/investment-00788-2026-11-09-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R6美国CPI前48小时及中国价格窗口受影响部分待核，冻结新增；R9、温度、盈利现金及R4独立成立性限制仍在，R14加仓证据缺口与取消本轮追加计划独立保留。",
+      "v50": {
+        "low": 6.586,
+        "base": 9.8,
+        "high": 12.727
+      },
+      "p1": {
+        "base": 7.056
+      },
+      "t1": {
+        "price_condition": "股价≥12.727港元/股"
+      }
+    },
+    "published": true,
+    "source_id": "4540af1520cc6a511861ddb7501333ec66b6cfe3562f32c4fc92cbf2ebfe2635",
+    "available_at": "2026-11-09T12:26:06.712000+08:00",
+    "original_market_price": 9.07
+  },
+  {
+    "code": "00788",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "dsh",
+    "name": "中国铁塔",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-00788/investment-00788-2026-11-09-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-00788/investment-00788-2026-11-09-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "价值可估（V50 7.789/9.007/10.284港元），但现价9.07港元高于P1 6.546港元约38.6%，且买入资格受R9公募持仓分位缺证与经营现金流/应收恶化两项持续约束限制，仅作观察价位，不赋予新增资格。",
+      "v50": {
+        "low": 7.789,
+        "base": 9.007,
+        "high": 10.284
+      },
+      "p1": {
+        "base": 6.546
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "4540af1520cc6a511861ddb7501333ec66b6cfe3562f32c4fc92cbf2ebfe2635",
+    "available_at": "2026-11-09T12:26:06.712000+08:00",
+    "original_market_price": 9.07
+  },
+  {
+    "code": "00941",
+    "market": "HK",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "中国移动-H",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-00941/investment-00941-2026-11-12-price-map-codex-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-00941/investment-00941-2026-11-12-research-codex-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "接续高PE分位与财报现金验证弱的持续冻结；R4、R9、温度等未解除；价值可估，观察报价不表示新增资格。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 54.394,
+        "base": 70.782,
+        "high": 90.399
+      },
+      "p1": {
+        "low": 42.184,
+        "base": 54.893,
+        "high": 70.106
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "493cc2ddbfa1ae250dda41e481dc03c4d3e2ee4c6e0843b8a52ca0fe675d891e",
+    "available_at": "2026-11-13T00:22:49.514478+08:00",
+    "original_market_price": 80.85
+  },
+  {
+    "code": "00941",
+    "market": "HK",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "中国移动-H",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-00941/investment-00941-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-00941/investment-00941-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R4紧缩下独立成立性仅部分成立、R9红利拥挤两分位缺失、温度档位与仓位上限缺失，entry/add受限；R14传导缺证另限制add。核心事实足以约束区间，给跟踪价，不赋予新增资格。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 55.053,
+        "base": 69.669,
+        "high": 86.473
+      },
+      "p1": {
+        "low": 42.259,
+        "base": 53.479,
+        "high": 66.378
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "493cc2ddbfa1ae250dda41e481dc03c4d3e2ee4c6e0843b8a52ca0fe675d891e",
+    "available_at": "2026-11-13T00:22:49.514478+08:00",
+    "original_market_price": 80.85
+  },
+  {
+    "code": "01093",
+    "market": "HK",
+    "date": "2026-11-04",
+    "generator": "codex",
+    "name": "石药集团",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01093/investment-01093-2026-11-04-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01093/investment-01093-2026-11-04-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "经常业务可条件估值，R4部分成立、集团财报日期及期权状态待核限制entry/add；R14必要证据另限add。未确认逻辑失效，当前仅观察。",
+      "v50": {
+        "low": 4.107,
+        "base": 6.352,
+        "high": 9.392
+      },
+      "p1": {
+        "base": 4.683
+      },
+      "t1": {
+        "price_condition": "股价≥9.392港元/股"
+      }
+    },
+    "published": true,
+    "source_id": "ab37b75d1e77663178cb4562c6fa13219449760f6dfa2b650598190d6dccf2d3",
+    "available_at": "2026-11-04T22:28:28.920536+08:00",
+    "original_market_price": 7.85
+  },
+  {
+    "code": "01093",
+    "market": "HK",
+    "date": "2026-11-04",
+    "generator": "dsh",
+    "name": "石药集团",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01093/investment-01093-2026-11-04-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01093/investment-01093-2026-11-04-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": null,
+      "v50": {
+        "low": 4.04,
+        "base": 7.651,
+        "high": 10.202
+      },
+      "p1": {
+        "base": 5.327
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "ab37b75d1e77663178cb4562c6fa13219449760f6dfa2b650598190d6dccf2d3",
+    "available_at": "2026-11-04T22:28:28.920536+08:00",
+    "original_market_price": 7.85
+  },
+  {
+    "code": "01109",
+    "market": "HK",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "华润置地",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01109/investment-01109-2026-11-12-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01109/investment-01109-2026-11-12-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "价值可估；D5原承接冻结及11/13付款/美国PPI实质事件窗口仍有效，R9/温度/R4和追加专项缺证未解除；持仓复评不等于失效或成交。",
+      "v50": {
+        "low": 20.932,
+        "base": 26.913,
+        "high": 32.894
+      },
+      "p1": {
+        "low": 14.811,
+        "base": 19.043,
+        "high": 23.274
+      },
+      "t1": {
+        "price_condition": "股价≥31.249港元/股"
+      }
+    },
+    "published": true,
+    "source_id": "ab52cec62e90c47ae31e24e6fa2a57b5e891c86569a19c1f776a68222c551535",
+    "available_at": "2026-11-13T00:22:22.811889+08:00",
+    "original_market_price": 31.38
+  },
+  {
+    "code": "01109",
+    "market": "HK",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "华润置地",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01109/investment-01109-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01109/investment-01109-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "完整估值可交付跟踪价：R9红利/底仓三项必查中公募持仓分位本轮未取得（港股口径无A股式基金持仓分位序列），按R9不得给完整买入型价格地图，entry/add资格受阻；现价31.02港元高于V50基准25.707与P1 22.704（分别+20.7%、+36.6%），安全边际为负；D8/R20内需暴露已按从严收入假设与cap下调计入本次估值。跟踪价不构成新增许可。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 18.423,
+        "base": 25.707,
+        "high": 34.892
+      },
+      "p1": {
+        "base": 22.704
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "ab52cec62e90c47ae31e24e6fa2a57b5e891c86569a19c1f776a68222c551535",
+    "available_at": "2026-11-13T00:22:22.811889+08:00",
+    "original_market_price": 31.38
+  },
+  {
+    "code": "01211",
+    "market": "HK",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "比亚迪-H",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01211/investment-01211-2026-11-12-price-map-codex-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01211/investment-01211-2026-11-12-research-codex-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5修复承接深化持续；R4/修复、温度及EU资格未全解除，R14与追加计划独立受限；价值仍可估，观察价不许可新增。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 42.879,
+        "base": 69.977,
+        "high": 100.23
+      },
+      "p1": {
+        "low": 26.02,
+        "base": 42.464,
+        "high": 60.823
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "506407ff9ac70d14b8be30545a1337b3e27802d07dba029d868ca65fc576ba83",
+    "available_at": "2026-11-13T00:22:54.940496+08:00",
+    "original_market_price": 69.2
+  },
+  {
+    "code": "01211",
+    "market": "HK",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "比亚迪-H",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01211/investment-01211-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/HK-01211/investment-01211-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复仍为「回退深化」（科创50 1309.84点低于1516.2），叠加R4仅部分成立、修复质量验证未完成、筹码/温度证据缺口与欧盟保障调查暴露未核，entry/add均受阻；公司事实与三季报可靠，价值可估，故保留V50/P1/T1为观察价，不构成任何新增资格或执行许可。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 38.092,
+        "base": 56.593,
+        "high": 78.226
+      },
+      "p1": {
+        "base": 45.892
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "506407ff9ac70d14b8be30545a1337b3e27802d07dba029d868ca65fc576ba83",
+    "available_at": "2026-11-13T00:22:54.940496+08:00",
+    "original_market_price": 69.2
+  },
+  {
+    "code": "01810",
+    "market": "HK",
+    "date": "2026-11-08",
+    "generator": "codex",
+    "name": "小米集团-W",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5旧承接冻结及11/9物价事件48h冻结均有效；盈利与现金修复、R14等独立资格限制未解除。基础业务可估，观察报价不授权新增，持仓须复评。",
+      "v50": {
+        "low": 9.977,
+        "base": 16.959,
+        "high": 26.464
+      },
+      "p1": {
+        "base": 9.248
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "f11ac9cdcaf971368785949f052598e345120aad94aa1870acadfad12fe29b6b",
+    "available_at": "2026-11-08T07:30:25.080474+08:00",
+    "original_market_price": 30.38
+  },
+  {
+    "code": "01810",
+    "market": "HK",
+    "date": "2026-11-08",
+    "generator": "dsh",
+    "name": "小米集团-W",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "研究资格受限：EARNINGS_QUALITY（盈利与现金流门槛未达）阻断entry/add，R14_ADD缺证限制加仓；仅给跟踪与观察价位。现价30.38港元已高于V50上沿27.977，属减仓评估区而非买入区",
+      "v50": {
+        "low": 13.746,
+        "base": 19.414,
+        "high": 27.977
+      },
+      "p1": {
+        "base": 14.455
+      },
+      "t1": {
+        "price_condition": "股价≥27.977港元/股"
+      }
+    },
+    "published": true,
+    "source_id": "f11ac9cdcaf971368785949f052598e345120aad94aa1870acadfad12fe29b6b",
+    "available_at": "2026-11-08T07:30:25.080474+08:00",
+    "original_market_price": 30.38
+  },
+  {
+    "code": "01952",
+    "market": "HK",
+    "date": "2026-11-04",
+    "generator": "codex",
+    "name": "云顶新耀-B",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01952/investment-01952-2026-11-04-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01952/investment-01952-2026-11-04-research-codex.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "价值可条件估计，但R4仅部分成立、盈利现金资格未齐；新增受限，取消本轮追加，R14加仓缺证独立保留，持仓现金质量需复评。",
+      "v50": {
+        "low": 5.905,
+        "base": 21.088,
+        "high": 45.076
+      },
+      "p1": {
+        "base": 14.235
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "fc0000680f9c4d1bb36581096fa4e25c4fb0ad0cea9caeced3e1a9ed87e3be97",
+    "available_at": "2026-11-04T22:28:33.113149+08:00",
+    "original_market_price": 25.24
+  },
+  {
+    "code": "01952",
+    "market": "HK",
+    "date": "2026-11-04",
+    "generator": "dsh",
+    "name": "云顶新耀-B",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01952/investment-01952-2026-11-04-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/HK-01952/investment-01952-2026-11-04-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": null,
+      "v50": {
+        "low": 18.097,
+        "base": 27.191,
+        "high": 37.422
+      },
+      "p1": {
+        "base": 18.062
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "fc0000680f9c4d1bb36581096fa4e25c4fb0ad0cea9caeced3e1a9ed87e3be97",
+    "available_at": "2026-11-04T22:28:33.113149+08:00",
+    "original_market_price": 25.24
+  },
+  {
+    "code": "02020",
+    "market": "HK",
+    "date": "2026-11-15",
+    "generator": "codex",
+    "name": "安踏体育",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-15/HK-02020/investment-02020-2026-11-15-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-15/HK-02020/investment-02020-2026-11-15-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R6相关48h窗口冻结；PUMA旧头寸与现金TRS的净资本桥无法约束，完整股权暂不可估；保留R4/R9/温度及仅add的R14，持仓须补证复评。",
+      "v50": null,
+      "p1": null,
+      "t1": {
+        "price_condition": "本轮不提供T1报价"
+      }
+    },
+    "published": true,
+    "source_id": "efe89ed39f8e3bf2cb8370ee98bb1f8482409735e9cb6a97caccde9a6ae7ce4a",
+    "available_at": "2026-11-15T07:30:04.807149+08:00",
+    "original_market_price": 79.1
+  },
+  {
+    "code": "02020",
+    "market": "HK",
+    "date": "2026-11-15",
+    "generator": "dsh",
+    "name": "安踏体育",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-15/HK-02020/investment-02020-2026-11-15-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-15/HK-02020/investment-02020-2026-11-15-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "R9红利/底仓三项拥挤输入中公募持仓分位与板块换手率分位缺失，按方法不能给完整买入型价格地图；价值可估（V50基准108.701港元、P1 78.265港元），以跟踪方式保留观察报价；市价79.10港元高于P1约1.1%，本轮不构成买入价位，且entry/add另受R9与R14约束。",
+      "v50": {
+        "low": 73.76,
+        "base": 108.701,
+        "high": 144.988
+      },
+      "p1": {
+        "base": 78.265
+      },
+      "t1": {
+        "price_condition": "接近V50基准时复核"
+      }
+    },
+    "published": true,
+    "source_id": "efe89ed39f8e3bf2cb8370ee98bb1f8482409735e9cb6a97caccde9a6ae7ce4a",
+    "available_at": "2026-11-15T07:30:04.807149+08:00",
+    "original_market_price": 79.1
+  },
+  {
+    "code": "02158",
+    "market": "HK",
+    "date": "2026-10-29",
+    "generator": "codex",
+    "name": "医渡科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-02158/investment-02158-2026-10-29-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-02158/investment-02158-2026-10-29-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "H2经营修复尚待持续兑现，库务内控资格缺证；本轮取消追加且R14成本/传导/OCF证据未核。可作资产锚条件估值，不具新增许可。",
+      "v50": {
+        "low": 2.003,
+        "base": 2.852,
+        "high": 3.942
+      },
+      "p1": {
+        "base": 1.601
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "898cb9e8aeaf50d970a0550d7e1d58b7cf9ad6b9c64ea3142215e1fedf367ac7",
+    "available_at": "2026-10-29T07:49:48.764332+08:00",
+    "original_market_price": 2.97
+  },
+  {
+    "code": "02158",
+    "market": "HK",
+    "date": "2026-10-29",
+    "generator": "dsh",
+    "name": "医渡科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-02158/investment-02158-2026-10-29-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-02158/investment-02158-2026-10-29-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "核心事实足以约束资产底价与经营价值，但负反馈修复的盈利兑现链尚未完成（FY2026 OCF -0.22亿元、剔除利息后经营利润为负），买入资格未成立；仅为可估参考价，不赋予新增资格。",
+      "v50": {
+        "low": 4.56,
+        "base": 5.029,
+        "high": 5.498
+      },
+      "p1": {
+        "low": 3.252,
+        "base": 3.587,
+        "high": 3.921
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "898cb9e8aeaf50d970a0550d7e1d58b7cf9ad6b9c64ea3142215e1fedf367ac7",
+    "available_at": "2026-10-29T07:49:48.764332+08:00",
+    "original_market_price": 2.97
+  },
+  {
+    "code": "02318",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "codex",
+    "name": "中国平安",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02318/investment-02318-2026-11-09-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02318/investment-02318-2026-11-09-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R5双损及高拥挤与验证弱未解除，中国/美国价格事件窗R6新增冻结；R9/TEMP缺证独立保留，R14及盈利追加限制仅约束add，持仓需复评。P1为冻结观察报价。",
+      "v50": {
+        "low": 59.77,
+        "base": 75.329,
+        "high": 93.056
+      },
+      "p1": {
+        "base": 55.021
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "a15b515cc6e07aa0542c85fe0602ee6bfad47774e495436ffe1a22e5d3549b94",
+    "available_at": "2026-11-09T12:26:12.553256+08:00",
+    "original_market_price": 53.15
+  },
+  {
+    "code": "02318",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "dsh",
+    "name": "中国平安",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02318/investment-02318-2026-11-09-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02318/investment-02318-2026-11-09-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "可估但买入资格受限：R9三项现值缺板块换手率分位（R9_CROWDING_EVIDENCE）、上游R5筹码主张的证据原文不可读（R5_HK02318_2026Q3_CROWD）、R14油价适用性未决（R14_HK02318_OIL_20261101），entry/add均为unknown；现价53.15港元高于观察P1 46.847港元，本包仅供研究与观察，不构成买入、加仓或执行许可。",
+      "v50": {
+        "low": 44.297,
+        "base": 58.014,
+        "high": 72.16
+      },
+      "p1": {
+        "base": 46.847
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "a15b515cc6e07aa0542c85fe0602ee6bfad47774e495436ffe1a22e5d3549b94",
+    "available_at": "2026-11-09T12:26:12.553256+08:00",
+    "original_market_price": 53.15
+  },
+  {
+    "code": "02513",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "codex",
+    "name": "智谱",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02513/investment-02513-2026-11-09-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02513/investment-02513-2026-11-09-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "正式中报显示持续研发后大额亏损、经营现金流消耗与融资依赖；最新自由现金及义务、可重复收入和经常回报模型仍未闭合。新增/加仓分别保留全部有效约束；现有持仓需现金流及股本告警复评，未确认逻辑失效。",
+      "v50": null,
+      "p1": null,
+      "t1": {
+        "price_condition": "本轮不提供T1报价"
+      }
+    }
+  },
+  {
+    "code": "02513",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "dsh",
+    "name": "智谱",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02513/investment-02513-2026-11-09-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-02513/investment-02513-2026-11-09-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "公司级两项硬失败仍成立（盈利弱而估值依赖远景；现金流差且融资依赖高），且估值三角不能同时被公开证据约束：2026H1收入9.54亿元、毛利2.52亿元、研发21.31亿元、经营亏损21.47亿元、经营现金流-33.74亿元；TTM/年化收入口径下EV约1,460.6亿元CNY，2027E收入45/70/100亿元与EV/Sales 8/14/20倍的组合给出约162.9-555.2港元/股诊断区间，跨越现价，任何单点V50都是伪精确。故本轮不产新V50/P1，T1不提供报价；frozen不是下单许可，entry/add均受阻，holding为复核。",
+      "v50": null,
+      "p1": null,
+      "t1": {
+        "price_condition": "本轮不提供T1报价"
+      }
+    }
+  },
+  {
+    "code": "06618",
+    "market": "HK",
+    "date": "2026-10-29",
+    "generator": "codex",
+    "name": "京东健康",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-06618/investment-06618-2026-10-29-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-06618/investment-06618-2026-10-29-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "R4仅部分成立、R9底仓护栏缺证，不提供完整买入型资格；R14成本传导未知及终局困难另限制追加。可估观察价不构成新增或交易许可。",
+      "v50": {
+        "low": 23.985,
+        "base": 37.778,
+        "high": 52.648
+      },
+      "p1": {
+        "base": 28.712
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "39d8f703844cbcd4d57b1ea679b7d2a8d415c7ae1a447f4ac8018bfb82ec10d1",
+    "available_at": "2026-10-29T07:50:10.237092+08:00",
+    "original_market_price": 36.44
+  },
+  {
+    "code": "06618",
+    "market": "HK",
+    "date": "2026-10-29",
+    "generator": "dsh",
+    "name": "京东健康",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-06618/investment-06618-2026-10-29-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-29/HK-06618/investment-06618-2026-10-29-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "公司可估并给出观察P1/T1；但R4紧缩下独立成立性仅部分成立、R9两项拥挤度现值缺证，entry/add不具备完整买入型资格，R14另保留加仓限制。观察价不构成新增许可。",
+      "v50": {
+        "low": 31.628,
+        "base": 41.518,
+        "high": 55.014
+      },
+      "p1": {
+        "base": 30.765
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "39d8f703844cbcd4d57b1ea679b7d2a8d415c7ae1a447f4ac8018bfb82ec10d1",
+    "available_at": "2026-10-29T07:50:10.237092+08:00",
+    "original_market_price": 36.44
+  },
+  {
+    "code": "06886",
+    "market": "HK",
+    "date": "2026-11-08",
+    "generator": "codex",
+    "name": "华泰证券-H",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-06886/investment-06886-2026-11-08-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-06886/investment-06886-2026-11-08-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5回退深化和11月9日国内CPI/PPI相关48小时窗口仍冻结新增；R4/TEMP资格缺证保留，追加另受R14及本轮计划取消限制。价值可估，持仓须复评。",
+      "v50": {
+        "low": 14.622,
+        "base": 17.547,
+        "high": 20.471
+      },
+      "p1": {
+        "base": 13.336
+      },
+      "t1": {
+        "price_condition": "股价≥20.471港元/股"
+      }
+    },
+    "published": true,
+    "source_id": "1bde27d7e5de84957b4526fe7664817bfb4efda52dc79c70b0c47b5a66dae752",
+    "available_at": "2026-11-08T07:30:48.570144+08:00",
+    "original_market_price": 14.63
+  },
+  {
+    "code": "06886",
+    "market": "HK",
+    "date": "2026-11-08",
+    "generator": "dsh",
+    "name": "华泰证券-H",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-06886/investment-06886-2026-11-08-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-06886/investment-06886-2026-11-08-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复处于“回退深化”（科创50于2026-11-06收1253点，低于1516.2点深化线），规则层冻结新承接、存量追加买入暂停；同时R9红利/底仓三项现值缺公募持仓分位与板块换手分位两项，买入资格未齐。公司事实可靠、估值可算，故保留观察P1与T1，但不具任何新建仓或加仓含义。",
+      "v50": {
+        "low": 15.903,
+        "base": 18.56,
+        "high": 21.737
+      },
+      "p1": {
+        "base": 14.293
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "1bde27d7e5de84957b4526fe7664817bfb4efda52dc79c70b0c47b5a66dae752",
+    "available_at": "2026-11-08T07:30:48.570144+08:00",
+    "original_market_price": 14.63
+  },
+  {
+    "code": "09961",
+    "market": "HK",
+    "date": "2026-11-08",
+    "generator": "codex",
+    "name": "携程集团",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-09961/investment-09961-2026-11-08-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-09961/investment-09961-2026-11-08-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "修复承接用途D5仍深化，且11/9中国CPI/PPI已进入相关前48h；整改、现金与紧缩独立成立性未完成，追加另受R14等限制。观察报价不赋新增资格。",
+      "v50": {
+        "low": 252.933,
+        "base": 372.006,
+        "high": 523.881
+      },
+      "p1": {
+        "low": 144.575,
+        "base": 212.638,
+        "high": 299.449
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "567d82dc2d434cfc427c690b1292368f35925656ae3087947d6b62d1e5f91092",
+    "available_at": "2026-11-08T07:31:11.576072+08:00",
+    "original_market_price": 350.4
+  },
+  {
+    "code": "09961",
+    "market": "HK",
+    "date": "2026-11-08",
+    "generator": "dsh",
+    "name": "携程集团",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-09961/investment-09961-2026-11-08-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/HK-09961/investment-09961-2026-11-08-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": "研究资格成立（Gate 通过、Precheck 警惕、R3 三项合取未成立、R1 追高否决未成立），但现价 350.40 港元高于 P1 311.502 港元，尚未进入买入评估区间；R14 油价压力桥缺证、本轮追加计划取消，entry 只表示研究资格，执行仍需价格与账户核验。",
+      "v50": {
+        "low": 313.328,
+        "base": 392.221,
+        "high": 508.112
+      },
+      "p1": {
+        "base": 311.502
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "567d82dc2d434cfc427c690b1292368f35925656ae3087947d6b62d1e5f91092",
+    "available_at": "2026-11-08T07:31:11.576072+08:00",
+    "original_market_price": 350.4
+  },
+  {
+    "code": "09988",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "codex",
+    "name": "阿里巴巴-W",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "拥挤与兑现弱、R13及实质暴露R6限制仍有效；价值可条件估计，entry/add阻断，holding须独立复评。",
+      "v50": {
+        "low": 25.852,
+        "base": 50.562,
+        "high": 85.735
+      },
+      "p1": {
+        "base": 37.921
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "75d3d9364c2e5517491d58e3b93cb9bb2a26f0b065a0925332a52ab4ae86077f",
+    "available_at": "2026-11-09T12:26:23.320416+08:00",
+    "original_market_price": 104.9
+  },
+  {
+    "code": "09988",
+    "market": "HK",
+    "date": "2026-11-09",
+    "generator": "dsh",
+    "name": "阿里巴巴-W",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "两项独立持续冻结（PRECHECK_CROWD_VERIFY：三年PE分位90.4%叠加2026年6月季经营利润同比-57%与自由现金流-44,670百万元；R13：长端利率仍处高位叠加2026-10-28 FOMC鹰派按住）与三项资格缺证（R1/R8/R3）仍未解除；公司业绩日历已公告（2026-11-19），窗口前48小时限制转为观察并已列预案，但过窗须按实际结果复评。价值可估、买入资格未恢复，保留观察P1与可论证T1。",
+      "v50": {
+        "low": 25.852,
+        "base": 50.562,
+        "high": 85.735
+      },
+      "p1": {
+        "base": 37.921
+      },
+      "t1": {
+        "price_condition": "股价≥85.735港元/股"
+      }
+    },
+    "published": true,
+    "source_id": "75d3d9364c2e5517491d58e3b93cb9bb2a26f0b065a0925332a52ab4ae86077f",
+    "available_at": "2026-11-09T12:26:23.320416+08:00",
+    "original_market_price": 104.9
+  },
+  {
+    "code": "300454",
+    "market": "SZ",
+    "date": "2026-11-14",
+    "generator": "codex",
+    "name": "深信服",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SZ-300454/investment-300454-2026-11-14-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SZ-300454/investment-300454-2026-11-14-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5既有多来源主张冲突仍unknown且未满足重建/公司复评；R8和温度限制entry/add，R14必要压力及传导证据未知仅另限add。价值可估，报价仅供观察。",
+      "v50": {
+        "low": 39.25,
+        "base": 72.99,
+        "high": 118.27
+      },
+      "p1": {
+        "base": 51.09
+      },
+      "t1": {
+        "price_condition": "股价≥118.27元/股"
+      }
+    },
+    "published": true,
+    "source_id": "683651284e0f9f66988277be3d9cb5a8fa16e724bbc25a9ac069dedc4e6d0059",
+    "available_at": "2026-11-14T07:32:43.237917+08:00",
+    "original_market_price": 114.28
+  },
+  {
+    "code": "300748",
+    "market": "SZ",
+    "date": "2026-10-28",
+    "generator": "codex",
+    "name": "金力永磁",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SZ-300748/investment-300748-2026-10-28-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SZ-300748/investment-300748-2026-10-28-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "负反馈修复D5深化及R6相关窗口未解除；价值可估，entry/add受阻，R14缺证另限制add，持仓旧事件影响待复评",
+      "v50": {
+        "low": 12.8,
+        "base": 19.35,
+        "high": 27.78
+      },
+      "p1": {
+        "base": 13.35
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "f1e800159280a29f698a44fec8ce242e74a186f1a6dd1468690a2ea55ce82638",
+    "available_at": "2026-10-28T07:48:08.619582+08:00",
+    "original_market_price": 23.91
+  },
+  {
+    "code": "300748",
+    "market": "SZ",
+    "date": "2026-10-28",
+    "generator": "dsh",
+    "name": "金力永磁",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SZ-300748/investment-300748-2026-10-28-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SZ-300748/investment-300748-2026-10-28-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复回退深化（新承接冻结、存量追加暂停）与FOMC 10/27-28声明前48小时窗口同时生效；R14公司成本暴露与OCF桥接缺证，仅限加仓。价值可估（V50 11.11/19.47/28.60元，观察P1 12.38元），买入资格未恢复。",
+      "v50": {
+        "low": 11.11,
+        "base": 19.47,
+        "high": 28.6
+      },
+      "p1": {
+        "base": 12.38
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "f1e800159280a29f698a44fec8ce242e74a186f1a6dd1468690a2ea55ce82638",
+    "available_at": "2026-10-28T07:48:08.619582+08:00",
+    "original_market_price": 23.91
+  },
+  {
+    "code": "300750",
+    "market": "SZ",
+    "date": "2026-10-21",
+    "generator": "claude",
+    "name": "宁德时代-A",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SZ-300750/investment-300750-2026-10-21-price-map-claude.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SZ-300750/investment-300750-2026-10-21-research-claude.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "公司事实可靠、价值可估（V50 172.23/287.43/394.12 元），但买入与加仓均受持续研究限制：D5 负反馈修复处『回退深化』，2026-10-20 科创50 收 1,342.42 点（低于 1,516.2）、2026-10-19 沪深京成交约 1.45 万亿元（低于 1.6 万亿元），两项深化线继续命中，[R21] 对称退出三项合取不满足，承接候选池整体冻结、存量追加买入暂停。同时 2026Q3 季报显示现金转化恶化（9M OCF −23.60%、OCF/归母 0.955、Q3 单季仅 14.08 亿元），Precheck#3 转不通过、持仓进入复评；毛利率同比 −5.11pp、归母同比降至 +14.54%。观察 P1 与 T1 仅为复核参考，不含新开仓、加仓或执行含义。",
+      "v50": {
+        "low": 172.23,
+        "base": 287.43,
+        "high": 394.12
+      },
+      "p1": {
+        "base": 173.22
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "469cb54b8177c6bd61c286c0528d6c8a32b042c1428f06c0c9fb549927c1d9f9",
+    "available_at": "2026-10-21T07:35:45.031776+08:00",
+    "original_market_price": 259.08
+  },
+  {
+    "code": "300750",
+    "market": "SZ",
+    "date": "2026-10-21",
+    "generator": "codex",
+    "name": "宁德时代-A",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SZ-300750/investment-300750-2026-10-21-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SZ-300750/investment-300750-2026-10-21-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "价值可估；接续低位价值承接候选的D5持续冻结，重建未验证，TEMP未知且R4部分成立；追加计划独立取消。Q3现金弱化触发holding复评，尚未确认逻辑失效。",
+      "v50": {
+        "low": 224.06,
+        "base": 315.09,
+        "high": 427.9
+      },
+      "p1": {
+        "base": 201.79,
+        "low": 143.5,
+        "high": 274.04
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "469cb54b8177c6bd61c286c0528d6c8a32b042c1428f06c0c9fb549927c1d9f9",
+    "available_at": "2026-10-21T07:35:45.031776+08:00",
+    "original_market_price": 259.08
+  },
+  {
+    "code": "300760",
+    "market": "SZ",
+    "date": "2026-11-13",
+    "generator": "codex",
+    "name": "迈瑞医疗",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-300760/investment-300760-2026-11-13-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-300760/investment-300760-2026-11-13-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5持续冻结未解除，11月13日美国PPI事件窗口需事后逐股复评；entry/add分别保留全部资格缺证，holding独立复评。价值可估不等于新增获准。",
+      "v50": {
+        "low": 130.93,
+        "base": 166.53,
+        "high": 209.23
+      },
+      "p1": {
+        "low": 95.5,
+        "base": 121.47,
+        "high": 152.62
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "0397b1b8d21c116c302b4c595789865c6187e1914fce2de77bc4997829783eb3",
+    "available_at": "2026-11-13T07:32:54.366104+08:00",
+    "original_market_price": 177.51
+  },
+  {
+    "code": "300760",
+    "market": "SZ",
+    "date": "2026-11-13",
+    "generator": "dsh",
+    "name": "迈瑞医疗",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-300760/investment-300760-2026-11-13-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SZ-300760/investment-300760-2026-11-13-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5 负反馈修复回退深化（科创50 2026-11-12 收 1309.84 点，低于 1516.2）直接冻结新增；R4 紧缩下独立成立性部分成立、R9/温度缺证、追加计划取消与 R14 油价证据缺口进一步限制买入资格。价值可估但价格无安全边际，观察 P1/T1 不具执行含义。",
+      "v50": {
+        "low": 107.39,
+        "base": 151.09,
+        "high": 200.31
+      },
+      "p1": {
+        "base": 110.21
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "0397b1b8d21c116c302b4c595789865c6187e1914fce2de77bc4997829783eb3",
+    "available_at": "2026-11-13T07:32:54.366104+08:00",
+    "original_market_price": 177.51
+  },
+  {
+    "code": "600011",
+    "market": "SH",
+    "date": "2026-10-28",
+    "generator": "codex",
+    "name": "华能国际",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SH-600011/investment-600011-2026-10-28-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SH-600011/investment-600011-2026-10-28-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "实质FOMC窗口已入48小时，新增与追加冻结；R9与R4限制延续，追加另有取消计划及R14压力证据缺口，盈利弱化触发持仓复评。",
+      "v50": {
+        "low": 2.55,
+        "base": 4.41,
+        "high": 6.73
+      },
+      "p1": {
+        "low": 1.84,
+        "base": 3.18,
+        "high": 4.85
+      },
+      "t1": {
+        "price_condition": "股价≥6.39元/股"
+      }
+    },
+    "published": true,
+    "source_id": "475d3bc3ebc5553609424a83ae110357a37bee7d943a843dd2edf40c985b82d8",
+    "available_at": "2026-10-28T07:47:26.234075+08:00",
+    "original_market_price": 7.16
+  },
+  {
+    "code": "600011",
+    "market": "SH",
+    "date": "2026-10-28",
+    "generator": "dsh",
+    "name": "华能国际",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SH-600011/investment-600011-2026-10-28-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-28/SH-600011/investment-600011-2026-10-28-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R6 事件窗口临时冻结（FOMC 2026-10-27/28，声明/发布会北京时间 10-29 02:00/02:30，48h 窗口在册）叠加公司盈利兑现转弱与 R9/R14 资格缺口：2026Q3 归母 -77.84%、单季毛利率 11.41%、9M 归母 -47.29%，现货煤 1,034 元/吨（+43%）；entry/add 均阻断，P1 为观察/跟踪参考，不构成买入许可。",
+      "v50": {
+        "low": 2.72,
+        "base": 4.55,
+        "high": 7.19
+      },
+      "p1": {
+        "low": 1.96,
+        "base": 3.28,
+        "high": 5.18
+      },
+      "t1": {
+        "price_condition": "股价≥7.19元/股"
+      }
+    },
+    "published": true,
+    "source_id": "475d3bc3ebc5553609424a83ae110357a37bee7d943a843dd2edf40c985b82d8",
+    "available_at": "2026-10-28T07:47:26.234075+08:00",
+    "original_market_price": 7.16
+  },
+  {
+    "code": "600031",
+    "market": "SH",
+    "date": "2026-10-30",
+    "generator": "codex",
+    "name": "三一重工",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-600031/investment-600031-2026-10-30-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-600031/investment-600031-2026-10-30-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "R4独立成立性仅部分确认，entry/add受限；R14压力现金桥缺证独立限制add，持仓需复评。",
+      "v50": {
+        "low": 15.53,
+        "base": 20.83,
+        "high": 27.41
+      },
+      "p1": {
+        "base": 16.33
+      },
+      "t1": {
+        "price_condition": "股价≥27.41元/股"
+      }
+    },
+    "published": true,
+    "source_id": "927344bcff6d8fd4b24463b8b81c6d2aa611859efe34222d06960ecee3bd4ece",
+    "available_at": "2026-10-30T07:50:16.288363+08:00",
+    "original_market_price": 18.29
+  },
+  {
+    "code": "600031",
+    "market": "SH",
+    "date": "2026-10-30",
+    "generator": "dsh",
+    "name": "三一重工",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-600031/investment-600031-2026-10-30-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-600031/investment-600031-2026-10-30-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": "研究资格成立（盈利兑现+周期反转主线、非追高、非双损），但R14油价压力缺证、D5回退深化与中度风险取消追加三项限制add；entry未受限，现价18.29元高于P1 14.55元，到价与账户条件由运行时判断",
+      "v50": {
+        "low": 12.11,
+        "base": 19.34,
+        "high": 27.79
+      },
+      "p1": {
+        "base": 14.55
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "927344bcff6d8fd4b24463b8b81c6d2aa611859efe34222d06960ecee3bd4ece",
+    "available_at": "2026-10-30T07:50:16.288363+08:00",
+    "original_market_price": 18.29
+  },
+  {
+    "code": "600036",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "招商银行",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600036/investment-600036-2026-11-12-price-map-codex-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600036/investment-600036-2026-11-12-research-codex-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "宏观相关事件事后净影响未齐；R9/R4/TEMP资格及独立追加约束未解除。公司价值仍可估，首笔与加仓均blocked，存量review_required；报价仅供观察。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 41.66,
+        "base": 52.38,
+        "high": 64.44
+      },
+      "p1": {
+        "base": 38.33
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "a85d4a56305a2c019ba31192b1eeb8e4d5fa68ef6c3f47ca3556ec17fd04c76f",
+    "available_at": "2026-11-13T00:23:00.427144+08:00",
+    "original_market_price": 42.56
+  },
+  {
+    "code": "600036",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "招商银行",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600036/investment-600036-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600036/investment-600036-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R9红利拥挤度三项中公募基金持仓分位缺证，按框架不给完整买入型Price Map，交付跟踪价位；价值可估，V50 38.54/43.80/49.98元、观察P1 34.31元、T1接近V50上沿（49.98元）；现价42.63元高于P1 24.2%，无安全边际；add另受D5回退深化与R14油价经信贷传导缺证限制；holding无失效证据。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 38.54,
+        "base": 43.8,
+        "high": 49.98
+      },
+      "p1": {
+        "base": 34.31
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "a85d4a56305a2c019ba31192b1eeb8e4d5fa68ef6c3f47ca3556ec17fd04c76f",
+    "available_at": "2026-11-13T00:23:00.427144+08:00",
+    "original_market_price": 42.56
+  },
+  {
+    "code": "600048",
+    "market": "SH",
+    "date": "2026-11-02",
+    "generator": "codex",
+    "name": "保利发展",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-600048/investment-600048-2026-11-02-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-600048/investment-600048-2026-11-02-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "决定性Gate证据未齐：财报验证弱、预期差偏负已知，极拥挤及温度分支未知；冻结新增，保留条件观察价值。盈利资格与R14加仓缺证分别保留，持仓须复评。",
+      "v50": {
+        "low": 0.8,
+        "base": 3.04,
+        "high": 5.05
+      },
+      "p1": {
+        "base": 2.17
+      },
+      "t1": {
+        "price_condition": "股价≥5.05元/股"
+      }
+    },
+    "published": true,
+    "source_id": "5548fdb74c6c7683d3409536b88918d5900fa425ab3dfccee583bd0355493e48",
+    "available_at": "2026-11-02T08:00:56.115872+08:00",
+    "original_market_price": 5.4
+  },
+  {
+    "code": "600048",
+    "market": "SH",
+    "date": "2026-11-02",
+    "generator": "dsh",
+    "name": "保利发展",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-600048/investment-600048-2026-11-02-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-600048/investment-600048-2026-11-02-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5 负反馈修复=回退深化（科创50 2026-10-30 收 1160.84 低于 1516.2）冻结新承接候选与存量追加，新建仓与加仓均受阻；公司事实可靠，仍给观察 P1 与可论证 T1。现价 5.40 元高于 V50 基准 2.75 元，亦无安全边际。",
+      "v50": {
+        "low": 1.1,
+        "base": 2.75,
+        "high": 6.33
+      },
+      "p1": {
+        "base": 1.9
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "5548fdb74c6c7683d3409536b88918d5900fa425ab3dfccee583bd0355493e48",
+    "available_at": "2026-11-02T08:00:56.115872+08:00",
+    "original_market_price": 5.4
+  },
+  {
+    "code": "600050",
+    "market": "SH",
+    "date": "2026-11-03",
+    "generator": "codex",
+    "name": "中国联通",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-600050/investment-600050-2026-11-03-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-600050/investment-600050-2026-11-03-research-codex.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "价值可估，但盈利恢复、R9及TEMP的新增资格仍未满足；R14另限加仓，持仓保留盈利/分红复评。",
+      "v50": {
+        "low": 1.95,
+        "base": 2.87,
+        "high": 3.88
+      },
+      "p1": {
+        "base": 2.36
+      },
+      "t1": {
+        "price_condition": "股价≥3.88元/股"
+      }
+    },
+    "published": true,
+    "source_id": "3ffc8a9d57f25ea3044a4ca786b328f9d227e422536775cbc67756c1ba37bbb4",
+    "available_at": "2026-11-03T07:30:43.188168+08:00",
+    "original_market_price": 4.45
+  },
+  {
+    "code": "600050",
+    "market": "SH",
+    "date": "2026-11-03",
+    "generator": "dsh",
+    "name": "中国联通",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-600050/investment-600050-2026-11-03-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-600050/investment-600050-2026-11-03-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "盈利兑现链未达标（1—9 月归母 -33.8%、Q3 单季 -31.3%、毛利率同比 -2.34pp）、红利锚中断（2026 中期不派息）、D5 回退深化与 R9 资格缺证使 entry/add 受限，且现价 4.45 元高于 V50 上沿 3.98 元 11.8%；V50/P1/T1 仅作跟踪与减仓评估参考，不构成买入资格。",
+      "v50": {
+        "low": 2.53,
+        "base": 3.18,
+        "high": 3.98
+      },
+      "p1": {
+        "base": 2.49
+      },
+      "t1": {
+        "price_condition": "股价≥3.98元/股"
+      }
+    },
+    "published": true,
+    "source_id": "3ffc8a9d57f25ea3044a4ca786b328f9d227e422536775cbc67756c1ba37bbb4",
+    "available_at": "2026-11-03T07:30:43.188168+08:00",
+    "original_market_price": 4.45
+  },
+  {
+    "code": "600066",
+    "market": "SH",
+    "date": "2026-11-13",
+    "generator": "codex",
+    "name": "宇通客车",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SH-600066/investment-600066-2026-11-13-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SH-600066/investment-600066-2026-11-13-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5原低位承接计划冻结未解除；R9/R4独立限制新增，R14必要证据缺口及原追加计划取消限制加仓；公司价值可估，观察价格不构成许可。",
+      "v50": {
+        "low": 16.26,
+        "base": 23.5,
+        "high": 35.66
+      },
+      "p1": {
+        "base": 16.45
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "1ccb2311cdedcaf8d6766a055d7c4f92cf5e26c04e15c3a700f350ada91f5003",
+    "available_at": "2026-11-13T07:31:02.869642+08:00",
+    "original_market_price": 30.12
+  },
+  {
+    "code": "600089",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "特变电工",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600089/investment-600089-2026-11-12-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600089/investment-600089-2026-11-12-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "UFLPA专项暴露/预案及事后复评未闭合，D5来源用途冲突保留未知冻结；R4资格仍受限，追加另受项目资金、成本及资源压力证据限制。观察估值不构成新增许可。",
+      "v50": {
+        "low": 8.85,
+        "base": 13.62,
+        "high": 19.01
+      },
+      "p1": {
+        "base": 9.73
+      },
+      "t1": {
+        "price_condition": "股价≥19.01元/股"
+      }
+    },
+    "published": true,
+    "source_id": "1a5dce89f1385e5acdc671691027380fe0804e570797e369d4495445a978932d",
+    "available_at": "2026-11-13T00:22:28.106331+08:00",
+    "original_market_price": 18.32
+  },
+  {
+    "code": "600089",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "特变电工",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600089/investment-600089-2026-11-12-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600089/investment-600089-2026-11-12-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复仍为回退深化（科创50 2026-11-11收1300.38点、11-12读数1309.84点，远低于1516.2；R21三日合取未满足），新承接候选整体冻结、entry/add受阻；公司事实可靠、价值可估，保留观察V50/P1与可论证T1。",
+      "v50": {
+        "low": 11.12,
+        "base": 15.78,
+        "high": 22.25
+      },
+      "p1": {
+        "base": 11.86
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "1a5dce89f1385e5acdc671691027380fe0804e570797e369d4495445a978932d",
+    "available_at": "2026-11-13T00:22:28.106331+08:00",
+    "original_market_price": 18.32
+  },
+  {
+    "code": "600276",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "codex",
+    "name": "恒瑞医药-A",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600276/investment-600276-2026-11-05-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600276/investment-600276-2026-11-05-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5持续冻结未解除；R4、TEMP、R19等必要资格未齐。价值可估，保留冻结观察报价；新增与加仓分别受限，持仓须复评。",
+      "v50": {
+        "low": 22.78,
+        "base": 32.99,
+        "high": 49.51
+      },
+      "p1": {
+        "base": 21.89,
+        "low": 15.11,
+        "high": 32.85
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "6f59cc25182f64dd3c255bbf70c3fe3ce98dce7e53ecc0d5da2bd4cd48065583",
+    "available_at": "2026-11-05T22:20:42.696857+08:00",
+    "original_market_price": 49.05
+  },
+  {
+    "code": "600276",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "dsh",
+    "name": "恒瑞医药-A",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600276/investment-600276-2026-11-05-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600276/investment-600276-2026-11-05-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "价值可估：V50 22.56/32.18/42.63元、P1 15.13/21.59/28.60元，模型与五项折扣较2026-10-28同端基线未变（三季报后无新的2027年盈利证据，FDA受理与优先审评属管线正面但不计入2027基准）；entry受R19规划第二环缺证、R4无降息下仅部分成立与温度/R1分位缺证阻断，add另受R13长久期、R14成本桥、诺和交割与追加取消阻断，holding因产品增速与创新药指引缺口需复评；现价49.05元高于V50上沿42.63元15.1%、高于P1高情景28.60元71.5%，不提供买入型地图，也不构成卖出或成交指令。",
+      "v50": {
+        "low": 22.56,
+        "base": 32.18,
+        "high": 42.63
+      },
+      "p1": {
+        "base": 21.59,
+        "low": 15.13,
+        "high": 28.6
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "6f59cc25182f64dd3c255bbf70c3fe3ce98dce7e53ecc0d5da2bd4cd48065583",
+    "available_at": "2026-11-05T22:20:42.696857+08:00",
+    "original_market_price": 49.05
+  },
+  {
+    "code": "600406",
+    "market": "SH",
+    "date": "2026-11-14",
+    "generator": "codex",
+    "name": "国电南瑞",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-600406/investment-600406-2026-11-14-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-600406/investment-600406-2026-11-14-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5既有承接计划尚未完成重建；R4、R9及追加盈利现金/R14必要证据限制仍在。近端价值可估，新PPI剪刀差扩大使残余现金折扣上调；持仓现金复评不等于确认失效或执行减仓。",
+      "v50": {
+        "low": 17.43,
+        "base": 21.1,
+        "high": 25.64
+      },
+      "p1": {
+        "low": 12.3,
+        "base": 14.89,
+        "high": 18.09
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "94ee729f527bfbdbc9aa990c4e477b3179203609d93a7fa3095a194ff3629092",
+    "available_at": "2026-11-14T07:31:13.342024+08:00",
+    "original_market_price": 23.26
+  },
+  {
+    "code": "600406",
+    "market": "SH",
+    "date": "2026-11-14",
+    "generator": "dsh",
+    "name": "国电南瑞",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-600406/investment-600406-2026-11-14-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-600406/investment-600406-2026-11-14-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "公司事实可靠、价值可估，但entry/add均受D5回退深化、R4部分成立、R9两项分位缺证与盈利/现金双弱限制，只给跟踪价位；现价23.26元距V50上沿23.38元约-0.5%，按T1进入减仓/卖出评估，不自动清仓。",
+      "v50": {
+        "low": 17.71,
+        "base": 20.56,
+        "high": 23.38
+      },
+      "p1": {
+        "base": 15.3,
+        "low": 13.18,
+        "high": 17.4
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "94ee729f527bfbdbc9aa990c4e477b3179203609d93a7fa3095a194ff3629092",
+    "available_at": "2026-11-14T07:31:13.342024+08:00",
+    "original_market_price": 23.26
+  },
+  {
+    "code": "600660",
+    "market": "SH",
+    "date": "2026-10-21",
+    "generator": "claude",
+    "name": "福耀玻璃",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SH-600660/investment-600660-2026-10-21-price-map-claude.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SH-600660/investment-600660-2026-10-21-research-claude.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": "研究资格成立但不含价格执行含义：稳态现金流型全球汽车玻璃龙头，2026 年 1-9 月剔除汇兑后利润总额同比 +1.18%、毛利率 38.56% 为近七年最高、OCF/归母 1.38、净负债基本为零、分红率连续三年 58%-63%；未命中任何硬失败与冻结 Gate。2026-10-20 收盘 55.25 元高于本轮 P1 基准 45.60 元 21.2%，价格是否进入 P1 由运行时判断，本轮不给执行许可。追加买入已按 Precheck 警惕取消（ADD_PLAN_CANCELLED）。",
+      "v50": {
+        "low": 45.38,
+        "base": 60.65,
+        "high": 78.48
+      },
+      "p1": {
+        "base": 45.6,
+        "low": 34.13,
+        "high": 59.01
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "0e5233c5e8805f05e2e94cc0c7639e91f7e71ea6b74a6ef7cce01dd53a0549a2",
+    "available_at": "2026-10-21T07:35:23.174304+08:00",
+    "original_market_price": 55.25
+  },
+  {
+    "code": "600660",
+    "market": "SH",
+    "date": "2026-10-21",
+    "generator": "codex",
+    "name": "福耀玻璃",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SH-600660/investment-600660-2026-10-21-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-21/SH-600660/investment-600660-2026-10-21-research-codex.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "稳态现金流公司价值可估；R9公募持仓分位/同日利差及TEMP必要资格证据未齐，entry/add均unknown，暂为跟踪。三季报事后复评未确认核心盈利现金流失效；D5不适用于本轮独立财报复评。 追加另受R14_FY_OIL130成本传导缺证限制。",
+      "v50": {
+        "low": 43.97,
+        "base": 57.84,
+        "high": 75.72
+      },
+      "p1": {
+        "base": 46.28
+      },
+      "t1": {
+        "price_condition": "股价≥75.72元/股"
+      }
+    },
+    "published": true,
+    "source_id": "0e5233c5e8805f05e2e94cc0c7639e91f7e71ea6b74a6ef7cce01dd53a0549a2",
+    "available_at": "2026-10-21T07:35:23.174304+08:00",
+    "original_market_price": 55.25
+  },
+  {
+    "code": "600875",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "codex",
+    "name": "东方电气",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600875/investment-600875-2026-11-05-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600875/investment-600875-2026-11-05-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "11月5日业绩说明会相关窗口冻结；TEMP、现金匹配及R14资格缺证持续，追加取消与持仓复评独立保留。",
+      "v50": {
+        "low": 12.95,
+        "base": 22.07,
+        "high": 32.79
+      },
+      "p1": {
+        "base": 15.72
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "75ffa851230603a89e4d2040fdb18231ec43c166ea7b0be522c6f4bfef521391",
+    "available_at": "2026-11-05T22:20:47.470768+08:00",
+    "original_market_price": 23.18
+  },
+  {
+    "code": "600875",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "dsh",
+    "name": "东方电气",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600875/investment-600875-2026-11-05-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600875/investment-600875-2026-11-05-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复回退深化（科创50 1160.84 < 1516.2，R21三项合取未满足）冻结低位承接候选池并暂停追加；同时R14成本转嫁输入缺证取消本轮追加计划。基本面事实可靠，故保留完整V50/V5与观察P1/T1，新建仓与追加均无研究资格；即使解除D5，现价23.18元仍高于P1 18.48元，价格条件亦未满足。",
+      "v50": {
+        "low": 18.64,
+        "base": 23.49,
+        "high": 29.0
+      },
+      "p1": {
+        "base": 18.48
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "75ffa851230603a89e4d2040fdb18231ec43c166ea7b0be522c6f4bfef521391",
+    "available_at": "2026-11-05T22:20:47.470768+08:00",
+    "original_market_price": 23.18
+  },
+  {
+    "code": "600887",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "codex",
+    "name": "伊利股份",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600887/investment-600887-2026-11-05-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600887/investment-600887-2026-11-05-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "经营修复有证据，R9、温度、盈利确认、R4和期后现金期限资格未齐；加仓另有R14及计划限制，持仓需逾期担保与资金复评。",
+      "v50": {
+        "low": 21.82,
+        "base": 29.03,
+        "high": 37.55
+      },
+      "p1": {
+        "base": 23.45
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "9be92a2090bee8f06b17d98b653a08c9906f550e9e2d7c2bb5427ef5b28ea618",
+    "available_at": "2026-11-05T22:20:52.093510+08:00",
+    "original_market_price": 30.71
+  },
+  {
+    "code": "600887",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "dsh",
+    "name": "伊利股份",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600887/investment-600887-2026-11-05-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-600887/investment-600887-2026-11-05-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": "稳态现金流型，正常化盈利与分红支撑估值；现价30.71高于P1 27.83，研究资格具备但价格未到；add受R9拥挤与R14缺证限制",
+      "v50": {
+        "low": 28.16,
+        "base": 34.3,
+        "high": 41.1
+      },
+      "p1": {
+        "base": 27.83
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "9be92a2090bee8f06b17d98b653a08c9906f550e9e2d7c2bb5427ef5b28ea618",
+    "available_at": "2026-11-05T22:20:52.093510+08:00",
+    "original_market_price": 30.71
+  },
+  {
+    "code": "600900",
+    "market": "SH",
+    "date": "2026-11-04",
+    "generator": "codex",
+    "name": "长江电力",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/SH-600900/investment-600900-2026-11-04-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/SH-600900/investment-600900-2026-11-04-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "16长电01兑付及期后现金复评缺证、11/4业绩说明会窗口仍冻结；R4/R9限制继续，add另有取消计划及R14缺证，持仓已触发电量/现金/高PB等复评。",
+      "v50": {
+        "low": 21.19,
+        "base": 26.09,
+        "high": 32.04
+      },
+      "p1": {
+        "low": 17.4,
+        "base": 21.42,
+        "high": 26.31
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "26244acf937c25b56049c4290aef2358af8510a10f03bb1a610b59fbe8702a38",
+    "available_at": "2026-11-04T22:43:24.775275+08:00",
+    "original_market_price": 29.86
+  },
+  {
+    "code": "600900",
+    "market": "SH",
+    "date": "2026-11-04",
+    "generator": "dsh",
+    "name": "长江电力",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/SH-600900/investment-600900-2026-11-04-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-04/SH-600900/investment-600900-2026-11-04-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "三季报落地后价值可估（V50 22.07/25.83/30.74元，P1 17.64/21.21/25.24元）；红利拥挤度三项已用公开序列补齐并解除R9（公募2.55%、板块换手分位16.1%、利差1.73pp），但entry/add仍受R4无降息下仅部分成立与追加计划取消限制，holding因PB近一年87.2%分位需持仓复评；不提供买入型地图，价格与账户条件另由运行时核验。",
+      "v50": {
+        "low": 21.48,
+        "base": 25.83,
+        "high": 30.74
+      },
+      "p1": {
+        "base": 21.21,
+        "low": 17.64,
+        "high": 25.24
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "26244acf937c25b56049c4290aef2358af8510a10f03bb1a610b59fbe8702a38",
+    "available_at": "2026-11-04T22:43:24.775275+08:00",
+    "original_market_price": 29.86
+  },
+  {
+    "code": "600938",
+    "market": "SH",
+    "date": "2026-11-08",
+    "generator": "codex",
+    "name": "中国海油",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SH-600938/investment-600938-2026-11-08-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SH-600938/investment-600938-2026-11-08-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "原FOMC路径回撤及逐股解除证据未齐；R4部分成立、R9及公告/现金资格缺口并存，追加另受R14未知和原取消计划限制。价值可估，观察报价不代表新增许可。",
+      "v50": {
+        "low": 20.45,
+        "base": 28.4,
+        "high": 38.19
+      },
+      "p1": {
+        "low": 14.6,
+        "base": 20.28,
+        "high": 27.26
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "b64d60eab607e59e4b599a251a59dbe18893529994394302766e9a68d9d61390",
+    "available_at": "2026-11-08T07:31:37.149806+08:00",
+    "original_market_price": 31.28
+  },
+  {
+    "code": "600938",
+    "market": "SH",
+    "date": "2026-11-08",
+    "generator": "dsh",
+    "name": "中国海油",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SH-600938/investment-600938-2026-11-08-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-08/SH-600938/investment-600938-2026-11-08-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": "Gate 通过、R9 三项现值齐全且均未触发拥挤，研究资格成立；现价 31.28 元高于 P1 21.90 元 42.8%，价格与执行条件由运行时判断，本轮不给执行许可。追加买入受 D5 规则层存量追加买入暂停限制（add blocked），不影响首笔研究资格。",
+      "v50": {
+        "low": 21.53,
+        "base": 27.87,
+        "high": 34.0
+      },
+      "p1": {
+        "base": 21.9
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "b64d60eab607e59e4b599a251a59dbe18893529994394302766e9a68d9d61390",
+    "available_at": "2026-11-08T07:31:37.149806+08:00",
+    "original_market_price": 31.28
+  },
+  {
+    "code": "600988",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "赤峰黄金",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-price-map-codex-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-research-codex-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "正常化价值可估；Q3归母率18.0241%与产量成本恢复证据不足，entry/add受阻，原加仓计划及R14/R17限制未解除；holding须减仓复评。当前无仍有效全局冻结，观察报价不是执行许可。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 13.71,
+        "base": 21.36,
+        "high": 35.72
+      },
+      "p1": {
+        "base": 14.58,
+        "low": 9.37,
+        "high": 24.39
+      },
+      "t1": {
+        "price_condition": "股价≥35.72元/股"
+      }
+    },
+    "published": true,
+    "source_id": "7c8d49f293db11a825bf62dc30d67f3e32800b2c7cefe15153f4f6a31ac322d1",
+    "available_at": "2026-11-13T00:23:06.093592+08:00",
+    "original_market_price": 39.3
+  },
+  {
+    "code": "600988",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "赤峰黄金",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-600988/investment-600988-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "价值可估但买入资格不成立：2026Q3单季归母-41.84%、AISC 494.31元/克(+38.71%)、全年目标下调至12.5-13吨，entry与add均被持续约束阻断；11/11收盘39.30元高于V50上沿29.05元35.3%，T1处于减仓评估区间，持仓review_required。跟踪价不赋予新增资格。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 9.94,
+        "base": 17.41,
+        "high": 29.05
+      },
+      "p1": {
+        "base": 11.46
+      },
+      "t1": {
+        "price_condition": "股价≥29.05元/股"
+      }
+    },
+    "published": true,
+    "source_id": "7c8d49f293db11a825bf62dc30d67f3e32800b2c7cefe15153f4f6a31ac322d1",
+    "available_at": "2026-11-13T00:23:06.093592+08:00",
+    "original_market_price": 39.3
+  },
+  {
+    "code": "601021",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "春秋航空",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601021/investment-601021-2026-11-12-price-map-codex-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601021/investment-601021-2026-11-12-research-codex-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "温度资格未知、两个R4实例的盈利对冲未完成；R14仅加仓压力桥仍缺，持仓继续专项复评。可估观察价不赋予新增资格。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 21.04,
+        "base": 36.84,
+        "high": 57.68
+      },
+      "p1": {
+        "base": 29.47
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "df7b46aa1df78f01cd7461eb00fed1de546551c328687757a6ccd63141627bb7",
+    "available_at": "2026-11-13T00:23:11.683234+08:00",
+    "original_market_price": 44.91
+  },
+  {
+    "code": "601021",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "春秋航空",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601021/investment-601021-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601021/investment-601021-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "价值可估但买入资格未成立：R4在紧缩下仅部分成立、R14加仓证据未闭合，entry/add均为blocked；现价44.91元高于P1 31.32元约43.4%、高于基准V50 39.15元约14.7%，仅保留观察报价与T1评估起点，不构成买入或执行许可。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 16.95,
+        "base": 39.15,
+        "high": 63.36
+      },
+      "p1": {
+        "base": 31.32
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "df7b46aa1df78f01cd7461eb00fed1de546551c328687757a6ccd63141627bb7",
+    "available_at": "2026-11-13T00:23:11.683234+08:00",
+    "original_market_price": 44.91
+  },
+  {
+    "code": "601058",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "赛轮轮胎",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601058/investment-601058-2026-11-12-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601058/investment-601058-2026-11-12-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "11/13美国PPI有实质外汇及融资暴露，已进入R6前48小时窗口；公司价值可估，PC1/R4及追加R14/项目限制未解除，持仓仍需复评。",
+      "v50": {
+        "low": 5.47,
+        "base": 11.04,
+        "high": 17.08
+      },
+      "p1": {
+        "base": 7.71
+      },
+      "t1": {
+        "price_condition": "股价≥17.08元/股"
+      }
+    },
+    "published": true,
+    "source_id": "6e75dee23b8d26dcc45683e98ef32f1e3e84749c7b5f37e66e5a380d40ed192d",
+    "available_at": "2026-11-13T00:22:33.479742+08:00",
+    "original_market_price": 12.29
+  },
+  {
+    "code": "601058",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "赛轮轮胎",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601058/investment-601058-2026-11-12-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601058/investment-601058-2026-11-12-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复回退深化（科创50 2026-11-11收1300.38，低于1516.2深化线与1577.36重建线；R21同组三日三项未达），叠加R9资格缺证（公募持仓分位缺失）与R14油价压力结论unknown；H1-MARGIN持仓复评未决。估值事实可靠，保留观察价；entry与add均受阻。",
+      "v50": {
+        "low": 8.94,
+        "base": 13.14,
+        "high": 20.03
+      },
+      "p1": {
+        "base": 10.09
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "6e75dee23b8d26dcc45683e98ef32f1e3e84749c7b5f37e66e5a380d40ed192d",
+    "available_at": "2026-11-13T00:22:33.479742+08:00",
+    "original_market_price": 12.29
+  },
+  {
+    "code": "601088",
+    "market": "SH",
+    "date": "2026-10-30",
+    "generator": "codex",
+    "name": "中国神华",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601088/investment-601088-2026-10-30-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601088/investment-601088-2026-10-30-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "10月30日业绩说明会前48h相关事件冻结；R9公募历史分位、温度及历史公告覆盖缺证独立保留，追加另受旧计划取消及R14压力缺证限制；价值可估，持仓需资本配置复评，不等同失效或成交。",
+      "v50": {
+        "low": 22.13,
+        "base": 31.54,
+        "high": 41.96
+      },
+      "p1": {
+        "base": 21.39,
+        "low": 15.01,
+        "high": 28.46
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "abf4bc55b9d29988e6eb20bddd25f0fc7df96a5290d894fced09435f74a8e005",
+    "available_at": "2026-10-30T07:50:37.212304+08:00",
+    "original_market_price": 51.62
+  },
+  {
+    "code": "601088",
+    "market": "SH",
+    "date": "2026-10-30",
+    "generator": "dsh",
+    "name": "中国神华",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601088/investment-601088-2026-10-30-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601088/investment-601088-2026-10-30-research-dsh.md",
+    "map": {
+      "mode": "buy_candidate",
+      "reason": "研究资格成立但现价不可买：盈利与现金流通过Precheck，R9三项现值已补齐且未达拥挤阈值；现价51.62元高于P1 22.06元约134.0%、高于V50基准28.91元约78.6%，未到建仓评估起点，运行时应HOLD而非追高；add受D5负反馈修复回退深化（规则层）暂停。",
+      "v50": {
+        "low": 21.13,
+        "base": 28.91,
+        "high": 38.31
+      },
+      "p1": {
+        "base": 22.06
+      },
+      "t1": {
+        "price_condition": "股价≥38.31元/股"
+      }
+    },
+    "published": true,
+    "source_id": "abf4bc55b9d29988e6eb20bddd25f0fc7df96a5290d894fced09435f74a8e005",
+    "available_at": "2026-10-30T07:50:37.212304+08:00",
+    "original_market_price": 51.62
+  },
+  {
+    "code": "601318",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "中国平安",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601318/investment-601318-2026-11-12-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601318/investment-601318-2026-11-12-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "Q3盈利验证弱与高PE分位共振未解除，11/13美国PPI前48小时窗口适用；R4、R9、TEMP及加仓R14/D5仍受限。价值可估，持仓需复评，未确认逻辑失效。",
+      "v50": {
+        "low": 54.45,
+        "base": 59.33,
+        "high": 64.47
+      },
+      "p1": {
+        "base": 43.74
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "e8e791e17acedd729865583d5d29bf42a1e14220e095d40c2437572820ae707f",
+    "available_at": "2026-11-13T00:22:38.747377+08:00",
+    "original_market_price": 53.41
+  },
+  {
+    "code": "601318",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "中国平安",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601318/investment-601318-2026-11-12-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-601318/investment-601318-2026-11-12-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "价值可估但买入资格受阻：R4紧缩下独立成立性部分成立（entry/add）与D5回退深化（add）两项独立限制有效；现价53.41元高于P1 49.48元7.9%，亦未进入安全垫区间。价格地图仅作跟踪与卖出评估起点，不构成执行许可。",
+      "v50": {
+        "low": 53.34,
+        "base": 63.52,
+        "high": 73.34
+      },
+      "p1": {
+        "base": 49.48
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "e8e791e17acedd729865583d5d29bf42a1e14220e095d40c2437572820ae707f",
+    "available_at": "2026-11-13T00:22:38.747377+08:00",
+    "original_market_price": 53.41
+  },
+  {
+    "code": "601717",
+    "market": "SH",
+    "date": "2026-10-31",
+    "generator": "codex",
+    "name": "中创智领",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SH-601717/investment-601717-2026-10-31-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SH-601717/investment-601717-2026-10-31-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "价值可估但红利公募分位与当前盈利兑现订单链缺证，entry/add未知；R14公司级油价压力桥仅追加资格未知；盈利现金弱化需持仓复评。",
+      "v50": {
+        "low": 10.89,
+        "base": 15.29,
+        "high": 20.7
+      },
+      "p1": {
+        "base": 11.27
+      },
+      "t1": {
+        "price_condition": "股价≥20.70元/股"
+      }
+    },
+    "published": true,
+    "source_id": "d04862b073683c8714bcc131dbafe4970b250b53368e77541616db71f85ad331",
+    "available_at": "2026-10-31T07:47:45.766262+08:00",
+    "original_market_price": 14.5
+  },
+  {
+    "code": "601717",
+    "market": "SH",
+    "date": "2026-10-31",
+    "generator": "dsh",
+    "name": "中创智领",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SH-601717/investment-601717-2026-10-31-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-31/SH-601717/investment-601717-2026-10-31-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "冻结观察估值（非公司硬失败）：市场层D5负反馈修复=回退深化，规则层冻结新承接（含低位价值轮动）与存量追加买入；叠加Precheck#1盈利兑现合格线未达（前三季扣非-35.03%、煤机收入-20.89%、无在手订单披露）、R9红利拥挤度缺公募持仓历史分位与板块换手分位、R14成本压力测试因缺少油品/能源成本与OCF桥判unknown。公司事实可靠、价值可估：V50 11.28/15.96/21.72元，P1仅交付基准11.77元，低/高情景8.31/16.01元只作敏感性、不是并存报价；现价14.50元高于P1基准23.2%，观察价不构成任何执行许可。",
+      "v50": {
+        "low": 11.28,
+        "base": 15.96,
+        "high": 21.72
+      },
+      "p1": {
+        "base": 11.77
+      },
+      "t1": {
+        "price_condition": "接近V50基准时复核"
+      }
+    },
+    "published": true,
+    "source_id": "d04862b073683c8714bcc131dbafe4970b250b53368e77541616db71f85ad331",
+    "available_at": "2026-10-31T07:47:45.766262+08:00",
+    "original_market_price": 14.5
+  },
+  {
+    "code": "601877",
+    "market": "SH",
+    "date": "2026-11-14",
+    "generator": "codex",
+    "name": "正泰电器",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-601877/investment-601877-2026-11-14-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-601877/investment-601877-2026-11-14-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5原低位修复承接深化及成本/融资/说明会实质暴露事后核验仍冻结；价值可估，entry/add受阻。新PPI压力收紧模型，持仓现金复评不等失效或退出。",
+      "v50": {
+        "low": 18.9,
+        "base": 25.29,
+        "high": 32.89
+      },
+      "p1": {
+        "low": 13.75,
+        "base": 18.39,
+        "high": 23.92
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "38c7919f7a3326e3656f32ed296d32eb5cb48f97d4ee892e69c82885bb00ce3b",
+    "available_at": "2026-11-14T07:31:43.287524+08:00",
+    "original_market_price": 23.53
+  },
+  {
+    "code": "601877",
+    "market": "SH",
+    "date": "2026-11-14",
+    "generator": "dsh",
+    "name": "正泰电器",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-601877/investment-601877-2026-11-14-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-14/SH-601877/investment-601877-2026-11-14-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "研究与估值可完成（V50 16.81/23.34/28.69元），但entry受PROFIT_QUALITY_MARGIN与LEVERAGE_INVENTORY_TAIL限制、add另受R14缺证与H股摊薄未定及本轮追加计划取消限制，故仅出跟踪价位、不构成买入型候选；P1 18.74元较现价23.53元低20.4%。",
+      "v50": {
+        "low": 16.81,
+        "base": 23.34,
+        "high": 28.69
+      },
+      "p1": {
+        "base": 18.74
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "38c7919f7a3326e3656f32ed296d32eb5cb48f97d4ee892e69c82885bb00ce3b",
+    "available_at": "2026-11-14T07:31:43.287524+08:00",
+    "original_market_price": 23.53
+  },
+  {
+    "code": "601899",
+    "market": "SH",
+    "date": "2026-10-26",
+    "generator": "codex",
+    "name": "紫金矿业",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-26/SH-601899/investment-601899-2026-10-26-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-26/SH-601899/investment-601899-2026-10-26-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "相关FOMC会议起始及48h窗口资格待证，R6保留entry/add未知冻结；R14/R17加仓证据另未齐，观察报价无新增许可",
+      "v50": {
+        "low": 18.62,
+        "base": 29.24,
+        "high": 42.12
+      },
+      "p1": {
+        "base": 21.06
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "9a6a0c7ae272a9df92410b5d675f047f69677d15d0621ec7c01727205883b5ee",
+    "available_at": "2026-10-26T07:39:20.293093+08:00",
+    "original_market_price": 28.79
+  },
+  {
+    "code": "601899",
+    "market": "SH",
+    "date": "2026-10-26",
+    "generator": "dsh",
+    "name": "紫金矿业",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-26/SH-601899/investment-601899-2026-10-26-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-26/SH-601899/investment-601899-2026-10-26-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R6事件窗口（10/27-28 FOMC，估值日后48小时内）与D5回退深化共同冻结新开仓与追加买入；公司事实可靠，保留完整V50与观察P1/T1。现价28.79元高于P1基准21.11元约36.4%，基准情景无安全边际；R14能源成本证据缺口另限加仓资格。",
+      "v50": {
+        "low": 18.27,
+        "base": 31.59,
+        "high": 50.77
+      },
+      "p1": {
+        "base": 21.11
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "9a6a0c7ae272a9df92410b5d675f047f69677d15d0621ec7c01727205883b5ee",
+    "available_at": "2026-10-26T07:39:20.293093+08:00",
+    "original_market_price": 28.79
+  },
+  {
+    "code": "601919",
+    "market": "SH",
+    "date": "2026-11-03",
+    "generator": "codex",
+    "name": "中远海控",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-601919/investment-601919-2026-11-03-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-601919/investment-601919-2026-11-03-research-codex.md",
+    "map": {
+      "mode": "observation",
+      "reason": "跨周期价值可估；R9必要资格资料不全使entry/add未知，R14燃油传导及现金桥缺证另限add；持仓独立复评，不将缺证或候选减仓等同经营失效。",
+      "v50": {
+        "low": 7.73,
+        "base": 15.14,
+        "high": 23.95
+      },
+      "p1": {
+        "base": 11.16
+      },
+      "t1": {
+        "price_condition": "股价≥23.95元/股"
+      }
+    },
+    "published": true,
+    "source_id": "f7bdde490e0e28da6f446ba484a57dbea05c5429c5dfe9246af2c72baa6841d5",
+    "available_at": "2026-11-03T07:31:39.539284+08:00",
+    "original_market_price": 17.97
+  },
+  {
+    "code": "601919",
+    "market": "SH",
+    "date": "2026-11-03",
+    "generator": "dsh",
+    "name": "中远海控",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-601919/investment-601919-2026-11-03-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-601919/investment-601919-2026-11-03-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "现价17.97元（2026-11-02）高于P1 12.23元46.9%，不构成买入；[R9]红利拥挤度三项缺公募基金持仓历史分位，按规则不得给完整买入型Price Map；[D5]回退深化暂停存量追加；PB近1年分位99.2%与PE近5年80.6%属高拥挤。给跟踪价位，研究资格与执行均须另行核验。",
+      "v50": {
+        "low": 12.13,
+        "base": 17.14,
+        "high": 23.11
+      },
+      "p1": {
+        "base": 12.23
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "f7bdde490e0e28da6f446ba484a57dbea05c5429c5dfe9246af2c72baa6841d5",
+    "available_at": "2026-11-03T07:31:39.539284+08:00",
+    "original_market_price": 17.97
+  },
+  {
+    "code": "601985",
+    "market": "SH",
+    "date": "2026-10-30",
+    "generator": "codex",
+    "name": "中国核电",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601985/investment-601985-2026-10-30-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601985/investment-601985-2026-10-30-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "高估值且盈利验证仍弱的历史冻结未解除；价值可估。entry/add各自缺证持续，holding独立复评；观察价不代表执行许可。",
+      "v50": {
+        "low": 4.34,
+        "base": 6.66,
+        "high": 9.61
+      },
+      "p1": {
+        "base": 4.76
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "3ad4b0bc45c125a2318adc07825451017f8cc94c89bd1108b9e0aa33be008ff1",
+    "available_at": "2026-10-30T07:50:59.010522+08:00",
+    "original_market_price": 9.94
+  },
+  {
+    "code": "601985",
+    "market": "SH",
+    "date": "2026-10-30",
+    "generator": "dsh",
+    "name": "中国核电",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601985/investment-601985-2026-10-30-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-10-30/SH-601985/investment-601985-2026-10-30-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "盈利兑现链未达合格线且估值处近1/3/5年最高分位：2026前三季归母-24.20%、销售净利率20.13%（上年同期25.14%）、归母净利率10.13%；PE 27.75为近1/3/5年100%分位，股息率1.81%对10年国债1.648%利差约16bp。R9三项现值缺公募持仓分位与板块换手分位，entry/add均无研究资格；add另受D5回退深化与R14缺证限制。本模式只交付跟踪价位，不含新建仓或加仓许可。",
+      "v50": {
+        "low": 5.54,
+        "base": 7.18,
+        "high": 9.19
+      },
+      "p1": {
+        "base": 4.38
+      },
+      "t1": {
+        "price_condition": "股价≥9.19元/股"
+      }
+    },
+    "published": true,
+    "source_id": "3ad4b0bc45c125a2318adc07825451017f8cc94c89bd1108b9e0aa33be008ff1",
+    "available_at": "2026-10-30T07:50:59.010522+08:00",
+    "original_market_price": 9.94
+  },
+  {
+    "code": "601988",
+    "market": "SH",
+    "date": "2026-11-09",
+    "generator": "codex",
+    "name": "中国银行",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/SH-601988/investment-601988-2026-11-09-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/SH-601988/investment-601988-2026-11-09-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "中国与美国CPI实质暴露窗口冻结；R9红利资格缺证，R14加仓测试证据未知。价值可估但不得新增。",
+      "v50": {
+        "low": 4.7,
+        "base": 6.26,
+        "high": 7.7
+      },
+      "p1": {
+        "base": 4.95
+      },
+      "t1": {
+        "price_condition": "股价≥7.70元/股"
+      }
+    },
+    "published": true,
+    "source_id": "3a0c10f7af338a94ba8a69eaba471a2d86b0addce0527794ad3ee54e9374a7d9",
+    "available_at": "2026-11-09T12:26:28.872154+08:00",
+    "original_market_price": 6.85
+  },
+  {
+    "code": "601988",
+    "market": "SH",
+    "date": "2026-11-09",
+    "generator": "dsh",
+    "name": "中国银行",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/SH-601988/investment-601988-2026-11-09-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-09/SH-601988/investment-601988-2026-11-09-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "R9红利拥挤度缺公募基金持仓分位，不构成完整买入型价格地图；现价6.85元高于V50基准6.43元约6.5%、高于P1 4.60元约48.9%，无安全边际，仅交付跟踪价位与观察P1/T1",
+      "v50": {
+        "low": 4.61,
+        "base": 6.43,
+        "high": 8.28
+      },
+      "p1": {
+        "base": 4.6
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "3a0c10f7af338a94ba8a69eaba471a2d86b0addce0527794ad3ee54e9374a7d9",
+    "available_at": "2026-11-09T12:26:28.872154+08:00",
+    "original_market_price": 6.85
+  },
+  {
+    "code": "603337",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "codex",
+    "name": "杰克科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-603337/investment-603337-2026-11-05-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-603337/investment-603337-2026-11-05-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5原承接深化限制及11月6日相关说明会前48小时冻结仍有效；盈利兑现、筹码与终局资格缺口保留。可估值不等于可新增。",
+      "v50": {
+        "low": 18.64,
+        "base": 28.36,
+        "high": 38.79
+      },
+      "p1": {
+        "base": 19.92
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "cc1d3929d82c781565625edff65388124b8a7c84e4633de18e8f242c065043ae",
+    "available_at": "2026-11-05T22:20:56.830803+08:00",
+    "original_market_price": 44.1
+  },
+  {
+    "code": "603337",
+    "market": "SH",
+    "date": "2026-11-05",
+    "generator": "dsh",
+    "name": "杰克科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-603337/investment-603337-2026-11-05-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-05/SH-603337/investment-603337-2026-11-05-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "Gate⑥拥挤极高叠加财报验证偏弱，且盈利兑现弱而估值依赖机器人远景叙事；公司事实可靠、估值可估，冻结新开仓与追加买入，保留观察V50/V5与观察P1。",
+      "v50": {
+        "low": 21.29,
+        "base": 29.93,
+        "high": 43.37
+      },
+      "p1": {
+        "base": 20.53
+      },
+      "t1": {
+        "price_condition": "股价≥43.37元/股"
+      }
+    },
+    "published": true,
+    "source_id": "cc1d3929d82c781565625edff65388124b8a7c84e4633de18e8f242c065043ae",
+    "available_at": "2026-11-05T22:20:56.830803+08:00",
+    "original_market_price": 44.1
+  },
+  {
+    "code": "603993",
+    "market": "SH",
+    "date": "2026-11-03",
+    "generator": "codex",
+    "name": "洛阳钼业",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-603993/investment-603993-2026-11-03-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-603993/investment-603993-2026-11-03-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "R6事后复评未完成，entry/add冻结；TEMP资格缺证，add另有R14/R17；holding现金复评。报价可估不等于可新增。",
+      "v50": {
+        "low": 7.57,
+        "base": 12.49,
+        "high": 18.23
+      },
+      "p1": {
+        "base": 8.9
+      },
+      "t1": {
+        "price_condition": "股价≥18.23元/股"
+      }
+    },
+    "published": true,
+    "source_id": "124465eaffb9b5d864de2927ae7603a9f7bb6a9102fea327c44e6dbb7560770b",
+    "available_at": "2026-11-03T07:32:06.907444+08:00",
+    "original_market_price": 13.32
+  },
+  {
+    "code": "603993",
+    "market": "SH",
+    "date": "2026-11-03",
+    "generator": "dsh",
+    "name": "洛阳钼业",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-603993/investment-603993-2026-11-03-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-03/SH-603993/investment-603993-2026-11-03-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复回退深化（2026-11-01已采纳，规则层冻结新承接候选并暂停存量追加）仍有效，且R14油价压力情景成本桥缺证使加仓资格不可判定；公司事实可靠、无硬失败或治理红线，故保留完整V50/V5与观察P1/T1，但新建仓与追加买入均受阻，不构成执行许可。",
+      "v50": {
+        "low": 7.76,
+        "base": 12.57,
+        "high": 15.81
+      },
+      "p1": {
+        "base": 8.69
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "124465eaffb9b5d864de2927ae7603a9f7bb6a9102fea327c44e6dbb7560770b",
+    "available_at": "2026-11-03T07:32:06.907444+08:00",
+    "original_market_price": 13.32
+  },
+  {
+    "code": "605499",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "codex",
+    "name": "东鹏饮料",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-605499/investment-605499-2026-11-12-price-map-codex-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-605499/investment-605499-2026-11-12-research-codex-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5多来源持续冻结主张冲突未解除；R9、温度、R4、终局和方法兼容仍约束entry/add，R14及取消追加计划另限add；持仓处于经营与应收复评。公司事实可估，保留观察报价。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 93.16,
+        "base": 123.13,
+        "high": 169.9
+      },
+      "p1": {
+        "base": 98.51
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "327f3ce9d94388485ff6b51882f0843bfaf7686d074f70583f9de0c59c9547ae",
+    "available_at": "2026-11-13T00:22:44.092047+08:00",
+    "original_market_price": 109.43
+  },
+  {
+    "code": "605499",
+    "market": "SH",
+    "date": "2026-11-12",
+    "generator": "dsh",
+    "name": "东鹏饮料",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-605499/investment-605499-2026-11-12-price-map-dsh-r2.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-12/SH-605499/investment-605499-2026-11-12-research-dsh-r2.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "公司事实可估、无硬失败或治理否决，但D5负反馈修复处回退深化（科创50 2026-11-12收1309.84点<1516.2，R21三项合取未满足）冻结新承接并暂停存量追加，叠加R9公募持仓分位缺证与R14的2027年PET锁价缺证，entry/add均受阻；故交付观察价，V50/P1/T1均无执行含义。；方法接续待复核 needs_review，仅供按冻结框架复核，不代表当前买入资格。",
+      "v50": {
+        "low": 71.35,
+        "base": 102.65,
+        "high": 136.46
+      },
+      "p1": {
+        "base": 84.12
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "327f3ce9d94388485ff6b51882f0843bfaf7686d074f70583f9de0c59c9547ae",
+    "available_at": "2026-11-13T00:22:44.092047+08:00",
+    "original_market_price": 109.43
+  },
+  {
+    "code": "688018",
+    "market": "SH",
+    "date": "2026-11-13",
+    "generator": "codex",
+    "name": "乐鑫科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SH-688018/investment-688018-2026-11-13-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SH-688018/investment-688018-2026-11-13-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5低位修复子用途尚未完成重建；现金、温度、治理等资格仍缺证。R6旧会议窗口已复评解除不覆盖其它限制，冻结报价仅供观察。",
+      "v50": {
+        "low": 79.44,
+        "base": 115.31,
+        "high": 164.07
+      },
+      "p1": {
+        "low": 53.88,
+        "base": 78.21,
+        "high": 111.28
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "2497ce4b78d2e6c5c5f0786cca387b91f44b11e47b4ef1faad52bb04379b9eb4",
+    "available_at": "2026-11-13T07:31:40.742033+08:00",
+    "original_market_price": 161.3
+  },
+  {
+    "code": "688018",
+    "market": "SH",
+    "date": "2026-11-13",
+    "generator": "dsh",
+    "name": "乐鑫科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SH-688018/investment-688018-2026-11-13-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-13/SH-688018/investment-688018-2026-11-13-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "跟踪价位、不授予买入资格：entry受EARNINGS_CASH_QUALITY限制（累计OCF/归母0.58、合同负债0.43亿元、PE56.09非低敏感），add另受D5回退深化与R14成本缺证限制；现价161.30元高于V50基准34.0%、为P1基准80.02元的2.02倍、距V50上沿仅-0.1%，估值已计入最好情景，无安全边际。10-27/28 FOMC窗口已过并按实际结果完成逐股复评，窗口性冻结解除，但D1维持全面执行（12月加息风险上升）。",
+      "v50": {
+        "low": 81.71,
+        "base": 120.38,
+        "high": 161.48
+      },
+      "p1": {
+        "base": 80.02
+      },
+      "t1": {
+        "price_condition": "股价≥161.48元/股"
+      }
+    },
+    "published": true,
+    "source_id": "2497ce4b78d2e6c5c5f0786cca387b91f44b11e47b4ef1faad52bb04379b9eb4",
+    "available_at": "2026-11-13T07:31:40.742033+08:00",
+    "original_market_price": 161.3
+  },
+  {
+    "code": "688099",
+    "market": "SH",
+    "date": "2026-11-01",
+    "generator": "codex",
+    "name": "晶晨股份",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-01/SH-688099/investment-688099-2026-11-01-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-01/SH-688099/investment-688099-2026-11-01-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "原D5承接冻结未解除；entry/add资格分别保留，现金/库存触发取消追加及持仓复评，R14成本压力证据未知。价值仍可估。",
+      "v50": {
+        "low": 74.41,
+        "base": 122.46,
+        "high": 187.52
+      },
+      "p1": {
+        "base": 76.18
+      },
+      "t1": {
+        "price_condition": "股价≥187.52元/股"
+      }
+    },
+    "published": true,
+    "source_id": "e95ca484959ba37f8e66d84f07d7953ca7d7e710925a886e82f20e8566d267f5",
+    "available_at": "2026-11-01T22:23:43.361851+08:00",
+    "original_market_price": 84.1
+  },
+  {
+    "code": "688099",
+    "market": "SH",
+    "date": "2026-11-01",
+    "generator": "dsh",
+    "name": "晶晨股份",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-01/SH-688099/investment-688099-2026-11-01-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-01/SH-688099/investment-688099-2026-11-01-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "可估但新增冻结：H股发行窗口时点未知（≤53,815,500股、发行后11.28%摊薄）触发R6临时冻结新开仓与追加；同时前三季经营现金流-7.71亿元、OCF/归母-0.60、存货50.53亿元（约329天营业成本）使Precheck#1的现金流匹配门槛未过（EARN-CASH），AI订单可见度缺合约级证据（R8）。事实可靠，故继续给完整V50/V5、五项折扣与观察P1/T1，entry与add均受阻，holding复评。",
+      "v50": {
+        "low": 40.54,
+        "base": 88.44,
+        "high": 148.56
+      },
+      "p1": {
+        "base": 65.89
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "e95ca484959ba37f8e66d84f07d7953ca7d7e710925a886e82f20e8566d267f5",
+    "available_at": "2026-11-01T22:23:43.361851+08:00",
+    "original_market_price": 84.1
+  },
+  {
+    "code": "688111",
+    "market": "SH",
+    "date": "2026-11-02",
+    "generator": "codex",
+    "name": "金山办公",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-688111/investment-688111-2026-11-02-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-688111/investment-688111-2026-11-02-research-codex.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "Q3增长放缓已重估；R4仅部分成立、R8和TEMP资格未齐，新增受阻。R13、追加计划及R14成本桥另限add；现金与增长触持仓复评，未确认失效。",
+      "v50": {
+        "low": 116.55,
+        "base": 153.87,
+        "high": 208.83
+      },
+      "p1": {
+        "low": 76.45,
+        "base": 100.93,
+        "high": 136.97
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "414dc0c23bb74642c758b4ed8946751eea9ae232e0963dd853eeccdf4c1b315f",
+    "available_at": "2026-11-02T08:01:57.324838+08:00",
+    "original_market_price": 209.16
+  },
+  {
+    "code": "688111",
+    "market": "SH",
+    "date": "2026-11-02",
+    "generator": "dsh",
+    "name": "金山办公",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-688111/investment-688111-2026-11-02-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-02/SH-688111/investment-688111-2026-11-02-research-dsh.md",
+    "map": {
+      "mode": "tracking",
+      "reason": "R4部分成立与D2左侧纪律限制新增；调整后估值高于基准V50，P1低于现价；仅跟踪，不构成买入或执行许可；持有者按T1评估",
+      "v50": {
+        "low": 128.89,
+        "base": 175.67,
+        "high": 216.18
+      },
+      "p1": {
+        "base": 129.58
+      },
+      "t1": {
+        "price_condition": "股价≥216.18元/股"
+      }
+    },
+    "published": true,
+    "source_id": "414dc0c23bb74642c758b4ed8946751eea9ae232e0963dd853eeccdf4c1b315f",
+    "available_at": "2026-11-02T08:01:57.324838+08:00",
+    "original_market_price": 209.16
+  },
+  {
+    "code": "688208",
+    "market": "SH",
+    "date": "2026-11-07",
+    "generator": "codex",
+    "name": "道通科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688208/investment-688208-2026-11-07-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688208/investment-688208-2026-11-07-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5低位承接冻结及旧CPI/FOMC事后影响未解除，R4独立性待证；R14和追加计划单独限制add，利润预警要求持仓复评。",
+      "v50": {
+        "low": 16.04,
+        "base": 23.31,
+        "high": 32.47
+      },
+      "p1": {
+        "base": 14.23
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "3786441bf6c2930745e6112f23b9124e17792b48e07100360f0bec912a75107c",
+    "available_at": "2026-11-07T07:30:47.736604+08:00",
+    "original_market_price": 21.48
+  },
+  {
+    "code": "688208",
+    "market": "SH",
+    "date": "2026-11-07",
+    "generator": "dsh",
+    "name": "道通科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688208/investment-688208-2026-11-07-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688208/investment-688208-2026-11-07-research-dsh.md",
+    "map": {
+      "mode": "observation",
+      "reason": "可估但资格受限：V50 20.42元、P1 16.23元，现价21.48元高于P1约32%；entry因R9指标缺口与Q3利润率证据缺口受阻，add另受R14成本暴露缺证与D5承接暂停限制，holding需复评；非买入型价格地图。",
+      "v50": {
+        "low": 13.79,
+        "base": 20.42,
+        "high": 29.61
+      },
+      "p1": {
+        "base": 15.68
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "3786441bf6c2930745e6112f23b9124e17792b48e07100360f0bec912a75107c",
+    "available_at": "2026-11-07T07:30:47.736604+08:00",
+    "original_market_price": 21.48
+  },
+  {
+    "code": "688356",
+    "market": "SH",
+    "date": "2026-11-07",
+    "generator": "codex",
+    "name": "键凯科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688356/investment-688356-2026-11-07-price-map-codex.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688356/investment-688356-2026-11-07-research-codex.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5修复承接冻结未解除；R4盈利/跨年订单资格未齐。R14加仓缺证及旧取消追加独立保留，持仓现金义务需复核。",
+      "v50": {
+        "low": 32.65,
+        "base": 61.26,
+        "high": 98.93
+      },
+      "p1": {
+        "low": 18.64,
+        "base": 34.98,
+        "high": 56.49
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "d2c68518876b5cedeb0fe1b60c9d7dbe7e7302c58fd6faa1b21e73aa3b4dcb72",
+    "available_at": "2026-11-07T07:31:14.326439+08:00",
+    "original_market_price": 75.37
+  },
+  {
+    "code": "688356",
+    "market": "SH",
+    "date": "2026-11-07",
+    "generator": "dsh",
+    "name": "键凯科技",
+    "path": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688356/investment-688356-2026-11-07-price-map-dsh.json",
+    "report": "/Users/xinquanzhou/Workspace/investment_research_methods/research/investment/companies/2026-11-07/SH-688356/investment-688356-2026-11-07-research-dsh.md",
+    "map": {
+      "mode": "frozen",
+      "reason": "D5负反馈修复=回退深化：承接候选池规则层冻结，entry/add受阻；公司事实可靠、价值可估，保留观察P1与T1（非执行许可）。",
+      "v50": {
+        "low": 40.4,
+        "base": 61.63,
+        "high": 84.83
+      },
+      "p1": {
+        "base": 44.27
+      },
+      "t1": {
+        "price_condition": "接近V50上沿时复核"
+      }
+    },
+    "published": true,
+    "source_id": "d2c68518876b5cedeb0fe1b60c9d7dbe7e7302c58fd6faa1b21e73aa3b4dcb72",
+    "available_at": "2026-11-07T07:31:14.326439+08:00",
+    "original_market_price": 75.37
+  }
+]

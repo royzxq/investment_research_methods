@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "code": "09988.HK",
+    "valuation_date": "2026-11-09",
+    "currency": "HKD",
+    "report_path": "research/investment/companies/2026-11-09/HK-09988/investment-09988-2026-11-09-research-dsh.md",
+    "generator": "dsh",
+    "name": "阿里巴巴-W",
+    "schema_version": "stock-research/v4"
+  },
+  "price_map": {
+    "mode": "frozen",
+    "reason": "两项独立持续冻结（PRECHECK_CROWD_VERIFY：三年PE分位90.4%叠加2026年6月季经营利润同比-57%与自由现金流-44,670百万元；R13：长端利率仍处高位叠加2026-10-28 FOMC鹰派按住）与三项资格缺证（R1/R8/R3）仍未解除；公司业绩日历已公告（2026-11-19），窗口前48小时限制转为观察并已列预案，但过窗须按实际结果复评。价值可估、买入资格未恢复，保留观察P1与可论证T1。",
+    "v50": {
+      "low": 25.852,
+      "base": 50.562,
+      "high": 85.735
+    },
+    "p1": {
+      "base": 37.921
+    },
+    "t1": {
+      "price_condition": "股价≥85.735港元/股"
+    }
+  },
+  "research_controls": {
+    "entry": {
+      "status": "blocked",
+      "refs": [
+        "PRECHECK_CROWD_VERIFY",
+        "R13",
+        "R1",
+        "R8",
+        "R3"
+      ]
+    },
+    "add": {
+      "status": "blocked",
+      "refs": [
+        "PRECHECK_CROWD_VERIFY",
+        "R13",
+        "R1",
+        "R8",
+        "R3",
+        "R14_COST_BRIDGE"
+      ]
+    },
+    "holding": {
+      "status": "review_required",
+      "refs": [
+        "ALERT_FCF_202609",
+        "ALERT_GOV_202610"
+      ]
+    }
+  },
+  "monitoring": [
+    {
+      "id": "ALERT_FCF_202609",
+      "kind": "thesis_invalidation",
+      "state": "unknown",
+      "variable": "季度自由现金流与资本开支（2026年9月季度）",
+      "current": "2026年6月季：经营现金流22,945百万元、资本开支67,678百万元、自由现金流-44,670百万元；9月季业绩定于2026-11-19披露",
+      "as_of": "2026-06-30",
+      "trigger": "2026-11-19季报自由现金流净流出较-44,670百万元继续扩大且无资本开支回收（利用率/收入）证据 → 重估现金桥与V5并复评持仓；仅边际弱化不升级退出",
+      "action": "复评持仓与现金桥；确认核心现金流证伪才升级退出要求",
+      "source": "港交所2026-08-20《六月季业绩公告》第5/26页自由现金流调节表；港交所2026-11-06《董事会会议日期》与公司IR 2026-11-06业绩日期预告",
+      "next_check": "2026-11-19（公司截至2026-09-30三个月及六个月业绩公告）",
+      "public_search": "阿里巴巴 2026年9月季度 业绩 公告 自由现金流"
+    },
+    {
+      "id": "PRECHECK_CROWD_VERIFY",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "PE三年历史分位与最近季报兑现（拥挤叠加验证弱）",
+      "current": "PE(TTM) 24.73、三年分位90.4%；2026年6月季经营利润15,161百万元（同比-57%）、自由现金流-44,670百万元",
+      "as_of": "2026-11-06",
+      "trigger": "三年PE分位维持≥80%且下一份正式季报利润率与自由现金流未同步改善 → 维持冻结新增",
+      "action": "维持entry/add冻结；取得可比季报改善或拥挤三项数据被证伪后重走全部Gate",
+      "source": "数据包§2（百度估值序列自算分位，2026-11-06收盘）；港交所2026-08-20《六月季业绩公告》第6页与第26页",
+      "next_check": "2026-11-19季报；其后每月估值分位更新",
+      "public_search": "阿里巴巴 09988 市盈率 历史分位 2026年11月"
+    },
+    {
+      "id": "R13",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "美国10年期与30年期CMT及FOMC政策路径",
+      "current": "2026-11-06：十年期4.86%、二十年期5.29%、三十年期5.26%；2026-10-28 FOMC以10-2票维持3.75%–4.00%",
+      "as_of": "2026-11-06",
+      "trigger": "三十年期升破2026-10-01阶段高点5.61%或十年期连续5个交易日收于5%上方 → 维持/加严冻结；长端趋势性回落须经后续月度窗口与官方数据确认才复评解除",
+      "action": "维持冻结新增；按无降息情景重估PE前不解除左侧限制",
+      "source": "美国财政部Daily Treasury Par Yield Curve Rates 2026年11月表；美联储2026-10-28 FOMC声明",
+      "next_check": "2026-12-08/09 FOMC与SEP；每交易日收益率曲线",
+      "public_search": "Daily Treasury Par Yield Curve Rates November 2026 10-year 30-year"
+    },
+    {
+      "id": "PROFIT_CLOUD_LABS",
+      "kind": "general",
+      "state": "watching",
+      "variable": "AI云收入与EBITA、AI Labs亏损",
+      "current": "2026年6月季：AI云收入48,437百万元（+45%）、调整后EBITA 5,628百万元（+133%）；AI Labs调整后EBITA -13,861百万元（上年同期-3,224）",
+      "as_of": "2026-06-30",
+      "trigger": "AI Labs亏损再扩大或云EBITA率回落，使基准5.0%经常净利率不成立 → 按从严利润率重算V50并复评R8",
+      "action": "重算V50并复评R8；不因单季波动改档，也不把云增速外推集团利润",
+      "source": "港交所2026-08-20《六月季业绩公告》第7–8页分部收入与分部EBITA表；2026-11-19季报",
+      "next_check": "2026-11-19（9月季度分部数据）",
+      "public_search": "Alibaba June quarter 2026 AI Cloud adjusted EBITA AI Labs segment"
+    },
+    {
+      "id": "R14_COST_BRIDGE",
+      "kind": "add_constraint",
+      "state": "unknown",
+      "variable": "能源/燃料购进价格与履约成本传导",
+      "current": "2026年10月PPI燃料动力类购进价格同比+18.6%（环比+4.1%）、购进总项+7.9%高于出厂+5.7%；公司未披露燃料/电力成本占比",
+      "as_of": "2026-11-09",
+      "trigger": "燃料动力类购进同比继续扩大且季报仍未披露成本占比/传导/套保 → 维持R14加仓限制；取得三项输入后完成100→130美元压力验收",
+      "action": "仅限制add；不以宏观涨价替代公司成本桥，也不把未知判为硬失败",
+      "source": "国家统计局2026-11-09《2026年10月份工业生产者出厂价格同比上涨5.7%》主要数据表；FY2026年报成本定义（仅列logistics costs，无燃料拆分）",
+      "next_check": "2026-11-19季报履约与销售费用；2026-12-09前后11月PPI",
+      "public_search": "国家统计局 2026年10月 工业生产者出厂价格 燃料动力类"
+    },
+    {
+      "id": "DOMESTIC_RETAIL",
+      "kind": "general",
+      "state": "watching",
+      "variable": "中国社会消费品零售总额同比",
+      "current": "2026年9月42,433亿元、同比+1.1%",
+      "as_of": "2026-09-30",
+      "trigger": "同一月份社零同比>2%且新增人民币贷款同比不少增 → 仅进入R20复核；仅一项达成则维持从严",
+      "action": "维持收入端从严假设；不因单月反弹上调收入或V50",
+      "source": "国家统计局2026-10-19《2026年1—9月份社会消费品零售总额增长1.1%》正文第二段",
+      "next_check": "2026年10月社零与同月新增贷款（约11月中旬）",
+      "public_search": "国家统计局 2026年9月份 社会消费品零售总额"
+    },
+    {
+      "id": "SHARE_COUNT",
+      "kind": "general",
+      "state": "watching",
+      "variable": "已发行股份与潜在摊薄",
+      "current": "2026-10-31已发行股份19,901,959,514股（库存股0、月内变动0）",
+      "as_of": "2026-10-31",
+      "trigger": "实发新股或RSU/期权结算使股本较2026-09-30增加>1% → 更新每股分母并同步桥接对价/募集资金",
+      "action": "更新分母与桥接；不机械只增分母",
+      "source": "港交所2026-11-05《截至2026年10月31日止月份之证券变动月报表》第2页；2026-10-07九月月报表",
+      "next_check": "2026年11月月报表（约12月上旬）",
+      "public_search": "阿里巴巴 月报表 2026年10月 已发行股份 港交所"
+    }
+  ]
+}

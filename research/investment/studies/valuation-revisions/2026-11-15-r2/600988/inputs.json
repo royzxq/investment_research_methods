@@ -1,0 +1,480 @@
+{
+  "schema": "chifeng-targeted-evidence/v1",
+  "not_a_production_price_map": true,
+  "valuation_date": "2026-11-12",
+  "run_date": "2026-11-15",
+  "batch": "f2941611d994405f9dcb5ee31a490cfe",
+  "baseline": "latest published Codex-r2 and DSH-r2",
+  "generator": "codex",
+  "method_sections": [
+    "canonical 4.1B",
+    "4.1C",
+    "4.1D",
+    "5.2A"
+  ],
+  "state_policy": "Original frozen/entry/add/holding controls unchanged; no 2026-11-15 market state.",
+  "sources": {
+    "annual2025": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300962.pdf",
+      "published": "2026-04-13",
+      "pages": [
+        31,
+        32,
+        36,
+        37,
+        38,
+        40,
+        41,
+        53,
+        54,
+        79,
+        256,
+        257,
+        274,
+        294
+      ],
+      "pdf": "sources/annual2025.pdf",
+      "txt": "sources/annual2025.txt",
+      "sha256": "53a691ec525ef8708ea0f13b7ba6913f2b6ce6b039601ef1ae8d6d5546d428e4"
+    },
+    "prospectus2025": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0228/2025022800056.pdf",
+      "published": "2025-02-28",
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        602,
+        603,
+        604,
+        876,
+        877,
+        878,
+        879,
+        880,
+        1783,
+        1784,
+        1785,
+        1648,
+        1715
+      ],
+      "pdf": "sources/prospectus2025.pdf",
+      "txt": "sources/prospectus2025.txt",
+      "sha256": "b32cb7db4b969b1bb83b2d41071c19621b82927b6fe62d8f4d905413b4282d6e"
+    },
+    "zijin_acquisition": {
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300130.pdf",
+      "published": "2026-03-23",
+      "pages": [
+        7,
+        8
+      ],
+      "pdf": "sources/zijin_acquisition.pdf",
+      "txt": "sources/zijin_acquisition.txt",
+      "sha256": "4abac978a016331947535d8d727b212d0323005cae46f12947490c3430695155"
+    },
+    "h1-report": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225534832.PDF",
+      "published": "2026-08-31",
+      "pages": [
+        12,
+        13,
+        18,
+        19,
+        23,
+        24,
+        37,
+        54,
+        83,
+        84,
+        85,
+        86,
+        95,
+        106,
+        107,
+        123,
+        124,
+        125,
+        142,
+        129,
+        130
+      ],
+      "pdf": "sources/h1-report.pdf",
+      "txt": "sources/h1-report.txt",
+      "sha256": "c86d474d3cd66c7a1aff9bf1de6372072ce54acf1edfe6e52635772394f172ed"
+    },
+    "q3-report": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1023/2026102301134_c.pdf",
+      "published": "2026-10-23",
+      "pages": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "pdf": "sources/q3-report.pdf",
+      "txt": "sources/q3-report.txt",
+      "sha256": "4bfdbb8d55d56df4c0d810ded91cf1ad232b59231db65a459961295e8ba602fc"
+    },
+    "completion": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201421_c.pdf",
+      "published": "2026-10-22",
+      "pages": [
+        2,
+        3
+      ],
+      "pdf": "sources/completion.pdf",
+      "txt": "sources/completion.txt",
+      "sha256": "785051cd1277cb23d3503555470a25d17e0a2886eaa38904dc126e24275f3e74"
+    },
+    "proceeds-use": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0519/2026051900598.pdf",
+      "published": "2026-05-19",
+      "pages": [
+        4
+      ],
+      "pdf": "sources/proceeds-use.pdf",
+      "txt": "sources/proceeds-use.txt",
+      "sha256": "6d765f7468c4889bae400e49f45d1c4b3eab308eba0e03a1e1812aa183a45e64"
+    },
+    "share-count": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1102/2026110200470_c.pdf",
+      "published": "2026-11-02",
+      "pages": [
+        3,
+        8
+      ],
+      "pdf": "sources/share-count.pdf",
+      "txt": "sources/share-count.txt",
+      "sha256": "a9a41e0c4f237874a38e91825235393c560c199208afe3e06abf5a8da098ed1a"
+    },
+    "compensation": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1022/2026102201506_c.pdf",
+      "published": "2026-10-23",
+      "pages": [
+        4,
+        5
+      ],
+      "pdf": "sources/compensation.pdf",
+      "txt": "sources/compensation.txt",
+      "sha256": "e42a044093bb5fe4f316e2c29fbd00e9a2b862697892a3c05208243bbeadefce"
+    }
+  },
+  "baseline_hashes": {
+    "codex-research.md": "7ba8166c29956d94ba638a00f20dd6ed1a2f167befa858af1ca1b5c91b9f87d9",
+    "codex-price-map.json": "fe501ccc5895de02dbbfbc00a365f7fd6baea3bcfe7d6ef7328b9f9134853662",
+    "dsh-research.md": "26d4b3241b0312ef868e4336df1acb1ff8211ea2e6108450df5b6a2f285bccef",
+    "dsh-price-map.json": "97e749cc68dd094357bb9d92e612ad7cf522cd2d3d622ad70b20a9bfa8f55b50",
+    "data-pack.md": "dc79db00546015869139a07e76ea49fe9bbe4d144268e837de9d5907cbaa7ee5"
+  },
+  "shares_100m": 22.11313909,
+  "a_shares_100m": 16.63911378,
+  "h_shares_100m": 5.47402531,
+  "market_price_cny": 39.3,
+  "price_date": "2026-11-11",
+  "usd_cny": 6.7191,
+  "hkd_cny": 0.85643,
+  "new_proceeds_hkd_100m": 91.8,
+  "compensation_cny_100m": 0.7805,
+  "original": {
+    "codex": {
+      "tonnes": 13,
+      "gold_price": 900,
+      "unit_cost": 420,
+      "other_revenue": 16.5,
+      "other_gross": 4,
+      "revenue_tax": 0.075,
+      "opex": 6.8,
+      "finance": 1,
+      "income_tax": 0.34,
+      "parent_share": 0.82,
+      "pe": 15,
+      "capital": 77.839774,
+      "discounts": [
+        0.2,
+        0.03,
+        0.12,
+        0,
+        0
+      ]
+    },
+    "dsh": {
+      "tonnes": 13.5,
+      "gold_price": 845,
+      "unit_cost": 405,
+      "other_revenue": 17,
+      "other_gross": 6,
+      "revenue_tax": 0.075,
+      "opex": 7.5,
+      "finance": 0,
+      "income_tax": 0.345,
+      "parent_share": 0.815,
+      "pe": 15,
+      "capital": 0,
+      "discounts": [
+        0.2,
+        0.02,
+        0.16,
+        0,
+        0
+      ]
+    }
+  },
+  "mines": [
+    {
+      "name": "Jilong",
+      "reserve_t": 10.0,
+      "mi_t": 13.0,
+      "recovery": 0.97,
+      "ownership": 1.0,
+      "tax": 0.25,
+      "country": "CN",
+      "q2027": 1.5,
+      "aisc": 340,
+      "rehab": 0.0,
+      "marginal_revenue_levy": 0.045
+    },
+    {
+      "name": "Wulong",
+      "reserve_t": 9.18,
+      "mi_t": 13.0,
+      "recovery": 0.91,
+      "ownership": 1.0,
+      "tax": 0.25,
+      "country": "CN",
+      "q2027": 1.0,
+      "aisc": 340,
+      "rehab": 0.0,
+      "marginal_revenue_levy": 0.045
+    },
+    {
+      "name": "Huatai",
+      "reserve_t": 10.5,
+      "mi_t": 17.87,
+      "recovery": 0.93,
+      "ownership": 1.0,
+      "tax": 0.25,
+      "country": "CN",
+      "q2027": 0.3,
+      "aisc": 340,
+      "rehab": 0.0,
+      "marginal_revenue_levy": 0.045
+    },
+    {
+      "name": "Jintai",
+      "reserve_t": 10.17,
+      "mi_t": 13.0,
+      "recovery": 0.78,
+      "ownership": 0.459,
+      "tax": 0.15,
+      "country": "CN",
+      "q2027": 0.7,
+      "aisc": 340,
+      "rehab": 0.0,
+      "marginal_revenue_levy": 0.045
+    },
+    {
+      "name": "Sepon",
+      "reserve_t": 22.85,
+      "mi_t": 36.0,
+      "recovery": 0.65,
+      "ownership": 0.9,
+      "tax": 0.3333,
+      "country": "LA",
+      "q2027": 5.0,
+      "aisc": 470,
+      "rehab": 14.2779606451,
+      "marginal_revenue_levy": 0.05
+    },
+    {
+      "name": "Wassa",
+      "reserve_t": 43.06,
+      "mi_t": 89.0,
+      "recovery": 0.948,
+      "ownership": 0.558,
+      "tax": 0.35,
+      "country": "GH",
+      "q2027": 5.0,
+      "aisc": 600,
+      "rehab": 1.3843085311,
+      "marginal_revenue_levy": 0.13
+    }
+  ],
+  "capital_facts": {
+    "cash_equivalents_0930": 44.2271477745,
+    "monetary_funds_0930": 45.3644429158,
+    "financial_assets_0930": 16.3425398831,
+    "restricted_h1": 2.5178191646,
+    "h1_parent_cash": 18.3160064972,
+    "net_financial_claims_upper": 7.9327149297,
+    "h1_domestic_rehab": 0.8746199122,
+    "h1_other_rehab": 0.0409798221,
+    "h1_capital_commitments": 4.369125595,
+    "h1_investment_commitments": 2.64258,
+    "old_ipo_unspent": 16.98617,
+    "old_ipo_domestic": 5.715646,
+    "old_ipo_overseas": 0.072196,
+    "old_ipo_acquisitions": 11.198328,
+    "h1_remaining_project_work_estimate": 0.8350759836080002,
+    "remaining_cash_obligations_status": "unknown; budget times incomplete percent is engineering-work proxy, not unpaid cash",
+    "bridge_policy": "Diagnostic legal attribution envelope only: min subsidiary ownership .3947 to1, not a credible cash-location distribution. Net financial claims use an upper envelope including current obligations; no exact neutral net-debt point. No capital/investment commitment deducted here; no double deduction with AISC or development capex."
+  },
+  "project_budgets_h1": [
+    [
+      "Wassa_Mpohor",
+      0.4422995395,
+      0.74
+    ],
+    [
+      "Sepon_oxide_grinding",
+      0.4903848,
+      0.99
+    ],
+    [
+      "Sepon_resin",
+      0.490793454,
+      1
+    ],
+    [
+      "Sepon_farwest",
+      1.3425686264,
+      1
+    ],
+    [
+      "Sepon_west_tailings",
+      2.9644439157,
+      0.85
+    ],
+    [
+      "Sepon_Khanong",
+      0.4873370571,
+      0.97
+    ],
+    [
+      "Sepon_DD2",
+      0.498625989,
+      0.57
+    ],
+    [
+      "Sepon_flotation",
+      0.5925483,
+      0.93
+    ]
+  ],
+  "stream": {
+    "delivered_oz_at_20260630": 213807.41,
+    "phase1_threshold_oz": 240000,
+    "phase1_share": 0.105,
+    "phase1_cash_price_fraction": 0.2,
+    "phase2_share": 0.055,
+    "phase2_cash_price_fraction": 0.3,
+    "half2_2026_output_t_assumption": 2.5,
+    "contract_liability_not_deducted_again": 5.7827528397,
+    "cash_only": true
+  },
+  "scenarios": {
+    "low": {
+      "price2027": 750,
+      "price_growth": 0.0,
+      "cost_multiplier": 1.06,
+      "cost_growth": 0.025,
+      "quantity_scale": 0.9259259259259259,
+      "mi_conversion": 0.0,
+      "conversion_capex_per_recovered_g": 80,
+      "wacc": 0.11,
+      "da_minus_sustain_per_g": -30,
+      "other_fcff": 0
+    },
+    "base": {
+      "price2027": 870,
+      "price_growth": 0.015,
+      "cost_multiplier": 1.0,
+      "cost_growth": 0.02,
+      "quantity_scale": 1.0,
+      "mi_conversion": 0.5,
+      "conversion_capex_per_recovered_g": 50,
+      "wacc": 0.1,
+      "da_minus_sustain_per_g": 0,
+      "other_fcff": 0
+    },
+    "high": {
+      "price2027": 1000,
+      "price_growth": 0.02,
+      "cost_multiplier": 0.96,
+      "cost_growth": 0.015,
+      "quantity_scale": 1.1111111111111112,
+      "mi_conversion": 1.0,
+      "conversion_capex_per_recovered_g": 30,
+      "wacc": 0.09,
+      "da_minus_sustain_per_g": 30,
+      "other_fcff": 0
+    }
+  },
+  "model": {
+    "first_year": 2027,
+    "max_year": 2066,
+    "depletion2026_t": 12.75,
+    "future_mi_inclusive_of_reserves_assumption": true,
+    "forecast_h2_to_end_stream_only": true,
+    "m_and_i_conversion_requires_capex": true,
+    "conversion_available_year": 2030,
+    "conversion_capex_year": 2028,
+    "rd_sbc_extra_cny_100m": 0.5,
+    "nwc_pct_revenue": 0.1,
+    "other_last_year": 2033,
+    "terminal_value": 0,
+    "cash_roll_q4_to_valuation": null,
+    "unused_option": "SND / unapproved new plants / M&A incremental NPV unpriced, neither physical resources nor spending equals value.",
+    "capital_bridge_low_vs_high": {
+      "ownership_low": 0.3947,
+      "ownership_high": 1.0,
+      "required_unmodelled_growth_capex_low": 0,
+      "required_unmodelled_growth_capex_high": 0
+    },
+    "scope": "Conditional gold-mining cash-flow cross-check beginning2027; not whole-company V50. Financial assets are diagnosed under legal ownership extremes, not a selected economic point. 2026 stub cash and new post-H1 commitments remain unresolved; non-gold/SND options excluded from scope, not valued at zero.",
+    "capital_commitments_deduction": 0
+  },
+  "residual_discount": {
+    "d_base": 0.2,
+    "r_chip_codex": 0.03,
+    "r_chip_dsh": 0.02,
+    "r_gov": 0,
+    "r_terminal": 0,
+    "r_v5_point": null,
+    "policy": "Do not apply R17/D3 +4pp. Tail scenario loss and probability are shown as conditional calibration; probability is not established by V5 name."
+  },
+  "assumptions": {
+    "base_gold": "870 CNY/g lies between original 11/12 SGE 851.33 and contemporaneous company-WGC 4100 USD/oz context converted using original 6.7191; no share-price input.",
+    "base_cost": "Domestic Q3 340.13; Sepon 2155.77 USD/oz converts at original 6.7191 to 465.7; Wassa 2788.69 to 602.4. Base340/470/600 retains observed structural tax/cost burden, current FX translation; taxes/SG&A already in AISC. Marginal price changes relative to870 flow into embedded resource taxes at4.5%/5%/13% (Ghana upper current band plus1%levy); no second full revenue-tax expense.",
+    "base_production": "13.5t is 5.9% above 2026 updated midpoint12.75 and below actual2025 14.51; per-mine split is research assumption, not guidance. No full 2027 new-plant production.",
+    "base_conversion": "50% of measured+indicated resource above reserve is conditional operating-base assumption anchored by existing reserve/MI approximately58% and 2025 Wassa conversion; not proven probability, no inferred/SND conversion. Report reserve-only and full-MI alternatives separately.",
+    "capital_cost": "10% nominal CNY is research hurdle, sensitive9-11%; official impairment pre-tax10.87-12.31 is only a reasonableness cross-check, not equated to post-tax WACC.",
+    "sustain_tax_bridge": "No disclosed mine-level tax DA vs sustaining capex reconciliation. Base equality is explicit simplification; +/-30g scenarios and +/-50g sensitivity. No second sustaining-capex deduction from AISC.",
+    "conversion_capex": "50 CNY per incremental recovered gram is research cost range30-80; it is additional development/exploration above current-AISC maintenance, paid2028. Weakest structural input, separately stressed; does not purport to be company budget.",
+    "other_fcff": "Gold-only current-mine cross-check sets residual other FCFF0; this is scope exclusion, not a zero-value opinion. Company AISC definition and generic by-product-credit glossary require a split before adding copper residual; 0-3 sensitivity supplied."
+  },
+  "pe_incremental_capital_conditions": {
+    "q_upper": 77.839774,
+    "q_lower_if_entire_h1_capital_commitment_remains_required_unmodelled": 73.470648405,
+    "K_range": [
+      0,
+      4.369125595
+    ],
+    "status": "conditional diagnostics, not proved11/12 fair-value interval",
+    "conditions": [
+      "No additional unmodelled capex after6/30 needed for original13-13.5t earnings.",
+      "Any K excludes AISC maintenance, depreciation replacement already supported by PE, and conversion capex already in DCF.",
+      "Uncommitted acquisition budgets receive no100% loss haircut; unmodelled assets/projects not assumed worthless.",
+      "Original PE financing/legacy capital scope held fixed; no new legacy debt/rehab deduction in this narrow comparison.",
+      "No unreported depletion/loss of post-10/22 proceeds; expenditure producing unmodelled value must be paired."
+    ]
+  }
+}

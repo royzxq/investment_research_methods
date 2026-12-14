@@ -1,0 +1,345 @@
+{
+  "as_of": "20261204",
+  "cutoff": "20261204",
+  "snapshot": "research/etf/snapshots/etf-2026-12-04-data-snapshot.txt",
+  "indexes": {
+    "000300.SH": {
+      "last_date": "20261204",
+      "close": 4005.79,
+      "rolling_high": 4979.43,
+      "state": 0.8045,
+      "percentile": 54.7,
+      "sample_n": 300,
+      "states": {
+        "P10": 0.608,
+        "P25": 0.6758,
+        "P75": 0.9091
+      }
+    },
+    "000510.SH": {
+      "last_date": "20261204",
+      "close": 4810.76,
+      "rolling_high": 6314.99,
+      "state": 0.7618,
+      "percentile": 41.5,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.6261,
+        "P25": 0.6896,
+        "P75": 0.9443
+      }
+    },
+    "HKTECH": {
+      "last_date": "20261204",
+      "close": 3469.14,
+      "rolling_high": 6465.66,
+      "state": 0.5365,
+      "percentile": 20.0,
+      "sample_n": 145,
+      "states": {
+        "P10": 0.4434,
+        "P25": 0.615,
+        "P75": 0.9229
+      }
+    },
+    "HSI": {
+      "last_date": "20261204",
+      "close": 22272.52,
+      "rolling_high": 27387.11,
+      "state": 0.8132,
+      "percentile": 43.8,
+      "sample_n": 733,
+      "states": {
+        "P10": 0.5582,
+        "P25": 0.689,
+        "P75": 0.9764
+      }
+    },
+    "399973.SZ": {
+      "last_date": "20261204",
+      "close": 1342.19,
+      "rolling_high": 2174.45,
+      "state": 0.6173,
+      "percentile": 32.1,
+      "sample_n": 187,
+      "states": {
+        "P10": 0.4805,
+        "P25": 0.566,
+        "P75": 0.838
+      }
+    },
+    "987018.CNI": {
+      "last_date": "20261203",
+      "close": 1765.26,
+      "rolling_high": 2342.11,
+      "state": 0.7537,
+      "percentile": 47.4,
+      "sample_n": 97,
+      "states": {
+        "P10": 0.3228,
+        "P25": 0.4208,
+        "P75": 0.9625
+      }
+    },
+    "931787.CSI": {
+      "last_date": "20261204",
+      "close": 1352.17,
+      "rolling_high": 1587.95,
+      "state": 0.8515,
+      "percentile": 70.6,
+      "sample_n": 109,
+      "states": {
+        "P10": 0.4019,
+        "P25": 0.504,
+        "P75": 0.8829
+      }
+    },
+    "931152.CSI": {
+      "last_date": "20261204",
+      "close": 1766.09,
+      "rolling_high": 2202.33,
+      "state": 0.8019,
+      "percentile": 45.5,
+      "sample_n": 145,
+      "states": {
+        "P10": 0.542,
+        "P25": 0.6559,
+        "P75": 0.8994
+      }
+    },
+    "399989.SZ": {
+      "last_date": "20261204",
+      "close": 6477.47,
+      "rolling_high": 7820.24,
+      "state": 0.8283,
+      "percentile": 61.5,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.4716,
+        "P25": 0.5728,
+        "P75": 0.927
+      }
+    },
+    "000688.SH": {
+      "last_date": "20261204",
+      "close": 1361.08,
+      "rolling_high": 2207.86,
+      "state": 0.6165,
+      "percentile": 22.4,
+      "sample_n": 85,
+      "states": {
+        "P10": 0.5296,
+        "P25": 0.6286,
+        "P75": 0.9398
+      }
+    },
+    "000819.SH": {
+      "last_date": "20261204",
+      "close": 6440.67,
+      "rolling_high": 11703.19,
+      "state": 0.5503,
+      "percentile": 20.4,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.4584,
+        "P25": 0.5692,
+        "P75": 0.8232
+      }
+    },
+    "000813.CSI": {
+      "last_date": "20261204",
+      "close": 2888.96,
+      "rolling_high": 4474.09,
+      "state": 0.6457,
+      "percentile": 34.0,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.5242,
+        "P25": 0.5981,
+        "P75": 0.8825
+      }
+    },
+    "Au99.99": {
+      "last_date": "20261204",
+      "close": 782.49,
+      "rolling_high": 1163.95,
+      "state": 0.6723,
+      "percentile": 6.2,
+      "sample_n": 291,
+      "states": {
+        "P10": 0.7034,
+        "P25": 0.8908,
+        "P75": 1.0
+      }
+    },
+    "000012.SH": {
+      "last_date": "20261204",
+      "close": 232.64,
+      "rolling_high": 232.64,
+      "state": 1.0,
+      "percentile": 28.7,
+      "sample_n": 289,
+      "states": {
+        "P10": 0.9931,
+        "P25": 0.9996,
+        "P75": 1.0
+      }
+    },
+    "SPX": {
+      "last_date": "20261203",
+      "close": 7405.98,
+      "rolling_high": 7686.14,
+      "state": 0.9635,
+      "percentile": 52.7,
+      "sample_n": 1189,
+      "states": {
+        "P10": 0.6855,
+        "P25": 0.8305,
+        "P75": 1.0
+      }
+    },
+    "H11025.CSI": {
+      "last_date": "20261203",
+      "close": 1750.83,
+      "rolling_high": 1750.83,
+      "state": 1.0,
+      "percentile": 0.0,
+      "sample_n": 276,
+      "states": {
+        "P10": 1.0,
+        "P25": 1.0,
+        "P75": 1.0
+      }
+    },
+    "000905.SH": {
+      "last_date": "20261204",
+      "close": 6415.04,
+      "rolling_high": 9031.38,
+      "state": 0.7103,
+      "percentile": 28.3,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.6178,
+        "P25": 0.6716,
+        "P75": 0.9382
+      }
+    },
+    "H30269.CSI": {
+      "last_date": "20261204",
+      "close": 11341.04,
+      "rolling_high": 11544.86,
+      "state": 0.9823,
+      "percentile": 76.7,
+      "sample_n": 253,
+      "states": {
+        "P10": 0.7062,
+        "P25": 0.7928,
+        "P75": 0.9744
+      }
+    },
+    "000932.SH": {
+      "last_date": "20261204",
+      "close": 13378.47,
+      "rolling_high": 17976.37,
+      "state": 0.7442,
+      "percentile": 29.8,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.653,
+        "P25": 0.7237,
+        "P75": 0.951
+      }
+    },
+    "399997.SZ": {
+      "last_date": "20261204",
+      "close": 7062.76,
+      "rolling_high": 12769.26,
+      "state": 0.5531,
+      "percentile": 16.1,
+      "sample_n": 217,
+      "states": {
+        "P10": 0.512,
+        "P25": 0.6203,
+        "P75": 0.9678
+      }
+    },
+    "931151.CSI": {
+      "last_date": "20261204",
+      "close": 1902.34,
+      "rolling_high": 3379.4,
+      "state": 0.5629,
+      "percentile": 21.9,
+      "sample_n": 169,
+      "states": {
+        "P10": 0.4471,
+        "P25": 0.5764,
+        "P75": 0.921
+      }
+    },
+    "399976.SZ": {
+      "last_date": "20261204",
+      "close": 2814.3,
+      "rolling_high": 5086.64,
+      "state": 0.5533,
+      "percentile": 16.0,
+      "sample_n": 181,
+      "states": {
+        "P10": 0.4991,
+        "P25": 0.6177,
+        "P75": 0.9412
+      }
+    },
+    "399975.SZ": {
+      "last_date": "20261204",
+      "close": 666.41,
+      "rolling_high": 935.02,
+      "state": 0.7127,
+      "percentile": 54.0,
+      "sample_n": 235,
+      "states": {
+        "P10": 0.4274,
+        "P25": 0.4931,
+        "P75": 0.8228
+      }
+    },
+    "930914.CSI": {
+      "last_date": "20261204",
+      "close": 4847.04,
+      "rolling_high": 5408.08,
+      "state": 0.8963,
+      "percentile": 64.4,
+      "sample_n": 146,
+      "states": {
+        "P10": 0.6664,
+        "P25": 0.7345,
+        "P75": 0.9597
+      }
+    },
+    "H30184.CSI": {
+      "last_date": "20261204",
+      "close": 10375.0,
+      "rolling_high": 18871.88,
+      "state": 0.5498,
+      "percentile": 21.9,
+      "sample_n": 265,
+      "states": {
+        "P10": 0.4692,
+        "P25": 0.5598,
+        "P75": 0.908
+      }
+    },
+    "931994.CSI": {
+      "last_date": "20261204",
+      "close": 2294.5,
+      "rolling_high": 3546.44,
+      "state": 0.647,
+      "percentile": 17.9,
+      "sample_n": 151,
+      "states": {
+        "P10": 0.6209,
+        "P25": 0.6583,
+        "P75": 0.9103
+      }
+    }
+  }
+}

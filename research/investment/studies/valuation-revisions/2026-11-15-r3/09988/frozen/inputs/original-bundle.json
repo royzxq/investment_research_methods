@@ -1,0 +1,793 @@
+{
+  "schema_version": "stock-shared-evidence/v1",
+  "batch_id": "5fcec3e82e044caaa8e6daa055b722e5",
+  "task_id": "HK-09988",
+  "valuation_date": "2026-11-09",
+  "input_pack_sha256": "8816b3490e0597bd0f17641b88f7def6fad01f839261550d1e84dbb7e88be76b",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf",
+      "title": "Alibaba Group Announces June Quarter 2026 Results",
+      "published_at": "2026-08-20",
+      "original": {
+        "path": "sources/june2026.pdf",
+        "sha256": "20f681e2561f5af21de9a513e3233160e1492fcbcdfdf69c0b2676aa7c44924a"
+      },
+      "text": {
+        "path": "sources/june2026.txt",
+        "sha256": "78b42cb0016707b023ba6d4102bf135f419e59c2d2756404e3798d84d81316ac"
+      }
+    },
+    {
+      "id": "S2",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300653.pdf",
+      "title": "Alibaba Group Announces March Quarter and Full Fiscal Year 2026 Results",
+      "published_at": "2026-05-13",
+      "original": {
+        "path": "sources/fy2026.pdf",
+        "sha256": "5b4d97e9f9cd008a297f746ea2ad951c4aa17f8d5e05b7da631675700f14268e"
+      },
+      "text": {
+        "path": "sources/fy2026.txt",
+        "sha256": "4cb44a23046bd9820b41da7eb32a3a9c91c66ed0cd2c38e149f0254642e1f1c7"
+      }
+    },
+    {
+      "id": "S3",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1007/2026100701422.pdf",
+      "title": "Monthly Return for Equity Issuer for September 2026",
+      "published_at": "2026-10-07",
+      "original": {
+        "path": "sources/shares202609.pdf",
+        "sha256": "c9a8c2474290960c5dae585cd2869981fa492cd172758e76b4d8cd0c3ad51f2a"
+      },
+      "text": {
+        "path": "sources/shares202609.txt",
+        "sha256": "4026b1f8566de803a303d73fcabb8b39a8bdf0bd7b2d6d777da54a416fea3f86"
+      }
+    },
+    {
+      "id": "S4",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "title": "Federal Reserve issues FOMC statement",
+      "published_at": "2026-10-28",
+      "original": {
+        "path": "sources/fomc20261028.html",
+        "sha256": "9df594e00203dcf1d192c6baae57b0f24fd1d3a9a3932ebf5f15ddb7c0692147"
+      },
+      "text": {
+        "path": "sources/fomc20261028.txt",
+        "sha256": "5069e25958655b51bcf628f9e49193dae1f3e2bcb8810449068046a1523aa955"
+      }
+    },
+    {
+      "id": "S5",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202610",
+      "title": "Daily Treasury Par Yield Curve Rates, October 2026",
+      "published_at": "2026-10-30",
+      "original": {
+        "path": "sources/treasury202610.html",
+        "sha256": "4fd1f08ebfac4a192072d6cb163b10ca4d47d7aebf595ad14958768960bde7f1"
+      },
+      "text": {
+        "path": "sources/treasury202610.txt",
+        "sha256": "5d975d4fedb94fda280fc835e8d19158c10b08765ba898834a8d5f5eb5271c1c"
+      }
+    },
+    {
+      "id": "S6",
+      "url": "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do?COLLCC=546877760",
+      "title": "人民币汇率中间价查询：2026-10-30",
+      "published_at": "2026-10-30",
+      "original": {
+        "path": "sources/safe202610.html",
+        "sha256": "de3488f70bc4a952770252cf85c0088e543f83d44a7338cd96d11ad678b1ee17"
+      },
+      "text": {
+        "path": "sources/safe202610.txt",
+        "sha256": "92e72c0e440cd718ceddd689985726e7ccc8522d6d2024e3707979c53afc41cf"
+      }
+    },
+    {
+      "id": "S7",
+      "url": "https://www.justice.gov/opa/pr/alibaba-group-and-aus-merchant-services-agree-pay-600-million-resolve-allegations-they",
+      "title": "Alibaba Group and AUS Merchant Services Agree to Pay $600 Million",
+      "published_at": "2026-07-01",
+      "original": {
+        "path": "sources/doj20260701.html",
+        "sha256": "4e061b4fd7d0f218f2f8fcd1a4677c670080e85c0bb2a5529aafab107773fc78"
+      },
+      "text": {
+        "path": "sources/doj20260701.txt",
+        "sha256": "2af274fa96544b09b8841b92bf944c1cbe3e0c76822b04a320af3f576c49f237"
+      }
+    },
+    {
+      "id": "S8",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act",
+      "title": "Commission fines AliExpress €550 million for breaching the Digital Services Act",
+      "published_at": "2026-07-20",
+      "original": {
+        "path": "sources/ec20260720.html",
+        "sha256": "6c6453ba03fdaa2253beae535d8ffa4cbce76421313e157d8632e3472a1dfcd3"
+      },
+      "text": {
+        "path": "sources/ec20260720.txt",
+        "sha256": "3c6afd86e3d1835eb9de5c343ca54dfe779b0b8d51f503af45e23e02f9cc00f6"
+      }
+    },
+    {
+      "id": "S9",
+      "url": "https://www.justice.gov/opa/media/1450606/dl?inline=",
+      "title": "Alibaba Non-Prosecution Agreement",
+      "published_at": "2026-07-01",
+      "original": {
+        "path": "sources/npa20260701.pdf",
+        "sha256": "514083379e226db78e1cbcfd9f99f01a2ab06ad71a9253f94e969f18bfd5ca69"
+      },
+      "text": {
+        "path": "sources/npa20260701.txt",
+        "sha256": "a16cb72805bc9e59f197701d2ea38e8c26d63a9edf76fc6a10867924368ea63f"
+      }
+    },
+    {
+      "id": "S10",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965614.html",
+      "title": "2026年1—9月份社会消费品零售总额增长1.1%",
+      "published_at": "2026-10-19",
+      "original": {
+        "path": "sources/retail202609.html",
+        "sha256": "b27d0c8aa542541828c90f42953d0e2011eeb4e7552671f15aa1ada6202cb5b6"
+      },
+      "text": {
+        "path": "sources/retail202609.txt",
+        "sha256": "277d5767479bb861256a50db013531ce14e08fcb70f9a17022bdb2ff12fd74ca"
+      }
+    },
+    {
+      "id": "S11",
+      "url": "https://www.apple.com.cn/newsroom/2026/10/apple-intelligence-features-are-coming-to-users-in-china/",
+      "title": "Apple 智能即将登陆中国",
+      "published_at": "2026-10-31",
+      "original": {
+        "path": "sources/apple20261031.html",
+        "sha256": "4edbad8f711797935fb7136d0b41163c2d0d7c59e901859a3dfc3af0e4094b9f"
+      },
+      "text": {
+        "path": "sources/apple20261031.txt",
+        "sha256": "992eaf6d33dec2fb4c67e77a407b82376d32ecb1c940160223e9e8c65c373c72"
+      }
+    },
+    {
+      "id": "S12",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf",
+      "title": "Alibaba Group Holding Limited Fiscal Year 2026 Annual Report",
+      "published_at": "2026-06-18",
+      "original": {
+        "path": "sources/annual2026.pdf",
+        "sha256": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7"
+      },
+      "text": {
+        "path": "sources/annual2026.txt",
+        "sha256": "58f382e73ee9b81641abb32228fa8dc9cd7cb33d408df15455e31e2b66c94082"
+      }
+    },
+    {
+      "id": "S13",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110600669.pdf",
+      "title": "Date of Board Meeting",
+      "published_at": "2026-11-06",
+      "original": {
+        "path": "sources/board20261106.pdf",
+        "sha256": "12cbaef6f0eba03ab7f686a14f827bdfb0d5c50370e43b435ec5f5198690b645"
+      },
+      "text": {
+        "path": "sources/board20261106.txt",
+        "sha256": "10bacacbd16ea2e14f1bf9cbbfca0d66a62e3a5b68f73b30efbdd743e91b6093"
+      }
+    },
+    {
+      "id": "S14",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110501539.pdf",
+      "title": "October 2026 Monthly Return",
+      "published_at": "2026-11-05",
+      "original": {
+        "path": "sources/shares202610.pdf",
+        "sha256": "7ceb7892777f4134a9ed4d1d4db011ad7b5617a2c6822574c04f6e4106deac10"
+      },
+      "text": {
+        "path": "sources/shares202610.txt",
+        "sha256": "e7638e11769fbf6cc9841c6ef96ecf593ca66596c7820fc9bb46d20a340d44f1"
+      }
+    },
+    {
+      "id": "S15",
+      "url": "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do?COLLCC=546877760",
+      "title": "人民币汇率中间价2026-11-06",
+      "published_at": "2026-11-06",
+      "original": {
+        "path": "sources/safe20261106.html",
+        "sha256": "c54a892005c6d88dccf99483f4fbed547bbaef2c05cbd744eddd302f2d511efc"
+      },
+      "text": {
+        "path": "sources/safe20261106.txt",
+        "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287"
+      }
+    },
+    {
+      "id": "S16",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+      "title": "Daily Treasury Par Yield Curve Rates November 2026",
+      "published_at": "2026-11-06",
+      "original": {
+        "path": "sources/treasury202611.html",
+        "sha256": "5a1aa78311420fc164e50d369f71442bd54f44525a64d72c8687cc9df0457ee1"
+      },
+      "text": {
+        "path": "sources/treasury202611.txt",
+        "sha256": "0a2f6a74de4588d25ee6354e3ccd674a6326d8dec133ef5c226c7457b30a2ce1"
+      }
+    },
+    {
+      "id": "S17",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601205.pdf",
+      "title": "Completion of Placing of New Shares",
+      "published_at": "2026-08-26",
+      "original": {
+        "path": "sources/placing20260826.pdf",
+        "sha256": "3399b91ac91eec4445e1da7de043643bb925146116cfa8ad1593554f97dfb8da"
+      },
+      "text": {
+        "path": "sources/placing20260826.txt",
+        "sha256": "deaed7599d96a1845089181ab9ae332de58aaaf691650c90998a1194d787d1e1"
+      }
+    },
+    {
+      "id": "S19",
+      "url": "https://www.alibabagroup.com/en-US/document-2054756418245885952",
+      "title": "Alibaba Will Announce September Quarter 2026 Results on November 19",
+      "published_at": "2026-11-06",
+      "original": {
+        "path": "sources/irdate20261106.html",
+        "sha256": "25e65d907701edf89fb9af894578fe11fd21cbfd24c3ab44b3c866f678525d53"
+      },
+      "text": {
+        "path": "sources/irdate20261106.txt",
+        "sha256": "265238873b1741f10b25d00bac78dbc3a8307e8d9db08b45a737c8a83f5f3f22"
+      }
+    },
+    {
+      "id": "S20",
+      "url": "https://www.hkex.com.hk/chi/stat/smstat/dayquot/d261106c.htm",
+      "title": "HKEX Main Board Daily Quotations 6 November 2026",
+      "published_at": "2026-11-06",
+      "original": {
+        "path": "sources/hkex-20261106.html",
+        "sha256": "6044eb06dbca4ede3c984e7b14f30e7ebd9a1ed5103f45248221aadc5445834a"
+      },
+      "text": {
+        "path": "sources/hkex-20261106-selected.txt",
+        "sha256": "8ca414693fa0dc4273ee70aaec59a3696a0137279e801aa5fb5b0df20301be89"
+      }
+    },
+    {
+      "id": "S21",
+      "url": "https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en",
+      "title": "EC AliExpress DSA fine: full announcement and next steps",
+      "published_at": "2026-07-20",
+      "original": {
+        "path": "sources/ec-cyprus-20260720.html",
+        "sha256": "0a060f979519c78617ccbea1ed101a00347d171a8b4068a5f44ed107240aea60"
+      },
+      "text": {
+        "path": "sources/ec-cyprus-20260720.txt",
+        "sha256": "20da4680cc4732c2d55628f57b82c6208d921b4fdd785249b88445789a9d3aa3"
+      }
+    },
+    {
+      "id": "S22",
+      "url": "https://developer.apple.com/cn/news/releases/",
+      "title": "Apple Developer releases: iOS 27.3 beta entry",
+      "published_at": "2026-11-03",
+      "original": {
+        "path": "sources/apple-releases.html",
+        "sha256": "349125c0c2fce96e56a1d1007455a43415f4fe0e870e62f16fc1209f3f7996c1"
+      },
+      "text": {
+        "path": "sources/apple-releases.txt",
+        "sha256": "c4e5cd93235b539ccee89cc93cad8d62aa6f7543d94f656dd8a7bae7ab38fe79"
+      }
+    },
+    {
+      "id": "S23",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965614.html",
+      "title": "2026年1—9月社零：网上商品及服务统计范围附注",
+      "published_at": "2026-10-19",
+      "original": {
+        "path": "sources/nbs202609.html",
+        "sha256": "b27d0c8aa542541828c90f42953d0e2011eeb4e7552671f15aa1ada6202cb5b6"
+      },
+      "text": {
+        "path": "sources/nbs202609.txt",
+        "sha256": "ea524e3c33ba258d4596934f00c8f765c679f963e87ce00711e6bb8e6b6ebd8b"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "disclosed",
+      "statement": "六月季集团收入人民币268,953百万元，同比增加9%。",
+      "value": 268953,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "Revenue was RMB268,953 million",
+      "locator": "PDF第2页 BUSINESS HIGHLIGHTS"
+    },
+    {
+      "id": "F2",
+      "kind": "disclosed",
+      "statement": "公司non-GAAP定义在净利润中加回非现金股份支付；并非已扣除该经济成本。",
+      "value": null,
+      "unit": "定义",
+      "period": "2026年六月季",
+      "source_id": "S1",
+      "quote": "Non-GAAP net income represents net income before non-cash share-based compensation expense,",
+      "locator": "PDF第18页 Non-GAAP Financial Measures"
+    },
+    {
+      "id": "F3",
+      "kind": "disclosed",
+      "statement": "六月季公司FCF调节表的物业设备扣除金额为67,660；FCF为负44,670。",
+      "value": -44670,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "Free cash flow (18,815) (44,670) (6,584)",
+      "locator": "PDF第26页，列依次为June2025 RMB、June2026 RMB、June2026 US$；OCF及PPE见同表"
+    },
+    {
+      "id": "F4",
+      "kind": "disclosed",
+      "statement": "六月末公司披露现金及其他流动投资合计474,505。",
+      "value": 474505,
+      "unit": "人民币百万元",
+      "period": "2026-06-30",
+      "source_id": "S1",
+      "quote": "our cash and other liquid investments(2) were RMB474,505",
+      "locator": "PDF第3页及第15页；定义包括现金等价物、短期投资和部分长期投资，不含受限现金"
+    },
+    {
+      "id": "F5",
+      "kind": "disclosed",
+      "statement": "中国即时零售六月季收入53,295，同比增长45%。",
+      "value": 53295,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "China Quick Commerce(3) 36,725 53,295 7,855 45%",
+      "locator": "PDF第7页 revenue by segment；含抵销前分部口径"
+    },
+    {
+      "id": "F6",
+      "kind": "disclosed",
+      "statement": "FY2026公司合并non-GAAP净利润60,658，同比下降62%。",
+      "value": 60658,
+      "unit": "人民币百万元",
+      "period": "2025-04-01至2026-03-31",
+      "source_id": "S2",
+      "quote": "Non-GAAP net income in fiscal year 2026 was RMB60,658 million",
+      "locator": "PDF第3页 BUSINESS HIGHLIGHTS；第37页调节表"
+    },
+    {
+      "id": "F7",
+      "kind": "disclosed",
+      "statement": "九月月报期末已发行普通股19,901,959,514，库存股为0。",
+      "value": 19901959514,
+      "unit": "股",
+      "period": "2026-09-30",
+      "source_id": "S3",
+      "quote": "Balance at close of the month 19,901,959,514 0 19,901,959,514",
+      "locator": "PDF第2页，Issued shares excluding treasury shares / treasury / total"
+    },
+    {
+      "id": "F8",
+      "kind": "disclosed",
+      "statement": "FOMC维持联邦基金利率目标区间3.75%至4.00%。",
+      "value": null,
+      "unit": "年利率百分比",
+      "period": "2026-10-28",
+      "source_id": "S4",
+      "quote": "maintain the target range for the federal funds rate at 3-3/4 to 4 percent",
+      "locator": "声明首段"
+    },
+    {
+      "id": "F9",
+      "kind": "disclosed",
+      "statement": "美国财政部10月30日同口径CMT十年期4.94%，三十年期5.31%。",
+      "value": null,
+      "unit": "年收益率百分比",
+      "period": "2026-10-30",
+      "source_id": "S5",
+      "quote": "4.94\n5.34\n5.31",
+      "locator": "Daily Treasury Par Yield Curve Rates：10/30/2026行最后三列为10年、20年、30年；表头保留在全文"
+    },
+    {
+      "id": "F10",
+      "kind": "disclosed",
+      "statement": "外汇局10月30日港元中间价表值为85.594人民币元/100港元。",
+      "value": 85.594,
+      "unit": "人民币元/100港元",
+      "period": "2026-10-30",
+      "source_id": "S6",
+      "quote": "2026-10-30\n671.38\n747.92\n4.2419\n85.594",
+      "locator": "人民币汇率中间价查询表，日期行与美元/欧元/日元/港元列头对应"
+    },
+    {
+      "id": "F11",
+      "kind": "disclosed",
+      "statement": "DOJ声明阿里巴巴同意支付罚金125百万美元及没收200百万美元；AUS另外承担85及190百万美元。",
+      "value": 325,
+      "unit": "百万美元；阿里巴巴部分",
+      "period": "2026-07-01",
+      "source_id": "S7",
+      "quote": "Alibaba agreed to pay a criminal monetary penalty of $125 million and to forfeit $200 million.",
+      "locator": "新闻稿金额分配段；600百万是两主体合计，非全部由阿里承担"
+    },
+    {
+      "id": "F12",
+      "kind": "disclosed",
+      "statement": "欧盟委员会宣布对AliExpress处以5.5亿欧元DSA罚款。",
+      "value": 550,
+      "unit": "百万欧元",
+      "period": "2026-07-20",
+      "source_id": "S8",
+      "quote": "Commission fines AliExpress €550 million for breaching the Digital Services Act",
+      "locator": "新闻标题及正文；网页另有7月27日更新时间"
+    },
+    {
+      "id": "F13",
+      "kind": "disclosed",
+      "statement": "阿里NPA罚金应在协议生效后30个工作日内支付；本文件不构成支付回执。",
+      "value": 30,
+      "unit": "工作日",
+      "period": "协议履行期",
+      "source_id": "S9",
+      "quote": "Business Days after the Effective Date of this Agreement",
+      "locator": "PDF第6页条款8及第7页条款12；生效日定义及完整上下文保留"
+    },
+    {
+      "id": "F14",
+      "kind": "disclosed",
+      "statement": "国家统计局公布九月社会消费品零售总额42,433亿元，同比增长1.1%。",
+      "value": 42433,
+      "unit": "人民币亿元",
+      "period": "2026-09",
+      "source_id": "S10",
+      "quote": "42433\n亿元，同比增长\n1.1%",
+      "locator": "正文第二段（单月），不与1—9月累计370001亿元混用"
+    },
+    {
+      "id": "F15",
+      "kind": "disclosed",
+      "statement": "苹果宣布与阿里巴巴达成合作，在部分Apple智能体验加入千问支持。",
+      "value": null,
+      "unit": "合作公告",
+      "period": "2026-10-31",
+      "source_id": "S11",
+      "quote": "Apple 与阿里巴巴达成合作，在部分 Apple 智能体验中加入对千问的支持",
+      "locator": "新闻稿首段；未披露合同金额、收入或分成"
+    },
+    {
+      "id": "F16",
+      "kind": "management_claim",
+      "statement": "苹果计划11月4日起开放首批功能测试，并于12月iOS27.3正式发布时推出。",
+      "value": null,
+      "unit": "计划日期",
+      "period": "2026年11月至12月",
+      "source_id": "S11",
+      "quote": "这一系列 Apple 智能功能将自 11 月 4 日起随最新的 iOS 开发者 Beta 版开放测试，并将于 12 月 iOS 27.3 正式发布时面向中国用户推出。",
+      "locator": "新闻稿首段；为10月31日所述计划，实际实施另待本轮补证，非已经实现收入"
+    },
+    {
+      "id": "F17",
+      "kind": "disclosed",
+      "statement": "此次公布的更新不包括Siri AI及WWDC2026公布的其他下一代功能。",
+      "value": null,
+      "unit": "范围限制",
+      "period": "2026-10-31",
+      "source_id": "S11",
+      "quote": "本次更新不包含 Siri AI 及 Apple 在 WWDC 2026 上宣布的其他下一代 Apple 智能功能。",
+      "locator": "首批功能列表末段"
+    },
+    {
+      "id": "F18",
+      "kind": "disclosed",
+      "statement": "FY2026总股份支付费用14,821，包括现金及非现金两部分。",
+      "value": 14821,
+      "unit": "人民币百万元",
+      "period": "FY2026",
+      "source_id": "S12",
+      "quote": "This includes both cash and non-cash share-based compensation expenses.",
+      "locator": "印刷p66（PDF67）总额表及注3；F-52（PDF230）按职能表"
+    },
+    {
+      "id": "F19",
+      "kind": "disclosed",
+      "statement": "FY2026非GAAP调节表的非现金股份支付加回为11,180，合并non-GAAP净利润60,658。",
+      "value": 11180,
+      "unit": "人民币百万元",
+      "period": "FY2026",
+      "source_id": "S12",
+      "quote": "Non-cash share-based compensation expense 18,546 13,970 11,180 1,621",
+      "locator": "印刷p73（PDF74）；列2024/2025/2026人民币及2026美元"
+    },
+    {
+      "id": "F20",
+      "kind": "disclosed",
+      "statement": "年度摊薄EPS将某些交换债及相关安排列为反稀释而排除。",
+      "value": null,
+      "unit": "会计口径",
+      "period": "FY2026",
+      "source_id": "S12",
+      "quote": "per share as their inclusion is anti-dilutive.",
+      "locator": "F-52（PDF230）EPS定义，完整段落列明交换债、借股与capped call"
+    },
+    {
+      "id": "F21",
+      "kind": "disclosed",
+      "statement": "FY2026现金流表将土地使用权及物业设备购买126,063与无形资产购买874分列。",
+      "value": 126063,
+      "unit": "人民币百万元",
+      "period": "FY2026",
+      "source_id": "S12",
+      "quote": "Land use rights, property and equipment (32,087) (85,972) (126,063) (18,275)",
+      "locator": "F-12（PDF190）投资现金流，紧接下行为无形资产874"
+    },
+    {
+      "id": "F22",
+      "kind": "management_claim",
+      "statement": "董事会计划11月18日审议截至九月的三个月及六个月业绩，并于11月19日公告。",
+      "value": null,
+      "unit": "计划日期",
+      "period": "2026-11",
+      "source_id": "S13",
+      "quote": "November 19, 2026.",
+      "locator": "PDF第1页Date of Board Meeting正文；尚未披露业绩数值"
+    },
+    {
+      "id": "F23",
+      "kind": "disclosed",
+      "statement": "十月月报期末已发行普通股19,901,959,514股，月内变动和库存股均为0。",
+      "value": 19901959514,
+      "unit": "股",
+      "period": "2026-10-31",
+      "source_id": "S14",
+      "quote": "19,901,959,514",
+      "locator": "PDF第2页Issued shares表，期初及期末相同；非授权股数"
+    },
+    {
+      "id": "F24",
+      "kind": "disclosed",
+      "statement": "11月6日港元中间价为85.712人民币元/100港元。",
+      "value": 85.712,
+      "unit": "人民币元/100港元",
+      "period": "2026-11-06",
+      "source_id": "S15",
+      "quote": "85.712",
+      "locator": "日期11月6日行、港元列；单位另与同日新华社公布表核对"
+    },
+    {
+      "id": "F25",
+      "kind": "disclosed",
+      "statement": "11月6日十年CMT为4.86%，三十年5.26%。",
+      "value": null,
+      "unit": "percent",
+      "period": "2026-11-06",
+      "source_id": "S16",
+      "quote": "4.86\n5.29\n5.26",
+      "locator": "11/06/2026行最后三列为10年、20年、30年"
+    },
+    {
+      "id": "F26",
+      "kind": "disclosed",
+      "statement": "发行人披露配售于8月26日完成，配售7.1亿股。",
+      "value": 710000000,
+      "unit": "股",
+      "period": "2026-08-26",
+      "source_id": "S17",
+      "quote": "A total of 710,000,000 Placing Shares have been successfully placed",
+      "locator": "PDF第2页COMPLETION段"
+    },
+    {
+      "id": "F27",
+      "kind": "disclosed",
+      "statement": "配售完成公告披露净所得款项约797亿港元。",
+      "value": 79.7,
+      "unit": "billion HKD",
+      "period": "2026-08-26",
+      "source_id": "S17",
+      "quote": "HK$79.7 billion in aggregate.",
+      "locator": "PDF第2页USES OF PROCEEDS；净额为公告近似金额，非11月现金余额"
+    },
+    {
+      "id": "F28",
+      "kind": "management_claim",
+      "statement": "公司表示配售净所得款项计划用于算力设施及Agentic Cloud架构投资。",
+      "value": null,
+      "unit": "用途计划",
+      "period": "2026-08-26",
+      "source_id": "S17",
+      "quote": "The Company intends to utilize the net proceeds",
+      "locator": "PDF第2页USES OF PROCEEDS；60%/40%为计划分配，不是已支出或已回收"
+    },
+    {
+      "id": "F29",
+      "kind": "management_claim",
+      "statement": "发行人表示11月19日召开财报电话会，香港时间20时。",
+      "value": null,
+      "unit": "计划日期时间",
+      "period": "2026-11-19",
+      "source_id": "S19",
+      "quote": "November 19, 2026",
+      "locator": "IR预告标题及首段；不把计划当财务业绩"
+    },
+    {
+      "id": "F30",
+      "kind": "disclosed",
+      "statement": "HKEX日报9988收市104.90港元，成交95,566,833股、10,063,671,644港元。",
+      "value": 104.9,
+      "unit": "HKD/share",
+      "period": "2026-11-06",
+      "source_id": "S20",
+      "quote": "104.90      95,566,833    10,063,671,644",
+      "locator": "表头及原全文L3649，前收/买卖/高低/收市字段按表头识别"
+    },
+    {
+      "id": "F31",
+      "kind": "disclosed",
+      "statement": "HKEX日报3067收市8.605港元，成交32,809,913份。",
+      "value": 8.605,
+      "unit": "HKD/unit",
+      "period": "2026-11-06",
+      "source_id": "S20",
+      "quote": "8.605     32,809,913       283,101,954",
+      "locator": "表头及原全文L2244；同日成交额283101954HKD"
+    },
+    {
+      "id": "F32",
+      "kind": "disclosed",
+      "statement": "EC公告要求AliExpress在10月20日前提交行动方案，并列收到后的审议程序；公告不是实际提交或接受证明。",
+      "value": null,
+      "unit": "程序日期",
+      "period": "2026-07-20公告的后续义务",
+      "source_id": "S21",
+      "quote": "until 20 October 2026 to submit an action plan",
+      "locator": "Next steps段；数字服务委员会收到后一个月意见，委员会再一个月决定"
+    },
+    {
+      "id": "F33",
+      "kind": "disclosed",
+      "statement": "Apple开发者目录列出iOS 27.3 beta，条目日期为11月3日。",
+      "value": null,
+      "unit": "版本",
+      "period": "2026-11-03",
+      "source_id": "S22",
+      "quote": "iOS 27.3 beta (24C5037i)",
+      "locator": "版本目录iOS条目；原文未给时区，亦不是中国功能或商业化验收"
+    },
+    {
+      "id": "F34",
+      "kind": "disclosed",
+      "statement": "NBS明确网上商品和服务零售额因服务统计范围扩大，与旧网上零售额不可比。",
+      "value": null,
+      "unit": "统计口径",
+      "period": "2026-01至2026-09",
+      "source_id": "S23",
+      "quote": "网上商品和服务零售额与网上零售额数据不可比。",
+      "locator": "附注6；商品子项内涵与范围不变"
+    },
+    {
+      "id": "F35",
+      "kind": "disclosed",
+      "statement": "六月季经营利润15,161百万元，同比下降57%。",
+      "value": 15161,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "Income from operations 34,988 15,161 2,234 (57)%",
+      "locator": "PDF第6页Summary Financial Results，2025/2026 RMB列"
+    },
+    {
+      "id": "F36",
+      "kind": "disclosed",
+      "statement": "六月季AI Cloud and Compute Services收入48,437百万元，同比增长45%。",
+      "value": 48437,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "AI Cloud and Compute Services 33,418 48,437 7,139 45%",
+      "locator": "PDF第7页分部收入表"
+    },
+    {
+      "id": "F37",
+      "kind": "disclosed",
+      "statement": "六月季AI Labs and Applications调整EBITA亏损13,861百万元，去年同期亏损3,224。",
+      "value": -13861,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "AI Labs and Applications (3,224) (13,861) (2,043) (330)%",
+      "locator": "PDF第8页分部EBITA表；不可混为集团净利润"
+    },
+    {
+      "id": "F38",
+      "kind": "disclosed",
+      "statement": "六月季合并non-GAAP净利润20,715百万元，较同期33,510下降38%。",
+      "value": 20715,
+      "unit": "人民币百万元",
+      "period": "2026-04-01至2026-06-30",
+      "source_id": "S1",
+      "quote": "Non-GAAP net income(1) 33,510 20,715 3,053 (38)%",
+      "locator": "PDF第6页Summary；定义与调节表PDF18/24"
+    }
+  ],
+  "gaps": [
+    {
+      "topic": "九月季度财务",
+      "detail": "11月6日预告已给11月19日发布日期；截至本轮读取未取得九月季正式数字。"
+    },
+    {
+      "topic": "期后资金与会计细项",
+      "detail": "已核十月股本及八月配售净额；六月以后现金消耗、负债和限制现金的完整桥仍未取得；SBC独立税效/归普通股拆分未披露。"
+    },
+    {
+      "topic": "成本传导及监管履行",
+      "detail": "公开财报未给可归属油价的成本比例与完整套保/转嫁及现金流预测桥；监管支付/整改验收证明未取得。"
+    },
+    {
+      "topic": "产品合作",
+      "detail": "正式合作有原文，财务条款/合同额/实际付费云用量未披露；实际测试覆盖与上线状态按补充原件判断。"
+    },
+    {
+      "topic": "行业原件日期精度",
+      "detail": "CAICT云计算报告原件封面只标2026年7月，官方文件路径含20260728；未核到日精度原发布页，故不冒填sources.published_at。公开原件及按页文本留sources/caict2026.pdf和caict2026.txt供独立复核。"
+    },
+    {
+      "topic": "ETF和同日收益",
+      "detail": "3067官方9/30月报网页可读、原PDF下载403；当前持仓CSV403。未取得11/6个股与ETF共同日含分红序列及指数最新权重原表。"
+    },
+    {
+      "topic": "中国价格发布日历日期",
+      "detail": "本轮读取NBS官方2026日历确认11/9 09:30路径，但页面初始发布日期未核，未冒填事实包来源日精度。"
+    },
+    {
+      "topic": "Apple实际开放",
+      "detail": "官方Beta目录已取得；中国实际功能范围仅二手报道，尚无原始商业合同、付费用量或收入说明。"
+    },
+    {
+      "topic": "普通股调整口径",
+      "detail": "公司披露普通股non-GAAP调整位于稀释EPS表；未独立披露相同调整额如何适用于basic分子，SBC逐项税效/归属亦未披露，不能宣称精确basic扣非利润。"
+    }
+  ],
+  "coverage": [
+    {
+      "topic": "发行人公告覆盖",
+      "detail": "核主体09988/89988，HKEX内部stockId=1000015694；11月1日至11月9日本轮读取时点，目录最新依次为11/6董事会、11/5十月月报、10/14海外监管，当前窗口在首屏闭合；全历史568条未逐页遍历。另定向重读FY2026、六月季、八月配售。"
+    },
+    {
+      "topic": "原件读取范围",
+      "detail": "FY公告利润与FCF调节、正式年报p66/73—75/F-32/F-52等及六月公告p2—9/15/18—26独立复核。PDF按页文本保留，下载成功不代表所有页面全部精读。"
+    },
+    {
+      "topic": "正反事实",
+      "detail": "保留云/合作增长陈述，集团利润下降、负FCF、股份支付定义、监管义务和期后融资；未来计划均单列management_claim。"
+    },
+    {
+      "topic": "新增原件与读取边界",
+      "detail": "补HKEX11/6报价表头及9988/3067/3033行、EC公告Next steps与Apple开发者版本目录、NBS网上零售附注；原始HTML/按页UTF8均留存。CAICT日精度缺口另列，未把机构预测列为已实现事实。"
+    }
+  ]
+}

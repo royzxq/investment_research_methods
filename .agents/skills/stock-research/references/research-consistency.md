@@ -1,8 +1,10 @@
 # 研究计算与状态一致性
 
-本页接续2026-10-18两价发布契约；新准备使用价格v4 + audit-v7（two-price-controls/v10），依用户2026-11-17授权修改，实际本地采纳以匹配正文指纹的adopted handoff为准。冻结合同优先：旧controls-v9使用audit-v6，旧controls-v8使用audit-v5，旧controls-v7使用audit-v4，旧controls-v6使用audit-v3，旧两价v1及controls-v2…v5继续audit-v2，使用各自旧字段/公式；更早价格v3/audit-v1使用 [legacy-audit-v1](legacy-audit-v1.md)，不追溯改写。只编码 canonical 已定义的计算与按scope控制，不另加折扣常数或投资阈值。
+本页接续 2026-10-18 两价发布契约。新准备批次使用 `two-price-controls/v11`，与冻结 v10 同为价格 v4 + audit-v7。2026-11-17 用户授权修改 v10 中性校准，实际本地采纳以匹配正文指纹的 adopted handoff 为准。旧冻结按各自字段和公式验收。controls-v9 使用 audit-v6，v8 使用 audit-v5，v7 使用 audit-v4，v6 使用 audit-v3，旧两价 v1 及 controls-v2 至 v5 使用 audit-v2。更早的价格 v3/audit-v1 使用 [legacy-audit-v1](legacy-audit-v1.md)，不追溯改写。本页只编码 canonical 已定义的计算和按 scope 的控制，不另加折扣常数或投资阈值。
 
 ## 一份可核算底稿
+
+本轮冻结的 `investment_framework.md` 含独立行 `<!-- d5-instance-stage: v1 -->` 时，以下 `render` 和 `check` 都加 `--d5-instances`，包含共享验收块时也一样。批次交付和恢复校验自动读取经哈希核对的冻结正文。无此标记的旧快照沿用原验收，不能根据当前工作区、日期或 audit 版本推定。
 
 先裁决估值假设，再建立临时 `research-audit.json`，完成报告并提取明确报价后生成核算展示：
 
@@ -153,6 +155,7 @@ DCF审计不增加价格档，不改五项折扣，不将现金流、资本桥�
 - 有效freeze输出frozen，不用tracking/observation隐藏；确认否决用rejected，核心不可估用unavailable且无新P1。资格限制可继续观察估值；价格非空不推定eligible。entry/add任一eligible必须buy_candidate；tracking/observation/frozen/rejected/unavailable均不得eligible。only-add阻断仍允许已经满足条件的entry为eligible。
 - `release_all_of={"entry":[],"add":[],"holding":[]}`：各集合精确列齐其scope全部blocking/unknown ID。规则内部合法择一路径保留，不能用一个约束解除覆盖其它约束。每条`release_conditions`写必要解除证据；clear必须有非空`clearance.evidence`；首次not_applicable可无clearance，但解除历史阻断或对应monitoring cleared时即使用not_applicable也须有解除证据。不以日期过去、来源缺席或unknown清除。
 - D5先说明本轮是低位轮动新承接还是独立财报复评，不自动互换用途。D5 `clearance.stage`继续为`deepening/unknown/waiting_review/rebuild_pending_company_review/rebuild_review_complete`。R21只退出深化时填waiting_review，不能clear；原重建和逐股复评均完成、证据非空才可rebuild_review_complete/clear。原重建路径独立可用，不把R21出口写成全面解冻。首次D5不适用可无clearance；若基线仍有D5阻断或未知，本轮即使用not_applicable解除，也须rebuild_review_complete及非空证据，不能用不适用绕过重建与逐股复评。
+- 原 `D5` 保留阶段校验。上述标记生效时，新的独立重建计划用 `D5:<非空实例>`。接续旧计划须保留原 ID，`D5_ADD_SUSPENSION`、`D5_DEEPENING`、`D5_DEEPENING_ADD_PAUSE`、`D5_MARKET_STATE`、`D5_REPAIR`、`D5_REPAIR_20261011`、`D5_REPAIR_20261013`、`D5_ROTATION_FREEZE` 同样按 D5 阶段验收。逐个完整 ID 核对原主张、证据和作用范围，不合并计划，不把仅限制追加扩大至首笔。独立财报复评等用途说明另列，不能因文字提及 D5 就套用重建条件。
 - `research_controls`每个scope的`refs`精确等于该scope全部blocking/unknown ID的集合，不遗漏、不混入其它scope或普通经营观察。eligible/normal的refs=[]；holding=normal时无已触发持仓要求，review_required/invalidated/exit_required/unknown均须可解析refs。已确认失效/退出不能与entry/add eligible并存，持仓未知不自动清仓。
 - 控制相关monitoring与同ID审计一致：triggered对应blocking，unknown对应unknown，cleared对应有解除证据的clear或not_applicable，watching不进入未解集合。普通general经营观察不要求伪造constraint；未触发的完整条件仍在报告，不能被7项公开监控摘要上限或公开性筛选截掉。
 - 本端适用基线中的未解约束按稳定ID、scope和限制动作接续；旧audit/v1的effect按同义action兼容。仍blocking/unknown时不能仅保留ID和scope却把freeze/reject/unavailable改为eligibility；已有unavailable须保留自身动作，freeze/reject也不能仅改为unavailable来替代原限制。资格限制可收紧为全局限制，freeze可收紧为reject，持仓复核可收紧为失效/退出；已确认reject/invalidated/exit_required不能改unknown。其它降级或不可比动作替换，先用clear/not_applicable及非空clearance.evidence明确解除原ID，再用独立ID记录新限制，不以unknown或附带空解除说明绕过。取消/暂停/从严的具体条件不合并成无原因布尔值。新证据明确解除才清除，并核每个scope；缺席、遗漏与代码回滚都不是解除理由。

@@ -1,0 +1,1371 @@
+{
+  "schema": "r4-archive/v1",
+  "research_date": "2026-11-15",
+  "production_eligible": false,
+  "excluded": [
+    "__pycache__",
+    ".pytest_cache",
+    ".DS_Store",
+    "archive_manifest.json self-hash"
+  ],
+  "replay_entry": "replay_r4.py",
+  "report_entry": "report.md",
+  "files": {
+    "01810/build_inputs.py": {
+      "sha256": "52560be601aa012e33c2374ed69c64f8d888d2a732b34a94dfea3b72ab18af93",
+      "bytes": 11598
+    },
+    "01810/delivery-manifest.json": {
+      "sha256": "34165d95b63e8ef09643f79381e0baf9b03a94283c162e56af1f2b6f6911d136",
+      "bytes": 1061
+    },
+    "01810/evidence.md": {
+      "sha256": "3a042ada842c92051cc888b5af8bd3b6be5518e1cf78811d4aa799f368a42c2d",
+      "bytes": 22761
+    },
+    "01810/inputs.json": {
+      "sha256": "777af0bfd2abe54375fbb665b6f606f31dbae239d3faed7739cea3fb758734a7",
+      "bytes": 74398
+    },
+    "01810/output/evidence_route/jev/addendum-manifest.json": {
+      "sha256": "fc437a008533c59fcf9374e0c128d35eae5f95980de70cb06ae32f06443270cc",
+      "bytes": 1694
+    },
+    "01810/output/evidence_route/jev/calls.jsonl": {
+      "sha256": "a50fd340b8f1955c3bf861f07063f2f59b60e76c9746c1838a9326afc8bfe22b",
+      "bytes": 6614
+    },
+    "01810/output/evidence_route/jev/config.json": {
+      "sha256": "1fd5f4739543450a744c66ec849c5be9fccbb06579e581bed597c77240db30e0",
+      "bytes": 874
+    },
+    "01810/output/evidence_route/jev/manifest.json": {
+      "sha256": "72aa338c6bdc23ef4cfec548ed67d83172d71be2caf1b4fbb9741b706f071cad",
+      "bytes": 2991
+    },
+    "01810/output/evidence_route/jev/materials/addendum-0.txt": {
+      "sha256": "cdc986d7278c729f3d99a9396aee9b68026f989ba2b803f0789d6e23c24e9c17",
+      "bytes": 18442
+    },
+    "01810/output/evidence_route/jev/materials/addendum-1.txt": {
+      "sha256": "75f2d37a9b0cfb315177f0c9c9cfb7b7c54843dd4eda9fc561271fe4d997b95f",
+      "bytes": 10526
+    },
+    "01810/output/evidence_route/jev/materials/addendum-2.txt": {
+      "sha256": "9ef344df05aab1fc695e37d2dacfa7f10714fca78761b883e872f1d0c9b02ada",
+      "bytes": 21436
+    },
+    "01810/output/evidence_route/jev/materials/section-1.txt": {
+      "sha256": "a7ba345a1b18ffb31d7140aba35fdda0bd442c96e4742569524dd81ad9b22ce4",
+      "bytes": 23191
+    },
+    "01810/output/evidence_route/jev/materials/section-2.txt": {
+      "sha256": "d72abe4e94173a21b78d97dd59a4086faaf742ff9f41364686f13fd24bfc1370",
+      "bytes": 28503
+    },
+    "01810/output/evidence_route/jev/materials/section-3.txt": {
+      "sha256": "bc55a7b771fb5c31d1952b75a40bca7516bf5b0282fd474e4f92cc3c8cf61fad",
+      "bytes": 31923
+    },
+    "01810/output/evidence_route/jev/materials/section-4.txt": {
+      "sha256": "3530a2859d4f5db8331b60b0be93ec9944f3a0b07af495446382f721b2ea649c",
+      "bytes": 35462
+    },
+    "01810/output/evidence_route/jev/materials/section-5.txt": {
+      "sha256": "acc69de6f547df2bccd5af37304ea97aaeec3f711588de95dfc0f82ee015ad0a",
+      "bytes": 2231
+    },
+    "01810/output/evidence_route/jev/materials/section-6.txt": {
+      "sha256": "84efc796a884c2bfd851bdd89dee5fb037d1d0d32be577be9e1c856870ae1dc9",
+      "bytes": 11535
+    },
+    "01810/output/evidence_route/jev/result-bc9ea23784095f28ee9f23fed1d6a2b9a8ffe914ae6ad4e871c7a838a10ffc23.json": {
+      "sha256": "3e26ce7afdabd91ee54075e6c31f9e67e10bfd6d9761839a1d2ff45f144b82f1",
+      "bytes": 2211
+    },
+    "01810/output/evidence_route/jev/result-cb14b78d9a9bfa53938041055bfabf1a35788b35bcb63b7cad1cc9e0e9dde19c.json": {
+      "sha256": "5af1ececd8acb1522588eb9f886b9ed5ae803bb020e0a97f5b3c7e2a0240e678",
+      "bytes": 1346
+    },
+    "01810/output/evidence_route/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "01810/output/evidence_route/jev/summary.json": {
+      "sha256": "47591d92c05e83a91c68b7241f29acc1a0a738dab3943d969f9e9643833fd4ed",
+      "bytes": 711
+    },
+    "01810/output/jev-current-summary.json": {
+      "sha256": "074269a98b12a60b1525e9d81e162d6d62a513cb41eafcfb243c054a0a89e443",
+      "bytes": 842
+    },
+    "01810/output/jev-route-replay.json": {
+      "sha256": "89d3a52b59a5dbaee7372549a5efbb71b9191e8724bd04a1f2d4f4d7de4c88af",
+      "bytes": 2331
+    },
+    "01810/output/replay-summary.json": {
+      "sha256": "893700bc86dbfe37c23529878c12476fc47c2ae2e01040b6a421d66c599079af",
+      "bytes": 5194
+    },
+    "01810/replay.py": {
+      "sha256": "a79ddf676d17684074077b75e65d9c99315dedadfdf25043bf9a0880eacaf96d",
+      "bytes": 14765
+    },
+    "01810/results.json": {
+      "sha256": "3acf5cda5f41858d956626eb8e54756fe4c9d442543062c15d4e3a693f0c48aa",
+      "bytes": 164573
+    },
+    "01810/sources/check-investments.png": {
+      "sha256": "1842eacea6b3562b97133b6d145eef123fbaa8244ab40e0efd974bf4c5ffdd9c",
+      "bytes": 131906
+    },
+    "01810/sources/check-lp.png": {
+      "sha256": "5746edad8c7ac3aef2595b5a14da486a6557256850d4529a67fdbf5f7d67fcf9",
+      "bytes": 125565
+    },
+    "01810/sources/ev-2025q4-excerpt.json": {
+      "sha256": "91f8e178b93a46f07040aba3332373418de4a7f7fa68a4800fe46416e2dc0552",
+      "bytes": 21696
+    },
+    "01810/sources/ev-2025q4-locators.json": {
+      "sha256": "520443c64487a8fdc183f920c3f8472af07c85e0795d7c88d77724b70c7c3353",
+      "bytes": 9367
+    },
+    "01810/sources/ev-research-source-snapshots.json": {
+      "sha256": "8c667cd785c790c082b0cc5be7f6cfe9b639907cc9c01969bce44702106e6be9",
+      "bytes": 10705
+    },
+    "01810/sources/india-followup-search.json": {
+      "sha256": "327e8c77c57adfcb84f0c68cc2562d71aabddfee609fb501efd390a9e55f8629",
+      "bytes": 15703
+    },
+    "01810/sources/interim-2026.pdf": {
+      "sha256": "e27b604854c08d2ca3eefffebabef647ae2a8dde92d4e08d5580746ab4dbfdce",
+      "bytes": 839008
+    },
+    "01810/sources/interim-2026.txt": {
+      "sha256": "14a3689b6dec0bc8029b5a33334ea66b5518e5e3642aec4fa2e833b2d7c747a7",
+      "bytes": 346890
+    },
+    "01810/sources/monthly-202610.pdf": {
+      "sha256": "c2be44af84ad70b86b29f402a85f03759753c22d279cbcfc5ab8bf964a63a88a",
+      "bytes": 74278
+    },
+    "01810/sources/original-codex.md": {
+      "sha256": "53b86f3c484517a44aa6a0cf9a566dd756b3499c75b53ee7597f0fac81d974be",
+      "bytes": 84056
+    },
+    "01810/sources/original-dsh.md": {
+      "sha256": "2a9b5d2fab06406bcb58a1406a2c2caa737545fee5ab6df7f66856f205582ce7",
+      "bytes": 79186
+    },
+    "01810/sources/pack.md": {
+      "sha256": "4c53ea20a25e661b8583382093f7297e95f7d39c0393469bb3501b144eb62264",
+      "bytes": 4016
+    },
+    "01810/sources/previous-inputs.json": {
+      "sha256": "cdab16896fa1656b232cf73156f1fc88b10e2c9e3991f7f0bdb901333a52a0e8",
+      "bytes": 21513
+    },
+    "01810/sources/safe-fx.txt": {
+      "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287",
+      "bytes": 2172
+    },
+    "01810/sources/web-read-snapshots.json": {
+      "sha256": "617616d81170484378ef05c7ed7608e3bf2dec364eceeccfd08c98c3752d1831",
+      "bytes": 18766
+    },
+    "01810/validation.json": {
+      "sha256": "6be25ba5d94d1095523d07d510978024139c172f0b313afebc2f695a1c511f9d",
+      "bytes": 36985
+    },
+    "01810/verify_with_canonical.py": {
+      "sha256": "69536a3560e31e36e69ec93e54a29ac276f9e9691b0a472ec35ac0c0bf26d8f1",
+      "bytes": 1956
+    },
+    "09988/artifact_manifest.json": {
+      "sha256": "5958f2207fdb81c8d2a6598e17cdc891b77ebbb207e80ef338f1c18487a0a3bd",
+      "bytes": 1289
+    },
+    "09988/build_inputs.py": {
+      "sha256": "f4619a6c600dd2f7145cb0c434d4c7a2c0805d274322ac32652321552716032e",
+      "bytes": 7956
+    },
+    "09988/engine/research_valuation.py": {
+      "sha256": "5eb95e82401dc2235a0d6c3ed63e9720806991a6246b4171f637a78b77cb1ffd",
+      "bytes": 12883
+    },
+    "09988/engine/stock_price_map.py": {
+      "sha256": "7b8d2d934bb295a9fd0531ba42a6f41cd7434696a769676539fd2243bc0c6c1e",
+      "bytes": 27085
+    },
+    "09988/evidence.md": {
+      "sha256": "c588fa172f693965cda3384f642dea7176c6141e890a14d5e9d3b44c5af47a64",
+      "bytes": 23947
+    },
+    "09988/frozen/inputs/batch/framework-snapshot/investment_framework.md": {
+      "sha256": "4e8c0e7e4df1027a5affaad3c7c18263a8cc83bc9448f9a969851729bf154782",
+      "bytes": 105401
+    },
+    "09988/frozen/inputs/batch/framework-snapshot/investment_framework_compact.md": {
+      "sha256": "434a1c84337dc916fbdac23c9b3b02e40e790cf59424c83bd93699548bac0eef",
+      "bytes": 69695
+    },
+    "09988/frozen/inputs/batch/packs/HK-09988.md": {
+      "sha256": "8816b3490e0597bd0f17641b88f7def6fad01f839261550d1e84dbb7e88be76b",
+      "bytes": 4022
+    },
+    "09988/frozen/inputs/batch/request.json": {
+      "sha256": "17ec15db813eafd36bfd8e4a1517b10703148afa577a8c7b2f376af3cd5e15f2",
+      "bytes": 593551
+    },
+    "09988/frozen/inputs/investment-09988-2026-11-09-price-map-codex.json": {
+      "sha256": "6d8d8cd21b33eb6879fb20e65396f4d4ec854c94fe2e11e5a8afc6edf9c04991",
+      "bytes": 7835
+    },
+    "09988/frozen/inputs/investment-09988-2026-11-09-price-map-dsh.json": {
+      "sha256": "74cf5970146256f2faeabdd8a8ee183facb09165d452278ba7b4d56d430bcb28",
+      "bytes": 7984
+    },
+    "09988/frozen/inputs/investment-09988-2026-11-09-research-codex.md": {
+      "sha256": "27ff0a31345175ba23ee7c573efb768847d8a0933e82f9d7bc3ec896d400f67a",
+      "bytes": 86633
+    },
+    "09988/frozen/inputs/investment-09988-2026-11-09-research-dsh.md": {
+      "sha256": "d6073639f63c685e5e47480d84f2fdc34db8df25eba0e0faa8efb54fbc40f686",
+      "bytes": 101305
+    },
+    "09988/frozen/inputs/original-bundle.json": {
+      "sha256": "1f80d0c540cf39bfb829ed48d7e8b8561a9bca0b6883767227ef644632256af6",
+      "bytes": 31910
+    },
+    "09988/inputs.json": {
+      "sha256": "82d3114de5d1e3f9be4c987f9412e6c378e2d33973d56e25cede902089b81451",
+      "bytes": 50559
+    },
+    "09988/output/model-run.txt": {
+      "sha256": "8a5988b26ad3e9db36528c1b5cfbebdf8c75287f68f1351e03377e76e68eec2f",
+      "bytes": 2262
+    },
+    "09988/output/precise-source-review/jev/calls.jsonl": {
+      "sha256": "76cfff5310dee70cb28d54f782f9574f48be99697ecc80d4eb77dc922f094f0c",
+      "bytes": 2787
+    },
+    "09988/output/precise-source-review/jev/candidates.json": {
+      "sha256": "815eed84e687c33160a92db20bd1d24bdef2f1d2da2d259744af38087fbca129",
+      "bytes": 11434
+    },
+    "09988/output/precise-source-review/jev/config.json": {
+      "sha256": "94f03b03afd977f68092c9a1b17bd6334ca1a0e9b89a3afc2231ae010111e87a",
+      "bytes": 896
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p206.txt": {
+      "sha256": "fb7e255cf4fd6cb7de41a6e143dada6e07c92aef497439cc4b9fac049741c454",
+      "bytes": 3164
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p210.txt": {
+      "sha256": "6827832e1e192642af53139968438977ce2d434989dff6b94114df235e73d0c0",
+      "bytes": 4943
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p215.txt": {
+      "sha256": "b4dfa5b19a44044ea56e4d71d40ff8f24292f5c6c1392ce3c25279e331c7db6d",
+      "bytes": 4065
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p232.txt": {
+      "sha256": "0beddc6884237f6f70a22370649144574770c9d78da55f19b3a05431b3bdee95",
+      "bytes": 2514
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p233.txt": {
+      "sha256": "964de80ee1723d4495a0cd2682b66434ce2d267193c41ff0b311a38226b1b2ab",
+      "bytes": 4159
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p237.txt": {
+      "sha256": "a7d2f31d520ee8372a332763b9954717a5ee99185d7468cf63ebd1b4c7a9c0e9",
+      "bytes": 2577
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p238.txt": {
+      "sha256": "3705d251cf95968b45a8718b056b7c99e954a174e98957910c3d214ddbf3c9fe",
+      "bytes": 2313
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p249.txt": {
+      "sha256": "c0b11adb3e5cb7bcce0af62c4e835f9f7ceb606cb58eb2df654fb1744368cabd",
+      "bytes": 1590
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p250.txt": {
+      "sha256": "3e0847eabc3be771e90f44562f46356265abb00a443590b3aa3c467cc64b4e0a",
+      "bytes": 5109
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p251.txt": {
+      "sha256": "d7bd2c4ba0f9211766fc0277bcd42d52da5d7915007ab3e0a1ee7bb778327638",
+      "bytes": 3383
+    },
+    "09988/output/precise-source-review/jev/materials/annual2026-p63.txt": {
+      "sha256": "ef7e7596eb5c2a8de2cc1bae1b332d229988521721844020b510648e872e5f4d",
+      "bytes": 2737
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p14.txt": {
+      "sha256": "072c0fb94047fe4572063a4f32c5d914ca1cefa879cd5805c7cc2306b7d103f0",
+      "bytes": 3246
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p15.txt": {
+      "sha256": "b2d10514fbcfedcc89b6fcd31fe891bfa06f8b3b0a7b707dce36c166c2570251",
+      "bytes": 3155
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p20.txt": {
+      "sha256": "eda89c258f0c12ab756e48f2f8ebc866353f98e64df0ef347d77d4b6fa66b672",
+      "bytes": 1311
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p21.txt": {
+      "sha256": "5e80e901b850fef58e022d3b1e5c41cbdadfc153aec7dc7c36199873d2278011",
+      "bytes": 1208
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p23.txt": {
+      "sha256": "3a8cdc4dc747eb3db5475bca265089ef78d4161081cbbcd98a0d06d7d92cf4a2",
+      "bytes": 1106
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p24.txt": {
+      "sha256": "df0ca4889bde76803bbaf335567bfb0e442ed72644cf527afa037a66a98f7ae0",
+      "bytes": 999
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p25.txt": {
+      "sha256": "84679b9b0db56ef3c9d2674c070a48338960b957ff83dcde89801ebe14fb9160",
+      "bytes": 2640
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p26.txt": {
+      "sha256": "0a53bc75cacc8c3b8f045e35c4af729c969fda330d3072f7307817a5a2574227",
+      "bytes": 694
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p4.txt": {
+      "sha256": "f51f80df8a7cfdd83d30fc1f650244ff33532dd30ea47e67faf80feb92735186",
+      "bytes": 3839
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p7.txt": {
+      "sha256": "a233611908958db760c72ab3ce98b0964da3404d133f0bdaaf0eb55ab6985873",
+      "bytes": 3042
+    },
+    "09988/output/precise-source-review/jev/materials/june2026-p8.txt": {
+      "sha256": "4f928a4a93f1608731515ea09516b5624776eddccaaf72227e14bba3b234516d",
+      "bytes": 2884
+    },
+    "09988/output/precise-source-review/jev/materials/placing20260826-p1.txt": {
+      "sha256": "21e3dd95c698c80fe338ec398b8dc113cfc1072a06532226e5006c4fc3872065",
+      "bytes": 3811
+    },
+    "09988/output/precise-source-review/jev/materials/placing20260826-p2.txt": {
+      "sha256": "16b7936dde3ad109682b0602453acc7b7fbed2627985a028f9f10628d97734d9",
+      "bytes": 2237
+    },
+    "09988/output/precise-source-review/jev/result-fc054011f3bcec02b24ab7fa1a18e6bf97cf6c46e122e1e6ac651596ec75bc83.json": {
+      "sha256": "ee820b90df5f057779982933d510905a4682bd21b068a8433c5478aac8af95b7",
+      "bytes": 7908
+    },
+    "09988/output/precise-source-review/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "09988/output/precise-source-review/jev/summary.json": {
+      "sha256": "88eebfc3fae3ba35242beaedafa9d24bb74299cbd0426bc69619d44aa8ab6bdb",
+      "bytes": 814
+    },
+    "09988/replay.py": {
+      "sha256": "5ddc3b087152ea449ff06918381b215377fd29a912b4c7588fa2f7b00023fd2c",
+      "bytes": 9204
+    },
+    "09988/results.json": {
+      "sha256": "398bdd3e24c2a8503ec1ded6957bddbbe4cde2f960e6550e4dce671334aae137",
+      "bytes": 38360
+    },
+    "09988/sources/annual2026.pdf": {
+      "sha256": "cfd546af210e57bbf687c4c34eba6826fa61b6cf2c4c54638a703c1d74ed4cc7",
+      "bytes": 3572394
+    },
+    "09988/sources/annual2026.txt": {
+      "sha256": "58f382e73ee9b81641abb32228fa8dc9cd7cb33d408df15455e31e2b66c94082",
+      "bytes": 922715
+    },
+    "09988/sources/board20261106.pdf": {
+      "sha256": "12cbaef6f0eba03ab7f686a14f827bdfb0d5c50370e43b435ec5f5198690b645",
+      "bytes": 62612
+    },
+    "09988/sources/board20261106.txt": {
+      "sha256": "10bacacbd16ea2e14f1bf9cbbfca0d66a62e3a5b68f73b30efbdd743e91b6093",
+      "bytes": 2452
+    },
+    "09988/sources/fy2026.pdf": {
+      "sha256": "5b4d97e9f9cd008a297f746ea2ad951c4aa17f8d5e05b7da631675700f14268e",
+      "bytes": 715243
+    },
+    "09988/sources/fy2026.txt": {
+      "sha256": "4cb44a23046bd9820b41da7eb32a3a9c91c66ed0cd2c38e149f0254642e1f1c7",
+      "bytes": 117926
+    },
+    "09988/sources/june2026.pdf": {
+      "sha256": "20f681e2561f5af21de9a513e3233160e1492fcbcdfdf69c0b2676aa7c44924a",
+      "bytes": 564451
+    },
+    "09988/sources/june2026.txt": {
+      "sha256": "78b42cb0016707b023ba6d4102bf135f419e59c2d2756404e3798d84d81316ac",
+      "bytes": 64422
+    },
+    "09988/sources/manifest.json": {
+      "sha256": "3a9bed268734b601134031272fbeef004dce20261119ed73919b751a35fbac0a",
+      "bytes": 13678
+    },
+    "09988/sources/placing20260826.pdf": {
+      "sha256": "3399b91ac91eec4445e1da7de043643bb925146116cfa8ad1593554f97dfb8da",
+      "bytes": 78116
+    },
+    "09988/sources/placing20260826.txt": {
+      "sha256": "deaed7599d96a1845089181ab9ae332de58aaaf691650c90998a1194d787d1e1",
+      "bytes": 16842
+    },
+    "09988/sources/safe20261106.html": {
+      "sha256": "c54a892005c6d88dccf99483f4fbed547bbaef2c05cbd744eddd302f2d511efc",
+      "bytes": 36855
+    },
+    "09988/sources/safe20261106.txt": {
+      "sha256": "89a92ca53d1c4ca9a77cf843d9e4928374489cee758fd4dc7d24790be45b0287",
+      "bytes": 2172
+    },
+    "09988/sources/shares202610.pdf": {
+      "sha256": "7ceb7892777f4134a9ed4d1d4db011ad7b5617a2c6822574c04f6e4106deac10",
+      "bytes": 73904
+    },
+    "09988/sources/shares202610.txt": {
+      "sha256": "e7638e11769fbf6cc9841c6ef96ecf593ca66596c7820fc9bb46d20a340d44f1",
+      "bytes": 23322
+    },
+    "09988/sources/web_primary_snapshot.json": {
+      "sha256": "ef29abee10674a98968cd6661d63345c929e93bfec1f4b5161e9053dc1d34322",
+      "bytes": 25254
+    },
+    "evidence/alibaba_business/build_handoff.py": {
+      "sha256": "6cddbfefb4653143eb4fc9450b875d43fd3d8bbb8781fd55a03f980376469285",
+      "bytes": 12287
+    },
+    "evidence/alibaba_business/calculations.json": {
+      "sha256": "658dc94f1e0f469ff29a6cad0700b243c7eace0bc183e0ca60ace8fa958032e0",
+      "bytes": 7836
+    },
+    "evidence/alibaba_business/handoff.json": {
+      "sha256": "7784af3e3724c01b058c6b77a4c2a8d170b9329e5b90269fa5d5b84fa1ce689c",
+      "bytes": 19330
+    },
+    "evidence/alibaba_business/notes.md": {
+      "sha256": "0ae5a93a0c4459a90fdbec31c8fda2d36c0d1eb4ae52400f8df4a0863e1315a0",
+      "bytes": 13621
+    },
+    "evidence/alibaba_business/output/jev/calls.jsonl": {
+      "sha256": "1792d55060d93ad166f43c3e4d89a32b1cf04e53b8e275b6582db9da5e73dfb5",
+      "bytes": 4603
+    },
+    "evidence/alibaba_business/output/jev/candidates.json": {
+      "sha256": "9dadf9e72997a90873dec0fa27e529580bee2d3ed7886f7b10a272090496b03c",
+      "bytes": 13788
+    },
+    "evidence/alibaba_business/output/jev/config.json": {
+      "sha256": "69bfe79a4297520628ee7008dad91f5b1ebca340cf8b564ad2c89e785b68f7d6",
+      "bytes": 959
+    },
+    "evidence/alibaba_business/output/jev/materials/annual-p71.txt": {
+      "sha256": "97d2c92d6d537d04d44bcfb601e1d9e657663ad8df419b5fd89fcdfb50de12f2",
+      "bytes": 4470
+    },
+    "evidence/alibaba_business/output/jev/materials/annual-p72.txt": {
+      "sha256": "638920bf0def7b63bc6b54f2aeeda9af88c034bff5a45f93558543e847e0660e",
+      "bytes": 4747
+    },
+    "evidence/alibaba_business/output/jev/materials/annual-p76.txt": {
+      "sha256": "e71e8b33baabeea9f47cdccaaeb5e0b910797972f0b2720f06b2ca107188bdf5",
+      "bytes": 4754
+    },
+    "evidence/alibaba_business/output/jev/materials/annual-p77.txt": {
+      "sha256": "039d212ac96a1e74d5793ca39f40f3f6c88fb2019e3506c6959ad570dccec6f1",
+      "bytes": 4621
+    },
+    "evidence/alibaba_business/output/jev/materials/annual-p78.txt": {
+      "sha256": "9bea782926dd40e8d6ccd89c3ebce5bbe142e3e14bc889dcbe7b2afa92ef2b45",
+      "bytes": 3664
+    },
+    "evidence/alibaba_business/output/jev/materials/annual-p83.txt": {
+      "sha256": "af561ea5bb62b5031561e21bf62d1e8d541d98a8db35ecdfa0f939eec469de60",
+      "bytes": 3601
+    },
+    "evidence/alibaba_business/output/jev/materials/apsara-20260925.txt": {
+      "sha256": "d4f8be56f0dbfc418829b192d5436bbe5bb7d1a205ab1310cb63610fc2590bd7",
+      "bytes": 10023
+    },
+    "evidence/alibaba_business/output/jev/materials/june-call-p13.txt": {
+      "sha256": "4514af585cc9eac9c942a9f933fe73fee5878cdbde9611d9f65d06a7906369f5",
+      "bytes": 3218
+    },
+    "evidence/alibaba_business/output/jev/materials/june-call-p14.txt": {
+      "sha256": "90f658fb1a3255dbe148f1b61c0c403f4ca18bd62fc9c907b9c98e0febae10e2",
+      "bytes": 3367
+    },
+    "evidence/alibaba_business/output/jev/materials/june-call-p17.txt": {
+      "sha256": "115d5acd17ca9ac27f7647e39e6005010e1a914f6b01218cc4ce8f2575b21a70",
+      "bytes": 2573
+    },
+    "evidence/alibaba_business/output/jev/materials/june-call-p18.txt": {
+      "sha256": "9042bb8e060e6a90736a16cbc1370b02df420440468c2389d7ac9587e077c2c9",
+      "bytes": 2726
+    },
+    "evidence/alibaba_business/output/jev/materials/june-call-p7.txt": {
+      "sha256": "aaf6f098b9d886117d1d56c61d93775ca3aea468b5ab2756fabf8062ffde08e6",
+      "bytes": 2748
+    },
+    "evidence/alibaba_business/output/jev/materials/june-call-p8.txt": {
+      "sha256": "c9b138c15ab4fe3e3259d48a973782c2394b80dd84776b75615c8370c27acba7",
+      "bytes": 2867
+    },
+    "evidence/alibaba_business/output/jev/materials/june-pages-4-10.txt": {
+      "sha256": "d5f461c1de628b1f4a16129b34574218b8f0fe9499f8b42fdd557a7cbdae851b",
+      "bytes": 23627
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p10.txt": {
+      "sha256": "05eb40df6120655bd4019b278f9ae886c313b080fe4597924749d98c7bc5a61b",
+      "bytes": 1226
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p11.txt": {
+      "sha256": "478c755bad3079c60ccf1d5d9d2b3ae0e8b3d513c699bc04cfe617f2f08ebd0f",
+      "bytes": 3722
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p12.txt": {
+      "sha256": "fbc8c72cbd78160dc2a79f5aa72d533399a640bea855cf5b25efed17bfc23a15",
+      "bytes": 3971
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p14.txt": {
+      "sha256": "49d400f6177ea16ccd24f2d8674f315b643c6d83a23d6be20f0d7bb4b5b7f44c",
+      "bytes": 3993
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p23.txt": {
+      "sha256": "113dedcf7c8209e9a66143e95875c585160a7e42ea6e829ce281072d07e99f54",
+      "bytes": 2327
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p7.txt": {
+      "sha256": "ee459e8a49da1f161b66e1d0e94cbfb1bcda2e0f33709c518aafde1d8f7b1e0c",
+      "bytes": 4566
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p8.txt": {
+      "sha256": "bca7647fe2f4bba06433353cb6bfe248cdacc5599d4c804738d0b6b3967c583d",
+      "bytes": 4256
+    },
+    "evidence/alibaba_business/output/jev/materials/june-results-p9.txt": {
+      "sha256": "78221f806161eb37d929ec71353abe953700da068506c0f9de1ab41f5744fb90",
+      "bytes": 2845
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p10.txt": {
+      "sha256": "8b761393ee58c9110024d05fce2dcbd01410cef925505ccfbe4205cec218f3ca",
+      "bytes": 2408
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p11.txt": {
+      "sha256": "8c9b53363de0bb473e38c0bb5243acde5fd25261f8395517e07e2349a3fd373e",
+      "bytes": 2693
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p12.txt": {
+      "sha256": "02dd56d52338e8661f3d1a1480357260697bcc9b855425dd04877393c6d1a602",
+      "bytes": 2454
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p13.txt": {
+      "sha256": "54ff805f80de25a860fe4ecd238055d95dc632bbaa54172a56765d76d72fd771",
+      "bytes": 2489
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p14.txt": {
+      "sha256": "4871111cff208b0740eb3c701ae351d978c6d366b8f8eff2936df79431e49a91",
+      "bytes": 3401
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p7.txt": {
+      "sha256": "447a1a545b81c3594faae312740fbf78d7a2aaba7f6301e9c97500f75ec97a76",
+      "bytes": 2846
+    },
+    "evidence/alibaba_business/output/jev/materials/march-call-p8.txt": {
+      "sha256": "5525da6573ff21393e21128599f4e0752f1f96275c2e80c9e5fd0bd365f8b677",
+      "bytes": 1137
+    },
+    "evidence/alibaba_business/output/jev/materials/monetization-20260820.txt": {
+      "sha256": "0577560d81777a59babaadebd228e02bd18dd660a806c7729a1f925d284f45de",
+      "bytes": 6078
+    },
+    "evidence/alibaba_business/output/jev/pre-service-failure.json": {
+      "sha256": "c40e5cb0453d4c7d74caf42166d24837b4a522de5bd7a6aa1acc9a80b647e804",
+      "bytes": 259
+    },
+    "evidence/alibaba_business/output/jev/result-0dbccdeadbe25ac61a345c4e8fe1737b6032a29db0bb05f621d5353b94eab7c8.json": {
+      "sha256": "22861d5fecd9d42bb3a2014b0054732e960c453b38f2b776c1a419d0cc75044f",
+      "bytes": 1125
+    },
+    "evidence/alibaba_business/output/jev/result-98c1d04786e54b65be590c099f749e39b38355a24e3669ffa9254dabe6b3c8b9.json": {
+      "sha256": "9d51324dcd863542acaa94cfd0c400d16425ac096d4f051ea417e0e381ffeca1",
+      "bytes": 8839
+    },
+    "evidence/alibaba_business/output/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/alibaba_business/output/jev/summary.json": {
+      "sha256": "c06e71a9c2fa25f7132e1c3af1253c11949e0328677854e30d38637ff81d36ea",
+      "bytes": 750
+    },
+    "evidence/alibaba_business/output/jev/web-candidates.json": {
+      "sha256": "f60e0cb9ce6647b8bbde78ca174d17edeb5c59a396b5320183bf7576847a439d",
+      "bytes": 1125
+    },
+    "evidence/alibaba_business/sources/apsara-20260925.html": {
+      "sha256": "90428141fe4d30e016f906c194386fa75f8b2ca19a9f2fd80dda6ad811d7f934",
+      "bytes": 103258
+    },
+    "evidence/alibaba_business/sources/download-record.json": {
+      "sha256": "29a9ae9586c77b1b4cc8ec9c1e2d35733cb072b3613eb86430a579ae54a1b7d1",
+      "bytes": 531
+    },
+    "evidence/alibaba_business/sources/june2026-call-pdfinfo.txt": {
+      "sha256": "f541c24ba8b3ebcf44f37669c906c2c11bd56a781eeebba8064cfbdbcd18fe8e",
+      "bytes": 492
+    },
+    "evidence/alibaba_business/sources/june2026-call.pdf": {
+      "sha256": "3e003216cdf8b780861f2c861cff5b090b500787b22de01ebd56bbc63a7b36b5",
+      "bytes": 219646
+    },
+    "evidence/alibaba_business/sources/june2026-call.txt": {
+      "sha256": "b68c59f20c2e6b0756d6921c36e7f686ba52ccfce7d5c46e9072ca56fd4c4a72",
+      "bytes": 47861
+    },
+    "evidence/alibaba_business/sources/march2026-call-pdfinfo.txt": {
+      "sha256": "8d842fc23dc32505ef9d512480e4c1e94da8e32efecbe7f8c5db5d999c8d9344",
+      "bytes": 474
+    },
+    "evidence/alibaba_business/sources/march2026-call.pdf": {
+      "sha256": "adaab17803e2aa884ff61ddabe5f6103f071154ebd9dbcb693542b75979eb29b",
+      "bytes": 255318
+    },
+    "evidence/alibaba_business/sources/march2026-call.txt": {
+      "sha256": "a89b41271334fa3f310856dd7ecb1ff08233c1823d8530b5ba3827db7ea93b16",
+      "bytes": 39932
+    },
+    "evidence/alibaba_business/sources/monetization-20260820.html": {
+      "sha256": "ccd4ff25a6fba9369a4aac160aea06786311229dc6ff839944d888046d65a80d",
+      "bytes": 86486
+    },
+    "evidence/alibaba_business/sources/publication-metadata-record.json": {
+      "sha256": "a72ee5c8f5db1e189bc121629663c30088246ca064bd573f2f8d61a08fdb5d6c",
+      "bytes": 3896
+    },
+    "evidence/alibaba_business/sources/quarterly-index-browser-agent.html": {
+      "sha256": "b904912e5e8880c07584ce7e1505f6b033542e87fe3f599119da785de7923fcb",
+      "bytes": 85596
+    },
+    "evidence/alibaba_business/sources/quarterly-index.html": {
+      "sha256": "496bd5ff25db61b8517efe170949ffc37427e1699492d3963bd92b07593e7087",
+      "bytes": 311
+    },
+    "evidence/alibaba_business/sources/web-read-snapshots.json": {
+      "sha256": "f8d70095dbf6034cee605bcce1881997422693d960443fa75c7adcb1bb29aeed",
+      "bytes": 165252
+    },
+    "evidence/alibaba_cloud_tax/acceptance.md": {
+      "sha256": "8785e1faea082c86a81f56f366b8fdf2f9de3f995ebf8879e025ce48d63a129e",
+      "bytes": 5205
+    },
+    "evidence/alibaba_cloud_tax/build_evidence.py": {
+      "sha256": "1f24959b257b9472001865a8213d5e039dfbcbc5dddcf2111c417427eccbd64c",
+      "bytes": 6300
+    },
+    "evidence/alibaba_cloud_tax/cohort_check.json": {
+      "sha256": "75d31f889748dd732aed6163909f8b70cc687a9f7a13fd1f45bc403c542b3ed0",
+      "bytes": 12315
+    },
+    "evidence/alibaba_cloud_tax/handoff.json": {
+      "sha256": "3159ac8a199a70302ca44d0ef4740d55edde75b833845ab7a7461fb847c6ab02",
+      "bytes": 17475
+    },
+    "evidence/alibaba_cloud_tax/notes.md": {
+      "sha256": "52832f848ffe3622ab86aa3afacf8fdc55017f0f7a4f0a95c88e1e3d72ce317c",
+      "bytes": 15540
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/calls.jsonl": {
+      "sha256": "609d315ef79200bf73ccffa4a4d9fd2814b5933be8e118913565a1aca866d140",
+      "bytes": 2864
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/config.json": {
+      "sha256": "5718ee5927dc462432a74bf5470c025f3ea960a4ae3b1c326b223cca2e3eb91d",
+      "bytes": 941
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p206.txt": {
+      "sha256": "849ecc5bc93939908f553c956b6373f140b1bd9b2cf3025e21ded455fdeb0d0e",
+      "bytes": 3726
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p218.txt": {
+      "sha256": "55bccce2375f0fcbc20fa28bb0f4e713d8e81eeed5f45c2137b96db0a756a191",
+      "bytes": 3848
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p219.txt": {
+      "sha256": "e5c0a66dd89dcd8c4ddc9613ee24d0a640c6554972792efb6d66ee88cab9041b",
+      "bytes": 3663
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p220.txt": {
+      "sha256": "d6c6e995b2bf7223af93a164bc7d391d539fadcfcb4b4677f64f0149b1d0add4",
+      "bytes": 3885
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p221.txt": {
+      "sha256": "02667debc4f42cf3141fc4de3f91f70fea3de6a6c11e28f62fe5fa919a70e388",
+      "bytes": 4079
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p222.txt": {
+      "sha256": "cfc5d53d4c9912f36c8c9e54ae8df7a6b6be4c11adc2a9d8d95cf8c2f2e290c0",
+      "bytes": 5230
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p223.txt": {
+      "sha256": "82c8fb4a00a1341f7df7794b7d000b9229faf04bc58ee71fd0f5588cf7ec4284",
+      "bytes": 5516
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p224.txt": {
+      "sha256": "02c8816ca10705419612d5e14305e45e8ab292c960b11d2cbfad9eb9d139dcf8",
+      "bytes": 1587
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p238.txt": {
+      "sha256": "aaefe13efc347812de1195a8a541d5fe241eb284516a6461ad5f2574c4d75895",
+      "bytes": 4861
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p251.txt": {
+      "sha256": "52c771bff4498b16ec886062753dc5b5ce49e6b7c02b350ec461af069811de4e",
+      "bytes": 5382
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p263.txt": {
+      "sha256": "5fed74789fc5bcf88c819b3d9c0ee7fd6275a9b3758004c74668c9adb9ac99d4",
+      "bytes": 6993
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S1-p95.txt": {
+      "sha256": "097744ca15c3a0657cf77a7ff9ad98e44b58d258b36b6f091ce88973f3ac751a",
+      "bytes": 4004
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p10.txt": {
+      "sha256": "934d0b2c74ad9c3d64b922d3fd013889860fcd1e1975760ed537bfe9ab9dc7d5",
+      "bytes": 1225
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p15.txt": {
+      "sha256": "3ef5dbd5169f6284f4cae83d91a2743ff3166c42fa426122456e1f444130017a",
+      "bytes": 3155
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p23.txt": {
+      "sha256": "27d88fb1203fb8817a7a617692e60fc34dbb01802659a33cfc5e0968bb9afc28",
+      "bytes": 2326
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p26.txt": {
+      "sha256": "e5553060237a20f7ac1479e569643d18653732df5f2b513b126e5d860a5777b3",
+      "bytes": 1292
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p5.txt": {
+      "sha256": "7cc763dc8907bf506107a3d40193ed5c2f9e44677b2b1b2d6bb1238f52b893c5",
+      "bytes": 2917
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p7.txt": {
+      "sha256": "ea90f8da327fa68384e12b519cb9e6fe2b67f4cdae95fb29d100a2382cbe6a41",
+      "bytes": 4565
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p8.txt": {
+      "sha256": "e977563d0bad4a2d157029b92e5e2e65e7e071a5843ad8cb8636854ff47c0eee",
+      "bytes": 4255
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S2-p9.txt": {
+      "sha256": "c41f16c6bb741841f19b9fdc95070481d9cef0af47eb785549d06eb76c647431",
+      "bytes": 2844
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S3-p10.txt": {
+      "sha256": "6093bedacf36f1e389da03b62dcae8f0e11ba0b1529f13bc748fafd86624d754",
+      "bytes": 1980
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S3-p11.txt": {
+      "sha256": "c26a56809750b3a90795315f38df1d5ebda43852c8a0c32415fea156917d4895",
+      "bytes": 3411
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S3-p12.txt": {
+      "sha256": "f639b4d0927a1efdeeaba914eac928d4792dc724962e5783b0f094be552c5ea4",
+      "bytes": 2579
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S3-p16.txt": {
+      "sha256": "b32bdb935fccd63546a812056a3e13c9d9234859849e3d0a0a15e994fd7d51f0",
+      "bytes": 3348
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S3-p17.txt": {
+      "sha256": "08017e0afa1b9791111b7c404e6e7af7c54403e28b2fa7d1003e2f16fc354535",
+      "bytes": 2572
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/materials/CT-S3-p7.txt": {
+      "sha256": "12c8bcbea1af3a70e5981970478714d91b78348987c1e939dc2c00d5dc03f237",
+      "bytes": 2747
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/result-94e5333ff13d7320ee3ac0164e6f35995c2efeae254f43cc1f54e478ca846ced.json": {
+      "sha256": "2549b83a4e7963b903937ba671aa0df1e5bb4b09f73463a0bbd73d9deb3bd498",
+      "bytes": 8712
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/jev/summary.json": {
+      "sha256": "702fa3d409819c75e461795ada84f687df3044b94a1d8bade002d075fd084b2e",
+      "bytes": 735
+    },
+    "evidence/alibaba_cloud_tax/output/source_review/manifest.json": {
+      "sha256": "a38b3ffbaef04adc63b9077d53fe489b0f80f01393ef1e065843105646b24bef",
+      "bytes": 13630
+    },
+    "evidence/alibaba_cloud_tax/source_index.json": {
+      "sha256": "e29078cef9dbe7c52dc1a3f90afae19c3e49a5704ef0708ac33b7f3a00bfb753",
+      "bytes": 7818
+    },
+    "evidence/alibaba_cloud_tax/sources/capex_plan.json": {
+      "sha256": "53f7a3b7ad3ca4c818ba110c015b9f6a03936931853c1eef0661df2a68fc1560",
+      "bytes": 17753
+    },
+    "evidence/alibaba_cloud_tax/sources/capex_plan_read.json": {
+      "sha256": "55a96c64a8d71b38f27c70678ed23e306f72d5bcbf4731c61b8611b8a8ba5a78",
+      "bytes": 32342
+    },
+    "evidence/alibaba_cloud_tax/sources/june2026-call-en.txt": {
+      "sha256": "b68c59f20c2e6b0756d6921c36e7f686ba52ccfce7d5c46e9072ca56fd4c4a72",
+      "bytes": 47861
+    },
+    "evidence/alibaba_cloud_tax/sources/primary_details.json": {
+      "sha256": "00b473a68f0cae64b3a5b56ea51cbe83e593bdc405467d9b374717909e748b90",
+      "bytes": 32976
+    },
+    "evidence/alibaba_cloud_tax/sources/primary_final.json": {
+      "sha256": "af8a0b73425c024c7b836cefcf99264ec4124fec8147edbc5ae9e589b5606c13",
+      "bytes": 29220
+    },
+    "evidence/alibaba_cloud_tax/sources/primary_open.json": {
+      "sha256": "a4eca4cb634939cea3571a85837674b20c261008a1b576f35852e10c17e4a1fe",
+      "bytes": 15557
+    },
+    "evidence/alibaba_cloud_tax/sources/search1.json": {
+      "sha256": "3fba1e8f04cc1954bd85ce2a8ad5efb693c855d87ea9a69f6f80cd38bd830f72",
+      "bytes": 31578
+    },
+    "evidence/alibaba_cloud_tax/sources/search2.json": {
+      "sha256": "3f4c328e1c6ff7602925dc219d66b29fceaf8ff6ae2a775bb9e631c90eef3e5c",
+      "bytes": 32917
+    },
+    "evidence/alibaba_cloud_tax/sources/search3.json": {
+      "sha256": "b55e9da670814662b98b942fd46dbe12c1f61b1ae53051a7f36d8c2c0295ab3b",
+      "bytes": 32973
+    },
+    "evidence/alibaba_cloud_tax/sources/search4.json": {
+      "sha256": "428769d6daa6fd0738939c28db22ffe22692cedf10508ff6a5414cf0c6de517f",
+      "bytes": 35924
+    },
+    "evidence/alibaba_cloud_tax/sources/tax_full.json": {
+      "sha256": "96265cb7535418d9c73211f5c08c6c3fb95e6e01fd7750679c454150c9fcfb52",
+      "bytes": 26383
+    },
+    "evidence/alibaba_cloud_tax/sources/tax_incentives.json": {
+      "sha256": "0cdde3d1b681e4a579c12675312803bb04c00ea9af14937c521853a650af5919",
+      "bytes": 27914
+    },
+    "evidence/alibaba_cloud_tax/write_handoff.py": {
+      "sha256": "16d2ff1b31beec60b5d2c353bba1ad3a671bf5a5cc41d99e3ca308a44977dec1",
+      "bytes": 7519
+    },
+    "evidence/root/build_source_route.py": {
+      "sha256": "c8d00c9b9b7085d3d94c51128e062a3e390dfda86e38a932142269357b5a808e",
+      "bytes": 3133
+    },
+    "evidence/root/download-records.json": {
+      "sha256": "f9163c9cfa93cdc613cdc5d2478c4b45b9062969dcc43d4c9ed4a072db6906be",
+      "bytes": 1010
+    },
+    "evidence/root/notes.md": {
+      "sha256": "73b6455a5d2dc234bd29f78c77e5a98c8641da778e35c3a5a4658c399392159d",
+      "bytes": 4330
+    },
+    "evidence/root/output/source_route/jev/calls.jsonl": {
+      "sha256": "f4b8368d69ca31aff4a8691ef232c1e7e5db119478cee324cc9a300e6c812562",
+      "bytes": 1888
+    },
+    "evidence/root/output/source_route/jev/config.json": {
+      "sha256": "76915a93a37fc60f341b4c5ab012d8eb53b3962e9fc1892e7edc43cc292619a0",
+      "bytes": 1013
+    },
+    "evidence/root/output/source_route/jev/materials/annual2026-219.txt": {
+      "sha256": "87a6033b85f735b772f56ce5d75c522eee63ee5d9c38ef49c463bdd82aabb81b",
+      "bytes": 2026
+    },
+    "evidence/root/output/source_route/jev/materials/annual2026-220.txt": {
+      "sha256": "8dabae71a8d26a902a80ab25b6ba24fc7da799f408ed2840c3c053c28753df05",
+      "bytes": 3440
+    },
+    "evidence/root/output/source_route/jev/materials/annual2026-221.txt": {
+      "sha256": "986beb8572e33d6349943ca89099fd34b658885f11acd54c8ccda88d2737a889",
+      "bytes": 2346
+    },
+    "evidence/root/output/source_route/jev/materials/annual2026-222.txt": {
+      "sha256": "f5a71bf15701bba726a0c291b19f4a9f36404f85aeb5744119a98fd9643783f5",
+      "bytes": 3276
+    },
+    "evidence/root/output/source_route/jev/materials/interim-2026-111.txt": {
+      "sha256": "300dad83f643d5f5a85e6c4a02150371dd55a1e83a7876f268f465451137e8ab",
+      "bytes": 1295
+    },
+    "evidence/root/output/source_route/jev/materials/interim-2026-114.txt": {
+      "sha256": "906d0996fd3854762a5d0105afa8e92733c7617292c9d3fb0f99dec6b2830515",
+      "bytes": 804
+    },
+    "evidence/root/output/source_route/jev/materials/interim-2026-125.txt": {
+      "sha256": "baf663c1b1ea2520e50b88bae8a5e4205e3caaa4d1e2f952e38062e9b32f989f",
+      "bytes": 1924
+    },
+    "evidence/root/output/source_route/jev/materials/interim-2026-30.txt": {
+      "sha256": "01d19715ed1bb5d3317393261de4eac5abbb4f0e0df3fcfc6ece017390ca9353",
+      "bytes": 2712
+    },
+    "evidence/root/output/source_route/jev/materials/june2026-call-11.txt": {
+      "sha256": "040902c09fee3ccea100d4b9303370c57c40871324c6a819fe8572d1ad30687f",
+      "bytes": 3273
+    },
+    "evidence/root/output/source_route/jev/materials/june2026-call-12.txt": {
+      "sha256": "f864f8c294c29f17f18e794a93e6a57399d6141159480c6c38a23ef5a25aa0bf",
+      "bytes": 2446
+    },
+    "evidence/root/output/source_route/jev/materials/june2026-call-13.txt": {
+      "sha256": "86704dfaf135b391414d3056f28f6b7109647c8305ccb6deadf5478d9393ee87",
+      "bytes": 3081
+    },
+    "evidence/root/output/source_route/jev/materials/june2026-call-14.txt": {
+      "sha256": "195c330b44039bc11ce08be2b2a77b1bb07e73027bbdfdda0e5046c8b938c010",
+      "bytes": 3233
+    },
+    "evidence/root/output/source_route/jev/materials/june2026-call-8.txt": {
+      "sha256": "c3871219790c331988a7ea3a03e7aade68f633afa81610c464fb4f910286481b",
+      "bytes": 2726
+    },
+    "evidence/root/output/source_route/jev/materials/presentation-read.txt": {
+      "sha256": "8fc74615c72d253de4747efd1eb92075471ee8fe0e310705c39d3ee86b826f53",
+      "bytes": 20380
+    },
+    "evidence/root/output/source_route/jev/materials/primary-read.txt": {
+      "sha256": "a3543cfe3f69b334dbe69a7a95c215c07096f1d2b8533d633a12e848f61f4ef9",
+      "bytes": 30303
+    },
+    "evidence/root/output/source_route/jev/materials/xiaomi-annual-2025-346.txt": {
+      "sha256": "a9a086a303370c301db2ce3cb01d50794ec06d84b903af1ca380d05498a82705",
+      "bytes": 1927
+    },
+    "evidence/root/output/source_route/jev/materials/xiaomi-annual-2025-349.txt": {
+      "sha256": "650fb638633792afc8f515e0095718fe9f5dba779ae049221688d49e2324dcfe",
+      "bytes": 2028
+    },
+    "evidence/root/output/source_route/jev/materials/xiaomi-annual-2025-391.txt": {
+      "sha256": "d109aa3ce6ff887820186bc5a0d17b384c6cd3c49876d595cd32273ad541290b",
+      "bytes": 1338
+    },
+    "evidence/root/output/source_route/jev/materials/xiaomi-bond-20201218-163.txt": {
+      "sha256": "6f99402c8027890824cb6f38f70fad2bf1c22d19c7fe9359cdd46ce88aff49f7",
+      "bytes": 3394
+    },
+    "evidence/root/output/source_route/jev/materials/xiaomi-bond-20201218-350.txt": {
+      "sha256": "0da5bc3b0f7e300b99518ab12c4ff066f4381679713e8099746b7f121b918ab0",
+      "bytes": 2359
+    },
+    "evidence/root/output/source_route/jev/result-79e5af45be2e2865ba4ed94d326d6163d77e09cd35d2af4f97a9b75f233f8beb.json": {
+      "sha256": "9a71edd53916bf361a242946642922bb1218c05ad72d364652011afca70053fa",
+      "bytes": 6566
+    },
+    "evidence/root/output/source_route/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/root/output/source_route/jev/summary.json": {
+      "sha256": "66d9e6e73fc9da56cf731891c2dabb5f2e36c19ca138ac9ff11ab7a6244723e8",
+      "bytes": 819
+    },
+    "evidence/root/output/source_route/manifest.json": {
+      "sha256": "51be5f4764c361525ebe9c5417fc30230762e28a349b76dace3891bfc03c6e0e",
+      "bytes": 9853
+    },
+    "evidence/root/presentation-read.json": {
+      "sha256": "9081f1dab5df653c5480cfe701b504a198055a7ce0a5e5696eab319cac6c68f6",
+      "bytes": 20974
+    },
+    "evidence/root/primary-read.json": {
+      "sha256": "d27b4e52f3428c5ad112f9d969a14e3920f8a313458a7e3e444415e442990a82",
+      "bytes": 30832
+    },
+    "evidence/root/report-audit-sampling.txt": {
+      "sha256": "51d0b3e0e2fa97f348491986f3a724376eeec606717f06a4f54c1ef890a97e54",
+      "bytes": 1513
+    },
+    "evidence/root/web-discovery-1.json": {
+      "sha256": "7b78756843daf62ad4ea80f9239f4f32dbd8b21bf48c20c926cd0c3046da1323",
+      "bytes": 11586
+    },
+    "evidence/root/web-discovery-2.json": {
+      "sha256": "411aa41ca601ec902f005d8e80de808f30f669fa86f2408100276390487adae3",
+      "bytes": 11001
+    },
+    "evidence/root/web-discovery-3.json": {
+      "sha256": "3f69ac46e80da9277aa398d5d90345359e268397e19575f1150c59fec009c2ec",
+      "bytes": 15134
+    },
+    "evidence/xiaomi_capital/acceptance.md": {
+      "sha256": "9bde959ca10ec6e76061af6005a6e4d9475856e1c0bf592c3f41b437525c63f9",
+      "bytes": 6464
+    },
+    "evidence/xiaomi_capital/handoff.json": {
+      "sha256": "e59ce451c5712289344686fa5858ed072b465a3e364e2b3a31fea3341730dee7",
+      "bytes": 18798
+    },
+    "evidence/xiaomi_capital/notes.md": {
+      "sha256": "9bc191a12ba40ba7892d649de7800f5bd13897292507aab207590ea337ab38aa",
+      "bytes": 13636
+    },
+    "evidence/xiaomi_capital/ocr.swift": {
+      "sha256": "bc3d8e5759df81b54d1397f4e53db9069af2a2d03e89c52177737b64636abdf6",
+      "bytes": 1045
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/calls.jsonl": {
+      "sha256": "e3b63328b9400221b06205745a2da0c122a6791612d69d7a1a94258578bfea73",
+      "bytes": 2980
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/config.json": {
+      "sha256": "c283cf03f344fca6d7dde53d9369e217b6402bf3512ed9608c784af5e8405fe1",
+      "bytes": 956
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/manifest-schemeII.json": {
+      "sha256": "60d04d92c34bf8d3361d0df30ddbe3087cb94a6d0e4440ac074677320b47067e",
+      "bytes": 724
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/manifest.json": {
+      "sha256": "ade5adb4df76ee309655f1623827055a979a56ce8f3d27a3b1ef3d1a311ba544",
+      "bytes": 723
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/materials/bond2020-schemeII.txt": {
+      "sha256": "5b85fb153c7a7b011c02313cd57b3c628d29baaa75a7ac3cca8de023ff3209bb",
+      "bytes": 3464
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/materials/interim2026-pdf30.txt": {
+      "sha256": "c059e030baf8c94acbb2f78ff9a7366f0e4434df62c93be94ba4b3caab859dbf",
+      "bytes": 3917
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/result-65ed7049da5f4c31a48e6eb4b7c60bfb5a4a3929f331c35a7b329bb64aa8b5fe.json": {
+      "sha256": "c3ac7eaa95d2a61f0844502402fbf7ac15f64ee4e6de59499b1b52b2e2df154b",
+      "bytes": 819
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/result-7741d08179a632d54c6502828a654c47eaf7f9309ec9eeb713b6c93c90bb6503.json": {
+      "sha256": "ceba9eaf2b5a1aa8fb965c0d7c0409b2b6c83212badee0abd11c84c757e6c66f",
+      "bytes": 819
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/summary-before-schemeII.json": {
+      "sha256": "8d6547848a4ae69e126227d130697b780e2560a69fc27cf40e5729f79b6a4822",
+      "bytes": 740
+    },
+    "evidence/xiaomi_capital/output/source_cashflow_route/jev/summary.json": {
+      "sha256": "5e12812dec2039b70bb270a32a03323d1e6b0f70893ed0491d01241b5f4e5a47",
+      "bytes": 769
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/calls.jsonl": {
+      "sha256": "e09771156f04f0361fdb94667df1c5a213e402c61802aa0d1401ed77813516db",
+      "bytes": 1540
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/config.json": {
+      "sha256": "166af01b7201ece8b8e40ecf8d52dbe84aa6cd1e58a0c2dd348dbe67cc918e6a",
+      "bytes": 941
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/manifest.json": {
+      "sha256": "b2334f6c5e1756be34689e7114cba7c656e55fc78ac1c9a15ebf7ae34adbef4a",
+      "bytes": 5500
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/audit2025-pdf53.txt": {
+      "sha256": "752481a0c7e6d69ed4cc02c25db79bf5b72ad466493e92c824fe8838e180ddf3",
+      "bytes": 1188
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/audit2025-pdf65.txt": {
+      "sha256": "870745b3c4dc6d2540aa4b8052f9e6e57dbdbf016949d79c6aee776cbd4a7c1f",
+      "bytes": 1553
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/audit2025-pdf66.txt": {
+      "sha256": "d43c44c9558695d83a8f1f48b787f92cb1fcfa610e05a01a8c35ea82e2854fec",
+      "bytes": 1353
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/audit2025-pdf73.txt": {
+      "sha256": "a298718e10452a563e0ceca120eb16045ca8ce22db72de8f917fc9b2502a5d0c",
+      "bytes": 1746
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/communicationsh1-pdf1.txt": {
+      "sha256": "9c373ae249d22f483a8729aa42cc88ebc1542b2277ce0f7303631c0e9a254837",
+      "bytes": 3191
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/communicationsh1-pdf3.txt": {
+      "sha256": "e5d38125b6d8538e5fd1582e8a56f024ca42f9aa7664db7374387e5862ff124a",
+      "bytes": 2813
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/communicationsh1-pdf4.txt": {
+      "sha256": "f392115241c7ff2812f84b47026e44b2954289e7a9091523366d0467a146e229",
+      "bytes": 2481
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/communicationsh1-pdf6.txt": {
+      "sha256": "4b2a3f1516a0eecb3a9a1e8e9c3b78c582864e91f4b304abb864ca0246028f75",
+      "bytes": 2898
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/materials/communicationsh1-pdf8.txt": {
+      "sha256": "a2ec1a5575f15737853b19631e5069615b2928c1bc3f313557a8459bdbd5ba0a",
+      "bytes": 1075
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/result-379b670834a7a009a1d06837378dba6b5988918ba5c246b6882bae78f1fa3ecf.json": {
+      "sha256": "39ac7cd39af1fe4e9bc1717ed1d246406e1860f49858858205af716c2f2b9c1d",
+      "bytes": 3491
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/xiaomi_capital/output/source_ocr_route/jev/summary.json": {
+      "sha256": "1f8d6eec27e7437733fb65e4166159b33d65bb8d73f3468cd276947c4b12e471",
+      "bytes": 736
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/calls.jsonl": {
+      "sha256": "f0c1d7d5f13510eb31983def3073a27887056500fc51099a0d5ce44cabb7df7e",
+      "bytes": 1529
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/config.json": {
+      "sha256": "01df5409d323aa3d1387e521a2a706d241d309e2e0ebbba794cb97154fc0faed",
+      "bytes": 929
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/manifest.json": {
+      "sha256": "7f6ed8569def979efb359d50334e755e9671c0b1d44bde721eacd1131c4fbc86",
+      "bytes": 6075
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/annual2025-pdf346.txt": {
+      "sha256": "32f2ce054baca03bdc505fd916fda30a2c2b116ad807aa8a95176b3f89da6959",
+      "bytes": 4013
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/annual2025-pdf349.txt": {
+      "sha256": "7e7721bd16a7b939bb9af2144fe99002af46010fa71348e0472951428c724a02",
+      "bytes": 4387
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/annual2025-pdf389.txt": {
+      "sha256": "b4db80cc19a7e48c0181fcb6a276ade957aaa4693a52f06dd60fb877a2b7514f",
+      "bytes": 2100
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/annual2025-pdf391.txt": {
+      "sha256": "8c82846946835853802577ab4121adda087f5f9ca987af66afba31b968746c54",
+      "bytes": 3385
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/annual2025-pdf82.txt": {
+      "sha256": "cb649e2f0ee28f780ccf158ffa40c60f66f21d1ac9f4939a37f914a4f8a07679",
+      "bytes": 3166
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/bond2020-pdf350.txt": {
+      "sha256": "7e415f4c8397b2512528c9fe77134bbcf8db46305a1cb50cc56f29a9dce19c13",
+      "bytes": 2591
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/bond2026-pdf117.txt": {
+      "sha256": "ffdd1688d908e8ed12885dc9d37126e52f82aa1aa335d5b41fa6b4b2b3dfaf05",
+      "bytes": 2541
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/bond2026-pdf128.txt": {
+      "sha256": "b75f739dfec654c096d513d439de0186f635393c2a508cb7996c569af363dc24",
+      "bytes": 2726
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/bond2026-pdf46.txt": {
+      "sha256": "9f195d76774455ec0ec18a5e7f755815f0adf176a212d0fa17ec4ab7c87ee373",
+      "bytes": 2347
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/interim2026-pdf111.txt": {
+      "sha256": "6cd85edb874301fc551624d1e1c8b50354bc6939c5f586cd4281eca9c98fd429",
+      "bytes": 2043
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/interim2026-pdf125.txt": {
+      "sha256": "29bb3fbf939f79dbf171951a1d5fe22c829f74a6cfb8b00c62f42a970c1834f0",
+      "bytes": 2528
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/materials/interim2026-pdf86.txt": {
+      "sha256": "edca618badfcfe62502eac814c5629843b8f8c919c336ed48662442180bf3515",
+      "bytes": 3537
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/result-2bcb5bbf87597b64eb30d677ec086edcc2327b9f790a5f87df598180a069ccc0.json": {
+      "sha256": "3846a3246b724860b2c9743880beb5f53a7cfdfbafc16e2c1f554fe947aa795a",
+      "bytes": 4404
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/route.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/xiaomi_capital/output/source_route/jev/summary.json": {
+      "sha256": "982d1743064bda4f384ac4440b631bad6a6637a01da0be7451742e248777e149",
+      "bytes": 731
+    },
+    "evidence/xiaomi_capital/sources/download-log-http.json": {
+      "sha256": "008215c4296c417b3a369c47f1d7158d6761a9221bed6d0a3ce8253305a296ec",
+      "bytes": 876
+    },
+    "evidence/xiaomi_capital/sources/download-log-network.json": {
+      "sha256": "49a910fd39919d88105d02f8a1cd55944ca6f8b6d8f69f0c86026e459d54390a",
+      "bytes": 884
+    },
+    "evidence/xiaomi_capital/sources/download-log.json": {
+      "sha256": "29c8407a7af0f4a04a3d624e55b4bc13f9aa2e4c04c36399a505211f8a58d802",
+      "bytes": 1085
+    },
+    "evidence/xiaomi_capital/sources/h1-1.png": {
+      "sha256": "d8a02dda36ddf3b23dcf45c362218aaba5b58be6dd841190dfb832d99c03e7c5",
+      "bytes": 2626908
+    },
+    "evidence/xiaomi_capital/sources/h1-2.png": {
+      "sha256": "6c30f21df8c56decebce67024e55f9a9226f776e9e43b0f041736cce4d8c79ad",
+      "bytes": 2212418
+    },
+    "evidence/xiaomi_capital/sources/h1-3.png": {
+      "sha256": "fc7ccd37683fcd022f7fe74d90b81b30903eb1a629059696a978b495e260e8a2",
+      "bytes": 2398997
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-http-page53.png": {
+      "sha256": "6dc078119e745d2eb19037cced81e31076e4b98ae1145416fcb13546a3dbdd69",
+      "bytes": 194849
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-http-page65.png": {
+      "sha256": "ef237561f0ae0078fe2a80edc533b5b7f7d45b3d210d27b83bc65e7a5a49373c",
+      "bytes": 241097
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-http-page66.png": {
+      "sha256": "89328f5754a2387e2880ccae1f123286755fae8a11c458b79e2df61aaf5f7f1d",
+      "bytes": 216163
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-http-page73.png": {
+      "sha256": "1c6e88e411871e3fccc5b79c530764d2c5496c3b3645c8c7102417251bc28719",
+      "bytes": 213756
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-http.pdf": {
+      "sha256": "69e08aaad5273dffb5a984444aebfdcb4137f00ca10c7c712a77ddd363ce1011",
+      "bytes": 11976764
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-http.txt": {
+      "sha256": "da954d88423c4a3d9d2ac187060b4f15539cfb5e85dd179242622e56c5689db1",
+      "bytes": 101
+    },
+    "evidence/xiaomi_capital/sources/sse-audit-ocr.txt": {
+      "sha256": "897b2db9bd7dd83227330b7e20d86d8e93b950d435974883a4dec1a2ecd199e7",
+      "bytes": 184405
+    },
+    "evidence/xiaomi_capital/sources/sse-bond-http.pdf": {
+      "sha256": "11b044b97c0d84460cc6407064ad65131602271794c95b82b90bc42f0d30c04e",
+      "bytes": 6649982
+    },
+    "evidence/xiaomi_capital/sources/sse-bond-http.txt": {
+      "sha256": "6927deff38739986160c35177927e1d63fffc6f388b651085b8f6473cf462d52",
+      "bytes": 475014
+    },
+    "evidence/xiaomi_capital/sources/sse-h1-http-page4.png": {
+      "sha256": "6192f267b3f45bc6bb6f76f4382b348fb093b5d032dbb7e37135f062549fb86c",
+      "bytes": 2193066
+    },
+    "evidence/xiaomi_capital/sources/sse-h1-http-page8.png": {
+      "sha256": "4666b71172e3268feebec6c7d6f1c86c0dfc5bc93b4d8523b6848d846c88e66c",
+      "bytes": 170766
+    },
+    "evidence/xiaomi_capital/sources/sse-h1-http.pdf": {
+      "sha256": "8bdd477750800344582e8cf728a62beb24d92cc836085d080d65e9c1aeb08539",
+      "bytes": 20276938
+    },
+    "evidence/xiaomi_capital/sources/sse-h1-http.txt": {
+      "sha256": "29cbd545e442728f154eaefbdf30c2f8b4ded836992e4662e9486727c6c97afe",
+      "bytes": 1987
+    },
+    "evidence/xiaomi_capital/sources/sse-h1-ocr.txt": {
+      "sha256": "3f0e110df858600ab95fe44c57ac7ac76243003751292d593e1e8e09c69c128a",
+      "bytes": 18014
+    },
+    "evidence/xiaomi_capital/sources/xiaomi-annual-2025-page349.png": {
+      "sha256": "e1137951e4f7b695b07cf8db6851210d4320d6b8a1a90e4d1411c0005cc8fcd4",
+      "bytes": 200348
+    },
+    "evidence/xiaomi_capital/sources/xiaomi-annual-2025-page391.png": {
+      "sha256": "7c93aa4ce6492f757d64711df0b4a94f376548fb5d1eb2dbb0c96096bdad3f73",
+      "bytes": 185876
+    },
+    "evidence/xiaomi_capital/sources/xiaomi-annual-2025.pdf": {
+      "sha256": "b787f0290513e48a95078ed2a68dc1e240da68d204e5dd9aedc59b66a7c75ec2",
+      "bytes": 3556507
+    },
+    "evidence/xiaomi_capital/sources/xiaomi-annual-2025.txt": {
+      "sha256": "e29ab661e1f340a7d66e61a0e2e8913739a7019d911a775193119afd3fb4bfe7",
+      "bytes": 1225804
+    },
+    "evidence/xiaomi_capital/sources/xiaomi-bond-20201218.pdf": {
+      "sha256": "bdfc73b4099e05a2c63df62556561647ca503451a2416028d0dc16e9864ed148",
+      "bytes": 3710899
+    },
+    "evidence/xiaomi_capital/sources/xiaomi-bond-20201218.txt": {
+      "sha256": "474cd781807a02e5d02487ae4aca6e60c3b881a41d52ad863a12d8f25c917a04",
+      "bytes": 1928478
+    },
+    "handoff.md": {
+      "sha256": "eeb87c37493d4fe57ea6232ea005ca3da564d21184bdcce0dfc53555b58da37a",
+      "bytes": 3010
+    },
+    "method/investment_framework.md": {
+      "sha256": "0a9f32372bc5de6f81ec406655b5c9a7f3f2fef3dbbe3ba5f1d35b8402b4a6b7",
+      "bytes": 127456
+    },
+    "method/investment_framework_compact.md": {
+      "sha256": "5bdfff9838f397aac736919ba8710c4a29f580d1f0ee0351aafa7b4ab1d80ec1",
+      "bytes": 85900
+    },
+    "method/valuation-and-output.md": {
+      "sha256": "d6c3710d7099355f7a3a4d1d5ae2354bff013f1ba9f0c097f2113ca2b2f2882f",
+      "bytes": 26443
+    },
+    "method_manifest.json": {
+      "sha256": "0bcb60d2950a1a9a858d98a204f0d515e83d2b26cfaf32c2d8e9faca9e9550e7",
+      "bytes": 970
+    },
+    "previous_study_manifest.json": {
+      "sha256": "0d530d2cd7caa9d5f67cfce94cede3bfed9b2ee8dac2ad09e4260ea082bace48",
+      "bytes": 25259
+    },
+    "production_before.json": {
+      "sha256": "f8f42117a02dcb30ba0269387fb063bad94e656f0f11a19da46d3c058fc52190",
+      "bytes": 1364573
+    },
+    "r2_protected_manifest.json": {
+      "sha256": "152597a863130fc73f8dc40179ea1ee7a99dab01bf5a41d3c0eff1e12c4bf09a",
+      "bytes": 41804
+    },
+    "r3_protected_manifest.json": {
+      "sha256": "a5121db34ef885389c176075b23ba60fe81c511d27ef28bb263c558e67a24302",
+      "bytes": 60142
+    },
+    "replay_r4.py": {
+      "sha256": "32fd793156134b8240ca84091f5f88d3b39a0b7a90bc8e32e6201043df3b08ac",
+      "bytes": 11769
+    },
+    "report.md": {
+      "sha256": "aeb43ec9b2ca9da7dd8d6224ef43572c3d11f3275bd78fc54ce7adca31744ecc",
+      "bytes": 18643
+    },
+    "results.json": {
+      "sha256": "f53003d3894bb162ca252036ac91728184948560b9465ce8e315e7e6de6dae50",
+      "bytes": 169118
+    },
+    "review.md": {
+      "sha256": "7efc1711608fce26a3d8704fc90a9de3d5d5f8fbcc381588470f6e3ef63f8e84",
+      "bytes": 4253
+    },
+    "source_index.json": {
+      "sha256": "3b595e631d2470c82f9509e80d9ecd8d596f83a860f1fca6f7214bd65dbea8ef",
+      "bytes": 14567
+    },
+    "test_replay_r4.py": {
+      "sha256": "e08bc2fa93425824f315accc0f9e3d2bfeb818d1a6172bbd734ab6127b896342",
+      "bytes": 3132
+    },
+    "validation.json": {
+      "sha256": "3720a7ff4bad1c304e11c965c9125592a6bf6de8a1a87f687b3221703b5fbcb3",
+      "bytes": 4671
+    }
+  }
+}

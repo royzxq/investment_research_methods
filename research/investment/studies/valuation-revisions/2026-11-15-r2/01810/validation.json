@@ -1,0 +1,1055 @@
+{
+  "passed": true,
+  "canonical_evaluate_dcf": "All three scenarios passed after explicit0.145205479-year time bridge; no capital bridge passed as EV",
+  "model_input": {
+    "kind": "dcf_fcff",
+    "currency": "CNY",
+    "amount_unit": "100_million",
+    "shares": "25796319757",
+    "fx_to_quote": "1.166697778607429531454172111256300168004",
+    "scenarios": {
+      "base": {
+        "segments": [
+          {
+            "id": "phone",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.095",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1750",
+                "ebit_margin": "0.02433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "26.250",
+                "capex": "28.000",
+                "delta_nwc": "0.4431944"
+              },
+              {
+                "year": 2,
+                "revenue": "1785.00",
+                "ebit_margin": "0.02733762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "26.77500",
+                "capex": "28.56000",
+                "delta_nwc": "0.7000"
+              },
+              {
+                "year": 3,
+                "revenue": "1820.7000",
+                "ebit_margin": "0.02933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "27.3105000",
+                "capex": "29.1312000",
+                "delta_nwc": "0.714000"
+              },
+              {
+                "year": 4,
+                "revenue": "1857.114000",
+                "ebit_margin": "0.02933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "27.856710000",
+                "capex": "29.713824000",
+                "delta_nwc": "0.72828000"
+              },
+              {
+                "year": 5,
+                "revenue": "1894.25628000",
+                "ebit_margin": "0.02933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "28.41384420000",
+                "capex": "30.30810048000",
+                "delta_nwc": "0.7428456000"
+              },
+              {
+                "year": 6,
+                "revenue": "1932.1414056000",
+                "ebit_margin": "0.02933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "28.9821210840000",
+                "capex": "30.9142624896000",
+                "delta_nwc": "0.757702512000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.02",
+              "roic": "0.12",
+              "margin": "0.02933762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "iot",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.095",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1200",
+                "ebit_margin": "0.03933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.00",
+                "capex": "36.00",
+                "delta_nwc": "1.616336"
+              },
+              {
+                "year": 2,
+                "revenue": "1272.00",
+                "ebit_margin": "0.04433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "25.4400",
+                "capex": "38.1600",
+                "delta_nwc": "1.4400"
+              },
+              {
+                "year": 3,
+                "revenue": "1348.3200",
+                "ebit_margin": "0.04933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "26.966400",
+                "capex": "40.449600",
+                "delta_nwc": "1.526400"
+              },
+              {
+                "year": 4,
+                "revenue": "1429.219200",
+                "ebit_margin": "0.04933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "28.58438400",
+                "capex": "42.87657600",
+                "delta_nwc": "1.61798400"
+              },
+              {
+                "year": 5,
+                "revenue": "1514.97235200",
+                "ebit_margin": "0.04933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "30.2994470400",
+                "capex": "45.4491705600",
+                "delta_nwc": "1.7150630400"
+              },
+              {
+                "year": 6,
+                "revenue": "1605.8706931200",
+                "ebit_margin": "0.04933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "32.117413862400",
+                "capex": "48.176120793600",
+                "delta_nwc": "1.817966822400"
+              }
+            ],
+            "terminal": {
+              "growth": "0.02",
+              "roic": "0.15",
+              "margin": "0.04933762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "internet",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.095",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "380",
+                "ebit_margin": "0.4493376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.60",
+                "capex": "11.40",
+                "delta_nwc": "0.1951964"
+              },
+              {
+                "year": 2,
+                "revenue": "399.00",
+                "ebit_margin": "0.4493376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.9800",
+                "capex": "11.9700",
+                "delta_nwc": "0.3800"
+              },
+              {
+                "year": 3,
+                "revenue": "418.9500",
+                "ebit_margin": "0.4493376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "8.379000",
+                "capex": "12.568500",
+                "delta_nwc": "0.399000"
+              },
+              {
+                "year": 4,
+                "revenue": "439.897500",
+                "ebit_margin": "0.4493376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "8.79795000",
+                "capex": "13.19692500",
+                "delta_nwc": "0.41895000"
+              },
+              {
+                "year": 5,
+                "revenue": "461.89237500",
+                "ebit_margin": "0.4493376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "9.2378475000",
+                "capex": "13.8567712500",
+                "delta_nwc": "0.4398975000"
+              },
+              {
+                "year": 6,
+                "revenue": "484.9869937500",
+                "ebit_margin": "0.4493376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "9.699739875000",
+                "capex": "14.549609812500",
+                "delta_nwc": "0.461892375000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.02",
+              "roic": "0.25",
+              "margin": "0.4493376292294072705120544919742112814582",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "ev_ai",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.095",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1370.00000000",
+                "ebit_margin": "-0.007304706537016087152179084667788718541792",
+                "tax_rate": "0",
+                "da": "27.4000000000",
+                "capex": "82.2000000000",
+                "delta_nwc": "9.4958988000"
+              },
+              {
+                "year": 2,
+                "revenue": "1534.4000000000",
+                "ebit_margin": "0.002813254881127812743545628575211281458208",
+                "tax_rate": "0.20",
+                "da": "30.688000000000",
+                "capex": "92.064000000000",
+                "delta_nwc": "3.288000000000"
+              },
+              {
+                "year": 3,
+                "revenue": "1718.528000000000",
+                "ebit_margin": "0.01247952159310457425106834569421128145821",
+                "tax_rate": "0.20",
+                "da": "34.37056000000000",
+                "capex": "94.519040000000000",
+                "delta_nwc": "3.68256000000000"
+              },
+              {
+                "year": 4,
+                "revenue": "1924.75136000000000",
+                "ebit_margin": "0.02171425854115380176271951293421128145821",
+                "tax_rate": "0.20",
+                "da": "38.4950272000000000",
+                "capex": "96.2375680000000000",
+                "delta_nwc": "4.1244672000000000"
+              },
+              {
+                "year": 5,
+                "revenue": "2155.7215232000000000",
+                "ebit_margin": "0.03053673044687940304617196735421128145821",
+                "tax_rate": "0.20",
+                "da": "43.114430464000000000",
+                "capex": "97.0074685440000000000",
+                "delta_nwc": "4.619403264000000000"
+              },
+              {
+                "year": 6,
+                "revenue": "2414.408105984000000000",
+                "ebit_margin": "0.03896534199967082570089886577421128145821",
+                "tax_rate": "0.20",
+                "da": "48.28816211968000000000",
+                "capex": "96.57632423936000000000",
+                "delta_nwc": "5.17373165568000000000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.02",
+              "roic": "0.12",
+              "margin": "0.03896534199967082570089886577421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "other",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.095",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 2,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 3,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 4,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 5,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 6,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              }
+            ],
+            "terminal": {
+              "growth": "0",
+              "roic": "0.1",
+              "margin": "0",
+              "tax_rate": "0"
+            }
+          }
+        ],
+        "equity_adjustments": [],
+        "equity_value": "3310.587334030782687395265159019014386045"
+      },
+      "low": {
+        "segments": [
+          {
+            "id": "phone",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.11",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1600",
+                "ebit_margin": "0.01433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.000",
+                "capex": "30.400",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 2,
+                "revenue": "1600",
+                "ebit_margin": "0.01733762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.000",
+                "capex": "30.400",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 3,
+                "revenue": "1600",
+                "ebit_margin": "0.01933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.000",
+                "capex": "30.400",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 4,
+                "revenue": "1600",
+                "ebit_margin": "0.01933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.000",
+                "capex": "30.400",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 5,
+                "revenue": "1600",
+                "ebit_margin": "0.01933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.000",
+                "capex": "30.400",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 6,
+                "revenue": "1600",
+                "ebit_margin": "0.01933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "24.000",
+                "capex": "30.400",
+                "delta_nwc": "0.00"
+              }
+            ],
+            "terminal": {
+              "growth": "0.015",
+              "roic": "0.1",
+              "margin": "0.01933762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "iot",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.11",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1050",
+                "ebit_margin": "0.02933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "21.00",
+                "capex": "36.750",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 2,
+                "revenue": "1071.00",
+                "ebit_margin": "0.03133762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "21.4200",
+                "capex": "37.48500",
+                "delta_nwc": "1.0500"
+              },
+              {
+                "year": 3,
+                "revenue": "1092.4200",
+                "ebit_margin": "0.03433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "21.848400",
+                "capex": "38.2347000",
+                "delta_nwc": "1.071000"
+              },
+              {
+                "year": 4,
+                "revenue": "1114.268400",
+                "ebit_margin": "0.03433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "22.28536800",
+                "capex": "38.999394000",
+                "delta_nwc": "1.09242000"
+              },
+              {
+                "year": 5,
+                "revenue": "1136.55376800",
+                "ebit_margin": "0.03433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "22.7310753600",
+                "capex": "39.77938188000",
+                "delta_nwc": "1.1142684000"
+              },
+              {
+                "year": 6,
+                "revenue": "1159.2848433600",
+                "ebit_margin": "0.03433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "23.185696867200",
+                "capex": "40.5749695176000",
+                "delta_nwc": "1.136553768000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.015",
+              "roic": "0.12",
+              "margin": "0.03433762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "internet",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.11",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "350",
+                "ebit_margin": "0.3993376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.00",
+                "capex": "12.250",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 2,
+                "revenue": "357.00",
+                "ebit_margin": "0.3993376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.1400",
+                "capex": "12.49500",
+                "delta_nwc": "0.3500"
+              },
+              {
+                "year": 3,
+                "revenue": "364.1400",
+                "ebit_margin": "0.3993376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.282800",
+                "capex": "12.7449000",
+                "delta_nwc": "0.357000"
+              },
+              {
+                "year": 4,
+                "revenue": "371.422800",
+                "ebit_margin": "0.3993376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.42845600",
+                "capex": "12.999798000",
+                "delta_nwc": "0.36414000"
+              },
+              {
+                "year": 5,
+                "revenue": "378.85125600",
+                "ebit_margin": "0.3993376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.5770251200",
+                "capex": "13.25979396000",
+                "delta_nwc": "0.3714228000"
+              },
+              {
+                "year": 6,
+                "revenue": "386.4282811200",
+                "ebit_margin": "0.3993376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "7.728565622400",
+                "capex": "13.5249898392000",
+                "delta_nwc": "0.378851256000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.015",
+              "roic": "0.2",
+              "margin": "0.3993376292294072705120544919742112814582",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "ev_ai",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.11",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "985.00000000",
+                "ebit_margin": "-0.1052308986893744553762703811257887185418",
+                "tax_rate": "0",
+                "da": "19.7000000000",
+                "capex": "73.87500000000",
+                "delta_nwc": "4.4897470000"
+              },
+              {
+                "year": 2,
+                "revenue": "1083.5000000000",
+                "ebit_margin": "-0.07531165549601958689449834604578871854179",
+                "tax_rate": "0",
+                "da": "21.670000000000",
+                "capex": "75.845000000000",
+                "delta_nwc": "4.925000000000"
+              },
+              {
+                "year": 3,
+                "revenue": "1191.850000000000",
+                "ebit_margin": "-0.04743125947303011674305311384578871854179",
+                "tax_rate": "0",
+                "da": "23.83700000000000",
+                "capex": "77.470250000000000",
+                "delta_nwc": "5.41750000000000"
+              },
+              {
+                "year": 4,
+                "revenue": "1311.03500000000000",
+                "ebit_margin": "-0.02442289585192160324036249155578871854179",
+                "tax_rate": "0",
+                "da": "26.2207000000000000",
+                "capex": "78.6621000000000000",
+                "delta_nwc": "5.9592500000000000"
+              },
+              {
+                "year": 5,
+                "revenue": "1442.1385000000000000",
+                "ebit_margin": "-0.003133398345267422660619283810788718541792",
+                "tax_rate": "0",
+                "da": "28.842770000000000000",
+                "capex": "79.3176175000000000000",
+                "delta_nwc": "6.555175000000000000"
+              },
+              {
+                "year": 6,
+                "revenue": "1586.352350000000000000",
+                "ebit_margin": "0.01557786754720596132623584329421128145821",
+                "tax_rate": "0.20",
+                "da": "31.72704700000000000000",
+                "capex": "79.31761750000000000000",
+                "delta_nwc": "7.21069250000000000000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.015",
+              "roic": "0.1",
+              "margin": "0.01557786754720596132623584329421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "other",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.11",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 2,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 3,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 4,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 5,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 6,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              }
+            ],
+            "terminal": {
+              "growth": "0",
+              "roic": "0.1",
+              "margin": "0",
+              "tax_rate": "0"
+            }
+          }
+        ],
+        "equity_adjustments": [],
+        "equity_value": "1156.006751309875943737878796674154361485"
+      },
+      "high": {
+        "segments": [
+          {
+            "id": "phone",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.085",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1900",
+                "ebit_margin": "0.03433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "28.500",
+                "capex": "30.400",
+                "delta_nwc": "1.7215972"
+              },
+              {
+                "year": 2,
+                "revenue": "1976.00",
+                "ebit_margin": "0.03733762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "29.64000",
+                "capex": "31.61600",
+                "delta_nwc": "0.7600"
+              },
+              {
+                "year": 3,
+                "revenue": "2055.0400",
+                "ebit_margin": "0.03933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "30.8256000",
+                "capex": "32.8806400",
+                "delta_nwc": "0.790400"
+              },
+              {
+                "year": 4,
+                "revenue": "2137.241600",
+                "ebit_margin": "0.03933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "32.058624000",
+                "capex": "34.195865600",
+                "delta_nwc": "0.82201600"
+              },
+              {
+                "year": 5,
+                "revenue": "2222.73126400",
+                "ebit_margin": "0.03933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "33.34096896000",
+                "capex": "35.56370022400",
+                "delta_nwc": "0.8548966400"
+              },
+              {
+                "year": 6,
+                "revenue": "2311.6405145600",
+                "ebit_margin": "0.03933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "34.6746077184000",
+                "capex": "36.9862482329600",
+                "delta_nwc": "0.889092505600"
+              }
+            ],
+            "terminal": {
+              "growth": "0.025",
+              "roic": "0.15",
+              "margin": "0.03933762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "iot",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.085",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1350",
+                "ebit_margin": "0.04933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "27.00",
+                "capex": "40.50",
+                "delta_nwc": "2.308168"
+              },
+              {
+                "year": 2,
+                "revenue": "1458.00",
+                "ebit_margin": "0.05433762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "29.1600",
+                "capex": "43.7400",
+                "delta_nwc": "1.0800"
+              },
+              {
+                "year": 3,
+                "revenue": "1574.6400",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "31.492800",
+                "capex": "47.239200",
+                "delta_nwc": "1.166400"
+              },
+              {
+                "year": 4,
+                "revenue": "1700.611200",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "34.01222400",
+                "capex": "51.01833600",
+                "delta_nwc": "1.25971200"
+              },
+              {
+                "year": 5,
+                "revenue": "1836.66009600",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "36.7332019200",
+                "capex": "55.0998028800",
+                "delta_nwc": "1.3604889600"
+              },
+              {
+                "year": 6,
+                "revenue": "1983.5929036800",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "39.671858073600",
+                "capex": "59.507787110400",
+                "delta_nwc": "1.469328076800"
+              }
+            ],
+            "terminal": {
+              "growth": "0.025",
+              "roic": "0.18",
+              "margin": "0.05933762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "internet",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.085",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "410",
+                "ebit_margin": "0.4793376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "8.20",
+                "capex": "12.30",
+                "delta_nwc": "0.3975982"
+              },
+              {
+                "year": 2,
+                "revenue": "438.70",
+                "ebit_margin": "0.4793376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "8.7740",
+                "capex": "13.1610",
+                "delta_nwc": "0.2870"
+              },
+              {
+                "year": 3,
+                "revenue": "469.4090",
+                "ebit_margin": "0.4793376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "9.388180",
+                "capex": "14.082270",
+                "delta_nwc": "0.307090"
+              },
+              {
+                "year": 4,
+                "revenue": "502.267630",
+                "ebit_margin": "0.4793376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "10.04535260",
+                "capex": "15.06802890",
+                "delta_nwc": "0.32858630"
+              },
+              {
+                "year": 5,
+                "revenue": "537.42636410",
+                "ebit_margin": "0.4793376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "10.7485272820",
+                "capex": "16.1227909230",
+                "delta_nwc": "0.3515873410"
+              },
+              {
+                "year": 6,
+                "revenue": "575.0462095870",
+                "ebit_margin": "0.4793376292294072705120544919742112814582",
+                "tax_rate": "0.20",
+                "da": "11.500924191740",
+                "capex": "17.251386287610",
+                "delta_nwc": "0.376198454870"
+              }
+            ],
+            "terminal": {
+              "growth": "0.025",
+              "roic": "0.3",
+              "margin": "0.4793376292294072705120544919742112814582",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "ev_ai",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.085",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "1670.00000000",
+                "ebit_margin": "0.03376876695395816871564730634421128145821",
+                "tax_rate": "0.20",
+                "da": "33.4000000000",
+                "capex": "100.2000000000",
+                "delta_nwc": "7.7479494000"
+              },
+              {
+                "year": 2,
+                "revenue": "1937.2000000000",
+                "ebit_margin": "0.04491888051992967398097871249421128145821",
+                "tax_rate": "0.20",
+                "da": "38.744000000000",
+                "capex": "106.5460000000000",
+                "delta_nwc": "2.672000000000"
+              },
+              {
+                "year": 3,
+                "revenue": "2247.152000000000",
+                "ebit_margin": "0.05549226407386817035327573557421128145821",
+                "tax_rate": "0.20",
+                "da": "44.94304000000000",
+                "capex": "112.35760000000000",
+                "delta_nwc": "3.09952000000000"
+              },
+              {
+                "year": 4,
+                "revenue": "2606.69632000000000",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "52.1339264000000000",
+                "capex": "117.30133440000000000",
+                "delta_nwc": "3.5954432000000000"
+              },
+              {
+                "year": 5,
+                "revenue": "3023.7677312000000000",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "60.475354624000000000",
+                "capex": "120.950709248000000000",
+                "delta_nwc": "4.170714112000000000"
+              },
+              {
+                "year": 6,
+                "revenue": "3507.570568192000000000",
+                "ebit_margin": "0.05933762922940727051205449197421128145821",
+                "tax_rate": "0.20",
+                "da": "70.15141136384000000000",
+                "capex": "140.30282272768000000000",
+                "delta_nwc": "4.83802836992000000000"
+              }
+            ],
+            "terminal": {
+              "growth": "0.025",
+              "roic": "0.15",
+              "margin": "0.05933762922940727051205449197421128145821",
+              "tax_rate": "0.20"
+            }
+          },
+          {
+            "id": "other",
+            "source": "interim2026+explicit research assumptions",
+            "assumptions": "independent standard calendar-year replay",
+            "discount_rate": "0.085",
+            "years": [
+              {
+                "year": 1,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 2,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 3,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 4,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 5,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              },
+              {
+                "year": 6,
+                "revenue": "20",
+                "ebit_margin": "0",
+                "tax_rate": "0",
+                "da": "0.40",
+                "capex": "0.40",
+                "delta_nwc": "0.00"
+              }
+            ],
+            "terminal": {
+              "growth": "0",
+              "roic": "0.1",
+              "margin": "0",
+              "tax_rate": "0"
+            }
+          }
+        ],
+        "equity_adjustments": [],
+        "equity_value": "6542.523911242259549498343005390880712014"
+      }
+    }
+  },
+  "notes": "Independent arithmetic only; business assumptions require judgment.",
+  "portable_replay_identical": true,
+  "original_operating_input_dcf_retained": true,
+  "source_manifest_complete": 15
+}

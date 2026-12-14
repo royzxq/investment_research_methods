@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "code": "01810.HK",
+    "name": "小米集团-W",
+    "valuation_date": "2026-11-08",
+    "currency": "HKD",
+    "report_path": "research/investment/companies/2026-11-08/HK-01810/investment-01810-2026-11-08-research-codex.md",
+    "generator": "codex",
+    "schema_version": "stock-research/v4"
+  },
+  "price_map": {
+    "mode": "frozen",
+    "reason": "D5旧承接冻结及11/9物价事件48h冻结均有效；盈利与现金修复、R14等独立资格限制未解除。基础业务可估，观察报价不授权新增，持仓须复评。",
+    "v50": {
+      "low": 9.977,
+      "base": 16.959,
+      "high": 26.464
+    },
+    "p1": {
+      "base": 9.248
+    },
+    "t1": {
+      "price_condition": "接近V50上沿时复核"
+    }
+  },
+  "research_controls": {
+    "entry": {
+      "status": "blocked",
+      "refs": [
+        "D5",
+        "R4_PARTIAL",
+        "BUY_QUAL_20261023",
+        "EARNINGS_QUALITY",
+        "R6_NBS_PPI_20261109"
+      ]
+    },
+    "add": {
+      "status": "blocked",
+      "refs": [
+        "D5",
+        "R4_PARTIAL",
+        "ADD_PLAN_20261015",
+        "R14",
+        "BUY_QUAL_20261023",
+        "EARNINGS_QUALITY",
+        "R14_ADD",
+        "R6_NBS_PPI_20261109"
+      ]
+    },
+    "holding": {
+      "status": "review_required",
+      "refs": [
+        "OCF_REVIEW",
+        "SELL_ALERT_20261023",
+        "THESIS_REVIEW_Q3"
+      ]
+    }
+  },
+  "monitoring": [
+    {
+      "id": "OCF_REVIEW",
+      "kind": "thesis_invalidation",
+      "state": "triggered",
+      "variable": "法定经营现金流及利润转换",
+      "current": "2026H1 OCF2.050234bn CNY、归母14.185525bn，转换14.45%；已触发复核",
+      "as_of": "2026-06-30",
+      "trigger": "下一正式滚动期OCF<0或OCF/归母<50%即再复核，存货/应收继续扩张加重判断；50%沿旧研究观察线。",
+      "action": "解释营运与现金税桥，评估持有/减仓；正式现金真实性和匹配恢复后才解除本项，核心证伪才退出。",
+      "source": "小米2026中报（9/23披露）印p57、59–64、94；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "next_check": "2026-11-24季度结果及下一正式现金流附注",
+      "public_search": "小米集团 2026 中期报告 经调整净利润 2026 6月30日"
+    },
+    {
+      "id": "QUARTER_PROFIT",
+      "kind": "general",
+      "state": "watching",
+      "variable": "分部经营率与亏损恢复",
+      "current": "Q2手机毛利8.5%；Q2/H1新业务经营亏损2.6/5.7bn CNY，非经调净亏损",
+      "as_of": "2026-06-30",
+      "trigger": "下一正式季手机毛利仍≤8.5%且经调利润同比未恢复，或新业务交付不增而同口径经营亏损扩大。",
+      "action": "重算经营率及价值；恢复须正式盈利和现金共同支持，不将26亿元经营亏损套15亿元经调净亏损阈值。",
+      "source": "小米2026H1业绩公告8/18 p6脚注9（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf）；9/23中报经营分析印p11–26（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf）",
+      "next_check": "2026-11-24三/九个月正式业绩",
+      "public_search": "小米集团 2026 中期报告 经调整净利润 2026 6月30日"
+    },
+    {
+      "id": "R6_NBS_PPI_20261109",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "中国CPI/PPI正式发布窗口",
+      "current": "已公告2026-11-09 09:30发布，当前在前48h",
+      "as_of": "2026-11-08",
+      "trigger": "本轮窗口限制已触发；发布后核购进—出厂剪刀差及消费品价格，不能用行业指数直接当小米BOM。",
+      "action": "冻结新增/追加；实际公布后完成公司成本/定价/现金与估值影响复核并给解除证据，不能按时间自动解除。",
+      "source": "国家统计局2026主要统计信息发布日程表（2025-12-25）第5/6行11月；https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html",
+      "next_check": "2026-11-09 09:30实际发布后立即复核",
+      "public_search": "国家统计局 2026年11月9日 9:30 居民消费价格 工业生产者"
+    },
+    {
+      "id": "BANK_LIQUIDITY",
+      "kind": "general",
+      "state": "watching",
+      "variable": "银行资源与融资安全",
+      "current": "6/30现金及两类定存165.428714bn CNY；借款39.276762bn，不代表11月余额",
+      "as_of": "2026-06-30",
+      "trigger": "下一正式同口径银行低于130bn且经营未改善，或借款/承诺上升；130bn沿原研究观察线。",
+      "action": "更新逐项银行/债务/承诺和V5；取得余额及现金用途调节后复核，宽口径cash resources不替代。",
+      "source": "小米2026中报9/23印p59、95、100、110–114；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300296.pdf",
+      "next_check": "2026-11-24结果及下一正式资产负债/流动性披露",
+      "public_search": "小米集团 2026 中期报告 经调整净利润 2026 6月30日"
+    },
+    {
+      "id": "SHARE_CAPITAL",
+      "kind": "general",
+      "state": "watching",
+      "variable": "实际发行股本与资本行动",
+      "current": "10/31发行25796319757股；待注销62379000股仍含其中",
+      "as_of": "2026-10-31",
+      "trigger": "新增发行超过本轮股数1%或出现新的回购/可转债等资本事项；1%沿既有研究观察线。",
+      "action": "同时更新股数与现金/债务桥，注销须正式完成；资本事件影响核清后关闭该次复核，不把回购等同经营改善。",
+      "source": "小米11/5十月月报p2、3、7；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500734.pdf",
+      "next_check": "下一月报、翌日披露或资本公告",
+      "public_search": "site.hkexnews.hk 小米 2026 11 5 月报表"
+    },
+    {
+      "id": "R6_FOMC_20261028",
+      "kind": "general",
+      "state": "watching",
+      "variable": "Fed政策路径与估值分母",
+      "current": "10/28维持3.75%–4.00%，两票主张加25bp；已读发布会",
+      "as_of": "2026-10-28",
+      "trigger": "正式转鹰/再加，或不加且原文支持相对已采纳路径回撤；仅不加息不足。",
+      "action": "前者按无降息从严重估，后者仅进入常态复核；完成事件影响研究不解除D5/R14等独立限制。",
+      "source": "Federal Reserve 10/28声明及PRELIMINARY发布会p4–6、13–16；https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "next_check": "下一正式FOMC材料及12/8–9会议，滚动核48h",
+      "public_search": "site:federalreserve.gov October 28 2026 FOMC press conference transcript"
+    },
+    {
+      "id": "DOMESTIC_AUTO_DEMAND",
+      "kind": "general",
+      "state": "watching",
+      "variable": "乘用车终端零售与批零差异",
+      "current": "10/1–31初步零售169.3万辆−25%；新能源零售114.8万辆−10%、批发180.7万辆+12%",
+      "as_of": "2026-10-31",
+      "trigger": "正式月报或后续同口径零售持续弱于收入假设、批零分化扩大；不等同小米订单。",
+      "action": "核汽车收入/库存假设；公司盈利验证后才调整价值，内需限制仍需同月社零与信贷两项合取，不由批发增长解除。",
+      "source": "乘联分会11/4《车市扫描(20261026–1031)》首节；普通搜索机构名→协会官网→同篇官方正文https://www.cada.cn/Trends/info_91_10593.html（11/7转载），再核11/4原始附件https://www.cpcaauto.com/upload/bookpic/1793749626181026534.rar；原期不改为11/7",
+      "next_check": "2026-11-09 13:00正式10月月报及11/24小米结果",
+      "public_search": "中国汽车流通协会乘用车市场信息联席分会 车市扫描 官网"
+    }
+  ]
+}

@@ -87,6 +87,24 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertIn(str(run/self.task['data_pack']['path']).encode(), limited)
         self.assertIn(str(bundle).encode(), limited)
         self.assertNotIn(b'<research_data_pack>', limited)
+        self.assertNotIn(b'clearance.stage=waiting_review', limited)
+        frozen['d5_instances'] = True
+        self.assertIn(b'clearance.stage=waiting_review', prompt())
+        self.assertNotIn('按主模型原式回代'.encode(), prompt())
+        frozen['review_guidance'] = runner.REVIEW_GUIDANCE
+        old_draft = self.root/research_grok_draft.DRAFT
+        old_draft.parent.mkdir(parents=True, exist_ok=True)
+        old_draft.write_text('{}')
+        resumed = research_grok_draft.prompt(run, self.root/'retry-1', self.request, self.task,
+                                             frozen, bundle, digest, resumed=True, error='test')
+        self.assertIn('接续同股原会话'.encode(), resumed)
+        for text in (prompt(), prompt(questions=['review'], limit=1), resumed):
+            self.assertEqual(text.count('按主模型原式回代'.encode()), 1)
+            self.assertIn('逐公司重核48小时'.encode(), text)
+            self.assertIn('监管下限、公司目标和研究预警线'.encode(), text)
+            self.assertIn('每件价差与成本差'.encode(), text)
+            self.assertNotIn(b'investment_valuation_reconcile.py', text)
+            self.assertNotIn(b'investment_event_window.py', text)
         bundle.write_text('{}')
         with self.assertRaisesRegex(ValueError, 'shared evidence SHA256 mismatch'):
             prompt()
@@ -800,6 +818,23 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         frozen = prepared[self.task_id, 'grok']
         with self.assertRaisesRegex(ValueError, 'frozen market anchor'):
             research_grok_draft.assemble(retry, self.methods, self.request, wrong_anchor, frozen, shared, draft['bundle_sha256'])
+
+        # The draft renderer must catch the error while it can still return
+        # combined corrections to Grok, before the final delivery check.
+        probe = self.methods/'offline-probe'
+        draft['audit']['constraints'].append(dict(id='D5_DEEPENING', scope=['add'], action='eligibility',
+            lifecycle='persistent', status='clear', reason='R21 exit', release_conditions=['company review'],
+            clearance=dict(stage='waiting_review', evidence=['R21 exit'])))
+        runner.write_new(probe/research_grok_draft.SUBMITTED,
+                         json.dumps(draft, default=research_grok_draft.stock_price_map.json_number).encode())
+        for marked in (False, True):
+            args = (probe, self.methods, self.request, self.task, dict(frozen, d5_instances=marked),
+                    shared, draft['bundle_sha256'])
+            if marked:
+                with self.assertRaisesRegex(ValueError, 'audit: D5 waiting'):
+                    research_grok_draft.assemble(*args)
+            else:
+                research_grok_draft.assemble(*args)
 
     def test_local_receipt_rejects_missing_draft_mismatched_digest_and_foreign_session(self):
         folder = self.root/'receipt'

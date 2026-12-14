@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-06-23",
+  "legacy": {
+    "file": "ai-berkshire/reports/康方生物/康方生物-投资研究报告-20260623.md",
+    "sha256": "6fcda9a196214cdf2eadb6e204ff8b70fbc489c80f1aee8d5dd82fe3ea2dfefc",
+    "price_hkd": 82.95, "price_date": "2026-06-22",
+    "eps_2028_hkd": 1.20, "growth_years": 3,
+    "paths": {"bear": [0.05, 12], "middle": [0.25, 25], "bull": [0.45, 35]},
+    "published_2031_hkd": {"bear": 17, "middle": 59, "bull": 128},
+    "global_first_line_nsclc_immunotherapy_market_bn_usd_range": [10.4, 15.0]
+  },
+  "disclosed": {
+    "shares_issued": 921143176, "cny_per_usd": 6.8171, "cny_per_hkd": 0.86953,
+    "us_post_tki_eligible_patients_reference": 14000,
+    "milestone_caps_bn_usd": {"regulatory": 1.050, "commercial": 3.505},
+    "fy25_bn_cny": {"commercial": 3.033124, "mainland_customer_revenue": 2.700256,
+      "cash_equivalents": 1.279827, "broad_net_cash_less_restricted_and_leases": 4.572053,
+      "operating_cash_outflow_plus_ppe_purchases": 1.724533},
+    "summit_shares_held_at_2025_year_end": 32057147
+  },
+  "trial_assumptions": {
+    "target_date": "2031-12-31", "common_eps_growth_path": "bear", "common_pe_path": "middle",
+    "narrow": {"net_usd_per_treated_patient": 80000, "share_treated": 0.25, "territory_to_us_multiplier": 1.4},
+    "first_line": {"market_bn_usd": 12.5, "accessible_licensed_fraction": 0.8, "product_share": 0.25},
+    "royalty_rate": 0.12, "incremental_cost_share_of_royalty": 0.05, "cash_tax_rate": 0.15,
+    "discount_rate": 0.10, "cash_return_to_2031": 0.0,
+    "annual_ramp": [0.10, 0.25, 0.45, 0.65, 0.85, 1.0],
+    "last_full_economic_year": 2039, "subsequent_sales_factors": [0.60, 0.35, 0.15],
+    "conditional_first_sales_years": {
+      "neither": [null, null], "only_post_tki": [2027, null],
+      "first_line_only_delayed": [null, 2032], "first_line_only_timely": [null, 2029],
+      "both_delayed_first_line": [2027, 2032],
+      "both_timely": [2027, 2029]
+    }
+  },
+  "not_identified": {
+    "audited_domestic_ivonescimab_sales_fy25": null,
+    "overseas_net_contribution_embedded_in_legacy_bear_eps": null,
+    "regulatory_milestones_by_indication_and_date": null, "commercial_milestone_thresholds": null,
+    "extra_unreimbursed_project_obligations_by_path": null, "joint_path_probabilities": null,
+    "unconditional_new_v50": null
+  }
+}

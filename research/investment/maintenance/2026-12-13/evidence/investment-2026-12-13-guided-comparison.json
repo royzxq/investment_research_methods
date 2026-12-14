@@ -1,0 +1,1221 @@
+{
+  "isolated": true,
+  "request_timestamp_replayed": "2026-12-13T15:47:46.711475+08:00",
+  "methods": {
+    "investment_framework.md": "54b4f747ca89896b17afe7f9e9941bc9586c28a88f86c6fc54f6b5369eb274e2",
+    "investment_framework_compact.md": "96222bf4b34b4be572c7e989c9b563f3ab70a14b3542557f52a17fdd00863ae8",
+    "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+    "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+    "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+    "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+    "ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+    "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+  },
+  "handoff": "4695bbbea53b74b70ac08a071a414a88c59ea837c19f737a2e95d9868a831a7b",
+  "baseline_sha256": "34a48ec5b2a8eceacb66684d2a0c3c156791486e7020140e4de3b0879e6da03e",
+  "directories": {
+    "SH-600036": {
+      "filings": 17,
+      "source": "cninfo",
+      "same_directory": true,
+      "start": "2026-09-15",
+      "end": "2026-12-13",
+      "previous_lookup": "2026-12-13T16:48:33.595977+08:00",
+      "current_lookup": "2026-12-13T19:19:00.299405+08:00"
+    },
+    "HK-01810": {
+      "filings": 38,
+      "source": "hkexnews",
+      "same_directory": true,
+      "start": "2026-09-15",
+      "end": "2026-12-13",
+      "previous_lookup": "2026-12-13T16:48:33.595701+08:00",
+      "current_lookup": "2026-12-13T19:19:00.299138+08:00"
+    }
+  },
+  "guidance": "stock-review-guidance/v1",
+  "verified_count": 6,
+  "feedback": {
+    "before": {
+      "output/dual-stock-20261213/deepseek": {
+        "after_exclusive": "2026-12-13T15:47:46.711475+08:00",
+        "by_inclusive": "2026-12-13T17:36:11.449418+08:00",
+        "counts": {
+          "new_reports": 2,
+          "new_forecasts": 6,
+          "comparable_groups": 0,
+          "different_groups": {
+            "entry": 0,
+            "add": 0,
+            "holding": 0
+          },
+          "entry_eligibility_diff": 0,
+          "add_eligibility_diff": 0
+        },
+        "review_flags": [],
+        "reverse": [
+          {
+            "security": "HK-01810",
+            "generator": "dsh",
+            "status": "calculated"
+          },
+          {
+            "security": "SH-600036",
+            "generator": "dsh",
+            "status": "calculated"
+          }
+        ]
+      },
+      "output/dual-stock-20261213/mainpair": {
+        "after_exclusive": "2026-12-13T15:47:46.711475+08:00",
+        "by_inclusive": "2026-12-13T17:36:11.449418+08:00",
+        "counts": {
+          "new_reports": 4,
+          "new_forecasts": 10,
+          "comparable_groups": 2,
+          "different_groups": {
+            "entry": 0,
+            "add": 0,
+            "holding": 1
+          },
+          "entry_eligibility_diff": 0,
+          "add_eligibility_diff": 0
+        },
+        "review_flags": [
+          {
+            "security": "SH-600036",
+            "different_scopes": [
+              "holding"
+            ],
+            "eligibility_flips": []
+          }
+        ],
+        "reverse": [
+          {
+            "security": "HK-01810",
+            "generator": "codex",
+            "status": "not_applicable"
+          },
+          {
+            "security": "HK-01810",
+            "generator": "grok",
+            "status": "calculated"
+          },
+          {
+            "security": "SH-600036",
+            "generator": "codex",
+            "status": "not_applicable"
+          },
+          {
+            "security": "SH-600036",
+            "generator": "grok",
+            "status": "not_applicable"
+          }
+        ]
+      }
+    },
+    "after": {
+      "output/dual-stock-20261213-guided/deepseek": {
+        "after_exclusive": "2026-12-13T15:47:46.711475+08:00",
+        "by_inclusive": "2026-12-13T20:13:40.871135+08:00",
+        "counts": {
+          "new_reports": 2,
+          "new_forecasts": 6,
+          "comparable_groups": 0,
+          "different_groups": {
+            "entry": 0,
+            "add": 0,
+            "holding": 0
+          },
+          "entry_eligibility_diff": 0,
+          "add_eligibility_diff": 0
+        },
+        "review_flags": [],
+        "reverse": [
+          {
+            "security": "HK-01810",
+            "generator": "dsh",
+            "status": "calculated"
+          },
+          {
+            "security": "SH-600036",
+            "generator": "dsh",
+            "status": "calculated"
+          }
+        ]
+      },
+      "output/dual-stock-20261213-guided/mainpair": {
+        "after_exclusive": "2026-12-13T15:47:46.711475+08:00",
+        "by_inclusive": "2026-12-13T20:13:40.871135+08:00",
+        "counts": {
+          "new_reports": 4,
+          "new_forecasts": 10,
+          "comparable_groups": 2,
+          "different_groups": {
+            "entry": 0,
+            "add": 0,
+            "holding": 1
+          },
+          "entry_eligibility_diff": 0,
+          "add_eligibility_diff": 0
+        },
+        "review_flags": [
+          {
+            "security": "SH-600036",
+            "different_scopes": [
+              "holding"
+            ],
+            "eligibility_flips": []
+          }
+        ],
+        "reverse": [
+          {
+            "security": "HK-01810",
+            "generator": "codex",
+            "status": "not_applicable"
+          },
+          {
+            "security": "HK-01810",
+            "generator": "grok",
+            "status": "calculated"
+          },
+          {
+            "security": "SH-600036",
+            "generator": "codex",
+            "status": "not_applicable"
+          },
+          {
+            "security": "SH-600036",
+            "generator": "grok",
+            "status": "not_applicable"
+          }
+        ]
+      }
+    }
+  },
+  "windows_at_request": [
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": null,
+      "event_id": null,
+      "as_of": "2026-12-13T15:47:46.711475+08:00",
+      "scheduled_at": "2026-12-15T09:30:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 150133.288525,
+      "remaining_range_seconds": null,
+      "phase": "in_window",
+      "exposure": "unknown",
+      "basis": null,
+      "plan": "unknown",
+      "restriction": "retain_pending_evidence"
+    },
+    {
+      "diagnostic_only": true,
+      "automatic_release": false,
+      "company": null,
+      "event_id": null,
+      "as_of": "2026-12-13T15:47:46.711475+08:00",
+      "scheduled_at": "2026-12-15T10:00:00+08:00",
+      "scheduled_until": null,
+      "published_at": null,
+      "remaining_seconds": 151933.288525,
+      "remaining_range_seconds": null,
+      "phase": "in_window",
+      "exposure": "unknown",
+      "basis": null,
+      "plan": "unknown",
+      "restriction": "retain_pending_evidence"
+    }
+  ],
+  "xiaomi_cash": [
+    {
+      "period": "FY2025",
+      "document": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/HK-01810/codex/runner/shared-evidence/sources/annual.pdf",
+      "sha256": "b787f0290513e48a95078ed2a68dc1e240da68d204e5dd9aedc59b66a7c75ec2",
+      "pdf_pages": [
+        32,
+        272,
+        368
+      ],
+      "components_RMB_thousands": {
+        "cash": 26914377,
+        "restricted": 4578635,
+        "deposit_lt": 92045627,
+        "deposit_st": 51308666,
+        "st_amortized": 200000,
+        "st_fvtpl": 29273546,
+        "lt_amortized": 13405600,
+        "treasury_fvtpl": 21562313
+      },
+      "announced_RMB_100m": 2326,
+      "sum_RMB_100m": 2392.88764,
+      "unresolved_RMB_100m": 66.88764,
+      "proven_overlap_RMB_100m": null
+    },
+    {
+      "period": "H1 2026",
+      "document": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/HK-01810/codex/runner/shared-evidence/sources/h1.pdf",
+      "sha256": "b3270bb2e3e8e5a1c4aac485bb686b9ae97fc520414455e8fa557c3c9062ef45",
+      "pdf_pages": [
+        26,
+        32,
+        40
+      ],
+      "components_RMB_thousands": {
+        "cash": 37252369,
+        "restricted": 4138063,
+        "deposit_lt": 65710773,
+        "deposit_st": 62465572,
+        "st_amortized": 500000,
+        "st_fvtpl": 21505612,
+        "lt_amortized": 16008606,
+        "treasury_fvtpl": 19890149
+      },
+      "announced_RMB_100m": 2193,
+      "sum_RMB_100m": 2274.71144,
+      "unresolved_RMB_100m": 81.71144,
+      "proven_overlap_RMB_100m": null
+    },
+    {
+      "period": "Q3 2026",
+      "document": "output/dual-stock-20261213/mainpair/output/runs/investment/2026-12-13/c2f7a01a5ed6478e97b37ea58f718905/execution/HK-01810/codex/runner/shared-evidence/sources/q3.pdf",
+      "sha256": "ae3079de14eceb904fb33eab6bb1df5ef644713b1742714d49df6e045233d047",
+      "pdf_pages": [
+        27,
+        34,
+        42
+      ],
+      "components_RMB_thousands": {
+        "cash": 38442969,
+        "restricted": 4234142,
+        "deposit_lt": 56324577,
+        "deposit_st": 56537448,
+        "st_amortized": 2247158,
+        "st_fvtpl": 12321762,
+        "lt_amortized": 15269608,
+        "treasury_fvtpl": 19787068
+      },
+      "announced_RMB_100m": 1969,
+      "sum_RMB_100m": 2051.64732,
+      "unresolved_RMB_100m": 82.64732,
+      "proven_overlap_RMB_100m": null
+    }
+  ],
+  "xiaomi_unit_cost": {
+    "source": "Q3 2026 pp 10–11, rounded units, includes mix",
+    "currency": "CNY",
+    "unit_cost_delta": 404.4659710676968,
+    "asp_delta": 423.3,
+    "coverage": 1.046565175514236
+  },
+  "reports": [
+    {
+      "security": "SH-600036",
+      "generator": "codex",
+      "batch": "265f67c187d442f98d673f93ad50107d",
+      "isolated_root": "output/dual-stock-20261213-guided/mainpair",
+      "pack": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+      "route": "dividend",
+      "prior": {
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 38.32,
+          "base": 50.94,
+          "high": 65.7
+        },
+        "p1": 37.28,
+        "t1": "股价≥50.94元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210",
+              "R6_CN_HOUSING_20261215",
+              "R6_CN_ACTIVITY_20261215"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "ADD_PLAN_20261013",
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_BANK_TRANSMISSION",
+              "R14_OIL_CREDIT_EXPOSURE",
+              "METHOD_COMPATIBILITY",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210",
+              "R6_CN_HOUSING_20261215",
+              "R6_CN_ACTIVITY_20261215"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_EVENT_REVIEW"
+            ]
+          }
+        }
+      },
+      "old_report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-codex.md",
+        "sha256": "0aa88018cdc3b8b587eea4b0aba065f8189de274b4dda72d5804626d20f97ea7"
+      },
+      "old_batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "previous_run": {
+        "runtime_sha256": "78c5988a5f5898228c363100314ca8332f171fe1cc5970311e9bdfb9a2bfe47f",
+        "guidance": null,
+        "attempt": 1,
+        "started_at": "2026-12-13T16:49:27.246935+08:00",
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1",
+        "observed_model": null,
+        "submitted_at": "2026-12-13T17:06:21.395663+08:00",
+        "public_evidence_dependency": null
+      },
+      "old_reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "status": "verified",
+      "current_run": {
+        "runtime_sha256": "518eda5592854bd40c8843ca2cd0f0d0561f39011780a700e2c85b4400b1b07f",
+        "guidance": "stock-review-guidance/v1",
+        "attempt": 1,
+        "started_at": "2026-12-13T19:19:36.874503+08:00",
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1",
+        "observed_model": null,
+        "submitted_at": "2026-12-13T19:39:12.212120+08:00",
+        "public_evidence_dependency": null
+      },
+      "issued_at": "2026-12-13T19:39:12.212172+08:00",
+      "receipt": "output/dual-stock-20261213-guided/mainpair/output/runs/investment/2026-12-13/265f67c187d442f98d673f93ad50107d/execution/SH-600036/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-codex.md",
+        "sha256": "1528624ca71f0ec3dc207f20f0bdcb0b6473a5aee2baff1ac62c4fff88e3e2d1"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-price-map-codex.json",
+        "sha256": "101cd942351c4b3a6944ddb0831b092dbad3e2975b4aadbf8731c515a3b57e84"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "人民币报价50.94元/股与原条件“股价≥50.94元/股”一致。报告选定V50基准价作为开始评估是否减仓或退出的起点。达到该价时，继续持有要取得10.5%的税前年化回报，已要求每股分红增长且成熟资本回报达到权益成本。股价越高，所需经营表现或派息水平越高。",
+        "citation": "50.94元附近，继续持有已要求近五年分配由约2.05元升至2.42元，随后能减少资本占用、持续将盈余付给普通股东，成熟资本还须赚足权益成本。超过此处，所需超额回报或派息改善进一步增加。截至12月，已决定的只有中期单笔，信用成本上升，监管资本留存需求有实证，故从中性边界启动复评。",
+        "value": 50.94
+      },
+      "forecasts": 2,
+      "current": {
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 38.32,
+          "base": 50.94,
+          "high": 65.7
+        },
+        "p1": 37.28,
+        "t1": "股价≥50.94元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210",
+              "R6_CN_ACTIVITY_20261215"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "R6_CPI_20261014",
+              "R6_FOMC_20261028",
+              "R6_CN_PRICE_20261109",
+              "R6_CPI_20261110",
+              "R4_INDEPENDENCE",
+              "TEMP_MARKET_TEMPERATURE",
+              "ADD_PLAN_20261013",
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_BANK_TRANSMISSION",
+              "R14_OIL_CREDIT_EXPOSURE",
+              "R6_US_EMPLOYMENT_20261204",
+              "R6_CN_POLITBURO_20261207",
+              "R6_CN_PRICE_20261209",
+              "R6_FOMC_20261209",
+              "R6_CN_CEWC_20261210",
+              "R6_CPI_20261210",
+              "R6_CN_ACTIVITY_20261215"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_EVENT_REVIEW"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "v50_change": 0.0,
+      "p1_change": 0.0,
+      "scope_changes": {}
+    },
+    {
+      "security": "SH-600036",
+      "generator": "grok",
+      "batch": "265f67c187d442f98d673f93ad50107d",
+      "isolated_root": "output/dual-stock-20261213-guided/mainpair",
+      "pack": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+      "route": "dividend",
+      "prior": {
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 19.76,
+          "base": 33.33,
+          "high": 53.44
+        },
+        "p1": 29.13,
+        "t1": "接近V50基准时复核",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "D5/deepening",
+              "R6_US_EMPLOYMENT_20261204"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5/deepening",
+              "R6_US_EMPLOYMENT_20261204"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "old_report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-grok.md",
+        "sha256": "07fc74f85078e2de5c4c0816156470172dc6aa6d4838a1fc2cfcf76960280fb4"
+      },
+      "old_batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "previous_run": {
+        "runtime_sha256": "197b62eba258c17ec7872964324719df68a10f860955b5fed6bc00bea30e2cfd",
+        "guidance": null,
+        "attempt": 1,
+        "started_at": "2026-12-13T17:10:03.535682+08:00",
+        "profile": "grok-build-reviewed-pricing-v2",
+        "observed_model": "grok-4.7",
+        "submitted_at": "2026-12-13T17:32:55.286425+08:00",
+        "public_evidence_dependency": "6fed53146d37669bae33de3679ce8d64142092afbdfdae7c6f71987594850cfd"
+      },
+      "old_reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "status": "verified",
+      "current_run": {
+        "runtime_sha256": "149f81d346319919ca0e90ef071263ece6878c67643726e11a88f7e1e1b92cd6",
+        "guidance": "stock-review-guidance/v1",
+        "attempt": 1,
+        "started_at": "2026-12-13T19:46:48.909085+08:00",
+        "profile": "grok-build-reviewed-pricing-v2",
+        "observed_model": "grok-4.7",
+        "submitted_at": "2026-12-13T20:13:40.871086+08:00",
+        "public_evidence_dependency": "f8f2fa2f92718ba75a0854c667003345bb7bf0d77409ac5fdcb62bc596d8fd4e"
+      },
+      "issued_at": "2026-12-13T20:13:40.871135+08:00",
+      "receipt": "output/dual-stock-20261213-guided/mainpair/output/runs/investment/2026-12-13/265f67c187d442f98d673f93ad50107d/execution/SH-600036/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-grok.md",
+        "sha256": "baccbd651f975d93723dc76141f0e48d18cca0b01212be142de5542e54fc38ff"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-price-map-grok.json",
+        "sha256": "9696f92068640609df4a0154add42ec01c0d6ac0ae43e78adf1cc241a0ab4232"
+      },
+      "t1_review": {
+        "status": "other_purpose",
+        "reason": "人民币报价与原文条件“股价≥35.99元/股”一致。35.99元是基准股息折现价值，用于判断更高股价需要多高的分红增速或多低的持有回报才能成立。正文将重开持有结论的条件定为分配率或资本指标触线，达到T1本身不启动减仓或退出评估。",
+        "citation": "持有复评不因为现价高于 T1 就改成 review_required。下一次公司证据是 2026 年年报中的普通股利润、末期股息、信用成本和年末资本，以及 A 股实施公告里的登记日和除息日。分配率若降到 30% 以下，或集团高级法核心一级资本充足率降到公司 10% 目标以下，或监管下限被突破，才重开持有结论。",
+        "value": 35.99
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "CNY",
+        "mode": "frozen",
+        "v50": {
+          "low": 23.12,
+          "base": 35.99,
+          "high": 57.19
+        },
+        "p1": 29.63,
+        "t1": "股价≥35.99元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "R6_US_EMPLOYMENT_20261204"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "R6_US_EMPLOYMENT_20261204"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "v50_change": 2.66,
+      "p1_change": 0.5,
+      "scope_changes": {}
+    },
+    {
+      "security": "HK-01810",
+      "generator": "codex",
+      "batch": "265f67c187d442f98d673f93ad50107d",
+      "isolated_root": "output/dual-stock-20261213-guided/mainpair",
+      "pack": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+      "route": "non_dividend",
+      "prior": {
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 8.165,
+          "base": 15.832,
+          "high": 29.952
+        },
+        "p1": 10.75,
+        "t1": "股价≥13.712港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_RETAIL_20261215"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "ADD_PLAN_20261015",
+              "R14",
+              "R14_ADD",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_RETAIL_20261215"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "OCF_REVIEW",
+              "SELL_ALERT_20261023",
+              "THESIS_REVIEW_Q3"
+            ]
+          }
+        }
+      },
+      "old_report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-codex.md",
+        "sha256": "cc5d911a71a519fa881fd62082f890c7d2ebdac8b44a9a6559cf844278d55633"
+      },
+      "old_batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "previous_run": {
+        "runtime_sha256": "31745f9d4a9ea51b2fb4916b68f85eaf7329da1901ff767ad02a5c9438074330",
+        "guidance": null,
+        "attempt": 1,
+        "started_at": "2026-12-13T16:49:27.045974+08:00",
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1",
+        "observed_model": null,
+        "submitted_at": "2026-12-13T17:09:56.913121+08:00",
+        "public_evidence_dependency": null
+      },
+      "old_reverse": {
+        "status": "not_applicable",
+        "model": "other"
+      },
+      "status": "verified",
+      "current_run": {
+        "runtime_sha256": "c73514d5289f3b9f608dbdd9fe22e1a83fe24c0512b54c0933536c09a36d910f",
+        "guidance": "stock-review-guidance/v1",
+        "attempt": 1,
+        "started_at": "2026-12-13T19:19:36.926119+08:00",
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1",
+        "observed_model": null,
+        "submitted_at": "2026-12-13T19:46:41.985994+08:00",
+        "public_evidence_dependency": null
+      },
+      "issued_at": "2026-12-13T19:46:41.986051+08:00",
+      "receipt": "output/dual-stock-20261213-guided/mainpair/output/runs/investment/2026-12-13/265f67c187d442f98d673f93ad50107d/execution/HK-01810/codex/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-codex.md",
+        "sha256": "b597af392d78febe2b20aa0efe4cf88608ae1846ec9c9b18d0ee0473fef94f17"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-price-map-codex.json",
+        "sha256": "44ce2bda10485d7f178f0f966d9e0da4e6b55e0d908f31ab2c03e1777691e541"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "原文条件为股价≥15.068港元/股，与给定报价和币种一致。报告以汽车业务能够自筹新增产能所需的终值营业利润率为边界，按权益成本折现得到T1。股价达到或超过该价时，开始评估继续持有的回报及所需经营表现，再决定是否减仓。",
+        "citation": "这里检验持有期总回报与承担风险的条件。价格达到T1先查经营、回款、资本归属和组合替代，再决定是否减持。",
+        "value": 15.068
+      },
+      "forecasts": 2,
+      "current": {
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 10.296,
+          "base": 16.248,
+          "high": 25.819
+        },
+        "p1": 11.032,
+        "t1": "股价≥15.068港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_ACTIVITY_20261215"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5",
+              "R4_PARTIAL",
+              "ADD_PLAN_20261015",
+              "R14",
+              "R14_ADD",
+              "BUY_QUAL_20261023",
+              "EARNINGS_QUALITY",
+              "R6_NBS_ACTIVITY_20261215"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "OCF_REVIEW",
+              "SELL_ALERT_20261023",
+              "THESIS_REVIEW_Q3"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "status": "not_applicable",
+        "model": "dcf_fcff"
+      },
+      "v50_change": 0.416,
+      "p1_change": 0.282,
+      "scope_changes": {}
+    },
+    {
+      "security": "HK-01810",
+      "generator": "grok",
+      "batch": "265f67c187d442f98d673f93ad50107d",
+      "isolated_root": "output/dual-stock-20261213-guided/mainpair",
+      "pack": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+      "route": "non_dividend",
+      "prior": {
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 11.262,
+          "base": 15.717,
+          "high": 22.277
+        },
+        "p1": 11.818,
+        "t1": "接近V50基准时复核",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion",
+              "R14_oil"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "ocf_review"
+            ]
+          }
+        }
+      },
+      "old_report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-grok.md",
+        "sha256": "04040daafa9db0c69739d9fe29d719cb0504123cd56e1e76d6c259eca2815d40"
+      },
+      "old_batch": "c2f7a01a5ed6478e97b37ea58f718905",
+      "previous_run": {
+        "runtime_sha256": "cf0e5ecf710a389e9c43049355bcf99893219601a902f4d3b3059eb9f38866d2",
+        "guidance": null,
+        "attempt": 1,
+        "started_at": "2026-12-13T17:10:03.402292+08:00",
+        "profile": "grok-build-reviewed-pricing-v2",
+        "observed_model": "grok-4.7",
+        "submitted_at": "2026-12-13T17:36:11.449370+08:00",
+        "public_evidence_dependency": "aa8a722df942fca3abff9fb112fce22b58ed0563f612851da88e5be181b4da19"
+      },
+      "old_reverse": {
+        "model": "profit_pe",
+        "horizon": "未来四个季度，以2026年第三季度经常性经营利润年化",
+        "profit_basis": "第三季度毛利减研发、销售和管理，加其他收入与权益法收益；不含公允价值变动、其他收益净额和财务损益；税率18%；少数股东损益按九个月年化并从利润中扣除。",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-11",
+        "market_price": 24.1,
+        "base_profit": 91.90322453333333,
+        "multiple": 13.0,
+        "net_assets": 2270.58903,
+        "required_profit": 234.07673485604212,
+        "price_check": 24.1,
+        "status": "calculated",
+        "implied_ratio": 2.546991534243093,
+        "implied_multiple": 33.11088994516021
+      },
+      "status": "verified",
+      "current_run": {
+        "runtime_sha256": "0e96b3b05f144a06592889940fd6fb2b3740839a39ff8f3d9dcf17f5c1d14cd6",
+        "guidance": "stock-review-guidance/v1",
+        "attempt": 1,
+        "started_at": "2026-12-13T19:46:48.866921+08:00",
+        "profile": "grok-build-reviewed-pricing-v2",
+        "observed_model": "grok-4.7",
+        "submitted_at": "2026-12-13T20:13:24.258808+08:00",
+        "public_evidence_dependency": "01e23d0fe7585c8dfc80b5f3271aabc21fd15c35a4a9000fcd5f718e69a3bbe5"
+      },
+      "issued_at": "2026-12-13T20:13:24.258864+08:00",
+      "receipt": "output/dual-stock-20261213-guided/mainpair/output/runs/investment/2026-12-13/265f67c187d442f98d673f93ad50107d/execution/HK-01810/grok/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-grok.md",
+        "sha256": "140e56bb5523ae54033c54ef45708314376bd6ce6bb2b3f783654e404bc55f78"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-price-map-grok.json",
+        "sha256": "122e2676aa150fbcc2e8b0029f4de6351e5659c7ec52889148ae715c97e49236"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "16.24 港元与 V50 基准一致，原始条件是“接近V50基准时复核”。报告以该价为继续持有的起点，反推出支撑 13 倍估值所需的年度税后经营利润为 91.9032 亿元。接近该价时，复核第三季度盈利水平能否维持并支撑所需回报，据此评估是否继续持有。",
+        "citation": "T1 反解固定持有起点为舍入后的基准 V50 16.240 港元，不固定在 24.10。期内分配为 0：第三季度和前九个月、2025 年和 2024 年公司都没有支付或宣告股息，滚动毛收益率是 0。汇率和权益桥与倍数法相同。起点等于模型价值时，反解利润回到 91.9032 亿元，所需回报已经在 9% 成本和 2% 增长所对应的 13 倍里，剩余价值不取当日市价。若把起点改成 24.10、剩余价值仍只取 16.240，持有期价格回报为 (16.240−24.10)/24.10 = −32.6%，这是现价高于价值，不是第二套折扣，也不改写 T1。T1 仍是接近基准时复核，因为脆弱的假设是第三季度运行率能否维持，它绑在基准而不是高情景。",
+        "value": 16.24
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "HKD",
+        "mode": "frozen",
+        "v50": {
+          "low": 11.605,
+          "base": 16.24,
+          "high": 22.799
+        },
+        "p1": 12.211,
+        "t1": "接近V50基准时复核",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "cash_conversion",
+              "R14_oil"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "ocf_review"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "model": "profit_pe",
+        "horizon": "未来四个季度，以2026年第三季度年化",
+        "profit_basis": "税后NOPAT：第三季度经营利润年化乘0.82，减去年化少数股东；不加回股份支付，不含公允价值和投资人负债重估",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-11",
+        "market_price": 24.1,
+        "base_profit": 91.9032,
+        "multiple": 13.0,
+        "net_assets": 2385.81239,
+        "required_profit": 225.21339947142673,
+        "price_check": 24.1,
+        "status": "calculated",
+        "implied_ratio": 2.4505501383132113,
+        "implied_multiple": 31.857151798071747
+      },
+      "v50_change": 0.523,
+      "p1_change": 0.393,
+      "scope_changes": {}
+    },
+    {
+      "security": "SH-600036",
+      "generator": "dsh",
+      "batch": "18f7d00c024a42188b535cf755b72002",
+      "isolated_root": "output/dual-stock-20261213-guided/deepseek",
+      "pack": "8810585c6e4b2400df0af49f458519dcec1122ae56d40f626706641aa1de3060",
+      "route": "dividend",
+      "prior": {
+        "currency": "CNY",
+        "mode": "buy_candidate",
+        "v50": {
+          "low": 39.32,
+          "base": 43.87,
+          "high": 49.14
+        },
+        "p1": 34.36,
+        "t1": "接近V50上沿时复核",
+        "controls": {
+          "entry": {
+            "status": "eligible",
+            "refs": []
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_OIL_CREDIT_EXPOSURE"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "old_report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-dsh.md",
+        "sha256": "c0c5b4e4d1ac0074182a6247dec298fc273819298a075f4cd86d31a96b3eb9b9"
+      },
+      "old_batch": "0c6adac3acb946519f9f16d3fe3b3ce3",
+      "previous_run": {
+        "runtime_sha256": "b920d72e8ab90eb4cf8e0ab8f76c81ad31c620906c9d60617383669d6c2612d6",
+        "guidance": null,
+        "attempt": 1,
+        "started_at": "2026-12-13T16:48:44.834449+08:00",
+        "profile": "dsh-deepseek-flash-high-tushare-v1",
+        "observed_model": "deepseek-flash",
+        "submitted_at": "2026-12-13T17:01:34.385140+08:00",
+        "public_evidence_dependency": null
+      },
+      "old_reverse": {
+        "model": "profit_pe",
+        "horizon": "FY2026E（2026-01-01至2026-12-31）：1—9月实际＋四季度有依据外推",
+        "profit_basis": "归属于本行普通股股东的净利润（归母净利润扣减当期宣告的优先股股息与永续债利息），人民币亿元",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "as_of": "2026-12-11",
+        "market_price": 42.51,
+        "base_profit": 1475.136216,
+        "multiple": 7.5,
+        "net_assets": 0.0,
+        "required_profit": 1429.46084866468,
+        "price_check": 42.51,
+        "status": "calculated",
+        "implied_ratio": 0.9690365087373599,
+        "implied_multiple": 7.267773815530199
+      },
+      "status": "verified",
+      "current_run": {
+        "runtime_sha256": "f39c1c6b5f35c46944831760560a6f98704ad584c479d56368c1ce94c5f99103",
+        "guidance": "stock-review-guidance/v1",
+        "attempt": 1,
+        "started_at": "2026-12-13T19:19:06.513767+08:00",
+        "profile": "dsh-deepseek-flash-high-tushare-v1",
+        "observed_model": "deepseek-flash",
+        "submitted_at": "2026-12-13T19:32:16.893201+08:00",
+        "public_evidence_dependency": null
+      },
+      "issued_at": "2026-12-13T19:32:16.893276+08:00",
+      "receipt": "output/dual-stock-20261213-guided/deepseek/output/runs/investment/2026-12-13/18f7d00c024a42188b535cf755b72002/execution/SH-600036/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-research-dsh.md",
+        "sha256": "42b73099379dda2cf514c4d239be312edeeb8cd11ab0185d8cb4b2cdc912dc89"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/SH-600036/investment-600036-2026-12-13-price-map-dsh.json",
+        "sha256": "a49bab5d2eaa9fb3f822bf38c2215cb7cb5272280f655e2c72ae6d6a132cf1d6"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "49.14 元人民币/股对应招商银行 A 股的 V50 上沿。报告明确在股价接近该上沿时开始评估是否减仓或卖出。按该价计算，前瞻股息率为 4.17%，继续持有需要四季度收入增长 7.5%、净利率达到 42.3%，并接受比基准低约 0.5 个百分点的必要回报率。",
+        "citation": "**V50 上沿 49.14 元**：前瞻股息率 **4.17%**、PE 8.40×、隐含 ke 约 **12.28%**；继续持有开始同时依赖高档利润（Q4 +7.5%、净利率 42.3%）与低于基准约 0.5pp 的必要回报，属尚未验证的多项有利条件同时兑现。故以 V50 上沿作为复评起点，不设固定折数，也不以现价或旧 T1 反推。",
+        "value": 49.14
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "CNY",
+        "mode": "buy_candidate",
+        "v50": {
+          "low": 39.32,
+          "base": 43.87,
+          "high": 49.14
+        },
+        "p1": 34.36,
+        "t1": "接近V50上沿时复核",
+        "controls": {
+          "entry": {
+            "status": "eligible",
+            "refs": []
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "D5_DEEPENING_ADD_PAUSE",
+              "R14_OIL_CREDIT_EXPOSURE"
+            ]
+          },
+          "holding": {
+            "status": "normal",
+            "refs": []
+          }
+        }
+      },
+      "reverse": {
+        "model": "profit_pe",
+        "horizon": "FY2026E（2026-01-01至2026-12-31）：1—9月实际＋四季度有依据外推",
+        "profit_basis": "归属于本行普通股股东的净利润（归母净利润扣减当期宣告的优先股股息与永续债利息），人民币亿元",
+        "currency": "CNY",
+        "quote_currency": "CNY",
+        "as_of": "2026-12-11",
+        "market_price": 42.51,
+        "base_profit": 1475.136216,
+        "multiple": 7.5,
+        "net_assets": 0.0,
+        "required_profit": 1429.46084866468,
+        "price_check": 42.51,
+        "status": "calculated",
+        "implied_ratio": 0.9690365087373599,
+        "implied_multiple": 7.267773815530199
+      },
+      "v50_change": 0.0,
+      "p1_change": 0.0,
+      "scope_changes": {}
+    },
+    {
+      "security": "HK-01810",
+      "generator": "dsh",
+      "batch": "18f7d00c024a42188b535cf755b72002",
+      "isolated_root": "output/dual-stock-20261213-guided/deepseek",
+      "pack": "efef4b7ed63ec5c0b03323db481d73cd811d303a62f08136304eaabcce7b2f53",
+      "route": "non_dividend",
+      "prior": {
+        "currency": "HKD",
+        "mode": "tracking",
+        "v50": {
+          "low": 7.132,
+          "base": 14.445,
+          "high": 21.821
+        },
+        "p1": 10.755,
+        "t1": "股价≥21.821港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY",
+              "R14_ADD"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_CASHFLOW",
+              "AUTO_TRACTION"
+            ]
+          }
+        }
+      },
+      "old_report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-dsh.md",
+        "sha256": "9a77886f22db305529bdc481e42f7e29c6d838ac40dccf6f35d099504d376a3f"
+      },
+      "old_batch": "0c6adac3acb946519f9f16d3fe3b3ce3",
+      "previous_run": {
+        "runtime_sha256": "3108136c1575d055b4b2852dd8461e1d9359ac696061307b4d9c7ad12d3cdaa8",
+        "guidance": null,
+        "attempt": 1,
+        "started_at": "2026-12-13T16:48:44.833958+08:00",
+        "profile": "dsh-deepseek-flash-high-tushare-v1",
+        "observed_model": "deepseek-flash",
+        "submitted_at": "2026-12-13T17:04:16.966663+08:00",
+        "public_evidence_dependency": null
+      },
+      "old_reverse": {
+        "model": "profit_pe",
+        "horizon": "FY2027E（2027年12月止年度，估值年）",
+        "profit_basis": "经常经营利润（税后，扣除净财务收入与权益法收益，保留股份支付作为真实薪酬成本）；按分部收入×毛利率−经营费用＋其他收入重建，PE作用于经营利润（EV口径），净现金单列权益调整",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-11",
+        "market_price": 24.1,
+        "base_profit": 140.25,
+        "multiple": 15.0,
+        "net_assets": 1080.98441,
+        "required_profit": 282.1610709686994,
+        "price_check": 24.1,
+        "status": "calculated",
+        "implied_ratio": 2.0118436432705837,
+        "implied_multiple": 30.17765464905876
+      },
+      "status": "verified",
+      "current_run": {
+        "runtime_sha256": "cec2c9a840226b3b8c3621ac7c146a500f0093792e4de72de20a96fad4cd94db",
+        "guidance": "stock-review-guidance/v1",
+        "attempt": 1,
+        "started_at": "2026-12-13T19:19:06.513258+08:00",
+        "profile": "dsh-deepseek-flash-high-tushare-v1",
+        "observed_model": "deepseek-flash",
+        "submitted_at": "2026-12-13T19:31:59.464056+08:00",
+        "public_evidence_dependency": null
+      },
+      "issued_at": "2026-12-13T19:31:59.464127+08:00",
+      "receipt": "output/dual-stock-20261213-guided/deepseek/output/runs/investment/2026-12-13/18f7d00c024a42188b535cf755b72002/execution/HK-01810/dsh/accepted.json",
+      "report": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-research-dsh.md",
+        "sha256": "e6cc326d16cc6d3f196856fa097a6cc1793020e1e89f114be1d5547098cfaac2"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-13/HK-01810/investment-01810-2026-12-13-price-map-dsh.json",
+        "sha256": "c7f685f0d251288c39c5a27a0bd89562a7c1df965d81a158c77a65e630c921df"
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "正文明确将股价≥21.821港元/股设为开始评估减仓的条件。该价是V50上沿，要求高情景利润与18倍估值同时兑现。按报告的基准预测，从该价继续持有至2028年末，预计年化回报约为-9.6%，保本所需的2028年经常归母利润约为248.7亿元。",
+        "citation": "**当前价位属减仓评估区**：T1（21.821）已触发，研究判断为“评估减仓”，到价不等于执行，仍须年报、税费与账户条件。",
+        "value": 21.821
+      },
+      "forecasts": 3,
+      "current": {
+        "currency": "HKD",
+        "mode": "tracking",
+        "v50": {
+          "low": 7.132,
+          "base": 14.445,
+          "high": 21.821
+        },
+        "p1": 10.755,
+        "t1": "股价≥21.821港元/股",
+        "controls": {
+          "entry": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY"
+            ]
+          },
+          "add": {
+            "status": "blocked",
+            "refs": [
+              "EARNINGS_QUALITY",
+              "R14_ADD"
+            ]
+          },
+          "holding": {
+            "status": "review_required",
+            "refs": [
+              "HOLDING_CASHFLOW",
+              "AUTO_TRACTION"
+            ]
+          }
+        }
+      },
+      "reverse": {
+        "model": "profit_pe",
+        "horizon": "FY2027E（2027年12月止年度，估值年）",
+        "profit_basis": "经常经营利润（税后，扣除净财务收入与权益法收益，保留股份支付作为真实薪酬成本）；按分部收入×毛利率−经营费用＋其他收入重建，PE作用于经营利润（EV口径），净现金单列权益调整",
+        "currency": "CNY",
+        "quote_currency": "HKD",
+        "as_of": "2026-12-11",
+        "market_price": 24.1,
+        "base_profit": 140.25,
+        "multiple": 15.0,
+        "net_assets": 1080.98441,
+        "required_profit": 282.16107096869933,
+        "price_check": 24.1,
+        "status": "calculated",
+        "implied_ratio": 2.0118436432705833,
+        "implied_multiple": 30.177654649058752
+      },
+      "v50_change": 0.0,
+      "p1_change": 0.0,
+      "scope_changes": {}
+    }
+  ]
+}

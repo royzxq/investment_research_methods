@@ -1,0 +1,122 @@
+{
+  "SH-600036/codex": {
+    "ddm": {
+      "low": 38.32365797436875,
+      "base": 50.94432912448669,
+      "high": 65.69868120625765
+    },
+    "first_five_dividends": 10.966662512916201,
+    "ex_div_2031": 69.95797528864274,
+    "t1_check": 50.944329124486686,
+    "fixed_residual_irr": 0.14997166467606615,
+    "implied_ke": 0.11868273694891857,
+    "implied_mature_roe": 0.08829238741077938
+  },
+  "SH-600036/grok": {
+    "ddm": {
+      "low": 23.11517968216374,
+      "base": 35.99039656033844,
+      "high": 57.18939139464763
+    },
+    "p1": 29.632034815582355,
+    "old_dps_new_schedule_ke_085": 33.476233739468185,
+    "new_dps_new_schedule_ke_085": 33.303725346059565,
+    "implied_ke": 0.07056653066293575,
+    "implied_g": 0.031149651849669925,
+    "terminal_at_8pct": 38.35521392537584,
+    "terminal_at_implied_ke": 45.51059377323204,
+    "irr_fixed_end": 0.03608406744117565,
+    "fixed_end_at_report_rate": 37.27070605876663,
+    "price_check_fixed_end": 42.510000000000005
+  },
+  "HK-01810/codex": {
+    "original_price": 15.831759095825179,
+    "fcff": {
+      "low": 10.296033677044347,
+      "base": 16.24774749654898,
+      "high": 25.819031527644338
+    },
+    "change": 0.4159884007237995,
+    "implied_nev_ai_margin": 0.1737725303848459,
+    "price_check": 24.1,
+    "required_nev_ai_margin_to_hold": 0.1880251896892709,
+    "holding_price_check": 24.1,
+    "endpoint_baseline": 17.303749789840644,
+    "threshold_margin": 0.012613468565937484,
+    "t1": 15.068165408660615,
+    "incremental_coverage_using_implied_volume": 1.0458160926832112,
+    "if_full_cash_difference_unavailable_once": 15.880898221299306
+  },
+  "HK-01810/grok": {
+    "reported": {
+      "value": 16.23975629436213,
+      "p1": 12.211387307007836,
+      "required": 225.21339947142678,
+      "ratio": 2.4505501383132122
+    },
+    "prior_method_current_profit": {
+      "value": 15.717155799845484,
+      "p1": 11.818421000759011,
+      "required": 234.07673485604215,
+      "ratio": 2.5469922141562225
+    },
+    "net_difference": 115.22335999999996,
+    "exact_duplicate": null,
+    "cash_effect_hkd_if_rolled_alone": -0.049670911478829655,
+    "terminal_if_1y_9pct": 17.7016,
+    "nopat_if_1y_9pct_fixed_financial_assets": 116.69615595566007
+  },
+  "SH-600036/dsh": {
+    "crosscheck": 40.666135623147866,
+    "stable_growth_at_70pct_payout": 0.036,
+    "consistent_payout": 0.7916666666666666,
+    "crosscheck_with_surplus_distributed": 43.947643230131504,
+    "gross_implied_if_premium_persists": 0.12275649165649166,
+    "terminal_if_premium_persists": 53.125254,
+    "gross_if_baseline_multiple": 0.006814346764346668,
+    "terminal_if_baseline_multiple": 47.427856999999996,
+    "advanced_cet1_unchanged_numerator_rwa_up_10pct_twice": 0.11892561983471073,
+    "weighted_cet1_unchanged_numerator_rwa_up_10pct_twice": 0.09983471074380164,
+    "daily_basic": [
+      {
+        "ts_code": "600036.SH",
+        "trade_date": "20260930",
+        "close": 41.26,
+        "total_share": 2521984.5601,
+        "float_share": 2062894.4429,
+        "free_share": 1171836.1832
+      },
+      {
+        "ts_code": "600036.SH",
+        "trade_date": "20261211",
+        "close": 42.51,
+        "total_share": 2521984.5601,
+        "float_share": 2062894.4429,
+        "free_share": 1171836.1832
+      }
+    ],
+    "fund_over_floating": 0.00175563175928123,
+    "fund_over_free": 0.003090605198851313
+  },
+  "HK-01810/dsh": {
+    "market_profit": 282.1610709686994,
+    "required_ratio": 2.0118436432705837,
+    "after_tax_mult": 30.17765464905876,
+    "pre_tax_mult": 22.63324098679407,
+    "market_from_276": 23.680828291437674,
+    "price_at_18x_nopat": 16.353402062862216,
+    "price_at_18x_parent": 18.92514497317004,
+    "reported_190_basis_terminal": 17.829772992853744,
+    "conditional_2028_nopat": 155.1165,
+    "terminal_price": 15.456455696247318,
+    "cagr_from_t1": -0.15837692906424106,
+    "cagr_from_market": -0.199158748947174,
+    "entry_at_10pct": 12.773930327477123,
+    "t1_break_even": 248.66386576412125,
+    "t1_profit_for_10pct": 316.01705931458673,
+    "portfolio_printed": 1111.06,
+    "portfolio_notes": 1248.4814099999999,
+    "coverage_report_operands": 0.9901983663943991,
+    "coverage_currency": 1.0465651755142367
+  }
+}
