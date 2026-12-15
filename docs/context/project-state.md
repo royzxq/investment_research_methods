@@ -4,7 +4,7 @@
 
 2026-12-13 本地 `dev` 已采用股票 v5 和配套周度 Meta，见[本地采纳验证](../../research/investment/weekly/2026-12-13/investment-2026-12-13-validation-r2.md)。r2 核验时，原 42 项中，腾讯、阿里、小米各完成一项季度复核，21 只证券仍有 39 项待查。后续以实际选中的交接为准。可用[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#逐项对账)复核，不能由日期、文件配对或模型多数自动销项。r2、r3 交接和对应凭证原位留在本机，跨机器使用需同时带齐公司档案和原批次来源。已共享的周更交接见[12 月 13 日首版](../../research/investment/weekly/2026-12-13/investment-2026-12-13-handoff.json)。
 
-2026-12-12 自动个股调研新批次采用 `grok_first`，先 Codex 再 Grok，分歧时 DSH 复核。确认 Grok 额度耗尽时 DSH 替补，同股只计一次。将 [生产配置](../../config/research_runtime.production.json) 的 `research_order` 设为 `dsh_first` 可恢复原顺序。冻结批次、分歧阈值、汇总方法和冷却不变。见[切换说明](../../deploy/README.md#切换个股研究顺序)。
+2026-12-12 自动个股调研新批次采用 `grok_first`，先 Codex 再 Grok，分歧时 DSH 复核。确认 Grok 额度耗尽时 DSH 替补，同股只计一次。2026-12-15 起，第二端 Grok 首次及重试均执行失败也按单股切换 DSH，其他股票照常派发。将 [生产配置](../../config/research_runtime.production.json) 的 `research_order` 设为 `dsh_first` 可恢复原顺序。冻结批次、分歧阈值、汇总方法和冷却不变。见[切换说明](../../deploy/README.md#切换个股研究顺序)。
 
 2026-12-08 股票自动研究先发布 Codex＋DSH 基础共识。新冻结计划在第三份研究通过验收后逐项汇总 P1、T1。三价取中位数；拒报时核验三份报告中的依据，保留两价取均值，仅一价有据标单家，共同基础存疑则暂缓。新批次双端封口后，P1 价差严格超过 15%、T1 价差严格超过 20%，或同一指标仅一端报价且另一端明确不给价，任一项命中才调用 Grok，Coze 调用已退役。见[调度规则](../../deploy/README.md#自动生成-grok-build-补充报告)及[历史封口阈值回放](../../research/investment/maintenance/2026-12-06/investment-2026-12-06-grok-price-threshold-grid.md)。
 

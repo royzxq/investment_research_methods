@@ -191,13 +191,18 @@ def decide(opinions, policy=POLICY, seats=SEATS):
     return dict(status='triggered' if reasons else 'skipped', reasons=reasons, gaps=gaps, **spreads)
 
 
+def _corrected_pair(seal):
+    return (seal['schema_version'] == 'research-sealed-recovery/v1'
+            and seal.get('recovered_generators') == ['grok'] and 'execution_plan_sha256' in seal)
+
+
 def decision(context, policy=POLICY):
     if set(context['request']['generators']) != set(SEATS):
         raise ValueError('routing requires the formal Codex and DSH pair')
     opinions = {g: opinion(doc, context['entries'][g]) for g, doc in context['documents'].items()}
     routing = {seat: dict(side, t1=side['t1_review']['value']) if 't1_review' in side else side
                for seat, side in opinions.items()}
-    ordered = context['seal']['schema_version'] == seals.ORDERED_SEAL
+    ordered = context['seal']['schema_version'] == seals.ORDERED_SEAL or _corrected_pair(context['seal'])
     seats = GROK_PAIR if ordered and not context['seal']['quota_fallback'] else SEATS
     if policy == LEGACY_POLICY:
         close, trade_day = frozen_close(context)
@@ -217,10 +222,8 @@ def route_file(run, task_id, third='grok'):
 
 
 def current_route_file(run, task_id, third='grok'):
-    if third == 'dsh':
-        return route_file(run, task_id, third)
-    original = route_file(run, task_id)
-    recovered = original.with_name('grok-review-recovered-route.json')
+    original = route_file(run, task_id, third)
+    recovered = original.with_name(f'{third}-review-recovered-route.json')
     return recovered if recovered.exists() else original
 
 
@@ -249,6 +252,7 @@ def live_route(path, run, request, task_id, methods):
     else:
         from research_runner import execution_profile
     run = Path(run).resolve(strict=True)
+    methods = Path(methods).resolve(strict=True)
     raw = (run/'request.json').read_bytes()
     profile = execution_profile(run, request, raw, 'grok')
     # Unversioned profiles previously used the 10% / 10% price policy.
@@ -257,7 +261,7 @@ def live_route(path, run, request, task_id, methods):
     if not isinstance(seal, dict) or not isinstance(seal.get('request'), str):
         raise ValueError('invalid third-opinion routing seal')
     if seal.get('schema_version') == 'research-sealed-recovery/v1':
-        original = seals.read(route_file(run, task_id))
+        original = seals.read(route_file(run, task_id, 'dsh' if _corrected_pair(seal) else 'grok'))
         request_path = Path(seal['request'])
         if request_path.parent.parent.name != 'requests':
             raise ValueError('recovery parent request outside original exchange requests')
@@ -407,7 +411,8 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
     seal = seals.read(parent)
     task_id = route['task_id']
     third = third_provider(route)
-    if third == 'dsh' and (replay or seal['schema_version'] != seals.ORDERED_SEAL or seal['quota_fallback']):
+    if third == 'dsh' and (replay or (seal['schema_version'] != seals.ORDERED_SEAL and not _corrected_pair(seal))
+                           or seal['quota_fallback']):
         raise ValueError('DSH review requires a Codex/Grok base')
     delivery_profile = execution_profile(run, request, request_path.read_bytes(), third)
     folder = run/'execution'/task_id/third
@@ -484,7 +489,7 @@ def load_pricing(path, methods, exchange):
     third = 'dsh' if wrapper['schema_version'] == DSH_PRICING_SEAL else 'grok'
     allowed = (seals.ORDERED_SEAL,) if third == 'dsh' else ('research-sealed/v2', 'research-sealed-recovery/v1')
     if (Path(path).resolve() != parent.with_stem(parent.stem + f'-{third}-pricing')
-            or base['schema_version'] not in allowed):
+            or (base['schema_version'] not in allowed and not (third == 'dsh' and _corrected_pair(base)))):
         raise ValueError('invalid supplemental pricing seal lineage')
     request_path = Path(base['request']).resolve(strict=True)
     if not request_path.is_relative_to(Path(exchange).resolve()):

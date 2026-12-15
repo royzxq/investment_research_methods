@@ -259,7 +259,14 @@ def load_supplement(path, methods, exchange):
     require(isinstance(value, dict) and set(value) in (BASE_KEYS | EXTRA_KEYS, BASE_KEYS | EXTRA_KEYS | ORDERED_KEYS),
             'invalid recovery supplement fields')
     intent_path = bound(value['recovery_intent'], methods)
-    if read(intent_path).get('schema_version') == PUBLICATION_SCHEMA:
+    intent_schema = read(intent_path).get('schema_version')
+    if intent_schema == 'grok-correction/v1':
+        base_path = bound(value['base_seal'], methods)
+        base = load_base(base_path, methods, exchange)
+        target, private, expected = grok_correction(base, methods)
+        require(path == target and value == expected, 'invalid Grok correction wrapper')
+        return base_path, private, value
+    if intent_schema == PUBLICATION_SCHEMA:
         return load_publication_restore(path, methods, exchange)
     base_path = bound(value['base_seal'], methods)
     base = load_base(base_path, methods, exchange)
@@ -278,6 +285,129 @@ def load_supplement(path, methods, exchange):
     folder = bound(dict(path=result['manifest'], sha256=result['manifest_sha256']), methods).parent
     validate_completed(recovered, methods, folder, new_delivery=False)
     return base_path, recovery_path, value
+
+
+def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, reviewer_cli=None, timeout=2400,
+                 fallback_dsh=False, dsh_cli=None):
+    """One same-day, explicitly authorized correction of a sealed, failed Grok draft."""
+    if __package__:
+        from . import research_scheduler as scheduler
+    else:
+        import research_scheduler as scheduler
+    methods = Path(methods).resolve()
+    require(isinstance(authorization, str) and authorization.strip(), 'explicit authorization required')
+    with locked(methods), scheduler.queue_lock(methods/'output/research_queue'), runner.cancellation_scope() as cancelled:
+        base = load_base(seal, methods, exchange)
+        task, request, raw = base['task'], base['request'], base['request_path'].read_bytes()
+        run = parent_run(base, methods)
+        require(base['seal']['schema_version'] == ORDERED_SEAL and not base['seal']['quota_fallback']
+                and set(base['documents']) == {'codex'} and runner.stamp()[:10] == request['valuation_date'],
+                'requires same-day partial Codex/Grok seal')
+        require_failed(base['entries']['grok'])
+        first = runner.execution_folder(run, task, 'grok')
+        folder = first/'recovery'
+        frozen = runner.verify_prepared(run, raw, methods, include_supplement=True)[3][task['task_id'], 'grok']
+        profile = frozen['execution_profile']
+        require(runner.research_grok_draft.scoped(profile) and frozen['grok_first'], 'requires scoped Grok draft')
+        if not (folder/'queue-result.json').exists():
+            for prev in (first, first/'retry-1'):
+                require(scheduler.require_stopped_process(prev)['status'] == 'failed'
+                        and not (prev/'accepted.json').exists(), 'prior Grok attempt not failed')
+            require(sha(first/'retry-1/runner/grok-draft.json') == read(first/'retry-1/process.json')['grok_draft_sha256'],
+                    'missing verified previous draft')
+            runner.upstream_evidence(run, request, raw, task, methods)
+            cli = cli or runner.default_cli('grok', profile)
+            runner.preflight_profile(cli, profile, methods)
+            require(not any((methods/name).exists() for name in frozen['targets'].values()), 'occupied formal target')
+            intent = dict(schema_version='grok-correction/v1', base_seal=descriptor(base['path'], methods),
+                          authorization=authorization, created_at=runner.stamp(),
+                          previous=descriptor(first/'retry-1/process.json', methods))
+            runner.write_new(folder/'intent.json', runner.encode(intent))
+            for name in ('input.json', 'targets.json', 'receipt-schema.json', 'prompt.txt'):
+                runner.write_new(folder/name, (first/name).read_bytes())
+            claim = dict(claimed_at=runner.stamp(), request_sha256=runner.sha(raw))
+            runner.write_new(folder/'launched.json', runner.encode(claim))
+            result = runner.execute_task(run, request, raw, task, 'grok', cli, methods, timeout, cancelled,
+                expected_runtime=(profile, frozen['execution_plan_sha256']), grok_recovery=True, reviewer_cli=reviewer_cli)
+            runner.write_new(folder/'queue-result.json', runner.encode(runner.manifest(request, raw, [result])))
+        process = scheduler.require_stopped_process(folder)
+        if process.get('status') == 'failed':
+            require(fallback_dsh and process.get('retryable') is True and not cancelled.is_set(),
+                    'Grok correction failed: ' + str(process.get('reason')))
+            proof = dict(kind='grok_correction_failed', task_id=task['task_id'],
+                         execution_plan_sha256=base['seal']['execution_plan_sha256'],
+                         source=descriptor(folder/'process.json', methods), intent=descriptor(folder/'intent.json', methods))
+            runner.research_grok_review.record(folder/'dsh-fallback.json', proof)
+            entry = dict(task_id=task['task_id'], request=str(base['request_path']),
+                         batch_id=request['batch_id'], budget_date=base['seal']['budget_date'])
+            status, receipt = scheduler.run_provider_entry(entry, 'dsh', request, raw, run, methods,
+                dict(dsh=dsh_cli, codex=reviewer_cli), timeout, cancelled, supplement=False)
+            require(status == 'completed', 'DSH fallback did not pass: ' + receipt['manifest'])
+        return grok_correction(base, methods, publish=True)[0]
+
+
+def grok_correction(base, methods, *, publish=False):
+    """Bind one authorized correction to the failed Grok seat, preserving the original pair."""
+    seals = runner.research_grok_review.seals
+    original, task = base['seal'], base['task']
+    require(original['schema_version'] == ORDERED_SEAL and not original['quota_fallback']
+            and set(base['documents']) == {'codex'}, 'expected partial Codex/Grok parent')
+    require_failed(base['entries']['grok'])
+    run = parent_run(base, methods)
+    first = runner.execution_folder(run, task, 'grok')
+    prior, folder = first/'retry-1', first/'recovery'
+    intent = read(folder/'intent.json')
+    parent = descriptor(base['path'], methods)
+    require(intent['schema_version'] == 'grok-correction/v1' and intent['base_seal'] == parent
+            and isinstance(intent['authorization'], str) and intent['authorization'].strip()
+            and bound(intent['previous'], methods) == prior/'process.json',
+            'invalid correction authorization or parent')
+    for attempt in (first, prior):
+        require(read(attempt/'process.json')['status'] == 'failed' and not (attempt/'accepted.json').exists(),
+                'cannot replace an accepted Grok report')
+    process = read(folder/'process.json')
+    claim = read(folder/'launched.json')
+    previous = read(prior/'process.json')
+    require(all(read(folder/name) == read(first/name) for name in ('input.json', 'targets.json', 'receipt-schema.json'))
+            and sha(folder/'prompt.txt') == sha(first/'prompt.txt'), 'Grok correction frozen input changed')
+    require(previous['reason'] == base['entries']['grok']['reason']
+            and process['correction_of'] == previous['grok_draft_sha256'] == sha(prior/'runner/grok-draft.json')
+            and claim['request_sha256'] == original['request_sha256']
+            and _timestamp(previous['completed_at'], 'parent') <= _timestamp(intent['created_at'], 'authorization')
+            <= _timestamp(claim['claimed_at'], 'claim') <= _timestamp(process['started_at'], 'correction'),
+            'correction does not match failed draft or timeline')
+    require(process.get('status') in ('completed', 'failed'), 'Grok correction not terminal')
+    fallback = seals.dsh_fallback(run, task['task_id'], methods, original['execution_plan_sha256'])
+    if fallback:
+        generator = 'dsh'
+        delivery = first.parent/'dsh'
+        if (delivery/'retry-1/entry.json').exists():
+            delivery /= 'retry-1'
+    else:
+        generator, delivery = 'grok', folder
+        require(process.get('grok_draft_sha256') == sha(folder/'runner/grok-draft.json'), 'changed Grok draft')
+    delivered = read(delivery/'process.json')
+    require(delivered.get('needs_review') is False, 'correction framework requires review')
+    result = delivery/'queue-result.json'
+    receipt = dict(generator=generator, manifest=result.relative_to(methods).as_posix(),
+                   manifest_sha256=sha(result), actual_model=delivered['actual_model'])
+    rows = [receipt if row['generator']=='grok' else row for row in original['results']]
+    private = folder/'recovered-seal.json'
+    binding = dict(original, results=rows, quota_fallback=fallback)
+    _, entries = seals._load_receipts(binding, base['request'], base['request_path'], task, methods)
+    require(entries[generator]['status'] == 'completed', 'corrected seat did not pass')
+    seals.verify_ordered_receipts(run, binding, entries, methods, base['request_path'], corrected_grok=True)
+    if publish and not private.exists():
+        runner.write_new(private, runner.encode(binding))
+    require(read(private) == binding, 'correction receipts changed')
+    wrapper = dict(binding, schema_version=SEAL_SCHEMA, base_seal=parent,
+                   recovery_seal=descriptor(private, methods), recovery_intent=descriptor(folder/'intent.json', methods),
+                   recovered_generators=[generator])
+    path = base['path'].with_stem(base['path'].stem + '-recovery-' + generator)
+    if publish and not path.exists():
+        runner.write_new(path, runner.encode(wrapper))
+    require(read(path) == wrapper, 'correction wrapper mismatch')
+    return path, private, wrapper
 
 
 def staged_publication(context, methods, *, check_stopped=True, new_delivery=True):
@@ -647,15 +777,21 @@ def execute(intent_path, exchange, methods=ROOT, *, cli=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['prepare', 'execute', 'check', 'restore-publication'])
+    parser.add_argument('action', choices=['prepare', 'execute', 'check', 'restore-publication', 'correct-grok'])
     parser.add_argument('--exchange', required=True)
     parser.add_argument('--methods', default=str(ROOT))
     parser.add_argument('--seal', action='append', default=[])
     parser.add_argument('--intent')
     parser.add_argument('--authorization')
     parser.add_argument('--authorized-at')
+    parser.add_argument('--fallback-dsh', action='store_true', help='Use DSH after failed authorized Grok correction')
     args = parser.parse_args(argv)
-    if args.action == 'restore-publication':
+    if args.action == 'correct-grok':
+        require(len(args.seal) == 1, 'correction requires one original seal')
+        wrapper = correct_grok(args.seal[0], args.exchange, args.methods, authorization=args.authorization,
+                               fallback_dsh=args.fallback_dsh)
+        result = dict(status='corrected', supplement=str(wrapper))
+    elif args.action == 'restore-publication':
         require(len(args.seal) == 1, 'publication restore requires exactly one original seal')
         wrapper = restore_publication(args.seal[0], args.exchange, args.methods, authorization=args.authorization)
         result = dict(status='restored', supplement=str(wrapper), research_rerun=False)

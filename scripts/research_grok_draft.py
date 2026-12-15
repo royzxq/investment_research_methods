@@ -20,6 +20,7 @@ except ImportError:
     from research_prompt_inputs import review_instructions
     from research_shared_evidence import regular_bytes
 
+ATTEMPTS_EXHAUSTED = 'grok_attempts_exhausted'
 CONTRACT = 'local-draft/v1'
 DRAFT = 'agent/grok-draft.json'
 SUBMITTED = 'runner/grok-draft.json'
@@ -176,6 +177,8 @@ def draft_receipt(folder, write_new, encode):
     if result is None or observed_session != session_id(first) or result.get('session_id') != observed_session:
         raise ValueError('Grok submission session mismatch or missing result')
     if result.get('is_error') is not False or result.get('subtype') != 'success':
+        if 'headless run cannot ask for approval' in log_tail(folder/'stderr.log'):
+            raise ValueError('Grok headless tool required interactive approval; no successful submission')
         raise ValueError('Grok Build submission failed: ' + str(result.get('subtype')))
     marks = re.findall(r'^GROK_DRAFT_READY ([0-9a-f]{64})[ \t]*$', str(result.get('result', '')), re.M)
     if len(marks) != 1:
@@ -207,7 +210,7 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
         control_check = (f'在单股工作目录运行 python3 research_control_links.py {draft_path}，'
                          '逐条核对列出的限制范围、监测项 ID、作用域及状态，按研究证据修齐后再提交。')
     if frozen.get('d5_instances'):
-        control_check += ('本批另核 D5 重建阶段。保留旧计划完整 ID，新计划用 D5:<实例>。'
+        control_check += ('本批另核 D5 重建阶段。保留旧计划完整 ID，新计划用 D5:<实例>。stage 只能位于 clearance.stage，须同时填 clearance.evidence 数组。'
                           'R21 只退出深化时填 clearance.stage=waiting_review，保留相应限制。'
                           '重建及逐股复评完成并附证据才可填 rebuild_review_complete 解除。')
     # The stock-only workspace has the frozen evidence, not the repo's scripts.
@@ -263,16 +266,23 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
 
 def assemble(folder, root, request, task, frozen, bundle_path, digest):
     """Return validated byte payloads. Only the runner can publish a final pair."""
+    failures = []
     try:
-        return _assemble(folder, root, request, task, frozen, bundle_path, digest)
+        result = _assemble(folder, root, request, task, frozen, bundle_path, digest, failures)
     except (KeyError, IndexError, TypeError, AttributeError, ArithmeticError) as exc:
-        raise ValueError(f'invalid Grok draft field or numeric value: {exc}') from exc
+        failures.append(f'invalid Grok draft field or numeric value: {exc}')
+    except ValueError as exc:
+        failures.append(str(exc))
+    if failures:
+        raise ValueError(' | '.join(dict.fromkeys(failures)))
+    return result
 
 
 def _check_draft_fields(draft, currency):
     """Check independent submission fields together before deriving dependent tables."""
     quote, audit = draft['quote'], draft['audit']
     errors = research_control_links.draft_errors(audit['constraints'], quote['monitoring'])
+    errors.extend(research_control_links.cross_checks(draft))
 
     def check(label, validator, *args):
         try:
@@ -294,11 +304,10 @@ def _check_draft_fields(draft, currency):
     for index, row in enumerate(draft['earnings'].get('forecasts', [])):
         check(f'earnings.forecasts[{index}].valuation_driver', earnings_scorecard.text,
               row.get('valuation_driver'), 'valuation_driver (explanation in words)')
-    if errors:
-        raise ValueError(' | '.join(errors))
+    return errors
 
 
-def _assemble(folder, root, request, task, frozen, bundle_path, digest):
+def _assemble(folder, root, request, task, frozen, bundle_path, digest, failures):
     raw = regular_bytes(folder, SUBMITTED)
     draft = _strict_json(raw, 'Grok draft')
     stock_price_map.fields(draft, set(DRAFT_KEYS), 'Grok draft')
@@ -314,7 +323,7 @@ def _assemble(folder, root, request, task, frozen, bundle_path, digest):
     identity = dict(generator='grok', code=task['code'], valuation_date=request['valuation_date'], currency=currency)
     audit = draft['audit']
     stock_price_map.fields(audit, {'valuation', 'valuation_review', 'discounts', 'risks', 'constraints', 'p1_basis', 'baseline'}, 'Grok audit')
-    _check_draft_fields(draft, currency)
+    failures.extend(_check_draft_fields(draft, currency))
     baseline = audit['baseline']
     bound = None if baseline is None else {k: baseline[k] for k in ('report_path', 'sha256')}
     if bound != frozen['research_baseline']:
@@ -371,7 +380,6 @@ def _assemble(folder, root, request, task, frozen, bundle_path, digest):
     sections[0] += '\n\n冻结批次 ' + request['batch_id'] + '。行情包 ' + task['data_pack']['sha256'] + '。共享事实包 ' + digest + '。\n\n'
     sections[0] += '\n'.join(f'- {k} `{v}`' for k, v in frozen['frameworks'].items())
     # These three blocks have independent validators. Send their failures back together.
-    failures = []
     try:
         earnings = draft['earnings']
         stock_price_map.fields(earnings, {'forecasts', 'forecast_gap', 'reviews'}, 'Grok earnings')
@@ -391,7 +399,7 @@ def _assemble(folder, root, request, task, frozen, bundle_path, digest):
     except ValueError as exc:
         failures.append(f'r14: {exc}')
     if failures:
-        raise ValueError(' | '.join(failures))
+        return None
     report = f"# {task['name']}（{task['code']}）Grok Build 补充研究 · {request['valuation_date']}\n\n"
     report += '\n\n'.join(f'## {i}. {title}\n\n{sections[i].strip()}' for i, title in enumerate(TITLES)) + '\n'
     _report_sections(report.encode())

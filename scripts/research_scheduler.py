@@ -779,6 +779,9 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
             continue
         receipt = dict(generator=generator, manifest=str(result_manifest.relative_to(methods)),
                        manifest_sha256=hashlib.sha256(result_manifest.read_bytes()).hexdigest(), actual_model=model)
+        if (generator == 'grok' and not supplement and attempt == 2 and result['status'] == 'failed'
+                and process.get('failure_kind') == research_grok_draft.ATTEMPTS_EXHAUSTED):
+            receipt.update(failure_kind=process['failure_kind'], reason=result['reason'])
         if (generator == 'grok' and result['status'] == 'failed'
                 and process.get('failure_kind') == research_grok_draft.QUOTA_EXHAUSTED):
             receipt.update(failure_kind=process['failure_kind'], reason=result['reason'])
@@ -832,15 +835,18 @@ def review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
     failures = []
     for entry in state['entries'].values():
         task_id = entry['task_id']
-        if (entry.get('grok_supplement', {}).get('status') != 'incomplete_pair'
+        third = 'dsh' if entry.get('research_order') == research_runtime.GROK_FIRST else 'grok'
+        if (entry.get(third + '_supplement', {}).get('status') != 'incomplete_pair'
                 or entry['status'] != 'completed' or (task_id, entry['event_key']) in held
                 or cancelled.is_set()):
             continue
         base = Path(entry['sealed'])
         wrappers = [p for p in base.parent.glob(base.stem+'-recovery-*.json')
-                    if not p.stem.endswith('-grok-pricing')]
+                    if not p.stem.endswith(('-grok-pricing', '-dsh-pricing'))]
+        if third == 'dsh':
+            wrappers = [p for p in wrappers if p.stem == base.stem + '-recovery-grok']
         restore = base.with_name(base.stem+'-publication-restore.json')
-        if restore.exists():
+        if third == 'grok' and restore.exists():
             wrappers.append(restore)
         if not wrappers:
             continue
@@ -850,17 +856,18 @@ def review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
             request, raw, _ = read_request(Path(entry['request']))
             run = methods/'output/runs/investment'/request['valuation_date']/request['batch_id']
             route = research_grok_review.live_route(wrappers[0], run, request, task_id, methods)
-            dest = research_grok_review.route_file(run, task_id).with_name('grok-review-recovered-route.json')
+            dest = research_grok_review.route_file(run, task_id, third).with_name(f'{third}-review-recovered-route.json')
             research_grok_review.record(dest, route)
-            entry['grok_recovered_route'] = str(dest)
+            entry[third + '_recovered_route'] = str(dest)
             supplement = dict(status=route['status'])
             if route['status'] == 'triggered':
-                status, receipt = run_provider_entry(entry, 'grok', request, raw, run, methods, clis,
-                                                     timeout, cancelled, event_log, run_id, grok_quota=grok_quota)
+                status, receipt = run_provider_entry(entry, third, request, raw, run, methods, clis,
+                                                     timeout, cancelled, event_log, run_id, grok_quota=grok_quota,
+                                                     supplement=True)
                 supplement = dict(status=status, **receipt)
         except (ValueError, OSError) as exc:
             supplement = dict(status='failed', reason=str(exc))
-        entry['grok_supplement'] = supplement
+        entry[third + '_supplement'] = supplement
         if supplement['status'] in ('failed', 'skipped_quota_exhausted'):
             failures.append(dict(task_id=task_id, **supplement))
         atomic_json(state_root/'state.json', state)
@@ -989,6 +996,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         contexts, jobs, outcomes, errors = {}, deque(), {}, {}
         consumers, sealed, bindings, thirds = {}, {}, {}, {}
         supplement_failures = []
+        partial_successes = []
         def persist_entry(entry, error=None):
             if error is not None:
                 entry.update(status='interrupted', error=str(error))
@@ -1099,20 +1107,27 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                                 continue
                             if generator == 'codex' and chain and not cancelled.is_set():
                                 continuations.append((entry, chain[0], request, raw, run))
-                            if (binding and generator == 'grok'
-                                    and results['grok'][1].get('failure_kind') == research_grok_draft.QUOTA_EXHAUSTED):
-                                # Save the substitution before queuing DSH. A restart
-                                # resumes that seat, even if today's quota is fresh.
+                            if (binding and generator == 'grok' and results['grok'][1].get('failure_kind') in (
+                                    research_grok_draft.QUOTA_EXHAUSTED, research_grok_draft.ATTEMPTS_EXHAUSTED)):
+                                # Keep the failed attempt for restart without binding
+                                # an interrupted substitution or sealing a partial pair.
+                                if cancelled.is_set():
+                                    continue
                                 status, receipt = results['grok']
                                 source = grok_quota.source
                                 if status == 'failed':
                                     source = grok_quota.evidence((methods/receipt['manifest']).parent, methods)
                                 proof = dict(task_id=task_id, execution_plan_sha256=binding['execution_plan_sha256'],
                                              source=source)
+                                if receipt['failure_kind'] == research_grok_draft.ATTEMPTS_EXHAUSTED:
+                                    proof.update(kind=receipt['failure_kind'], first=grok_quota.evidence(
+                                        run/'execution'/task_id/'grok', methods))
                                 seals = research_grok_review.seals
                                 research_grok_review.record(seals.fallback_path(run, task_id), proof)
                                 bindings[task_id] = seals.ordered_binding(run, request, raw, task_id, methods)
                                 entry['grok_fallback'] = dict(status=status, **receipt)
+                                journal(event_log, 'grok_fallback', run_id=run_id, task_id=task_id,
+                                        batch_id=entry['batch_id'], details=entry['grok_fallback'])
                                 consumers[task_id], thirds[task_id] = ('dsh',), None
                                 continuations.append((entry, 'dsh', request, raw, run))
                                 continue
@@ -1127,6 +1142,14 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                             if task_id not in sealed and all(g in results for g in base):
                                 # Publish the pair before any conditional review.
                                 seal_entry(entry, state_root, request, results, event_log, run_id, binding)
+                                missing = [g for g in base if results[g][0] != 'completed']
+                                if entry['status'] == 'completed' and missing:
+                                    issue = dict(task_id=task_id, missing=missing,
+                                        reasons=[_strict_json((methods/results[g][1]['manifest']).read_bytes(),
+                                            'failed provider')['results'][0]['reason'] for g in missing])
+                                    partial_successes.append(issue)
+                                    journal(event_log, 'partial_success', run_id=run_id, task_id=task_id,
+                                            batch_id=entry['batch_id'], status='partial_success', details=issue)
                                 sealed[task_id] = entry['status']
                                 if third:
                                     key = third + '_supplement'
@@ -1163,9 +1186,11 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         supplement_failures.extend(review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                                                           held, event_log, run_id, grok_quota))
         journal(event_log,'finished',run_id=run_id,details=dict(deferred=len(pending), failures=failures,
-                                                               supplement_failures=supplement_failures))
+                                                               supplement_failures=supplement_failures,
+                                                               partial_successes=partial_successes))
         return dict(mode='run', used=len(state['days'].get(now.date().isoformat(), {})),
                     deferred=len(pending), rejected=rejected, failures=failures, supplement_failures=supplement_failures,
+                    partial_successes=partial_successes,
                     manual_held=manual_held, cooldown_skipped=cooldown_skipped)
 
 

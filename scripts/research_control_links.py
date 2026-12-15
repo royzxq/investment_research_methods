@@ -72,6 +72,8 @@ def draft_errors(constraints, monitoring):
             rules[ident] = rule
         else:
             errors.append(f'{label}: missing constraint ID')
+        if 'stage' in rule:
+            errors.append(f'{label} ({ident}): move stage to clearance.stage with clearance.evidence; no top-level stage')
         if rule.get('status') in ('blocking', 'unknown') and rule.get('lifecycle') != 'persistent':
             errors.append(f'{label} ({ident}): active research restrictions must be persistent. '
                           'Keep runtime price triggers in price conditions, and justify ongoing research controls separately.')
@@ -87,11 +89,33 @@ def draft_errors(constraints, monitoring):
     return errors
 
 
+def cross_checks(draft):
+    # Keep this diagnostic usable inside the stock-only workspace without imports.
+    errors = []
+    audit, earnings, r14 = (draft.get(k) or {} for k in ('audit', 'earnings', 'r14'))
+    if len(earnings.get('forecasts') or []) >= 2 and earnings.get('forecast_gap') is not None:
+        errors.append('earnings.forecast_gap must be null with two or three forecasts')
+    review = (audit.get('valuation_review') or {}).get('neutral_review')
+    if review and 'risk_pricing' in review and 'risks' in audit:
+        expected = {r['id'] for r in audit['risks'] if r.get('owner') != 'eligibility'}
+        ids = [r.get('risk_id') for r in review['risk_pricing']]
+        duplicate = {i for i in ids if ids.count(i) > 1}
+        if duplicate or set(ids) != expected:
+            errors.append(f'risk_pricing: missing {expected-set(ids)}, unexpected {set(ids)-expected}, duplicate {duplicate}')
+    if r14.get('stress_test') in ('failed', 'unknown'):
+        rules = {r.get('id'): r for r in audit['constraints']}
+        for ident in r14.get('constraint_ids', []):
+            if 'R14' not in rules.get(ident, {}).get('reason', ''):
+                errors.append(f'r14: {ident} must bind its own R14 claim in reason')
+    return errors
+
+
 if __name__ == '__main__':
     try:
         draft = json.loads(Path(sys.argv[1]).read_bytes())
         issues = draft_errors(draft['audit']['constraints'], draft['quote']['monitoring'])
-    except (OSError, ValueError, IndexError, KeyError, TypeError) as exc:
+        issues.extend(cross_checks(draft))
+    except (OSError, ValueError, IndexError, KeyError, TypeError, AttributeError) as exc:
         sys.exit(f'Invalid draft: {exc}')
     if issues:
         sys.exit('\n'.join(issues))

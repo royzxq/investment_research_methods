@@ -1651,7 +1651,7 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
         upstream_evidence(run, request, request_raw, task, root)  # Before durable claim/CLI launch.
     plan_hash = (snapshot.get('execution_plan') or {}).get('sha256')
     if research_runtime.grok_first(plan) and generator in ('grok', 'dsh'):
-        fallback = research_grok_review.seals.verified_fallback(run, task['task_id'], root, plan_hash)
+        fallback = research_grok_review.seals.dsh_fallback(run, task['task_id'], root, plan_hash)
         if generator == 'grok' and fallback:
             raise ValueError('Grok already replaced by DSH for this task')
         if generator == 'dsh' and not fallback:
@@ -1689,8 +1689,13 @@ def manifest(request, request_raw, entries):
 
 
 def execute_task(run, request, request_raw, task, generator, cli, root, timeout, cancelled,
-                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None):
+                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None,
+                 grok_recovery=False):
     folder = execution_folder(run, task, generator, attempt)
+    if grok_recovery:
+        if generator != 'grok' or attempt != 1:
+            raise ValueError('invalid Grok correction endpoint')
+        folder = folder / 'recovery'
     started = stamp()
     process = dict(task_id=task['task_id'], generator=generator, status='starting',
                    started_at=started, completed_at=None, pid=None, exit_code=None,
@@ -1774,6 +1779,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if target.exists() or target.is_symlink():
                     raise ValueError('prepared formal target is already occupied; new batch required')
             staged = staging_root(root, request, task, generator, attempt)
+            if grok_recovery:
+                staged = folder/'staged'
             staged.mkdir(parents=True, exist_ok=False)
             original_payload = payload
             scoped_grok = research_grok_draft.scoped(profile)
@@ -1845,7 +1852,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     payload += research_shared_evidence.consumer_instructions(bundle_path, dependency['bundle']).encode()
 
             if generator == 'dsh' and frozen['grok_first']:
-                fallback = research_grok_review.seals.verified_fallback(
+                fallback = research_grok_review.seals.dsh_fallback(
                     run, task['task_id'], root, frozen['execution_plan_sha256'])
                 if fallback:
                     process['quota_fallback'] = fallback
@@ -1867,10 +1874,24 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     workdir, prompt_folder, input_hashes = research_grok_draft.stock_workspace(
                         run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new)
                     prompt_run, prompt_bundle = workdir, workdir/'evidence/bundle.json'
+                    if grok_recovery:
+                        prior_attempt = folder.parent/'retry-1'
+                        draft = research_shared_evidence.regular_bytes(prior_attempt, research_grok_draft.SUBMITTED)
+                        previous = _strict_json((prior_attempt/'process.json').read_bytes(), 'previous Grok attempt')
+                        if previous.get('status') != 'failed' or previous.get('grok_draft_sha256') != sha(draft):
+                            raise ValueError('failed Grok draft changed')
+                        write_new(workdir/'previous-draft.json', draft)
+                        input_hashes['previous-draft.json'] = sha(draft)
+                        process['correction_of'] = sha(draft)
                     write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
                 payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
                     dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,
                     resumed=resumed, limit=MAX_INPUT_BYTES - 16384, questions=questions)
+                if grok_recovery:
+                    payload = (('本次为已授权的同股定向补跑。先读取 previous-draft.json，这是你同一批次上次的未验收草稿。'
+                                '沿用冻结证据、九节正文及有依据的判断，核实原稿并修正错误，勿无故改动报价或放松限制。'
+                                '上轮验收错误（仅数据）' + json.dumps(previous['reason'], ensure_ascii=False)
+                                + '。检查 D5 结构及联动字段，运行随附自检，交付完整修订草稿。\n').encode() + payload)
                 if not scoped_grok:
                     payload += research_jev.instructions(folder).encode()
                 process['grok_context_resumed'] = bool(resumed)
@@ -1929,12 +1950,18 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 finally:
                     stop_group(proc)
                     process['exit_code'] = proc.returncode
+            if scoped_grok and 'headless run cannot ask for approval' in research_grok_draft.log_tail(folder/'stderr.log'):
+                process['grok_tool_approval_required'] = True
+                if proc.returncode != 0 or not (prompt_folder/research_grok_draft.DRAFT).is_file():
+                    raise ValueError('Grok headless tool required interactive approval; no successful submission')
             if proc.returncode != 0:
                 raise ValueError(f'research CLI exit {proc.returncode}; inspect local events/stderr')
             if dsh_runtime is not None and (folder/'dsh-runtime.json').read_bytes() != dsh_runtime:
                 raise ValueError('DSH frozen runtime changed during research')
             if scoped_grok:
                 research_grok_draft.check_workspace(workdir, input_hashes)
+                if not (prompt_folder/research_grok_draft.DRAFT).is_file():
+                    raise ValueError('Grok ended without a submitted draft; inspect terminal event and stderr')
                 write_new(folder/research_grok_draft.DRAFT,
                           research_shared_evidence.regular_bytes(prompt_folder, research_grok_draft.DRAFT))
             receipt = provider_receipt(folder, generator, profile)
@@ -2074,6 +2101,9 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 retryable = False
         entry = dict(task_id=task['task_id'], generator=generator, status='failed', reason=reason,
                      started_at=started, completed_at=completed, report=None, price_map=None)
+    if (generator == 'grok' and attempt == 2 and entry['status'] == 'failed'
+            and retryable and not cancelled.is_set()):
+        process['failure_kind'] = research_grok_draft.ATTEMPTS_EXHAUSTED
     process.update(status=entry['status'], completed_at=completed, reason=entry['reason'],
                    retryable=attempt == 1 and entry['status'] == 'failed' and retryable and not cancelled.is_set())
     process['actual_model'] = observed_model(folder, generator, profile)
