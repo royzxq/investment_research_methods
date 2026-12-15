@@ -769,3 +769,61 @@ class CooldownTests(unittest.TestCase):
                 result=tick(root/'exchange',root)
             self.assertEqual(result['selected'],[])
             self.assertEqual(result['cooldown_skipped'][0]['next_eligible_at'],'2026-10-14T12:00:00+08:00')
+
+
+class HeldEarningsTests(unittest.TestCase):
+    def test_only_new_verified_held_downside_can_shorten_cooldown(self):
+        from scripts.research_scheduler import scan_requests, cooldown_until
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root/'requests'/('b'*32)
+            pack = folder/'packs/SH-600004.md'
+            pack.parent.mkdir(parents=True)
+            pack.write_text('# 600004.SH 量价与基本面数据包\n')
+            state = new_state()
+            state['last_started']['SH-600004'] = dict(started_at=(NOW-timedelta(days=3)).isoformat(),
+                                                      batch_id='a'*32, request_sha256='a'*64)
+            def fresh(kind='report', anchor='2026-10-03', code='600004', earlier=None, **changes):
+                event = dict(period_end='20260930', ann_date='20261006', notified_on='2026-10-07',
+                             observed_on='2026-10-07', held_as_of='2026-10-05', downside={'n_income': -1})
+                event.update(changes)
+                source = 'earnings_disclosure'
+                facts = dict(anchor_date=anchor, events={**(earlier or {}), f'A:{code}:{kind}:20260930':event})
+                identity = dict(market='A', code='600004', sources=[source], evidence={source:facts})
+                key = hashlib.sha256(json.dumps(identity,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+                trigger = dict(schema_version='research-trigger/v1', priority=3, event_key=key, evidence=identity['evidence'])
+                task = dict(task_id='SH-600004', code='600004.SH', name='fixture', sources=[source],
+                            data_pack=dict(path='packs/SH-600004.md', sha256=hashlib.sha256(pack.read_bytes()).hexdigest()),
+                            data_pack_meta=dict(research_trigger=trigger))
+                request = dict(schema_version='stock-research-request/v1', batch_id='b'*32,
+                               created_at=NOW.isoformat(), valuation_date='2026-10-07',
+                               generators=['codex','claude'], tasks=[task])
+                (folder/'request.json').write_text(json.dumps(request))
+                records, rejected = scan_requests(root, NOW)
+                self.assertFalse(rejected)
+                return records[0]
+            for kwargs in [dict(held_as_of=None), dict(held_as_of='2026-09-29'), dict(ann_date='20261004'),
+                           dict(ann_date='20261008'), dict(ann_date=None), dict(anchor='2026-10-06'),
+                           dict(code='600005'), dict(downside={'n_income': True}), dict(downside={'n_income': 100}),
+                           dict(kind='express', downside={'yoy_net_profit': -49}),
+                           dict(kind='forecast', downside={'type':'预减','p_change_min': -60,'p_change_max': -40}),
+                           dict(kind='forecast', downside={'p_change_min': -70,'p_change_max': -50}),
+                           dict(kind='forecast', downside={'type':'预增'}), dict(kind='express', downside=None)]:
+                with self.subTest(**kwargs):
+                    self.assertIsNotNone(cooldown_until(state, fresh(**kwargs), NOW))
+            malformed = {'A:600004:express:20260630': dict(
+                held_as_of='2026-10-05', downside={'n_income': -1}, period_end='20260630',
+                ann_date='20260931', notified_on='2026-10-07')}
+            for kwargs in [dict(), dict(earlier=malformed), dict(kind='express', downside={'yoy_net_profit':-50}),
+                           dict(kind='forecast', downside={'type':'首亏'}),
+                           dict(kind='forecast', downside={'type':'预减','p_change_min':-70,'p_change_max':-50})]:
+                self.assertIsNone(cooldown_until(state, fresh(**kwargs), NOW))
+            entry = fresh()
+            merge_candidates(state, [entry], NOW)
+            pair = (entry['task_id'],entry['event_key'])
+            self.assertFalse(reserve(state, NOW, held={pair}))
+            self.assertEqual(len(reserve(state, NOW)), 1)
+            self.assertFalse(reserve(state, NOW))
+            self.assertIsNotNone(cooldown_until(state, dict(entry,request_sha256='0'*64), NOW))
+            state['last_started']['SH-600004']['started_at'] = NOW.isoformat()
+            self.assertIsNotNone(cooldown_until(state, entry, NOW))
