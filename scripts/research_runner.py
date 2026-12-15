@@ -36,6 +36,7 @@ try:
         _strict_json, _validate_request, load_results,
     )
     from .research_paths import company_path, company_runs, refresh_company_index
+    from . import research_review_inputs
     from .research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -49,6 +50,7 @@ except ImportError:
         _strict_json, _validate_request, load_results,
     )
     from research_paths import company_path, company_runs, refresh_company_index
+    import research_review_inputs
     from research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -373,7 +375,7 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
                 delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False,
-                d5_instances=False, review_guidance=None):
+                d5_instances=False, review_guidance=None, review_checklist=None):
     delivery = NEW_CONTRACT if delivery is None else delivery
     if review_guidance is not None and (review_guidance != REVIEW_GUIDANCE or delivery != FORECAST_CONTRACT):
         raise ValueError('unsupported stock review guidance')
@@ -560,6 +562,7 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
                    '将可归属的管线增量并回原报告的一套公司估值。其余任务跳过。\n\n')
     prefix += stock_ai_watchlist.instructions(ai_watchlist, route.get('strategy'))
     prefix += review_instructions(review_guidance)
+    prefix += research_review_inputs.instructions(review_checklist, task, generator)
     if scorecard_enabled(delivery, generator):
         input_path = (Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']
                       /'framework-snapshot'/scorecard_path(task, generator))
@@ -739,6 +742,8 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
         document['single_copy_inputs'] = True
         if legacy_inputs is None and ordered_files == stock_framework_bundle.BUNDLE:
             document['review_guidance'] = REVIEW_GUIDANCE
+            if maintenance is not None:
+                document['review_checklist'] = research_review_inputs.VERSION
     if runtime_plan is not None:
         plan_raw = research_runtime.canonical_bytes(runtime_plan)
         write_new(folder / research_runtime.PLAN_FILENAME, plan_raw)
@@ -887,6 +892,10 @@ def _verified_snapshot(run):
             document['review_guidance'] != REVIEW_GUIDANCE or contract != FORECAST_CONTRACT
             or expected != stock_framework_bundle.BUNDLE or document['origin'] != 'prepared'):
         raise ValueError('unsupported stock review guidance in snapshot')
+    if 'review_checklist' in document and (
+            document['review_checklist'] != research_review_inputs.VERSION
+            or 'review_guidance' not in document or not document.get('maintenance')):
+        raise ValueError('unsupported stock review checklist in snapshot')
     research_shared_evidence.enabled(document)
     if document.get('research_validation') not in (None, *research_consistency.SUPPORTED_SCHEMAS):
         raise ValueError('unsupported prepared research validation contract')
@@ -945,6 +954,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
         raise ValueError('framework snapshot unexpected legacy inputs')
     if snapshot['origin'] == 'legacy_exact_hash_migration' and not isinstance(legacy, dict):
         raise ValueError('framework snapshot missing legacy inputs')
+    reviews = research_review_inputs.index(run / 'framework-snapshot', snapshot, request)
     verified = {}
     generators = planned_generators(request, runtime_plan) if include_supplement else request['generators']
     if 'grok' in generators and not research_shared_evidence.enabled(snapshot):
@@ -968,12 +978,14 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                 input_folder = run / 'framework-snapshot/legacy-inputs' / task['task_id'] / generator
             ai_watchlist = (snapshot.get('ai_watchlists') or {}).get(task['task_id'])
             earnings_input = scorecard_input(run, snapshot, task, generator)
+            checklist = research_review_inputs.for_task(reviews, task['task_id'], generator, baseline)
             prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                                  frameworks, targets, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                                  ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
                                  d5_instances=d5_instances,
                                  review_guidance=snapshot.get('review_guidance'),
+                                 review_checklist=checklist,
                                  single_copy_inputs=single_copy_inputs)
             if (input_folder / 'prompt.txt').read_bytes() != prompt:
                 raise ValueError(f"prepared prompt mismatch: {task['task_id']} {generator}")
@@ -986,6 +998,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                                          d5_instances=d5_instances,
                                                          authoring_aids=snapshot.get('authoring_aids'),
                                                          review_guidance=snapshot.get('review_guidance'),
+                                                         review_checklist=checklist,
                                                          single_copy_inputs=single_copy_inputs,
                                                          targets=targets, input_folder=input_folder,
                                                          maintenance=snapshot.get('maintenance'),
@@ -1030,6 +1043,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                                             if set(request['generators']) == {'codex', 'dsh'} else None))
     for task in request['tasks']:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
+    reviews = research_review_inputs.index(run / 'framework-snapshot', snapshot, request)
     for task, generator, targets in prepared:
         baseline = snapshot['research_baselines'][task['task_id'] + '/' + generator]
         if baseline is not None:
@@ -1039,6 +1053,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
                              d5_instances=d5_instances,
                              review_guidance=snapshot.get('review_guidance'),
+                             review_checklist=research_review_inputs.for_task(reviews, task['task_id'], generator, baseline),
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
                              evidence_workflow=snapshot.get('evidence_workflow'),
@@ -1186,6 +1201,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
         write_new(target, body)
         target.chmod(0o444)
     d5_instances = research_consistency.d5_instances_enabled(files[FRAMEWORKS[0]])
+    reviews = research_review_inputs.index(run / 'framework-snapshot', snapshot, request)
     for task, targets in prepared:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
         baseline = (snapshot.get('research_baselines') or {}).get(task['task_id'] + '/dsh')
@@ -1195,6 +1211,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
         prompt = make_prompt(request, task, 'dsh', packs[task['task_id']], root, frameworks, targets,
                              d5_instances=d5_instances,
                              review_guidance=snapshot.get('review_guidance'),
+                             review_checklist=research_review_inputs.for_task(reviews, task['task_id'], 'dsh', baseline),
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
                              research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
@@ -1701,6 +1718,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                                       root, frozen['frameworks'], targets, attempt,
                                       d5_instances=frozen['d5_instances'],
                                       review_guidance=frozen['review_guidance'],
+                                      review_checklist=frozen['review_checklist'],
                                       maintenance=frozen['maintenance'],
                                       research_validation=frozen['research_validation'],
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],

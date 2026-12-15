@@ -160,34 +160,45 @@ def _candidate(item, trigger, required_day, required_methods):
                 matches_live_methods=item["matches_live_methods"])
 
 
-def _issue(root, record, position, review, deliveries, questions, duplicate):
+def review_basis(root, record, position, review, questions, duplicate, *, check_original=True):
+    """Shared identity and minimum evidence window for live and frozen reviews."""
     key = maintenance._review_key(review)
     triggers = maintenance._review_triggers(record, review)
     dated = key[2] and review.get("evidence_cutoff") and not duplicate
     required_day = max(maintenance._date(key[2]), maintenance._date(review["evidence_cutoff"]),
                        *(event["as_of"] for event in triggers)) if dated else None
     required = _fingerprints(root, review.get("required_completion_methods", record["methods"]))
-    same = [item for item in deliveries if item["security"] == key[0]]
-    candidates = [_candidate(item, key[2], required_day, required) for item in same]
-    current = [c for c in candidates if c["covers_cutoff"]]
-    if not required_day:
-        finding = "check_identity_or_dates"
-    elif not candidates:
-        finding = "no_verified_pair"
-    elif not current:
-        finding = "dated_reassessment_required"
-    elif not any(c["methods_match"] for c in current):
-        finding = "method_review_required"
-    else:
-        finding = "check_substantive_coverage"
     return dict(position=position, company=key[0], trigger_id=key[1], trigger_date=key[2],
                 identified_at=review.get("identified_at"), status=review["status"],
                 original_cutoff=review.get("evidence_cutoff"), required_through=required_day,
                 trigger_evaluations=triggers,
-                original_fingerprints=_fingerprints(root, review["methods"]) if review.get("methods") else None,
-                required_fingerprints=required, decision_rows=questions.get(key, []), note=review.get("note"),
-                origin=_origin(root, review, same), candidates=candidates, finding=finding,
-                manual_review=None)
+                original_fingerprints=(_fingerprints(root, review["methods"])
+                                       if check_original and review.get("methods") else None),
+                required_fingerprints=required,
+                decision_rows=questions.get(key, []), note=review.get("note"))
+
+
+def review_finding(required_day, candidates):
+    if not required_day:
+        return "check_identity_or_dates"
+    if not candidates:
+        return "no_verified_pair"
+    current = [c for c in candidates if c["covers_cutoff"]]
+    if not current:
+        return "dated_reassessment_required"
+    if not any(c["methods_match"] for c in current):
+        return "method_review_required"
+    return "check_substantive_coverage"
+
+
+def _issue(root, record, position, review, deliveries, questions, duplicate):
+    basis = review_basis(root, record, position, review, questions, duplicate)
+    key = maintenance._review_key(review)
+    required_day, required = basis["required_through"], basis["required_fingerprints"]
+    same = [item for item in deliveries if item["security"] == key[0]]
+    candidates = [_candidate(item, key[2], required_day, required) for item in same]
+    return dict(**basis, origin=_origin(root, review, same), candidates=candidates,
+                finding=review_finding(required_day, candidates), manual_review=None)
 
 
 def collect(root, by, compare_handoff=None):
@@ -207,7 +218,7 @@ def collect(root, by, compare_handoff=None):
     if (record["as_of"] > day or record["status"] != "adopted"
             or path != maintenance.weekly_path(root, record["as_of"], "handoff", record.get("revision"))):
         raise ValueError("comparison must identify an existing dated adopted handoff by cutoff")
-    if record.get("evidence_cutoff") and len(record["evidence_cutoff"]) > 10 and cutoff(record["evidence_cutoff"]) > by:
+    if runner.research_review_inputs.evidence_after(record, by):
         raise ValueError("handoff evidence is later than requested instant")
     selected_now = bool(selected and selected["sha256"] == ref["sha256"] and selected["path"] == ref["path"])
     result["handoff"] = dict(**ref, id=record["id"], selected=selected_now, as_of=record["as_of"],
