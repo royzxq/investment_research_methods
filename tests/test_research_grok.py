@@ -671,7 +671,53 @@ sys.exit(1)
         with self.assertRaises(ValueError):
             review.seals.load_base(self.seal, self.methods, self.exchange)
 
-    def corrected_round(self, fallback=False):
+    def test_missing_capital_inputs_are_reported_together(self):
+        row = dict(opening=185952, capex=None, da=None, other=7511, closing=193463)
+        bridge = dict(status='approximate', rows=[row])
+        draft = dict(audit=dict(valuation_review=dict(neutral_review=dict(capital_bridge=bridge))))
+        def check():
+            return research_control_links.cross_checks(draft)
+        message = ' '.join(check())
+        for term in ('capex', 'da', 'unavailable', 'rows'):
+            self.assertIn(term, message)
+        bridge.update(status='unavailable')
+        self.assertTrue(check())
+        bridge.update(rows=[])
+        self.assertFalse(check())
+        bridge.update(status='approximate', rows=[dict(row, capex=0, da=0)])
+        self.assertFalse(check())
+        for invalid in (True, '0'):
+            bridge['rows'][0]['capex'] = invalid
+            self.assertTrue(check())
+        draft['audit']['valuation_review']['neutral_review']['capital_bridge'] = [row]
+        self.assertIn('capital_bridge', ' '.join(check()))
+
+    def test_historical_correction_requires_explicit_matching_date(self):
+        check = recovery._check_correction_date
+        check('2026-12-12', '2026-12-12', None)
+        check('2026-12-12', '2026-12-16', '2026-12-12')
+        for explicit in (None, '2026-12-13'):
+            with self.assertRaises(ValueError):
+                check('2026-12-12', '2026-12-16', explicit)
+        with self.assertRaises(ValueError):
+            check('2026-12-17', '2026-12-16', '2026-12-17')
+
+    def test_isolated_correction_keeps_original_and_reports_review(self):
+        with self.assertRaises(recovery.CorrectionNeedsReview) as raised:
+            self.corrected_round(isolate=True, rollover=True)
+        self.assertIn('-r2.md', raised.exception.report)
+        self.assertFalse(list(self.seal.parent.glob('*-recovery-*.json')))
+        self.assertFalse((self.execution/'grok/recovery/recovered-seal.json').exists())
+        self.assertEqual(set(review.seals.load_base(self.seal, self.methods, self.exchange)['documents']), {'codex'})
+        base = recovery.load_base(self.seal, self.methods, self.exchange)
+        with self.assertRaises(recovery.CorrectionNeedsReview):
+            recovery.grok_correction(base, self.methods)
+        (self.methods/raised.exception.report).write_text('changed')
+        with self.assertRaises(ValueError) as damaged:
+            recovery.grok_correction(base, self.methods)
+        self.assertNotIsInstance(damaged.exception, recovery.CorrectionNeedsReview)
+
+    def corrected_round(self, fallback=False, isolate=False, rollover=False):
         self.grok_first()
         dispatch = scheduler.run_provider_entry
 
@@ -690,6 +736,21 @@ sys.exit(1)
             (self.root/'deny-tool').touch()
         kwargs = dict(authorization='offline correction', cli=self.clis['grok'], reviewer_cli=self.clis['codex'],
                       fallback_dsh=fallback, dsh_cli=self.clis['dsh'], timeout=15)
+        if isolate:
+            from datetime import datetime, timedelta
+            from itertools import chain, repeat
+            now = runner.stamp()
+            tomorrow = (datetime.fromisoformat(now) + timedelta(days=1)).isoformat()
+            # Authorize just before midnight, or explicitly correct a past valuation.
+            clock = chain([now], repeat(tomorrow)) if rollover else repeat(tomorrow)
+            if not rollover:
+                kwargs['historical_date'] = self.day
+            check = runner.framework_compatibility
+            def changed(*args, **kwargs):
+                return dict(check(*args, **kwargs), classification='needs_review', needs_review=True)
+            with patch.object(runner, 'framework_compatibility', side_effect=changed), \
+                    patch.object(runner, 'stamp', side_effect=clock):
+                return recovery.correct_grok(self.seal, self.exchange, self.methods, **kwargs)
         wrapper = recovery.correct_grok(self.seal, self.exchange, self.methods, **kwargs)
         self.assertEqual(wrapper, recovery.correct_grok(self.seal, self.exchange, self.methods, **kwargs))
         if fallback:

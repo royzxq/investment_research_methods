@@ -287,9 +287,24 @@ def load_supplement(path, methods, exchange):
     return base_path, recovery_path, value
 
 
+class CorrectionNeedsReview(ValueError):
+    """An accepted but isolated report is not a publishable recovery seal."""
+    def __init__(self, generator, report):
+        super().__init__('correction framework requires review')
+        self.generator = generator
+        self.report = report
+
+
+def _check_correction_date(valuation_date, today, historical_date):
+    if historical_date is None:
+        require(valuation_date == today, 'historical correction requires the explicit frozen valuation date')
+    else:
+        require(historical_date == valuation_date < today, 'historical date must match a past frozen valuation date')
+
+
 def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, reviewer_cli=None, timeout=2400,
-                 fallback_dsh=False, dsh_cli=None):
-    """One same-day, explicitly authorized correction of a sealed, failed Grok draft."""
+                 fallback_dsh=False, dsh_cli=None, historical_date=None):
+    """One explicitly authorized correction of a sealed, failed Grok draft."""
     if __package__:
         from . import research_scheduler as scheduler
     else:
@@ -301,8 +316,10 @@ def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, revie
         task, request, raw = base['task'], base['request'], base['request_path'].read_bytes()
         run = parent_run(base, methods)
         require(base['seal']['schema_version'] == ORDERED_SEAL and not base['seal']['quota_fallback']
-                and set(base['documents']) == {'codex'} and runner.stamp()[:10] == request['valuation_date'],
-                'requires same-day partial Codex/Grok seal')
+                and set(base['documents']) == {'codex'}, 'requires partial Codex/Grok seal')
+        authorized_at = runner.stamp()
+        today = authorized_at[:10]
+        _check_correction_date(request['valuation_date'], today, historical_date)
         require_failed(base['entries']['grok'])
         first = runner.execution_folder(run, task, 'grok')
         folder = first/'recovery'
@@ -320,8 +337,10 @@ def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, revie
             runner.preflight_profile(cli, profile, methods)
             require(not any((methods/name).exists() for name in frozen['targets'].values()), 'occupied formal target')
             intent = dict(schema_version='grok-correction/v1', base_seal=descriptor(base['path'], methods),
-                          authorization=authorization, created_at=runner.stamp(),
+                          authorization=authorization, created_at=authorized_at,
                           previous=descriptor(first/'retry-1/process.json', methods))
+            if historical_date:
+                intent['historical_date'] = historical_date
             runner.write_new(folder/'intent.json', runner.encode(intent))
             for name in ('input.json', 'targets.json', 'receipt-schema.json', 'prompt.txt'):
                 runner.write_new(folder/name, (first/name).read_bytes())
@@ -339,7 +358,7 @@ def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, revie
                          source=descriptor(folder/'process.json', methods), intent=descriptor(folder/'intent.json', methods))
             runner.research_grok_review.record(folder/'dsh-fallback.json', proof)
             entry = dict(task_id=task['task_id'], request=str(base['request_path']),
-                         batch_id=request['batch_id'], budget_date=base['seal']['budget_date'])
+                         batch_id=request['batch_id'], budget_date=today)
             status, receipt = scheduler.run_provider_entry(entry, 'dsh', request, raw, run, methods,
                 dict(dsh=dsh_cli, codex=reviewer_cli), timeout, cancelled, supplement=False)
             require(status == 'completed', 'DSH fallback did not pass: ' + receipt['manifest'])
@@ -349,6 +368,7 @@ def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, revie
 def grok_correction(base, methods, *, publish=False):
     """Bind one authorized correction to the failed Grok seat, preserving the original pair."""
     seals = runner.research_grok_review.seals
+    methods = Path(methods).resolve()
     original, task = base['seal'], base['task']
     require(original['schema_version'] == ORDERED_SEAL and not original['quota_fallback']
             and set(base['documents']) == {'codex'}, 'expected partial Codex/Grok parent')
@@ -362,6 +382,7 @@ def grok_correction(base, methods, *, publish=False):
             and isinstance(intent['authorization'], str) and intent['authorization'].strip()
             and bound(intent['previous'], methods) == prior/'process.json',
             'invalid correction authorization or parent')
+    _check_correction_date(base['request']['valuation_date'], intent['created_at'][:10], intent.get('historical_date'))
     for attempt in (first, prior):
         require(read(attempt/'process.json')['status'] == 'failed' and not (attempt/'accepted.json').exists(),
                 'cannot replace an accepted Grok report')
@@ -387,7 +408,6 @@ def grok_correction(base, methods, *, publish=False):
         generator, delivery = 'grok', folder
         require(process.get('grok_draft_sha256') == sha(folder/'runner/grok-draft.json'), 'changed Grok draft')
     delivered = read(delivery/'process.json')
-    require(delivered.get('needs_review') is False, 'correction framework requires review')
     result = delivery/'queue-result.json'
     receipt = dict(generator=generator, manifest=result.relative_to(methods).as_posix(),
                    manifest_sha256=sha(result), actual_model=delivered['actual_model'])
@@ -397,6 +417,20 @@ def grok_correction(base, methods, *, publish=False):
     _, entries = seals._load_receipts(binding, base['request'], base['request_path'], task, methods)
     require(entries[generator]['status'] == 'completed', 'corrected seat did not pass')
     seals.verify_ordered_receipts(run, binding, entries, methods, base['request_path'], corrected_grok=True)
+    compatibility = read(delivery/'runner/framework-compatibility.json')
+    require(isinstance(compatibility, dict) and type(compatibility.get('needs_review')) is bool
+            and compatibility['needs_review'] is delivered.get('needs_review')
+            and compatibility.get('classification') == delivered['framework_compatibility'],
+            'correction compatibility record mismatch')
+    if delivered.get('needs_review') is True:
+        report = entries[generator]['report']['path']
+        require(compatibility['classification'] == 'needs_review'
+                and compatibility['published_targets']['report_path'] == report
+                and compatibility['published_targets']['price_map_path'] == entries[generator]['price_map']['path'],
+                'isolated correction targets changed')
+        raise CorrectionNeedsReview(generator, report)
+    require(delivered.get('needs_review') is False and compatibility['classification'] in
+            ('exact', 'state_only', 'reviewed_compatible'), 'correction framework requires review')
     if publish and not private.exists():
         runner.write_new(private, runner.encode(binding))
     require(read(private) == binding, 'correction receipts changed')
@@ -784,12 +818,18 @@ def main(argv=None):
     parser.add_argument('--intent')
     parser.add_argument('--authorization')
     parser.add_argument('--authorized-at')
+    parser.add_argument('--historical-date', help='Explicit original valuation date for a historical Grok correction')
     parser.add_argument('--fallback-dsh', action='store_true', help='Use DSH after failed authorized Grok correction')
     args = parser.parse_args(argv)
     if args.action == 'correct-grok':
         require(len(args.seal) == 1, 'correction requires one original seal')
-        wrapper = correct_grok(args.seal[0], args.exchange, args.methods, authorization=args.authorization,
-                               fallback_dsh=args.fallback_dsh)
+        try:
+            wrapper = correct_grok(args.seal[0], args.exchange, args.methods, authorization=args.authorization,
+                                   fallback_dsh=args.fallback_dsh, historical_date=args.historical_date)
+        except CorrectionNeedsReview as review:
+            runner.emit(dict(status='needs_review', generator=review.generator, report=review.report,
+                             published=False))
+            return 2
         result = dict(status='corrected', supplement=str(wrapper))
     elif args.action == 'restore-publication':
         require(len(args.seal) == 1, 'publication restore requires exactly one original seal')

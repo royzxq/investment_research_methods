@@ -1,4 +1,5 @@
 """Check action scopes and monitoring-to-audit links, also inside a single-stock Grok workspace."""
+from decimal import Decimal
 import json
 from pathlib import Path
 import sys
@@ -96,6 +97,23 @@ def cross_checks(draft):
     if len(earnings.get('forecasts') or []) >= 2 and earnings.get('forecast_gap') is not None:
         errors.append('earnings.forecast_gap must be null with two or three forecasts')
     review = (audit.get('valuation_review') or {}).get('neutral_review')
+    bridge = (review or {}).get('capital_bridge', {})
+    if not isinstance(bridge, dict):
+        errors.append('capital_bridge: expected object')
+        bridge = {}
+    rows = bridge.get('rows')
+    if bridge.get('status') in ('reconciled', 'approximate'):
+        if not isinstance(rows, list) or not rows:
+            errors.append('capital_bridge requires numeric rows or status=unavailable with rows=[]')
+        else:
+            for i, row in enumerate(rows):
+                missing = [key for key in ('opening', 'capex', 'da', 'other', 'closing')
+                           if not isinstance(row, dict) or type(row.get(key)) not in (int, float, Decimal)]
+                if missing:
+                    errors.append(f"capital_bridge.rows[{i}]: {', '.join(missing)} must be numeric. "
+                                  '缺少可靠分项时用 status=unavailable、rows=[] 并解释缺口，勿用零占位。')
+    elif bridge.get('status') in ('unavailable', 'not_applicable') and rows != []:
+        errors.append('capital_bridge: unavailable/not_applicable requires rows=[]')
     if review and 'risk_pricing' in review and 'risks' in audit:
         expected = {r['id'] for r in audit['risks'] if r.get('owner') != 'eligibility'}
         ids = [r.get('risk_id') for r in review['risk_pricing']]

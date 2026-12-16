@@ -130,7 +130,7 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 ### 明确授权的失败席位补充
 
-`scripts/research_recovery.py correct-grok` 可在明确授权下对当日已封口的 Codex 成功、Grok 两次失败且有可核验草稿的旧任务，独立修订一次并追加恢复封口。补跑仍交付失败时，显式指定 `--fallback-dsh` 可由 DSH 接替，沿用原事实包、冻结计划和既有报价记录。原始报告、失败记录、额度与冷却保留。
+`scripts/research_recovery.py correct-grok` 可在明确授权下对当日已封口的 Codex 成功、Grok 两次失败且有可核验草稿的旧任务，独立修订一次并追加恢复封口。修订历史失败须另加 `--historical-date YYYY-MM-DD`，与原批次的估值日完全一致。仍使用原始证据截止、模型与方法，授权和发布记录使用实际时间。补跑仍交付失败时，显式指定 `--fallback-dsh` 可由 DSH 接替，沿用原事实包、冻结计划和既有报价记录。原始报告、失败记录、额度与冷却保留。兼容性检查返回 `needs_review` 时仅保留隔离修订并返回状态码 2，不生成正式恢复封口。
 
 `scripts/research_recovery.py prepare` 只恢复原 `codex/dsh` 配对中明确失败且无交付的 DSH 席位。先 `prepare` 绑定授权、原封口及方法快照的 SHA，创建 exchange/recoveries 下的独立 DSH-only 请求；`execute` 复用原模型、方法、数据包和同端基线及标准共享门禁，每席最多两次。成功研究中的拒绝、冻结或无报价不能据此重跑。原 Codex、全部失败及原封口保持不变，不重置普通调度额度或冷却。
 
