@@ -14,11 +14,13 @@ import hashlib
 import json
 
 if __package__:
+    from .investment_maintenance import archive_root
     from . import investment_valuation_reconcile as reconcile
     from . import earnings_scorecard as cards, research_exchange as exchange, research_paths as paths
     from . import research_recovery as recovery, research_runner as runner
     from .stock_ai_watchlist import ZONE, cutoff
 else:
+    from investment_maintenance import archive_root
     import investment_valuation_reconcile as reconcile
     import earnings_scorecard as cards, research_exchange as exchange, research_paths as paths
     import research_recovery as recovery
@@ -211,7 +213,7 @@ def collect(root, after, by):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-root", type=Path, default=paths.ROOT)
+    parser.add_argument("--data-root", type=Path)
     parser.add_argument("--after", required=True, help="prior cutoff, exclusive (Shanghai date or ISO instant)")
     parser.add_argument("--as-of", required=True, help="inclusive Shanghai date or ISO instant")
     args = parser.parse_args()
@@ -219,7 +221,7 @@ def main():
     by = cutoff(args.as_of)
     if by.date() > now.date() or (len(args.as_of) > 10 and by > now):
         parser.error("future review date")
-    print(json.dumps(collect(args.data_root, cutoff(args.after), min(by, now)), ensure_ascii=False, indent=2))
+    print(json.dumps(collect(args.data_root or archive_root(paths.ROOT), cutoff(args.after), min(by, now)), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

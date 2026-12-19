@@ -191,13 +191,13 @@ def review_finding(required_day, candidates):
     return "check_substantive_coverage"
 
 
-def _issue(root, record, position, review, deliveries, questions, duplicate):
+def _issue(root, record, position, review, deliveries, questions, duplicate, *, archive=None):
     basis = review_basis(root, record, position, review, questions, duplicate)
     key = maintenance._review_key(review)
     required_day, required = basis["required_through"], basis["required_fingerprints"]
     same = [item for item in deliveries if item["security"] == key[0]]
     candidates = [_candidate(item, key[2], required_day, required) for item in same]
-    return dict(**basis, origin=_origin(root, review, same), candidates=candidates,
+    return dict(**basis, origin=_origin(archive or root, review, same), candidates=candidates,
                 finding=review_finding(required_day, candidates), manual_review=None)
 
 
@@ -207,11 +207,16 @@ def collect(root, by, compare_handoff=None):
     day = by.date().isoformat()
     methods = _methods(root, root / "framework")
     diagnostic = maintenance.diagnose_adoption(root, day, methods)
-    selected = maintenance.select_adopted(root, day, methods)
+    selected = (None if diagnostic["reason"] == "archive_required"
+                else maintenance.select_adopted(root, day, methods))
     result = dict(schema="investment-review-reconcile/v1", diagnostic_only=True, through=by.isoformat(),
                   selection=diagnostic, handoff=None, issues=None, deliveries=[], gaps=[])
     if not selected and not compare_handoff:
         return result
+    checkout = root
+    if not compare_handoff:
+        root = Path(selected.get("source_root", root))
+    archive = maintenance.archive_root(checkout)
     path = (root / (compare_handoff or selected["path"])).resolve()
     ref = maintenance.file_ref(root, path)
     record = maintenance.validate_handoff(maintenance._load_json(maintenance._check_ref(root, ref)), root)
@@ -223,26 +228,31 @@ def collect(root, by, compare_handoff=None):
     selected_now = bool(selected and selected["sha256"] == ref["sha256"] and selected["path"] == ref["path"])
     result["handoff"] = dict(**ref, id=record["id"], selected=selected_now, as_of=record["as_of"],
                              comparison_only=not selected_now, evidence_cutoff=record.get("evidence_cutoff"),
-                             lifecycle=maintenance.check_adoption_lifecycle(root, day, record),
+                             lifecycle=maintenance.check_adoption_lifecycle(checkout, day, record),
                              change_decision=record["reports"]["change_decision"],
                              fingerprints=_fingerprints(root, record["methods"]))
     pending = [(i, r) for i, r in enumerate(record.get("reviews", []), 1) if r["status"] == "pending"]
     counts = Counter(maintenance._review_key(r) for _, r in pending)
     withdrawn = {ref["sha256"] for ref in diagnostic["withdrawn_sources"]}
-    deliveries, gaps = _inventory(root, [row for _, row in pending], by, withdrawn)
+    deliveries, gaps = _inventory(archive, [row for _, row in pending], by, withdrawn)
     for delivery in deliveries:
         delivery["matches_live_methods"] = delivery["fingerprints"] == diagnostic["requested_fingerprints"]
     questions = _questions(root, record)
-    issues = [_issue(root, record, i, row, deliveries, questions, counts[maintenance._review_key(row)] > 1)
+    issues = [_issue(root, record, i, row, deliveries, questions, counts[maintenance._review_key(row)] > 1,
+                     archive=archive)
               for i, row in pending]
     result.update(issues=issues, deliveries=deliveries, gaps=gaps, summary=dict(
         pending=len(issues), securities=len({r["company"] for r in issues}),
         findings=dict(Counter(r["finding"] for r in issues)),
         origin_checks=dict(Counter(r["origin"]["status"] for r in issues if r["origin"])),
         verified_deliveries=len(deliveries), unverified_pairs=len(gaps)))
-    for source in [ref, *methods.values(), record["reports"]["change_decision"], *maintenance._used_sources(deliveries)]:
+    for source in methods.values():
+        maintenance._check_ref(checkout, source)
+    for source in maintenance._used_sources(deliveries):
+        maintenance._check_ref(archive, source)
+    for source in [ref, record["reports"]["change_decision"]]:
         maintenance._check_ref(root, source)
-    if diagnostic != maintenance.diagnose_adoption(root, day, methods):
+    if diagnostic != maintenance.diagnose_adoption(checkout, day, methods):
         raise ValueError("handoff history changed during reconciliation")
     return result
 

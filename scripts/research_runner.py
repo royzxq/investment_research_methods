@@ -672,13 +672,14 @@ def validate_targets(targets, root, request, task, generator):
 
 def freeze_maintenance(run, root, as_of):
     root = Path(root).resolve()
-    folder = run / 'framework-snapshot'
+    folder = Path(run).resolve() / 'framework-snapshot'
     methods = {role: dict(path=(folder / name).relative_to(root).as_posix(),
                           sha256=sha((folder / name).read_bytes()))
                for role, name in zip(('canonical', 'compact'), FRAMEWORKS)}
     selected = select_adopted(root, as_of, methods)
     if selected is None:
         return None
+    source_root = Path(selected.get('source_root', root))
     references = {selected['path']: selected['sha256']}
 
     def collect(value):
@@ -704,7 +705,7 @@ def freeze_maintenance(run, root, as_of):
     for pair in pairs:
         # The canonical and compact maps were checked for equality during selection.
         descriptor = pair['canonical']
-        _, body = _artifact(dict(path=descriptor['path'], sha256=descriptor['sha256']), root, 'maintenance method')
+        _, body = _artifact(dict(path=descriptor['path'], sha256=descriptor['sha256']), source_root, 'maintenance method')
         dependencies = stock_framework_bundle.dependency_map(body) or {}
         for name, digest in dependencies.items():
             relative = (Path(descriptor['path']).parent / name).as_posix()
@@ -713,7 +714,7 @@ def freeze_maintenance(run, root, as_of):
                 raise ValueError('maintenance framework dependency hash disagreement')
     sources = []
     for relative, digest in sorted(references.items()):
-        _, raw = _artifact(dict(path=relative, sha256=digest), root, 'maintenance source')
+        _, raw = _artifact(dict(path=relative, sha256=digest), source_root, 'maintenance source')
         target = 'maintenance/' + relative
         write_new(folder / target, raw)
         (folder / target).chmod(0o444)
