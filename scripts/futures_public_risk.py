@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-SCHEMA = 'futures-public-risk/v1'
+SCHEMA = 'futures-public-risk/v2'
 FIELDS = {
     'trade_cal': 'exchange,cal_date,is_open',
     'ft_limit': 'ts_code,trade_date,exchange,up_limit,down_limit,m_ratio',
@@ -58,7 +58,14 @@ def window(cutoff, exchange, query):
         days = [d for d in opens if monday <= d <= friday.strftime('%Y%m%d')]
         before = [d for d in opens if d < monday]
         if before and days:
-            return dict(friday=friday.isoformat(), prior=before[-1], sessions=days)
+            cal = dict(friday=friday.isoformat(), prior=before[-1], sessions=days)
+            if exchange == 'DCE':
+                cal['month_sessions'] = [d for d in opens if days[0][:6] <= d[:6] and d <= days[-1]]
+                # A holiday fallback week may begin before the 40-day sample
+                # contains its month start. Do not use a truncated ordinal.
+                if first.strftime('%Y%m%d') > days[0][:6] + '01':
+                    cal['month_sessions'] = []
+            return cal
         friday -= timedelta(days=7)
     raise ValueError('缺完整交易周或前一交易日')
 
@@ -75,7 +82,95 @@ def dated(rows, code, exchange, valid_days):
     return out
 
 
-def summarize(code, exchange, day, prior, tables):
+def check_meal_calendar(cal, sessions, last, *, legacy=False):
+    """Cross-check a DCE window against the independently frozen full exchange calendar."""
+    days = cal['sessions']
+    if not days or last not in sessions or days[0] not in sessions:
+        raise ValueError('dce_session_calendar_mismatch')
+    first = sessions.index(days[0])
+    if first == 0 or cal['prior'] != sessions[first-1] or days != sessions[first:sessions.index(last)+1]:
+        raise ValueError('dce_session_calendar_mismatch')
+    month_days = [d for d in sessions if days[0][:6] <= d[:6] and d <= last]
+    if not legacy and cal.get('month_sessions') != month_days:
+        raise ValueError('dce_month_calendar_mismatch')
+    return month_days
+
+
+def meal_limit(code, day, previous_oi, sessions, *, closing=False):
+    """DCE arts. 28–29. Only a cross-check, never a substitute for an observed quota."""
+    if not re.fullmatch(r'M[0-9]{2}(?:0[1-9]|1[0-2])\.DCE', code) or code[1:5] < '2603':
+        return None
+    delivery = datetime.strptime('20' + code[1:5], '%Y%m')
+    today = datetime.strptime(day, '%Y%m%d')
+    distance = (delivery.year - today.year)*12 + delivery.month - today.month
+    if distance <= 0:  # delivery-month limits differ by client category
+        return None
+    if distance == 1:
+        if not sessions or day not in sessions or sessions != sorted(set(sessions)):
+            return None
+        ordinal = sum(d[:6] == day[:6] and d <= day for d in sessions)
+        if closing and ordinal >= 14:  # no extrapolation through a change of tier
+            return None
+        if ordinal >= 15:
+            return 7500
+    oi = lots(previous_oi)
+    return None if oi is None else max(20000, oi // 20)
+
+
+def _meal_parameters(code, day, prior, tables, sessions, low, high, minimum_pct, margins):
+    """Check both provider date conventions against the same independent session evidence."""
+    bars = tables.get('fut_daily', {})
+    yesterday, today = bars.get(prior, {}), bars.get(day, {})
+    pre = number(today.get('pre_settle'))
+    prior_oi = lots(yesterday.get('oi'))
+    expected = meal_limit(code, day, prior_oi, sessions)
+    result = dict(position_source_dates=[], position_oi_date=prior, prior_oi=prior_oi,
+                  rule_check_lots=expected, position_basis='unverified', closing_table_verified=False)
+    if not pre or pre != number(yesterday.get('settle')) or not low or not high or not minimum_pct:
+        return result, None, None, '豆粕前结算、板价或盘前保证金未核'
+    if expected is None or prior_oi is None:
+        return result, None, None, '豆粕限仓复算缺持仓量、完整交易日历或适用客户档位'
+
+    def matches(label, base, quota, pct):
+        row = tables.get('fut_trade_param_dce', {}).get(label, {})
+        band = number(row.get('rise_limit_rate'))
+        if (row.get('trade_type') != '期货' or row.get('type') != '分开限仓'
+                or row.get('ts_code') != code or row.get('trade_date') != label or row.get('exchange') != 'DCE'
+                or not band or band >= 1 or not base or quota is None or not pct
+                or rate(row.get('spec_buy_rate'), 100) != pct
+                or lots(row.get('client_buy_posi_quota')) != quota):
+            return False
+        # Soymeal uses a one-yuan tick. Verify the absolute prices as well
+        # as the band, since consecutive settlements can be identical.
+        width = int(base * band)
+        return (width > 0 and number(row.get('rise_limit')) == base + width
+                and number(row.get('fall_limit')) == base - width)
+
+    matched = []
+    for label in (prior, day):
+        row = tables.get('fut_trade_param_dce', {}).get(label, {})
+        if (matches(label, pre, expected, minimum_pct)
+                and number(row['rise_limit']) == high and number(row['fall_limit']) == low):
+            matched.append(label)
+    if not matched:
+        return result, None, None, '豆粕两日参数均未通过当日板价、保证金及限仓复算'
+    result.update(position_source_dates=matched,
+                  position_basis=('both_confirmed' if len(matched) == 2 else
+                                  'session_date' if day in matched else 'prior_settlement'))
+    # A row used for today's session is never reused for a closing quota.
+    closing = None
+    if day not in matched:
+        current = tables.get('fut_trade_param_dce', {}).get(day, {})
+        closing_quota = meal_limit(code, day, today.get('oi'), sessions, closing=True)
+        if (matches(day, number(today.get('settle')), closing_quota, margins['long_margin_rate'])
+                and margins['b_hedging_margin_rate'] is not None
+                and rate(current.get('hedge_buy_rate'), 100) == margins['b_hedging_margin_rate']):
+            closing = lots(current['client_buy_posi_quota'])
+            result['closing_table_verified'] = True
+    return result, lots(tables['fut_trade_param_dce'][matched[-1]]['client_buy_posi_quota']), closing, None
+
+
+def summarize(code, exchange, day, prior, tables, *, sessions=None):
     def item(key, d=day):
         return tables.get(key, {}).get(d, {})
     errors = []
@@ -114,25 +209,18 @@ def summarize(code, exchange, day, prior, tables):
         else:
             errors.append('盘前参数的前结算价不符或缺失')
     elif exchange == 'DCE':
-        # DCE's date-labelled table can describe the session after settlement.
-        # Admit a prior settlement row only after matching both current board prices.
-        previous = item('fut_trade_param_dce', prior)
-        current = item('fut_trade_param_dce')
-        if current.get('trade_type') == '期货':
-            after_close = lots(current.get('client_buy_posi_quota'))
-        if (previous.get('trade_type') == '期货' and high is not None and
-                high == number(previous.get('rise_limit')) and low == number(previous.get('fall_limit')) and
-                number(bar.get('pre_settle')) and
-                number(bar['pre_settle']) == number(item('fut_daily', prior).get('settle'))):
-            position = lots(previous.get('client_buy_posi_quota'))
-            basis_day = prior
-        else:
-            errors.append('前一结算参数与当日板价未匹配')
+        basis, position, after_close, problem = _meal_parameters(
+            code, day, prior, tables, sessions, low, high, minimum_pct, margins)
+        if problem:
+            errors.append(problem)
+        elif len(basis['position_source_dates']) == 1:
+            basis_day = basis['position_source_dates'][0]
     return dict(ts_code=code, trade_date=day, up_limit=float(high) if high else None,
                 down_limit=float(low) if low else None, minimum_margin_pct=minimum_pct,
                 settlement_margin_pct=margins, session_position_limit_lots=position,
                 position_source_date=basis_day, session_open_limit_lots=opening,
-                closing_table_position_limit_lots=after_close, issues=errors)
+                closing_table_position_limit_lots=after_close, issues=errors,
+                **({'dce_basis': basis} if exchange == 'DCE' else {}))
 
 
 def evidence_key(doc):
@@ -166,7 +254,7 @@ def attach_checks(doc, root):
             additions = {'exchange_check': record['status'], 'board_check': record['board']}
             if record.get('position_rule'):
                 additions['position_rule'] = record['position_rule']
-            if 'closing_table_position_limit_lots' in record:
+            if row['ts_code'].endswith('.ZCE') and 'closing_table_position_limit_lots' in record:
                 additions['closing_table_position_limit_lots'] = record['closing_table_position_limit_lots']
             verified_rows.append(additions)
     except (KeyError, TypeError, ValueError, OSError):
@@ -177,7 +265,7 @@ def attach_checks(doc, root):
     doc['exchange_checks'] = str(path.relative_to(root))
 
 
-def collect(as_of, cutoff, codes, query, root=ROOT):
+def collect(as_of, cutoff, codes, query, root=ROOT, *, session_days=None):
     observed = datetime.now(ZoneInfo('Asia/Shanghai')).isoformat()
     doc = dict(schema=SCHEMA, as_of_date=as_of, cutoff=cutoff, observed_at=observed,
                codes=sorted(set(codes)), calendars={}, raw={}, rows=[], issues=[],
@@ -188,7 +276,14 @@ def collect(as_of, cutoff, codes, query, root=ROOT):
             raise ValueError(f'须提供有交易所后缀的真实月份合约 {code}')
     for exchange in sorted({EXCHANGES[c.split('.')[1]] for c in doc['codes']}):
         try:
-            doc['calendars'][exchange] = window(cutoff, exchange, query)
+            if session_days is None:
+                doc['calendars'][exchange] = window(cutoff, exchange, query)
+            else:
+                prior, latest = [d for d in session_days[exchange] if d <= cutoff][-2:]
+                cal = dict(prior=prior, sessions=[latest])
+                if exchange == 'DCE':
+                    cal['month_sessions'] = [d for d in session_days[exchange] if latest[:6] == d[:6] and d <= latest]
+                doc['calendars'][exchange] = cal
         except (ValueError, RuntimeError, OSError, KeyError, TypeError) as exc:
             doc['issues'].append(f'{exchange} 交易日历缺口 {type(exc).__name__}')
     for code in doc['codes']:
@@ -209,9 +304,10 @@ def collect(as_of, cutoff, codes, query, root=ROOT):
                 tables[ep] = {}
                 doc['issues'].append(f'{code} {ep} 数据缺口 {type(exc).__name__}')
         for prior, day in zip(days, days[1:]):
-            doc['rows'].append(summarize(code, exchange, day, prior, tables))
+            doc['rows'].append(summarize(code, exchange, day, prior, tables, sessions=cal.get('month_sessions')))
     doc['input_sha256'] = evidence_key(doc)
-    attach_checks(doc, root)
+    if session_days is None:
+        attach_checks(doc, root)
     return doc
 
 
@@ -235,6 +331,11 @@ def render(doc):
                      '/'.join(map(show, (m['long_margin_rate'], m['short_margin_rate']))),
                      '/'.join(map(show, (m['b_hedging_margin_rate'], m['s_hedging_margin_rate']))), show(cap),
                      show(row['closing_table_position_limit_lots']), show(row['session_open_limit_lots'])]))
+        if row.get('dce_basis'):
+            basis = row['dce_basis']
+            labels = ','.join(basis['position_source_dates']) or '未核'
+            lines.append(f"  盘中参数来源日 {labels}，持仓量基准日 {basis['position_oi_date']}，"
+                         f"盘后限额独立核实 {basis['closing_table_verified']}")
         if row['issues']:
             lines.append('  ' + '，'.join(row['issues']))
     if doc.get('exchange_checks'):

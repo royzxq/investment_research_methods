@@ -13,11 +13,13 @@ from bs4 import BeautifulSoup
 import requests
 
 try:
-    from .futures_public_risk import evidence_key, EXCHANGES, MARGIN_FIELDS, summarize
+    from .futures_public_risk import evidence_key, EXCHANGES, MARGIN_FIELDS, summarize, meal_limit, SCHEMA, check_meal_calendar
     from .research_paths import write_json
+    from .futures_coverage import sessions as calendar_sessions
 except ImportError:  # direct script invocation
-    from futures_public_risk import evidence_key, EXCHANGES, MARGIN_FIELDS, summarize
+    from futures_public_risk import evidence_key, EXCHANGES, MARGIN_FIELDS, summarize, meal_limit, SCHEMA, check_meal_calendar
     from research_paths import write_json
+    from futures_coverage import sessions as calendar_sessions
 
 URLS = {
     'cz': 'https://www.czce.com.cn/cn/DFSStaticFiles/Future/{year}/{day}/FutureDataClearParams.txt',
@@ -65,9 +67,45 @@ def grid_check(row, pre, up, down, tick):
     return 'provider_absolute_vs_exchange_band_within_one_tick'
 
 
+def check_meal(row, raw, prior, sessions):
+    """Verify each selected provider row against the session, not against a presumed offset."""
+    code, day = row['ts_code'], row['trade_date']
+    before, current = raw['fut_daily'][prior], raw['fut_daily'][day]
+    derived = summarize(code, 'DCE', day, prior, raw, sessions=sessions)
+    require(not derived['issues'] and all(row.get(k) == v for k, v in derived.items()), (code, day, 'raw mismatch'))
+    basis = derived['dce_basis']
+    labels = basis['position_source_dates']
+    session = row['session_position_limit_lots']
+    closing = row['closing_table_position_limit_lots']
+    require(labels and session is not None and session == meal_limit(code, day, before['oi'], sessions),
+            (code, day, 'unverified session limit'))
+    for label in labels:
+        param = raw['fut_trade_param_dce'][label]
+        require(label in (day, prior) and param['client_buy_posi_quota'] == session
+                and param['rise_limit'] == row['up_limit'] and param['fall_limit'] == row['down_limit']
+                and decimal(param['spec_buy_rate'])*100 == decimal(row['minimum_margin_pct']),
+                (code, day, 'session parameters'))
+    # The settlement record has its own date, settlement price and margin basis.
+    # A session row (including the day-labelled row) cannot supply these rates.
+    settlement = raw['fut_settle'][day]
+    require(settlement['settle'] == current['settle'] and
+            all(decimal(settlement[k])*100 == decimal(row['settlement_margin_pct'][k]) for k in MARGIN_FIELDS),
+            (code, day, 'settlement rates'))
+    if closing is not None:
+        require(day not in labels and basis['closing_table_verified']
+                and closing == meal_limit(code, day, current['oi'], sessions, closing=True), (code, day, 'unverified close'))
+    return dict(status='Tushare逐场参数与限仓规则复算，未取得大商所逐日原表',
+                board='both_prices_match_' + basis['position_basis'], parameter_dates=labels,
+                settlement_basis_day=prior, prior_oi=before['oi'], close_oi=current.get('oi'),
+                session_position_limit_lots=session, closing_table_position_limit_lots=closing,
+                settlement_margin_pct=row['settlement_margin_pct'])
+
+
 def verify(pack, candidate_pack, cache, output, rb_rule_url=None, dce_rule_url=None):
     doc = json.loads(pack.read_bytes())
     doc = doc.get('public_risk', doc)
+    require(doc.get('schema') in (SCHEMA, 'futures-public-risk/v1'), 'unknown public risk schema')
+    meal_sessions = doc['calendars'].get('DCE', {}).get('month_sessions')
     adopted_bytes = candidate_pack.read_bytes()
     adopted = json.loads(adopted_bytes)
     candidates = {r['market_inputs']['ts_code'] for r in adopted['trend']}
@@ -76,8 +114,14 @@ def verify(pack, candidate_pack, cache, output, rb_rule_url=None, dce_rule_url=N
     require(set(doc['codes']) == candidates, 'adopted candidate identity')
     windows = {tuple([cal['prior'], *cal['sessions']]) for cal in doc['calendars'].values()}
     require(len(windows) == 1, 'expected a shared dated session window')
-    days = sorted(windows.pop())
+    days = list(windows.pop())
+    require(len(days) >= 2 and days == sorted(set(days)), 'invalid risk calendar')
     last = days[-1]
+    if 'DCE' in doc['calendars'] and 'coverage' in adopted:
+        cov = adopted['coverage']
+        opened = calendar_sessions(cov['calendars']['DCE'], 'DCE', cov['first'], cov['last'])
+        meal_sessions = check_meal_calendar(doc['calendars']['DCE'], opened, last,
+                                            legacy=doc['schema'] == 'futures-public-risk/v1')
     expected = {(code, day) for code in candidates for day in days[1:]}
     actual = [(row['ts_code'], row['trade_date']) for row in doc['rows']]
     require(doc['input_sha256'] == evidence_key(doc) and len(actual) == len(expected)
@@ -86,7 +130,9 @@ def verify(pack, candidate_pack, cache, output, rb_rule_url=None, dce_rule_url=N
         code, day = row['ts_code'], row['trade_date']
         exchange = EXCHANGES[code.split('.')[1]]
         prior = days[days.index(day)-1]
-        derived = summarize(code, exchange, day, prior, doc['raw'][code])
+        derived = summarize(code, exchange, day, prior, doc['raw'][code], sessions=meal_sessions)
+        if exchange == 'DCE' and doc['schema'] == 'futures-public-risk/v1':
+            derived.pop('dce_basis')
         # This one field comes from the CZCE exchange attachment when replaying an enriched pack.
         if exchange == 'CZCE':
             derived.pop('closing_table_position_limit_lots')
@@ -129,6 +175,9 @@ def verify(pack, candidate_pack, cache, output, rb_rule_url=None, dce_rule_url=N
     require('≥90万手101045004500900900＜90万手9000090000' in data['rb'], 'SHFE article 47')
     require('该日前一交易日结算时的持仓量' in data['dce']
             and '豆粕单边持仓量≤400,00020,00020,000单边持仓量＞400,000单边持仓量×5%单边持仓量×5%' in data['dce'], 'DCE articles 28–29')
+    if any(c.startswith('M') and c.endswith('.DCE') and delivery_month_distance(c.split('.')[0], last) == 1
+           for c in candidates):
+        require('豆粕交割月前一个月第十五个交易日起7,5007,500' in data['dce'], 'DCE delivery transition')
     if 'guodu' in data:
         require('2026年11月20日' in data['guodu'] and '豆粕m7106' in data['guodu'], 'dated broker bulletin')
 
@@ -158,12 +207,14 @@ def verify(pack, candidate_pack, cache, output, rb_rule_url=None, dce_rule_url=N
                 int(opening) if opening else None) == row['session_open_limit_lots'], code)
             require(decimal(before['交易保证金率(%)']) == decimal(row['minimum_margin_pct']) and
                     all(decimal(v) == decimal(after['交易保证金率(%)']) for v in row['settlement_margin_pct'].values()), code)
+            closing = int(after['日持仓限额'])
+            if row.get('closing_table_position_limit_lots') is not None:
+                require(row['closing_table_position_limit_lots'] == closing, (code, day, 'CZCE close'))
             checked.update(status='CZCE逐日结算原表与合约参考数据',
                            board=grid_check(row, pre, band/100, band/100, tick),
                            sources=['cz'+prior, 'cz'+day, 'xml'], settlement_basis_day=prior, prior_settle=float(pre),
                            band_pct=float(band), tick=float(tick), general_settlement_margin_pct=float(decimal(after['交易保证金率(%)'])),
-                           session_position_limit_lots=position, closing_table_position_limit_lots=int(
-                               after['日持仓限额']),
+                           session_position_limit_lots=position, closing_table_position_limit_lots=closing,
                            session_open_limit_lots=int(opening) if opening else None)
         elif code.endswith('.SHF'):
             require(symbol[:-4] == 'RB', 'no reviewed position rule for '+code)
@@ -195,28 +246,11 @@ def verify(pack, candidate_pack, cache, output, rb_rule_url=None, dce_rule_url=N
                            position_rule=rebar_position_rule(distance, *oi))
         else:
             require(code.endswith('.DCE') and symbol[:-4] == 'M', 'no reviewed position rule for '+code)
-            previous, current = raw['fut_trade_param_dce'][prior], raw['fut_trade_param_dce'][day]
-            previous_oi, oi = int(raw['fut_daily'][prior]['oi']), int(bar['oi'])
-            distance = delivery_month_distance(symbol, day)
-            require(distance >= 0 and row['position_source_date'] == prior, code)
-            prior_quota = row['session_position_limit_lots']
-            close_quota = row['closing_table_position_limit_lots']
-            require(prior_quota is not None and close_quota is not None, code)
-            if distance >= 2:
-                require(prior_quota == (previous_oi//20 if previous_oi > 400000 else 20000) and
-                        close_quota == (oi//20 if oi > 400000 else 20000), code)
-                limit_status = 'Tushare相邻日参数与限仓规则复算；未取得大商所逐日原表'
-            else:
-                limit_status = 'Tushare相邻日参数；临近交割的客户类别和限仓档位另核'
-            require(previous['rise_limit'] == row['up_limit']
-                    and previous['fall_limit'] == row['down_limit'], code)
-            require(decimal(previous['spec_buy_rate'])*100 == decimal(row['minimum_margin_pct']), code)
-            require(all(decimal(current[key])*100 == decimal(row['settlement_margin_pct'][col]) for key, col in
-                        [('spec_buy_rate', 'long_margin_rate'), ('hedge_buy_rate', 'b_hedging_margin_rate')]), code)
-            checked.update(status=limit_status,
-                           sources=['dce'] + (['guodu'] if day == last and 'guodu' in data else []), board='both_prices_match_prior_dce_parameter_row',
-                           settlement_basis_day=prior, prior_oi=previous_oi, close_oi=oi,
-                           session_position_limit_lots=prior_quota, closing_table_position_limit_lots=close_quota)
+            if doc['schema'] == 'futures-public-risk/v1':
+                row = dict(row, dce_basis=summarize(code, 'DCE', day, prior, raw,
+                                                    sessions=meal_sessions)['dce_basis'])
+            checked.update(check_meal(row, raw, prior, meal_sessions),
+                           sources=['dce'] + (['guodu'] if day == last and 'guodu' in data else []))
     verification = dict(week_ending=last, observed_at=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),
                         input_sha256=doc['input_sha256'], adopted_inputs_sha256=hashlib.sha256(
                             adopted_bytes).hexdigest(),

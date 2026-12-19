@@ -40,13 +40,29 @@ python3 scripts/futures_continuity.py collect --as-of YYYY-MM-DD --out-dir outpu
 - 完成审计后收录 handoff；可附 `--anchors <正式锚.json>`、可重复的 `--evidence <本地证据>`。仅维护锚时可不传 handoff，单独 publish 锚。工具冻结引用与附件后，即使源 worktree 清理仍可接续；只记绝对路径或 memory 不算完成。
 - 日频用 `--producer daily`，周更用 weekly，手动任务用 manual。周更先重评、冻结 materialized 来源和纠错记录，再形成自己的日志/handoff；按已有授权发布自己的完整引用材料，不把共享 local 自动当已发布。
 
+## 交易日盘后任务
+
+盘后独立任务在主项目运行本机工具。已发布方法和已采纳报告从本任务单独准备、核过 origin/main 的干净 worktree 只读取得。核对有效规则和计算依赖，记录本机工具版本与哈希。发布与周更仍按原授权和已部署版本执行。不得把未发布实现带入研究日志。
+
+```sh
+<环境文档中的python> -B scripts/futures_close.py --published-root <干净worktree> --since 2026-12-21
+```
+
+北京时间工作日 19:30 调度，按 DCE、SHFE、CZCE 返回的逐日开闭标记核期。18:00 前不作当天收盘检查。启动日含在 `--since` 中，先核今天，再补缺日。休市不造新信号。检查 `research/futures/local-continuity/close/<日期>/` 各次记录和报告哈希，按日区分未查、closed、calendar_unavailable、failed、stale、partial、fresh。已完成的同日结果核验后复用，过去的 partial 仍列在本次结果中。输入更新可用 `--retry` 另存当天修订及起始日以来仍为 partial 的补查修订。保留原时钟和过往完整记录。
+
+刷新单列首次发现时间与原截止。研究复核完成时另在本地审计记录真实时间及依据，不把机械评估当完成复核。查 `continuity.json` 的全部存量、冲突与撤回。需要重读证据时按同一共享索引重新 collect 到新的隔离目录，核对原 entry_id。机械刷新不登记新计划。周更和周一盘前按逐日台账追缺，复核当期映射及实际适用参数。
+
 ## 3. 取数和轻量刷新
 
 用户或本次自动化已授权取数时可运行：
 
 ```sh
-<环境文档中的python> scripts/futures_refresh.py --as-of YYYY-MM-DD --fetch --plans <本轮continuity/plans.json> --anchors <本轮continuity/anchors.json>
+<环境文档中的python> scripts/futures_refresh.py --as-of YYYY-MM-DD --fetch --plans <本轮continuity/plans.json> --anchors <本轮continuity/anchors.json> --continuity <本轮continuity/continuity.json>
 ```
+
+v1.18.4 先单独运行 future_data.py 时，两次调用均传入上述三个文件。新版 `coverage` 核验按交易所最近完成日查到的具体映射、配置、已登记和待复核月份、V 当前及准备对与锚。每一张真实合约单独取数，标签仅用于研究。以 `contract_coverage` 看行情，以 `refresh_status` 及逐腿缺口查风险、原计划和其余问题。v1.18.3 可从冻结原料重新核对豆粕，早期包只证明原有覆盖。只在本地保存含原计划和私有来源的证据。
+
+按[豆粕逐场核对](../../../../framework/FUTURES_DATA_PROTOCOL.md#大商所豆粕逐场核对)查看 `coverage.meal_session_risk`。区分行情日、参数行日期与持仓量基准日。盘中和结算保证金分别取证，切勿将盘中限仓复制为日终或下一场额度。
 
 使用既有冻结证据时：
 

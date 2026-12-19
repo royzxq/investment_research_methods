@@ -1,0 +1,3497 @@
+{
+  "observed_at": "2026-12-19T18:53:23.524550+08:00",
+  "cal": [
+    {
+      "exchange": "DCE",
+      "cal_date": "20261218",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261217",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261216",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261215",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261214",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261213",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261212",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261211",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261210",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261209",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261208",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261207",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261206",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261205",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261204",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261203",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261202",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261201",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261130",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261129",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261128",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261127",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261126",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261125",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261124",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261123",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261122",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261121",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261120",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261119",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261118",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261117",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261116",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261115",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261114",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261113",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261112",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261111",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261110",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261109",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261108",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261107",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261106",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261105",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261104",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261103",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261102",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261101",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261031",
+      "is_open": 0
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261030",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261029",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261028",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261027",
+      "is_open": 1
+    },
+    {
+      "exchange": "DCE",
+      "cal_date": "20261026",
+      "is_open": 1
+    }
+  ],
+  "raw": {
+    "M2701.DCE": {
+      "ft_limit": {
+        "20261218": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261218",
+          "exchange": "DCE",
+          "up_limit": 3249.0,
+          "down_limit": 2883.0,
+          "m_ratio": 7.0
+        },
+        "20261217": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261217",
+          "exchange": "DCE",
+          "up_limit": 3249.0,
+          "down_limit": 2883.0,
+          "m_ratio": 7.0
+        },
+        "20261216": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261216",
+          "exchange": "DCE",
+          "up_limit": 3289.0,
+          "down_limit": 2917.0,
+          "m_ratio": 7.0
+        },
+        "20261215": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261215",
+          "exchange": "DCE",
+          "up_limit": 3332.0,
+          "down_limit": 2956.0,
+          "m_ratio": 7.0
+        },
+        "20261214": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261214",
+          "exchange": "DCE",
+          "up_limit": 3359.0,
+          "down_limit": 2979.0,
+          "m_ratio": 7.0
+        },
+        "20261211": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261211",
+          "exchange": "DCE",
+          "up_limit": 3382.0,
+          "down_limit": 3000.0,
+          "m_ratio": 7.0
+        },
+        "20261210": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261210",
+          "exchange": "DCE",
+          "up_limit": 3367.0,
+          "down_limit": 2987.0,
+          "m_ratio": 7.0
+        },
+        "20261209": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261209",
+          "exchange": "DCE",
+          "up_limit": 3345.0,
+          "down_limit": 2967.0,
+          "m_ratio": 7.0
+        },
+        "20261208": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261208",
+          "exchange": "DCE",
+          "up_limit": 3359.0,
+          "down_limit": 2979.0,
+          "m_ratio": 7.0
+        },
+        "20261207": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261207",
+          "exchange": "DCE",
+          "up_limit": 3393.0,
+          "down_limit": 3009.0,
+          "m_ratio": 7.0
+        },
+        "20261204": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261204",
+          "exchange": "DCE",
+          "up_limit": 3430.0,
+          "down_limit": 3042.0,
+          "m_ratio": 7.0
+        },
+        "20261203": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261203",
+          "exchange": "DCE",
+          "up_limit": 3418.0,
+          "down_limit": 3032.0,
+          "m_ratio": 7.0
+        },
+        "20261202": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261202",
+          "exchange": "DCE",
+          "up_limit": 3397.0,
+          "down_limit": 3013.0,
+          "m_ratio": 7.0
+        },
+        "20261201": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261201",
+          "exchange": "DCE",
+          "up_limit": 3381.0,
+          "down_limit": 2999.0,
+          "m_ratio": 7.0
+        },
+        "20261130": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261130",
+          "exchange": "DCE",
+          "up_limit": 3348.0,
+          "down_limit": 2970.0,
+          "m_ratio": 7.0
+        },
+        "20261127": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261127",
+          "exchange": "DCE",
+          "up_limit": 3314.0,
+          "down_limit": 2940.0,
+          "m_ratio": 7.0
+        },
+        "20261126": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261126",
+          "exchange": "DCE",
+          "up_limit": 3296.0,
+          "down_limit": 2924.0,
+          "m_ratio": 7.0
+        },
+        "20261125": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261125",
+          "exchange": "DCE",
+          "up_limit": 3315.0,
+          "down_limit": 2941.0,
+          "m_ratio": 7.0
+        },
+        "20261124": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261124",
+          "exchange": "DCE",
+          "up_limit": 3289.0,
+          "down_limit": 2917.0,
+          "m_ratio": 7.0
+        },
+        "20261123": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261123",
+          "exchange": "DCE",
+          "up_limit": 3267.0,
+          "down_limit": 2899.0,
+          "m_ratio": 7.0
+        },
+        "20261120": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261120",
+          "exchange": "DCE",
+          "up_limit": 3249.0,
+          "down_limit": 2883.0,
+          "m_ratio": 7.0
+        },
+        "20261119": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261119",
+          "exchange": "DCE",
+          "up_limit": 3281.0,
+          "down_limit": 2911.0,
+          "m_ratio": 7.0
+        },
+        "20261118": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261118",
+          "exchange": "DCE",
+          "up_limit": 3274.0,
+          "down_limit": 2904.0,
+          "m_ratio": 7.0
+        },
+        "20261117": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261117",
+          "exchange": "DCE",
+          "up_limit": 3318.0,
+          "down_limit": 2944.0,
+          "m_ratio": 7.0
+        },
+        "20261116": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261116",
+          "exchange": "DCE",
+          "up_limit": 3316.0,
+          "down_limit": 2942.0,
+          "m_ratio": 7.0
+        },
+        "20261113": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261113",
+          "exchange": "DCE",
+          "up_limit": 3327.0,
+          "down_limit": 2951.0,
+          "m_ratio": 7.0
+        },
+        "20261112": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261112",
+          "exchange": "DCE",
+          "up_limit": 3325.0,
+          "down_limit": 2949.0,
+          "m_ratio": 7.0
+        },
+        "20261111": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261111",
+          "exchange": "DCE",
+          "up_limit": 3257.0,
+          "down_limit": 2889.0,
+          "m_ratio": 7.0
+        },
+        "20261110": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261110",
+          "exchange": "DCE",
+          "up_limit": 3277.0,
+          "down_limit": 2907.0,
+          "m_ratio": 7.0
+        },
+        "20261109": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261109",
+          "exchange": "DCE",
+          "up_limit": 3287.0,
+          "down_limit": 2915.0,
+          "m_ratio": 7.0
+        },
+        "20261106": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261106",
+          "exchange": "DCE",
+          "up_limit": 3302.0,
+          "down_limit": 2930.0,
+          "m_ratio": 7.0
+        },
+        "20261105": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261105",
+          "exchange": "DCE",
+          "up_limit": 3306.0,
+          "down_limit": 2932.0,
+          "m_ratio": 7.0
+        },
+        "20261104": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261104",
+          "exchange": "DCE",
+          "up_limit": 3355.0,
+          "down_limit": 2977.0,
+          "m_ratio": 7.0
+        },
+        "20261103": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261103",
+          "exchange": "DCE",
+          "up_limit": 3378.0,
+          "down_limit": 2996.0,
+          "m_ratio": 7.0
+        },
+        "20261102": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261102",
+          "exchange": "DCE",
+          "up_limit": 3364.0,
+          "down_limit": 2984.0,
+          "m_ratio": 7.0
+        },
+        "20261030": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261030",
+          "exchange": "DCE",
+          "up_limit": 3371.0,
+          "down_limit": 2991.0,
+          "m_ratio": 7.0
+        },
+        "20261029": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261029",
+          "exchange": "DCE",
+          "up_limit": 3401.0,
+          "down_limit": 3017.0,
+          "m_ratio": 7.0
+        },
+        "20261028": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261028",
+          "exchange": "DCE",
+          "up_limit": 3390.0,
+          "down_limit": 3008.0,
+          "m_ratio": 7.0
+        },
+        "20261027": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261027",
+          "exchange": "DCE",
+          "up_limit": 3438.0,
+          "down_limit": 3050.0,
+          "m_ratio": 7.0
+        },
+        "20261026": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261026",
+          "exchange": "DCE",
+          "up_limit": 3468.0,
+          "down_limit": 3076.0,
+          "m_ratio": 7.0
+        }
+      },
+      "fut_daily": {
+        "20261218": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261218",
+          "pre_settle": 3066.0,
+          "settle": 3114.0,
+          "high": 3140.0,
+          "low": 3091.0,
+          "oi": 413899.0
+        },
+        "20261217": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261217",
+          "pre_settle": 3066.0,
+          "settle": 3066.0,
+          "high": 3093.0,
+          "low": 3048.0,
+          "oi": 556168.0
+        },
+        "20261216": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261216",
+          "pre_settle": 3103.0,
+          "settle": 3066.0,
+          "high": 3082.0,
+          "low": 3050.0,
+          "oi": 701172.0
+        },
+        "20261215": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261215",
+          "pre_settle": 3144.0,
+          "settle": 3103.0,
+          "high": 3128.0,
+          "low": 3083.0,
+          "oi": 871902.0
+        },
+        "20261214": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261214",
+          "pre_settle": 3169.0,
+          "settle": 3144.0,
+          "high": 3168.0,
+          "low": 3122.0,
+          "oi": 974448.0
+        },
+        "20261211": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261211",
+          "pre_settle": 3191.0,
+          "settle": 3169.0,
+          "high": 3199.0,
+          "low": 3149.0,
+          "oi": 1063772.0
+        },
+        "20261210": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261210",
+          "pre_settle": 3177.0,
+          "settle": 3191.0,
+          "high": 3203.0,
+          "low": 3181.0,
+          "oi": 1192953.0
+        },
+        "20261209": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261209",
+          "pre_settle": 3156.0,
+          "settle": 3177.0,
+          "high": 3199.0,
+          "low": 3148.0,
+          "oi": 1306512.0
+        },
+        "20261208": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261208",
+          "pre_settle": 3169.0,
+          "settle": 3156.0,
+          "high": 3173.0,
+          "low": 3139.0,
+          "oi": 1363547.0
+        },
+        "20261207": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261207",
+          "pre_settle": 3201.0,
+          "settle": 3169.0,
+          "high": 3182.0,
+          "low": 3158.0,
+          "oi": 1403916.0
+        },
+        "20261204": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261204",
+          "pre_settle": 3236.0,
+          "settle": 3201.0,
+          "high": 3226.0,
+          "low": 3182.0,
+          "oi": 1455977.0
+        },
+        "20261203": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261203",
+          "pre_settle": 3225.0,
+          "settle": 3236.0,
+          "high": 3254.0,
+          "low": 3225.0,
+          "oi": 1537332.0
+        },
+        "20261202": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261202",
+          "pre_settle": 3205.0,
+          "settle": 3225.0,
+          "high": 3243.0,
+          "low": 3202.0,
+          "oi": 1579656.0
+        },
+        "20261201": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261201",
+          "pre_settle": 3190.0,
+          "settle": 3205.0,
+          "high": 3221.0,
+          "low": 3185.0,
+          "oi": 1615867.0
+        },
+        "20261130": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261130",
+          "pre_settle": 3159.0,
+          "settle": 3190.0,
+          "high": 3200.0,
+          "low": 3178.0,
+          "oi": 1648033.0
+        },
+        "20261127": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261127",
+          "pre_settle": 3127.0,
+          "settle": 3159.0,
+          "high": 3184.0,
+          "low": 3127.0,
+          "oi": 1677772.0
+        },
+        "20261126": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261126",
+          "pre_settle": 3110.0,
+          "settle": 3127.0,
+          "high": 3148.0,
+          "low": 3103.0,
+          "oi": 1699193.0
+        },
+        "20261125": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261125",
+          "pre_settle": 3128.0,
+          "settle": 3110.0,
+          "high": 3142.0,
+          "low": 3085.0,
+          "oi": 1765598.0
+        },
+        "20261124": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261124",
+          "pre_settle": 3103.0,
+          "settle": 3128.0,
+          "high": 3143.0,
+          "low": 3114.0,
+          "oi": 1798318.0
+        },
+        "20261123": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261123",
+          "pre_settle": 3083.0,
+          "settle": 3103.0,
+          "high": 3129.0,
+          "low": 3081.0,
+          "oi": 1828585.0
+        },
+        "20261120": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261120",
+          "pre_settle": 3066.0,
+          "settle": 3083.0,
+          "high": 3108.0,
+          "low": 3060.0,
+          "oi": 1863991.0
+        },
+        "20261119": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261119",
+          "pre_settle": 3096.0,
+          "settle": 3066.0,
+          "high": 3090.0,
+          "low": 3041.0,
+          "oi": 1870068.0
+        },
+        "20261118": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261118",
+          "pre_settle": 3089.0,
+          "settle": 3096.0,
+          "high": 3115.0,
+          "low": 3082.0,
+          "oi": 1882969.0
+        },
+        "20261117": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261117",
+          "pre_settle": 3131.0,
+          "settle": 3089.0,
+          "high": 3118.0,
+          "low": 3072.0,
+          "oi": 1890853.0
+        },
+        "20261116": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261116",
+          "pre_settle": 3129.0,
+          "settle": 3131.0,
+          "high": 3163.0,
+          "low": 3103.0,
+          "oi": 1899962.0
+        },
+        "20261113": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261113",
+          "pre_settle": 3139.0,
+          "settle": 3129.0,
+          "high": 3164.0,
+          "low": 3106.0,
+          "oi": 1878990.0
+        },
+        "20261112": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261112",
+          "pre_settle": 3137.0,
+          "settle": 3139.0,
+          "high": 3158.0,
+          "low": 3126.0,
+          "oi": 1869016.0
+        },
+        "20261111": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261111",
+          "pre_settle": 3073.0,
+          "settle": 3137.0,
+          "high": 3170.0,
+          "low": 3069.0,
+          "oi": 1862901.0
+        },
+        "20261110": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261110",
+          "pre_settle": 3092.0,
+          "settle": 3073.0,
+          "high": 3096.0,
+          "low": 3053.0,
+          "oi": 1888148.0
+        },
+        "20261109": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261109",
+          "pre_settle": 3101.0,
+          "settle": 3092.0,
+          "high": 3113.0,
+          "low": 3070.0,
+          "oi": 1917119.0
+        },
+        "20261106": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261106",
+          "pre_settle": 3116.0,
+          "settle": 3101.0,
+          "high": 3136.0,
+          "low": 3077.0,
+          "oi": 1900615.0
+        },
+        "20261105": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261105",
+          "pre_settle": 3119.0,
+          "settle": 3116.0,
+          "high": 3137.0,
+          "low": 3094.0,
+          "oi": 1901816.0
+        },
+        "20261104": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261104",
+          "pre_settle": 3166.0,
+          "settle": 3119.0,
+          "high": 3145.0,
+          "low": 3092.0,
+          "oi": 1937921.0
+        },
+        "20261103": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261103",
+          "pre_settle": 3187.0,
+          "settle": 3166.0,
+          "high": 3204.0,
+          "low": 3138.0,
+          "oi": 2007418.0
+        },
+        "20261102": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261102",
+          "pre_settle": 3174.0,
+          "settle": 3187.0,
+          "high": 3201.0,
+          "low": 3166.0,
+          "oi": 2032150.0
+        },
+        "20261030": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261030",
+          "pre_settle": 3181.0,
+          "settle": 3174.0,
+          "high": 3199.0,
+          "low": 3150.0,
+          "oi": 2050477.0
+        },
+        "20261029": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261029",
+          "pre_settle": 3209.0,
+          "settle": 3181.0,
+          "high": 3213.0,
+          "low": 3158.0,
+          "oi": 2099452.0
+        },
+        "20261028": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261028",
+          "pre_settle": 3199.0,
+          "settle": 3209.0,
+          "high": 3219.0,
+          "low": 3192.0,
+          "oi": 2099138.0
+        },
+        "20261027": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261027",
+          "pre_settle": 3244.0,
+          "settle": 3199.0,
+          "high": 3218.0,
+          "low": 3175.0,
+          "oi": 2113148.0
+        },
+        "20261026": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261026",
+          "pre_settle": 3272.0,
+          "settle": 3244.0,
+          "high": 3285.0,
+          "low": 3221.0,
+          "oi": 2193156.0
+        }
+      },
+      "fut_settle": {
+        "20261218": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261218",
+          "exchange": "DCE",
+          "settle": 3114.0,
+          "long_margin_rate": 0.1,
+          "short_margin_rate": 0.1,
+          "b_hedging_margin_rate": 0.1,
+          "s_hedging_margin_rate": 0.1
+        },
+        "20261217": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261217",
+          "exchange": "DCE",
+          "settle": 3066.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261216": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261216",
+          "exchange": "DCE",
+          "settle": 3066.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261215": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261215",
+          "exchange": "DCE",
+          "settle": 3103.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261214": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261214",
+          "exchange": "DCE",
+          "settle": 3144.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261211": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261211",
+          "exchange": "DCE",
+          "settle": 3169.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261210": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261210",
+          "exchange": "DCE",
+          "settle": 3191.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261209": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261209",
+          "exchange": "DCE",
+          "settle": 3177.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261208": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261208",
+          "exchange": "DCE",
+          "settle": 3156.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261207": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261207",
+          "exchange": "DCE",
+          "settle": 3169.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261204": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261204",
+          "exchange": "DCE",
+          "settle": 3201.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261203": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261203",
+          "exchange": "DCE",
+          "settle": 3236.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261202": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261202",
+          "exchange": "DCE",
+          "settle": 3225.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261201": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261201",
+          "exchange": "DCE",
+          "settle": 3205.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261130": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261130",
+          "exchange": "DCE",
+          "settle": 3190.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261127": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261127",
+          "exchange": "DCE",
+          "settle": 3159.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261126": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261126",
+          "exchange": "DCE",
+          "settle": 3127.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261125": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261125",
+          "exchange": "DCE",
+          "settle": 3110.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261124": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261124",
+          "exchange": "DCE",
+          "settle": 3128.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261123": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261123",
+          "exchange": "DCE",
+          "settle": 3103.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261120": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261120",
+          "exchange": "DCE",
+          "settle": 3083.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261119": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261119",
+          "exchange": "DCE",
+          "settle": 3066.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261118": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261118",
+          "exchange": "DCE",
+          "settle": 3096.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261117": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261117",
+          "exchange": "DCE",
+          "settle": 3089.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261116": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261116",
+          "exchange": "DCE",
+          "settle": 3131.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261113": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261113",
+          "exchange": "DCE",
+          "settle": 3129.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261112": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261112",
+          "exchange": "DCE",
+          "settle": 3139.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261111": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261111",
+          "exchange": "DCE",
+          "settle": 3137.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261110": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261110",
+          "exchange": "DCE",
+          "settle": 3073.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261109": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261109",
+          "exchange": "DCE",
+          "settle": 3092.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261106": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261106",
+          "exchange": "DCE",
+          "settle": 3101.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261105": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261105",
+          "exchange": "DCE",
+          "settle": 3116.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261104": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261104",
+          "exchange": "DCE",
+          "settle": 3119.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261103": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261103",
+          "exchange": "DCE",
+          "settle": 3166.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261102": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261102",
+          "exchange": "DCE",
+          "settle": 3187.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261030": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261030",
+          "exchange": "DCE",
+          "settle": 3174.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261029": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261029",
+          "exchange": "DCE",
+          "settle": 3181.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261028": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261028",
+          "exchange": "DCE",
+          "settle": 3209.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261027": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261027",
+          "exchange": "DCE",
+          "settle": 3199.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261026": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261026",
+          "exchange": "DCE",
+          "settle": 3244.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        }
+      },
+      "fut_trade_param_dce": {
+        "20261218": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261218",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3249.0,
+          "fall_limit": 2883.0,
+          "client_buy_posi_quota": 27808.0
+        },
+        "20261217": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261217",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3249.0,
+          "fall_limit": 2883.0,
+          "client_buy_posi_quota": 35058.0
+        },
+        "20261216": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261216",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3289.0,
+          "fall_limit": 2917.0,
+          "client_buy_posi_quota": 43595.0
+        },
+        "20261215": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261215",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3332.0,
+          "fall_limit": 2956.0,
+          "client_buy_posi_quota": 48722.0
+        },
+        "20261214": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261214",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3359.0,
+          "fall_limit": 2979.0,
+          "client_buy_posi_quota": 53188.0
+        },
+        "20261211": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261211",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3382.0,
+          "fall_limit": 3000.0,
+          "client_buy_posi_quota": 59647.0
+        },
+        "20261210": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261210",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3367.0,
+          "fall_limit": 2987.0,
+          "client_buy_posi_quota": 65325.0
+        },
+        "20261209": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261209",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3345.0,
+          "fall_limit": 2967.0,
+          "client_buy_posi_quota": 68177.0
+        },
+        "20261208": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261208",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3345.0,
+          "fall_limit": 2967.0,
+          "client_buy_posi_quota": 68177.0
+        },
+        "20261207": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261207",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3359.0,
+          "fall_limit": 2979.0,
+          "client_buy_posi_quota": 70195.0
+        },
+        "20261204": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261204",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3393.0,
+          "fall_limit": 3009.0,
+          "client_buy_posi_quota": 72798.0
+        },
+        "20261203": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261203",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3430.0,
+          "fall_limit": 3042.0,
+          "client_buy_posi_quota": 76866.0
+        },
+        "20261202": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261202",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3418.0,
+          "fall_limit": 3032.0,
+          "client_buy_posi_quota": 78982.0
+        },
+        "20261201": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261201",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3397.0,
+          "fall_limit": 3013.0,
+          "client_buy_posi_quota": 80793.0
+        },
+        "20261130": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261130",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3381.0,
+          "fall_limit": 2999.0,
+          "client_buy_posi_quota": 82401.0
+        },
+        "20261127": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261127",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3348.0,
+          "fall_limit": 2970.0,
+          "client_buy_posi_quota": 83888.0
+        },
+        "20261126": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261126",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3314.0,
+          "fall_limit": 2940.0,
+          "client_buy_posi_quota": 84959.0
+        },
+        "20261125": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261125",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3296.0,
+          "fall_limit": 2924.0,
+          "client_buy_posi_quota": 88279.0
+        },
+        "20261124": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261124",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3315.0,
+          "fall_limit": 2941.0,
+          "client_buy_posi_quota": 89915.0
+        },
+        "20261123": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261123",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3289.0,
+          "fall_limit": 2917.0,
+          "client_buy_posi_quota": 91429.0
+        },
+        "20261120": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261120",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3267.0,
+          "fall_limit": 2899.0,
+          "client_buy_posi_quota": 93199.0
+        },
+        "20261119": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261119",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3249.0,
+          "fall_limit": 2883.0,
+          "client_buy_posi_quota": 93503.0
+        },
+        "20261118": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261118",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3281.0,
+          "fall_limit": 2911.0,
+          "client_buy_posi_quota": 94148.0
+        },
+        "20261117": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261117",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3274.0,
+          "fall_limit": 2904.0,
+          "client_buy_posi_quota": 94542.0
+        },
+        "20261116": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261116",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3318.0,
+          "fall_limit": 2944.0,
+          "client_buy_posi_quota": 94998.0
+        },
+        "20261113": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261113",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3316.0,
+          "fall_limit": 2942.0,
+          "client_buy_posi_quota": 93949.0
+        },
+        "20261112": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261112",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3327.0,
+          "fall_limit": 2951.0,
+          "client_buy_posi_quota": 93450.0
+        },
+        "20261111": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261111",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3325.0,
+          "fall_limit": 2949.0,
+          "client_buy_posi_quota": 93145.0
+        },
+        "20261110": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261110",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3257.0,
+          "fall_limit": 2889.0,
+          "client_buy_posi_quota": 94407.0
+        },
+        "20261109": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261109",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3277.0,
+          "fall_limit": 2907.0,
+          "client_buy_posi_quota": 95855.0
+        },
+        "20261106": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261106",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3287.0,
+          "fall_limit": 2915.0,
+          "client_buy_posi_quota": 95030.0
+        },
+        "20261105": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261105",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3302.0,
+          "fall_limit": 2930.0,
+          "client_buy_posi_quota": 95090.0
+        },
+        "20261104": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261104",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3306.0,
+          "fall_limit": 2932.0,
+          "client_buy_posi_quota": 96896.0
+        },
+        "20261103": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261103",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3355.0,
+          "fall_limit": 2977.0,
+          "client_buy_posi_quota": 100370.0
+        },
+        "20261102": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261102",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3378.0,
+          "fall_limit": 2996.0,
+          "client_buy_posi_quota": 101607.0
+        },
+        "20261030": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261030",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3364.0,
+          "fall_limit": 2984.0,
+          "client_buy_posi_quota": 102523.0
+        },
+        "20261029": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261029",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3371.0,
+          "fall_limit": 2991.0,
+          "client_buy_posi_quota": 104972.0
+        },
+        "20261028": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261028",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3401.0,
+          "fall_limit": 3017.0,
+          "client_buy_posi_quota": 104956.0
+        },
+        "20261027": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261027",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3390.0,
+          "fall_limit": 3008.0,
+          "client_buy_posi_quota": 105657.0
+        },
+        "20261026": {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261026",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3438.0,
+          "fall_limit": 3050.0,
+          "client_buy_posi_quota": 109657.0
+        }
+      }
+    },
+    "M2705.DCE": {
+      "ft_limit": {
+        "20261218": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261218",
+          "exchange": "DCE",
+          "up_limit": 3018.0,
+          "down_limit": 2678.0,
+          "m_ratio": 7.0
+        },
+        "20261217": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261217",
+          "exchange": "DCE",
+          "up_limit": 3011.0,
+          "down_limit": 2671.0,
+          "m_ratio": 7.0
+        },
+        "20261216": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261216",
+          "exchange": "DCE",
+          "up_limit": 3028.0,
+          "down_limit": 2686.0,
+          "m_ratio": 7.0
+        },
+        "20261215": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261215",
+          "exchange": "DCE",
+          "up_limit": 3068.0,
+          "down_limit": 2722.0,
+          "m_ratio": 7.0
+        },
+        "20261214": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261214",
+          "exchange": "DCE",
+          "up_limit": 3094.0,
+          "down_limit": 2744.0,
+          "m_ratio": 7.0
+        },
+        "20261211": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261211",
+          "exchange": "DCE",
+          "up_limit": 3107.0,
+          "down_limit": 2757.0,
+          "m_ratio": 7.0
+        },
+        "20261210": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261210",
+          "exchange": "DCE",
+          "up_limit": 3086.0,
+          "down_limit": 2738.0,
+          "m_ratio": 7.0
+        },
+        "20261209": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261209",
+          "exchange": "DCE",
+          "up_limit": 3070.0,
+          "down_limit": 2724.0,
+          "m_ratio": 7.0
+        },
+        "20261208": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261208",
+          "exchange": "DCE",
+          "up_limit": 3070.0,
+          "down_limit": 2724.0,
+          "m_ratio": 7.0
+        },
+        "20261207": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261207",
+          "exchange": "DCE",
+          "up_limit": 3088.0,
+          "down_limit": 2740.0,
+          "m_ratio": 7.0
+        },
+        "20261204": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261204",
+          "exchange": "DCE",
+          "up_limit": 3115.0,
+          "down_limit": 2763.0,
+          "m_ratio": 7.0
+        },
+        "20261203": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261203",
+          "exchange": "DCE",
+          "up_limit": 3110.0,
+          "down_limit": 2758.0,
+          "m_ratio": 7.0
+        },
+        "20261202": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261202",
+          "exchange": "DCE",
+          "up_limit": 3083.0,
+          "down_limit": 2735.0,
+          "m_ratio": 7.0
+        },
+        "20261201": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261201",
+          "exchange": "DCE",
+          "up_limit": 3071.0,
+          "down_limit": 2725.0,
+          "m_ratio": 7.0
+        },
+        "20261130": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261130",
+          "exchange": "DCE",
+          "up_limit": 3042.0,
+          "down_limit": 2698.0,
+          "m_ratio": 7.0
+        },
+        "20261127": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261127",
+          "exchange": "DCE",
+          "up_limit": 3014.0,
+          "down_limit": 2674.0,
+          "m_ratio": 7.0
+        },
+        "20261126": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261126",
+          "exchange": "DCE",
+          "up_limit": 2998.0,
+          "down_limit": 2660.0,
+          "m_ratio": 7.0
+        },
+        "20261125": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261125",
+          "exchange": "DCE",
+          "up_limit": 3005.0,
+          "down_limit": 2665.0,
+          "m_ratio": 7.0
+        },
+        "20261124": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261124",
+          "exchange": "DCE",
+          "up_limit": 2987.0,
+          "down_limit": 2649.0,
+          "m_ratio": 7.0
+        },
+        "20261123": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261123",
+          "exchange": "DCE",
+          "up_limit": 2976.0,
+          "down_limit": 2640.0,
+          "m_ratio": 7.0
+        },
+        "20261120": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261120",
+          "exchange": "DCE",
+          "up_limit": 2968.0,
+          "down_limit": 2632.0,
+          "m_ratio": 7.0
+        },
+        "20261119": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261119",
+          "exchange": "DCE",
+          "up_limit": 2991.0,
+          "down_limit": 2653.0,
+          "m_ratio": 7.0
+        },
+        "20261118": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261118",
+          "exchange": "DCE",
+          "up_limit": 2988.0,
+          "down_limit": 2650.0,
+          "m_ratio": 7.0
+        },
+        "20261117": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261117",
+          "exchange": "DCE",
+          "up_limit": 2999.0,
+          "down_limit": 2661.0,
+          "m_ratio": 7.0
+        },
+        "20261116": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261116",
+          "exchange": "DCE",
+          "up_limit": 2997.0,
+          "down_limit": 2659.0,
+          "m_ratio": 7.0
+        },
+        "20261113": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261113",
+          "exchange": "DCE",
+          "up_limit": 3010.0,
+          "down_limit": 2670.0,
+          "m_ratio": 7.0
+        },
+        "20261112": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261112",
+          "exchange": "DCE",
+          "up_limit": 3000.0,
+          "down_limit": 2662.0,
+          "m_ratio": 7.0
+        },
+        "20261111": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261111",
+          "exchange": "DCE",
+          "up_limit": 2970.0,
+          "down_limit": 2634.0,
+          "m_ratio": 7.0
+        },
+        "20261110": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261110",
+          "exchange": "DCE",
+          "up_limit": 2969.0,
+          "down_limit": 2633.0,
+          "m_ratio": 7.0
+        },
+        "20261109": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261109",
+          "exchange": "DCE",
+          "up_limit": 2966.0,
+          "down_limit": 2632.0,
+          "m_ratio": 7.0
+        },
+        "20261106": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261106",
+          "exchange": "DCE",
+          "up_limit": 2966.0,
+          "down_limit": 2632.0,
+          "m_ratio": 7.0
+        },
+        "20261105": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261105",
+          "exchange": "DCE",
+          "up_limit": 2961.0,
+          "down_limit": 2627.0,
+          "m_ratio": 7.0
+        },
+        "20261104": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261104",
+          "exchange": "DCE",
+          "up_limit": 2982.0,
+          "down_limit": 2646.0,
+          "m_ratio": 7.0
+        },
+        "20261103": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261103",
+          "exchange": "DCE",
+          "up_limit": 2998.0,
+          "down_limit": 2660.0,
+          "m_ratio": 7.0
+        },
+        "20261102": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261102",
+          "exchange": "DCE",
+          "up_limit": 2997.0,
+          "down_limit": 2659.0,
+          "m_ratio": 7.0
+        },
+        "20261030": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261030",
+          "exchange": "DCE",
+          "up_limit": 2999.0,
+          "down_limit": 2661.0,
+          "m_ratio": 7.0
+        },
+        "20261029": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261029",
+          "exchange": "DCE",
+          "up_limit": 3026.0,
+          "down_limit": 2684.0,
+          "m_ratio": 7.0
+        },
+        "20261028": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261028",
+          "exchange": "DCE",
+          "up_limit": 3016.0,
+          "down_limit": 2676.0,
+          "m_ratio": 7.0
+        },
+        "20261027": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261027",
+          "exchange": "DCE",
+          "up_limit": 3043.0,
+          "down_limit": 2699.0,
+          "m_ratio": 7.0
+        },
+        "20261026": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261026",
+          "exchange": "DCE",
+          "up_limit": 3062.0,
+          "down_limit": 2716.0,
+          "m_ratio": 7.0
+        }
+      },
+      "fut_daily": {
+        "20261218": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261218",
+          "pre_settle": 2848.0,
+          "settle": 2896.0,
+          "high": 2921.0,
+          "low": 2861.0,
+          "oi": 1912208.0
+        },
+        "20261217": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261217",
+          "pre_settle": 2841.0,
+          "settle": 2848.0,
+          "high": 2865.0,
+          "low": 2835.0,
+          "oi": 1948108.0
+        },
+        "20261216": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261216",
+          "pre_settle": 2857.0,
+          "settle": 2841.0,
+          "high": 2858.0,
+          "low": 2831.0,
+          "oi": 1877179.0
+        },
+        "20261215": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261215",
+          "pre_settle": 2895.0,
+          "settle": 2857.0,
+          "high": 2878.0,
+          "low": 2838.0,
+          "oi": 1836489.0
+        },
+        "20261214": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261214",
+          "pre_settle": 2919.0,
+          "settle": 2895.0,
+          "high": 2918.0,
+          "low": 2873.0,
+          "oi": 1751927.0
+        },
+        "20261211": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261211",
+          "pre_settle": 2932.0,
+          "settle": 2919.0,
+          "high": 2949.0,
+          "low": 2896.0,
+          "oi": 1668886.0
+        },
+        "20261210": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261210",
+          "pre_settle": 2912.0,
+          "settle": 2932.0,
+          "high": 2941.0,
+          "low": 2923.0,
+          "oi": 1587707.0
+        },
+        "20261209": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261209",
+          "pre_settle": 2897.0,
+          "settle": 2912.0,
+          "high": 2931.0,
+          "low": 2888.0,
+          "oi": 1459358.0
+        },
+        "20261208": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261208",
+          "pre_settle": 2897.0,
+          "settle": 2897.0,
+          "high": 2912.0,
+          "low": 2881.0,
+          "oi": 1393930.0
+        },
+        "20261207": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261207",
+          "pre_settle": 2914.0,
+          "settle": 2897.0,
+          "high": 2908.0,
+          "low": 2886.0,
+          "oi": 1350675.0
+        },
+        "20261204": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261204",
+          "pre_settle": 2939.0,
+          "settle": 2914.0,
+          "high": 2937.0,
+          "low": 2898.0,
+          "oi": 1307761.0
+        },
+        "20261203": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261203",
+          "pre_settle": 2934.0,
+          "settle": 2939.0,
+          "high": 2949.0,
+          "low": 2927.0,
+          "oi": 1297842.0
+        },
+        "20261202": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261202",
+          "pre_settle": 2909.0,
+          "settle": 2934.0,
+          "high": 2950.0,
+          "low": 2910.0,
+          "oi": 1280496.0
+        },
+        "20261201": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261201",
+          "pre_settle": 2898.0,
+          "settle": 2909.0,
+          "high": 2921.0,
+          "low": 2893.0,
+          "oi": 1223191.0
+        },
+        "20261130": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261130",
+          "pre_settle": 2870.0,
+          "settle": 2898.0,
+          "high": 2908.0,
+          "low": 2882.0,
+          "oi": 1207975.0
+        },
+        "20261127": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261127",
+          "pre_settle": 2844.0,
+          "settle": 2870.0,
+          "high": 2887.0,
+          "low": 2845.0,
+          "oi": 1192387.0
+        },
+        "20261126": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261126",
+          "pre_settle": 2829.0,
+          "settle": 2844.0,
+          "high": 2857.0,
+          "low": 2825.0,
+          "oi": 1171484.0
+        },
+        "20261125": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261125",
+          "pre_settle": 2835.0,
+          "settle": 2829.0,
+          "high": 2848.0,
+          "low": 2816.0,
+          "oi": 1189186.0
+        },
+        "20261124": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261124",
+          "pre_settle": 2818.0,
+          "settle": 2835.0,
+          "high": 2847.0,
+          "low": 2824.0,
+          "oi": 1163427.0
+        },
+        "20261123": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261123",
+          "pre_settle": 2808.0,
+          "settle": 2818.0,
+          "high": 2836.0,
+          "low": 2804.0,
+          "oi": 1164757.0
+        },
+        "20261120": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261120",
+          "pre_settle": 2800.0,
+          "settle": 2808.0,
+          "high": 2828.0,
+          "low": 2792.0,
+          "oi": 1184279.0
+        },
+        "20261119": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261119",
+          "pre_settle": 2822.0,
+          "settle": 2800.0,
+          "high": 2818.0,
+          "low": 2786.0,
+          "oi": 1162546.0
+        },
+        "20261118": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261118",
+          "pre_settle": 2819.0,
+          "settle": 2822.0,
+          "high": 2837.0,
+          "low": 2814.0,
+          "oi": 1128358.0
+        },
+        "20261117": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261117",
+          "pre_settle": 2830.0,
+          "settle": 2819.0,
+          "high": 2829.0,
+          "low": 2812.0,
+          "oi": 1126144.0
+        },
+        "20261116": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261116",
+          "pre_settle": 2828.0,
+          "settle": 2830.0,
+          "high": 2847.0,
+          "low": 2819.0,
+          "oi": 1151929.0
+        },
+        "20261113": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261113",
+          "pre_settle": 2840.0,
+          "settle": 2828.0,
+          "high": 2838.0,
+          "low": 2819.0,
+          "oi": 1149216.0
+        },
+        "20261112": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261112",
+          "pre_settle": 2831.0,
+          "settle": 2840.0,
+          "high": 2849.0,
+          "low": 2829.0,
+          "oi": 1140551.0
+        },
+        "20261111": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261111",
+          "pre_settle": 2802.0,
+          "settle": 2831.0,
+          "high": 2854.0,
+          "low": 2791.0,
+          "oi": 1152000.0
+        },
+        "20261110": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261110",
+          "pre_settle": 2801.0,
+          "settle": 2802.0,
+          "high": 2810.0,
+          "low": 2795.0,
+          "oi": 1158295.0
+        },
+        "20261109": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261109",
+          "pre_settle": 2799.0,
+          "settle": 2801.0,
+          "high": 2815.0,
+          "low": 2791.0,
+          "oi": 1103647.0
+        },
+        "20261106": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261106",
+          "pre_settle": 2799.0,
+          "settle": 2799.0,
+          "high": 2818.0,
+          "low": 2788.0,
+          "oi": 1089794.0
+        },
+        "20261105": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261105",
+          "pre_settle": 2794.0,
+          "settle": 2799.0,
+          "high": 2814.0,
+          "low": 2787.0,
+          "oi": 1085881.0
+        },
+        "20261104": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261104",
+          "pre_settle": 2814.0,
+          "settle": 2794.0,
+          "high": 2809.0,
+          "low": 2784.0,
+          "oi": 1061500.0
+        },
+        "20261103": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261103",
+          "pre_settle": 2829.0,
+          "settle": 2814.0,
+          "high": 2840.0,
+          "low": 2802.0,
+          "oi": 1030921.0
+        },
+        "20261102": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261102",
+          "pre_settle": 2828.0,
+          "settle": 2829.0,
+          "high": 2839.0,
+          "low": 2814.0,
+          "oi": 1015937.0
+        },
+        "20261030": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261030",
+          "pre_settle": 2830.0,
+          "settle": 2828.0,
+          "high": 2842.0,
+          "low": 2814.0,
+          "oi": 1000280.0
+        },
+        "20261029": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261029",
+          "pre_settle": 2855.0,
+          "settle": 2830.0,
+          "high": 2855.0,
+          "low": 2818.0,
+          "oi": 984200.0
+        },
+        "20261028": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261028",
+          "pre_settle": 2846.0,
+          "settle": 2855.0,
+          "high": 2870.0,
+          "low": 2847.0,
+          "oi": 959012.0
+        },
+        "20261027": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261027",
+          "pre_settle": 2871.0,
+          "settle": 2846.0,
+          "high": 2864.0,
+          "low": 2824.0,
+          "oi": 940318.0
+        },
+        "20261026": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261026",
+          "pre_settle": 2889.0,
+          "settle": 2871.0,
+          "high": 2906.0,
+          "low": 2855.0,
+          "oi": 906963.0
+        }
+      },
+      "fut_settle": {
+        "20261218": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261218",
+          "exchange": "DCE",
+          "settle": 2896.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261217": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261217",
+          "exchange": "DCE",
+          "settle": 2848.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261216": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261216",
+          "exchange": "DCE",
+          "settle": 2841.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261215": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261215",
+          "exchange": "DCE",
+          "settle": 2857.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261214": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261214",
+          "exchange": "DCE",
+          "settle": 2895.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261211": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261211",
+          "exchange": "DCE",
+          "settle": 2919.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261210": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261210",
+          "exchange": "DCE",
+          "settle": 2932.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261209": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261209",
+          "exchange": "DCE",
+          "settle": 2912.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261208": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261208",
+          "exchange": "DCE",
+          "settle": 2897.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261207": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261207",
+          "exchange": "DCE",
+          "settle": 2897.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261204": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261204",
+          "exchange": "DCE",
+          "settle": 2914.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261203": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261203",
+          "exchange": "DCE",
+          "settle": 2939.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261202": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261202",
+          "exchange": "DCE",
+          "settle": 2934.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261201": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261201",
+          "exchange": "DCE",
+          "settle": 2909.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261130": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261130",
+          "exchange": "DCE",
+          "settle": 2898.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261127": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261127",
+          "exchange": "DCE",
+          "settle": 2870.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261126": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261126",
+          "exchange": "DCE",
+          "settle": 2844.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261125": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261125",
+          "exchange": "DCE",
+          "settle": 2829.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261124": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261124",
+          "exchange": "DCE",
+          "settle": 2835.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261123": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261123",
+          "exchange": "DCE",
+          "settle": 2818.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261120": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261120",
+          "exchange": "DCE",
+          "settle": 2808.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261119": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261119",
+          "exchange": "DCE",
+          "settle": 2800.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261118": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261118",
+          "exchange": "DCE",
+          "settle": 2822.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261117": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261117",
+          "exchange": "DCE",
+          "settle": 2819.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261116": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261116",
+          "exchange": "DCE",
+          "settle": 2830.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261113": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261113",
+          "exchange": "DCE",
+          "settle": 2828.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261112": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261112",
+          "exchange": "DCE",
+          "settle": 2840.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261111": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261111",
+          "exchange": "DCE",
+          "settle": 2831.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261110": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261110",
+          "exchange": "DCE",
+          "settle": 2802.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261109": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261109",
+          "exchange": "DCE",
+          "settle": 2801.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261106": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261106",
+          "exchange": "DCE",
+          "settle": 2799.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261105": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261105",
+          "exchange": "DCE",
+          "settle": 2799.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261104": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261104",
+          "exchange": "DCE",
+          "settle": 2794.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261103": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261103",
+          "exchange": "DCE",
+          "settle": 2814.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261102": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261102",
+          "exchange": "DCE",
+          "settle": 2829.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261030": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261030",
+          "exchange": "DCE",
+          "settle": 2828.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261029": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261029",
+          "exchange": "DCE",
+          "settle": 2830.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261028": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261028",
+          "exchange": "DCE",
+          "settle": 2855.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261027": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261027",
+          "exchange": "DCE",
+          "settle": 2846.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        },
+        "20261026": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261026",
+          "exchange": "DCE",
+          "settle": 2871.0,
+          "long_margin_rate": 0.07,
+          "short_margin_rate": 0.07,
+          "b_hedging_margin_rate": 0.07,
+          "s_hedging_margin_rate": 0.07
+        }
+      },
+      "fut_trade_param_dce": {
+        "20261218": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261218",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3018.0,
+          "fall_limit": 2678.0,
+          "client_buy_posi_quota": 97405.0
+        },
+        "20261217": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261217",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3011.0,
+          "fall_limit": 2671.0,
+          "client_buy_posi_quota": 93858.0
+        },
+        "20261216": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261216",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3028.0,
+          "fall_limit": 2686.0,
+          "client_buy_posi_quota": 91824.0
+        },
+        "20261215": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261215",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3068.0,
+          "fall_limit": 2722.0,
+          "client_buy_posi_quota": 87596.0
+        },
+        "20261214": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261214",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3094.0,
+          "fall_limit": 2744.0,
+          "client_buy_posi_quota": 83444.0
+        },
+        "20261211": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261211",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3107.0,
+          "fall_limit": 2757.0,
+          "client_buy_posi_quota": 79385.0
+        },
+        "20261210": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261210",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3086.0,
+          "fall_limit": 2738.0,
+          "client_buy_posi_quota": 72967.0
+        },
+        "20261209": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261209",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3070.0,
+          "fall_limit": 2724.0,
+          "client_buy_posi_quota": 69696.0
+        },
+        "20261208": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261208",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3070.0,
+          "fall_limit": 2724.0,
+          "client_buy_posi_quota": 69696.0
+        },
+        "20261207": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261207",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3070.0,
+          "fall_limit": 2724.0,
+          "client_buy_posi_quota": 67533.0
+        },
+        "20261204": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261204",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3088.0,
+          "fall_limit": 2740.0,
+          "client_buy_posi_quota": 65388.0
+        },
+        "20261203": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261203",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3115.0,
+          "fall_limit": 2763.0,
+          "client_buy_posi_quota": 64892.0
+        },
+        "20261202": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261202",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3110.0,
+          "fall_limit": 2758.0,
+          "client_buy_posi_quota": 64024.0
+        },
+        "20261201": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261201",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3083.0,
+          "fall_limit": 2735.0,
+          "client_buy_posi_quota": 61159.0
+        },
+        "20261130": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261130",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3071.0,
+          "fall_limit": 2725.0,
+          "client_buy_posi_quota": 60398.0
+        },
+        "20261127": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261127",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3042.0,
+          "fall_limit": 2698.0,
+          "client_buy_posi_quota": 59619.0
+        },
+        "20261126": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261126",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3014.0,
+          "fall_limit": 2674.0,
+          "client_buy_posi_quota": 58574.0
+        },
+        "20261125": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261125",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2998.0,
+          "fall_limit": 2660.0,
+          "client_buy_posi_quota": 59459.0
+        },
+        "20261124": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261124",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3005.0,
+          "fall_limit": 2665.0,
+          "client_buy_posi_quota": 58171.0
+        },
+        "20261123": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261123",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2987.0,
+          "fall_limit": 2649.0,
+          "client_buy_posi_quota": 58237.0
+        },
+        "20261120": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261120",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2976.0,
+          "fall_limit": 2640.0,
+          "client_buy_posi_quota": 59213.0
+        },
+        "20261119": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261119",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2968.0,
+          "fall_limit": 2632.0,
+          "client_buy_posi_quota": 58127.0
+        },
+        "20261118": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261118",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2991.0,
+          "fall_limit": 2653.0,
+          "client_buy_posi_quota": 56417.0
+        },
+        "20261117": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261117",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2988.0,
+          "fall_limit": 2650.0,
+          "client_buy_posi_quota": 56307.0
+        },
+        "20261116": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261116",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2999.0,
+          "fall_limit": 2661.0,
+          "client_buy_posi_quota": 57596.0
+        },
+        "20261113": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261113",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2997.0,
+          "fall_limit": 2659.0,
+          "client_buy_posi_quota": 57460.0
+        },
+        "20261112": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261112",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3010.0,
+          "fall_limit": 2670.0,
+          "client_buy_posi_quota": 57027.0
+        },
+        "20261111": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261111",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3000.0,
+          "fall_limit": 2662.0,
+          "client_buy_posi_quota": 57600.0
+        },
+        "20261110": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261110",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2970.0,
+          "fall_limit": 2634.0,
+          "client_buy_posi_quota": 57914.0
+        },
+        "20261109": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261109",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2969.0,
+          "fall_limit": 2633.0,
+          "client_buy_posi_quota": 55182.0
+        },
+        "20261106": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261106",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2966.0,
+          "fall_limit": 2632.0,
+          "client_buy_posi_quota": 54489.0
+        },
+        "20261105": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261105",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2966.0,
+          "fall_limit": 2632.0,
+          "client_buy_posi_quota": 54294.0
+        },
+        "20261104": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261104",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2961.0,
+          "fall_limit": 2627.0,
+          "client_buy_posi_quota": 53075.0
+        },
+        "20261103": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261103",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2982.0,
+          "fall_limit": 2646.0,
+          "client_buy_posi_quota": 51546.0
+        },
+        "20261102": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261102",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2998.0,
+          "fall_limit": 2660.0,
+          "client_buy_posi_quota": 50796.0
+        },
+        "20261030": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261030",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2997.0,
+          "fall_limit": 2659.0,
+          "client_buy_posi_quota": 50014.0
+        },
+        "20261029": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261029",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 2999.0,
+          "fall_limit": 2661.0,
+          "client_buy_posi_quota": 49210.0
+        },
+        "20261028": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261028",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3026.0,
+          "fall_limit": 2684.0,
+          "client_buy_posi_quota": 47950.0
+        },
+        "20261027": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261027",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3016.0,
+          "fall_limit": 2676.0,
+          "client_buy_posi_quota": 47015.0
+        },
+        "20261026": {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261026",
+          "exchange": "DCE",
+          "trade_type": "期货",
+          "type": "分开限仓",
+          "spec_buy_rate": 0.07,
+          "hedge_buy_rate": 0.07,
+          "rise_limit_rate": 0.06,
+          "rise_limit": 3043.0,
+          "fall_limit": 2699.0,
+          "client_buy_posi_quota": 45348.0
+        }
+      }
+    }
+  }
+}

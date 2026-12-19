@@ -1,0 +1,501 @@
+{
+  "generator": "codex",
+  "evaluated_at": "2026-12-19T19:08:28.841383+08:00",
+  "source": "Tushare Pro",
+  "observed_at": "2026-12-19T18:53:23.524550+08:00",
+  "range": [
+    "20261026",
+    "20261218"
+  ],
+  "raw_file": "2026-12-19-dce-parameters-codex.json",
+  "raw_sha256": "ce0d2c9cc69674bac4e52f663af4ea1c229c8d5ec2df1c2aa4a5d2ec4b2a48c0",
+  "before_git_blob": "96dbcc42b720a315d702a75bb5a0ecb5a309e408",
+  "scripts_sha256": {
+    "futures_public_risk.py": "a099dbf2d733ca4da5e032ec0a2833cd0b4146fc0ee92e41712b74b5cb642276",
+    "futures_refresh.py": "4ac07cbbd59c535d6a1e67b6bdc5cc963d8529dc99f0716cfdb387ad0d222eee",
+    "future_data.py": "2a0bc54eff69de94b7c96804e74154c42fbb9b3fd58642814e0d16c13bc6a261",
+    "futures_coverage.py": "aaff11af67e389414095a3d9fa594ad035e1fd16888a7f8cfbc75a57965c2391",
+    "verify_futures_public_risk.py": "62139ef9dfdaa098a9b6f109ed6e942b2ff3a298d983c35e61077686ef547316"
+  },
+  "rule_page": "https://www.hongtaqh.com/tzzjy/zcfg/zlgz/202511/20251117_11189.html",
+  "dce_original_daily_tables_obtained": false,
+  "comparison": {
+    "M2701.DCE": {
+      "old_session": {
+        "matched": 32,
+        "missing": 6,
+        "wrong": 1
+      },
+      "new_verified": 39,
+      "new_basis": {
+        "prior_settlement": 31,
+        "both_confirmed": 1,
+        "session_date": 7
+      },
+      "changes": [
+        {
+          "day": "20261209",
+          "prior_session_oi": 1363547,
+          "old_session": 68177,
+          "new_session": 68177,
+          "parameter_dates": [
+            "20261208",
+            "20261209"
+          ],
+          "old_closing": 68177,
+          "new_closing": null
+        },
+        {
+          "day": "20261210",
+          "prior_session_oi": 1306512,
+          "old_session": null,
+          "new_session": 65325,
+          "parameter_dates": [
+            "20261210"
+          ],
+          "old_closing": 65325,
+          "new_closing": null
+        },
+        {
+          "day": "20261211",
+          "prior_session_oi": 1192953,
+          "old_session": null,
+          "new_session": 59647,
+          "parameter_dates": [
+            "20261211"
+          ],
+          "old_closing": 59647,
+          "new_closing": null
+        },
+        {
+          "day": "20261214",
+          "prior_session_oi": 1063772,
+          "old_session": null,
+          "new_session": 53188,
+          "parameter_dates": [
+            "20261214"
+          ],
+          "old_closing": 53188,
+          "new_closing": null
+        },
+        {
+          "day": "20261215",
+          "prior_session_oi": 974448,
+          "old_session": null,
+          "new_session": 48722,
+          "parameter_dates": [
+            "20261215"
+          ],
+          "old_closing": 48722,
+          "new_closing": null
+        },
+        {
+          "day": "20261216",
+          "prior_session_oi": 871902,
+          "old_session": null,
+          "new_session": 43595,
+          "parameter_dates": [
+            "20261216"
+          ],
+          "old_closing": 43595,
+          "new_closing": null
+        },
+        {
+          "day": "20261217",
+          "prior_session_oi": 701172,
+          "old_session": null,
+          "new_session": 35058,
+          "parameter_dates": [
+            "20261217"
+          ],
+          "old_closing": 35058,
+          "new_closing": null
+        },
+        {
+          "day": "20261218",
+          "prior_session_oi": 556168,
+          "old_session": 35058,
+          "new_session": 27808,
+          "parameter_dates": [
+            "20261218"
+          ],
+          "old_closing": 27808,
+          "new_closing": null
+        }
+      ]
+    },
+    "M2705.DCE": {
+      "old_session": {
+        "matched": 32,
+        "missing": 7
+      },
+      "new_verified": 39,
+      "new_basis": {
+        "prior_settlement": 31,
+        "both_confirmed": 1,
+        "session_date": 7
+      },
+      "changes": [
+        {
+          "day": "20261209",
+          "prior_session_oi": 1393930,
+          "old_session": 69696,
+          "new_session": 69696,
+          "parameter_dates": [
+            "20261208",
+            "20261209"
+          ],
+          "old_closing": 69696,
+          "new_closing": null
+        },
+        {
+          "day": "20261210",
+          "prior_session_oi": 1459358,
+          "old_session": null,
+          "new_session": 72967,
+          "parameter_dates": [
+            "20261210"
+          ],
+          "old_closing": 72967,
+          "new_closing": null
+        },
+        {
+          "day": "20261211",
+          "prior_session_oi": 1587707,
+          "old_session": null,
+          "new_session": 79385,
+          "parameter_dates": [
+            "20261211"
+          ],
+          "old_closing": 79385,
+          "new_closing": null
+        },
+        {
+          "day": "20261214",
+          "prior_session_oi": 1668886,
+          "old_session": null,
+          "new_session": 83444,
+          "parameter_dates": [
+            "20261214"
+          ],
+          "old_closing": 83444,
+          "new_closing": null
+        },
+        {
+          "day": "20261215",
+          "prior_session_oi": 1751927,
+          "old_session": null,
+          "new_session": 87596,
+          "parameter_dates": [
+            "20261215"
+          ],
+          "old_closing": 87596,
+          "new_closing": null
+        },
+        {
+          "day": "20261216",
+          "prior_session_oi": 1836489,
+          "old_session": null,
+          "new_session": 91824,
+          "parameter_dates": [
+            "20261216"
+          ],
+          "old_closing": 91824,
+          "new_closing": null
+        },
+        {
+          "day": "20261217",
+          "prior_session_oi": 1877179,
+          "old_session": null,
+          "new_session": 93858,
+          "parameter_dates": [
+            "20261217"
+          ],
+          "old_closing": 93858,
+          "new_closing": null
+        },
+        {
+          "day": "20261218",
+          "prior_session_oi": 1948108,
+          "old_session": null,
+          "new_session": 97405,
+          "parameter_dates": [
+            "20261218"
+          ],
+          "old_closing": 97405,
+          "new_closing": null
+        }
+      ]
+    }
+  },
+  "archives": {
+    "research/futures/refresh/2026-12-13/evidence/2026-12-13-signal-refresh/market-inputs.json": {
+      "input_sha256": "89329abb37b442994651a2b413c71b60e02ad002b9994a097e2e5f8a532a8f29",
+      "tables_equal": true,
+      "M2701_day_old_new": [
+        [
+          "20261207",
+          72798,
+          72798
+        ],
+        [
+          "20261208",
+          70195,
+          70195
+        ],
+        [
+          "20261209",
+          68177,
+          68177
+        ],
+        [
+          "20261210",
+          null,
+          65325
+        ],
+        [
+          "20261211",
+          null,
+          59647
+        ]
+      ]
+    },
+    "research/futures/weekly/2026-11-22/evidence/public-risk-inputs.json": {
+      "input_sha256": "e575e4fa9e2dbd5886c2fe3a6ba668f5b6be7e99e13f82854baa9694e7cf29dc",
+      "tables_equal": true,
+      "M2701_day_old_new": [
+        [
+          "20261116",
+          93949,
+          93949
+        ],
+        [
+          "20261117",
+          94998,
+          94998
+        ],
+        [
+          "20261118",
+          94542,
+          94542
+        ],
+        [
+          "20261119",
+          94148,
+          94148
+        ],
+        [
+          "20261120",
+          93503,
+          93503
+        ]
+      ]
+    }
+  },
+  "refresh": {
+    "20261217": {
+      "versions": {
+        "v1.18.3": {
+          "package_sha256": "b7d6b8e452ecf4a057d2998b6a3f6e8fa409105c0243cf3f9567ce0234f00ca8",
+          "snapshot_sha256": "e1a3c015e08749999949abbfab19e28bc7bbdbe39c641a179cfcddde7a793f8c",
+          "status": "fresh"
+        },
+        "v1.18.4": {
+          "package_sha256": "fc5e5ba8faa8cfdde987a23c98910c99836f0f6893cccc0946d7aca7fb614843",
+          "snapshot_sha256": "729f86e35f51f9a7dadeac0bddf1ddabc877f629f016fa7b065d8bdb2e7b4a82",
+          "status": "fresh"
+        }
+      },
+      "contracts": 14,
+      "meal": [
+        {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261217",
+          "up_limit": 3249.0,
+          "down_limit": 2883.0,
+          "minimum_margin_pct": 7.0,
+          "settlement_margin_pct": {
+            "long_margin_rate": 7.0,
+            "short_margin_rate": 7.0,
+            "b_hedging_margin_rate": 7.0,
+            "s_hedging_margin_rate": 7.0
+          },
+          "session_position_limit_lots": 35058,
+          "position_source_date": "20261217",
+          "session_open_limit_lots": null,
+          "closing_table_position_limit_lots": null,
+          "issues": [],
+          "dce_basis": {
+            "position_source_dates": [
+              "20261217"
+            ],
+            "position_oi_date": "20261216",
+            "prior_oi": 701172,
+            "rule_check_lots": 35058,
+            "position_basis": "session_date",
+            "closing_table_verified": false
+          }
+        },
+        {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261217",
+          "up_limit": 3011.0,
+          "down_limit": 2671.0,
+          "minimum_margin_pct": 7.0,
+          "settlement_margin_pct": {
+            "long_margin_rate": 7.0,
+            "short_margin_rate": 7.0,
+            "b_hedging_margin_rate": 7.0,
+            "s_hedging_margin_rate": 7.0
+          },
+          "session_position_limit_lots": 93858,
+          "position_source_date": "20261217",
+          "session_open_limit_lots": null,
+          "closing_table_position_limit_lots": null,
+          "issues": [],
+          "dce_basis": {
+            "position_source_dates": [
+              "20261217"
+            ],
+            "position_oi_date": "20261216",
+            "prior_oi": 1877179,
+            "rule_check_lots": 93858,
+            "position_basis": "session_date",
+            "closing_table_verified": false
+          }
+        }
+      ],
+      "same_trends_spreads_plan_windows_and_meal": true,
+      "execution_permission": "not_evaluated",
+      "final_lots": null
+    },
+    "20261218": {
+      "versions": {
+        "v1.18.3": {
+          "package_sha256": "42c4f17ac292cd243624d2171077493bc4ccfd93895dc14d6ec6ada2cc45f9e6",
+          "snapshot_sha256": "3ebfdf467a3b2cd50204f5f69e639373ae5409836e7b2d4f65248e48d0988aab",
+          "status": "fresh"
+        },
+        "v1.18.4": {
+          "package_sha256": "88d7b6aa34e98811bc8ceef062429d3c0d1f430b5b07e63d0e2a9d9955c56465",
+          "snapshot_sha256": "5303512f91b44f4b7c6e0dd9d887c0045480553cf86fc863ebd5de6a43a15df9",
+          "status": "fresh"
+        }
+      },
+      "contracts": 14,
+      "meal": [
+        {
+          "ts_code": "M2701.DCE",
+          "trade_date": "20261218",
+          "up_limit": 3249.0,
+          "down_limit": 2883.0,
+          "minimum_margin_pct": 7.0,
+          "settlement_margin_pct": {
+            "long_margin_rate": 10.0,
+            "short_margin_rate": 10.0,
+            "b_hedging_margin_rate": 10.0,
+            "s_hedging_margin_rate": 10.0
+          },
+          "session_position_limit_lots": 27808,
+          "position_source_date": "20261218",
+          "session_open_limit_lots": null,
+          "closing_table_position_limit_lots": null,
+          "issues": [],
+          "dce_basis": {
+            "position_source_dates": [
+              "20261218"
+            ],
+            "position_oi_date": "20261217",
+            "prior_oi": 556168,
+            "rule_check_lots": 27808,
+            "position_basis": "session_date",
+            "closing_table_verified": false
+          }
+        },
+        {
+          "ts_code": "M2705.DCE",
+          "trade_date": "20261218",
+          "up_limit": 3018.0,
+          "down_limit": 2678.0,
+          "minimum_margin_pct": 7.0,
+          "settlement_margin_pct": {
+            "long_margin_rate": 7.0,
+            "short_margin_rate": 7.0,
+            "b_hedging_margin_rate": 7.0,
+            "s_hedging_margin_rate": 7.0
+          },
+          "session_position_limit_lots": 97405,
+          "position_source_date": "20261218",
+          "session_open_limit_lots": null,
+          "closing_table_position_limit_lots": null,
+          "issues": [],
+          "dce_basis": {
+            "position_source_dates": [
+              "20261218"
+            ],
+            "position_oi_date": "20261217",
+            "prior_oi": 1948108,
+            "rule_check_lots": 97405,
+            "position_basis": "session_date",
+            "closing_table_verified": false
+          }
+        }
+      ],
+      "same_trends_spreads_plan_windows_and_meal": true,
+      "execution_permission": "not_evaluated",
+      "final_lots": null
+    }
+  },
+  "weekly": {
+    "20261211": {
+      "input_sha256": "ab2ddcce70530f82c69023f30c765cc78a66599cd64424cdb2953eaf9b2477cc",
+      "verified_at": "2026-12-19T19:07:36.122895+08:00",
+      "sources": 27,
+      "dce_rule": {
+        "url": "https://www.hongtaqh.com/tzzjy/zcfg/zlgz/202511/20251117_11189.html",
+        "sha256": "94060b3829752cd52be2773b12b07641e578f471a7a026281429c7767d94cfba"
+      },
+      "verified_by_code": {
+        "CF2701.ZCE": 5,
+        "CF2705.ZCE": 5,
+        "M2701.DCE": 5,
+        "M2705.DCE": 5,
+        "MA2701.ZCE": 5,
+        "MA2703.ZCE": 5,
+        "MA2705.ZCE": 5,
+        "MA2709.ZCE": 5,
+        "RB2701.SHF": 5,
+        "RB2703.SHF": 5,
+        "RB2705.SHF": 5,
+        "SR2701.ZCE": 5,
+        "SR2705.ZCE": 5,
+        "SR2709.ZCE": 5
+      }
+    },
+    "20261218": {
+      "input_sha256": "484051d319c8bb39b8b768374066b96ab5f9a0c4dedae3a14b6fd9bf6e3befe4",
+      "verified_at": "2026-12-19T19:07:23.617382+08:00",
+      "sources": 27,
+      "dce_rule": {
+        "url": "https://www.hongtaqh.com/tzzjy/zcfg/zlgz/202511/20251117_11189.html",
+        "sha256": "94060b3829752cd52be2773b12b07641e578f471a7a026281429c7767d94cfba"
+      },
+      "verified_by_code": {
+        "CF2701.ZCE": 5,
+        "CF2705.ZCE": 5,
+        "M2701.DCE": 5,
+        "M2705.DCE": 5,
+        "MA2701.ZCE": 5,
+        "MA2703.ZCE": 5,
+        "MA2705.ZCE": 5,
+        "MA2709.ZCE": 5,
+        "RB2701.SHF": 5,
+        "RB2703.SHF": 5,
+        "RB2705.SHF": 5,
+        "SR2701.ZCE": 5,
+        "SR2705.ZCE": 5,
+        "SR2709.ZCE": 5
+      }
+    }
+  }
+}
