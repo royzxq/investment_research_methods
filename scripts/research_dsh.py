@@ -24,6 +24,8 @@ except ImportError:
 
 
 MODEL = 'deepseek-flash'
+NEON_MODEL = 'gemini-4-neon'
+NEON_PROVIDER = 'google-neon'
 EFFORT = 'high'
 MAX_TOKENS = 32768
 STREAM_IDLE_MS = 180000
@@ -37,6 +39,33 @@ EVIDENCE_CONTEXT_VERSION = 'evidence-context-v1'
 TUSHARE_MCP_VERSION = 'tushare-mcp-v1'
 TUSHARE_MCP_SERVER = 'tushareMcp'
 TUSHARE_MCP_SCRIPT = 'research_tushare_mcp.py'
+
+
+def _neon_profile(profile):
+    return profile['models']['main']['model'] == NEON_MODEL
+
+
+def _neon_key(env):
+    key = env.get('GEMINI_API_KEY')
+    if not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9._-]+', key):
+        raise ValueError('DSH Neon requires GEMINI_API_KEY in the launch environment')
+
+
+def _neon_sources():
+    """Only use the local installation, never a path from a task or model."""
+    plugin = Path.home() / '.local/share/dsh-neon'
+    skill = Path.home() / '.codex/skills/gemini-neon/scripts'
+    if plugin.is_symlink():
+        raise ValueError('DSH Neon plugin directory cannot be a symbolic link')
+    try:
+        for name in ('neon.py', 'astrill.swift'):
+            _regular_bytes(skill / name)
+        sources = {name: _regular_bytes(plugin / name) for name in ('provider.mjs', 'network.py')}
+    except OSError:
+        raise ValueError('DSH Neon requires the local Gemini Neon plugin and Astrill skill') from None
+    if b'DSH_NEON_RESEARCH' not in sources['provider.mjs']:
+        raise ValueError('DSH Neon plugin lacks isolated research support')
+    return sources
 
 
 def _data_health_source():
@@ -75,6 +104,9 @@ export function apply(ctx) {
   const replacement = function(spec) {
     const token = process.env.TUSHARE_TOKEN;
     const env = {...(spec.env ?? {})};
+    delete env.GEMINI_API_KEY;
+    delete env.DEEPSEEK_API_KEY;
+    delete env.DSH_NEON_RESEARCH;
     if (typeof token === 'string' && token.length) env.TUSHARE_TOKEN = token;
     return original.call(runtime, {...spec, env});
   };
@@ -286,11 +318,19 @@ class DSHCLIAdapter(CLIAdapter):
         models = profile['models']
         if models['main']['model'] is None or models['subagent']['model'] is None:
             raise ValueError('DSH requires explicit main and subagent model selections')
+        if NEON_MODEL in (models['main']['model'], models['subagent']['model']):
+            if (models['main']['model'] != NEON_MODEL or models['subagent']['model'] != NEON_MODEL
+                    or models['main']['effort'] not in ('low', 'medium', 'high')):
+                raise ValueError('DSH Neon requires matching main and subagent models and a supported effort')
+            return
         if models['main']['effort'] not in ('off', 'low', 'high', 'max'):
             raise ValueError('DSH requires a supported explicit reasoning effort')
 
     def preflight(self, cli, root, profile, codex_check=None):
         super().preflight(cli, root, profile, codex_check=codex_check)
+        if _neon_profile(profile):
+            _neon_key(os.environ)
+            _neon_sources()
         _key(os.environ)
         _pdf_python()
         if profile.get('tools', {}).get('aktools') or profile.get('tools', {}).get('tushare'):
@@ -305,6 +345,9 @@ class DSHCLIAdapter(CLIAdapter):
         with tempfile.TemporaryDirectory(prefix='research-dsh-preflight-') as temp:
             env = dict(os.environ, DSH_HOME=str(Path(temp) / 'dsh-home'),
                        HOME=str(Path(temp) / 'home'), DSH_TELEMETRY_DISABLED='1')
+            # CLI capability discovery never needs provider credentials.
+            for key in ('GEMINI_API_KEY', 'DEEPSEEK_API_KEY', 'DSH_NEON_RESEARCH'):
+                env.pop(key, None)
             Path(env['HOME']).mkdir()
             for args, required in ((['--help'], {'--profile', '--patch'}),
                                    (['--profile', 'headless', '--help'], {'--json'})):
@@ -319,6 +362,13 @@ class DSHCLIAdapter(CLIAdapter):
 
     def environment(self, env, profile):
         result = super().environment(env, profile)
+        if _neon_profile(profile):
+            _neon_key(result)
+            result['DSH_NEON_RESEARCH'] = '1'
+        else:
+            for key in ('GEMINI_API_KEY', 'DSH_NEON_RESEARCH', 'DSH_NEON_ONLY_IF_CONNECTED'):
+                result.pop(key, None)
+        # The existing DeepSeek search tool keeps its own credential.
         result['DEEPSEEK_API_KEY'] = _key(result)
         # The official route is deliberate, independent of shell/project .env.
         result['DEEPSEEK_BASE_URL'] = BASE_URL
@@ -351,6 +401,9 @@ class DSHCLIAdapter(CLIAdapter):
         main = profile['models']['main']
         model, effort = main['model'], main['effort']
         subagent_model = profile['models']['subagent']['model']
+        neon = _neon_profile(profile)
+        provider = NEON_PROVIDER if neon else 'deepseek-official'
+        neon_sources = _neon_sources() if neon else {}
         receipt_instruction = ('最终答复必须仅为一个严格JSON对象，完全符合本次回执schema；'
                                '不得使用Markdown围栏或额外文字。schema：'
                                + (folder / 'receipt-schema.json').read_text())
@@ -449,16 +502,16 @@ class DSHCLIAdapter(CLIAdapter):
         _new(folder / 'dsh-delivery-instruction.txt', delivery.encode())
         _new(folder / 'dsh-data-environment.mjs', DATA_ENV_BRIDGE.encode())
         rows = [
-            {'id': 'agent-default-model', 'config': {'provider': 'deepseek-official', 'model': model,
+            {'id': 'agent-default-model', 'config': {'provider': provider, 'model': model,
                                                     'reasoningEffort': effort}},
             {'id': 'llm-deepseek', 'config': {'apiKeyEnv': 'DEEPSEEK_API_KEY', 'baseURL': BASE_URL,
                                              'reasoningEffort': effort, 'maxTokens': MAX_TOKENS,
                                              'streamIdleTimeoutMs': STREAM_IDLE_MS}},
             {'id': 'tool-subagent', 'config': {'provider': 'spawn', 'toolName': 'subagent', 'maxDepth': 1,
-              'agentOptions': {'provider': 'deepseek-official', 'model': subagent_model,
+              'agentOptions': {'provider': provider, 'model': subagent_model,
                                'reasoningEffort': effort, 'maxTokens': MAX_TOKENS}}},
             {'id': 'tool-subagent-fork', 'config': {'provider': 'fork', 'toolName': 'subagent_fork', 'maxDepth': 1,
-              'agentOptions': {'provider': 'deepseek-official', 'model': subagent_model,
+              'agentOptions': {'provider': provider, 'model': subagent_model,
                                'reasoningEffort': effort, 'maxTokens': MAX_TOKENS}}},
             {'id': 'subagent', 'config': {'maxActiveSubagents': 2}},
             {'id': 'session-persistence-jsonl', 'config': {'root': str(folder / 'dsh-sessions'), 'compression': 'none'}},
@@ -469,9 +522,20 @@ class DSHCLIAdapter(CLIAdapter):
             {'id': 'permission', 'config': {'presets': {'research': {'sandbox': 'workspace-write', 'approval': 'never'}},
                                              'defaultPreset': 'research'}},
             {'id': 'web-search-deepseek', 'config': {'apiKeyEnv': 'DEEPSEEK_API_KEY', 'baseURL': SEARCH_URL,
-                                                     'model': model, 'maxTokens': 4096, 'maxUses': 5}},
+                                                     'model': MODEL if neon else model, 'maxTokens': 4096, 'maxUses': 5}},
             {'insert': [{'id': 'research-data-environment', 'name': str(folder / 'dsh-data-environment.mjs')}]},
         ]
+        if neon:
+            plugin = folder / 'dsh-neon'
+            if plugin.is_symlink():
+                raise ValueError('DSH Neon directory cannot be a symbolic link')
+            plugin.mkdir(mode=0o700, exist_ok=True)
+            for name, raw in neon_sources.items():
+                _new(plugin / name, raw)
+            rows.extend([
+                {'insert': [{'id': 'dsh-gemini-neon', 'name': (plugin / 'provider.mjs').as_uri()}]},
+                {'id': 'session-title-llm', 'disabled': True},
+            ])
         if 'tools' in profile:
             rows.extend([
                 {'id': 'web', 'config': {'searchProvider': profile['tools']['search'],
@@ -530,6 +594,8 @@ class DSHCLIAdapter(CLIAdapter):
             'receipt_encoding': RECEIPT_ENCODING,
             'harness': self.harness_id, 'producer': self.producer, 'model': model, 'effort': effort,
             'subagent_model': subagent_model, 'subagent_effort': effort,
+            **({'provider': provider, 'neon_sources': {
+                name: hashlib.sha256(raw).hexdigest() for name, raw in neon_sources.items()}} if neon else {}),
             **({'aktools_runtime': profile['tools']['aktools'], 'aktools_lock_sha256': aktools_runtime[1]}
                if aktools_runtime else {}),
             **({'tushare_version': TUSHARE_MCP_VERSION,
@@ -567,6 +633,19 @@ class DSHCLIAdapter(CLIAdapter):
                 raise ValueError('DSH legacy runtime cannot override receipt encoding')
         elif version != 'research-dsh-runtime/v2' or metadata.get('receipt_encoding') != RECEIPT_ENCODING:
             raise ValueError('DSH runtime has unsupported receipt encoding/version')
+        if metadata.get('model') == NEON_MODEL or 'neon_sources' in metadata:
+            sources = metadata.get('neon_sources')
+            plugin = folder / 'dsh-neon'
+            if (version != 'research-dsh-runtime/v2' or metadata.get('provider') != NEON_PROVIDER
+                    or metadata.get('model') != NEON_MODEL or metadata.get('subagent_model') != NEON_MODEL
+                    or plugin.is_symlink() or not isinstance(sources, dict)
+                    or set(sources) != {'provider.mjs', 'network.py'}
+                    or any(hashlib.sha256(_regular_bytes(plugin / name)).hexdigest() != expected
+                           for name, expected in sources.items())):
+                raise ValueError('DSH Neon runtime changed or is unsupported')
+            expected = dict(model=NEON_MODEL, provider=NEON_PROVIDER, reasoningEffort=metadata['effort'])
+            if self.observed_model(folder, strict_json, required=expected) != NEON_MODEL:
+                raise ValueError('DSH Neon request header did not confirm the selected model')
         if 'data_health_version' in metadata or 'data_health_sha256' in metadata:
             if (version != 'research-dsh-runtime/v2' or metadata.get('data_health_version') != DATA_HEALTH_VERSION
                     or hashlib.sha256(_regular_bytes(folder / 'dsh-data-health.mjs')).hexdigest()
@@ -646,8 +725,8 @@ class DSHCLIAdapter(CLIAdapter):
         except (OSError, ValueError, subprocess.TimeoutExpired):
             raise ValueError('DSH evidence citation audit unavailable or evidence changed') from None
 
-    def observed_model(self, folder, strict_json):
-        """Only use the main persisted runtime header, never the chosen profile."""
+    def observed_model(self, folder, strict_json, *, required=None):
+        """With an explicit binding, verify every persisted main-session request."""
         folder = Path(folder)
         try:
             session = None
@@ -671,7 +750,7 @@ class DSHCLIAdapter(CLIAdapter):
             if any(parent.is_symlink() for parent in (path, *path.parents)
                    if parent == root or root in parent.parents):
                 return None
-            first = True
+            first, observed = True, None
             for raw in _regular_lines(path):
                 event = strict_json(raw, 'DSH persisted runtime event')
                 if first:
@@ -682,7 +761,14 @@ class DSHCLIAdapter(CLIAdapter):
                 if isinstance(event, dict) and event.get('type') == 'request/header':
                     config = event.get('data', {}).get('header', {}).get('config', {})
                     model = config.get('model')
-                    return model if isinstance(model, str) and model.strip() else None
+                    if not isinstance(model, str) or not model.strip():
+                        return None
+                    if required is None:
+                        return model
+                    if any(config.get(k) != v for k, v in required.items()):
+                        return None
+                    observed = model
+            return observed
         except (OSError, ValueError, TypeError, AttributeError, UnicodeError):
             return None
         return None

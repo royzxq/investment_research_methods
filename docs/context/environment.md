@@ -63,9 +63,19 @@ API 的网络、币种、字段口径仍按每次实际返回核验；安装/预
 
 ## 股票调研的 Tushare MCP（2026-11-24）
 
-本机 Codex 注册 `tushareMcp` 并传递现有 `TUSHARE_TOKEN`。新准备的 DSH 股票批次使用 `dsh-deepseek-flash-high-tushare-v1`，在原 context profile 上加载同一个只读取数服务。两端通过 stdio 启动 `scripts/research_tushare_mcp.py`，复用已锁定的 AKTools 环境中的 MCP SDK。含凭据的请求地址在取数进程内构造。DSH 尝试目录记录桥接代码和摘要，配置只保留环境变量引用。后续 DSH 批次可将 `active.dsh` 切回 `dsh-deepseek-flash-high-context-v1`。
+本机 Codex 注册 `tushareMcp` 并传递现有 `TUSHARE_TOKEN`。DSH 从 `dsh-deepseek-flash-high-tushare-v1` 起，在原 context profile 上加载同一个只读取数服务。两端通过 stdio 启动 `scripts/research_tushare_mcp.py`，复用已锁定的 AKTools 环境中的 MCP SDK。含凭据的请求地址在取数进程内构造。DSH 尝试目录记录桥接代码和摘要，配置只保留环境变量引用。
 
 优先使用已有数据包，按具体缺口查询 A/H 股行情、标准财务、分红或对照数据。接口权限和覆盖按返回结果核验。MCP 工具不可用时继续已有取数路径。网页及 AKTools 自动体检范围见股票取数说明第 6 节，Tushare 返回按共同证据规则核验。[股票取数说明](../../.agents/skills/stock-research/references/data-acquisition.md)
+
+## DSH 个股投研默认使用 DeepSeek Flash（2026-12-19）
+
+定时入口每次调度读取[生产配置](../../config/research_runtime.production.json)的 `active.dsh`。新批次默认使用 `dsh-deepseek-flash-high-tushare-v1`，主任务和子任务均使用 `deepseek-flash`，主任务推理强度为 high。手工调度通过 `--runtime-config` 传入同一份生产配置。Flash 调用失败时不自动改用 Neon。
+
+仅在用户明确指定 Neon 时，将指定个股或批次单独准备。复制生产配置到该次任务的临时目录，只把副本的 `active.dsh` 改为 `dsh-gemini-4-neon-high-tushare-v1`，通过 `scripts/research_runner.py` 的 `--runtime-config` 传入副本。保留生产默认值，其他股票继续使用 Flash。已准备的任务沿用冻结计划，切换模型重跑时使用隔离的新任务。
+
+Neon 配置的主任务和子任务使用 `google-neon / gemini-4-neon`，主任务推理强度为 high。两种配置共用原派发顺序、独立 T1 复核和取证工具。DeepSeek Search API 继续使用原检索凭据。
+
+只有 Neon 配置需要 `GEMINI_API_KEY` 环境变量和本机 `~/.local/share/dsh-neon/` 的插件。每次尝试在隔离目录加载插件副本，验收时核对副本摘要和主会话每条请求头的提供方、模型与推理强度。Flash 不继承 Neon 专用环境变量。取数桥显式移除两个模型密钥。插件复用 `~/.codex/skills/gemini-neon/scripts/` 控制 Astrill，要求已连接且可选择 Japan 3。并行任务排队使用网络，单次模型调用后恢复原节点。服务账户需有相应的 macOS 辅助功能权限。出口检查或模型请求失败时，检查尝试记录和 Astrill 状态，不自动改用其他模型。
 
 ## Codex 项目级公告与 ETF 持仓查询（2026-11-24）
 

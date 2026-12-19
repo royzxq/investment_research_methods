@@ -67,6 +67,14 @@ def profile():
                             subagent=dict(model='deepseek-flash')))
 
 
+def neon_profile():
+    item = profile()
+    for role in item['models'].values():
+        role['model'] = 'gemini-4-neon'
+    item['tools'] = dict(search='deepseek-search-api', fetch='http')
+    return item
+
+
 def encode(value):
     return (json.dumps(value, ensure_ascii=False, allow_nan=False) + '\n').encode()
 
@@ -128,6 +136,63 @@ class ResearchDSHTests(unittest.TestCase):
             self.assertTrue(Path(env[name]).is_relative_to(self.folder.resolve()))
         self.assertEqual(original['DSH_HOME'], '/shared/home')
         self.assertEqual(env['DSH_TELEMETRY_DISABLED'], '1')
+
+    def test_neon_is_explicit_for_both_roles_and_requires_the_environment_key(self):
+        item = neon_profile()
+        self.adapter.validate_profile(item)
+        for role in ('main', 'subagent'):
+            mixed = deepcopy(item)
+            mixed['models'][role]['model'] = 'deepseek-flash'
+            with self.assertRaises(ValueError):
+                self.adapter.validate_profile(mixed)
+        legacy = {'DEEPSEEK_API_KEY': 'test-search-only'}
+        with self.assertRaisesRegex(ValueError, 'GEMINI_API_KEY'):
+            self.adapter.environment(legacy, item)
+        ambient = dict(legacy, GEMINI_API_KEY='test-neon-only', DSH_NEON_RESEARCH='1',
+                       DSH_NEON_ONLY_IF_CONNECTED='1')
+        flash = self.adapter.environment(ambient, profile())
+        for key in ('GEMINI_API_KEY', 'DSH_NEON_RESEARCH', 'DSH_NEON_ONLY_IF_CONNECTED'):
+            self.assertNotIn(key, flash)
+            self.assertIn(key, ambient)
+        env = self.adapter.launch_environment(dict(legacy, GEMINI_API_KEY='test-neon-only'), item, self.context)
+        self.assertEqual(env['DSH_NEON_RESEARCH'], '1')
+        self.assertEqual(env['GEMINI_API_KEY'], 'test-neon-only')
+        self.assertEqual(env['DEEPSEEK_API_KEY'], 'test-search-only')
+        self.assertEqual(Path(env['HOME']), self.folder.resolve() / 'dsh-private-home')
+
+    def test_neon_launch_preserves_search_and_verifies_actual_model_and_plugin(self):
+        self.folder = self.root / 'neon'
+        self.folder.mkdir()
+        (self.folder / 'receipt-schema.json').write_text('{"type":"object"}')
+        context = harness.LaunchContext(self.folder, self.root, 'dsh', {}, 'delivery')
+        with patch.object(dsh, '_neon_sources', return_value={'provider.mjs': b'provider', 'network.py': b'net'}):
+            self.adapter.command('/local/dsh', context, neon_profile())
+        patch_raw = (self.folder / 'dsh-runtime.patch.json').read_text()
+        rows = {r['id']: r['config'] for r in json.loads(patch_raw) if 'config' in r}
+        for actual in (rows['agent-default-model'], rows['tool-subagent']['agentOptions'],
+                       rows['tool-subagent-fork']['agentOptions']):
+            self.assertEqual((actual['provider'], actual['model'], actual['reasoningEffort']),
+                             ('google-neon', 'gemini-4-neon', 'high'))
+        self.assertIn((self.folder.resolve() / 'dsh-neon/provider.mjs').as_uri(), patch_raw)
+        self.assertEqual(rows['web']['searchProvider'], 'deepseek-search-api')
+        self.assertEqual(rows['web-search-deepseek']['model'], 'deepseek-flash')
+        self.events(self.success())
+        session = self.folder / 'dsh-sessions/session-test/session.v4.jsonl'
+        session.parent.mkdir(parents=True)
+        def persist(*configs):
+            header = dict(type='session', id='session-test', cwd=str(self.root))
+            session.write_bytes(encode(header) + b''.join(encode(dict(type='request/header',
+                                data=dict(header=dict(config=c)))) for c in configs))
+        expected = dict(model='gemini-4-neon', provider='google-neon', reasoningEffort='high')
+        for change in (dict(model='deepseek-flash'), dict(provider='other'), dict(reasoningEffort='low')):
+            persist(expected, dict(expected, **change))
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'request header'):
+                self.parse()
+        persist(expected, expected)
+        self.assertEqual(self.parse(), self.receipt)
+        (self.folder / 'dsh-neon/network.py').write_text('edited')
+        with self.assertRaisesRegex(ValueError, 'Neon runtime changed'):
+            self.parse()
 
     def test_explicit_web_providers_are_frozen_and_legacy_patch_is_unchanged(self):
         from scripts import research_runtime
@@ -473,7 +538,8 @@ class ResearchDSHTests(unittest.TestCase):
 const runtime={spawn(spec){return spec}};
 const ctx={subprocess:runtime,on(){}};
 apply(ctx);
-const got=runtime.spawn({env:{PUBLIC_FLAG:'yes'}});
+const got=runtime.spawn({env:{PUBLIC_FLAG:'yes',GEMINI_API_KEY:'fake',DEEPSEEK_API_KEY:'fake',DSH_NEON_RESEARCH:'1'}});
+if(got.env.GEMINI_API_KEY!==undefined||got.env.DSH_NEON_RESEARCH!==undefined)process.exit(3);
 if(got.env.TUSHARE_TOKEN!=='fake-data-token'||got.env.PUBLIC_FLAG!=='yes'||got.env.DEEPSEEK_API_KEY!==undefined)process.exit(2);
 ''')
         env = dict(os.environ, TUSHARE_TOKEN='fake-data-token', DEEPSEEK_API_KEY='fake-model-key')
