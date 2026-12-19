@@ -1,0 +1,2558 @@
+{
+  "scope": "Read-only diagnostic, no company pair or receipt. Historical positions refer to Dec 19 r2.",
+  "archive_revision": "investment-2026-12-19-handoff-r2",
+  "archive_sha256": "a4184a8e6f73f701eb004143ba4702ec52b70f4ddf1548f262937a4c81a04e5e",
+  "archive_indexes": [
+    {
+      "path": "research/investment/weekly/2026-12-19/evidence/investment-2026-12-19-archive.json",
+      "sha256": "3bd3b6c662319d848f8743f693ed19ac35c159baf57b2336eeac987b34b37c1a",
+      "as_of": "2026-12-19"
+    },
+    {
+      "path": "research/investment/weekly/2026-12-13/evidence/investment-2026-12-13-archive.json",
+      "sha256": "6d5678c9020517cc63d0b5b1c3120f4a3cda8b6eb3df218f41e1ff00090885d9",
+      "as_of": "2026-12-13"
+    }
+  ],
+  "summary": {
+    "pending": 42,
+    "securities": 22,
+    "findings": {
+      "no_verified_pair": 5,
+      "check_substantive_coverage": 12,
+      "method_review_required": 1,
+      "dated_reassessment_required": 24
+    },
+    "origin_checks": {
+      "exact_control": 26,
+      "check_mapping": 8
+    },
+    "verified_deliveries": 93,
+    "unverified_pairs": 9
+  },
+  "checkout_only_pending": [
+    {
+      "company": "HK-00700",
+      "trigger_id": "R6/Tencent-Q3-cash",
+      "trigger_date": "2026-11-18",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-19-handoff",
+      "needs_recheck": false
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-SepQ-cash",
+      "trigger_date": "2026-11-19",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-19-handoff",
+      "needs_recheck": false
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/Xiaomi-Q3-post-event",
+      "trigger_date": "2026-11-24",
+      "identified_at": "2026-11-29",
+      "evidence_cutoff": "2026-11-29",
+      "last_pending_id": "investment-2026-12-19-handoff",
+      "needs_recheck": false
+    }
+  ],
+  "additional_pending": [],
+  "issues": [
+    {
+      "prior_position": 1,
+      "company": "SZ-300308",
+      "trigger_id": "R6/S5548-named-exposure",
+      "trigger_date": "2026-09-24",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "finding": "no_verified_pair",
+      "original_fingerprints": {
+        "canonical": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f",
+        "compact": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [],
+      "current_followup": "12/15 公司否认管理层传闻，不回答法案范围或订单。未找到本证券可核验的正式研究配对，无法判断美国提案对具名客户的适用性。核立法记录、客户范围、订单交付与可替代供货，再核可归属收入。"
+    },
+    {
+      "prior_position": 2,
+      "company": "SZ-300502",
+      "trigger_id": "R6/S5548-named-exposure",
+      "trigger_date": "2026-09-24",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "finding": "no_verified_pair",
+      "original_fingerprints": {
+        "canonical": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f",
+        "compact": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [],
+      "current_followup": "相对信息行业上涨不能证实客户豁免。本证券缺独立配对，不能由同业报告代替具名客户和产品的核实。核立法进度、客户合同、出货和订单替代，按该证券重估暴露。"
+    },
+    {
+      "prior_position": 3,
+      "company": "SH-600276",
+      "trigger_id": "Precheck2/Hengrui-settlement",
+      "trigger_date": "2026-09-29",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f",
+        "compact": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-19",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-19",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-05",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-28",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-19",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-19",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-05",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-28",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-19",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/19 Codex §4【复评#3】仍未取得 HRS-1596 交割、实收与收入确认，RSS0343、SHR-4461 另案。"
+    },
+    {
+      "prior_position": 4,
+      "company": "HK-01276",
+      "trigger_id": "Precheck2/Hengrui-settlement",
+      "trigger_date": "2026-09-29",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "finding": "method_review_required",
+      "original_fingerprints": {
+        "canonical": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f",
+        "compact": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/16、17 海外监管公告仅涉及临床许可，补同一合同 H 股正式核验及方法兼容。"
+    },
+    {
+      "prior_position": 5,
+      "company": "HK-09926",
+      "trigger_id": "Precheck2/Akeso-income-attribution",
+      "trigger_date": "2026-10-05",
+      "identified_at": "2026-10-18",
+      "evidence_cutoff": "2026-10-25",
+      "finding": "no_verified_pair",
+      "original_fingerprints": {
+        "canonical": "1ba69fd41b54c45a3b1109a1532b9a51f9a9e65026723af6439a2267d0747f0f",
+        "compact": "e38a4400f41f7991170767d145de4b1501050972a2b3d71ec11590114ce84b5f"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [],
+      "current_followup": "本周中英目录无新增命中，查实际收款主体。原交接区分 Summit 收款和康方自身权益，本地缺本证券具名正式配对。核实际收款主体、协议分成、里程碑条件和康方入账。"
+    },
+    {
+      "prior_position": 6,
+      "company": "HK-09926",
+      "trigger_id": "R6/Akeso-ivonescimab-US-CRL",
+      "trigger_date": "2026-11-16",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "finding": "no_verified_pair",
+      "original_fingerprints": {
+        "canonical": "bc7388d3e58e98c879b376816ac659d4a8cb701a03cf09cfb19f09b506fc1a7a",
+        "compact": "3925fe6e56df62ea659c4c4ccb5ff477c2d0c1eda28e48515565d96ca6f6d364"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [],
+      "current_followup": "补 FDA 原件和同一适应症后续。未检出公司配对覆盖美国限定适应症监管回复，不能由其他适应症结果代替。核新试验要求、注册时点、合作权益及现金流影响。"
+    },
+    {
+      "prior_position": 10,
+      "company": "HK-09926",
+      "trigger_id": "R6/Akeso-HARMONi3-squamous",
+      "trigger_date": "2026-11-30",
+      "identified_at": "2026-12-06",
+      "evidence_cutoff": "2026-12-06",
+      "finding": "no_verified_pair",
+      "original_fingerprints": {
+        "canonical": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9",
+        "compact": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [],
+      "current_followup": "鳞癌 PFS 不能代替 OS、注册或获批。没有具名公司配对核实肺鳞癌试验。原记录所述 PFS 积极不能替代 OS、安全性和注册判断。检查 OS 更新、安全性、注册路径与商业化权益，独立于此前美国回复。"
+    },
+    {
+      "prior_position": 11,
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-BIS-remote-access-FAQ",
+      "trigger_date": "2026-12-01",
+      "identified_at": "2026-12-06",
+      "evidence_cutoff": "2026-12-06",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "5d99ce758ea4fdb2a5f16b3cbd82357aab47cf765f543affd0443865112004e9",
+        "compact": "23784ba0e16f9e7261bb9bea4044c8de43e395ba816e4f46e3ead60caba02de4"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": null,
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-18",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-01",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-18",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-01",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-18",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/18 Codex L72 区分存量服务与新交付。按服务主体、客户、许可期限和实际可交付容量复核，旧报告仍未闭合。"
+    },
+    {
+      "prior_position": 12,
+      "company": "HK-00941",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_WINDOW",
+      "mapping": "exact_control",
+      "lines": [
+        61,
+        222,
+        236,
+        237
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-17",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“港元必要回报、人民币派息换汇与现金覆盖”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。取得会议声明、SEP、发布会和港元利率/汇率的实际变化，核必要回报、相对分配及无降息现金支撑，逐股完成事后复评。按冻结原条款核未加息且官方证据支持紧缩路径回撤的解除路径，残余另留。"
+    },
+    {
+      "prior_position": 13,
+      "company": "HK-01810",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_SEP_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        301,
+        308,
+        309,
+        415
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-23",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“港元折现、美元融资及远期研发回收”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。读取正式声明、SEP与发布会，核路径、长端利率和无降息/加息情景下的倍数与回收期，依R2/R3/R18保留盈利对冲例外，完成小米影响判断。"
+    },
+    {
+      "prior_position": 14,
+      "company": "HK-01952",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_SEP_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        235,
+        251,
+        474,
+        478
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“并购贷款重定价、偿付和药品现金流久期”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。先核美联储正式利率决议及SEP/点阵图，再据正式路径重算融资成本、现金生存性、估值和持有回报，并完成公司事件后复评。 查美元并购借款余额、重定价及净对冲，撤回人民币单币种断言。"
+    },
+    {
+      "prior_position": 15,
+      "company": "HK-02513",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        206,
+        207,
+        229,
+        313
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/17 Codex L86 已拆时点与融资，本端解除事件等待，R3及资金约束独立。待核新债、转股与现金及方法兼容。"
+    },
+    {
+      "prior_position": 16,
+      "company": "HK-06886",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        228,
+        246,
+        247,
+        322
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“境外票据滚续及跨境资产重定价”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。核实际利率、SEP、发布会和市场曲线，并结合境外滚续及金融资产重估完成公司复评。"
+    },
+    {
+      "prior_position": 17,
+      "company": "SH-600900",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        175,
+        197,
+        293,
+        298
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-16",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-04",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-19",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-04",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-16",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/16 Codex L85–96 已测境内浮息、美元融资和久期。重定价、套保后成本和实际偿付仍需分查，核跨方法验收。"
+    },
+    {
+      "prior_position": 18,
+      "company": "SH-600938",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        215,
+        216,
+        222,
+        313
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“美元油价、上游现金和股息必要回报”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。读取实际声明、SEP及发布会，按§4两种路径完成公司与现金复评，再核其余独立约束。"
+    },
+    {
+      "prior_position": 19,
+      "company": "SH-601717",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_SEP_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        209,
+        224,
+        301,
+        305
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-16",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-16",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/16 Codex L74–80、203 仍要求路径回撤及欧元融资传导。ECB 另列。"
+    },
+    {
+      "prior_position": 20,
+      "company": "SH-601877",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_20261210",
+      "mapping": "exact_control",
+      "lines": [
+        237,
+        240,
+        242,
+        378
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-22",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-22",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“项目融资、租赁滚续及授信到期”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。取得正式决定和路径，对照前次并核公司借款币种、重定价与资金覆盖，完成该事件影响及压力复评。"
+    },
+    {
+      "prior_position": 21,
+      "company": "SH-605499",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_SEP_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        205,
+        209,
+        210,
+        306
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-20",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-20",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“长久期股利折现及必要回报”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。取得正式声明、SEP与发布会，核政策路径、国债和人民币股权必要回报的具体传导，更新股利折现敏感性并完成逐股复评。市场预期不能替代实际结果。"
+    },
+    {
+      "prior_position": 22,
+      "company": "SH-688356",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FED_POLICY_20261208",
+      "mapping": "exact_control",
+      "lines": [
+        104,
+        253,
+        267,
+        391
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“长期经营现金流折现与汇率”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。在本次货币政策窗口落地后读Fed正式决议、发布会与SEP，按无降息或更紧及路径回撤两种情景核本股现金流、折现率和可达性，完成实际影响复评；若证伪按原规则收紧。通过仅解除本事件。 区分闭门讨论与决议，核文字限制与记录差异。"
+    },
+    {
+      "prior_position": 23,
+      "company": "SZ-000333",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_20261208",
+      "mapping": "exact_control",
+      "lines": [
+        226,
+        316,
+        320,
+        321
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-17",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。会议声明和经济预测需与本证券的“境外收入、汇兑、可转债再融资”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。货币政策声明、SEP及发布会实际落地，复核美元/利率、对冲净敞口及融资成本对本股两价、持有与cap影响，形成公司层事后判断。仅过窗不可解除。 核独立事件时点及海外传导，不合并温度和 R4。"
+    },
+    {
+      "prior_position": 24,
+      "company": "SZ-300750",
+      "trigger_id": "R6/FOMC-SEP-outcome",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_FOMC_202612",
+      "mapping": "exact_control",
+      "lines": [
+        203,
+        205,
+        207,
+        403
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-15",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-21",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-15",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/15 Codex L83–92 已核决议及境外项目，另查本端对冲、海外现金和控制验收。社零发布另列。"
+    },
+    {
+      "prior_position": 25,
+      "company": "HK-01810",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_NBS_PPI_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        300,
+        308,
+        309,
+        414
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-23",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。国内物价披露需与本证券的“耐用品售价、库存与零部件成本”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。读取11月出厂、购进及材料分项与消费品终端价格，核剪刀差、产品结构、付款/库存对小米的传导，更新毛利、现金或说明既有情景已覆盖，再解除本事件。"
+    },
+    {
+      "prior_position": 26,
+      "company": "HK-02513",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_CN_PRICE_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        206,
+        207,
+        228,
+        312
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/17 Codex L87 未得供应商结算及客户预算，核合同净价与回款。"
+    },
+    {
+      "prior_position": 27,
+      "company": "HK-06886",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_NBS_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        227,
+        246,
+        247,
+        321
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。国内物价披露需与本证券的“信用对手、金融投资与资金成本”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。取得当期CPI、出厂/购进价格，按公司投资组合、信用与融资路径完成事后复评。"
+    },
+    {
+      "prior_position": 28,
+      "company": "SH-600938",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_CN_PPI_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        215,
+        216,
+        223,
+        314
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。国内物价披露需与本证券的“油价与购进成本的分子、分母传递”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。核实际购进与出厂价差以及气量价和实际成本传导，按两种情景完成逐股事后复评。"
+    },
+    {
+      "prior_position": 29,
+      "company": "SH-601877",
+      "trigger_id": "R6/CN-Nov-price-release",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_PPI_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        236,
+        240,
+        242,
+        377
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-22",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-22",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。国内物价披露需与本证券的“材料采购、售价结算和收付时点”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。查国家统计局出厂/购进同月读数及公司采购、售价与收付时点，完成对归母率与现金缺口的本次复评。"
+    },
+    {
+      "prior_position": 30,
+      "company": "HK-01810",
+      "trigger_id": "R6/US-Nov-CPI-release",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_US_CPI_20261210",
+      "mapping": "exact_control",
+      "lines": [
+        302,
+        308,
+        309,
+        416
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-23",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。美国通胀披露需与本证券的“利率压缩与盈利对冲”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。读取BLS实际总体、核心同比环比及持续性，核同期利率、港股估值与小米盈利对冲，完成与FOMC独立的本事件裁决。"
+    },
+    {
+      "prior_position": 31,
+      "company": "HK-02513",
+      "trigger_id": "R6/US-Nov-CPI-release",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_US_CPI_20261210",
+      "mapping": "exact_control",
+      "lines": [
+        206,
+        207,
+        230,
+        314
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/17 Codex L88 已处理 CPI 后融资和久期。该端窗口解除与全包验收分开，补续债、现金及方法核验。"
+    },
+    {
+      "prior_position": 32,
+      "company": "SH-601877",
+      "trigger_id": "R6/US-Nov-CPI-release",
+      "trigger_date": "2026-12-10",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_CPI_20261210",
+      "mapping": "exact_control",
+      "lines": [
+        238,
+        240,
+        242,
+        379
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-22",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-22",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "已核原报告的事件前限制。美国通胀披露需与本证券的“项目融资与无降息倍数压力”逐项对应，尚无估值日期覆盖 12/13 的正式后续配对。补有日期的事后复核或新配对。核本期实际总CPI与核心读数，结合FOMC结果检验股票估值对降息依赖和公司融资影响；独立FOMC限制另核。"
+    },
+    {
+      "prior_position": 33,
+      "company": "HK-01810",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-07",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-23",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "小米原报告逐日列出截至 12/7 的五日窗口，十年债读数进入再紧缩判断，未覆盖交接所需的全部后续证据。保留本窗原文定位，补核再投资回报、无降息和进一步紧缩下的资本化倍数。"
+    },
+    {
+      "prior_position": 34,
+      "company": "HK-02513",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-07",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/17 Codex L89 已按12/1–7五个美债交易日复算并作融资压力测试，补定向验收。"
+    },
+    {
+      "prior_position": 35,
+      "company": "HK-01810",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-08",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-23",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "小米原报告列举的是截至 12/7 的五个交易日。原报告使用 12/9 日期不足以证明核完 12/8 新窗口。独立核截至 12/8 的五日序列与小米对应现金回收和资本化假设。"
+    },
+    {
+      "prior_position": 36,
+      "company": "HK-02513",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-08",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "UST10Y/rolling-five-gt5",
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-17",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/17 Codex L90 单验12/2–8窗口，不与12/7合并，补融资和跨方法验收。"
+    },
+    {
+      "prior_position": 37,
+      "company": "SH-600900",
+      "trigger_id": "R6/SCP001-maturity",
+      "trigger_date": "2026-12-07",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_SCP001_20261207",
+      "mapping": "exact_control",
+      "lines": [
+        175,
+        198,
+        294,
+        298
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-16",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-04",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-19",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-08",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-04",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-16",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/16 Codex L81 仍缺 012681737 实付或注销凭据。核本息25.1356亿元与期后滚续。"
+    },
+    {
+      "prior_position": 38,
+      "company": "SH-605499",
+      "trigger_id": "R6/Dongpeng-Q3-briefing",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_Q3_BRIEFING_20261209",
+      "mapping": "exact_control",
+      "lines": [
+        204,
+        209,
+        210,
+        305
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-20",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-20",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "东鹏原报告在说明会之前，原交接虽提及会后回复，未见达到截止日的逐股复核凭证。用会后问答核 PET 锁价比例和期限、费用、应收及分配覆盖。"
+    },
+    {
+      "prior_position": 39,
+      "company": "SH-600050",
+      "trigger_id": "R6/Unicom-Q3-briefing",
+      "trigger_date": "2026-12-11",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_Q3_BRIEFING_20261211",
+      "mapping": "exact_control",
+      "lines": [
+        235,
+        247,
+        249,
+        351
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-03",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-03",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "联通原报告处于说明会前窗口，同日估值未回答会后实际问答问题。查实际召开及披露记录，核人员费用、应收回款和算力资本投入。"
+    },
+    {
+      "prior_position": 40,
+      "company": "HK-09988",
+      "trigger_id": "R6/NVIDIA-hearings",
+      "trigger_date": "2026-12-01",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "check_substantive_coverage",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_NVIDIA_CONGRESS_20261201",
+      "mapping": "exact_control",
+      "lines": [
+        288,
+        482,
+        489,
+        490
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-18",
+          "generator": "codex",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-01",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-16",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-18",
+          "generator": "dsh",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-01",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-23",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-18",
+          "generator": "grok",
+          "covers_cutoff": true,
+          "methods_match": true,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/18 Codex L76 已查参院后续。12/17 书面证词不证明交付、替代容量或定金损失，按公司逐合同核。"
+    },
+    {
+      "prior_position": 41,
+      "company": "SH-600036",
+      "trigger_id": "R6/US-employment",
+      "trigger_date": "2026-12-04",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "R6_US_EMPLOYMENT_20261204",
+      "mapping": "exact_control",
+      "lines": [
+        210,
+        211,
+        298,
+        311
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-03",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-03",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "招行原报告已核就业披露和政策方向，海外净融资、信用与套保影响仍缺公司证据。以实际曲线和外币敞口核损益、其他综合收益与资本影响，缺实数时查有依据的上界。"
+    },
+    {
+      "prior_position": 42,
+      "company": "SZ-000333",
+      "trigger_id": "BUYBACK_CAPITAL",
+      "trigger_date": "2026-12-12",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": "BUYBACK_CAPITAL",
+      "mapping": "check_mapping",
+      "lines": [
+        231
+      ],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-17",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-07",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "美的原报告在注销披露前已扣库存，BUYBACK_CAPITAL 见监控文字，未识别同名约束。按注销登记、月报和现金核股本差额、转换、激励及分配权利，避免库存和注销重复扣减。"
+    },
+    {
+      "prior_position": 43,
+      "company": "SH-688981",
+      "trigger_id": "evidence_correction/DCF-AI",
+      "trigger_date": "2026-12-12",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "12/14 港股新增26,820股，复评原股份单位和资本公积，不重复扣摊薄。复核股份、资本公积及分年增速，查分用途合同与回款后检验原计划。"
+    },
+    {
+      "prior_position": 44,
+      "company": "HK-01810",
+      "trigger_id": "evidence_correction/PE-tax",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-10-23",
+          "generator": "claude",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-11-24",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-09",
+          "generator": "grok",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "用税后利润回代 24.96 港元，核终端经营兑现与持有路径。"
+    },
+    {
+      "prior_position": 45,
+      "company": "SH-600036",
+      "trigger_id": "evidence_correction/CET1",
+      "trigger_date": "2026-12-11",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "finding": "dated_reassessment_required",
+      "original_fingerprints": {
+        "canonical": "4fd7693fdbb0edbcb004497b8d0a665553c3a8b61437c168c409ca906c1039de",
+        "compact": "80efc10d2b12ad3eab2179279a1a2a2fbc4e7f23b21025511be546cf6d7e5d30"
+      },
+      "required_fingerprints": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "origin_control": null,
+      "mapping": "check_mapping",
+      "lines": [],
+      "candidates": [
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-03",
+          "generator": "codex",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-11",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        },
+        {
+          "valuation_date": "2026-12-03",
+          "generator": "dsh",
+          "covers_cutoff": false,
+          "methods_match": false,
+          "matches_live_methods": false
+        }
+      ],
+      "current_followup": "按三季报资本层级与原退出预案区分监管和内部安全线。"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "treasury12.xml": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+    "at": "2026-12-20T02:03:18+08:00",
+    "status": 200,
+    "sha256": "103b4c72e9e02b6371b57c02bed6415ce39d793c038bea74e187f10887b4dac1",
+    "size": 22277
+  },
+  "csi-star.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000688&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:18+08:00",
+    "status": 200,
+    "sha256": "59b98caf11a68bddb2948b01eb18be89cc82b3684545e04b8987410b53202a52",
+    "size": 2359
+  },
+  "csi300.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:18+08:00",
+    "status": 200,
+    "sha256": "36cdff372f8acbe73dbf125297e1af2679995d43e8e066580f093fab4c909da7",
+    "size": 2072
+  },
+  "csi300tr.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:18+08:00",
+    "status": 200,
+    "sha256": "baa3fffaafc2dfbab10acb7dbe789218af63e1df8a4ca6bd3a7ba962cdf685c2",
+    "size": 2191
+  },
+  "000993.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000993&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:18+08:00",
+    "status": 200,
+    "sha256": "c8b066c7ab87d0c313fd460b52b25a19d1b2674c485c6f6b5f1e165219ac63ff",
+    "size": 2375
+  },
+  "H00993.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00993&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:19+08:00",
+    "status": 200,
+    "sha256": "c3e3caa7ae47dca3c704cf1cc23bcb6a54d033cc8b13ec3f7c133ad86e6fd761",
+    "size": 2546
+  },
+  "000935.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000935&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:19+08:00",
+    "status": 200,
+    "sha256": "b6abc2433a644cb614b845c4d6f71e7d504208e8447f6c1fe5937a538f8bf34c",
+    "size": 2230
+  },
+  "H00935.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00935&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:19+08:00",
+    "status": 200,
+    "sha256": "efd7aae654a46615bf13aacd2fa452e767e69267bbb597fd745fef5a33b6a90a",
+    "size": 2398
+  },
+  "000933.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000933&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "0dfdb23ce570d420440e07a53cd21b9e579411a0b70b0078157ee9cd1a7a7160",
+    "size": 2197
+  },
+  "H00933.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00933&startDate=20261211&endDate=20261218",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "eeb7efe0834089ddd80f93f11ae68bed00f7f2c396ef644236f9d6e77fabe966",
+    "size": 2366
+  },
+  "t.csv": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "1de732657c48120e54627120736766f852f1ac9ad010a2832dbf082efe4c5121",
+    "size": 19712
+  },
+  "sse11.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-11",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "0d1a56d688c4228d4be20070d4259b13e7a487391f194b206e107f60cfbc28b0",
+    "size": 233031
+  },
+  "hk11.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261211e.htm",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "376f2e7f021f58b3ec5c101c0db9ca77ea5200998aed93f44a89ac1c43115600",
+    "size": 25567766
+  },
+  "sse14.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-14",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "b47e30be6cc4bd8027a49f23ed8e6464c9edbb662df6c3f4710d5f80cc8783b2",
+    "size": 233513
+  },
+  "hk14.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261214e.htm",
+    "at": "2026-12-20T02:03:20+08:00",
+    "status": 200,
+    "sha256": "f89d7183fc3ef8f0f60bb99348e6bc308492ce8596232830ec0f83ccb7b501d5",
+    "size": 22972372
+  },
+  "sse15.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-15",
+    "at": "2026-12-20T02:03:21+08:00",
+    "status": 200,
+    "sha256": "3444d10d42bd91e4fa233f912b35295d5ad38920c31849aa2bdc3fb464f128aa",
+    "size": 233753
+  },
+  "hk15.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261215e.htm",
+    "at": "2026-12-20T02:03:21+08:00",
+    "status": 200,
+    "sha256": "51077bce226cab07af4577d3c7eef4468c42025851e1a22cd9f6a38007e7fbaa",
+    "size": 21263966
+  },
+  "sse16.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-16",
+    "at": "2026-12-20T02:03:21+08:00",
+    "status": 200,
+    "sha256": "cd541c8461418db449d6b4416a6c10de758bc11759da4c2571a0dc44afe3d0fe",
+    "size": 233763
+  },
+  "hk16.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261216e.htm",
+    "at": "2026-12-20T02:03:21+08:00",
+    "status": 200,
+    "sha256": "df83ee9383da6a8073b121bd8376041e8183c637c98211f3c00989b31af6e4e9",
+    "size": 21829384
+  },
+  "sse17.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-17",
+    "at": "2026-12-20T02:03:22+08:00",
+    "status": 200,
+    "sha256": "5973407e3134ecb93ed82226c184293cc99f9970b467c8bc41ea494a6afe63f1",
+    "size": 234005
+  },
+  "hk17.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261217e.htm",
+    "at": "2026-12-20T02:03:22+08:00",
+    "status": 200,
+    "sha256": "245600ed50e785531a8a13ca97334102fbbb2568e4969949a04f349b55d20f4b",
+    "size": 20359665
+  },
+  "sse18.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-18",
+    "at": "2026-12-20T02:03:29+08:00",
+    "status": 200,
+    "sha256": "d730695e84b4960634d0ec65f8ebf5b5d8fd4284b5269f9083c6e444814da2cb",
+    "size": 234255
+  },
+  "hk18.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm",
+    "at": "2026-12-20T02:03:29+08:00",
+    "status": 200,
+    "sha256": "fef15ce5e02e6f5add7b86b9122db363c99fb6ef5a8ba990544a95093727eafd",
+    "size": 22540785
+  }
+}

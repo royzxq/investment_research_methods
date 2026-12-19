@@ -1,0 +1,1572 @@
+{
+  "000333.SZ": {
+    "symbol": "000333",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "关于子公司与专业投资机构共同投资设立股权投资基金的公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225734158.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "000988.SZ": {
+    "symbol": "000988",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "2026年第四次临时股东会决议公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732206.PDF"
+      },
+      {
+        "title": "北京市嘉源律师事务所关于华工科技产业股份有限公司2026年第四次临时股东会的法律意见书",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732207.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "002371.SZ": {
+    "symbol": "002371",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "2026年第二次临时股东会法律意见书",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724439.PDF"
+      },
+      {
+        "title": "2026年第二次临时股东会决议公告",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724438.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "002439.SZ": {
+    "symbol": "002439",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "002475.SZ": {
+    "symbol": "002475",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 19,
+    "announcements": [
+      {
+        "title": "H股公告-有关收购非全资子公司股权之关连交易",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732929.PDF"
+      },
+      {
+        "title": "2021年股票期权激励计划预留授予人员名单（调整后）",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732558.PDF"
+      },
+      {
+        "title": "关于调整2021年股票期权激励计划预留授予行权数量及注销部分股票期权的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732559.PDF"
+      },
+      {
+        "title": "北京市汉坤（深圳）律师事务所关于立讯精密工业股份有限公司2021年股票期权激励计划调整预留授予行权数量、注销部分股票期权及预留授予第四个行权期行权条件成就的法律意见书",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732561.PDF"
+      },
+      {
+        "title": "外汇衍生品交易的可行性分析报告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732564.PDF"
+      },
+      {
+        "title": "关于2021年股票期权激励计划预留授予第四个行权期行权条件成就的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732567.PDF"
+      },
+      {
+        "title": "关于调整部分高级管理人员2026年度薪酬方案的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732573.PDF"
+      },
+      {
+        "title": "关于公司开展外汇衍生品交易的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732563.PDF"
+      },
+      {
+        "title": "关于公司2027年度日常关联交易预计公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732565.PDF"
+      },
+      {
+        "title": "2021年股票期权激励计划预留授予注销股票期权数量及人员名单",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732568.PDF"
+      },
+      {
+        "title": "第六届董事会第三十次会议决议公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732562.PDF"
+      },
+      {
+        "title": "董事会薪酬与考核委员会关于2021年股票期权激励计划预留授予第四个行权期行权条件成就、调整行权数量及注销部分股票期权、调整部分高级管理人员2026年度薪酬方案的核查意见",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732560.PDF"
+      },
+      {
+        "title": "2021年股票期权激励计划预留授予第四个行权期可行权激励对象名单",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732566.PDF"
+      },
+      {
+        "title": "关于注销公司股票期权激励计划已解锁但到期未行权股票期权的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732569.PDF"
+      },
+      {
+        "title": "北京市汉坤（深圳）律师事务所关于立讯精密工业股份有限公司2022年股票期权激励计划注销部分股票期权的法律意见书",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732570.PDF"
+      },
+      {
+        "title": "关于公司向银行申请综合授信额度的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732571.PDF"
+      },
+      {
+        "title": "关于会计政策变更的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732572.PDF"
+      },
+      {
+        "title": "2026年第三季度权益分派实施公告",
+        "date": "2026-12-17",
+        "category": "dividend",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730788.PDF"
+      },
+      {
+        "title": "H股公告-翌日披露报表",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225728767.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "00700.HK": {
+    "symbol": "00700.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "Announcement - Board Meeting",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801473.pdf",
+        "type": "Announcements and Notices - [Date of Board Meeting]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "00941.HK": {
+    "symbol": "00941.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801666.htm",
+        "type": "Announcements and Notices - [Overseas Regulatory Announcement - Corporate Governance Related Matters]"
+      },
+      {
+        "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801664.htm",
+        "type": "Announcements and Notices - [Overseas Regulatory Announcement - Corporate Governance Related Matters]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "01093.HK": {
+    "symbol": "01093.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 3,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "VOLUNTARY ANNOUNCEMENT - POSITIVE TOPLINE RESULTS FROM A RANDOMISED, OPEN-LABEL, ACTIVE-CONTROLLED, MULTI-CENTRE PHASE III CLINICAL TRIAL OF BECOTATUG (JMT101) IN COMBINATION WITH IRINOTECAN FOR THE TREATMENT OF ADVANCED COLORECTAL CANCER THAT HAS FAILED STANDARD TREATMENT IN SECOND-LINE AND BEYOND",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800688.pdf",
+        "type": "Announcements and Notices - [Other - Business Update]"
+      },
+      {
+        "title": "VOLUNTARY ANNOUNCEMENT - SYS6070 INJECTION (BISPECIFIC ANTIBODY) OBTAINS CLINICAL TRIAL APPROVAL IN CHINA",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700887.pdf",
+        "type": "Announcements and Notices - [Other - Business Update]"
+      },
+      {
+        "title": "VOLUNTARY ANNOUNCEMENT - SYS6088 INJECTION (TRISPECIFIC ANTIBODY) OBTAINS CLINICAL TRIAL APPROVAL IN THE U.S.",
+        "date": "2026-12-14",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400773.pdf",
+        "type": "Announcements and Notices - [Other - Business Update]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "01109.HK": {
+    "symbol": "01109.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 3,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "LIST OF DIRECTORS AND THEIR ROLES AND FUNCTIONS",
+        "date": "2026-12-14",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400801.pdf",
+        "type": "Announcements and Notices - [List of Directors and their Role and Function]"
+      },
+      {
+        "title": "RESIGNATION OF EXECUTIVE DIRECTOR, MEMBER OF THE EXECUTIVE COMMITTEE, CHIEF STRATEGY OFFICER AND VICE PRESIDENT",
+        "date": "2026-12-14",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400791.pdf",
+        "type": "Announcements and Notices - [Change in Directors or of Important Executive Functions or Responsibilities]"
+      },
+      {
+        "title": "UNAUDITED OPERATING FIGURES FOR THE MONTH ENDED 30 NOVEMBER 2026",
+        "date": "2026-12-14",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400633.pdf",
+        "type": "Announcements and Notices - [Other - Trading Update]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "01211.HK": {
+    "symbol": "01211.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "total_basis": "provider_record_count",
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "01276.HK": {
+    "symbol": "01276.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 4,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800756.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121701275.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700813.htm",
+        "type": "Announcements and Notices - [Overseas Regulatory Announcement - Other]"
+      },
+      {
+        "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600848.htm",
+        "type": "Announcements and Notices - [Overseas Regulatory Announcement - Other]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "01810.HK": {
+    "symbol": "01810.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "total_basis": "provider_record_count",
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "01952.HK": {
+    "symbol": "01952.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "VOLUNTARY ANNOUNCEMENT BUSINESS UPDATES ON THE CLEARANCE OF IND APPLICATION BY U.S. FDA\nFOR EVM16, AN MRNA-BASED PERSONALIZED NEOANTIGEN IMMUNOTHERAPY",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800295.pdf",
+        "type": "Announcements and Notices - [Other - Business Update]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "02020.HK": {
+    "symbol": "02020.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "total_basis": "provider_record_count",
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "02158.HK": {
+    "symbol": "02158.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "total_basis": "provider_record_count",
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "02318.HK": {
+    "symbol": "02318.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "Announcement - Corporate Personnel",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600887.pdf",
+        "type": "Announcements and Notices - [Change in Directors or of Important Executive Functions or Responsibilities]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "02513.HK": {
+    "symbol": "02513.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "GRANT OF AWARDS PURSUANT TO\nTHE 2026 SHARE AWARD SCHEME",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801705.pdf",
+        "type": "Announcements and Notices - [Share Scheme]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "06618.HK": {
+    "symbol": "06618.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "total_basis": "provider_record_count",
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "06886.HK": {
+    "symbol": "06886.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+        "date": "2026-12-18",
+        "category": "issuance",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801185.htm",
+        "type": "Announcements and Notices - [Overseas Regulatory Announcement - Issue of Securities and Related Matters]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "09926.HK": {
+    "symbol": "09926.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "total_basis": "provider_record_count",
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "09961.HK": {
+    "symbol": "09961.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "OVERSEAS REGULATORY ANNOUNCEMENT",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121601027.pdf",
+        "type": "Announcements and Notices - [Overseas Regulatory Announcement - Other]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "09988.HK": {
+    "symbol": "09988.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 3,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "CHARTER OF THE NOMINATING AND CORPORATE GOVERNANCE COMMITTEE OF THE BOARD OF DIRECTORS",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600825.pdf",
+        "type": "Announcements and Notices - [Terms of Reference of the Nomination Committee]"
+      },
+      {
+        "title": "CHARTER OF THE COMPENSATION COMMITTEE OF THE BOARD OF DIRECTORS",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600795.pdf",
+        "type": "Announcements and Notices - [Terms of Reference of the Remuneration Committee]"
+      },
+      {
+        "title": "CHARTER OF THE AUDIT COMMITTEE OF THE BOARD OF DIRECTORS",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600755.pdf",
+        "type": "Announcements and Notices - [Terms of Reference of the Audit Committee]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "09992.HK": {
+    "symbol": "09992.HK",
+    "market": "HK",
+    "source": "hkexnews",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 6,
+    "total_basis": "provider_record_count",
+    "announcements": [
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800959.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700612.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600528.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500915.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "Next Day Disclosure Return",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500760.pdf",
+        "type": "Next Day Disclosure Returns - [Share Buyback]"
+      },
+      {
+        "title": "Next Day Disclosure Returns - [Share Buyback]",
+        "date": "2026-12-14",
+        "category": "other",
+        "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121401353.pdf",
+        "type": "(Cancelled and Reissued) Next Day Disclosure Returns - [Share Buyback]"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "300308.SZ": {
+    "symbol": "300308",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 3,
+    "announcements": [
+      {
+        "title": "H股公告（翌日披露报表）",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225735099.PDF"
+      },
+      {
+        "title": "H股公告（翌日披露报表）",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727684.PDF"
+      },
+      {
+        "title": "关于网络不实传闻的澄清公告",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225726724.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "300454.SZ": {
+    "symbol": "300454",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "300502.SZ": {
+    "symbol": "300502",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "300748.SZ": {
+    "symbol": "300748",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "H股公告-翌日披露报表",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225735133.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "300750.SZ": {
+    "symbol": "300750",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 5,
+    "announcements": [
+      {
+        "title": "关于参股公司股权重组暨关联交易的公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225732429.PDF"
+      },
+      {
+        "title": "关于注销部分已授予尚未行权的股票期权的公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225732431.PDF"
+      },
+      {
+        "title": "上海市通力律师事务所关于宁德时代新能源科技股份有限公司2021年股票期权与限制性股票激励计划注销部分已获授但尚未行权的股票期权的法律意见书",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225732433.PDF"
+      },
+      {
+        "title": "第四届董事会第二十二次会议决议公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225732430.PDF"
+      },
+      {
+        "title": "宁德时代新能源科技股份有限公司第四届董事会薪酬与考核委员会关于2021年股票期权与限制性股票激励计划注销部分已获授但尚未行权的股票期权的核查意见",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225732432.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "300760.SZ": {
+    "symbol": "300760",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "关于控股股东部分股份解除质押的公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225729304.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600011.SH": {
+    "symbol": "600011",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 3,
+    "announcements": [
+      {
+        "title": "华能国际关于董事会秘书变更的公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733950.PDF"
+      },
+      {
+        "title": "华能国际第十一届董事会第二十五次会议决议公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733949.PDF"
+      },
+      {
+        "title": "华能国际关于选举职工代表董事的公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733942.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600031.SH": {
+    "symbol": "600031",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600036.SH": {
+    "symbol": "600036",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "招商银行股份有限公司董事会决议公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225731438.PDF"
+      },
+      {
+        "title": "招商银行股份有限公司关于聘任董事会秘书的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225731435.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600050.SH": {
+    "symbol": "600050",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600066.SH": {
+    "symbol": "600066",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 3,
+    "announcements": [
+      {
+        "title": "第十二届董事会第五次会议决议公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733187.PDF"
+      },
+      {
+        "title": "关于购买宇通商用车有限公司100%股权暨关联交易的公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733192.PDF"
+      },
+      {
+        "title": "关于聘任副总经理的公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733195.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600089.SH": {
+    "symbol": "600089",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 4,
+    "announcements": [
+      {
+        "title": "特变电工股份有限公司开展商品套期保值及外汇套期保值业务的公告",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724653.PDF"
+      },
+      {
+        "title": "特变电工股份有限公司关于召开2026年第六次临时股东会的通知",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724637.PDF"
+      },
+      {
+        "title": "特变电工股份有限公司2026年第十三次临时董事会会议决议公告",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724630.PDF"
+      },
+      {
+        "title": "特变电工股份有限公司关于为控股公司提供担保的公告",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724658.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600276.SH": {
+    "symbol": "600276",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 4,
+    "announcements": [
+      {
+        "title": "H股公告-翌日披露报表",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225734012.PDF"
+      },
+      {
+        "title": "恒瑞医药关于获得药物临床试验批准通知书的公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225731340.PDF"
+      },
+      {
+        "title": "H股公告-翌日披露报表",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732772.PDF"
+      },
+      {
+        "title": "恒瑞医药关于获得药物临床试验批准通知书的公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225729554.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600406.SH": {
+    "symbol": "600406",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600660.SH": {
+    "symbol": "600660",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 5,
+    "announcements": [
+      {
+        "title": "福耀玻璃H股公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727815.PDF"
+      },
+      {
+        "title": "福耀玻璃2027年第一次临时股东会会议资料",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727809.PDF"
+      },
+      {
+        "title": "福耀玻璃H股公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727825.PDF"
+      },
+      {
+        "title": "福耀玻璃职工代表大会决议公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727178.PDF"
+      },
+      {
+        "title": "福耀玻璃关于召开2027年第一次临时股东会的通知",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727199.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600875.SH": {
+    "symbol": "600875",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "关于子公司转让股权的公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727398.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600887.SH": {
+    "symbol": "600887",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "内蒙古伊利实业集团股份有限公司关于实施2026年中期权益分派后调整回购价格上限的公告",
+        "date": "2026-12-16",
+        "category": "dividend",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225726898.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600900.SH": {
+    "symbol": "600900",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600938.SH": {
+    "symbol": "600938",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "600988.SH": {
+    "symbol": "600988",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601021.SH": {
+    "symbol": "601021",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "春秋航空2026年11月份主要运营数据公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225726917.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601058.SH": {
+    "symbol": "601058",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "赛轮轮胎2026年第二次临时股东会法律意见书",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225729888.PDF"
+      },
+      {
+        "title": "赛轮轮胎2026年第二次临时股东会决议公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225729894.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601088.SH": {
+    "symbol": "601088",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "中国神华2026年11月份主要运营数据公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727433.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601318.SH": {
+    "symbol": "601318",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "中国平安关于职工董事任职资格获国家金融监督管理总局核准的公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730040.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601717.SH": {
+    "symbol": "601717",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 8,
+    "announcements": [
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券发行提示性公告",
+        "date": "2026-12-19",
+        "category": "issuance",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225734077.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券证券募集说明书",
+        "date": "2026-12-17",
+        "category": "issuance",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730932.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券网上路演公告",
+        "date": "2026-12-17",
+        "category": "issuance",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730931.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券发行公告",
+        "date": "2026-12-17",
+        "category": "issuance",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730928.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司2025年员工持股计划持有人会议决议公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730929.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券信用评级报告",
+        "date": "2026-12-17",
+        "category": "issuance",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730940.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券募集说明书（摘要）",
+        "date": "2026-12-17",
+        "category": "issuance",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730936.PDF"
+      },
+      {
+        "title": "中创智领（郑州）工业技术集团股份有限公司第六届董事会第三十一次会议决议公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730934.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601877.SH": {
+    "symbol": "601877",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "正泰电器2026年第四次临时股东会会议资料",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733090.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601899.SH": {
+    "symbol": "601899",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "紫金矿业集团股份有限公司关于召开2026年第一次临时股东会的通知",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724737.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601919.SH": {
+    "symbol": "601919",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 5,
+    "announcements": [
+      {
+        "title": "中远海控H股公告：翌日披露报表",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225734130.PDF"
+      },
+      {
+        "title": "中远海控H股公告：翌日披露报表",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225731817.PDF"
+      },
+      {
+        "title": "中远海控H股公告：翌日披露报表",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225730042.PDF"
+      },
+      {
+        "title": "中远海控H股公告：翌日披露报表",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727824.PDF"
+      },
+      {
+        "title": "中远海控H股公告：翌日披露报表",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225724492.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601985.SH": {
+    "symbol": "601985",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "601988.SH": {
+    "symbol": "601988",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "中国银行股份有限公司日常关联交易公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733907.PDF"
+      },
+      {
+        "title": "中国银行股份有限公司董事会决议公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733910.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "603129.SH": {
+    "symbol": "603129",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "春风动力关于2025年员工持股计划股票出售完毕暨终止的公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225727015.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "603993.SH": {
+    "symbol": "603993",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 4,
+    "announcements": [
+      {
+        "title": "洛阳钼业关于全资子公司认购的基金完成备案登记的公告",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733563.PDF"
+      },
+      {
+        "title": "洛阳钼业关于提供担保的进展公告",
+        "date": "2026-12-18",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-18/1225732101.PDF"
+      },
+      {
+        "title": "洛阳钼业第七届董事会第十七次临时会议决议公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225728480.PDF"
+      },
+      {
+        "title": "洛阳钼业H股市场公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225728479.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "605499.SH": {
+    "symbol": "605499",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "H股公告-须予披露交易认购理财产品",
+        "date": "2026-12-19",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-19/1225733755.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688018.SH": {
+    "symbol": "688018",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688041.SH": {
+    "symbol": "688041",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "海光信息技术股份有限公司关于2025年限制性股票激励计划首次授予部分第一个归属期归属结果的公告",
+        "date": "2026-12-17",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-17/1225729686.PDF"
+      },
+      {
+        "title": "海光信息技术股份有限公司关于自愿披露公司发布新产品的公告",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225725460.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688099.SH": {
+    "symbol": "688099",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688111.SH": {
+    "symbol": "688111",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688208.SH": {
+    "symbol": "688208",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688256.SH": {
+    "symbol": "688256",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688356.SH": {
+    "symbol": "688356",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 0,
+    "announcements": [],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688825.SH": {
+    "symbol": "688825",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 2,
+    "announcements": [
+      {
+        "title": "关于回购股份部分用于注销并减少注册资本暨通知债权人的公告",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225729053.PDF"
+      },
+      {
+        "title": "关于以集中竞价交易方式回购公司股份的回购报告书",
+        "date": "2026-12-16",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-16/1225729052.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  },
+  "688981.SH": {
+    "symbol": "688981",
+    "market": "A",
+    "source": "cninfo",
+    "start_date": "2026-12-13",
+    "end_date": "2026-12-20",
+    "total": 1,
+    "announcements": [
+      {
+        "title": "港股公告：翌日披露报表",
+        "date": "2026-12-15",
+        "category": "other",
+        "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-15/1225725764.PDF"
+      }
+    ],
+    "truncated": false,
+    "body_extracted": false,
+    "requested_category": "all"
+  }
+}

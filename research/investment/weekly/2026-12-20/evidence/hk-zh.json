@@ -1,0 +1,281 @@
+{
+  "00700": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "a9e17ea845a1cd0898aca06817e81a392816c203ea9f5f1d6b5a20cda7253e23",
+    "count": 3,
+    "total": 3,
+    "rows": [
+      {
+        "FILE_INFO": "418KB",
+        "NEWS_ID": "12460055",
+        "SHORT_TEXT": "公告及通告 - [董事會召開日期]<br/>",
+        "TOTAL_COUNT": "3",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "騰訊控股<br/>騰訊控股－Ｒ",
+        "TITLE": "公告 - 董事會",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 19:43",
+        "LONG_TEXT": "公告及通告 - [董事會召開日期]",
+        "STOCK_CODE": "00700<br/>80700",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121801474_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 3
+  },
+  "01810": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=190371&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "0f3b8566eb9a8e21071a5e60d018edfc4c6ccd6ee97bd4ea9b7a19b9ab2ffd8f",
+    "count": 12,
+    "total": 12,
+    "rows": [],
+    "has_next": false,
+    "loaded": 12
+  },
+  "02158": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000072229&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "950b6d1f9a566a5852d43797314fcc8b5ca9b370382f2d44dd781187ca460cb2",
+    "count": 3,
+    "total": 3,
+    "rows": [],
+    "has_next": false,
+    "loaded": 3
+  },
+  "02513": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000286748&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "ee2c3dd749f97773e1ac1f0484b7904208d1785bdc3af5bd73f35fd4560a342d",
+    "count": 2,
+    "total": 2,
+    "rows": [
+      {
+        "FILE_INFO": "616KB",
+        "NEWS_ID": "12460281",
+        "SHORT_TEXT": "公告及通告 - [股份計劃]<br/>",
+        "TOTAL_COUNT": "2",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "智譜",
+        "TITLE": "根據2026年度股份激勵計劃授予獎勵",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 21:48",
+        "LONG_TEXT": "公告及通告 - [股份計劃]",
+        "STOCK_CODE": "02513",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121801706_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 2
+  },
+  "09926": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000035461&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "668e8f7dc579328e8504872332a5681e294e4e51f91ed791f27122e7407fb492",
+    "count": 6,
+    "total": 6,
+    "rows": [],
+    "has_next": false,
+    "loaded": 6
+  },
+  "09988": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000015694&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "2a820b566f1c46161f98ef36f474c799c24b42d3c98a9cae9ceee4cb10032ec6",
+    "count": 6,
+    "total": 6,
+    "rows": [
+      {
+        "FILE_INFO": "199KB",
+        "NEWS_ID": "12456326",
+        "SHORT_TEXT": "公告及通告 - [提名委員會的職權範圍]<br/>",
+        "TOTAL_COUNT": "6",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "阿里巴巴－Ｗ<br/>阿里巴巴－ＷＲ",
+        "TITLE": "董事會提名及公司治理委員會章程",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "16/12/2026 18:10",
+        "LONG_TEXT": "公告及通告 - [提名委員會的職權範圍]",
+        "STOCK_CODE": "09988<br/>89988",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1216/2026121600826_c.pdf"
+      },
+      {
+        "FILE_INFO": "213KB",
+        "NEWS_ID": "12456296",
+        "SHORT_TEXT": "公告及通告 - [薪酬委員會的職權範圍]<br/>",
+        "TOTAL_COUNT": "6",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "阿里巴巴－Ｗ<br/>阿里巴巴－ＷＲ",
+        "TITLE": "董事會薪酬委員會章程",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "16/12/2026 18:06",
+        "LONG_TEXT": "公告及通告 - [薪酬委員會的職權範圍]",
+        "STOCK_CODE": "09988<br/>89988",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1216/2026121600796_c.pdf"
+      },
+      {
+        "FILE_INFO": "256KB",
+        "NEWS_ID": "12456256",
+        "SHORT_TEXT": "公告及通告 - [審核委員會的職權範圍]<br/>",
+        "TOTAL_COUNT": "6",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "阿里巴巴－Ｗ<br/>阿里巴巴－ＷＲ",
+        "TITLE": "董事會審計委員會章程",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "16/12/2026 18:00",
+        "LONG_TEXT": "公告及通告 - [審核委員會的職權範圍]",
+        "STOCK_CODE": "09988<br/>89988",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1216/2026121600756_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 6
+  },
+  "01276": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000260506&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "c3e80bf9b6a986c277371fb77da58940f14a4a0ee0bd41a7a3bd676f3f9a0af5",
+    "count": 28,
+    "total": 28,
+    "rows": [
+      {
+        "FILE_INFO": "473KB",
+        "NEWS_ID": "12459416",
+        "SHORT_TEXT": "翌日披露報表 - [股份購回]<br/>",
+        "TOTAL_COUNT": "28",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "恒瑞醫藥",
+        "TITLE": "翌日披露報表",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 17:15",
+        "LONG_TEXT": "翌日披露報表 - [股份購回]",
+        "STOCK_CODE": "01276",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121800757_c.pdf"
+      },
+      {
+        "FILE_INFO": "472KB",
+        "NEWS_ID": "12458355",
+        "SHORT_TEXT": "翌日披露報表 - [股份購回]<br/>",
+        "TOTAL_COUNT": "28",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "恒瑞醫藥",
+        "TITLE": "翌日披露報表",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "17/12/2026 19:44",
+        "LONG_TEXT": "翌日披露報表 - [股份購回]",
+        "STOCK_CODE": "01276",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1217/2026121701276_c.pdf"
+      },
+      {
+        "FILE_INFO": "191KB",
+        "NEWS_ID": "12457891",
+        "SHORT_TEXT": "公告及通告 - [海外監管公告-其他]<br/>",
+        "TOTAL_COUNT": "28",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "恒瑞醫藥",
+        "TITLE": "海外監管公告﹣關於獲得藥物臨床試驗批准通知書的公告",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "17/12/2026 17:45",
+        "LONG_TEXT": "公告及通告 - [海外監管公告-其他]",
+        "STOCK_CODE": "01276",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1217/2026121700812_c.pdf"
+      },
+      {
+        "FILE_INFO": "197KB",
+        "NEWS_ID": "12456343",
+        "SHORT_TEXT": "公告及通告 - [海外監管公告-其他]<br/>",
+        "TOTAL_COUNT": "28",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "恒瑞醫藥",
+        "TITLE": "海外監管公告 - 關於獲得藥物臨床試驗批准通知書的公告",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "16/12/2026 18:17",
+        "LONG_TEXT": "公告及通告 - [海外監管公告-其他]",
+        "STOCK_CODE": "01276",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1216/2026121600847_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 28
+  },
+  "01952": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000059110&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "8b77e1d3a1b21dceb965f2a952e3347d1342eda8085eb06174148f23aa3f8f9f",
+    "count": 5,
+    "total": 5,
+    "rows": [
+      {
+        "FILE_INFO": "306KB",
+        "NEWS_ID": "12458885",
+        "SHORT_TEXT": "公告及通告 - [其他-業務發展最新情況]<br/>",
+        "TOTAL_COUNT": "5",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "雲頂新耀",
+        "TITLE": "自願公告最新業務情況mRNA個性化腫瘤治療性疫苗EVM16新藥臨床試驗申請獲美國FDA批准",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 12:00",
+        "LONG_TEXT": "公告及通告 - [其他-業務發展最新情況]",
+        "STOCK_CODE": "01952",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121800296_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 5
+  },
+  "06886": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=124855&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "cbb1474f0e905d4f03d2f60c0daad34aa2653391519e8a1224b61b76819ae3e1",
+    "count": 5,
+    "total": 5,
+    "rows": [
+      {
+        "FILE_INFO": "143KB",
+        "NEWS_ID": "12459765",
+        "SHORT_TEXT": "公告及通告 - [海外監管公告-證券發行及相關事宜]<br/>",
+        "TOTAL_COUNT": "5",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "HTSC",
+        "TITLE": "海外監管公告",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 18:29",
+        "LONG_TEXT": "公告及通告 - [海外監管公告-證券發行及相關事宜]",
+        "STOCK_CODE": "06886",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121801184_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 5
+  },
+  "00941": {
+    "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=2247&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261213&dateEnd=20261220&rowRange=100",
+    "sha256": "a52a82ec65eed18f200e6858f145303babb73c1eeb227b1180176bab8b5f2eb0",
+    "count": 12,
+    "total": 12,
+    "rows": [
+      {
+        "FILE_INFO": "306KB",
+        "NEWS_ID": "12460240",
+        "SHORT_TEXT": "公告及通告 - [海外監管公告-企業管治相關事宜]<br/>",
+        "TOTAL_COUNT": "12",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "中國移動<br/>中國移動－Ｒ",
+        "TITLE": "海外監管公告\n獨立非執行董事關於2026年第八次董事會相關事項的獨立意見",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 21:28",
+        "LONG_TEXT": "公告及通告 - [海外監管公告-企業管治相關事宜]",
+        "STOCK_CODE": "00941<br/>80941",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121801665_c.pdf"
+      },
+      {
+        "FILE_INFO": "278KB",
+        "NEWS_ID": "12460238",
+        "SHORT_TEXT": "公告及通告 - [海外監管公告-企業管治相關事宜]<br/>",
+        "TOTAL_COUNT": "12",
+        "DOD_WEB_PATH": "",
+        "STOCK_NAME": "中國移動<br/>中國移動－Ｒ",
+        "TITLE": "海外監管公告\n中國移動通信集團財務有限公司簽署《金融服務協議之補充協議》並\n調整關聯交易預計金額上限",
+        "FILE_TYPE": "PDF",
+        "DATE_TIME": "18/12/2026 21:28",
+        "LONG_TEXT": "公告及通告 - [海外監管公告-企業管治相關事宜]",
+        "STOCK_CODE": "00941<br/>80941",
+        "FILE_LINK": "/listedco/listconews/sehk/2026/1218/2026121801663_c.pdf"
+      }
+    ],
+    "has_next": false,
+    "loaded": 12
+  }
+}

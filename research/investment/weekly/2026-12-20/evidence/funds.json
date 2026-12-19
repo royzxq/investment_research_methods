@@ -1,0 +1,306 @@
+{
+  "510300": {
+    "query": "get_etf_details include_full_holdings=true days=10",
+    "source": "eastmoney",
+    "top": [
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight_pct": 3.56,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight_pct": 3.09,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight_pct": 3.03,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "601318",
+        "name": "中国平安",
+        "weight_pct": 2.23,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight_pct": 2.13,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight_pct": 2.01,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "601899",
+        "name": "紫金矿业",
+        "weight_pct": 1.93,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight_pct": 1.63,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "000333",
+        "name": "美的集团",
+        "weight_pct": 1.53,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600900",
+        "name": "长江电力",
+        "weight_pct": 1.37,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "prior_period": {
+      "source": "eastmoney periodic equity report",
+      "as_of": "2026-06-30",
+      "position_count": 339
+    },
+    "basket": {
+      "source": "SSE PCF",
+      "as_of": "2026-12-18",
+      "creation_redemption_unit": 900000
+    }
+  },
+  "159915": {
+    "query": "get_etf_details include_full_holdings=true days=10",
+    "source": "eastmoney",
+    "top": [
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "weight_pct": 13.85,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "weight_pct": 12.78,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300502",
+        "name": "新易盛",
+        "weight_pct": 8.85,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300059",
+        "name": "东方财富",
+        "weight_pct": 4.17,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300394",
+        "name": "天孚通信",
+        "weight_pct": 2.96,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300408",
+        "name": "三环集团",
+        "weight_pct": 2.68,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300476",
+        "name": "胜宏科技",
+        "weight_pct": 2.34,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300274",
+        "name": "阳光电源",
+        "weight_pct": 2.23,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300604",
+        "name": "长川科技",
+        "weight_pct": 1.98,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300124",
+        "name": "汇川技术",
+        "weight_pct": 1.9,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "prior_period": {
+      "source": "eastmoney periodic equity report",
+      "as_of": "2026-06-30",
+      "position_count": 121
+    },
+    "basket": {
+      "source": "SZSE PCF",
+      "as_of": "2026-12-18",
+      "creation_redemption_unit": 1000000
+    }
+  },
+  "512170": {
+    "query": "get_etf_details include_full_holdings=true days=10",
+    "source": "eastmoney",
+    "top": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "weight_pct": 14.45,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300760",
+        "name": "迈瑞医疗",
+        "weight_pct": 9.39,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688271",
+        "name": "联影医疗",
+        "weight_pct": 6.2,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300759",
+        "name": "康龙化成",
+        "weight_pct": 5.49,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300015",
+        "name": "爱尔眼科",
+        "weight_pct": 4.32,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "002821",
+        "name": "凯莱英",
+        "weight_pct": 4.31,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300347",
+        "name": "泰格医药",
+        "weight_pct": 3.45,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300677",
+        "name": "英科医疗",
+        "weight_pct": 2.68,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688617",
+        "name": "惠泰医疗",
+        "weight_pct": 2.54,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "603127",
+        "name": "昭衍新药",
+        "weight_pct": 2.49,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "prior_period": {
+      "source": "eastmoney periodic equity report",
+      "as_of": "2026-06-30",
+      "position_count": 83
+    },
+    "basket": {
+      "source": "SSE PCF",
+      "as_of": "2026-12-18",
+      "creation_redemption_unit": 1000000
+    }
+  },
+  "512480": {
+    "query": "get_etf_details include_full_holdings=true days=10",
+    "source": "eastmoney",
+    "top": [
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight_pct": 7.15,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "002371",
+        "name": "北方华创",
+        "weight_pct": 6.02,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688012",
+        "name": "中微公司",
+        "weight_pct": 5.37,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "603986",
+        "name": "兆易创新",
+        "weight_pct": 5.33,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688008",
+        "name": "澜起科技",
+        "weight_pct": 5.23,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688981",
+        "name": "中芯国际",
+        "weight_pct": 5.13,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688041",
+        "name": "海光信息",
+        "weight_pct": 4.75,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "688072",
+        "name": "拓荆科技",
+        "weight_pct": 2.85,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "300604",
+        "name": "长川科技",
+        "weight_pct": 2.4,
+        "report_period": "2026年3季度股票投资明细"
+      },
+      {
+        "code": "600584",
+        "name": "长电科技",
+        "weight_pct": 2.07,
+        "report_period": "2026年3季度股票投资明细"
+      }
+    ],
+    "prior_period": {
+      "source": "eastmoney periodic equity report",
+      "as_of": "2026-06-30",
+      "position_count": 120
+    },
+    "basket": {
+      "source": "SSE PCF",
+      "as_of": "2026-12-18",
+      "creation_redemption_unit": 4000000
+    }
+  }
+}

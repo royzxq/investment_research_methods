@@ -1,0 +1,12 @@
+{
+  "company": "HK-02020",
+  "issuer": "安踏体育",
+  "report_date": "2026-12-18",
+  "generator": "grok",
+  "report_sha256": "27756fe8ff6dc8aa3140ccd4929aa290c13f255895453acf389126df8454753f",
+  "line": 44,
+  "invalidated_excerpt_sha256": "0b06dbcb5d32d0c6a5c53d7386837f3fc6cf74b0eb5ff66398c286c2fbf078bd",
+  "invalidated": "将12/16 16:10至12/18 16:10的回看当作R6事前检查",
+  "checked": "12月18日16:10起算，检查(截止,12月20日16:10]的未来48小时，已发生的事件须另核影响。精确到原叙述分钟。未认定必有漏项或资格改变。",
+  "unaffected": "已披露PUMA风险、社零与独立D5、R14和持仓复核。"
+}

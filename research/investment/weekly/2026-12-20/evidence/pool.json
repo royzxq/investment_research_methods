@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-20T02:13:43.853093+08:00",
+  "active_count": 61,
+  "sources": {
+    "investment_prediction.csv": "db7d3a6b02deea389eb27bc2294200f5108448ea3eb127d7874a4ed6dd5e9afa",
+    "paused_stocks.csv": "96ce9475084f8233c534f6b45f3a96962ec9ebe5667e1a9293b9c201ff1c63aa"
+  },
+  "release_sha256": "f2f5a32e3843adec27935229ed44a99126632bb498dec775f5739a9d4d10ae57",
+  "matched_count": 10
+}

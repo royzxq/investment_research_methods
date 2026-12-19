@@ -1,0 +1,609 @@
+{
+  "sessions": [
+    "20261211",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218"
+  ],
+  "etf": {
+    "510300.SH": {
+      "nav_ret_pct": 0.13287,
+      "aum_delta_yi": 154.3776167358,
+      "net_at_nav_yi": [
+        1.4298336,
+        4.940919,
+        4.2502284,
+        27.8651565,
+        112.6572696
+      ],
+      "official_shares_wan": [
+        5977578.77,
+        5981088.77,
+        5993238.77,
+        6003678.77,
+        6072168.77,
+        6349008.77
+      ],
+      "creation_cash": null,
+      "redemption_cash": null
+    },
+    "159915.SZ": {
+      "nav_ret_pct": 0.9214,
+      "aum_delta_yi": 42.70150581123997,
+      "net_at_nav_yi": [
+        16.84152,
+        0.867872,
+        -3.08867,
+        0.83412,
+        13.776165
+      ],
+      "official_shares_wan": null,
+      "creation_cash": null,
+      "redemption_cash": null
+    },
+    "512480.SH": {
+      "nav_ret_pct": 0.11184,
+      "aum_delta_yi": 2.21970606480001,
+      "net_at_nav_yi": [
+        3.685552,
+        -2.976384,
+        -0.22624,
+        1.096976,
+        0.386688
+      ],
+      "official_shares_wan": [
+        2106600.72,
+        2153000.72,
+        2116200.72,
+        2113400.72,
+        2127000.72,
+        2131800.72
+      ],
+      "creation_cash": null,
+      "redemption_cash": null
+    },
+    "512170.SH": {
+      "nav_ret_pct": -0.1481,
+      "aum_delta_yi": -1.1273291025000158,
+      "net_at_nav_yi": [
+        0.118265,
+        -0.16464,
+        -0.168,
+        -0.399959,
+        -0.175292
+      ],
+      "official_shares_wan": [
+        6702882.05,
+        6706382.05,
+        6701482.05,
+        6696482.05,
+        6684582.05,
+        6679382.05
+      ],
+      "creation_cash": null,
+      "redemption_cash": null
+    }
+  },
+  "hk_quotes": {
+    "00700": [
+      {
+        "date": "2026-12-11",
+        "close": 347.2,
+        "ask": 347.2,
+        "bid": 347.0,
+        "spread_bps": 5.762,
+        "turnover_hkd": 6471740715
+      },
+      {
+        "date": "2026-12-14",
+        "close": 351.2,
+        "ask": 351.4,
+        "bid": 351.2,
+        "spread_bps": 5.6931,
+        "turnover_hkd": 6491099902
+      },
+      {
+        "date": "2026-12-15",
+        "close": 345.4,
+        "ask": 345.6,
+        "bid": 345.4,
+        "spread_bps": 5.7887,
+        "turnover_hkd": 4851526653
+      },
+      {
+        "date": "2026-12-16",
+        "close": 342.4,
+        "ask": 342.4,
+        "bid": 342.2,
+        "spread_bps": 5.8428,
+        "turnover_hkd": 5232161966
+      },
+      {
+        "date": "2026-12-17",
+        "close": 342.0,
+        "ask": 342.2,
+        "bid": 342.0,
+        "spread_bps": 5.8462,
+        "turnover_hkd": 4200820468
+      },
+      {
+        "date": "2026-12-18",
+        "close": 341.0,
+        "ask": 341.2,
+        "bid": 341.0,
+        "spread_bps": 5.8634,
+        "turnover_hkd": 6627108527
+      }
+    ],
+    "01810": [
+      {
+        "date": "2026-12-15",
+        "close": 25.1,
+        "ask": 25.1,
+        "bid": 25.08,
+        "spread_bps": 7.9713,
+        "turnover_hkd": 2056647448
+      },
+      {
+        "date": "2026-12-16",
+        "close": 24.64,
+        "ask": 24.66,
+        "bid": 24.64,
+        "spread_bps": 8.1136,
+        "turnover_hkd": 1818930267
+      },
+      {
+        "date": "2026-12-17",
+        "close": 24.16,
+        "ask": 24.16,
+        "bid": 24.14,
+        "spread_bps": 8.2816,
+        "turnover_hkd": 2201372032
+      },
+      {
+        "date": "2026-12-18",
+        "close": 24.22,
+        "ask": 24.22,
+        "bid": 24.2,
+        "spread_bps": 8.261,
+        "turnover_hkd": 2548820069
+      }
+    ],
+    "02513": [
+      {
+        "date": "2026-12-11",
+        "close": 417.4,
+        "ask": 417.4,
+        "bid": 417.2,
+        "spread_bps": 4.7927,
+        "turnover_hkd": 6452748515
+      },
+      {
+        "date": "2026-12-14",
+        "close": 453.0,
+        "ask": 453.0,
+        "bid": 452.8,
+        "spread_bps": 4.416,
+        "turnover_hkd": 6915746283
+      },
+      {
+        "date": "2026-12-15",
+        "close": 430.0,
+        "ask": 430.0,
+        "bid": 429.6,
+        "spread_bps": 9.3067,
+        "turnover_hkd": 7149140367
+      },
+      {
+        "date": "2026-12-16",
+        "close": 441.8,
+        "ask": 442.0,
+        "bid": 441.8,
+        "spread_bps": 4.5259,
+        "turnover_hkd": 3834823115
+      },
+      {
+        "date": "2026-12-17",
+        "close": 475.8,
+        "ask": 476.0,
+        "bid": 475.8,
+        "spread_bps": 4.2026,
+        "turnover_hkd": 5124032353
+      },
+      {
+        "date": "2026-12-18",
+        "close": 510.0,
+        "ask": 510.0,
+        "bid": 509.0,
+        "spread_bps": 19.6271,
+        "turnover_hkd": 7245054717
+      }
+    ],
+    "09988": [
+      {
+        "date": "2026-12-11",
+        "close": 84.4,
+        "ask": 84.4,
+        "bid": 84.35,
+        "spread_bps": 5.9259,
+        "turnover_hkd": 5164711397
+      },
+      {
+        "date": "2026-12-14",
+        "close": 85.2,
+        "ask": 85.2,
+        "bid": 85.1,
+        "spread_bps": 11.744,
+        "turnover_hkd": 2929413041
+      },
+      {
+        "date": "2026-12-15",
+        "close": 83.75,
+        "ask": 83.75,
+        "bid": 83.7,
+        "spread_bps": 5.9719,
+        "turnover_hkd": 2966276465
+      },
+      {
+        "date": "2026-12-16",
+        "close": 82.1,
+        "ask": 82.1,
+        "bid": 82.05,
+        "spread_bps": 6.092,
+        "turnover_hkd": 5770231426
+      },
+      {
+        "date": "2026-12-17",
+        "close": 82.0,
+        "ask": 82.0,
+        "bid": 81.95,
+        "spread_bps": 6.0994,
+        "turnover_hkd": 3250883667
+      },
+      {
+        "date": "2026-12-18",
+        "close": 81.45,
+        "ask": 81.45,
+        "bid": 81.4,
+        "spread_bps": 6.1406,
+        "turnover_hkd": 6641442670
+      }
+    ],
+    "09926": [
+      {
+        "date": "2026-12-14",
+        "close": 84.6,
+        "ask": 84.65,
+        "bid": 84.6,
+        "spread_bps": 5.9084,
+        "turnover_hkd": 627751648
+      },
+      {
+        "date": "2026-12-15",
+        "close": 82.7,
+        "ask": 82.7,
+        "bid": 82.65,
+        "spread_bps": 6.0478,
+        "turnover_hkd": 571122024
+      },
+      {
+        "date": "2026-12-17",
+        "close": 81.8,
+        "ask": 81.8,
+        "bid": 81.75,
+        "spread_bps": 6.1143,
+        "turnover_hkd": 366026848
+      },
+      {
+        "date": "2026-12-18",
+        "close": 85.15,
+        "ask": 85.15,
+        "bid": 85.0,
+        "spread_bps": 17.6315,
+        "turnover_hkd": 742637739
+      }
+    ],
+    "01276": [
+      {
+        "date": "2026-12-11",
+        "close": 46.36,
+        "ask": 46.36,
+        "bid": 46.28,
+        "spread_bps": 17.2712,
+        "turnover_hkd": 57599976
+      },
+      {
+        "date": "2026-12-14",
+        "close": 46.72,
+        "ask": 46.72,
+        "bid": 46.62,
+        "spread_bps": 21.427,
+        "turnover_hkd": 47442122
+      },
+      {
+        "date": "2026-12-15",
+        "close": 45.76,
+        "ask": 45.78,
+        "bid": 45.76,
+        "spread_bps": 4.3697,
+        "turnover_hkd": 82634355
+      },
+      {
+        "date": "2026-12-16",
+        "close": 45.66,
+        "ask": 45.66,
+        "bid": 45.62,
+        "spread_bps": 8.7642,
+        "turnover_hkd": 77353419
+      },
+      {
+        "date": "2026-12-17",
+        "close": 44.66,
+        "ask": 44.66,
+        "bid": 44.54,
+        "spread_bps": 26.9058,
+        "turnover_hkd": 114049590
+      },
+      {
+        "date": "2026-12-18",
+        "close": 44.76,
+        "ask": 44.76,
+        "bid": 44.74,
+        "spread_bps": 4.4693,
+        "turnover_hkd": 113590757
+      }
+    ],
+    "02158": [
+      {
+        "date": "2026-12-11",
+        "close": 2.295,
+        "ask": 2.305,
+        "bid": 2.295,
+        "spread_bps": 43.4783,
+        "turnover_hkd": 2418416
+      },
+      {
+        "date": "2026-12-14",
+        "close": 2.33,
+        "ask": 2.33,
+        "bid": 2.325,
+        "spread_bps": 21.4823,
+        "turnover_hkd": 1440775
+      },
+      {
+        "date": "2026-12-15",
+        "close": 2.33,
+        "ask": 2.33,
+        "bid": 2.325,
+        "spread_bps": 21.4823,
+        "turnover_hkd": 2160299
+      },
+      {
+        "date": "2026-12-16",
+        "close": 2.37,
+        "ask": 2.375,
+        "bid": 2.37,
+        "spread_bps": 21.0748,
+        "turnover_hkd": 3928836
+      },
+      {
+        "date": "2026-12-17",
+        "close": 2.41,
+        "ask": 2.41,
+        "bid": 2.4,
+        "spread_bps": 41.58,
+        "turnover_hkd": 3681332
+      },
+      {
+        "date": "2026-12-18",
+        "close": 2.47,
+        "ask": 2.47,
+        "bid": 2.465,
+        "spread_bps": 20.2634,
+        "turnover_hkd": 5493477
+      }
+    ],
+    "00941": [
+      {
+        "date": "2026-12-11",
+        "close": 77.15,
+        "ask": 77.15,
+        "bid": 77.1,
+        "spread_bps": 6.483,
+        "turnover_hkd": 998288667
+      },
+      {
+        "date": "2026-12-14",
+        "close": 77.8,
+        "ask": 77.85,
+        "bid": 77.8,
+        "spread_bps": 6.4247,
+        "turnover_hkd": 801029944
+      },
+      {
+        "date": "2026-12-15",
+        "close": 78.0,
+        "ask": 78.05,
+        "bid": 78.0,
+        "spread_bps": 6.4082,
+        "turnover_hkd": 1382396881
+      },
+      {
+        "date": "2026-12-16",
+        "close": 77.7,
+        "ask": 77.7,
+        "bid": 77.65,
+        "spread_bps": 6.4371,
+        "turnover_hkd": 987066381
+      },
+      {
+        "date": "2026-12-17",
+        "close": 77.35,
+        "ask": 77.35,
+        "bid": 77.3,
+        "spread_bps": 6.4662,
+        "turnover_hkd": 947459095
+      },
+      {
+        "date": "2026-12-18",
+        "close": 78.0,
+        "ask": 78.0,
+        "bid": 77.95,
+        "spread_bps": 6.4123,
+        "turnover_hkd": 1064669585
+      }
+    ],
+    "01952": [
+      {
+        "date": "2026-12-11",
+        "close": 22.12,
+        "ask": 22.22,
+        "bid": 22.12,
+        "spread_bps": 45.106,
+        "turnover_hkd": 69349123
+      },
+      {
+        "date": "2026-12-14",
+        "close": 21.9,
+        "ask": 21.9,
+        "bid": 21.88,
+        "spread_bps": 9.1366,
+        "turnover_hkd": 39441706
+      },
+      {
+        "date": "2026-12-15",
+        "close": 21.06,
+        "ask": 21.12,
+        "bid": 21.06,
+        "spread_bps": 28.4495,
+        "turnover_hkd": 54858100
+      },
+      {
+        "date": "2026-12-16",
+        "close": 21.0,
+        "ask": 21.0,
+        "bid": 20.98,
+        "spread_bps": 9.5283,
+        "turnover_hkd": 40540252
+      },
+      {
+        "date": "2026-12-17",
+        "close": 20.96,
+        "ask": 20.98,
+        "bid": 20.96,
+        "spread_bps": 9.5374,
+        "turnover_hkd": 30274065
+      },
+      {
+        "date": "2026-12-18",
+        "close": 21.5,
+        "ask": 21.5,
+        "bid": 21.48,
+        "spread_bps": 9.3067,
+        "turnover_hkd": 156766608
+      }
+    ],
+    "06886": [
+      {
+        "date": "2026-12-11",
+        "close": 13.4,
+        "ask": 13.42,
+        "bid": 13.4,
+        "spread_bps": 14.9142,
+        "turnover_hkd": 82355063
+      },
+      {
+        "date": "2026-12-14",
+        "close": 13.59,
+        "ask": 13.59,
+        "bid": 13.58,
+        "spread_bps": 7.3611,
+        "turnover_hkd": 46966178
+      },
+      {
+        "date": "2026-12-15",
+        "close": 13.52,
+        "ask": 13.52,
+        "bid": 13.51,
+        "spread_bps": 7.3992,
+        "turnover_hkd": 79511575
+      },
+      {
+        "date": "2026-12-16",
+        "close": 13.54,
+        "ask": 13.54,
+        "bid": 13.53,
+        "spread_bps": 7.3883,
+        "turnover_hkd": 69532244
+      },
+      {
+        "date": "2026-12-17",
+        "close": 13.65,
+        "ask": 13.67,
+        "bid": 13.65,
+        "spread_bps": 14.6413,
+        "turnover_hkd": 90760357
+      },
+      {
+        "date": "2026-12-18",
+        "close": 13.67,
+        "ask": 13.68,
+        "bid": 13.67,
+        "spread_bps": 7.3126,
+        "turnover_hkd": 74821314
+      }
+    ],
+    "02800": [
+      {
+        "date": "2026-12-11",
+        "close": 22.4,
+        "ask": 22.4,
+        "bid": 22.38,
+        "spread_bps": 8.9326,
+        "turnover_hkd": 18477464327
+      },
+      {
+        "date": "2026-12-14",
+        "close": 22.5,
+        "ask": 22.52,
+        "bid": 22.5,
+        "spread_bps": 8.8849,
+        "turnover_hkd": 10980397696
+      },
+      {
+        "date": "2026-12-15",
+        "close": 22.32,
+        "ask": 22.32,
+        "bid": 22.3,
+        "spread_bps": 8.9646,
+        "turnover_hkd": 13745876889
+      },
+      {
+        "date": "2026-12-16",
+        "close": 22.14,
+        "ask": 22.14,
+        "bid": 22.12,
+        "spread_bps": 9.0375,
+        "turnover_hkd": 15244470037
+      },
+      {
+        "date": "2026-12-17",
+        "close": 22.04,
+        "ask": 22.06,
+        "bid": 22.04,
+        "spread_bps": 9.0703,
+        "turnover_hkd": 8705553578
+      },
+      {
+        "date": "2026-12-18",
+        "close": 22.2,
+        "ask": 22.22,
+        "bid": 22.2,
+        "spread_bps": 9.005,
+        "turnover_hkd": 16930948540
+      }
+    ]
+  }
+}

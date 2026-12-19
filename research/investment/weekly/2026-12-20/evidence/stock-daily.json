@@ -1,0 +1,83 @@
+{
+  "api": "Tushare daily",
+  "at": "2026-12-20T02:13:43+08:00",
+  "unit": "CNY thousand",
+  "data": {
+    "300308.SZ": [
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261218",
+        "close": 452.0,
+        "amount": 16467075.10033
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261217",
+        "close": 457.99,
+        "amount": 18678509.85029
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261216",
+        "close": 445.0,
+        "amount": 20625820.34922
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261215",
+        "close": 418.18,
+        "amount": 11379693.70918
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261214",
+        "close": 418.63,
+        "amount": 12419303.6887
+      },
+      {
+        "ts_code": "300308.SZ",
+        "trade_date": "20261211",
+        "close": 416.75,
+        "amount": 19790363.94732
+      }
+    ],
+    "300502.SZ": [
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261218",
+        "close": 197.49,
+        "amount": 13151467.83554
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261217",
+        "close": 202.05,
+        "amount": 15662548.57263
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261216",
+        "close": 199.15,
+        "amount": 18047043.7091
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261215",
+        "close": 189.0,
+        "amount": 12264471.34264
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261214",
+        "close": 183.83,
+        "amount": 10168424.45346
+      },
+      {
+        "ts_code": "300502.SZ",
+        "trade_date": "20261211",
+        "close": 180.0,
+        "amount": 15957982.50951
+      }
+    ]
+  }
+}
