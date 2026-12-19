@@ -1,0 +1,483 @@
+{
+  "generator": "codex",
+  "scope": "isolated_live_backfill",
+  "api": "Tushare Pro",
+  "collector": "v1.18.3",
+  "refresh": "1.3",
+  "published_baseline": {
+    "commit": "5ca429ff85261bd99ba88492cfcbe38ef146a4fb",
+    "effective_method": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "published": {
+      "market-research": {
+        "path": "research/futures/weekly/2026-12-13/2026-12-13-handoff.json",
+        "sha256": "76ef0eb12b29947625edf4d80d60bc643faa43dbb0abff564ddb4a6f2ea8f872"
+      },
+      "execution-audit": {
+        "path": "research/futures/weekly/2026-12-13/2026-12-13-handoff.json",
+        "sha256": "76ef0eb12b29947625edf4d80d60bc643faa43dbb0abff564ddb4a6f2ea8f872"
+      },
+      "change-decision": {
+        "path": "research/futures/weekly/2026-12-13/2026-12-13-handoff.json",
+        "sha256": "76ef0eb12b29947625edf4d80d60bc643faa43dbb0abff564ddb4a6f2ea8f872"
+      }
+    },
+    "missing": []
+  },
+  "days": [
+    {
+      "day": "2026-12-17",
+      "valued_at": "2026-12-19T18:33:32.161711+08:00",
+      "backfill": true,
+      "configured": [
+        "MA2701",
+        "RB2701",
+        "M2701",
+        "SR2701",
+        "CF2701"
+      ],
+      "mapping": {
+        "CF": "CF2705",
+        "M": "M2705",
+        "MA": "MA2703",
+        "RB": "RB2705",
+        "SR": "SR2705"
+      },
+      "roles": {
+        "CF2701": [
+          "configured"
+        ],
+        "CF2705": [
+          "mapped"
+        ],
+        "M2701": [
+          "configured",
+          "review_only"
+        ],
+        "M2705": [
+          "mapped"
+        ],
+        "MA2701": [
+          "V_current",
+          "configured",
+          "registered"
+        ],
+        "MA2703": [
+          "mapped"
+        ],
+        "MA2705": [
+          "V_current",
+          "V_roll_preparation"
+        ],
+        "MA2709": [
+          "V_roll_preparation"
+        ],
+        "RB2701": [
+          "V_current",
+          "configured",
+          "registered"
+        ],
+        "RB2703": [
+          "V_current",
+          "V_roll_preparation"
+        ],
+        "RB2705": [
+          "V_roll_preparation",
+          "mapped"
+        ],
+        "SR2701": [
+          "V_current",
+          "configured",
+          "registered"
+        ],
+        "SR2705": [
+          "V_current",
+          "V_roll_preparation",
+          "mapped"
+        ],
+        "SR2709": [
+          "V_roll_preparation"
+        ]
+      },
+      "trend": [
+        {
+          "contract": "CF2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "CF2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "M2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "M2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "MA2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "MA2703",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "RB2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "RB2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "SR2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        },
+        {
+          "contract": "SR2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261217"
+        }
+      ],
+      "spreads": [
+        {
+          "pair": [
+            "MA2701",
+            "MA2705"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "RB2701",
+            "RB2703"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "SR2701",
+            "SR2705"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "SR2705",
+            "SR2709"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "MA2705",
+            "MA2709"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "RB2703",
+            "RB2705"
+          ],
+          "status": "not_evaluated"
+        }
+      ],
+      "inputs": {
+        "market-inputs": "b7d6b8e452ecf4a057d2998b6a3f6e8fa409105c0243cf3f9567ce0234f00ca8",
+        "data-snapshot": "e1a3c015e08749999949abbfab19e28bc7bbdbe39c641a179cfcddde7a793f8c",
+        "registered-plans": "1df3cb94b2d6f40aa6611807dc5d4d9e4b359fcdcad16d5f958b7b2574572303",
+        "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+        "continuity": "8c37e50239081e622e77e398b9e7b27849de5fb024f8038ee0dbce1682d93e1d"
+      },
+      "gaps": [
+        {
+          "contract": "M2701",
+          "trade_date": "20261217",
+          "issues": [
+            "前一结算参数与当日板价未匹配"
+          ]
+        },
+        {
+          "contract": "M2705",
+          "trade_date": "20261217",
+          "issues": [
+            "前一结算参数与当日板价未匹配"
+          ]
+        }
+      ],
+      "coverage": "complete",
+      "refresh": "partial",
+      "prior_windows": [
+        "expired",
+        "expired",
+        "expired",
+        "expired"
+      ],
+      "conflicts": 1,
+      "review_only": [
+        "M2701"
+      ],
+      "negative_checks": [
+        "missing-mapped",
+        "missing-V",
+        "duplicate-month",
+        "stale-mapping",
+        "swapped-calendar",
+        "altered-risk",
+        "stale-price",
+        "stale-V"
+      ]
+    },
+    {
+      "day": "2026-12-18",
+      "valued_at": "2026-12-19T18:32:41.589783+08:00",
+      "backfill": true,
+      "configured": [
+        "MA2701",
+        "RB2701",
+        "M2701",
+        "SR2701",
+        "CF2701"
+      ],
+      "mapping": {
+        "CF": "CF2705",
+        "M": "M2705",
+        "MA": "MA2703",
+        "RB": "RB2705",
+        "SR": "SR2705"
+      },
+      "roles": {
+        "CF2701": [
+          "configured"
+        ],
+        "CF2705": [
+          "mapped"
+        ],
+        "M2701": [
+          "configured",
+          "review_only"
+        ],
+        "M2705": [
+          "mapped"
+        ],
+        "MA2701": [
+          "V_current",
+          "configured",
+          "registered"
+        ],
+        "MA2703": [
+          "mapped"
+        ],
+        "MA2705": [
+          "V_current",
+          "V_roll_preparation"
+        ],
+        "MA2709": [
+          "V_roll_preparation"
+        ],
+        "RB2701": [
+          "V_current",
+          "configured",
+          "registered"
+        ],
+        "RB2703": [
+          "V_current",
+          "V_roll_preparation"
+        ],
+        "RB2705": [
+          "V_roll_preparation",
+          "mapped"
+        ],
+        "SR2701": [
+          "V_current",
+          "configured",
+          "registered"
+        ],
+        "SR2705": [
+          "V_current",
+          "V_roll_preparation",
+          "mapped"
+        ],
+        "SR2709": [
+          "V_roll_preparation"
+        ]
+      },
+      "trend": [
+        {
+          "contract": "CF2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "CF2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "M2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "M2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "MA2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "MA2703",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "RB2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "RB2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "SR2701",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        },
+        {
+          "contract": "SR2705",
+          "status": "valid",
+          "signal": "not_triggered",
+          "last": "20261218"
+        }
+      ],
+      "spreads": [
+        {
+          "pair": [
+            "MA2701",
+            "MA2705"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "RB2701",
+            "RB2703"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "SR2701",
+            "SR2705"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "SR2705",
+            "SR2709"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "MA2705",
+            "MA2709"
+          ],
+          "status": "not_evaluated"
+        },
+        {
+          "pair": [
+            "RB2703",
+            "RB2705"
+          ],
+          "status": "not_evaluated"
+        }
+      ],
+      "inputs": {
+        "market-inputs": "42c4f17ac292cd243624d2171077493bc4ccfd93895dc14d6ec6ada2cc45f9e6",
+        "data-snapshot": "3ebfdf467a3b2cd50204f5f69e639373ae5409836e7b2d4f65248e48d0988aab",
+        "registered-plans": "f053af30c21c2d22adc77f8e7b18b6559dd0a13801d1cb2fc19f65a77ff41bc8",
+        "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+        "continuity": "812e65a21134a13bef95b732bbd967f5e2a496f6b3181559d06c97c48c54989f"
+      },
+      "gaps": [
+        {
+          "contract": "M2705",
+          "trade_date": "20261218",
+          "issues": [
+            "前一结算参数与当日板价未匹配"
+          ]
+        }
+      ],
+      "coverage": "complete",
+      "refresh": "partial",
+      "prior_windows": [
+        "expired",
+        "expired",
+        "expired",
+        "expired"
+      ],
+      "conflicts": 1,
+      "review_only": [
+        "M2701"
+      ],
+      "negative_checks": [
+        "missing-mapped",
+        "missing-V",
+        "duplicate-month",
+        "stale-mapping",
+        "swapped-calendar",
+        "altered-risk",
+        "stale-price",
+        "stale-V"
+      ]
+    }
+  ],
+  "closed": {
+    "day": "2026-12-19",
+    "observed_at": "2026-12-19T18:35:01.205805+08:00",
+    "open_venues": [],
+    "backfill": false,
+    "execution_permission": "not_evaluated",
+    "status": "closed"
+  },
+  "real_account": null,
+  "execution_permission": "not_evaluated"
+}

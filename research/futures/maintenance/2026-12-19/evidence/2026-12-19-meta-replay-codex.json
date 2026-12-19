@@ -1,0 +1,151 @@
+{
+  "generator": "codex",
+  "scope": "retrospective_price_coverage_only",
+  "calendar_source": "research/futures/weekly/2026-12-13/evidence/contract-mapping.json",
+  "calendar_source_sha256": "0514f2ed7185f8b81e1fe9bd7dbaf827899a7ed3882aae9f9e72022f8aa2482d",
+  "weeks": [
+    {
+      "as_of": "2026-11-15",
+      "source": "research/futures/refresh/2026-11-15/2026-11-15-signal-refresh.json",
+      "input_sha256": "42c1654d8d13c7afa8d25f0a14da1537fe2488b0aed3f2ee1953f68274811ea4",
+      "counts": {
+        "not_triggered": 22,
+        "triggered": 3
+      },
+      "hits": [
+        {
+          "contract": "M2701",
+          "date": "20261109",
+          "side": "short",
+          "close": 3075.0,
+          "threshold": 3077.0,
+          "valid_until": "20261111",
+          "expired_by_sunday": true
+        },
+        {
+          "contract": "SR2701",
+          "date": "20261109",
+          "side": "short",
+          "close": 5183.0,
+          "threshold": 5200.0,
+          "valid_until": "20261111",
+          "expired_by_sunday": true
+        },
+        {
+          "contract": "SR2701",
+          "date": "20261113",
+          "side": "short",
+          "close": 5146.0,
+          "threshold": 5154.0,
+          "valid_until": "20261117",
+          "expired_by_sunday": false
+        }
+      ]
+    },
+    {
+      "as_of": "2026-11-22",
+      "source": "research/futures/refresh/2026-11-22/2026-11-22-signal-refresh-r2.json",
+      "input_sha256": "a03f0c34255b1ecbcdf40edf79f424bfec2d69393912a6806eda20e30c69e25c",
+      "counts": {
+        "not_triggered": 23,
+        "triggered": 2
+      },
+      "hits": [
+        {
+          "contract": "RB2701",
+          "date": "20261117",
+          "side": "short",
+          "close": 2965.0,
+          "threshold": 2988.0,
+          "valid_until": "20261119",
+          "expired_by_sunday": true
+        },
+        {
+          "contract": "SR2701",
+          "date": "20261116",
+          "side": "short",
+          "close": 5099.0,
+          "threshold": 5134.0,
+          "valid_until": "20261118",
+          "expired_by_sunday": true
+        }
+      ]
+    },
+    {
+      "as_of": "2026-11-29",
+      "source": "research/futures/refresh/2026-11-29/2026-11-29-signal-refresh.json",
+      "input_sha256": "9aaa95e907d0b0643b4111876bcea4875786735eece38d1bbc4df9d4749a7273",
+      "counts": {
+        "not_triggered": 24,
+        "triggered": 1
+      },
+      "hits": [
+        {
+          "contract": "RB2701",
+          "date": "20261127",
+          "side": "long",
+          "close": 3077.0,
+          "threshold": 3075.0,
+          "valid_until": "20261201",
+          "expired_by_sunday": false
+        }
+      ]
+    },
+    {
+      "as_of": "2026-12-06",
+      "source": "research/futures/refresh/2026-12-06/2026-12-06-signal-refresh.json",
+      "input_sha256": "803ccea60e1b001fa0600ea3fdc44a2de8b0270df4f972d4d0bf453958416019",
+      "counts": {
+        "not_triggered": 21,
+        "triggered": 4
+      },
+      "hits": [
+        {
+          "contract": "M2701",
+          "date": "20261201",
+          "side": "long",
+          "close": 3206.0,
+          "threshold": 3204.0,
+          "valid_until": "20261203",
+          "expired_by_sunday": true
+        },
+        {
+          "contract": "M2701",
+          "date": "20261202",
+          "side": "long",
+          "close": 3240.0,
+          "threshold": 3221.0,
+          "valid_until": "20261204",
+          "expired_by_sunday": true
+        },
+        {
+          "contract": "CF2701",
+          "date": "20261201",
+          "side": "long",
+          "close": 15690.0,
+          "threshold": 15675.0,
+          "valid_until": "20261203",
+          "expired_by_sunday": true
+        },
+        {
+          "contract": "CF2701",
+          "date": "20261202",
+          "side": "long",
+          "close": 15725.0,
+          "threshold": 15715.0,
+          "valid_until": "20261204",
+          "expired_by_sunday": true
+        }
+      ]
+    },
+    {
+      "as_of": "2026-12-13",
+      "source": "research/futures/refresh/2026-12-13/2026-12-13-signal-refresh.json",
+      "input_sha256": "02b16904c8ab226d3cb487f1a7e186fc331c0e1983111bc47c8eafb82310ee29",
+      "counts": {
+        "not_triggered": 25
+      },
+      "hits": []
+    }
+  ]
+}

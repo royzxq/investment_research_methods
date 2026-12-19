@@ -1,5 +1,7 @@
 # 项目状态与迁移边界
 
+2026-12-19 本机已接通股票关联工作区的只读采纳与[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#跨工作区接续)，当前接续 12 月 19 日 r2 的 42 项待办，12 月 13 日 r2、r3 和 12 月 19 日 r2 及原始配对继续留本机。期货 v1.18.4 按实际月份取样并[逐场核对豆粕限仓与保证金](../../research/futures/maintenance/2026-12-19/2026-12-19-dce-parameters-codex.md)，12 月 17、18 日重放通过。工作日 19:30 运行[盘后核验](../../.agents/skills/futures-weekly-review/references/refresh-and-handoff.md#交易日盘后任务)，从 12 月 21 日起检查漏跑。调度已回读，首次跨日运行待核。周日周更及周一盘前读同一台账。方法与风险参数未改，本机实现不代表 main 已部署。
+
 2026-12-13 股票 v5 执行复核已在本地接入。新准备的八文件 v11 批次冻结 `stock-review-guidance/v1` 提示，逐项核反解、持有回报、资产交叉、事件时点和触发依据。旧批次不追补。周更反馈的 `control_reviews` 按不同研究端的首笔、追加和持有差异定位原文，`reverse_check` 用原估值模型复算可比的利润倍数。见[执行更新与验证](../../research/investment/maintenance/2026-12-13/investment-2026-12-13-execution-update-codex.md)及[招行、小米隔离对照](../../research/investment/maintenance/2026-12-13/investment-2026-12-13-model-comparison-codex.md)。方法、阈值及 r2 交接保持原样，隔离交付不清除待复评。
 
 2026-12-13 本地 `dev` 已采用股票 v5 和配套周度 Meta，见[本地采纳验证](../../research/investment/weekly/2026-12-13/investment-2026-12-13-validation-r2.md)。r2 核验时，原 42 项中，腾讯、阿里、小米各完成一项季度复核，21 只证券仍有 39 项待查。后续以实际选中的交接为准。可用[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#逐项对账)复核，不能由日期、文件配对或模型多数自动销项。r2、r3 交接和对应凭证原位留在本机，跨机器使用需同时带齐公司档案和原批次来源。已共享的周更交接见[12 月 13 日首版](../../research/investment/weekly/2026-12-13/investment-2026-12-13-handoff.json)。

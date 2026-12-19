@@ -1,0 +1,574 @@
+{
+  "generator": "codex",
+  "scope": "local evaluation only",
+  "as_of": "2026-12-19T17:05:00+08:00",
+  "local_adopted_id": "investment-2026-12-13-handoff-r3",
+  "handoff_sha256": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+  "methods": {
+    "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+    "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+  },
+  "diagnosis_shared": "method_mismatch",
+  "shared_and_head_match": true,
+  "local_only": [
+    [
+      "HK-01810",
+      "evidence_correction/PE-tax",
+      "2026-12-09"
+    ],
+    [
+      "SH-600036",
+      "evidence_correction/CET1",
+      "2026-12-11"
+    ],
+    [
+      "SH-688981",
+      "evidence_correction/DCF-AI",
+      "2026-12-12"
+    ]
+  ],
+  "shared_only": [
+    [
+      "HK-00700",
+      "R6/Tencent-Q3-cash",
+      "2026-11-18"
+    ],
+    [
+      "HK-01810",
+      "R6/Xiaomi-Q3-post-event",
+      "2026-11-24"
+    ],
+    [
+      "HK-09988",
+      "R6/Alibaba-SepQ-cash",
+      "2026-11-19"
+    ]
+  ],
+  "common": 39,
+  "review_summary": {
+    "pending": 42,
+    "securities": 22,
+    "findings": {
+      "no_verified_pair": 5,
+      "check_substantive_coverage": 12,
+      "method_review_required": 1,
+      "dated_reassessment_required": 24
+    },
+    "origin_checks": {
+      "exact_control": 26,
+      "check_mapping": 8
+    },
+    "verified_deliveries": 93,
+    "unverified_pairs": 9
+  },
+  "grouping_by_trigger": {
+    "R6/S5548-named-exposure": 2,
+    "Precheck2/Hengrui-settlement": 2,
+    "Precheck2/Akeso-income-attribution": 1,
+    "R6/Akeso-ivonescimab-US-CRL": 1,
+    "R6/Akeso-HARMONi3-squamous": 1,
+    "R6/Alibaba-BIS-remote-access-FAQ": 1,
+    "R6/FOMC-SEP-outcome": 13,
+    "R6/CN-Nov-price-release": 5,
+    "R6/US-Nov-CPI-release": 3,
+    "UST10Y/rolling-five-gt5": 4,
+    "R6/SCP001-maturity": 1,
+    "R6/Dongpeng-Q3-briefing": 1,
+    "R6/Unicom-Q3-briefing": 1,
+    "R6/NVIDIA-hearings": 1,
+    "R6/US-employment": 1,
+    "BUYBACK_CAPITAL": 1,
+    "evidence_correction/DCF-AI": 1,
+    "evidence_correction/PE-tax": 1,
+    "evidence_correction/CET1": 1
+  },
+  "macro_scope": {
+    "triggers": [
+      "R6/FOMC-SEP-outcome",
+      "R6/CN-Nov-price-release",
+      "R6/US-Nov-CPI-release",
+      "UST10Y/rolling-five-gt5"
+    ],
+    "issues": 25,
+    "securities": 13,
+    "findings": {
+      "dated_reassessment_required": 17,
+      "check_substantive_coverage": 8
+    }
+  },
+  "identified": {
+    "2026-10-18": 5,
+    "2026-11-22": 1,
+    "2026-12-06": 2,
+    "2026-12-13": 34
+  },
+  "feedback": {
+    "diagnostic_only": true,
+    "after_exclusive": "2026-12-13T19:45:00+08:00",
+    "through_inclusive": "2026-12-19T17:05:00+08:00",
+    "scope": "formal v4 scorecard pairs with verifiable research receipts, not publication or returns",
+    "new_reports": 38,
+    "new_forecasts": 105,
+    "review_records": {},
+    "comparable_groups": 14,
+    "different_groups": {
+      "entry": 5,
+      "add": 3,
+      "holding": 8
+    },
+    "entry_eligibility_diff": 4,
+    "add_eligibility_diff": 2
+  },
+  "gaps": 1,
+  "groups": [
+    {
+      "security": "SZ-300750",
+      "strategy": "dividend",
+      "date": "2026-12-15",
+      "currency": "CNY",
+      "different_scopes": [],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.552165,
+      "missing_base": 0,
+      "seats_without_own_baseline": [],
+      "reports": {
+        "codex": "891672d35225c4f7173d076b58edc45f5b2d792d60caee61ee9a5bb74f317b67",
+        "dsh": "c2805752ca24e346c0a1c458dfb13bb283f0a583daf14ea3a99ecd7e6216767f"
+      }
+    },
+    {
+      "security": "SH-600900",
+      "strategy": "non_dividend",
+      "date": "2026-12-16",
+      "currency": "CNY",
+      "different_scopes": [],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.105042,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "37c280a4bc3c996a621014b7beb7f2c7d9a45c7c5a591b38dc44259dd243a293",
+        "grok": "89e79d39deefac9a045d2da09ea0a48fb79b742849a1e79578b2aa9888d941de"
+      }
+    },
+    {
+      "security": "SH-601717",
+      "strategy": "dividend",
+      "date": "2026-12-16",
+      "currency": "CNY",
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.048804,
+      "missing_base": 0,
+      "seats_without_own_baseline": [],
+      "reports": {
+        "codex": "c6edc2e2d31d63a7f3c1346cb3e5c651241f5353b2d759d9f44a222c553f882b",
+        "grok": "a8c3ff07d52bc9ed17e7c13ce1063685cbe5c42fb8223d35cb33580ecaf2e0d7"
+      }
+    },
+    {
+      "security": "SH-600276",
+      "strategy": "non_dividend",
+      "date": "2026-12-19",
+      "currency": "CNY",
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.411053,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "42d4ec0f420e3df566aee792014d2a436bb277c7349317a8bc8d41ff8be27967",
+        "dsh": "1b2360dc36f2ee340ecf20e218961f2823fb6c6d3c64ed97659bd00500d850d4",
+        "grok": "9e90d3256af29a53b63adc73042a5b1e881ca4b098ffe310d8639a3850948854"
+      }
+    },
+    {
+      "security": "SH-601899",
+      "strategy": "non_dividend",
+      "date": "2026-12-19",
+      "currency": "CNY",
+      "different_scopes": [],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.357524,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "80dcf105390a47176411db2571a08a85ad0642c1445dded4d961448f7a33bf78",
+        "dsh": "c85638f8342917f9e908ca5c068a88e72b20be2e0495576ec934eb42ac93c024",
+        "grok": "bb7c7dc3f64632f8848c33e38edb266e67a59d96789c294696a6c40a75f1dbc8"
+      }
+    },
+    {
+      "security": "SH-688111",
+      "strategy": "non_dividend",
+      "date": "2026-12-19",
+      "currency": "CNY",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "base_p1_max_over_min_minus_one": 0.353851,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "291a30275fb76ac74730a96dfaa57668c57de1222d64ba8d381b5d1025b51c58",
+        "dsh": "0724e0912819937691547b77f6000d51995701cda9ebe4b394d1264f878cdb0d",
+        "grok": "384759f7e425eaaa8a07c5a044ac2e6fe06709bd5624f484f74311dfb29aae02"
+      }
+    },
+    {
+      "security": "SH-688208",
+      "strategy": "dividend",
+      "date": "2026-12-19",
+      "currency": "CNY",
+      "different_scopes": [
+        "entry"
+      ],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.546351,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "e403bbb1458b1292e8bdc7877bf521679f5d1fae9b5a13e3ef5ed973f1eea844",
+        "dsh": "849f7c1f35c8d4a256986737923d0a31d1d667478926cfbb3160f147d62b729a",
+        "grok": "3273c57ba3be4484a14f0796d7c18bd784b5b893f6eb742a597627aa58850a55"
+      }
+    },
+    {
+      "security": "SZ-002594",
+      "strategy": "non_dividend",
+      "date": "2026-12-19",
+      "currency": "CNY",
+      "different_scopes": [],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.200321,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "bee6ed2820f6f5c18fe5cbbb1d698c9e7c9194f81ae7544d22a16f21ebccab44",
+        "dsh": "8b6811702d2cd5ac15fb7e456d93bea5319c9ecc3332e5954e0efd86351b2b89",
+        "grok": "07e320332dfb1a03026c29740e2e161dbe77ec2d6b2550ec51ed8dcec106a2da"
+      }
+    },
+    {
+      "security": "HK-02020",
+      "strategy": "non_dividend",
+      "date": "2026-12-18",
+      "currency": "HKD",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry"
+      ],
+      "base_p1_max_over_min_minus_one": 0.079708,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "df161a153e739943a481463e505ab9342211ba18f99201a323a65cc27ed6227e",
+        "dsh": "e4c1d02d31a6c17bc3e95cf3aa101caa8ae714e338c8aaadcd96c8768663e03c",
+        "grok": "27756fe8ff6dc8aa3140ccd4929aa290c13f255895453acf389126df8454753f"
+      }
+    },
+    {
+      "security": "HK-09961",
+      "strategy": "non_dividend",
+      "date": "2026-12-18",
+      "currency": "HKD",
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry"
+      ],
+      "base_p1_max_over_min_minus_one": 1.124075,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "9beb4db8141202d4efb6acfeb5773aa34a3a6218d8106191a60f241b560bbc0b",
+        "dsh": "592be801a7077a05e7b53762cc850c90e388f4ee10ebfdd1cfe14bad73f0f577",
+        "grok": "f80bc2c9ed70b95d8e94381aaf6298b7d8ea3fde0438431c30fb755844a51a6e"
+      }
+    },
+    {
+      "security": "HK-09988",
+      "strategy": "non_dividend",
+      "date": "2026-12-18",
+      "currency": "HKD",
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.735404,
+      "missing_base": 0,
+      "seats_without_own_baseline": [],
+      "reports": {
+        "codex": "62d536d7b2b7998669157455bb5ced18a4389b73f0848fedbdd28aaa8f9b4310",
+        "dsh": "996890a270b195b883e0a9a61b6a4ef7ae60019970016fcd6956f4235233de03",
+        "grok": "9a347d0d3d9a995c3fafaa3c64aca0d18c676cf2e312da60f230d7d234b73019"
+      }
+    },
+    {
+      "security": "HK-02513",
+      "strategy": "non_dividend",
+      "date": "2026-12-17",
+      "currency": "HKD",
+      "different_scopes": [],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": null,
+      "missing_base": 1,
+      "seats_without_own_baseline": [],
+      "reports": {
+        "codex": "73ddb44c87a7204ee3ca9f610df20085a4c4434d1da1d486d2afd7a2ee962204",
+        "dsh": "6e85a55c56b299d3ef56eed6c6f9e512b77f939155fbf1e9e3ceeda133242ca8"
+      }
+    },
+    {
+      "security": "SH-600048",
+      "strategy": "non_dividend",
+      "date": "2026-12-14",
+      "currency": "CNY",
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "base_p1_max_over_min_minus_one": 0.549133,
+      "missing_base": 0,
+      "seats_without_own_baseline": [
+        "grok"
+      ],
+      "reports": {
+        "codex": "a5f9f0568924b3c364e44cfb861f90bd369f603a3c052aae6181e1e69df0a451",
+        "dsh": "9cd6b3a6ad34f15f40151587cdf661f305dfa4071db839c4e7983b4b08dfd03c",
+        "grok": "0262d73e3249f313bde571c70f70fb6f77466a5686323300d02c84d7465de8a7"
+      }
+    },
+    {
+      "security": "SH-601318",
+      "strategy": "dividend",
+      "date": "2026-12-14",
+      "currency": "CNY",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "base_p1_max_over_min_minus_one": 0.241603,
+      "missing_base": 0,
+      "seats_without_own_baseline": [],
+      "reports": {
+        "codex": "096ded56ade85a35450d8dc688ae88e5bf856127fe13f424fa3a7abf18c56436",
+        "dsh": "e842cf98b84338afeaa89f2fe0a62ec7156cc9c9048c7c6bee6fb65ccedb9136",
+        "grok": "523acfdb3e573dd96faaa6499b70d4e3d990f4321716ee499a339fb80a10db76"
+      }
+    }
+  ],
+  "checklist": {
+    "prepared_distinct": [
+      3,
+      11,
+      15,
+      17,
+      19,
+      24,
+      26,
+      31,
+      34,
+      36,
+      37,
+      40,
+      41,
+      45
+    ],
+    "located_distinct": [
+      3,
+      11,
+      15,
+      17,
+      19,
+      26,
+      31,
+      34,
+      36,
+      37,
+      40
+    ],
+    "by_day_and_generator": [
+      {
+        "valuation_date": "2026-12-16",
+        "batch": "2d12ff64cc674071bd17a8d2ecf43414",
+        "generator": "codex",
+        "prepared": 13,
+        "paired": 3,
+        "located": 3,
+        "positions": [
+          17,
+          37,
+          19
+        ]
+      },
+      {
+        "valuation_date": "2026-12-16",
+        "batch": "2d12ff64cc674071bd17a8d2ecf43414",
+        "generator": "grok",
+        "prepared": 13,
+        "paired": 3,
+        "located": 3,
+        "positions": [
+          17,
+          37,
+          19
+        ]
+      },
+      {
+        "valuation_date": "2026-12-16",
+        "batch": "2d12ff64cc674071bd17a8d2ecf43414",
+        "generator": "dsh",
+        "prepared": 13,
+        "paired": 0,
+        "located": 0,
+        "positions": []
+      },
+      {
+        "valuation_date": "2026-12-17",
+        "batch": "904e957e87604ef5b3cdec4f08919ff9",
+        "generator": "codex",
+        "prepared": 10,
+        "paired": 5,
+        "located": 5,
+        "positions": [
+          15,
+          26,
+          31,
+          34,
+          36
+        ]
+      },
+      {
+        "valuation_date": "2026-12-17",
+        "batch": "904e957e87604ef5b3cdec4f08919ff9",
+        "generator": "grok",
+        "prepared": 10,
+        "paired": 0,
+        "located": 0,
+        "positions": []
+      },
+      {
+        "valuation_date": "2026-12-17",
+        "batch": "904e957e87604ef5b3cdec4f08919ff9",
+        "generator": "dsh",
+        "prepared": 10,
+        "paired": 5,
+        "located": 5,
+        "positions": [
+          15,
+          26,
+          31,
+          34,
+          36
+        ]
+      },
+      {
+        "valuation_date": "2026-12-18",
+        "batch": "9006c7402d224553b7974988096237a4",
+        "generator": "codex",
+        "prepared": 2,
+        "paired": 2,
+        "located": 2,
+        "positions": [
+          11,
+          40
+        ]
+      },
+      {
+        "valuation_date": "2026-12-18",
+        "batch": "9006c7402d224553b7974988096237a4",
+        "generator": "grok",
+        "prepared": 2,
+        "paired": 2,
+        "located": 2,
+        "positions": [
+          11,
+          40
+        ]
+      },
+      {
+        "valuation_date": "2026-12-18",
+        "batch": "9006c7402d224553b7974988096237a4",
+        "generator": "dsh",
+        "prepared": 2,
+        "paired": 2,
+        "located": 2,
+        "positions": [
+          11,
+          40
+        ]
+      },
+      {
+        "valuation_date": "2026-12-19",
+        "batch": "3eae39507c70494abee363ec63e6db4e",
+        "generator": "codex",
+        "prepared": 5,
+        "paired": 1,
+        "located": 1,
+        "positions": [
+          3
+        ]
+      },
+      {
+        "valuation_date": "2026-12-19",
+        "batch": "3eae39507c70494abee363ec63e6db4e",
+        "generator": "grok",
+        "prepared": 5,
+        "paired": 1,
+        "located": 1,
+        "positions": [
+          3
+        ]
+      },
+      {
+        "valuation_date": "2026-12-19",
+        "batch": "3eae39507c70494abee363ec63e6db4e",
+        "generator": "dsh",
+        "prepared": 5,
+        "paired": 1,
+        "located": 1,
+        "positions": [
+          3
+        ]
+      }
+    ]
+  }
+}

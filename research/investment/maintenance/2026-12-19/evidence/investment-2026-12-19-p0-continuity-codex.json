@@ -1,0 +1,174 @@
+{
+  "generator": "codex",
+  "scope": "offline_read_only",
+  "as_of": "2026-12-19",
+  "selection": "investment-2026-12-13-handoff-r3",
+  "sha256": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+  "fingerprints": {
+    "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+    "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+  },
+  "cases": {
+    "primary": {
+      "sha": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+      "sources": 107,
+      "count": 42,
+      "companies": 22,
+      "checked_corrections": [
+        "HK-01810",
+        "HK-01952",
+        "SH-600036",
+        "SH-688981"
+      ],
+      "archive_delta": {
+        "archive_only_handoffs": 0,
+        "checkout_only_pending": 0,
+        "additional_pending": 0,
+        "statement_corrections": 4,
+        "additional_withdrawals": 0
+      }
+    },
+    "linked_5ca429f": {
+      "sha": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+      "sources": 107,
+      "count": 42,
+      "companies": 22,
+      "checked_corrections": [
+        "HK-01810",
+        "HK-01952",
+        "SH-600036",
+        "SH-688981"
+      ],
+      "archive_delta": {
+        "archive_only_handoffs": 2,
+        "checkout_only_pending": 3,
+        "additional_pending": 3,
+        "statement_corrections": 4,
+        "additional_withdrawals": 0
+      }
+    },
+    "linked_342db21": {
+      "sha": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+      "sources": 107,
+      "count": 42,
+      "companies": 22,
+      "checked_corrections": [
+        "HK-01810",
+        "HK-01952",
+        "SH-600036",
+        "SH-688981"
+      ],
+      "archive_delta": {
+        "archive_only_handoffs": 2,
+        "checkout_only_pending": 3,
+        "additional_pending": 3,
+        "statement_corrections": 4,
+        "additional_withdrawals": 0
+      }
+    },
+    "export_e663e59_with_archive": {
+      "sha": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+      "sources": 107,
+      "count": 42,
+      "companies": 22,
+      "checked_corrections": [
+        "HK-01810",
+        "HK-01952",
+        "SH-600036",
+        "SH-688981"
+      ],
+      "archive_delta": {
+        "archive_only_handoffs": 2,
+        "checkout_only_pending": 3,
+        "additional_pending": 3,
+        "statement_corrections": 4,
+        "additional_withdrawals": 0
+      }
+    },
+    "export_e663e59_no_archive": "archive_required"
+  },
+  "reconciliation_at": "2026-12-19T17:05:00+08:00",
+  "reconciliation": {
+    "pending": 42,
+    "securities": 22,
+    "findings": {
+      "no_verified_pair": 5,
+      "check_substantive_coverage": 12,
+      "method_review_required": 1,
+      "dated_reassessment_required": 24
+    },
+    "origin_checks": {
+      "exact_control": 26,
+      "check_mapping": 8
+    },
+    "verified_deliveries": 93,
+    "unverified_pairs": 9
+  },
+  "withdrawn_sha256": [
+    "06b59f529cf18cbfe55c08dffe10ca99ecb8c75ed5fbba6678e43fe681b2187a",
+    "1bcfb1598deadff205fbf0ba42b6b0c494339690b9d89a0e3b33ddc4ddc01d6c",
+    "496a04be1e2eac0589c2f37dc8d30f1e7601c18e1cb4b4338c38f2edef0cd034",
+    "55cb5e344a07d90e3582a607e1e1d204570f1760e46ea3b7fcbae54b2cb489b4",
+    "fb194d79e249eb3c7b6148585ac00eeb3dee40a449cf9e314a454406522a549e",
+    "fda43aaf255b7923a81eac8be8f70579b8011b09ab0c9c091de07d283b7fe08b"
+  ],
+  "pending_keys_sha256": "0ccb832f629c9ac5f3aae9582063b0b29f945bb99ee646157cbf653d540d2cb0",
+  "additional": [
+    {
+      "company": "SH-688981",
+      "trigger_id": "evidence_correction/DCF-AI",
+      "trigger_date": "2026-12-12",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "last_pending_id": "investment-2026-12-13-handoff-r3",
+      "needs_recheck": false
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "evidence_correction/PE-tax",
+      "trigger_date": "2026-12-09",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "last_pending_id": "investment-2026-12-13-handoff-r3",
+      "needs_recheck": false
+    },
+    {
+      "company": "SH-600036",
+      "trigger_id": "evidence_correction/CET1",
+      "trigger_date": "2026-12-11",
+      "identified_at": "2026-12-13",
+      "evidence_cutoff": "2026-12-13",
+      "last_pending_id": "investment-2026-12-13-handoff-r3",
+      "needs_recheck": false
+    }
+  ],
+  "only_pending_before_archive": [
+    {
+      "company": "HK-00700",
+      "trigger_id": "R6/Tencent-Q3-cash",
+      "trigger_date": "2026-11-18",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-13-handoff",
+      "needs_recheck": false
+    },
+    {
+      "company": "HK-09988",
+      "trigger_id": "R6/Alibaba-SepQ-cash",
+      "trigger_date": "2026-11-19",
+      "identified_at": "2026-11-22",
+      "evidence_cutoff": "2026-11-22",
+      "last_pending_id": "investment-2026-12-13-handoff",
+      "needs_recheck": false
+    },
+    {
+      "company": "HK-01810",
+      "trigger_id": "R6/Xiaomi-Q3-post-event",
+      "trigger_date": "2026-11-24",
+      "identified_at": "2026-11-29",
+      "evidence_cutoff": "2026-11-29",
+      "last_pending_id": "investment-2026-12-13-handoff",
+      "needs_recheck": false
+    }
+  ]
+}
