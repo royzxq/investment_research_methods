@@ -1,0 +1,69 @@
+{
+  "valuation_date": "2026-12-18",
+  "task": "HK-09988",
+  "source": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4",
+  "profile": {
+    "profile_id": "dsh-gemini-4-neon-high-tushare-v1",
+    "revision": 1,
+    "t1_reviewer": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh"
+    },
+    "producer": "dsh",
+    "harness": "dsh-cli",
+    "models": {
+      "main": {
+        "model": "gemini-4-neon",
+        "effort": "high"
+      },
+      "subagent": {
+        "model": "gemini-4-neon"
+      }
+    },
+    "tools": {
+      "search": "deepseek-search-api",
+      "fetch": "http",
+      "aktools": "aktools-0.1.4-r1",
+      "data_health": "data-health-v1",
+      "evidence_recovery": "evidence-recovery-v1",
+      "evidence_context": "evidence-context-v1",
+      "tushare": "tushare-mcp-v1"
+    }
+  },
+  "base_profile": {
+    "profile_id": "dsh-deepseek-flash-high-tushare-v1",
+    "revision": 2,
+    "t1_reviewer": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh"
+    },
+    "producer": "dsh",
+    "harness": "dsh-cli",
+    "models": {
+      "main": {
+        "model": "deepseek-flash",
+        "effort": "high"
+      },
+      "subagent": {
+        "model": "deepseek-flash"
+      }
+    },
+    "tools": {
+      "search": "deepseek-search-api",
+      "fetch": "http",
+      "aktools": "aktools-0.1.4-r1",
+      "data_health": "data-health-v1",
+      "evidence_recovery": "evidence-recovery-v1",
+      "evidence_context": "evidence-context-v1",
+      "tushare": "tushare-mcp-v1"
+    }
+  },
+  "prompt_same_except_root": true,
+  "delivery_same_except_root": true,
+  "pack_sha256": "607610179e1a1e787cf186ce619f13d9a10c0164adcb0967916dccc32d3baa9e",
+  "evidence_sha256": "b38836cbd49a60b66191a3feba2398fc67a73f8368daf4ce728abef13ba28b6e",
+  "review_reasons": [
+    "t1_gap_gt_20pct"
+  ],
+  "model_fallback": false
+}

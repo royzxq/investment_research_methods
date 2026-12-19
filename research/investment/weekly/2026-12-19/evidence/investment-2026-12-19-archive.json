@@ -1,0 +1,57 @@
+{
+  "schema": "investment-archive/v1",
+  "as_of": "2026-12-19",
+  "entries": [
+    {
+      "id": "investment-2026-12-19-handoff-r2",
+      "revision": 2,
+      "sha256": "a4184a8e6f73f701eb004143ba4702ec52b70f4ddf1548f262937a4c81a04e5e",
+      "methods": {
+        "canonical": "dad3574096309620bf525320e9b0dc07e99a81601f09d85a8c7196c5fd792b4c",
+        "compact": "f1f2f388e199a6a70ae7e1e4a8e13e7b6bd97ee5eba18a5f772f12620356340d"
+      },
+      "verify_locally": [
+        {
+          "company": "HK-00700",
+          "trigger_id": "R6/Tencent-Q3-cash",
+          "trigger_date": "2026-11-18",
+          "status": "completed"
+        },
+        {
+          "company": "HK-09988",
+          "trigger_id": "R6/Alibaba-SepQ-cash",
+          "trigger_date": "2026-11-19",
+          "status": "completed"
+        },
+        {
+          "company": "HK-01810",
+          "trigger_id": "R6/Xiaomi-Q3-post-event",
+          "trigger_date": "2026-11-24",
+          "status": "completed"
+        }
+      ],
+      "invalidated_statements": [
+        {
+          "company": "HK-01952",
+          "source_sha256": "69bcedbcdce1d006cf7b19f8e3c4b28646afbef33aa00adb8dc7694f6bb9c670",
+          "scope": "119、190、628 行的人民币单币种及无融资传导依据，接续 #14"
+        },
+        {
+          "company": "SH-688981",
+          "source_sha256": "9da73d59504575a0536029439ff08003a263b803b2b52bac9e517f3864c0b3af",
+          "scope": "错误股份和资本公积单位，单年与全期冲击等同及由此证明原计划独立的推论"
+        },
+        {
+          "company": "HK-01810",
+          "source_sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+          "scope": "税前分母推导的 1.58 与 23.6 倍"
+        },
+        {
+          "company": "SH-600036",
+          "source_sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+          "scope": "11.25% 属于核心一级资本监管最低要求的标签"
+        }
+      ]
+    }
+  ]
+}

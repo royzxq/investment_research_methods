@@ -4,7 +4,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts import futures_public_risk as risk
+from unittest.mock import patch
+
+from scripts import futures_public_risk as risk, futures_refresh as refresh
 
 
 def calendar(endpoint, params, fields):
@@ -14,13 +16,19 @@ def calendar(endpoint, params, fields):
 
 
 def tables():
+    def param(day, high, low, quota):
+        return dict(ts_code='M2701.DCE', exchange='DCE', trade_date=day, trade_type='期货',
+                    type='分开限仓', spec_buy_rate=.07, hedge_buy_rate=.07, rise_limit_rate=.06,
+                    rise_limit=high, fall_limit=low, client_buy_posi_quota=quota)
+
     return {
         'ft_limit': {'20261120': {'down_limit': 2883, 'up_limit': 3249, 'm_ratio': 7}},
-        'fut_daily': {'20261119': {'settle': 3066}, '20261120': {'pre_settle': 3066, 'settle': 3083, 'low': 3060, 'high': 3108}},
+        'fut_daily': {'20261119': {'settle': 3066, 'oi': 1870060},
+                      '20261120': {'pre_settle': 3066, 'oi': 1863991, 'settle': 3083, 'low': 3060, 'high': 3108}},
         'fut_settle': {'20261120': {'settle': 3083, **dict.fromkeys(risk.MARGIN_FIELDS, .07)}},
         'fut_trade_param_dce': {
-            '20261119': dict(trade_type='期货', rise_limit=3249, fall_limit=2883, client_buy_posi_quota=93503),
-            '20261120': dict(trade_type='期货', rise_limit=3267, fall_limit=2899, client_buy_posi_quota=93199)},
+            '20261119': param('20261119', 3249, 2883, 93503),
+            '20261120': param('20261120', 3267, 2899, 93199)},
     }
 
 
@@ -95,6 +103,37 @@ class WeeklyRiskTests(unittest.TestCase):
         t['fut_trade_param']['20261120']['pre_settle_price'] = None
         self.assertIsNone(summarize(t, 'CZCE')['session_position_limit_lots'])
 
+    def test_weekly_czce_supplement_is_separate_from_raw_session_fields(self):
+        code, day, prior = 'MA2701.ZCE', '20261120', '20261119'
+        t = tables()
+        t['fut_settle'][day].update(dict.fromkeys(risk.MARGIN_FIELDS, 7))
+        t['fut_trade_param'] = {day: dict(position_limit=85272, trade_limit=25000, pre_settle_price=3066)}
+        row = summarize(t, 'CZCE')
+        row.update(closing_table_position_limit_lots=85000, exchange_check='verified', board_check='verified')
+        now = datetime(2026, 11, 20, 20, tzinfo=refresh.CHINA)
+        public = dict(schema=risk.SCHEMA, calendars={}, codes=[code], raw={code: t}, rows=[row],
+                      observed_at=now.isoformat(), issues=[])
+        public['input_sha256'] = risk.evidence_key(public)
+        doc = dict(configured=['MA2701'], mapped={'MA': 'MA2701'}, roles={'MA2701': ['configured']},
+                   latest={'CZCE': day}, pairs=[], requested={}, observed_at=now.isoformat(),
+                   details={'MA2701': dict(ts_code=code, latest_bar=day, volume20=1, delist_date='20270114')},
+                   issues=[], source='fixture')
+        payload = dict(coverage=doc, script_version=refresh.coverage.VERSION, trend=[dict(contract='MA2701')],
+                       economic_reversion=[], public_risk=public)
+        def check():
+            with patch.object(refresh.coverage, 'verify', return_value={'CZCE': [prior, day]}):
+                result = dict(issues=[])
+                refresh.verify_coverage(payload, ['coverage_sha256='+refresh.coverage.digest(doc)], day,
+                                        now, None, None, None, result)
+                return result['issues']
+        with self.assertRaisesRegex(ValueError, 'public_risk_summary_mismatch'):
+            check()
+        public['exchange_checks'] = risk.CHECK_FILE
+        self.assertEqual(check(), [])
+        row['session_position_limit_lots'] = 85000
+        with self.assertRaisesRegex(ValueError, 'public_risk_summary_mismatch'):
+            check()
+
     def test_no_settlement_no_margin_and_conflicting_board(self):
         t = tables()
         del t['fut_settle']['20261120']['settle'], t['fut_daily']['20261120']['settle']
@@ -129,7 +168,8 @@ class WeeklyRiskTests(unittest.TestCase):
             path = risk.week_directory('2026-11-20', Path(root))/'evidence'/risk.CHECK_FILE
             path.parent.mkdir(parents=True)
             check = dict(input_sha256='other', observed_at='2026-11-23T08:00:00+08:00',
-                         contracts={'M2701.DCE': {'20261120': {'status': 'source checked', 'board': 'provider crosscheck'}}})
+                         contracts={'M2701.DCE': {'20261120': {'status': 'source checked', 'board': 'provider crosscheck',
+                                                             'closing_table_position_limit_lots': 123}}})
             path.write_text(json.dumps(check))
             risk.attach_checks(doc, Path(root))
             self.assertNotIn('exchange_checks', doc)
@@ -141,6 +181,7 @@ class WeeklyRiskTests(unittest.TestCase):
             doc['as_of_date'] = '20261123'
             risk.attach_checks(doc, Path(root))
             self.assertEqual(doc['rows'][0]['board_check'], 'provider crosscheck')
+            self.assertNotIn('closing_table_position_limit_lots', doc['rows'][0])
 
 
 if __name__ == '__main__':

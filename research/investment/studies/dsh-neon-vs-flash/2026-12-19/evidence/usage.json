@@ -1,0 +1,241 @@
+[
+  {
+    "model": "deepseek-flash",
+    "attempt": 1,
+    "header": {
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "reasoningEffort": "high",
+      "maxTokens": 32768
+    },
+    "status": "completed",
+    "started_at": "2026-12-18T18:25:34.782506+08:00",
+    "completed_at": "2026-12-18T18:34:01.406450+08:00",
+    "wall_s": 506.624,
+    "dsh_cli_s": null,
+    "start_to_session_s": 3.521,
+    "start_to_last_event_s": 486.737,
+    "session_s": 483.216,
+    "elapsed_session_s": 483.216,
+    "pause_s": 0,
+    "process_total_s": 506.624,
+    "interruptions": [],
+    "unsuccessful_responses": 0,
+    "post_session_s": 19.887,
+    "step_to_message_sum_s": 457.166,
+    "step_to_message_median_s": 3.809,
+    "samples": 75,
+    "tokens": {
+      "inputTokens": 315353,
+      "outputTokens": 102845,
+      "cacheReadTokens": 20227712,
+      "cacheWriteTokens": 0,
+      "totalTokens": 20645910
+    },
+    "cache_pct": 98.465,
+    "rates_usd_per_million": {
+      "inputTokens": "0.15",
+      "cacheReadTokens": "0.003",
+      "outputTokens": "0.60"
+    },
+    "cost_by_token_type_usd": {
+      "inputTokens": "0.04730295",
+      "cacheReadTokens": "0.060683136",
+      "outputTokens": "0.061707"
+    },
+    "model_cost_usd": "0.169693086",
+    "search_completed_batch_sizes": [
+      4,
+      4
+    ],
+    "search_queries": 8,
+    "estimated_search_usd": "0.00600",
+    "model_plus_search_usd": "0.175693086",
+    "tools": {
+      "skill": 1,
+      "bash": 52,
+      "read": 4,
+      "mcp__aktools__search_interfaces": 1,
+      "mcp__aktools__describe_interface": 1,
+      "mcp__aktools__get_data": 1,
+      "research_recover_evidence": 3,
+      "research_read_evidence": 13,
+      "research_record_evidence_use": 13,
+      "web_fetch": 4,
+      "research_find_evidence": 5,
+      "research_open_evidence": 18,
+      "research_cite_evidence": 9,
+      "research_pin_evidence": 9,
+      "web_search": 2,
+      "research_check_citations": 1,
+      "mcp__jev_research__research_jev_route": 1
+    },
+    "tool_errors": {
+      "research_open_evidence": 2
+    },
+    "event_counts": {},
+    "runner_count_check": true,
+    "reviews": {
+      "purpose": {
+        "status": "holding_return"
+      },
+      "evidence": {
+        "status": "mechanical_pass",
+        "citation_markers": 12,
+        "verified_evidence": 9,
+        "required_evidence": 9,
+        "semantic_verification": "not_performed"
+      },
+      "validation": {
+        "status": "passed",
+        "discount_factor": 0.75
+      },
+      "jev": {
+        "status": "skipped",
+        "jev_batches_started": 0,
+        "backend_tool_submissions": 0
+      },
+      "compatibility": {
+        "classification": "exact",
+        "needs_review": false
+      }
+    },
+    "sha256": {
+      "session": "181e95164f559999b4319273f236b7a6df0c9ea593d86030fd79ff725158637a",
+      "events_by_segment": [
+        "e7a436192200cae514bf06dd17ea5cdc1a50f2529eb604a56cf3b33c4e44d9b4"
+      ]
+    }
+  },
+  {
+    "model": "gemini-4-neon",
+    "attempt": 1,
+    "header": {
+      "provider": "google-neon",
+      "model": "gemini-4-neon",
+      "reasoningEffort": "high",
+      "maxTokens": 32768
+    },
+    "status": "completed",
+    "started_at": "2026-12-19T17:17:38.476579+08:00",
+    "completed_at": "2026-12-19T17:52:38.637486+08:00",
+    "wall_s": 2100.161,
+    "dsh_cli_s": 1998.537,
+    "start_to_session_s": 60.366,
+    "start_to_last_event_s": 2070.004,
+    "session_s": 1937.959,
+    "elapsed_session_s": 2009.638,
+    "pause_s": 71.679,
+    "process_total_s": 2028.482,
+    "interruptions": [
+      {
+        "segment": 1,
+        "ended_at": "2026-12-19T17:38:14.364232+08:00",
+        "resumed_at": "2026-12-19T17:39:11.821186+08:00",
+        "idle_s": 57.457,
+        "exit_code": 1,
+        "running_s": 1235.878
+      },
+      {
+        "segment": 2,
+        "ended_at": "2026-12-19T17:43:15.698272+08:00",
+        "resumed_at": "2026-12-19T17:43:29.919895+08:00",
+        "idle_s": 14.222,
+        "exit_code": 1,
+        "running_s": 1479.747
+      }
+    ],
+    "unsuccessful_responses": 1,
+    "post_session_s": 30.157,
+    "step_to_message_sum_s": 1849.091,
+    "step_to_message_median_s": 36.747,
+    "samples": 36,
+    "tokens": {
+      "inputTokens": 963899,
+      "outputTokens": 169033,
+      "totalTokens": 18044198,
+      "cacheReadTokens": 16911266
+    },
+    "cache_pct": 94.608,
+    "rates_usd_per_million": {
+      "inputTokens": "3",
+      "cacheReadTokens": "0.15",
+      "outputTokens": "15"
+    },
+    "cost_by_token_type_usd": {
+      "inputTokens": "2.891697",
+      "cacheReadTokens": "2.5366899",
+      "outputTokens": "2.535495"
+    },
+    "model_cost_usd": "7.9638819",
+    "search_completed_batch_sizes": [
+      4,
+      3
+    ],
+    "search_queries": 7,
+    "estimated_search_usd": "0.00525",
+    "model_plus_search_usd": "7.9691319",
+    "tools": {
+      "skill": 1,
+      "todo_write": 5,
+      "read": 42,
+      "bash": 10,
+      "grep": 4,
+      "mcp__tushareMcp__fx_midrate": 1,
+      "mcp__tushareMcp__hk_daily_adj": 1,
+      "web_search": 2,
+      "web_fetch": 5,
+      "research_recover_evidence": 7,
+      "mcp__tushareMcp__hk_daily": 1,
+      "research_find_evidence": 5,
+      "research_read_evidence": 10,
+      "research_open_evidence": 19,
+      "research_record_evidence_use": 7,
+      "research_pin_evidence": 8,
+      "mcp__jev_research__research_jev_route": 1,
+      "research_cite_evidence": 10,
+      "write": 13,
+      "edit": 1,
+      "research_check_citations": 1
+    },
+    "tool_errors": {
+      "read": 1,
+      "write": 3
+    },
+    "event_counts": {},
+    "runner_count_check": true,
+    "reviews": {
+      "purpose": {
+        "status": "holding_return"
+      },
+      "evidence": {
+        "status": "mechanical_pass",
+        "citation_markers": 10,
+        "verified_evidence": 10,
+        "required_evidence": 8,
+        "semantic_verification": "not_performed"
+      },
+      "validation": {
+        "status": "passed",
+        "discount_factor": 0.75
+      },
+      "jev": {
+        "status": "skipped",
+        "jev_batches_started": 0,
+        "backend_tool_submissions": 0
+      },
+      "compatibility": {
+        "classification": "exact",
+        "needs_review": false
+      }
+    },
+    "sha256": {
+      "session": "16a5f57d595b833d30cb10866e2ef1070f4cad0f0f012928bd2c5d2cb296c2a2",
+      "events_by_segment": [
+        "93b280ddcbcde8bd82b255a2223bc66a95b5490c4e0fd0d96a3a7b313e069a67",
+        "b243b65d7bc3bc0509514d8ea7ee516b3398d1e41d2157f30c7945bf6abc1e48",
+        "e630ef4fd00b7ea1d9ec0996e78746bffee20e10496acc4e5af3603f4f7df416"
+      ]
+    }
+  }
+]

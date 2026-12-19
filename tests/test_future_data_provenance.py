@@ -135,9 +135,18 @@ class V3IdentityExportTests(unittest.TestCase):
 
     def collect(self, frames, *, contracts=("M2701",), pairs=()):
         _, days = self.frame()
+        def query(endpoint, params, fields):
+            if endpoint == "trade_cal":
+                return [dict(exchange=params["exchange"], cal_date=d.strftime("%Y%m%d"),
+                             is_open=int(d.weekday() < 5))
+                        for d in pd.date_range(params["start_date"], params["end_date"])]
+            self.assertEqual(endpoint, "fut_mapping")
+            return []
+
         with tempfile.TemporaryDirectory() as directory, patch.object(data, "OUTDIR", directory), \
                 patch.object(data, "AS_OF", "20261011"), patch.object(data, "completed_day_cutoff", return_value="20261009"), \
                 patch.object(data, "_trade_cal", return_value=days), patch.object(data, "CAL_DEGRADED", []), \
+                patch.object(data, "_query", side_effect=query), patch.object(data, "contract_details"), \
                 patch.object(data, "INDICATOR_CONTRACTS", list(contracts)), \
                 patch.object(data, "research_pairs", return_value=list(pairs)), \
                 patch.object(data, "daily", side_effect=lambda sym: frames[sym]), \
@@ -152,7 +161,7 @@ class V3IdentityExportTests(unittest.TestCase):
         frame, _ = self.frame()
         result = self.collect({"M2701": frame})
         row = result["trend"][0]
-        self.assertEqual(result["script_version"], "v1.18.2")
+        self.assertEqual(result["script_version"], "v1.18.4")
         self.assertEqual(row["status"], "valid")
         market = row["market_inputs"]
         for key, value in frame.attrs["provenance"].items():
@@ -171,9 +180,9 @@ class V3IdentityExportTests(unittest.TestCase):
                 patch.object(data, "api", return_value=SimpleNamespace(fut_daily=lambda **kwargs: frame)), \
                 patch.object(data.time, "sleep"):
             verified = data.daily("M2701")
-        payload = self.collect({"M2701": verified})
-        market = payload["trend"][0]["market_inputs"]
-        market["trading_dates"] = days + ["20261012", "20261013"]
+        payload = self.collect({"M2701": verified}, contracts=["M2701","RB2701","MA2701","SR2701","CF2701"])
+        original = next(x for x in payload["trend"] if x["contract"] == "M2701")
+        market = original["market_inputs"]
         self.assertEqual(market["ts_code"], "M2701.DCE")
         self.assertEqual(market["requested_ts_code"], "M2701.DCE")
         self.assertEqual(market["requested_ts_code_raw"], " m2701.dce ")
@@ -181,11 +190,11 @@ class V3IdentityExportTests(unittest.TestCase):
         self.assertTrue(all(x["ts_code"] == "M2701.DCE" and x["response_ts_code"] == " m2701.dce " for x in market["records"]))
         with tempfile.TemporaryDirectory() as folder:
             snapshot = Path(folder) / "snapshot.txt"
-            original = payload["trend"][0]
-            snapshot.write_text("== v3.0 框架数据脚本 v1.18.2 | AS_OF=20261011 |\n"
+            snapshot.write_text("== v3.0 框架数据脚本 v1.18.4 | AS_OF=20261011 |\n"
+                                f"coverage_sha256={data.futures_coverage.digest(payload['coverage'])}\n"
                                 f"T M2701: {original['status']} / {original['signal']} / {original['side']}\n"
-                                "== 快照完成 | AS_OF=20261011 | 脚本 v1.18.2 | 本行存在即输出完整 ==\n")
-            now = max(datetime.fromisoformat(market["fetched_at"]), datetime.fromisoformat("2026-10-11T23:00:00+08:00"))
+                                "== 快照完成 | AS_OF=20261011 | 脚本 v1.18.4 | 本行存在即输出完整 ==\n")
+            now = max(datetime.fromisoformat(payload["coverage"]["observed_at"]), datetime.fromisoformat(market["fetched_at"]), datetime.fromisoformat("2026-10-11T23:00:00+08:00"))
             result = refresh.evaluate(payload, snapshot, "20261011", now)
         row = next(x for x in result["trend"] if x["contract"] == "M2701")
         self.assertEqual(row["status"], "valid", row)

@@ -1,6 +1,9 @@
 import copy
 import hashlib
 import json
+import os
+import shutil
+from unittest.mock import patch
 from pathlib import Path
 import subprocess
 import sys
@@ -52,6 +55,153 @@ class MaintenanceTests(unittest.TestCase):
         self.assertFalse(path.exists())
         path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
         self.assertEqual(maintenance.write_handoff(self.root, record), path)
+
+    def test_archive_can_freeze_in_export_without_copying_to_weekly(self):
+        from scripts import research_runner as runner
+        first = self.package()
+        original = maintenance.write_handoff(self.root, first)
+        other = self.root / "separate"
+        shutil.copytree(self.root / "framework", other / "framework")
+        run = other / "output/run"
+        shutil.copytree(other / "framework", run / "framework-snapshot")
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            selected = maintenance.select_adopted(other, first["as_of"], self.live_methods())
+            self.assertEqual(selected["source_root"], str(self.root.resolve()))
+            self.assertEqual(maintenance.next_revision(other, first["as_of"]), 2)
+            frozen = runner.freeze_maintenance(run, other, first["as_of"])
+            self.assertEqual((run / "framework-snapshot" / frozen["handoff"]["path"]).read_bytes(),
+                             original.read_bytes())
+            self.assertFalse((other / "research").exists())
+            self.assertIsNone(maintenance.select_adopted(other, "2026-10-10", self.live_methods()))
+            (other / "framework/investment_framework.md").write_text("changed")
+            methods = dict(self.live_methods(), canonical=maintenance.file_ref(other,"framework/investment_framework.md"))
+            self.assertIsNone(maintenance.select_adopted(other, first["as_of"], methods))
+
+    def test_identical_handoff_uses_one_complete_root_for_diagnosis_selection_and_freeze(self):
+        from scripts import research_runner as runner
+        row = self.package()
+        day = row["as_of"]
+        maintenance.write_handoff(self.root, row)
+        checkout = self.root / "export"
+        shutil.copytree(self.root / "framework", checkout / "framework")
+        shutil.copytree(self.root / "research", checkout / "research")
+        report = row["reports"]["market_research"]["path"]
+        methods = self.live_methods()
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            self.assertNotIn("source_root", maintenance.select_adopted(checkout, day, methods))
+            (checkout / report).unlink()
+            info = maintenance.diagnose_adoption(checkout, day, methods)
+            self.assertEqual(info["selected_id"], row["id"])
+            selected = maintenance.select_adopted(checkout, day, methods)
+            self.assertEqual(selected["source_root"], str(self.root.resolve()))
+            run = checkout / "output/run"
+            snapshot = run / "framework-snapshot"
+            shutil.copytree(checkout / "framework", snapshot)
+            frozen = runner.freeze_maintenance(run, checkout, day)
+            self.assertEqual((snapshot / "maintenance" / report).read_bytes(), (self.root / report).read_bytes())
+            self.assertEqual(frozen["handoff"]["sha256"], selected["sha256"])
+            self.assertFalse((checkout / report).exists())
+
+    def test_duplicate_handoffs_cannot_mask_tampering_or_combine_partial_evidence(self):
+        row = self.package()
+        day = row["as_of"]
+        maintenance.write_handoff(self.root, row)
+        checkout = self.root / "export"
+        shutil.copytree(self.root / "framework", checkout / "framework")
+        shutil.copytree(self.root / "research", checkout / "research")
+        local = checkout / row["reports"]["market_research"]["path"]
+        methods = self.live_methods()
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            local.write_text("tampered")
+            with self.assertRaisesRegex(ValueError, "Source hash changed"):
+                maintenance.select_adopted(checkout, day, methods)
+            local.unlink()
+            (self.root / row["reports"]["change_decision"]["path"]).unlink()
+            with self.assertRaises(FileNotFoundError):
+                maintenance.select_adopted(checkout, day, methods)
+
+    def test_archive_duplicate_conflict_and_withdrawal_are_not_silent(self):
+        first = self.package()
+        original = maintenance.write_handoff(self.root, first)
+        other = self.root / "checkout"
+        shutil.copytree(self.root / "research", other / "research")
+        shutil.copytree(self.root / "framework", other / "framework")
+        withdrawal = self.package(revision=2,status="withdrawn",supersedes=[first["id"]])
+        maintenance.write_handoff(self.root,withdrawal)
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            self.assertIsNone(maintenance.select_adopted(other, first["as_of"], self.live_methods()))
+            self.assertEqual(maintenance.check_adoption_lifecycle(other,first["as_of"],first)["status"],"withdrawn")
+            (other / original.relative_to(self.root)).write_text(json.dumps(first))
+            with self.assertRaisesRegex(ValueError, "Conflicting handoff"):
+                maintenance.select_adopted(other, first["as_of"], self.live_methods())
+
+    def test_archive_missing_changed_or_incomplete_is_not_a_new_baseline(self):
+        row = self.package(revision=2)
+        original = maintenance.write_handoff(self.root,row)
+        other = self.root / "export"
+        shutil.copytree(self.root / "framework", other / "framework")
+        index = other / original.relative_to(self.root).parent / "evidence/investment-2026-10-11-archive.json"
+        index.parent.mkdir(parents=True)
+        pin = dict(id=row["id"],revision=2,sha256=hashlib.sha256(original.read_bytes()).hexdigest(),
+                   methods={k:v["method_sha256"] for k,v in row["methods"].items()})
+        index.write_text(json.dumps(dict(schema="investment-archive/v1",as_of=row["as_of"],entries=[pin])))
+        info = maintenance.diagnose_adoption(other,row["as_of"],self.live_methods())
+        self.assertEqual(info["reason"],"archive_required")
+        self.assertIsNone(info["pending_reviews"])
+        with self.assertRaisesRegex(ValueError, "archive_required"):
+            maintenance.select_adopted(other, row["as_of"],self.live_methods())
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            self.assertEqual(maintenance.select_adopted(other,row["as_of"],self.live_methods())["record"],row)
+            original.write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                maintenance.select_adopted(other,row["as_of"],self.live_methods())
+
+    def test_can_repair_legacy_omission_without_making_it_selectable(self):
+        first = self.package('2026-10-09', revision=2)
+        correction = dict(company='HK-01952', scope='currency', status='invalidated',
+                          source=first['reports']['market_research'])
+        first['statement_corrections'] = [correction]
+        original = maintenance.write_handoff(self.root, first)
+        pin = dict(id=first['id'], revision=2, sha256=hashlib.sha256(original.read_bytes()).hexdigest(),
+                   methods={k: v['method_sha256'] for k, v in first['methods'].items()},
+                   invalidated_statements=[maintenance._scope(correction)])
+        index = original.parent / 'evidence/investment-2026-10-09-archive.json'
+        index.write_text(json.dumps(dict(schema='investment-archive/v1', as_of=first['as_of'], entries=[pin])))
+        self.legacy_handoff(self.package('2026-10-10'))
+        with self.assertRaisesRegex(ValueError, 'Archive obligations omitted'):
+            maintenance.select_adopted(self.root, '2026-10-11', self.live_methods())
+        repaired = self.package()
+        with self.assertRaisesRegex(ValueError, 'Missing previously invalidated'):
+            maintenance.check_continuity(self.root, repaired)
+        repaired['statement_corrections'] = [correction]
+        maintenance.write_handoff(self.root, repaired)
+        chosen = maintenance.select_adopted(self.root, repaired['as_of'], self.live_methods())
+        self.assertEqual(chosen['record']['id'], repaired['id'])
+
+    def test_preserve_statement_scope_without_publishing_private_report(self):
+        first = self.package("2026-10-10",revision=2)
+        source = self.root / "private.md"
+        source.write_text("mistaken inference")
+        correction = dict(company="HK-01952",scope="currency",status="invalidated",
+                          source=maintenance.file_ref(self.root,source,as_of=first["as_of"]))
+        first["statement_corrections"] = [correction]
+        path = maintenance.write_handoff(self.root,first)
+        index = path.parent / "evidence/investment-2026-10-10-archive.json"
+        pin = dict(id=first["id"],revision=2,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                   methods={k:v["method_sha256"] for k,v in first["methods"].items()},
+                   invalidated_statements=[maintenance._scope(correction)])
+        index.write_text(json.dumps(dict(schema="investment-archive/v1",as_of=first["as_of"],entries=[pin])))
+        next_record = self.package()
+        with self.assertRaisesRegex(ValueError, "Missing previously invalidated"):
+            maintenance.check_continuity(self.root,next_record)
+        next_record["statement_corrections"] = [dict(correction,source=dict(
+            sha256=correction["source"]["sha256"],scope_index=maintenance.file_ref(self.root,index,as_of=first["as_of"])))]
+        maintenance.check_continuity(self.root,next_record)
+        source.unlink()
+        maintenance.validate_handoff(next_record,self.root)
+        next_record["statement_corrections"][0]["scope"]="entire report"
+        with self.assertRaisesRegex(ValueError,"Unverified archived statement scope"):
+            maintenance.validate_handoff(next_record,self.root)
 
     def test_state_changes_do_not_require_method_update(self):
         record = self.package()

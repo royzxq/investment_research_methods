@@ -1,0 +1,84 @@
+{
+  "schema": "investment-archive/v1",
+  "as_of": "2026-12-13",
+  "entries": [
+    {
+      "id": "investment-2026-12-13-handoff-r2",
+      "revision": 2,
+      "sha256": "4695bbbea53b74b70ac08a071a414a88c59ea837c19f737a2e95d9868a831a7b",
+      "methods": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      }
+    },
+    {
+      "id": "investment-2026-12-13-handoff-r3",
+      "revision": 3,
+      "sha256": "9efd708c6c73baf1e0313e360b8f8139a0b92f56f9237a93584ce12de1340b20",
+      "methods": {
+        "canonical": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "compact": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93"
+      },
+      "verify_locally": [
+        {
+          "company": "HK-00700",
+          "trigger_id": "R6/Tencent-Q3-cash",
+          "trigger_date": "2026-11-18",
+          "status": "completed"
+        },
+        {
+          "company": "HK-09988",
+          "trigger_id": "R6/Alibaba-SepQ-cash",
+          "trigger_date": "2026-11-19",
+          "status": "completed"
+        },
+        {
+          "company": "HK-01810",
+          "trigger_id": "R6/Xiaomi-Q3-post-event",
+          "trigger_date": "2026-11-24",
+          "status": "completed"
+        },
+        {
+          "company": "SH-688981",
+          "trigger_id": "evidence_correction/DCF-AI",
+          "trigger_date": "2026-12-12",
+          "status": "pending"
+        },
+        {
+          "company": "HK-01810",
+          "trigger_id": "evidence_correction/PE-tax",
+          "trigger_date": "2026-12-09",
+          "status": "pending"
+        },
+        {
+          "company": "SH-600036",
+          "trigger_id": "evidence_correction/CET1",
+          "trigger_date": "2026-12-11",
+          "status": "pending"
+        }
+      ],
+      "invalidated_statements": [
+        {
+          "company": "HK-01952",
+          "source_sha256": "69bcedbcdce1d006cf7b19f8e3c4b28646afbef33aa00adb8dc7694f6bb9c670",
+          "scope": "119、190、628 行的人民币单币种及无融资传导依据，接续 #14"
+        },
+        {
+          "company": "SH-688981",
+          "source_sha256": "9da73d59504575a0536029439ff08003a263b803b2b52bac9e517f3864c0b3af",
+          "scope": "错误股份和资本公积单位，单年与全期冲击等同及由此证明原计划独立的推论"
+        },
+        {
+          "company": "HK-01810",
+          "source_sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+          "scope": "税前分母推导的 1.58 与 23.6 倍"
+        },
+        {
+          "company": "SH-600036",
+          "source_sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+          "scope": "11.25% 属于核心一级资本监管最低要求的标签"
+        }
+      ]
+    }
+  ]
+}

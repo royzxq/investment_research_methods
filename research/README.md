@@ -93,6 +93,8 @@ python3 scripts/research_paths.py index --as-of 2026-10-05 --local
 
 股票周更用 `scripts/investment_maintenance.py` 区分状态刷新、证据纠错、方法变更。发现报告不代表采纳，`update_needed` 兼容字段只表达方法是否需要修改；无方法修改也可形成新的状态/纠错交接。同日新增证据写整个更新包的配套 `-rN`，明确采纳、替代及受影响结论，不覆盖旧日志。已采纳交接绑定确切方法正文与报告哈希；未合并提案只作研究线索。研究日志和状态交接按既有 publish 授权发布，框架正文及方法修改仍统一 PR，状态消费不等待该 PR。首次接续历史报告须明确证据截止与采用依据，不凭文件名或旧报告的“已执行”声明补造完成事实。
 
+股票关联工作区只读主 checkout 的本机采纳记录。独立副本可用 `INVESTMENT_ARCHIVE_ROOT` 显式指向同一受信档案。周更 evidence 的 `investment-<日期>-archive.json` 只保留核对索引和局部禁用范围，详见[跨工作区接续](../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#跨工作区接续)。期货盘后运行台账在主 checkout 的 `futures/local-continuity/close/<日期>/`，刷新报告和取证目录仍按上表归档，带本机历史的内容只作本地研究。
+
 股票方法指纹仅排除通过严格结构验证的原位观测块；阈值、动作及混排 D 段仍在方法比较范围。正文任何其他变化需要明确兼容核对，不以相同版本标签证明规则相同。个股以估值截止内、方法兼容的已采纳交接刷新判断；没有交接时仍可按现行已采纳方法定向补证，不新增等待周更的门槛。触发、待复评、完成分别记录，完成需对应报告凭证；研究完成不等于账户执行。
 
 期货与 ETF 取数默认拒绝覆盖同日快照。失败保留 `.partial`，旧正式文件不变；成功后才原子发布。`--no-snapshot` 不写正式快照及 latest。完整快照与必要日期 JSON 应提交；CSV 缓存、机械扫描、partial 和可重建索引不提交。

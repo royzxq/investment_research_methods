@@ -6,6 +6,8 @@ from datetime import date
 import hashlib
 import json
 import math
+import os
+import subprocess
 from pathlib import Path
 import re
 
@@ -125,10 +127,90 @@ def discover_reports(root, kind, before=None):
     return [item[2] for item in sorted(found)]
 
 
+def archive_root(root):
+    """Only linked worktrees share the primary checkout. Exports opt in explicitly."""
+    root = Path(root).resolve()
+    explicit = os.environ.get("INVESTMENT_ARCHIVE_ROOT")
+    if explicit:
+        archive = Path(explicit).expanduser().resolve(strict=True)
+        if not (archive / "research/investment/weekly").is_dir():
+            raise ValueError("Invalid INVESTMENT_ARCHIVE_ROOT")
+        return archive
+    if not (root / ".git").is_file():
+        return root
+    result = subprocess.run(["git", "-C", str(root), "rev-parse", "--git-common-dir"],
+                            capture_output=True, text=True, check=True)
+    common = (root / result.stdout.strip()).resolve(strict=True)
+    if common.name != ".git":
+        raise ValueError("Nonstandard checkout. Set INVESTMENT_ARCHIVE_ROOT")
+    return common.parent
+
+
+def _roots(root):
+    return tuple(dict.fromkeys((Path(root).resolve(), archive_root(root))))
+
+
+def _owner(path):
+    # Only called on paths returned by exact weekly family discovery.
+    return path.parents[4]
+
+
+def _history_files(root, as_of, before_revision=None):
+    files, pins = {}, {}
+    def keep(day, revision):
+        return day < as_of or (day == as_of and (before_revision is None or revision < before_revision))
+    for base in _roots(root):
+        for path in discover_reports(base, "handoff"):
+            key = (path.parent.name, int(path.stem.partition("-handoff-r")[2] or 1))
+            if not keep(*key):
+                continue
+            if path.resolve() != path:
+                raise ValueError("Handoff must be a regular in-tree path")
+            raw = path.read_bytes()
+            original, copies = files.setdefault(key, (raw, []))
+            if original != raw:
+                raise ValueError(f"Conflicting handoff bytes: {path.name}")
+            copies.append(path)
+        for index in (base / "research/investment/weekly").glob("*/evidence/investment-*-archive.json"):
+            day = index.parents[1].name
+            if index.name != f"investment-{day}-archive.json" or day > as_of:
+                continue
+            doc = _load_json(index.read_bytes())
+            if doc.get("schema") != "investment-archive/v1" or doc["as_of"] != _date(day) or not doc["entries"]:
+                raise ValueError("Invalid investment archive index")
+            for pin in doc["entries"]:
+                rev = pin["revision"]
+                if not keep(day, rev):
+                    continue
+                expected = weekly_path(base, day, "handoff", rev).stem
+                if pin["id"] != expected or pins.setdefault((day, rev), pin) != pin:
+                    raise ValueError("Conflicting archive identities")
+    missing = []
+    for key, pin in pins.items():
+        if key not in files:
+            missing.append(pin)
+        elif hashlib.sha256(files[key][0]).hexdigest() != pin["sha256"]:
+            raise ValueError(f"Archive digest mismatch: {pin['id']}")
+        else:
+            raw = _load_json(files[key][0])
+            scopes = [_scope(row) for row in raw.get("statement_corrections", [])]
+            methods = {k: v["method_sha256"] for k, v in raw["methods"].items()}
+            dispositions = {(_review_key(r), r["status"]) for r in raw.get("reviews", [])}
+            if (any((_review_key(r), r["status"]) not in dispositions for r in pin.get("verify_locally", []))
+                    or scopes != pin.get("invalidated_statements", []) or methods != pin["methods"]
+                    or raw["status"] != "adopted" or pin["id"] != raw["id"]):
+                raise ValueError("Archive index differs from original adoption")
+    return [files[key] for key in sorted(files)], missing, set(p["id"] for p in pins.values())
+
+
 def next_revision(root, as_of):
     """Allocate one shared suffix for an entire weekly package, never overwrite."""
     _date(as_of)
-    paths = [p for kind in KINDS for p in discover_reports(root, kind) if p.parent.name == as_of]
+    _, missing, _ = _history_files(root, as_of)
+    if missing:
+        raise ValueError("archive_required before allocating a revision")
+    paths = [p for base in _roots(root) for kind in KINDS
+             for p in discover_reports(base, kind) if p.parent.name == as_of]
     if not paths:
         return None
     return max([int(re.search(r"-r(\d+)\.", p.name)[1]) if re.search(r"-r(\d+)\.", p.name) else 1 for p in paths]) + 1
@@ -317,6 +399,20 @@ def validate_handoff(record, root):
             raise ValueError("Triggered evaluation requires evidence")
         for ref in evaluation.get("evidence", []):
             _check_dated_ref(root, ref, evaluation["as_of"], "rule_evaluations.evidence")
+    for correction in record.get("statement_corrections", []):
+        if not correction.get("scope") or not correction.get("company") or correction.get("status") != "invalidated":
+            raise ValueError("Invalid statement correction scope")
+        source = correction.get("source")
+        if isinstance(source, dict) and set(source) == {"sha256", "scope_index"}:
+            # This reference carries a prohibition only. It is never positive
+            # company evidence and cannot be used as a completion receipt.
+            index = _load_json(_check_dated_ref(root, source["scope_index"], as_of, "scope_index"))
+            scopes = [item for entry in index["entries"] for item in entry.get("invalidated_statements", [])]
+            if (index["schema"] != "investment-archive/v1" or index["as_of"] != source["scope_index"]["as_of"]
+                    or _scope(correction) not in scopes):
+                raise ValueError("Unverified archived statement scope")
+        else:
+            _check_dated_ref(root, source, as_of, "statement_corrections")
     for review in record.get("reviews", []):
         for field in ("reassessment", "compatibility_review"):
             if field in review:
@@ -398,6 +494,8 @@ def validate_handoff(record, root):
 def write_handoff(root, record):
     path = weekly_path(root, record["as_of"], "handoff", record.get("revision"))
     exists = path.exists()
+    if not exists and any((base / path.relative_to(root)).exists() for base in _roots(root)):
+        raise ValueError("Immutable archive handoff already exists; allocate a new revision")
     if not exists and record.get("status") == "adopted":
         check_continuity(root, record)
     else:
@@ -413,19 +511,30 @@ def write_handoff(root, record):
     return path
 
 
+def _validated_copy(raw, copies):
+    """Prefer the checkout, but require all evidence in a single root."""
+    record = _load_json(raw)
+    for path in copies:
+        try:
+            return path, validate_handoff(record, _owner(path))
+        except FileNotFoundError:
+            # Only absent evidence can fall back. Hash or provenance errors must surface.
+            if path == copies[-1]:
+                raise
+
+
 def _adoption_history(root, as_of, *, before_revision=None):
     """Validate the entire dated history before looking for a method match."""
     records = []
     seen, inactive, withdrawn_sources = set(), set(), {}
-    for path in discover_reports(root, "handoff"):
-        if path.parent.name > as_of:
-            continue
-        if before_revision is not None and path.parent.name == as_of:
-            # Omit the candidate itself and later revisions even during a replay.
-            if int(path.stem.partition("-handoff-r")[2] or 1) >= before_revision:
-                continue
-        record = validate_handoff(_load_json(path.read_text()), root)
-        if path != weekly_path(root, record["as_of"], "handoff", record.get("revision")):
+    files, missing, indexed = _history_files(root, as_of, before_revision)
+    if missing:
+        raise ValueError("archive_required: set INVESTMENT_ARCHIVE_ROOT for " +
+                         ", ".join(pin["id"] for pin in missing))
+    for raw, copies in files:
+        path, record = _validated_copy(raw, copies)
+        base = _owner(path)
+        if path != weekly_path(base, record["as_of"], "handoff", record.get("revision")):
             raise ValueError("Handoff filename differs from identity")
         if any(item not in seen for item in record.get("supersedes", [])):
             raise ValueError("Supersession target is missing or not earlier")
@@ -438,15 +547,41 @@ def _adoption_history(root, as_of, *, before_revision=None):
     candidates = [(path, record) for path, record in reversed(records)
                   if record["status"] == "adopted" and record["id"] not in inactive
                   and not _uses_withdrawn(record, withdrawn_sources)]
+    # A later checkout handoff may predate the archive-aware writer. Never
+    # freeze it if the merged history still contains uncarried obligations.
+    # A replacement must be allowed to restore obligations omitted by a legacy
+    # adoption. Continuity preflight checks it against all records below.
+    if before_revision is None and (indexed or any(_owner(path) != Path(root).resolve() for path, _ in records)):
+        pending, _ = _open_items(records, withdrawn_sources)
+        scopes = _corrections(records)
+        eligible = []
+        for path, candidate in candidates:
+            rows = {_review_key(r): r for r in candidate.get("reviews", []) if r["status"] == "pending"}
+            missing = [key for key, row in pending.items() if key not in rows or
+                       (rows[key].get("evidence_cutoff") or "") < (row.get("evidence_cutoff") or "")]
+            dropped = withdrawn_sources.keys() - {r["sha256"] for r in candidate.get("withdrawn_sources", [])}
+            lost = scopes.keys() - _corrections([(path, candidate)]).keys()
+            if not (missing or dropped or lost):
+                eligible.append((path, candidate))
+            elif path == candidates[0][0]:
+                raise ValueError(f"Archive obligations omitted by {candidate['id']}: "
+                                 f"{missing}, {sorted(dropped)}, {sorted(lost)}")
+        candidates = eligible
     return records, candidates, withdrawn_sources
 
 
 def _select_compatible(root, expected_methods, candidates):
     for path, record in candidates:
-        compatible = [_method_pair(root, item["methods"]) for item in record.get("compatibility", [])]
-        if expected_methods != _method_pair(root, record["methods"]) and expected_methods not in compatible:
+        base = _owner(path)
+        compatible = [_method_pair(base, item["methods"]) for item in record.get("compatibility", [])]
+        if expected_methods != _method_pair(base, record["methods"]) and expected_methods not in compatible:
             continue
-        return {"path": path.relative_to(Path(root)).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "record": record}
+        source = {"source_root": str(base)} if base != Path(root).resolve() else {}
+        raw = path.read_bytes()
+        if _load_json(raw) != record:
+            raise ValueError("Handoff changed during selection")
+        return dict(path=path.relative_to(base).as_posix(), sha256=hashlib.sha256(raw).hexdigest(),
+                    record=record, **source)
     return None
 
 
@@ -462,14 +597,19 @@ def diagnose_adoption(root, as_of, methods):
     """Inventory review obligations only. Never return a consumable handoff."""
     _date(as_of)
     expected = _method_pair(root, methods)
+    _, missing, _ = _history_files(root, as_of)
+    if missing:
+        return dict(diagnostic_only=True, as_of=as_of, reason="archive_required", selected_id=None,
+                    pending_reviews=None, missing_archive=missing,
+                    requested_fingerprints=dict(zip(("canonical", "compact"), expected)))
     records, candidates, withdrawn = _adoption_history(root, as_of)
     selected = _select_compatible(root, expected, candidates)
     comparison = None
     roles = ("canonical", "compact")
     if candidates:
         path, latest = candidates[0]
-        comparison = {**file_ref(root, path.resolve(), as_of=latest["as_of"]), "id": latest["id"],
-                      "fingerprints": dict(zip(roles, _method_pair(root, latest["methods"])))}
+        comparison = {**file_ref(_owner(path), path, as_of=latest["as_of"]), "id": latest["id"],
+                      "fingerprints": dict(zip(roles, _method_pair(_owner(path), latest["methods"])))}
         reason = "compatible" if selected else "method_mismatch"
     elif any(record["status"] == "adopted" for _, record in records):
         reason = "no_active_adoption"
@@ -477,11 +617,32 @@ def diagnose_adoption(root, as_of, methods):
         reason = "no_adoption" if records else "no_history"
 
     pending, revoked = _open_items(records, withdrawn)
+    checkout = [(path, row) for path, row in records if _owner(path) == Path(root).resolve()]
+    local_withdrawn = {ref["sha256"]: ref for _, row in checkout if row["status"] in {"adopted", "withdrawn"}
+                       for ref in row.get("withdrawn_sources", [])}
+    prior, _ = _open_items(checkout, local_withdrawn)
+    corrections = _corrections(records)
     return {"diagnostic_only": True, "as_of": as_of, "reason": reason,
+            "archive_comparison": {
+                "archive_only_handoffs": [row["id"] for path, row in records if _owner(path) != Path(root).resolve()],
+                "checkout_only_pending": [v for k, v in prior.items() if k not in pending],
+                "additional_pending": [v for k, v in pending.items() if k not in prior],
+                "statement_corrections": list(corrections.values()),
+                "additional_withdrawals": sorted(withdrawn.keys() - local_withdrawn.keys())},
             "selected_id": selected["record"]["id"] if selected else None,
             "requested_fingerprints": dict(zip(roles, expected)), "latest_comparison": comparison,
             "pending_reviews": list(pending.values()), "withdrawn_handoffs": sorted(revoked),
             "withdrawn_sources": list(withdrawn.values())}
+
+
+def _scope(item):
+    return dict(company=item["company"], source_sha256=item["source"]["sha256"], scope=item["scope"])
+
+
+def _corrections(records):
+    return {(item["company"], item["source"]["sha256"], item["scope"]): item
+            for _, record in records if record["status"] == "adopted"
+            for item in record.get("statement_corrections", []) if item["status"] == "invalidated"}
 
 
 def _review_key(row):
@@ -538,6 +699,8 @@ def check_continuity(root, record):
     if set(record.get("supersedes", [])) - {prior["id"] for _, prior in records}:
         raise ValueError("Supersession target is missing or not earlier")
     pending, revoked = _open_items(records, withdrawn)
+    if _corrections(records).keys() - _corrections([(None, record)]).keys():
+        raise ValueError("Missing previously invalidated statement scopes")
     carried = {ref["sha256"] for ref in record.get("withdrawn_sources", [])}
     missing = withdrawn.keys() - carried
     if missing:
@@ -599,10 +762,8 @@ def check_adoption_lifecycle(root, as_of, frozen_record):
     identity = frozen_record["id"]
     source_hashes = {ref["sha256"] for ref in _used_sources(frozen_record)}
     result = {"status": "active", "reason": "No adopted withdrawal or supersession", "evidence": []}
-    for path in discover_reports(root, "handoff"):
-        if path.parent.name > as_of:
-            continue
-        record = validate_handoff(_load_json(path.read_text()), root)
+    records, _, _ = _adoption_history(root, as_of)
+    for path, record in records:
         if record["status"] not in {"adopted", "withdrawn"}:
             continue
         withdrawn = source_hashes.intersection(ref["sha256"] for ref in record.get("withdrawn_sources", []))
@@ -611,7 +772,7 @@ def check_adoption_lifecycle(root, as_of, frozen_record):
             if result["status"] != "withdrawn":
                 result["status"] = status
             result["reason"] = "Frozen maintenance source explicitly withdrawn or superseded"
-            result["evidence"].append(file_ref(root, path, as_of=record["as_of"]))
+            result["evidence"].append(file_ref(_owner(path), path, as_of=record["as_of"]))
     return result
 
 

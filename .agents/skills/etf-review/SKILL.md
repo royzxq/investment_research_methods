@@ -24,6 +24,18 @@ description: 按本仓 ETF 主题框架完成双月评审，给出未来两个�
 
 无法取得合格快照时说明具体阻碍和待补项，保留已完成工作；不直接把可由本地能力完成的取数任务退给用户，也不以旧快照推进正式评审。
 
+## 中国宏观背景
+
+确认评审日和合格快照后，比较中国相关主题前自动执行一次。先读 `~/.codex/skills/china-macro-research/SKILL.md` 的“下游技能自动调用”。仅查价、转换格式或复用结果时跳过。将 `AS_OF_DATE` 设为本次评审日（北京时间日期，有具体时刻用带时区的 ISO 时间）。
+
+```sh
+python3 "$HOME/.codex/skills/china-macro-research/scripts/macro.py" query --task etf --as-of "${AS_OF_DATE:?请先设置本次评审日}" --format context
+```
+
+以 AS_OF_DATE 控制截止。同一版逐主题查已核实的主指数，按基金实际持仓区分受益、承压、未知和未覆盖权重，核对底仓重叠与上期失效条件。写在原组合影响栏，不能用宏观叙事推算成分权重或替代快照、主题规则与预算。
+
+仅在同轮同截止复用结果，跨任务或细分查询用原 `--pin` 取代 `--as-of`。仅引用 `research_only`，按上游规则注明版本、证据和反证。`review_required` 仅披露警示与待核项。无可用版本或查询失败时标明缺口，继续原有取证，不跨日期回填。
+
 ## 组合重叠取证
 
 在 canonical §3 的“与底仓重叠”和“组合影响”步骤，对选中、换入或持有且需要比较的境内场内 ETF 使用 `get_etf_details(include_full_holdings=true)`，同一基金和报告期复用一次查询。也可运行 `python3 scripts/stock_disclosure_evidence.py etf <基金代码.市场> --as-of <评审日>`，按[持仓核验步骤](../stock-research/references/data-acquisition.md#codex-的公告复评与-etf-持仓核验)回填原报期间、披露日及链接，再逐行对照原报的全部股票投资明细。核对通过后，用 `--original-position-count` 回填从原报独立统计的行数。联接基金先核实它实际持有的目标 ETF 及比例。仅有指数或主题时先确认基金身份；范围外基金走管理人披露。

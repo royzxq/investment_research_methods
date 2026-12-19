@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-v3.0 框架数据脚本 — Tushare Pro 版 (v1.18.2)
+v3.0 框架数据脚本 — Tushare Pro 版 (v1.18.4)
 ====================================================================
+v1.18.4（2026-12-19）：豆粕逐场复核参数归属，盘中和结算证据独立。
+v1.18.3（2026-12-19）：按交易所日期合并映射、配置、旧案及 V 两腿，保留原时钟。
 v1.18.2（2026-11-23）：增加最近完整交易周的真实月份合约公开风控参数与逐日来源。
 
 v1.18.1（2026-10-11，合约来源身份修复）：
@@ -128,7 +130,7 @@ import numpy as np
 import pandas as pd
 
 try:
-    from . import futures_public_risk
+    from . import futures_public_risk, futures_coverage
     from .dividend_data import request_rows
     from .futures_risk import precheck_2atr
     from .futures_strategy import trend_inputs
@@ -137,7 +139,7 @@ try:
     from .price_evidence import weekly_anchor_days, d8_weekly_rank, settle_shadow_plan, parse_shadow_plan
     from .validate_futures_audit import load_audit
 except ImportError:  # direct script invocation
-    import futures_public_risk
+    import futures_public_risk, futures_coverage
     from dividend_data import request_rows
     from futures_risk import precheck_2atr
     from futures_strategy import trend_inputs
@@ -247,6 +249,7 @@ SPREAD_PAIRS = [   # v2.21维持4组研究序列，计划需独立校验
 # 已有路线的下一对提前取样，不替换当前对、不自动换月或授予交易许可。
 # 当前对配置完成换月后，重复合约对会自动去重。
 PREPARATION_PAIRS = [
+    ("SR换月准备", "SR2705", "SR2709", "A"),   # 仅补齐既有下一对的行情取样
     ("MA换月准备", "MA2705", "MA2709", "A"),   # ★v1.15 MA 当前对已下滚为 MA2701-MA2705; 下一对仅取样, MA2709 #2 未核、不授许可
     ("RB换月准备", "RB2703", "RB2705", "A"),   # ★v1.13 RB 当前对已切换为 RB2701-RB2703, 准备对顺延为下一对; RB2705 9/4 实测 7,717 未过#2, 仅取样不授许可
 ]
@@ -1135,28 +1138,52 @@ def collect_spread_research():
     return results
 
 
-def weekly_public_risk(cutoff):
-    contracts = {sym for sym in INDICATOR_CONTRACTS if sym not in SIGNAL_LEGS}
-    for _, _, near, far, kind in research_pairs():
-        if kind != "信号":
-            contracts.update((near, far))
+def _query(endpoint, params, fields):
+    return request_rows(TOKEN, endpoint, params, fields=fields)
+
+
+def weekly_public_risk(cutoff, contracts, sessions):
     codes = [sym + "." + TS_SUFFIX[EXCH[_prod(sym)]] for sym in contracts]
-    return futures_public_risk.collect(AS_OF, cutoff, codes,
-        lambda endpoint, params, fields: request_rows(TOKEN, endpoint, params, fields=fields))
+    week = futures_public_risk.collect(AS_OF, cutoff, codes, _query)
+    # Monday through Thursday the completed week may be stale for today's risk.
+    if any(not week["calendars"].get(venue) or
+           week["calendars"][venue]["sessions"][-1] != max(d for d in days if d <= cutoff)
+           for venue, days in sessions.items() if any(d <= cutoff for d in days)):
+        week["latest_session"] = futures_public_risk.collect(AS_OF, cutoff, codes, _query, session_days=sessions)
+    return week
 
 
-def collect_v3_research():
+def contract_details(coverage, days):
+    for sym in coverage["roles"]:
+        row = coverage["details"][sym] = dict(execution_permission="not_evaluated")
+        try:
+            venue = EXCH[_prod(sym)]
+            last = coverage["latest"][venue]
+            frame = daily(sym)
+            row.update(ts_code=_daily_provenance(sym, frame)["ts_code"],
+                       delist_date=delist_date(sym), latest_bar=str(frame["trade_date"].iloc[-1]))
+            if row["latest_bar"] != last or row["delist_date"] < last:
+                raise ValueError("stale_or_expired_contract")
+            if list(frame["trade_date"].tail(20)) != [d for d in days[venue] if d <= last][-20:]:
+                raise ValueError("incomplete_volume_window")
+            row["volume20"] = _volume20(sym)
+        except (ValueError, OSError, KeyError, IndexError, TypeError, RuntimeError) as exc:
+            coverage["issues"].append(f"{sym}:contract_detail_gap:{type(exc).__name__}")
+
+
+def collect_v3_research(extra=None):
     """v3 raw inputs; no anchors, account values or current trade permission inferred."""
-    calendar = _trade_cal()
     cutoff = min(AS_OF, completed_day_cutoff())
+    configured = [c for c in INDICATOR_CONTRACTS if c not in SIGNAL_LEGS]
+    pairs = [[stage, n, f] for stage, _, n, f, k in research_pairs() if k != "信号"]
+    coverage, days = futures_coverage.collect(_query, cutoff, configured, pairs,
+                                             extra or futures_coverage.requested())
+    contract_details(coverage, days)
     trends, spreads = [], []
     print("\n---- v3.0 前瞻研究输入：顺势 / 有经济依据的回归；规则尚未完成收益验证 ----")
-    for sym in INDICATOR_CONTRACTS:
-        if sym in SIGNAL_LEGS:
-            continue
+    for sym in futures_coverage.trend_contracts(coverage["roles"]):
         try:
-            if not calendar or CAL_DEGRADED:
-                raise ValueError("真实交易日历不可用；不以工作日近似计算v3")
+            calendar = days[EXCH[_prod(sym)]]
             frame = daily(sym)
             provenance = _daily_provenance(sym, frame)
             records = frame.reindex(columns=["ts_code", "trade_date", "close", "high", "low"]).to_dict("records")
@@ -1177,9 +1204,7 @@ def collect_v3_research():
         print(f"  T {sym}: {result['status']} / {result['signal']} / {result.get('side')} | "
               f"close={result.get('signal_close')} prior20H/L={result.get('prior20_high')}/{result.get('prior20_low')} "
               f"ATR20={result.get('atr20')} | 缺项={result.get('missing_fields', [])}")
-    for stage, label, near, far, kind in research_pairs():
-        if kind == "信号":
-            continue
+    for stage, near, far in coverage["pairs"]:
         item = dict(rule_version="v3.0", strategy="economic_reversion", scope="v3_raw_spread_inputs_only",
                     research_stage=stage, near_contract=near, far_contract=far,
                     signal="unknown", economic_anchor=None, execution_permission="not_evaluated")
@@ -1197,16 +1222,18 @@ def collect_v3_research():
                                     far_settle=None if pd.isna(row["settle_f"]) else row["settle_f"]))
             item.update(status="incomplete", missing_fields=["frozen_economic_anchor_and_mechanism"],
                         market_inputs=dict(near_contract=near, far_contract=far, records=records,
-                                           trading_dates=calendar if not CAL_DEGRADED else [], as_of_date=cutoff,
+                                           trading_dates=days[EXCH[_prod(near)]], as_of_date=cutoff,
                                            exchange=EXCH[_prod(near)],
                                            sources={near: near_provenance, far: far_provenance}))
         except Exception as exc:
             item.update(status="incomplete", missing_fields=[str(exc), "frozen_economic_anchor_and_mechanism"])
         spreads.append(item)
         print(f"  V {near}-{far} ({stage}): 原始结算包，经济锚未输入，signal=unknown；分位不代替回归信号")
-    public_risk = weekly_public_risk(cutoff)
+    public_risk = weekly_public_risk(cutoff, coverage["roles"], days)
+    print("合约覆盖", json.dumps(coverage["roles"], ensure_ascii=False))
+    print("coverage_sha256=" + futures_coverage.digest(coverage))
     print(futures_public_risk.render(public_risk))
-    output = dict(rule_version="v3.0", script_version="v1.18.2", public_risk=public_risk, scope="v3_research_inputs_only",
+    output = dict(rule_version="v3.0", script_version="v1.18.4", coverage=coverage, public_risk=public_risk, scope="v3_research_inputs_only",
                   as_of_date=AS_OF, trend=trends, economic_reversion=spreads,
                   execution_permission="not_evaluated")
     os.makedirs(OUTDIR, exist_ok=True)
@@ -1474,7 +1501,7 @@ def _valid_date(s):
 def main():
     global AS_OF
     parser = argparse.ArgumentParser(
-        description="v3.0 框架数据脚本 (Tushare Pro, v1.18.2)")
+        description="v3.0 框架数据脚本 (Tushare Pro, v1.18.4)")
     parser.add_argument(
         "--as-of", type=_valid_date, default=AS_OF, metavar="YYYYMMDD",
         help="复盘基准日 (缺省=运行当天, 当前默认 %(default)s)")
@@ -1482,25 +1509,36 @@ def main():
                         help="只打印，不写 research/futures/snapshots/<AS_OF>-data-snapshot.txt(框架0D行情快照)")
     parser.add_argument("--overwrite", action="store_true", help="显式覆盖同日快照；失败保留旧正式文件")
     parser.add_argument("--legacy-v2", action="store_true", help="额外输出v2历史兼容指标/影子账；不作v3信号或绩效")
+    parser.add_argument("--plans", help="接续的计划 JSON 或审计 Markdown")
+    parser.add_argument("--anchors", help="接续的锚 JSON")
+    parser.add_argument("--continuity", help="一并核对有冲突或待重评的旧案合约")
     args = parser.parse_args()
     AS_OF = args.as_of
+    options = dict(include_legacy_v2=args.legacy_v2)
+    if args.plans or args.anchors or args.continuity:
+        try:
+            from .futures_refresh import load_json
+        except ImportError:
+            from futures_refresh import load_json
+        options["extra"] = futures_coverage.requested(
+            *(load_json(Path(x)) if x else None for x in (args.plans, args.anchors, args.continuity)))
     snapshot = None if args.no_snapshot else artifact_path("futures", "data-snapshot", AS_OF)
     if snapshot is None:
-        return run(None, include_legacy_v2=args.legacy_v2)
+        return run(None, **options)
     try:
         with snapshot_output(snapshot, AS_OF, overwrite=args.overwrite):
-            run(snapshot, include_legacy_v2=args.legacy_v2)
+            run(snapshot, **options)
     except (FileExistsError, ValueError) as exc:
         parser.exit(2, str(exc) + "\n")
 
 
 def print_completion():
-    print(f"== 快照完成 | AS_OF={AS_OF} | 脚本 v1.18.2 | 本行存在即输出完整 ==")
+    print(f"== 快照完成 | AS_OF={AS_OF} | 脚本 v1.18.4 | 本行存在即输出完整 ==")
 
 
-def run(snapshot, include_legacy_v2=False):
+def run(snapshot, include_legacy_v2=False, *, extra=None):
 
-    print(f"== v3.0 框架数据脚本 v1.18.2 | AS_OF={AS_OF} | scope=v3_research_inputs_only | "
+    print(f"== v3.0 框架数据脚本 v1.18.4 | AS_OF={AS_OF} | scope=v3_research_inputs_only | "
           f"legacy_v2={include_legacy_v2} | 事件日期线索{len(EVENTS)}项(用户维护) ==")
     print(f"日线上界={min(AS_OF, completed_day_cutoff())}（北京时间18:00前保守排除当天；"
           "实际最新行情日逐腿显示；本时刻规则不宣称数据源已发布最终结算）")
@@ -1508,11 +1546,11 @@ def run(snapshot, include_legacy_v2=False):
     spec_check()                     # ★v1.8 合约参数校验, 不过直接退出
     contract_freshness_check()
 
-    collect_v3_research()
+    package = collect_v3_research(extra)
     if not include_legacy_v2:
         print("\n公开原始价格/流动性/期限与人工事件核验：")
         print("  以下沿用列名中的#30/SC护栏仅为v2历史背景；v3不按这些旧百分比列冻结、减仓或授许可。")
-        for sym in INDICATOR_CONTRACTS:
+        for sym in sorted(set(INDICATOR_CONTRACTS) | package["coverage"]["roles"].keys()):
             try:
                 print(json.dumps(contract_price_evidence(sym), ensure_ascii=False, default=str))
                 print(f"  {sym} 20日均成交={_volume20(sym)}；距最后交易日={_busdays(AS_OF, delist_date(sym))}")

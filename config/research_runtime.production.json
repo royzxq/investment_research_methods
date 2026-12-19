@@ -176,6 +176,26 @@
         "evidence_context": "evidence-context-v1",
         "tushare": "tushare-mcp-v1"
       }
+    },
+    {
+      "profile_id": "dsh-gemini-4-neon-high-tushare-v1",
+      "revision": 1,
+      "t1_reviewer": {"model": "gpt-6.2-astra", "effort": "xhigh"},
+      "producer": "dsh",
+      "harness": "dsh-cli",
+      "models": {
+        "main": {"model": "gemini-4-neon", "effort": "high"},
+        "subagent": {"model": "gemini-4-neon"}
+      },
+      "tools": {
+        "search": "deepseek-search-api",
+        "fetch": "http",
+        "aktools": "aktools-0.1.4-r1",
+        "data_health": "data-health-v1",
+        "evidence_recovery": "evidence-recovery-v1",
+        "evidence_context": "evidence-context-v1",
+        "tushare": "tushare-mcp-v1"
+      }
     }
   ],
   "active": {

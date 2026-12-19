@@ -1,0 +1,154 @@
+[
+  {
+    "date": "2026-10-11",
+    "market_date": "2026-10-09",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-10-11/2026-10-11-execution-audit-r3.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "no_signal": 6,
+      "incomplete": 2
+    }
+  },
+  {
+    "date": "2026-10-12",
+    "market_date": "2026-10-09",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-10-12/2026-10-12-execution-audit.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 1
+    }
+  },
+  {
+    "date": "2026-10-13",
+    "market_date": "2026-10-13",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-10-13/2026-10-13-execution-audit.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 1
+    }
+  },
+  {
+    "date": "2026-10-15",
+    "market_date": "2026-10-15",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-10-15/2026-10-15-execution-audit-r2.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 2
+    }
+  },
+  {
+    "date": "2026-10-18",
+    "market_date": "2026-10-16",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-10-18/2026-10-18-execution-audit.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 5,
+      "no_signal": 4
+    }
+  },
+  {
+    "date": "2026-10-25",
+    "market_date": "2026-10-23",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-10-25/2026-10-25-execution-audit-r2.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 6,
+      "no_signal": 4
+    }
+  },
+  {
+    "date": "2026-11-01",
+    "market_date": "2026-10-30",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-11-01/2026-11-01-execution-audit-r6.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "no_signal": 5,
+      "incomplete": 6
+    }
+  },
+  {
+    "date": "2026-11-08",
+    "market_date": "2026-10-30",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-11-08/2026-11-08-execution-audit-r2.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 11
+    }
+  },
+  {
+    "date": "2026-11-15",
+    "market_date": "2026-11-13",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-11-15/2026-11-15-execution-audit.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 7,
+      "no_signal": 4
+    }
+  },
+  {
+    "date": "2026-11-22",
+    "market_date": "2026-11-20",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-11-22/2026-11-22-execution-audit-r2.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 7,
+      "no_signal": 5
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "market_date": "2026-11-27",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-11-29/2026-11-29-execution-audit-r2.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 8,
+      "no_signal": 4
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "market_date": "2026-12-04",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-12-06/2026-12-06-execution-audit.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 9,
+      "no_signal": 6
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "market_date": "2026-12-11",
+    "rules": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+    "audit": "research/futures/weekly/2026-12-13/2026-12-13-execution-audit.md",
+    "audit_ok": true,
+    "manifest_ok": true,
+    "counts": {
+      "incomplete": 10,
+      "no_signal": 8
+    }
+  }
+]

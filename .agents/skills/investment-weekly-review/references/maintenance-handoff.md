@@ -8,6 +8,13 @@
 - `evidence_correction`：更正错误来源、时间或错误“已执行”断言；列撤回证据及受影响结论，将缺乏完成凭证的逐股复评退回 pending。若更正改变方法定义，同时另列 method_change。
 - `method_change`：任何权重、阈值、AND/OR、适用对象、动作、例外或解除路径变化。必须列 definition、economic_reason、scope、positive_case、negative_case、boundary_case、compatibility_impact 和 proposed/adopted；一个“light”名称不能豁免定义与验证。
 
+## 跨工作区接续
+
+1. 先核发布工作区的 canonical、compact 和依赖。关联 worktree 自动只读主 checkout 的周更档案。独立导出在本次命令环境中把 `INVESTMENT_ARCHIVE_ROOT` 指向完整的受信任档案根，保留导出目录的现行方法。不要全局设置。主项目只读调用时使用 `python3 -B scripts/investment_maintenance.py --root <工作区> diagnose --date YYYY-MM-DD` 和同参数的 `select`。
+2. 对照 `archive_comparison` 的同名记录、两组待办差集、局部纠错、撤回来源，再查 `pending_reviews`。同键也要读新问题和原始控制。对账工具以 `--data-root <工作区>` 选择现行方法，核对主档案的公司交付。周更反馈默认取主档案，可用自身的 `--data-root` 显式指定归档。跨目录选择结果的 `source_root` 是该记录与引用的只读根。批次按原哈希冻结，不写回旧交接。
+3. 随周更证据共享的 `investment-<日期>-archive.json` 只定位已采纳的本机修订和被撤回的具体表述。缺档时 `archive_required` 的待办数未知，先补齐档案再做接续，不得降级使用首版。本机采纳新修订后同步核对该日索引，保留修订、原件哈希、方法指纹和局部纠错。原始配对、批次与完成凭证仍留本机。无档案仍可独立研究当前市场。不得将本机闭环写成公开可验的完成。
+4. 新交接在合并历史上运行 `check-continuity`，核验当前待办、全部撤回与局部纠错。若仅需传递旧语句禁用范围，可保留原 `statement_corrections` 的 company、scope、status=invalidated，source 中使用原 sha256 和指向上述已核索引的带日期 `scope_index` 引用。只能原样传递索引列明的范围，不构成完成证据。发布前在独立副本验证本期 handoff 自身的所有引用，私有原件不可随日志发布。
+
 ## 日期、修订和基线
 
 `weekly_path(root,date,kind,revision=None)` 的 kind 为 market-research/change-decision/adaption-report/handoff。首份沿用正式名，后续 `-r2` 起；`next_revision(root,date)` 为整包分配同一 suffix。使用一次分配结果写整包，不能每写一份再次分配。同输入复用；新证据默认新 revision，不覆写旧记录。
