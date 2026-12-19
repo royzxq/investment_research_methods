@@ -1,0 +1,96 @@
+{
+  "as_of": "2026-12-19",
+  "adopted_pr": 88,
+  "before": {
+    "commit": "342db21e7ce99ceafdd81ea8527e3739dfb67bfd",
+    "method_version": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+    "files": {
+      "investment_framework.md": {
+        "sha256": "54b4f747ca89896b17afe7f9e9941bc9586c28a88f86c6fc54f6b5369eb274e2",
+        "method_fingerprint": "e42e0270f098c6ccb2884e917a668ce8039de551c4a26742a501a9faeef3c88c",
+        "bytes": 113045
+      },
+      "investment_framework_compact.md": {
+        "sha256": "96222bf4b34b4be572c7e989c9b563f3ab70a14b3542557f52a17fdd00863ae8",
+        "method_fingerprint": "ec7b677209213bd4a8ef31c4da028d19080fe0d628530c4a8071e2e643d97c93",
+        "bytes": 100505
+      },
+      "stock_research_common.md": {
+        "sha256": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+        "method_fingerprint": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+        "bytes": 46596
+      },
+      "dividend_framework.md": {
+        "sha256": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+        "method_fingerprint": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+        "bytes": 19300
+      },
+      "dividend_framework_compact.md": {
+        "sha256": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+        "method_fingerprint": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+        "bytes": 9663
+      },
+      "dividend_report_template.md": {
+        "sha256": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+        "method_fingerprint": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+        "bytes": 3751
+      },
+      "ai_business_supplement.md": {
+        "sha256": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+        "method_fingerprint": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+        "bytes": 6099
+      },
+      "drug_pipeline_supplement.md": {
+        "sha256": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca",
+        "method_fingerprint": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca",
+        "bytes": 6360
+      }
+    }
+  },
+  "adopted": {
+    "commit": "3873e3337209f382509a6043da7fe2cf561efd83",
+    "method_version": "stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1",
+    "files": {
+      "investment_framework.md": {
+        "sha256": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+        "method_fingerprint": "dad3574096309620bf525320e9b0dc07e99a81601f09d85a8c7196c5fd792b4c",
+        "bytes": 114111
+      },
+      "investment_framework_compact.md": {
+        "sha256": "6f452e70ce93e710f9850646e5143499126a889f7be77f4d508538106bfdff5e",
+        "method_fingerprint": "f1f2f388e199a6a70ae7e1e4a8e13e7b6bd97ee5eba18a5f772f12620356340d",
+        "bytes": 101571
+      },
+      "stock_research_common.md": {
+        "sha256": "2b80fbca0a7c45b7491145bf85017b8fb8f50a8bdd068000b830423498e3d725",
+        "method_fingerprint": "2b80fbca0a7c45b7491145bf85017b8fb8f50a8bdd068000b830423498e3d725",
+        "bytes": 53415
+      },
+      "dividend_framework.md": {
+        "sha256": "5f3620e8eef6851f6450642407c4a24c629de0a132bbd6ad2563691fd8c26868",
+        "method_fingerprint": "5f3620e8eef6851f6450642407c4a24c629de0a132bbd6ad2563691fd8c26868",
+        "bytes": 20169
+      },
+      "dividend_framework_compact.md": {
+        "sha256": "82b06b812ea01ad38cbcb6a281f686bf3b882835f60defd353ad1881312d17e4",
+        "method_fingerprint": "82b06b812ea01ad38cbcb6a281f686bf3b882835f60defd353ad1881312d17e4",
+        "bytes": 10532
+      },
+      "dividend_report_template.md": {
+        "sha256": "a406ac565af841256b57464f5c23a5ec79b2cd4d48a58db10b0ae83409022297",
+        "method_fingerprint": "a406ac565af841256b57464f5c23a5ec79b2cd4d48a58db10b0ae83409022297",
+        "bytes": 4096
+      },
+      "ai_business_supplement.md": {
+        "sha256": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+        "method_fingerprint": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+        "bytes": 6099
+      },
+      "drug_pipeline_supplement.md": {
+        "sha256": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca",
+        "method_fingerprint": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca",
+        "bytes": 6360
+      }
+    }
+  }
+}
