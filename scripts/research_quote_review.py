@@ -47,12 +47,28 @@ def eligible_t1(value, review):
     return value if review is None or review['status'] == 'holding_return' else None
 
 
-def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None):
+def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None, holding=None, direction=None):
     if value is None:
         return dict(value=None, status='no_quote', reason='本轮没有数字T1', citation=None)
     try:
-        verdict = collect_review(dict(t1=value, condition=condition, currency=currency), {generator: report},
-                                 cli, timeout, cancelled, model_options, prompt=PURPOSE_PROMPT,
+        prompt = PURPOSE_PROMPT
+        facts = dict(t1=value, condition=condition, currency=currency)
+        if holding is not None:
+            facts['holding'] = json.loads(json.dumps(holding, default=float))
+            prompt += ('逐项对照复算表与可见正文。仅从交付的T1起算，检查分配可支付性、独立除息末值、达标所需经营表现及证据，'
+                       '核较低价和上沿或替代检验能否支持最早复评时点。缺关键论证或算式冲突选unresolved，'
+                       '仅买入上限或估值敏感性选other_purpose。持有情景回报可低于要求，T1可与P1重叠，'
+                       '有解释就不能仅按大小拒绝。引用只能取可见正文。\n')
+        if direction is not None:
+            facts['fixed_cash_flow_probe'] = direction
+            prompt += ('逐句核可见正文和 holding.selection.counter 的反证方向，按每一条件分支独立判断。'
+                       '固定分配、期限、回报、税费和汇率，支持末值S单变时，连续复评边界同向变动，'
+                       '固定取整规则后可持平，不能反向。数值探针只核方向，不是新报价。'
+                       '若同时改变分配等条件，核新现金路径、除息末值和净影响，不能机械套用单因素方向。'
+                       '不能从利润变化直接推断S，不能把独立的上行分支误作下行分支的结论。'
+                       '对明确矛盾或关键分支缺少必要论证选unresolved，写明冲突条件，不因未用特定措辞判错。\n')
+        verdict = collect_review(facts, {generator: report},
+                                 cli, timeout, cancelled, model_options, prompt=prompt,
                                  **({'usage_log': usage_log} if usage_log else {}))
         if not isinstance(verdict, dict) or set(verdict) != {'status', 'reason', 'citation'}:
             raise ValueError('invalid T1 purpose verdict')

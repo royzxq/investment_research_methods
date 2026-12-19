@@ -789,7 +789,7 @@ def _validate_delivery_control_ownership(audit, document):
 
 
 def validate_report(report, document, *, root=None, expected_baseline=None, require_lifecycle=False,
-                    require_acceptance=False, expected_schema=None, new_delivery=False, d5_instances=False):
+                    require_acceptance=False, expected_schema=None, new_delivery=False, d5_instances=False, decision_review=None):
     audit = extract_audit(report)
     require(isinstance(audit, dict), 'research audit must be an object')
     if new_delivery and document.get('meta', {}).get('schema_version') == 'stock-research/v4':
@@ -816,6 +816,12 @@ def validate_report(report, document, *, root=None, expected_baseline=None, requ
     # Explicit new blocks are never ignored by a legacy/default check.
     if require_acceptance or research_acceptance.START in report or research_acceptance.END in report:
         result['acceptance'] = research_acceptance.validate(report, audit, root=root)
+    if decision_review is not None:
+        try:
+            from . import research_decision_review
+        except ImportError:
+            import research_decision_review
+        result['decision_review'] = research_decision_review.validate(report, audit, document, decision_review)
     return result
 
 
@@ -874,6 +880,11 @@ def main(argv=None):
     parser.add_argument('--require-lifecycle', action='store_true', help='new controls semantics; legacy check remains readable')
     parser.add_argument('--require-acceptance', action='store_true', help='new evidence/all-of gate; preserve legacy checks')
     parser.add_argument('--d5-instances', action='store_true', help='apply D5 stages to named plans for d5-instance-stage v1')
+    parser.add_argument('--t1-direction', action='store_true', help='also verify the holding counter direction')
+    parser.add_argument('--t1-selection', action='store_true', help='validate the evidence-based T1 boundary')
+    parser.add_argument('--decision-review', action='store_true', help='validate the stock-review-v1 worksheet')
+    parser.add_argument('--dividend', action='store_true', help='check dividend coverage for a manual review')
+    parser.add_argument('--decision-request', type=Path, help='also enforce prior scoped controls in this frozen request')
     parser.add_argument('--expected-schema', choices=sorted(SUPPORTED_SCHEMAS), help='enforce frozen audit version')
     args = parser.parse_args(argv)
     try:
@@ -886,7 +897,26 @@ def main(argv=None):
         document = load_json(args.price_map)
         if args.command == 'check':
             require(args.report is not None, 'check requires --report')
-            print(json.dumps(validate_report(args.report.read_text(), document, root=args.root,
+            prior = None
+            if args.t1_direction or args.t1_selection or args.decision_review or args.decision_request or args.dividend:
+                prior = {'constraints': [], 'strategy': 'dividend' if args.dividend else None}
+                if args.decision_request:
+                    try:
+                        from . import research_decision_review
+                    except ImportError:
+                        import research_decision_review
+                    request = load_json(args.decision_request)
+                    tasks = [t for t in request['tasks'] if t['code'] == document['meta']['code']]
+                    require(len(tasks) == 1 and request['valuation_date'] == document['meta']['valuation_date'],
+                            'wrong review request')
+                    prior = research_decision_review.controls(tasks[0])
+                    if args.dividend:
+                        prior['strategy'] = 'dividend'
+                if args.t1_direction:
+                    prior['t1_direction'] = 'v1'
+                if args.t1_selection or args.t1_direction:
+                    prior['t1_selection'] = 'v1'
+            print(json.dumps(validate_report(args.report.read_text(), document, root=args.root, decision_review=prior,
                                             d5_instances=args.d5_instances,
                                             require_lifecycle=args.require_lifecycle,
                                             require_acceptance=args.require_acceptance, expected_schema=args.expected_schema), ensure_ascii=False))

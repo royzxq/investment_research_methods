@@ -1,0 +1,400 @@
+"""Single-stock review of declared inputs. Never pick a rate, price, or trade.
+
+Only the signed stock-decision-review method enables this requirement.
+The report carries a separate worksheet. v4 price maps and v7 audit stay intact.
+"""
+from __future__ import annotations
+
+import json
+import re
+from decimal import Decimal, DecimalException, localcontext
+
+try:
+    from . import research_t1_selection as selection
+    from . import research_consistency as audit_rules
+    from .stock_price_map import (fields, no_duplicates, number, quantum, reject_constant,
+                                  require, string, validate_t1_delivery)
+except ImportError:
+    import research_t1_selection as selection
+    import research_consistency as audit_rules
+    from stock_price_map import (fields, no_duplicates, number, quantum, reject_constant,
+                                 require, string, validate_t1_delivery)
+
+MARKER = b'<!-- stock-decision-review: v1 -->'
+FENCE = '```stock-review-v1'
+START, END = '<stock_control_inputs>', '</stock_control_inputs>'
+
+
+def controls(task):
+    """Project frozen active claims, not prior prices, producer opinions or portfolio decisions."""
+    trigger = task['data_pack_meta'].get('research_trigger') or {}
+    grouped = {}
+    for source, event in (trigger.get('evidence') or {}).items():
+        prior = event.get('holding_controls') if isinstance(event, dict) else None
+        if not prior:
+            continue
+        require(isinstance(prior, dict), 'invalid holding_controls')
+        if 'constraints' not in prior and 'schema_version' not in prior:
+            continue  # Historical trigger notes without a scoped control contract.
+        require(prior.get('schema_version', 'research-controls/v1') == 'research-controls/v1'
+                and isinstance(prior.get('constraints'), list), 'unsupported holding_controls')
+        digest = (prior.get('evidence_ref') or {}).get('sha256')
+        if digest is not None:
+            require(isinstance(digest, str) and re.fullmatch('[a-f0-9]{64}', digest), 'bad control evidence hash')
+        for rule in prior['constraints']:
+            require(isinstance(rule, dict) and rule.get('status') in ('blocking', 'unknown', 'clear', 'not_applicable'),
+                    'invalid prior control status')
+            if rule['status'] in ('clear', 'not_applicable'):
+                continue
+            ident = string(rule.get('id'), 'prior control id')
+            if ident == audit_rules.PUBLICATION_PRICE_ID or rule.get('lifecycle', 'persistent') != 'persistent':
+                continue
+            scope = rule.get('scope')
+            require(isinstance(scope, list) and scope and set(scope) <= {'entry', 'add', 'holding'},
+                    f'invalid prior scope: {ident}')
+            claims = rule.get('claims')
+            require(isinstance(claims, list) and claims and all(isinstance(h, str)
+                    and re.fullmatch('[0-9a-f]{64}', h) for h in claims), f'invalid prior claims: {ident}')
+            stage = (rule.get('clearance') or {}).get('stage')
+            action = string(rule.get('action'), 'prior control action')
+            require(stage is None or isinstance(stage, str), 'invalid control clearance stage')
+            key = ident, action, rule['status'], stage, tuple(sorted(set(claims))), tuple(sorted(scope))
+            row = grouped.setdefault(key, dict(id=ident, scope=[], action=action, status=rule['status'],
+                                                stage=stage, claims=list(key[4]), origins=[]))
+            for target in scope:
+                if target not in row['scope']:
+                    row['scope'].append(target)
+            origin = dict(source=source, available_at=prior.get('available_at'), sha256=digest)
+            if origin not in row['origins']:
+                row['origins'].append(origin)
+    return dict(company=task['task_id'], strategy=(task['data_pack_meta'].get('research_route') or {}).get('strategy'),
+                constraints=list(grouped.values()))
+
+
+def bind_method(canonical, prior):
+    lines = canonical.splitlines()
+    if selection.DIRECTION_MARKER in lines:
+        require(selection.MARKER in lines, 'T1 counter direction requires T1 selection')
+        prior = dict(prior, t1_direction='v1')
+    if selection.MARKER in lines:
+        require(MARKER in lines, 'T1 selection requires a decision worksheet')
+        return dict(prior, t1_selection=selection.VERSION)
+    return prior if MARKER in lines else None
+
+
+def for_task(canonical, task):
+    if not set(canonical.splitlines()).intersection({MARKER, selection.MARKER, selection.DIRECTION_MARKER}):
+        return None
+    return bind_method(canonical, controls(task))
+
+
+def common_inputs(prior):
+    # The method version is frozen separately from the projected control facts.
+    require(prior.get('t1_selection') in (None, selection.VERSION), 'unknown T1 selection version')
+    require(prior.get('t1_direction') is None or
+            (prior.get('t1_direction') == 'v1' and prior.get('t1_selection') == selection.VERSION),
+            'unknown T1 direction version or missing selection')
+    return {k: v for k, v in prior.items() if k not in ('t1_selection', 't1_direction')}
+
+
+def without_opinions(meta):
+    """Keep trigger dates and facts. Never send an upstream decision as an independent research input."""
+    trigger = meta.get('research_trigger') or {}
+    evidence = trigger.get('evidence')
+    if not evidence:
+        return meta
+    projected = {}
+    for source, event in evidence.items():
+        if not isinstance(event, dict):
+            projected[source] = event
+            continue
+        old = event.get('holding_controls')
+        if isinstance(old, dict) and 'constraints' not in old and 'schema_version' not in old:
+            projected[source] = event  # Legacy unstructured trigger notes retain the original format.
+            continue
+        omit = {'decision', 'review', 'ai_action', 'dominant_reason', 'breach_T1',
+                'position_cap_exceeded', 'stop_loss_exit_triggered', 'stop_loss_triggered',
+                'peak_drawdown_exit_triggered', 'cost_basis_unusable'}
+        if isinstance(old, dict) and 'constraints' in old:
+            omit.add('holding_controls')  # Replaced with the same allow-listed projection for all seats.
+        projected[source] = {k: v for k, v in event.items() if k not in omit}
+    return dict(meta, research_trigger=dict(trigger, evidence=projected))
+
+
+def control_errors(prior, rules):
+    """Retain the exact plan and scope or close all its independent claims with evidence."""
+    by_id = {r['id']: r for r in rules}
+    errors = []
+    for old in prior['constraints']:
+        ident = old['id']
+        row = by_id.get(ident)
+        if not row or not set(old['scope']) <= set(row['scope']):
+            errors.append(f'{ident}: missing prior scope {old["scope"]}')
+        elif row['status'] in ('blocking', 'unknown'):
+            if not audit_rules.preserves_active_action(old, row):
+                errors.append(f'{ident}: old action weakened without clearance')
+        else:
+            proof = row.get('clearance') or {}
+            missing = set(old['claims']) - set(proof.get('covers', []))
+            if not proof.get('evidence') or missing:
+                errors.append(f'{ident}: missing clearance evidence or claim coverage {sorted(missing)}')
+            if audit_rules._requires_d5_stage(ident, True) and proof.get('stage') != 'rebuild_review_complete':
+                errors.append(f'{ident}: D5 requires completed rebuild and company review')
+    return list(dict.fromkeys(errors))
+
+
+def extract(report):
+    blocks = re.findall(r'^' + FENCE + r'[ \t]*\n(.*?)^\x60{3}[ \t]*$', report, re.M | re.S)
+    require(len(blocks) == 1 and report.count(FENCE) == 1, 'require one fenced stock-review-v1 JSON worksheet')
+    return json.loads(blocks[0], parse_float=Decimal, object_pairs_hook=no_duplicates, parse_constant=reject_constant)
+
+
+def _texts(obj, names):
+    for name in names.split():
+        string(obj[name], name)
+
+
+def _capital(cap, audit, pm, tick):
+    if pm['v50'] is None:
+        require(cap is None, 'capital must be null without V50')
+        return
+    model = audit['valuation']
+    fields(cap, {'basis', 'funding', 'risk', 'weights', 'rates', 'reinvestment', 'multiple'}, 'capital')
+    require(cap['basis'] in ('company', 'bounded_proxy'), 'use company capital cost or a bounded proxy')
+    _texts(cap, 'funding risk weights reinvestment')
+    require(isinstance(cap['rates'], list) and cap['rates'], 'capital rates missing')
+    rates = [number(x, 'capital rate') for x in cap['rates']]
+    require(all(r > -1 for r in rates), 'invalid capital rate')
+    if model['kind'] == 'dcf_fcff':
+        expected = [number(s['discount_rate'], 'WACC') for s in model['scenarios']['base']['segments']]
+        require(len(rates) == len(expected) and all(abs(a - b) <= Decimal('1e-12')
+                for a, b in zip(rates, expected)), 'base segment discount rates differ from audit')
+    m = cap['multiple']
+    if model['kind'] != 'profit_pe':
+        require(m is None, 'non-PE valuation must use null multiple')
+        return
+    fields(m, {'basis', 'years', 'return', 'distribution', 'bridge'}, 'multiple', optional={'gordon'})
+    _texts(m, 'years return distribution bridge')
+    require(m['basis'] in ('staged', 'comparable', 'gordon', 'other'), 'unsupported multiple basis')
+    if m['basis'] != 'gordon':
+        require('gordon' not in m, 'misclassified Gordon bridge')
+        return
+    case = model['scenarios']['base']
+    g = m['gordon']
+    fields(g, {'growth', 'reinvest_return', 'adjustment', 'stress_rate', 'stress_v50'}, 'gordon')
+    growth, roi, adj, stress, alternative = (number(g[k], k) for k in
+        ('growth', 'reinvest_return', 'adjustment', 'stress_rate', 'stress_v50'))
+    require(len(rates) == 1 and roi > 0 and growth < min(rates[0], stress) and rates[0] != stress,
+            'invalid single-rate Gordon comparison')
+    payout = 1 - growth / roi
+    require(payout > 0, 'steady Gordon payout must be positive')
+
+    def pe(rate):
+        return payout / (rate - growth) + adj
+
+    require(abs(pe(rates[0]) - number(case['pe'], 'base PE')) <= Decimal('.005'),
+            'forward Gordon multiple inconsistent with growth, reinvestment and adjustment')
+    change = (pe(stress) - number(case['pe'], 'base PE')) * number(case['profit'], 'profit')
+    stressed = ((number(case['equity_value'], 'equity') + change) * Decimal('1e8')
+                * number(model['fx_to_quote'], 'fx') / number(model['shares'], 'shares', positive=True))
+    require(abs(stressed - alternative) <= tick / 2, 'capital sensitivity must hold adjustment and equity bridge fixed')
+
+
+def _residual(rows, audit):
+    # The v7 validator already binds risk_ids to the correct and unique owners.
+    positive = {k for k, d in audit['discounts'].items() if d['value'] is not None and d['value'] > 0}
+    fields(rows, positive, 'residual')
+    charged = {r['economic_key'] for r in audit['risks'] if r['owner'] in positive}
+    known = {r['economic_key'] for r in audit['risks'] if r['owner'] not in audit['discounts']
+             and r['owner'] != 'eligibility'}
+    for name, item in rows.items():
+        fields(item, {'absorbed', 'residual', 'loss', 'sizing', 'counter'}, name)
+        _texts(item, 'residual sizing counter')
+        absorbed = item['absorbed']
+        require(isinstance(absorbed, list) and all(isinstance(key, str) and key.strip() for key in absorbed),
+                f'{name}: absorbed must list the already modelled economic keys')
+        require(charged.isdisjoint(absorbed), f'{name}: loss already priced elsewhere')
+        require(set(absorbed) <= known, f'{name}: absorbed risks need valuation owners in the audit')
+        bounds = item['loss']
+        require(isinstance(bounds, list) and len(bounds) == 2, f'{name}: need residual per-share estimate range')
+        lo, hi = (number(x, name) for x in bounds)
+        require(0 <= lo <= hi and hi > 0, f'{name}: no measurable residual loss or estimation uncertainty')
+
+
+def _cashflows(case, rate):
+    years = number(case['years'], 'years', positive=True)
+    require(rate > -1, 'annual return must exceed -100%')
+    require(isinstance(case['payouts'], list), 'payouts must be a list')
+    pv = Decimal(0)
+    for row in case['payouts']:
+        require(isinstance(row, list) and len(row) == 2, 'expected [year, cash per share]')
+        year, cash = (number(x, 'payout') for x in row)
+        require(0 < year <= years and cash >= 0, 'payout before ownership, after horizon or negative')
+        pv += cash / (1 + rate) ** year
+    return pv, (1 + rate) ** years
+
+
+def _r22(r, audit, pm, tick):
+    current = audit['discounts']['d_base']['value']
+    if r is None:
+        require(pm['p1'] is None, 'P1 needs the R22 determination')
+        return
+    if isinstance(r, dict) and 'gap' in r:
+        fields(r, {'before', 'gap'}, 'unquantified R22')
+        string(r['gap'], 'R22 evidence gap')
+        require(number(r['before'], 'R22.before') == number(current, 'd_base'),
+                'missing ETF forecast or comparability cannot tighten d_base')
+        return
+    fields(r, {'years', 'payouts', 'exit', 'cost', 'etf', 'extra', 'floor', 'comparable',
+               'source', 'before', 'limit'}, 'R22')
+    require(pm['p1'] and pm['p1'].get('base') is not None,
+            'quantified R22 needs a comparable base P1')
+    require(r['comparable'] is True, 'R22 risk and horizon must be comparable')
+    string(r['source'], 'R22 ETF forward return evidence')
+    extra, floor, etf, cost, before = (number(r[k], 'R22.' + k) for k in ('extra', 'floor', 'etf', 'cost', 'before'))
+    require(extra >= 0 and floor > 0 and cost >= 0 and 0 <= before < 1, 'invalid R22 inputs')
+    pv, factor = _cashflows(r, max(floor, etf + extra))
+    limit = pv + number(r['exit'], 'R22.exit') / factor - cost
+    require(limit > 0 and abs(number(r['limit'], 'R22.limit') - limit) <= tick / 2, 'invalid R22 limit')
+    a = number(pm['v50'][audit['p1_basis']['base']], 'P1 reference V50', positive=True)
+    for k, d in audit['discounts'].items():
+        if k != 'd_base':
+            a *= 1 - number(d['value'], k)
+    # A uses the displayed V50. Its allowed rounding error shrinks with each multiplier.
+    d_final = number(audit['discounts']['d_base']['value'], 'd_base')
+    require(d_final >= before and abs(a * (1 - d_final) - min(a * (1 - before), limit)) <= tick / 2,
+            'R22 may only tighten d_base by the uncovered amount')
+
+
+def required_terminal(case, document):
+    """Arithmetic only. Never infer a missing independent exit or a business rationale."""
+    start = validate_t1_delivery(document)
+    require(start is not None and number(case['start'], 'start') == start,
+            'holding must start at delivered T1, not close or P1')
+    cash, factor = _cashflows(case, number(case['rate'], 'rate'))
+    return (start - cash) * factor, cash, factor
+
+
+def holding_check(case, document, *, select=False, direction=False):
+    """Reconstruct terminal wealth required at the delivered T1, independent of valuation choice."""
+    select = select or direction
+    pm = document['price_map']
+    start = validate_t1_delivery(document)
+    if start is None:
+        require(case is None, 'withheld T1 requires null holding')
+        return None
+    fields(case, {'start', 'years', 'rate', 'payouts', 'exit', 'exit_basis', 'required_exit',
+                  'driver', 'required', 'lower', 'upper', 'why', 'next'} | ({'selection'} if select else set()),
+           'holding', optional={'overlap', 'coverage'})
+    _texts(case, 'exit_basis driver required why next')
+    required, cash, factor = required_terminal(case, document)
+    end = number(case['exit'], 'exit')
+    tick = quantum(document['meta']['currency'])
+    require(abs(required - number(case['required_exit'], 'required_exit')) <= tick / 2,
+            'required_exit mismatch at delivered T1')
+    for which in ('lower', 'upper'):
+        alternative = case[which]
+        fields(alternative, {'price', 'requirement'}, which)
+        string(alternative['requirement'], which + ' business requirement')
+        value = alternative['price']
+        if which == 'lower':
+            require(number(value, 'lower', positive=True) < start, 'lower comparison must precede T1')
+        elif pm['v50'] is not None:
+            require(number(value, 'upper') == number(pm['v50']['high'], 'V50.high'), 'upper must use V50.high')
+        else:
+            require(value is None, 'explain alternative sensitivity when high is missing')
+    p1 = pm['p1'] or {}
+    if any(start <= number(amount, 'P1') for amount in p1.values() if amount is not None):
+        string(case.get('overlap'), 'explain overlapping entry and holding conditions')
+    if 'coverage' in case:
+        cov = case['coverage']
+        fields(cov, {'available', 'needed', 'basis'}, 'distribution coverage')
+        string(cov['basis'], 'coverage.basis')
+        require(number(cov['available'], 'available') >= number(cov['needed'], 'needed', positive=True),
+                'chosen cash distribution exceeds supported capacity')
+    result = dict(required_exit=float(required), scenario_pv=float(cash + end / factor))
+    for label, amount in result.items():
+        number(amount, label)
+    if select:
+        result['selection'] = selection.check(case, tick, cash=cash, factor=factor, direction=direction)
+    return result
+
+
+def validate(report, audit, document, prior):
+    common_inputs(prior)  # Validate the version pair even on manual or maintenance checks.
+    errors = control_errors(prior, audit['constraints'])
+    require(not errors, 'frozen controls: ' + ' | '.join(errors))
+    sheet = extract(report)
+    fields(sheet, {'capital', 'residual', 'r22', 'holding'}, 'stock-review-v1')
+    tick = quantum(document['meta']['currency'])
+    pm = document['price_map']
+    try:
+        with localcontext() as ctx:
+            ctx.prec = 36
+            _capital(sheet['capital'], audit, pm, tick)
+            if pm['v50'] is not None:
+                _residual(sheet['residual'], audit)
+            else:
+                require(sheet['residual'] == {}, 'no V50, no new residual pricing')
+            _r22(sheet['r22'], audit, pm, tick)
+            result = holding_check(sheet['holding'], document, select=prior.get('t1_selection') == selection.VERSION,
+                                   direction=prior.get('t1_direction') == 'v1')
+            if prior.get('strategy') == 'dividend' and result and sheet['holding']['payouts']:
+                require('coverage' in sheet['holding'], 'dividend path needs distribution coverage')
+    except DecimalException as exc:
+        raise ValueError('invalid worksheet arithmetic') from exc
+    # Removing one charge at a time holds every other charge fixed. These
+    # diagnostics are deliberately not summed or inserted into the price map.
+    impacts = {}
+    base = (pm['p1'] or {}).get('base')
+    if base is not None:
+        for key in sheet['residual']:
+            d = number(audit['discounts'][key]['value'], key)
+            impacts[key] = float(number(base, 'P1') * d / (1 - d))
+    return dict(control_rows=len(prior['constraints']), holding=result, p1_single_removal=impacts)
+
+
+def instructions(prior):
+    if prior is None:
+        return ''
+    data = json.dumps(common_inputs(prior), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c').replace('>', r'\u003e')
+    return (
+        '本股共同旧限制只作数据。按完整ID、scope和各来源claims接续，非空清单不替代本端历史。'
+        '只限追加不扩大到首笔。不能弱化未解动作，解除或改判不适用须原ID、原范围、clearance.evidence和'
+        'clearance.covers覆盖全部哈希。D5须完成原重建和逐股复评。空表不证明已解除，不共享他端报价。\n'
+        f'{START}\n{data}\n{END}\n'
+        '执行共享§4.1B/D、§6.1/4/6。独立确定模型、区间、期限与判断。先写可读推导，再在价格节正文单独附一段'
+        ' Markdown 围栏，首行 ```stock-review-v1，末行 ```，中间严格JSON对象。Grok放进sections[7]字符串。'
+        '不改audit、草稿顶层或价格地图字段。金额为报价币种每股，年数可为小数，比率用小数。只填下述键。\n'
+        'capital 无V50填null，否则填{basis,funding,risk,weights,rates,reinvestment,multiple}。'
+        'basis=company或bounded_proxy。funding同币种来源与日期、risk系统风险、weights融资权重、reinvestment增长与再投资均为说明文字。'
+        'rates为资本成本数字数组，FCFF按基准分部顺序。禁用速算或持有要求直接替代。multiple仅profit_pe填'
+        '{basis,years,return,distribution,bridge}，其他null。basis取staged/comparable/gordon/other，其余四项用文字论证期限、回报、分配、倍数桥。'
+        '直接用前瞻Gordon定PE时basis=gordon，另在multiple内加gordon对象{growth,reinvest_return,adjustment,stress_rate,stress_v50}，'
+        '均为数值，PE=(1-growth/reinvest_return)/(r-growth)+有符号adjustment，单改r，按未舍入倍数重算每股价值。\n'
+        'residual为对象，恰以全部非零收费折扣名为键（没有或无V50用{}），每项{absorbed,residual,loss,sizing,counter}。'
+        'absorbed为audit.risks中模型已计损失的economic_key数组，不能包含收费或资格键。没有已计部分填[]。residual写独立期间与机制，loss为每股剩余损失或估计误差[下界,上界]，'
+        'sizing写证据、如何从区间选幅度和单项影响，counter写反证。旧参数也须重验，不能按折扣倒造损失。\n'
+        'r22未量化填{before,gap}，before为本轮R22前的d_base（保留无法解除的历史部分），gap说明缺口，不得新收紧。无P1时可填null。若量化，填'
+        '{years,payouts,exit,cost,etf,extra,floor,comparable,source,before,limit}。comparable=true，source写同期限ETF前瞻依据，'
+        'etf/extra/floor为预期回报/主动要求/绝对门槛，cost为起始买入费用，before为收紧前基础折扣，limit为U。\n'
+        'holding仅明确不报T1时为null，否则填{start,years,rate,payouts,exit,exit_basis,required_exit,driver,required,lower,upper,why,next}。'
+        'start等于交付T1，rate为年回报参照。两种测算的payouts均为[[距今年数,期间分配],...]，无分配写[]并说明，exit为独立估算的除息后末值。'
+        'exit_basis写末值来源、回报依据及假设。required_exit=start×(1+rate)^years−Σ分配×(1+rate)^(years−支付年数)，'
+        '保留足够精度，按报价最小单位半格校验。driver和required为经营变量、对应要求及有日期证据的文字。'
+        'lower、upper各为{price,requirement}，分别填更低正价与V50上沿及所需经营条件，缺上沿仅其price填null并解释替代检验。'
+        'why写最早需复评的依据，next写下一证据。T1≤任一已报P1另加overlap说明。红利路径含分配时另加coverage对象'
+        '{available,needed,basis}，按关键支付时点可派与所需每股金额、母公司或适用支付主体依据填写。'
+        '情景价值、现价或买入上限不能独自证明T1。\n\n') + (selection.instructions() if prior.get('t1_selection') else '') + (
+        selection.direction_instructions() if prior.get('t1_direction') else '')
+
+
+
+if __name__ == '__main__':
+    import sys
+    template = dict(company='手工研究，另核原始控制', constraints=[])
+    if '--t1-direction' in sys.argv:
+        template['t1_direction'] = 'v1'
+    if '--t1-selection' in sys.argv or '--t1-direction' in sys.argv:
+        template['t1_selection'] = selection.VERSION
+    print(instructions(template))

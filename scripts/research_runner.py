@@ -36,7 +36,7 @@ try:
         _strict_json, _validate_request, load_results,
     )
     from .research_paths import company_path, company_runs, refresh_company_index
-    from . import research_review_inputs
+    from . import research_review_inputs, research_decision_review
     from .research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -50,7 +50,7 @@ except ImportError:
         _strict_json, _validate_request, load_results,
     )
     from research_paths import company_path, company_runs, refresh_company_index
-    import research_review_inputs
+    import research_review_inputs, research_decision_review
     from research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -129,7 +129,7 @@ def validate_research_report(report, price, frozen, request, root, *, new_delive
         earnings_scorecard.validate_report(report, frozen['earnings_input'], request['batch_id'], price)
     contract = frozen['delivery']
     return research_consistency.validate_report(report, price, root=root, new_delivery=new_delivery,
-        d5_instances=frozen['d5_instances'],
+        d5_instances=frozen['d5_instances'], decision_review=frozen.get('decision_review'),
         expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
         require_lifecycle=contract['price_schema'] == 'stock-research/v4' and contract != OLD_TWO_PRICE_CONTRACT,
         require_acceptance=contract['price_schema'] == 'stock-research/v4' and contract not in (
@@ -375,7 +375,7 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
                 delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False,
-                d5_instances=False, review_guidance=None, review_checklist=None):
+                d5_instances=False, review_guidance=None, review_checklist=None, decision_review=None):
     delivery = NEW_CONTRACT if delivery is None else delivery
     if review_guidance is not None and (review_guidance != REVIEW_GUIDANCE or delivery != FORECAST_CONTRACT):
         raise ValueError('unsupported stock review guidance')
@@ -561,6 +561,14 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix += ('仅普通策略中少数核心管线的成败会明显改变公司整体估值时，读取本批 drug_pipeline_supplement.md，'
                    '将可归属的管线增量并回原报告的一套公司估值。其余任务跳过。\n\n')
     prefix += stock_ai_watchlist.instructions(ai_watchlist, route.get('strategy'))
+    if decision_review is not None:
+        if research_decision_review.common_inputs(decision_review) != research_decision_review.controls(task):
+            raise ValueError('wrong frozen control projection')
+        prefix = prefix.replace('另一生成端报告只能作标明来源的参考，不能照抄成独立结论', '不读他端报告、报价和结论，按共同旧限制独立判断')
+        prefix += research_decision_review.instructions(decision_review)
+        if decision_review.get('t1_selection'):
+            flag = ' --t1-direction' if decision_review.get('t1_direction') else ''
+            prefix += f'本批 research_consistency.py check 另加 --decision-review --t1-selection{flag}。仅check用此参数。\n'
     prefix += review_instructions(review_guidance)
     prefix += research_review_inputs.instructions(review_checklist, task, generator)
     if scorecard_enabled(delivery, generator):
@@ -569,7 +577,10 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix += earnings_scorecard.instructions(input_path)
     if single_copy_inputs:
         # Insert source data after all version-specific wording substitutions.
-        context = dict(sources=task['sources'], **trigger_metadata(task['data_pack_meta']))
+        meta = task['data_pack_meta']
+        if decision_review is not None:
+            meta = research_decision_review.without_opinions(meta)
+        context = dict(sources=task['sources'], **trigger_metadata(meta))
         if 'holding_controls_from' in context:
             prefix += 'holding_controls_from 将每个共享持仓控制的触发来源指向 evidence 中保留完整 holding_controls 的来源。\n'
         prefix += '上游触发与缺口（待核验，不作事实证明）：\n' + json.dumps(context, ensure_ascii=False) + '\n\n'
@@ -984,6 +995,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                                  ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
                                  d5_instances=d5_instances,
+                                 decision_review=research_decision_review.for_task(canonical, task),
                                  review_guidance=snapshot.get('review_guidance'),
                                  review_checklist=checklist,
                                  single_copy_inputs=single_copy_inputs)
@@ -997,6 +1009,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
                                                          d5_instances=d5_instances,
                                                          authoring_aids=snapshot.get('authoring_aids'),
+                                                         decision_review=research_decision_review.for_task(canonical, task),
                                                          review_guidance=snapshot.get('review_guidance'),
                                                          review_checklist=checklist,
                                                          single_copy_inputs=single_copy_inputs,
@@ -1052,6 +1065,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
         prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
                              d5_instances=d5_instances,
+                             decision_review=research_decision_review.for_task(contents[FRAMEWORKS[0]], task),
                              review_guidance=snapshot.get('review_guidance'),
                              review_checklist=research_review_inputs.for_task(reviews, task['task_id'], generator, baseline),
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
@@ -1210,6 +1224,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
                             sha256=baseline['sha256'])
         prompt = make_prompt(request, task, 'dsh', packs[task['task_id']], root, frameworks, targets,
                              d5_instances=d5_instances,
+                             decision_review=research_decision_review.for_task(files[FRAMEWORKS[0]], task),
                              review_guidance=snapshot.get('review_guidance'),
                              review_checklist=research_review_inputs.for_task(reviews, task['task_id'], 'dsh', baseline),
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
@@ -1722,6 +1737,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 payload = make_prompt(request, task, generator, packs[task['task_id']],
                                       root, frozen['frameworks'], targets, attempt,
                                       d5_instances=frozen['d5_instances'],
+                                      decision_review=frozen.get('decision_review'),
                                       review_guidance=frozen['review_guidance'],
                                       review_checklist=frozen['review_checklist'],
                                       maintenance=frozen['maintenance'],
@@ -2004,10 +2020,16 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     visible = '\n'.join(_report_sections(report_raw).values())
                     if process.get('sol_facts_pilot'):
                         process['sol_pilot_t1_requested'] = t1 is not None
+                    review_extra = {}
+                    if frozen.get('decision_review') is not None and t1 is not None:
+                        sheet = research_decision_review.extract(report_raw.decode('utf-8'))
+                        review_extra['holding'] = sheet['holding']
+                        if frozen['decision_review'].get('t1_direction'):
+                            review_extra['direction'] = audit_result['decision_review']['holding']['selection']['direction']
                     purpose = research_quote_review.review_t1_purpose(
                         generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
                         visible, reviewer_cli or (cli if generator == 'codex' else 'codex'), min(timeout, 300),
-                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'],
+                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'], **review_extra,
                         **({'usage_log': folder/'runner/t1-events.jsonl'} if process.get('sol_facts_pilot') else {}))
                     if cancelled.is_set():
                         raise RuntimeError('T1 purpose review cancelled')
