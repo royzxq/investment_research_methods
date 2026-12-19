@@ -1,0 +1,850 @@
+[
+  {
+    "id": "20261011-observe-MA2701-trend-long-v3",
+    "registered_at": "2026-10-11T18:14:54+08:00",
+    "plan": {
+      "entry": 3338,
+      "entry_date": "2026-10-12",
+      "stop": 3139,
+      "targets": null,
+      "entry_range": [
+        3289,
+        3387
+      ],
+      "signal_date": "2026-10-09",
+      "valid_until": "2026-10-13",
+      "latest_exit_date": "2026-11-06",
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "evaluated_at": "2026-10-11T18:14:54+08:00",
+      "registered_at": "2026-10-11T18:14:54+08:00",
+      "earliest_future_execution_at": "2026-10-12T09:00:00+08:00",
+      "entry_quote_status": "historical_only",
+      "round_trip_fee_budget": 20,
+      "round_trip_slippage_budget": 20,
+      "cost_basis": "研究预算，非用户实收；实际费用/滑点变化后必须重算",
+      "alternate_entry": {
+        "entry_date": "2026-10-13",
+        "latest_exit_date": "2026-11-09",
+        "same_signal_valid_until": "2026-10-13",
+        "availability": "outside_original_entry_range"
+      },
+      "arithmetic_ref": "research/futures/weekly/2026-10-18/evidence/shared-sources/objects/ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a",
+      "entry_window_state": "expired"
+    },
+    "original_window": [
+      "20261012",
+      "20261013"
+    ],
+    "exchange": "CZCE",
+    "twenty_day_boundary": "20261216",
+    "current_distance": 18,
+    "conditional_paths": [
+      {
+        "entry_date": "20261012",
+        "entry_intersection": [
+          3289,
+          3384.0
+        ],
+        "reference_reachable": true,
+        "conditional_reference_only": [
+          {
+            "day": "20261012",
+            "start10": "20260921",
+            "entering_stop": 3139,
+            "low": 3176.0,
+            "high": 3384.0,
+            "hit": false,
+            "channel_for_next": 2821.0
+          },
+          {
+            "day": "20261013",
+            "start10": "20260922",
+            "entering_stop": 3139,
+            "low": 3193.0,
+            "high": 3278.0,
+            "hit": false,
+            "channel_for_next": 2821.0
+          },
+          {
+            "day": "20261014",
+            "start10": "20260923",
+            "entering_stop": 3139,
+            "low": 3220.0,
+            "high": 3320.0,
+            "hit": false,
+            "channel_for_next": 2821.0
+          },
+          {
+            "day": "20261015",
+            "start10": "20260924",
+            "entering_stop": 3139,
+            "low": 3164.0,
+            "high": 3289.0,
+            "hit": false,
+            "channel_for_next": 2838.0
+          },
+          {
+            "day": "20261016",
+            "start10": "20260928",
+            "entering_stop": 3139,
+            "low": 3146.0,
+            "high": 3223.0,
+            "hit": false,
+            "channel_for_next": 2902.0
+          },
+          {
+            "day": "20261019",
+            "start10": "20260929",
+            "entering_stop": 3139,
+            "low": 3131.0,
+            "high": 3243.0,
+            "hit": true,
+            "channel_for_next": 2902.0
+          }
+        ]
+      },
+      {
+        "entry_date": "20261013",
+        "entry_intersection": null,
+        "reference_reachable": false,
+        "conditional_reference_only": [
+          {
+            "day": "20261013",
+            "start10": "20260922",
+            "entering_stop": 3139,
+            "low": 3193.0,
+            "high": 3278.0,
+            "hit": false,
+            "channel_for_next": 2821.0
+          },
+          {
+            "day": "20261014",
+            "start10": "20260923",
+            "entering_stop": 3139,
+            "low": 3220.0,
+            "high": 3320.0,
+            "hit": false,
+            "channel_for_next": 2821.0
+          },
+          {
+            "day": "20261015",
+            "start10": "20260924",
+            "entering_stop": 3139,
+            "low": 3164.0,
+            "high": 3289.0,
+            "hit": false,
+            "channel_for_next": 2838.0
+          },
+          {
+            "day": "20261016",
+            "start10": "20260928",
+            "entering_stop": 3139,
+            "low": 3146.0,
+            "high": 3223.0,
+            "hit": false,
+            "channel_for_next": 2902.0
+          },
+          {
+            "day": "20261019",
+            "start10": "20260929",
+            "entering_stop": 3139,
+            "low": 3131.0,
+            "high": 3243.0,
+            "hit": true,
+            "channel_for_next": 2902.0
+          }
+        ]
+      }
+    ],
+    "actual_fill": null
+  },
+  {
+    "id": "20261015-observe-M2701-trend-short-v3",
+    "registered_at": "2026-10-15T19:30:56+08:00",
+    "plan": {
+      "entry": null,
+      "stop": null,
+      "targets": null,
+      "entry_range": null,
+      "signal_date": "2026-10-15",
+      "valid_until": "2026-10-19",
+      "latest_exit_date": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "registered_at": "2026-10-15T19:30:56+08:00",
+      "entry_window_state": "cancelled_and_expired",
+      "entry_quote_status": "historical_only"
+    },
+    "original_window": [
+      "20261016",
+      "20261019"
+    ],
+    "exchange": "DCE",
+    "twenty_day_boundary": "20261217",
+    "current_distance": 19,
+    "conditional_paths": [],
+    "actual_fill": null
+  },
+  {
+    "id": "20261025-observe-RB2701-trend-short-v3",
+    "registered_at": "2026-10-25T01:06:50.045735+08:00",
+    "plan": {
+      "entry": 3047,
+      "stop": 3103,
+      "targets": null,
+      "entry_range": [
+        3034,
+        3050
+      ],
+      "signal_date": "2026-10-23",
+      "valid_until": "2026-10-27",
+      "entry_date": "2026-10-26",
+      "latest_exit_date": "2026-11-20",
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "registered_at": "2026-10-25T01:06:50.045735+08:00",
+      "earliest_future_execution_at": "2026-10-26T09:00:00+08:00",
+      "alternate_entry": {
+        "entry_date": "2026-10-27",
+        "latest_exit_date": "2026-11-23",
+        "same_signal_valid_until": "2026-10-27",
+        "original_reference_quote_reachable": false,
+        "daily_range_intersection": [
+          3034,
+          3044
+        ]
+      },
+      "round_trip_fee_budget": 20,
+      "round_trip_slippage_budget": 20,
+      "cost_basis": "research cost budget, not actual broker fee; revalidate actual fill and costs",
+      "arithmetic_ref": "research/futures/weekly/2026-11-01/evidence/shared-sources/objects/5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297.blob",
+      "entry_window_state": "expired",
+      "entry_quote_status": "historical_only"
+    },
+    "original_window": [
+      "20261026",
+      "20261027"
+    ],
+    "exchange": "SHFE",
+    "twenty_day_boundary": "20261217",
+    "current_distance": 19,
+    "conditional_paths": [
+      {
+        "entry_date": "20261026",
+        "entry_intersection": [
+          3034,
+          3050
+        ],
+        "reference_reachable": true,
+        "conditional_reference_only": [
+          {
+            "day": "20261026",
+            "start10": "20261013",
+            "entering_stop": 3103,
+            "low": 3033.0,
+            "high": 3053.0,
+            "hit": false,
+            "channel_for_next": 3099.0
+          },
+          {
+            "day": "20261027",
+            "start10": "20261014",
+            "entering_stop": 3099.0,
+            "low": 3012.0,
+            "high": 3044.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261028",
+            "start10": "20261015",
+            "entering_stop": 3096.0,
+            "low": 3031.0,
+            "high": 3053.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261029",
+            "start10": "20261016",
+            "entering_stop": 3096.0,
+            "low": 3042.0,
+            "high": 3072.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261030",
+            "start10": "20261019",
+            "entering_stop": 3096.0,
+            "low": 3025.0,
+            "high": 3057.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261102",
+            "start10": "20261020",
+            "entering_stop": 3096.0,
+            "low": 3006.0,
+            "high": 3032.0,
+            "hit": false,
+            "channel_for_next": 3086.0
+          },
+          {
+            "day": "20261103",
+            "start10": "20261021",
+            "entering_stop": 3086.0,
+            "low": 2990.0,
+            "high": 3019.0,
+            "hit": false,
+            "channel_for_next": 3086.0
+          },
+          {
+            "day": "20261104",
+            "start10": "20261022",
+            "entering_stop": 3086.0,
+            "low": 2988.0,
+            "high": 3013.0,
+            "hit": false,
+            "channel_for_next": 3081.0
+          },
+          {
+            "day": "20261105",
+            "start10": "20261023",
+            "entering_stop": 3081.0,
+            "low": 3008.0,
+            "high": 3047.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261106",
+            "start10": "20261026",
+            "entering_stop": 3072.0,
+            "low": 3030.0,
+            "high": 3059.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261109",
+            "start10": "20261027",
+            "entering_stop": 3072.0,
+            "low": 3031.0,
+            "high": 3051.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261110",
+            "start10": "20261028",
+            "entering_stop": 3072.0,
+            "low": 3022.0,
+            "high": 3043.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261111",
+            "start10": "20261029",
+            "entering_stop": 3072.0,
+            "low": 3028.0,
+            "high": 3049.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261112",
+            "start10": "20261030",
+            "entering_stop": 3072.0,
+            "low": 3018.0,
+            "high": 3047.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261113",
+            "start10": "20261102",
+            "entering_stop": 3059.0,
+            "low": 3020.0,
+            "high": 3041.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261116",
+            "start10": "20261103",
+            "entering_stop": 3059.0,
+            "low": 3011.0,
+            "high": 3040.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261117",
+            "start10": "20261104",
+            "entering_stop": 3059.0,
+            "low": 2960.0,
+            "high": 3017.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261118",
+            "start10": "20261105",
+            "entering_stop": 3059.0,
+            "low": 2955.0,
+            "high": 2985.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261119",
+            "start10": "20261106",
+            "entering_stop": 3059.0,
+            "low": 2975.0,
+            "high": 2993.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261120",
+            "start10": "20261109",
+            "entering_stop": 3059.0,
+            "low": 2986.0,
+            "high": 3032.0,
+            "hit": false,
+            "channel_for_next": 3051.0
+          }
+        ]
+      },
+      {
+        "entry_date": "20261027",
+        "entry_intersection": [
+          3034,
+          3044.0
+        ],
+        "reference_reachable": false,
+        "conditional_reference_only": [
+          {
+            "day": "20261027",
+            "start10": "20261014",
+            "entering_stop": 3103,
+            "low": 3012.0,
+            "high": 3044.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261028",
+            "start10": "20261015",
+            "entering_stop": 3096.0,
+            "low": 3031.0,
+            "high": 3053.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261029",
+            "start10": "20261016",
+            "entering_stop": 3096.0,
+            "low": 3042.0,
+            "high": 3072.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261030",
+            "start10": "20261019",
+            "entering_stop": 3096.0,
+            "low": 3025.0,
+            "high": 3057.0,
+            "hit": false,
+            "channel_for_next": 3096.0
+          },
+          {
+            "day": "20261102",
+            "start10": "20261020",
+            "entering_stop": 3096.0,
+            "low": 3006.0,
+            "high": 3032.0,
+            "hit": false,
+            "channel_for_next": 3086.0
+          },
+          {
+            "day": "20261103",
+            "start10": "20261021",
+            "entering_stop": 3086.0,
+            "low": 2990.0,
+            "high": 3019.0,
+            "hit": false,
+            "channel_for_next": 3086.0
+          },
+          {
+            "day": "20261104",
+            "start10": "20261022",
+            "entering_stop": 3086.0,
+            "low": 2988.0,
+            "high": 3013.0,
+            "hit": false,
+            "channel_for_next": 3081.0
+          },
+          {
+            "day": "20261105",
+            "start10": "20261023",
+            "entering_stop": 3081.0,
+            "low": 3008.0,
+            "high": 3047.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261106",
+            "start10": "20261026",
+            "entering_stop": 3072.0,
+            "low": 3030.0,
+            "high": 3059.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261109",
+            "start10": "20261027",
+            "entering_stop": 3072.0,
+            "low": 3031.0,
+            "high": 3051.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261110",
+            "start10": "20261028",
+            "entering_stop": 3072.0,
+            "low": 3022.0,
+            "high": 3043.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261111",
+            "start10": "20261029",
+            "entering_stop": 3072.0,
+            "low": 3028.0,
+            "high": 3049.0,
+            "hit": false,
+            "channel_for_next": 3072.0
+          },
+          {
+            "day": "20261112",
+            "start10": "20261030",
+            "entering_stop": 3072.0,
+            "low": 3018.0,
+            "high": 3047.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261113",
+            "start10": "20261102",
+            "entering_stop": 3059.0,
+            "low": 3020.0,
+            "high": 3041.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261116",
+            "start10": "20261103",
+            "entering_stop": 3059.0,
+            "low": 3011.0,
+            "high": 3040.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261117",
+            "start10": "20261104",
+            "entering_stop": 3059.0,
+            "low": 2960.0,
+            "high": 3017.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261118",
+            "start10": "20261105",
+            "entering_stop": 3059.0,
+            "low": 2955.0,
+            "high": 2985.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261119",
+            "start10": "20261106",
+            "entering_stop": 3059.0,
+            "low": 2975.0,
+            "high": 2993.0,
+            "hit": false,
+            "channel_for_next": 3059.0
+          },
+          {
+            "day": "20261120",
+            "start10": "20261109",
+            "entering_stop": 3059.0,
+            "low": 2986.0,
+            "high": 3032.0,
+            "hit": false,
+            "channel_for_next": 3051.0
+          },
+          {
+            "day": "20261123",
+            "start10": "20261110",
+            "entering_stop": 3051.0,
+            "low": 2980.0,
+            "high": 3008.0,
+            "hit": false,
+            "channel_for_next": 3049.0
+          }
+        ]
+      }
+    ],
+    "actual_fill": null
+  },
+  {
+    "id": "20261113-observe-SR2701-trend-short-v3",
+    "registered_at": "2026-11-15T01:17:47.773776+08:00",
+    "plan": {
+      "entry": null,
+      "stop": null,
+      "targets": null,
+      "entry_range": null,
+      "signal_date": "2026-11-13",
+      "valid_until": "2026-11-17",
+      "latest_exit_date": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "registered_at": "2026-11-15T01:17:47.773776+08:00",
+      "registration_scope": "research_observation_and_entry_disposition_only_no_execution_plan",
+      "entry_window_state": "cancelled_quote_lost_breakout_and_expired"
+    },
+    "original_window": [
+      "20261116",
+      "20261117"
+    ],
+    "exchange": "CZCE",
+    "twenty_day_boundary": "20261216",
+    "current_distance": 18,
+    "conditional_paths": [],
+    "actual_fill": null
+  },
+  {
+    "id": "20261127-observe-RB2701-trend-long-v3",
+    "registered_at": "2026-11-29T01:10:52.509006+08:00",
+    "plan": {
+      "entry": 3083,
+      "stop": 3020,
+      "targets": null,
+      "entry_range": [
+        3076,
+        3092
+      ],
+      "signal_date": "2026-11-27",
+      "valid_until": "2026-12-01",
+      "latest_exit_date": "2026-12-17",
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "registered_at": "2026-11-29T01:10:52.509006+08:00",
+      "registration_scope": "frozen_research_arithmetic_only_stress_failure_no_execution",
+      "entry_window_state": "do_not_enter_stress_limit_and_expired",
+      "entry_date": "2026-11-30",
+      "alternate_entry": {
+        "entry_date": "2026-12-01",
+        "latest_exit_date": "2026-12-17"
+      },
+      "round_trip_fee_budget": 20,
+      "round_trip_slippage_budget": 20,
+      "unit_risk": 670
+    },
+    "original_window": [
+      "20261130",
+      "20261201"
+    ],
+    "exchange": "SHFE",
+    "twenty_day_boundary": "20261217",
+    "current_distance": 19,
+    "conditional_paths": [
+      {
+        "entry_date": "20261130",
+        "entry_intersection": [
+          3076,
+          3088.0
+        ],
+        "reference_reachable": true,
+        "conditional_reference_only": [
+          {
+            "day": "20261130",
+            "start10": "20261117",
+            "entering_stop": 3020,
+            "low": 3062.0,
+            "high": 3088.0,
+            "hit": false,
+            "channel_for_next": 2955.0
+          },
+          {
+            "day": "20261201",
+            "start10": "20261118",
+            "entering_stop": 3020,
+            "low": 3058.0,
+            "high": 3082.0,
+            "hit": false,
+            "channel_for_next": 2955.0
+          },
+          {
+            "day": "20261202",
+            "start10": "20261119",
+            "entering_stop": 3020,
+            "low": 3069.0,
+            "high": 3083.0,
+            "hit": false,
+            "channel_for_next": 2975.0
+          },
+          {
+            "day": "20261203",
+            "start10": "20261120",
+            "entering_stop": 3020,
+            "low": 3068.0,
+            "high": 3089.0,
+            "hit": false,
+            "channel_for_next": 2980.0
+          },
+          {
+            "day": "20261204",
+            "start10": "20261123",
+            "entering_stop": 3020,
+            "low": 3075.0,
+            "high": 3097.0,
+            "hit": false,
+            "channel_for_next": 2980.0
+          },
+          {
+            "day": "20261207",
+            "start10": "20261124",
+            "entering_stop": 3020,
+            "low": 3063.0,
+            "high": 3079.0,
+            "hit": false,
+            "channel_for_next": 2997.0
+          },
+          {
+            "day": "20261208",
+            "start10": "20261125",
+            "entering_stop": 3020,
+            "low": 3055.0,
+            "high": 3075.0,
+            "hit": false,
+            "channel_for_next": 3014.0
+          },
+          {
+            "day": "20261209",
+            "start10": "20261126",
+            "entering_stop": 3020,
+            "low": 3057.0,
+            "high": 3072.0,
+            "hit": false,
+            "channel_for_next": 3051.0
+          },
+          {
+            "day": "20261210",
+            "start10": "20261127",
+            "entering_stop": 3051.0,
+            "low": 3045.0,
+            "high": 3072.0,
+            "hit": true,
+            "channel_for_next": 3045.0
+          }
+        ]
+      },
+      {
+        "entry_date": "20261201",
+        "entry_intersection": [
+          3076,
+          3082.0
+        ],
+        "reference_reachable": false,
+        "conditional_reference_only": [
+          {
+            "day": "20261201",
+            "start10": "20261118",
+            "entering_stop": 3020,
+            "low": 3058.0,
+            "high": 3082.0,
+            "hit": false,
+            "channel_for_next": 2955.0
+          },
+          {
+            "day": "20261202",
+            "start10": "20261119",
+            "entering_stop": 3020,
+            "low": 3069.0,
+            "high": 3083.0,
+            "hit": false,
+            "channel_for_next": 2975.0
+          },
+          {
+            "day": "20261203",
+            "start10": "20261120",
+            "entering_stop": 3020,
+            "low": 3068.0,
+            "high": 3089.0,
+            "hit": false,
+            "channel_for_next": 2980.0
+          },
+          {
+            "day": "20261204",
+            "start10": "20261123",
+            "entering_stop": 3020,
+            "low": 3075.0,
+            "high": 3097.0,
+            "hit": false,
+            "channel_for_next": 2980.0
+          },
+          {
+            "day": "20261207",
+            "start10": "20261124",
+            "entering_stop": 3020,
+            "low": 3063.0,
+            "high": 3079.0,
+            "hit": false,
+            "channel_for_next": 2997.0
+          },
+          {
+            "day": "20261208",
+            "start10": "20261125",
+            "entering_stop": 3020,
+            "low": 3055.0,
+            "high": 3075.0,
+            "hit": false,
+            "channel_for_next": 3014.0
+          },
+          {
+            "day": "20261209",
+            "start10": "20261126",
+            "entering_stop": 3020,
+            "low": 3057.0,
+            "high": 3072.0,
+            "hit": false,
+            "channel_for_next": 3051.0
+          },
+          {
+            "day": "20261210",
+            "start10": "20261127",
+            "entering_stop": 3051.0,
+            "low": 3045.0,
+            "high": 3072.0,
+            "hit": true,
+            "channel_for_next": 3045.0
+          }
+        ]
+      }
+    ],
+    "actual_fill": null
+  }
+]

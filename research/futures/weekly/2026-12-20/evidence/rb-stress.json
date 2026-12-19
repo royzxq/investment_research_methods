@@ -1,0 +1,501 @@
+{
+  "contract": "RB2705.SHF",
+  "signal_date": "20261214",
+  "expires": "20261216",
+  "registered_at": null,
+  "opportunity_id": null,
+  "first_preserved_evaluation": "2026-12-14T20:53:56.127421+08:00",
+  "replayed_at": "2026-12-20T01:04:12.668964+08:00",
+  "exit_assumption": "upper board; execution unknown",
+  "fee_budget": 20,
+  "slippage_budget": 20,
+  "round_trip_currency": "CNY",
+  "scenarios": [
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2925,
+      "sl": 2981,
+      "loss": 600,
+      "stress": 1760.0,
+      "ratio": 2.933333333333333
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2926,
+      "sl": 2982,
+      "loss": 600,
+      "stress": 1750.0,
+      "ratio": 2.9166666666666665
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2927,
+      "sl": 2983,
+      "loss": 600,
+      "stress": 1740.0,
+      "ratio": 2.9
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2928,
+      "sl": 2984,
+      "loss": 600,
+      "stress": 1730.0,
+      "ratio": 2.8833333333333333
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2929,
+      "sl": 2985,
+      "loss": 600,
+      "stress": 1720.0,
+      "ratio": 2.8666666666666667
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2930,
+      "sl": 2986,
+      "loss": 600,
+      "stress": 1710.0,
+      "ratio": 2.85
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2931,
+      "sl": 2987,
+      "loss": 600,
+      "stress": 1700.0,
+      "ratio": 2.8333333333333335
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2932,
+      "sl": 2988,
+      "loss": 600,
+      "stress": 1690.0,
+      "ratio": 2.816666666666667
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2933,
+      "sl": 2989,
+      "loss": 600,
+      "stress": 1680.0,
+      "ratio": 2.8
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2934,
+      "sl": 2990,
+      "loss": 600,
+      "stress": 1670.0,
+      "ratio": 2.783333333333333
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2935,
+      "sl": 2991,
+      "loss": 600,
+      "stress": 1660.0,
+      "ratio": 2.7666666666666666
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2936,
+      "sl": 2992,
+      "loss": 600,
+      "stress": 1650.0,
+      "ratio": 2.75
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2937,
+      "sl": 2993,
+      "loss": 600,
+      "stress": 1640.0,
+      "ratio": 2.7333333333333334
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2938,
+      "sl": 2994,
+      "loss": 600,
+      "stress": 1630.0,
+      "ratio": 2.716666666666667
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2939,
+      "sl": 2995,
+      "loss": 600,
+      "stress": 1620.0,
+      "ratio": 2.7
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2940,
+      "sl": 2996,
+      "loss": 600,
+      "stress": 1610.0,
+      "ratio": 2.683333333333333
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2941,
+      "sl": 2997,
+      "loss": 600,
+      "stress": 1600.0,
+      "ratio": 2.6666666666666665
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2942,
+      "sl": 2998,
+      "loss": 600,
+      "stress": 1590.0,
+      "ratio": 2.65
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2943,
+      "sl": 2999,
+      "loss": 600,
+      "stress": 1580.0,
+      "ratio": 2.6333333333333333
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2944,
+      "sl": 3000,
+      "loss": 600,
+      "stress": 1570.0,
+      "ratio": 2.6166666666666667
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2945,
+      "sl": 3001,
+      "loss": 600,
+      "stress": 1560.0,
+      "ratio": 2.6
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2946,
+      "sl": 3002,
+      "loss": 600,
+      "stress": 1550.0,
+      "ratio": 2.5833333333333335
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2947,
+      "sl": 3003,
+      "loss": 600,
+      "stress": 1540.0,
+      "ratio": 2.566666666666667
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2948,
+      "sl": 3004,
+      "loss": 600,
+      "stress": 1530.0,
+      "ratio": 2.55
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2949,
+      "sl": 3005,
+      "loss": 600,
+      "stress": 1520.0,
+      "ratio": 2.533333333333333
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2950,
+      "sl": 3006,
+      "loss": 600,
+      "stress": 1510.0,
+      "ratio": 2.5166666666666666
+    },
+    {
+      "trade_date": "20261215",
+      "up": 3097.0,
+      "theoretical_entry": 2951,
+      "sl": 3007,
+      "loss": 600,
+      "stress": 1500.0,
+      "ratio": 2.5
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2925,
+      "sl": 2981,
+      "loss": 600,
+      "stress": 1670.0,
+      "ratio": 2.783333333333333
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2926,
+      "sl": 2982,
+      "loss": 600,
+      "stress": 1660.0,
+      "ratio": 2.7666666666666666
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2927,
+      "sl": 2983,
+      "loss": 600,
+      "stress": 1650.0,
+      "ratio": 2.75
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2928,
+      "sl": 2984,
+      "loss": 600,
+      "stress": 1640.0,
+      "ratio": 2.7333333333333334
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2929,
+      "sl": 2985,
+      "loss": 600,
+      "stress": 1630.0,
+      "ratio": 2.716666666666667
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2930,
+      "sl": 2986,
+      "loss": 600,
+      "stress": 1620.0,
+      "ratio": 2.7
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2931,
+      "sl": 2987,
+      "loss": 600,
+      "stress": 1610.0,
+      "ratio": 2.683333333333333
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2932,
+      "sl": 2988,
+      "loss": 600,
+      "stress": 1600.0,
+      "ratio": 2.6666666666666665
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2933,
+      "sl": 2989,
+      "loss": 600,
+      "stress": 1590.0,
+      "ratio": 2.65
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2934,
+      "sl": 2990,
+      "loss": 600,
+      "stress": 1580.0,
+      "ratio": 2.6333333333333333
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2935,
+      "sl": 2991,
+      "loss": 600,
+      "stress": 1570.0,
+      "ratio": 2.6166666666666667
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2936,
+      "sl": 2992,
+      "loss": 600,
+      "stress": 1560.0,
+      "ratio": 2.6
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2937,
+      "sl": 2993,
+      "loss": 600,
+      "stress": 1550.0,
+      "ratio": 2.5833333333333335
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2938,
+      "sl": 2994,
+      "loss": 600,
+      "stress": 1540.0,
+      "ratio": 2.566666666666667
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2939,
+      "sl": 2995,
+      "loss": 600,
+      "stress": 1530.0,
+      "ratio": 2.55
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2940,
+      "sl": 2996,
+      "loss": 600,
+      "stress": 1520.0,
+      "ratio": 2.533333333333333
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2941,
+      "sl": 2997,
+      "loss": 600,
+      "stress": 1510.0,
+      "ratio": 2.5166666666666666
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2942,
+      "sl": 2998,
+      "loss": 600,
+      "stress": 1500.0,
+      "ratio": 2.5
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2943,
+      "sl": 2999,
+      "loss": 600,
+      "stress": 1490.0,
+      "ratio": 2.4833333333333334
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2944,
+      "sl": 3000,
+      "loss": 600,
+      "stress": 1480.0,
+      "ratio": 2.466666666666667
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2945,
+      "sl": 3001,
+      "loss": 600,
+      "stress": 1470.0,
+      "ratio": 2.45
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2946,
+      "sl": 3002,
+      "loss": 600,
+      "stress": 1460.0,
+      "ratio": 2.433333333333333
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2947,
+      "sl": 3003,
+      "loss": 600,
+      "stress": 1450.0,
+      "ratio": 2.4166666666666665
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2948,
+      "sl": 3004,
+      "loss": 600,
+      "stress": 1440.0,
+      "ratio": 2.4
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2949,
+      "sl": 3005,
+      "loss": 600,
+      "stress": 1430.0,
+      "ratio": 2.3833333333333333
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2950,
+      "sl": 3006,
+      "loss": 600,
+      "stress": 1420.0,
+      "ratio": 2.3666666666666667
+    },
+    {
+      "trade_date": "20261216",
+      "up": 3088.0,
+      "theoretical_entry": 2951,
+      "sl": 3007,
+      "loss": 600,
+      "stress": 1410.0,
+      "ratio": 2.35
+    }
+  ]
+}

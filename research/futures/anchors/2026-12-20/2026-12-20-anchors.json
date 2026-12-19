@@ -1,0 +1,203 @@
+{
+  "schema": "futures-weekly-anchor-review/v1",
+  "generator": "codex",
+  "as_of_date": "2026-12-20",
+  "frozen_at": "2026-12-20T01:13:36.835725+08:00",
+  "review_status": "no_economic_anchor_available",
+  "anchors": [],
+  "withdrawals": [],
+  "signal_observations": [],
+  "next_review": "2026-12-25",
+  "notes": "冻结六对未成锚研究。未接到可用锚或待撤项。情景按末日间隔估算，非实际交割日、现行费率或目标。",
+  "source_refs": [
+    {
+      "path": "research/futures/weekly/2026-12-20/evidence/ordered-pairs.json",
+      "sha256": "501e413fca9735645f4c7a1bd1a06721a9187985c22b2550b919dc02cf4a5d3e"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-20/evidence/terms.json",
+      "sha256": "58a20f53766d447d8d3b262a515d9581b9a0311fd22f70feb77350fc98670154"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-20/evidence/public-readings.md",
+      "sha256": "a1b79e7822f64a49d8c3bb9a853ed89d3d57b045a089256cbda2e8b84714b3f6"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-20/evidence/contract-days.json",
+      "sha256": "85c8c7239b901ae4571ec7916ef866e027d45284baa94a3e02f80699dc873e88"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-20/evidence/archive/7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4.blob",
+      "sha256": "7fbf80c30cb80d961fd232b70095dc227eebe1c7042b2e260eebaf95a5df32a4"
+    },
+    {
+      "path": "research/futures/weekly/2026-12-20/evidence/archive/df4c9b9ec53f8b38f6beaa276683930c09b38d20990657c183f95efffd132091.blob",
+      "sha256": "df4c9b9ec53f8b38f6beaa276683930c09b38d20990657c183f95efffd132091"
+    }
+  ],
+  "reviews": [
+    {
+      "near_contract": "MA2701",
+      "far_contract": "MA2705",
+      "stage": "current",
+      "applicable_months": [
+        "2701",
+        "2705"
+      ],
+      "as_of": "2026-12-18",
+      "observations": 61,
+      "volume20": [
+        1759423.5,
+        301094.7
+      ],
+      "settlement_spread_cny_per_tonne": 458.0,
+      "prior_week": 402.0,
+      "volatility_ratio": 0.9440097446511854,
+      "mechanism_to_test": "港库一周降6.11万吨，完税注册减少2480吨，近端稀缺若因到船恢复而缓解，溢价可能收窄。",
+      "falsifier": "显性外轮只计6.50万吨，江浙需求也在恢复。",
+      "required_research": "01已越期限，不能使用。按新月份重核可流通货权、港口装卸和注销。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "下次产业更新或仓单/交易规则变化时复核，证实可实现区间和5–20交易日修复机制且期限、均量足够后，先冻结再观察。"
+    },
+    {
+      "near_contract": "RB2701",
+      "far_contract": "RB2703",
+      "stage": "current",
+      "applicable_months": [
+        "2701",
+        "2703"
+      ],
+      "as_of": "2026-12-18",
+      "observations": 61,
+      "volume20": [
+        356440.6,
+        66812.8
+      ],
+      "settlement_spread_cny_per_tonne": 104.0,
+      "prior_week": 79.0,
+      "volatility_ratio": 1.4602570708918738,
+      "mechanism_to_test": "厂社总库减少1.94万吨，近端升水或随冬储补库减弱而回落。",
+      "falsifier": "若减产快于需求下降，近月仍可能偏紧。",
+      "required_research": "01已越期限，不能使用。核可交割生产批次与新月份仓库。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "下次产业更新或仓单/交易规则变化时复核，证实可实现区间和5–20交易日修复机制且期限、均量足够后，先冻结再观察。"
+    },
+    {
+      "near_contract": "SR2701",
+      "far_contract": "SR2705",
+      "stage": "current",
+      "applicable_months": [
+        "2701",
+        "2705"
+      ],
+      "as_of": "2026-12-18",
+      "observations": 61,
+      "volume20": [
+        268919.9,
+        219425.8
+      ],
+      "settlement_spread_cny_per_tonne": -55.0,
+      "prior_week": -37.0,
+      "volatility_ratio": 1.4086785566082047,
+      "mechanism_to_test": "预报净增1300张，若转注册可增加1.30万吨，近端供应可能增加。",
+      "falsifier": "实际注册本周未增，低温和销售可能改变去化。",
+      "required_research": "01已越期限，不能使用。核新糖分级、预报兑现率与月间可替代性。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "下次产业更新或仓单/交易规则变化时复核，证实可实现区间和5–20交易日修复机制且期限、均量足够后，先冻结再观察。"
+    },
+    {
+      "near_contract": "SR2705",
+      "far_contract": "SR2709",
+      "stage": "roll_preparation",
+      "applicable_months": [
+        "2705",
+        "2709"
+      ],
+      "as_of": "2026-12-18",
+      "observations": 61,
+      "volume20": [
+        219425.8,
+        9701.8
+      ],
+      "settlement_spread_cny_per_tonne": -51.0,
+      "prior_week": -49.0,
+      "volatility_ratio": 1.2753246720152067,
+      "mechanism_to_test": "05至09相隔123个自然日，按历史0.5元/吨日的费用线索试算61.5元/吨。近减远为负51，仅仓储成本无法确定双侧区间。",
+      "falsifier": "仓单质量、利息、批次和库点价差可能盖过价差。2711版贴水不得外推。",
+      "required_research": "09均量9701.8手不足，核适用细则、糖年度、地区与新糖销售速度。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "下次产业更新或仓单/交易规则变化时复核，证实可实现区间和5–20交易日修复机制且期限、均量足够后，先冻结再观察。"
+    },
+    {
+      "near_contract": "MA2705",
+      "far_contract": "MA2709",
+      "stage": "roll_preparation",
+      "applicable_months": [
+        "2705",
+        "2709"
+      ],
+      "as_of": "2026-12-18",
+      "observations": 61,
+      "volume20": [
+        301094.7,
+        9341.05
+      ],
+      "settlement_spread_cny_per_tonne": 246.0,
+      "prior_week": 242.0,
+      "volatility_ratio": 0.8520246268665624,
+      "mechanism_to_test": "05至09末日相隔123个自然日，按上期追踪的历史仓储2元/吨日仅为246元/吨持有费敏感性，方向约束负价差。",
+      "falsifier": "实际价差正246，数值相等不能推出上界。到港、外采MTO与换批可能改变5月溢价。",
+      "required_research": "09均量9341.05手不足，补适用月份注销和再注册成本、进口货权与资金报价。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "下次产业更新或仓单/交易规则变化时复核，证实可实现区间和5–20交易日修复机制且期限、均量足够后，先冻结再观察。"
+    },
+    {
+      "near_contract": "RB2703",
+      "far_contract": "RB2705",
+      "stage": "roll_preparation",
+      "applicable_months": [
+        "2703",
+        "2705"
+      ],
+      "as_of": "2026-12-18",
+      "observations": 61,
+      "volume20": [
+        66812.8,
+        600821.4
+      ],
+      "settlement_spread_cny_per_tonne": -26.0,
+      "prior_week": -19.0,
+      "volatility_ratio": 1.0215968146996615,
+      "mechanism_to_test": "03至05相隔63个自然日，按仓库实物90日有效作情景，近端货龄容许量约27日，仍要满足45日内入库。",
+      "falsifier": "实际交割日、厂库或跨春节供应错位均会改变可用货源。",
+      "required_research": "两腿均量通过，仍缺换批实价、区域运费、仓单生产日、冬储与春季订单差，不能把26元/吨当修复空间。",
+      "anchor_type": null,
+      "anchor_low": null,
+      "anchor_high": null,
+      "valid_until": null,
+      "disposition": "research_only",
+      "review_trigger": "下次产业更新或仓单/交易规则变化时复核，证实可实现区间和5–20交易日修复机制且期限、均量足够后，先冻结再观察。"
+    }
+  ],
+  "historical_reference_commit": "ebeccb3a43a464b21cadadab10f8d499d1d4c268"
+}

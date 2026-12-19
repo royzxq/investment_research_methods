@@ -1,0 +1,49 @@
+{
+  "scope": "public_replay_projection_not_full_collect",
+  "review_scope": [
+    {
+      "candidates": [
+        {
+          "contracts": [
+            "MA2701"
+          ],
+          "plan": {
+            "signal_date": "2026-10-09"
+          }
+        },
+        {
+          "contracts": [
+            "M2701"
+          ],
+          "plan": {
+            "signal_date": "2026-10-15"
+          }
+        },
+        {
+          "contracts": [
+            "RB2701"
+          ],
+          "plan": {
+            "signal_date": "2026-10-23"
+          }
+        },
+        {
+          "contracts": [
+            "SR2701"
+          ],
+          "plan": {
+            "signal_date": "2026-11-13"
+          }
+        },
+        {
+          "contracts": [
+            "RB2701"
+          ],
+          "plan": {
+            "signal_date": "2026-11-27"
+          }
+        }
+      ]
+    }
+  ]
+}

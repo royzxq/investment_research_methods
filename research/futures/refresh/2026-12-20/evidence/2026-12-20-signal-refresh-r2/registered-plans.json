@@ -1,0 +1,135 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "20261009-MA2701-trend-long-v3",
+      "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+      "contracts": [
+        "MA2701"
+      ],
+      "registered_at": "2026-10-11T18:14:54+08:00",
+      "plan": {
+        "alternate_entry": {
+          "availability": "outside_original_entry_range",
+          "entry_date": "2026-10-13",
+          "latest_exit_date": "2026-11-09",
+          "same_signal_valid_until": "2026-10-13"
+        },
+        "arithmetic_ref": "research/futures/weekly/2026-10-18/evidence/shared-sources/objects/ec72726d1dd2d82308f236fc8d3f2724192b1b206f1d9f42606711b83da4b14a",
+        "cost_basis": "研究预算，非用户实收；实际费用/滑点变化后必须重算",
+        "earliest_future_execution_at": "2026-10-12T09:00:00+08:00",
+        "entry": 3338,
+        "entry_date": "2026-10-12",
+        "entry_quote_status": "historical_only",
+        "entry_range": [
+          3289,
+          3387
+        ],
+        "entry_window_state": "expired",
+        "evaluated_at": "2026-10-11T18:14:54+08:00",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": "2026-11-06",
+        "registered_at": "2026-10-11T18:14:54+08:00",
+        "round_trip_fee_budget": 20,
+        "round_trip_slippage_budget": 20,
+        "signal_date": "2026-10-09",
+        "stop": 3139,
+        "targets": null,
+        "valid_until": "2026-10-13"
+      }
+    },
+    {
+      "candidate_id": "20261023-RB2701-trend-short-v3",
+      "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+      "contracts": [
+        "RB2701"
+      ],
+      "registered_at": "2026-10-25T01:06:50.045735+08:00",
+      "plan": {
+        "alternate_entry": {
+          "daily_range_intersection": [
+            3034,
+            3044
+          ],
+          "entry_date": "2026-10-27",
+          "latest_exit_date": "2026-11-23",
+          "original_reference_quote_reachable": false,
+          "same_signal_valid_until": "2026-10-27"
+        },
+        "arithmetic_ref": "research/futures/weekly/2026-11-01/evidence/shared-sources/objects/5ca506b6db3213a317f866c2bb615cdf95d91b12aad56a6c77752a97584fc297.blob",
+        "cost_basis": "research cost budget, not actual broker fee; revalidate actual fill and costs",
+        "earliest_future_execution_at": "2026-10-26T09:00:00+08:00",
+        "entry": 3047,
+        "entry_date": "2026-10-26",
+        "entry_quote_status": "historical_only",
+        "entry_range": [
+          3034,
+          3050
+        ],
+        "entry_window_state": "expired",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": "2026-11-20",
+        "registered_at": "2026-10-25T01:06:50.045735+08:00",
+        "round_trip_fee_budget": 20,
+        "round_trip_slippage_budget": 20,
+        "signal_date": "2026-10-23",
+        "stop": 3103,
+        "targets": null,
+        "valid_until": "2026-10-27"
+      }
+    },
+    {
+      "candidate_id": "20261113-SR2701-trend-short-v3",
+      "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+      "contracts": [
+        "SR2701"
+      ],
+      "registered_at": "2026-11-15T01:17:47.773776+08:00",
+      "plan": {
+        "entry": null,
+        "entry_range": null,
+        "entry_window_state": "cancelled_quote_lost_breakout_and_expired",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": null,
+        "registered_at": "2026-11-15T01:17:47.773776+08:00",
+        "registration_scope": "research_observation_and_entry_disposition_only_no_execution_plan",
+        "signal_date": "2026-11-13",
+        "stop": null,
+        "targets": null,
+        "valid_until": "2026-11-17"
+      }
+    },
+    {
+      "candidate_id": "20261127-RB2701-trend-long-v3",
+      "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+      "contracts": [
+        "RB2701"
+      ],
+      "registered_at": "2026-11-29T01:10:52.509006+08:00",
+      "plan": {
+        "alternate_entry": {
+          "entry_date": "2026-12-01",
+          "latest_exit_date": "2026-12-17"
+        },
+        "entry": 3083,
+        "entry_date": "2026-11-30",
+        "entry_range": [
+          3076,
+          3092
+        ],
+        "entry_window_state": "do_not_enter_stress_limit_and_expired",
+        "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+        "latest_exit_date": "2026-12-17",
+        "registered_at": "2026-11-29T01:10:52.509006+08:00",
+        "registration_scope": "frozen_research_arithmetic_only_stress_failure_no_execution",
+        "round_trip_fee_budget": 20,
+        "round_trip_slippage_budget": 20,
+        "signal_date": "2026-11-27",
+        "stop": 3020,
+        "targets": null,
+        "unit_risk": 670,
+        "valid_until": "2026-12-01"
+      }
+    }
+  ],
+  "as_of_date": "2026-12-20"
+}

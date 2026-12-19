@@ -1,0 +1,4347 @@
+[
+  {
+    "code": "CF2701.ZCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "configured"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 289952.65,
+    "close": 15685.0,
+    "settle": 15670.0,
+    "prior_week_close": 15610.0,
+    "t": {
+      "low": 15325.0,
+      "high": 15795.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 176.09311361142457,
+      "vol_ratio": 0.6959890871692788,
+      "next_low": 15325.0,
+      "next_high": 15795.0
+    },
+    "risk": {
+      "ts_code": "CF2701.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 16630.0,
+      "down_limit": 14740.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 34800,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 15685.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 34800,
+      "closing_table_position_limit_lots": 31505,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2705.ZCE",
+    "date": "20261214",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 206750.75,
+    "close": 15305.0,
+    "settle": 15325.0,
+    "prior_week_close": 15245.0,
+    "t": {
+      "low": 14890.0,
+      "high": 15465.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 181.7031597499212,
+      "vol_ratio": 0.7235604836327667,
+      "next_low": 14890.0,
+      "next_high": 15465.0
+    },
+    "risk": {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 16290.0,
+      "down_limit": 14440.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 58837,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 15365.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 58837,
+      "closing_table_position_limit_lots": 60708,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "M2701.DCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "configured",
+      "review_only"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 731870.5,
+    "close": 3125.0,
+    "settle": 3144.0,
+    "prior_week_close": 3150.0,
+    "t": {
+      "low": 3041.0,
+      "high": 3254.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 44.93173870075567,
+      "vol_ratio": 0.9110444590518817,
+      "next_low": 3041.0,
+      "next_high": 3254.0
+    },
+    "risk": {
+      "ts_code": "M2701.DCE",
+      "trade_date": "20261214",
+      "up_limit": 3359.0,
+      "down_limit": 2979.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 53188,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261214"
+        ],
+        "position_oi_date": "20261211",
+        "prior_oi": 1063772,
+        "rule_check_lots": 53188,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261214"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_oi": 1063772.0,
+      "close_oi": 974448.0,
+      "session_position_limit_lots": 53188,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "M2705.DCE",
+    "date": "20261214",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270519",
+    "at_least_20_future_sessions": true,
+    "volume20": 417126.05,
+    "close": 2877.0,
+    "settle": 2895.0,
+    "prior_week_close": 2896.0,
+    "t": {
+      "low": 2786.0,
+      "high": 2950.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 33.64295002737528,
+      "vol_ratio": 0.9420643229013042,
+      "next_low": 2786.0,
+      "next_high": 2950.0
+    },
+    "risk": {
+      "ts_code": "M2705.DCE",
+      "trade_date": "20261214",
+      "up_limit": 3094.0,
+      "down_limit": 2744.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 83444,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261214"
+        ],
+        "position_oi_date": "20261211",
+        "prior_oi": 1668886,
+        "rule_check_lots": 83444,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261214"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_oi": 1668886.0,
+      "close_oi": 1751927.0,
+      "session_position_limit_lots": 83444,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "MA2701.ZCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 2163311.35,
+    "close": 3178.0,
+    "settle": 3224.0,
+    "prior_week_close": 3328.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3458.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 114.57730385835103,
+      "vol_ratio": 0.8127587631081582,
+      "next_low": 2955.0,
+      "next_high": 3458.0
+    },
+    "risk": {
+      "ts_code": "MA2701.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 3617.0,
+      "down_limit": 3081.0,
+      "minimum_margin_pct": 9.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 9.0,
+        "short_margin_rate": 9.0,
+        "b_hedging_margin_rate": 9.0,
+        "s_hedging_margin_rate": 9.0
+      },
+      "session_position_limit_lots": 48672,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 3349.0,
+      "band_pct": 8.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 9.0,
+      "session_position_limit_lots": 48672,
+      "closing_table_position_limit_lots": 34894,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2703.ZCE",
+    "date": "20261214",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270312",
+    "at_least_20_future_sessions": true,
+    "volume20": 830321.5,
+    "close": 3002.0,
+    "settle": 3043.0,
+    "prior_week_close": 3149.0,
+    "t": {
+      "low": 2727.0,
+      "high": 3255.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 104.43901760272607,
+      "vol_ratio": 0.9406532779588502,
+      "next_low": 2727.0,
+      "next_high": 3255.0
+    },
+    "risk": {
+      "ts_code": "MA2703.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 3386.0,
+      "down_limit": 3002.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 11.0,
+        "short_margin_rate": 11.0,
+        "b_hedging_margin_rate": 11.0,
+        "s_hedging_margin_rate": 11.0
+      },
+      "session_position_limit_lots": 86576,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 3194.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 11.0,
+      "session_position_limit_lots": 86576,
+      "closing_table_position_limit_lots": 95775,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2705.ZCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 251747.05,
+    "close": 2771.0,
+    "settle": 2816.0,
+    "prior_week_close": 2896.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2705.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 3124.0,
+      "down_limit": 2770.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 38138,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 2947.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 38138,
+      "closing_table_position_limit_lots": 39666,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2709.ZCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 8285.6,
+    "close": 2553.0,
+    "settle": 2590.0,
+    "prior_week_close": 2657.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2709.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 2868.0,
+      "down_limit": 2542.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 2705.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "RB2701.SHF",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 534294.0,
+    "close": 3021.0,
+    "settle": 3025.0,
+    "prior_week_close": 3036.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3097.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 26.746651798572735,
+      "vol_ratio": 1.0541795713314972,
+      "next_low": 2955.0,
+      "next_high": 3097.0
+    },
+    "risk": {
+      "ts_code": "RB2701.SHF",
+      "trade_date": "20261214",
+      "up_limit": 3194.0,
+      "down_limit": 2889.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261214",
+        "settle20261214",
+        "bars20261211",
+        "bars20261214",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        387163,
+        329258
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "position_rule": {
+        "description": "4,500手（规则档）",
+        "fixed_branch_lots": 4500,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2703.SHF",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270315",
+    "at_least_20_future_sessions": true,
+    "volume20": 68286.4,
+    "close": 2913.0,
+    "settle": 2926.0,
+    "prior_week_close": 2950.0,
+    "t": null,
+    "risk": {
+      "ts_code": "RB2703.SHF",
+      "trade_date": "20261214",
+      "up_limit": 3111.0,
+      "down_limit": 2814.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261214",
+        "settle20261214",
+        "bars20261211",
+        "bars20261214",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        463080,
+        478417
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "90,000手（规则档）",
+        "fixed_branch_lots": 90000,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2705.SHF",
+    "date": "20261214",
+    "mapped": true,
+    "roles": [
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270517",
+    "at_least_20_future_sessions": true,
+    "volume20": 515567.9,
+    "close": 2938.0,
+    "settle": 2950.0,
+    "prior_week_close": 2969.0,
+    "t": {
+      "low": 2954.0,
+      "high": 3072.0,
+      "side": "short",
+      "signal": "triggered",
+      "atr20": 27.777231348955087,
+      "vol_ratio": 1.1684448013340782,
+      "next_low": 2930.0,
+      "next_high": 3072.0
+    },
+    "risk": {
+      "ts_code": "RB2705.SHF",
+      "trade_date": "20261214",
+      "up_limit": 3131.0,
+      "down_limit": 2832.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261214",
+        "settle20261214",
+        "bars20261211",
+        "bars20261214",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        1674361,
+        1815184
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "单向持仓量×10%（规则档）",
+        "fixed_branch_lots": null,
+        "fraction": 0.1
+      }
+    }
+  },
+  {
+    "code": "SR2701.ZCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 362146.05,
+    "close": 5164.0,
+    "settle": 5161.0,
+    "prior_week_close": 5115.0,
+    "t": {
+      "low": 5007.0,
+      "high": 5248.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 55.67498550801385,
+      "vol_ratio": 1.0855695899645903,
+      "next_low": 5007.0,
+      "next_high": 5248.0
+    },
+    "risk": {
+      "ts_code": "SR2701.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 5386.0,
+      "down_limit": 4872.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 5129.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2705.ZCE",
+    "date": "20261214",
+    "mapped": true,
+    "roles": [
+      "V_current",
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 185726.4,
+    "close": 5208.0,
+    "settle": 5203.0,
+    "prior_week_close": 5152.0,
+    "t": {
+      "low": 5058.0,
+      "high": 5278.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 56.323639091732524,
+      "vol_ratio": 1.13024701662125,
+      "next_low": 5058.0,
+      "next_high": 5278.0
+    },
+    "risk": {
+      "ts_code": "SR2705.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 5425.0,
+      "down_limit": 4907.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 46486,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 5166.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 46486,
+      "closing_table_position_limit_lots": 47667,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2709.ZCE",
+    "date": "20261214",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9813.05,
+    "close": 5259.0,
+    "settle": 5250.0,
+    "prior_week_close": 5202.0,
+    "t": null,
+    "risk": {
+      "ts_code": "SR2709.ZCE",
+      "trade_date": "20261214",
+      "up_limit": 5476.0,
+      "down_limit": 4954.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261214",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261211",
+        "cz20261214",
+        "xml"
+      ],
+      "settlement_basis_day": "20261211",
+      "prior_settle": 5215.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2701.ZCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "configured"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 278354.05,
+    "close": 15655.0,
+    "settle": 15665.0,
+    "prior_week_close": 15610.0,
+    "t": {
+      "low": 15325.0,
+      "high": 15795.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 172.97741465648494,
+      "vol_ratio": 0.703449382881857,
+      "next_low": 15325.0,
+      "next_high": 15795.0
+    },
+    "risk": {
+      "ts_code": "CF2701.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 16615.0,
+      "down_limit": 14725.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 31505,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 15670.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 31505,
+      "closing_table_position_limit_lots": 4000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2705.ZCE",
+    "date": "20261215",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 215083.95,
+    "close": 15290.0,
+    "settle": 15265.0,
+    "prior_week_close": 15245.0,
+    "t": {
+      "low": 14890.0,
+      "high": 15465.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 180.5055536254307,
+      "vol_ratio": 0.7347171193764135,
+      "next_low": 14890.0,
+      "next_high": 15465.0
+    },
+    "risk": {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 16245.0,
+      "down_limit": 14405.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 60708,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 15325.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 60708,
+      "closing_table_position_limit_lots": 63107,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "M2701.DCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "configured",
+      "review_only"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 705599.05,
+    "close": 3086.0,
+    "settle": 3103.0,
+    "prior_week_close": 3150.0,
+    "t": {
+      "low": 3041.0,
+      "high": 3254.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 44.877321295263584,
+      "vol_ratio": 0.9386896056660159,
+      "next_low": 3041.0,
+      "next_high": 3254.0
+    },
+    "risk": {
+      "ts_code": "M2701.DCE",
+      "trade_date": "20261215",
+      "up_limit": 3332.0,
+      "down_limit": 2956.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 48722,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261215"
+        ],
+        "position_oi_date": "20261214",
+        "prior_oi": 974448,
+        "rule_check_lots": 48722,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261215"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_oi": 974448.0,
+      "close_oi": 871902.0,
+      "session_position_limit_lots": 48722,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "M2705.DCE",
+    "date": "20261215",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270519",
+    "at_least_20_future_sessions": true,
+    "volume20": 446970.85,
+    "close": 2844.0,
+    "settle": 2857.0,
+    "prior_week_close": 2896.0,
+    "t": {
+      "low": 2786.0,
+      "high": 2950.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 33.82040299495914,
+      "vol_ratio": 1.0228727857424706,
+      "next_low": 2786.0,
+      "next_high": 2950.0
+    },
+    "risk": {
+      "ts_code": "M2705.DCE",
+      "trade_date": "20261215",
+      "up_limit": 3068.0,
+      "down_limit": 2722.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 87596,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261215"
+        ],
+        "position_oi_date": "20261214",
+        "prior_oi": 1751927,
+        "rule_check_lots": 87596,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261215"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_oi": 1751927.0,
+      "close_oi": 1836489.0,
+      "session_position_limit_lots": 87596,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "MA2701.ZCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 2070448.7,
+    "close": 3257.0,
+    "settle": 3197.0,
+    "prior_week_close": 3328.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3458.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 114.07530647725173,
+      "vol_ratio": 0.8016963047796741,
+      "next_low": 2955.0,
+      "next_high": 3458.0
+    },
+    "risk": {
+      "ts_code": "MA2701.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 3482.0,
+      "down_limit": 2966.0,
+      "minimum_margin_pct": 9.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 34894,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 3224.0,
+      "band_pct": 8.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 34894,
+      "closing_table_position_limit_lots": 3000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2703.ZCE",
+    "date": "20261215",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270312",
+    "at_least_20_future_sessions": true,
+    "volume20": 899898.3,
+    "close": 3003.0,
+    "settle": 2973.0,
+    "prior_week_close": 3149.0,
+    "t": {
+      "low": 2727.0,
+      "high": 3255.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 102.88622380501413,
+      "vol_ratio": 0.9155485794498844,
+      "next_low": 2727.0,
+      "next_high": 3255.0
+    },
+    "risk": {
+      "ts_code": "MA2703.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 3317.0,
+      "down_limit": 2769.0,
+      "minimum_margin_pct": 11.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 95775,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 3043.0,
+      "band_pct": 9.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 95775,
+      "closing_table_position_limit_lots": 95378,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2705.ZCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 261428.35,
+    "close": 2794.0,
+    "settle": 2765.0,
+    "prior_week_close": 2896.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2705.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 2985.0,
+      "down_limit": 2647.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 39666,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 2816.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 39666,
+      "closing_table_position_limit_lots": 38609,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2709.ZCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 8555.75,
+    "close": 2573.0,
+    "settle": 2547.0,
+    "prior_week_close": 2657.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2709.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 2746.0,
+      "down_limit": 2434.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 2590.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "RB2701.SHF",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 483241.95,
+    "close": 3030.0,
+    "settle": 3025.0,
+    "prior_week_close": 3036.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3097.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 26.144981332090925,
+      "vol_ratio": 0.7734746263407034,
+      "next_low": 2955.0,
+      "next_high": 3097.0
+    },
+    "risk": {
+      "ts_code": "RB2701.SHF",
+      "trade_date": "20261215",
+      "up_limit": 3176.0,
+      "down_limit": 2873.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261215",
+        "settle20261215",
+        "bars20261214",
+        "bars20261215",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        329258,
+        308918
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "position_rule": {
+        "description": "4,500手（规则档）",
+        "fixed_branch_lots": 4500,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2703.SHF",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270315",
+    "at_least_20_future_sessions": true,
+    "volume20": 66604.25,
+    "close": 2922.0,
+    "settle": 2915.0,
+    "prior_week_close": 2950.0,
+    "t": null,
+    "risk": {
+      "ts_code": "RB2703.SHF",
+      "trade_date": "20261215",
+      "up_limit": 3072.0,
+      "down_limit": 2779.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261215",
+        "settle20261215",
+        "bars20261214",
+        "bars20261215",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        478417,
+        479736
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "90,000手（规则档）",
+        "fixed_branch_lots": 90000,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2705.SHF",
+    "date": "20261215",
+    "mapped": true,
+    "roles": [
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270517",
+    "at_least_20_future_sessions": true,
+    "volume20": 534330.5,
+    "close": 2949.0,
+    "settle": 2941.0,
+    "prior_week_close": 2969.0,
+    "t": {
+      "low": 2930.0,
+      "high": 3072.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 27.21684399528268,
+      "vol_ratio": 1.0208380443981258,
+      "next_low": 2930.0,
+      "next_high": 3072.0
+    },
+    "risk": {
+      "ts_code": "RB2705.SHF",
+      "trade_date": "20261215",
+      "up_limit": 3097.0,
+      "down_limit": 2802.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261215",
+        "settle20261215",
+        "bars20261214",
+        "bars20261215",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        1815184,
+        1850232
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "单向持仓量×10%（规则档）",
+        "fixed_branch_lots": null,
+        "fraction": 0.1
+      }
+    }
+  },
+  {
+    "code": "SR2701.ZCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 332852.8,
+    "close": 5137.0,
+    "settle": 5151.0,
+    "prior_week_close": 5115.0,
+    "t": {
+      "low": 5007.0,
+      "high": 5248.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 55.678466815227274,
+      "vol_ratio": 1.1153014859836192,
+      "next_low": 5007.0,
+      "next_high": 5248.0
+    },
+    "risk": {
+      "ts_code": "SR2701.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 5420.0,
+      "down_limit": 4902.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 5161.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 6000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2705.ZCE",
+    "date": "20261215",
+    "mapped": true,
+    "roles": [
+      "V_current",
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 192360.6,
+    "close": 5174.0,
+    "settle": 5192.0,
+    "prior_week_close": 5152.0,
+    "t": {
+      "low": 5058.0,
+      "high": 5278.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 56.552398449153905,
+      "vol_ratio": 1.1590621366566178,
+      "next_low": 5058.0,
+      "next_high": 5278.0
+    },
+    "risk": {
+      "ts_code": "SR2705.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 5464.0,
+      "down_limit": 4942.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 47667,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 5203.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 47667,
+      "closing_table_position_limit_lots": 49408,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2709.ZCE",
+    "date": "20261215",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9738.5,
+    "close": 5226.0,
+    "settle": 5243.0,
+    "prior_week_close": 5202.0,
+    "t": null,
+    "risk": {
+      "ts_code": "SR2709.ZCE",
+      "trade_date": "20261215",
+      "up_limit": 5513.0,
+      "down_limit": 4987.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261215",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261214",
+        "cz20261215",
+        "xml"
+      ],
+      "settlement_basis_day": "20261214",
+      "prior_settle": 5250.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2701.ZCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "configured"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 267450.25,
+    "close": 15680.0,
+    "settle": 15670.0,
+    "prior_week_close": 15610.0,
+    "t": {
+      "low": 15325.0,
+      "high": 15795.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 168.56247990409005,
+      "vol_ratio": 0.69739374756486,
+      "next_low": 15325.0,
+      "next_high": 15795.0
+    },
+    "risk": {
+      "ts_code": "CF2701.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 16605.0,
+      "down_limit": 14725.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 4000,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 15665.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 4000,
+      "closing_table_position_limit_lots": 4000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2705.ZCE",
+    "date": "20261216",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 223255.55,
+    "close": 15320.0,
+    "settle": 15305.0,
+    "prior_week_close": 15245.0,
+    "t": {
+      "low": 14890.0,
+      "high": 15465.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 177.7463399637299,
+      "vol_ratio": 0.7155647094269441,
+      "next_low": 14890.0,
+      "next_high": 15465.0
+    },
+    "risk": {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 16185.0,
+      "down_limit": 14345.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 63107,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 15265.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 63107,
+      "closing_table_position_limit_lots": 63728,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "M2701.DCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "configured",
+      "review_only"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 695054.45,
+    "close": 3069.0,
+    "settle": 3066.0,
+    "prior_week_close": 3150.0,
+    "t": {
+      "low": 3041.0,
+      "high": 3254.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 44.53626495575251,
+      "vol_ratio": 0.9508640605497338,
+      "next_low": 3041.0,
+      "next_high": 3254.0
+    },
+    "risk": {
+      "ts_code": "M2701.DCE",
+      "trade_date": "20261216",
+      "up_limit": 3289.0,
+      "down_limit": 2917.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 43595,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261216"
+        ],
+        "position_oi_date": "20261215",
+        "prior_oi": 871902,
+        "rule_check_lots": 43595,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261216"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_oi": 871902.0,
+      "close_oi": 701172.0,
+      "session_position_limit_lots": 43595,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "M2705.DCE",
+    "date": "20261216",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270519",
+    "at_least_20_future_sessions": true,
+    "volume20": 476694.5,
+    "close": 2852.0,
+    "settle": 2841.0,
+    "prior_week_close": 2896.0,
+    "t": {
+      "low": 2786.0,
+      "high": 2950.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 33.520506735312026,
+      "vol_ratio": 1.0276722864206744,
+      "next_low": 2786.0,
+      "next_high": 2950.0
+    },
+    "risk": {
+      "ts_code": "M2705.DCE",
+      "trade_date": "20261216",
+      "up_limit": 3028.0,
+      "down_limit": 2686.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 91824,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261216"
+        ],
+        "position_oi_date": "20261215",
+        "prior_oi": 1836489,
+        "rule_check_lots": 91824,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261216"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_oi": 1836489.0,
+      "close_oi": 1877179.0,
+      "session_position_limit_lots": 91824,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "MA2701.ZCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 1978942.75,
+    "close": 3323.0,
+    "settle": 3281.0,
+    "prior_week_close": 3328.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3458.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 114.57768342361574,
+      "vol_ratio": 0.7929664888395778,
+      "next_low": 2955.0,
+      "next_high": 3458.0
+    },
+    "risk": {
+      "ts_code": "MA2701.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 3453.0,
+      "down_limit": 2941.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 3000,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 3197.0,
+      "band_pct": 8.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 3000,
+      "closing_table_position_limit_lots": 3000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2703.ZCE",
+    "date": "20261216",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270312",
+    "at_least_20_future_sessions": true,
+    "volume20": 985250.05,
+    "close": 3056.0,
+    "settle": 3016.0,
+    "prior_week_close": 3149.0,
+    "t": {
+      "low": 2727.0,
+      "high": 3255.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 102.88636904983882,
+      "vol_ratio": 0.8772375203809245,
+      "next_low": 2727.0,
+      "next_high": 3255.0
+    },
+    "risk": {
+      "ts_code": "MA2703.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 3152.0,
+      "down_limit": 2794.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 95378,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 2973.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 95378,
+      "closing_table_position_limit_lots": 103878,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2705.ZCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 272077.3,
+    "close": 2809.0,
+    "settle": 2788.0,
+    "prior_week_close": 2896.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2705.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 2931.0,
+      "down_limit": 2599.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 38609,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 2765.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 38609,
+      "closing_table_position_limit_lots": 37498,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2709.ZCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 8705.45,
+    "close": 2586.0,
+    "settle": 2572.0,
+    "prior_week_close": 2657.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2709.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 2700.0,
+      "down_limit": 2394.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 2547.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "RB2701.SHF",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 445112.55,
+    "close": 3038.0,
+    "settle": 3043.0,
+    "prior_week_close": 3036.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3097.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 26.095442994880262,
+      "vol_ratio": 0.7699735247228424,
+      "next_low": 2975.0,
+      "next_high": 3097.0
+    },
+    "risk": {
+      "ts_code": "RB2701.SHF",
+      "trade_date": "20261216",
+      "up_limit": 3176.0,
+      "down_limit": 2873.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261216",
+        "settle20261216",
+        "bars20261215",
+        "bars20261216",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        308918,
+        283157
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "position_rule": {
+        "description": "4,500手（规则档）",
+        "fixed_branch_lots": 4500,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2703.SHF",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270315",
+    "at_least_20_future_sessions": true,
+    "volume20": 66045.65,
+    "close": 2935.0,
+    "settle": 2939.0,
+    "prior_week_close": 2950.0,
+    "t": null,
+    "risk": {
+      "ts_code": "RB2703.SHF",
+      "trade_date": "20261216",
+      "up_limit": 3060.0,
+      "down_limit": 2769.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261216",
+        "settle20261216",
+        "bars20261215",
+        "bars20261216",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        479736,
+        476396
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "90,000手（规则档）",
+        "fixed_branch_lots": 90000,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2705.SHF",
+    "date": "20261216",
+    "mapped": true,
+    "roles": [
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270517",
+    "at_least_20_future_sessions": true,
+    "volume20": 565667.35,
+    "close": 2961.0,
+    "settle": 2963.0,
+    "prior_week_close": 2969.0,
+    "t": {
+      "low": 2930.0,
+      "high": 3072.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 27.26210612295539,
+      "vol_ratio": 1.0351834940696054,
+      "next_low": 2930.0,
+      "next_high": 3072.0
+    },
+    "risk": {
+      "ts_code": "RB2705.SHF",
+      "trade_date": "20261216",
+      "up_limit": 3088.0,
+      "down_limit": 2793.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261216",
+        "settle20261216",
+        "bars20261215",
+        "bars20261216",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        1850232,
+        1826118
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "单向持仓量×10%（规则档）",
+        "fixed_branch_lots": null,
+        "fraction": 0.1
+      }
+    }
+  },
+  {
+    "code": "SR2701.ZCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": true,
+    "volume20": 312151.4,
+    "close": 5103.0,
+    "settle": 5101.0,
+    "prior_week_close": 5115.0,
+    "t": {
+      "low": 5007.0,
+      "high": 5248.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 55.50675212933959,
+      "vol_ratio": 1.1303407112848876,
+      "next_low": 5007.0,
+      "next_high": 5248.0
+    },
+    "risk": {
+      "ts_code": "SR2701.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 5409.0,
+      "down_limit": 4893.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 6000,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 5151.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 6000,
+      "closing_table_position_limit_lots": 6000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2705.ZCE",
+    "date": "20261216",
+    "mapped": true,
+    "roles": [
+      "V_current",
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 203864.25,
+    "close": 5152.0,
+    "settle": 5145.0,
+    "prior_week_close": 5152.0,
+    "t": {
+      "low": 5058.0,
+      "high": 5278.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 56.0517660795749,
+      "vol_ratio": 1.1607880961943065,
+      "next_low": 5058.0,
+      "next_high": 5278.0
+    },
+    "risk": {
+      "ts_code": "SR2705.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 5452.0,
+      "down_limit": 4932.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 49408,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 5192.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 49408,
+      "closing_table_position_limit_lots": 52713,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2709.ZCE",
+    "date": "20261216",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9767.3,
+    "close": 5206.0,
+    "settle": 5199.0,
+    "prior_week_close": 5202.0,
+    "t": null,
+    "risk": {
+      "ts_code": "SR2709.ZCE",
+      "trade_date": "20261216",
+      "up_limit": 5506.0,
+      "down_limit": 4980.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261216",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261215",
+        "cz20261216",
+        "xml"
+      ],
+      "settlement_basis_day": "20261215",
+      "prior_settle": 5243.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2701.ZCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "configured"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": false,
+    "volume20": 248958.55,
+    "close": 15700.0,
+    "settle": 15695.0,
+    "prior_week_close": 15610.0,
+    "t": {
+      "low": 15325.0,
+      "high": 15795.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 163.5520204177222,
+      "vol_ratio": 0.6958437957712882,
+      "next_low": 15325.0,
+      "next_high": 15795.0
+    },
+    "risk": {
+      "ts_code": "CF2701.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 16615.0,
+      "down_limit": 14725.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 4000,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 15670.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 4000,
+      "closing_table_position_limit_lots": 4000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2705.ZCE",
+    "date": "20261217",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 224001.7,
+    "close": 15335.0,
+    "settle": 15325.0,
+    "prior_week_close": 15245.0,
+    "t": {
+      "low": 14890.0,
+      "high": 15465.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 172.98331462153925,
+      "vol_ratio": 0.7121739172794995,
+      "next_low": 14890.0,
+      "next_high": 15465.0
+    },
+    "risk": {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 16225.0,
+      "down_limit": 14385.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 63728,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 15305.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 63728,
+      "closing_table_position_limit_lots": 64786,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "M2701.DCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "configured",
+      "review_only"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 670301.75,
+    "close": 3086.0,
+    "settle": 3066.0,
+    "prior_week_close": 3150.0,
+    "t": {
+      "low": 3041.0,
+      "high": 3254.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 44.258411981211125,
+      "vol_ratio": 1.0285095524549936,
+      "next_low": 3048.0,
+      "next_high": 3254.0
+    },
+    "risk": {
+      "ts_code": "M2701.DCE",
+      "trade_date": "20261217",
+      "up_limit": 3249.0,
+      "down_limit": 2883.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 35058,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261217"
+        ],
+        "position_oi_date": "20261216",
+        "prior_oi": 701172,
+        "rule_check_lots": 35058,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261217"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_oi": 701172.0,
+      "close_oi": 556168.0,
+      "session_position_limit_lots": 35058,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "M2705.DCE",
+    "date": "20261217",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270519",
+    "at_least_20_future_sessions": true,
+    "volume20": 504434.6,
+    "close": 2858.0,
+    "settle": 2848.0,
+    "prior_week_close": 2896.0,
+    "t": {
+      "low": 2786.0,
+      "high": 2950.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 33.12729585395139,
+      "vol_ratio": 1.1166184656563198,
+      "next_low": 2792.0,
+      "next_high": 2950.0
+    },
+    "risk": {
+      "ts_code": "M2705.DCE",
+      "trade_date": "20261217",
+      "up_limit": 3011.0,
+      "down_limit": 2671.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 93858,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261217"
+        ],
+        "position_oi_date": "20261216",
+        "prior_oi": 1877179,
+        "rule_check_lots": 93858,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261217"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_oi": 1877179.0,
+      "close_oi": 1948108.0,
+      "session_position_limit_lots": 93858,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "MA2701.ZCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": false,
+    "volume20": 1866461.6,
+    "close": 3449.0,
+    "settle": 3412.0,
+    "prior_week_close": 3328.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3458.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 117.00128769729562,
+      "vol_ratio": 0.8288837920645108,
+      "next_low": 2955.0,
+      "next_high": 3484.0
+    },
+    "risk": {
+      "ts_code": "MA2701.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 3544.0,
+      "down_limit": 3018.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 3000,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 3281.0,
+      "band_pct": 8.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 3000,
+      "closing_table_position_limit_lots": 3000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2703.ZCE",
+    "date": "20261217",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270312",
+    "at_least_20_future_sessions": true,
+    "volume20": 1078451.9,
+    "close": 3197.0,
+    "settle": 3130.0,
+    "prior_week_close": 3149.0,
+    "t": {
+      "low": 2727.0,
+      "high": 3255.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 104.86273228345763,
+      "vol_ratio": 0.9327799690550392,
+      "next_low": 2727.0,
+      "next_high": 3255.0
+    },
+    "risk": {
+      "ts_code": "MA2703.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 3197.0,
+      "down_limit": 2835.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 11.0,
+        "short_margin_rate": 11.0,
+        "b_hedging_margin_rate": 11.0,
+        "s_hedging_margin_rate": 11.0
+      },
+      "session_position_limit_lots": 103878,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 3016.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 11.0,
+      "session_position_limit_lots": 103878,
+      "closing_table_position_limit_lots": 103531,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2705.ZCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 282732.75,
+    "close": 2956.0,
+    "settle": 2892.0,
+    "prior_week_close": 2896.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2705.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 2956.0,
+      "down_limit": 2620.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 37498,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 2788.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 37498,
+      "closing_table_position_limit_lots": 37217,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2709.ZCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9055.3,
+    "close": 2720.0,
+    "settle": 2667.0,
+    "prior_week_close": 2657.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2709.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 2727.0,
+      "down_limit": 2417.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 2572.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "RB2701.SHF",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": true,
+    "volume20": 414730.7,
+    "close": 3039.0,
+    "settle": 3041.0,
+    "prior_week_close": 3036.0,
+    "t": {
+      "low": 2975.0,
+      "high": 3097.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 25.545168770616034,
+      "vol_ratio": 0.7761783258370677,
+      "next_low": 2980.0,
+      "next_high": 3097.0
+    },
+    "risk": {
+      "ts_code": "RB2701.SHF",
+      "trade_date": "20261217",
+      "up_limit": 3195.0,
+      "down_limit": 2890.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261217",
+        "settle20261217",
+        "bars20261216",
+        "bars20261217",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        283157,
+        272658
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "position_rule": {
+        "description": "4,500手（规则档）",
+        "fixed_branch_lots": 4500,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2703.SHF",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270315",
+    "at_least_20_future_sessions": true,
+    "volume20": 66174.9,
+    "close": 2938.0,
+    "settle": 2937.0,
+    "prior_week_close": 2950.0,
+    "t": null,
+    "risk": {
+      "ts_code": "RB2703.SHF",
+      "trade_date": "20261217",
+      "up_limit": 3085.0,
+      "down_limit": 2792.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261217",
+        "settle20261217",
+        "bars20261216",
+        "bars20261217",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        476396,
+        481288
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "90,000手（规则档）",
+        "fixed_branch_lots": 90000,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2705.SHF",
+    "date": "20261217",
+    "mapped": true,
+    "roles": [
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270517",
+    "at_least_20_future_sessions": true,
+    "volume20": 584548.55,
+    "close": 2967.0,
+    "settle": 2966.0,
+    "prior_week_close": 2969.0,
+    "t": {
+      "low": 2930.0,
+      "high": 3072.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 26.803820022678803,
+      "vol_ratio": 1.0450849618751716,
+      "next_low": 2930.0,
+      "next_high": 3072.0
+    },
+    "risk": {
+      "ts_code": "RB2705.SHF",
+      "trade_date": "20261217",
+      "up_limit": 3111.0,
+      "down_limit": 2814.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261217",
+        "settle20261217",
+        "bars20261216",
+        "bars20261217",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        1826118,
+        1793290
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "单向持仓量×10%（规则档）",
+        "fixed_branch_lots": null,
+        "fraction": 0.1
+      }
+    }
+  },
+  {
+    "code": "SR2701.ZCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": false,
+    "volume20": 292926.2,
+    "close": 5125.0,
+    "settle": 5115.0,
+    "prior_week_close": 5115.0,
+    "t": {
+      "low": 5007.0,
+      "high": 5248.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 54.19032857556154,
+      "vol_ratio": 1.1049943590903515,
+      "next_low": 5007.0,
+      "next_high": 5248.0
+    },
+    "risk": {
+      "ts_code": "SR2701.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 5357.0,
+      "down_limit": 4845.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 6000,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 5101.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 6000,
+      "closing_table_position_limit_lots": 6000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2705.ZCE",
+    "date": "20261217",
+    "mapped": true,
+    "roles": [
+      "V_current",
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 212120.8,
+    "close": 5179.0,
+    "settle": 5165.0,
+    "prior_week_close": 5152.0,
+    "t": {
+      "low": 5058.0,
+      "high": 5278.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 54.94459805184571,
+      "vol_ratio": 1.1447879110843306,
+      "next_low": 5058.0,
+      "next_high": 5278.0
+    },
+    "risk": {
+      "ts_code": "SR2705.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 5403.0,
+      "down_limit": 4887.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 52713,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 5145.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 52713,
+      "closing_table_position_limit_lots": 52453,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2709.ZCE",
+    "date": "20261217",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9845.25,
+    "close": 5227.0,
+    "settle": 5213.0,
+    "prior_week_close": 5202.0,
+    "t": null,
+    "risk": {
+      "ts_code": "SR2709.ZCE",
+      "trade_date": "20261217",
+      "up_limit": 5459.0,
+      "down_limit": 4939.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261217",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261216",
+        "cz20261217",
+        "xml"
+      ],
+      "settlement_basis_day": "20261216",
+      "prior_settle": 5199.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2701.ZCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "configured"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": false,
+    "volume20": 234350.7,
+    "close": 15725.0,
+    "settle": 15715.0,
+    "prior_week_close": 15610.0,
+    "t": {
+      "low": 15325.0,
+      "high": 15795.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 158.61679637840388,
+      "vol_ratio": 0.694887451110267,
+      "next_low": 15325.0,
+      "next_high": 15795.0
+    },
+    "risk": {
+      "ts_code": "CF2701.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 16640.0,
+      "down_limit": 14750.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 4000,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 15695.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 4000,
+      "closing_table_position_limit_lots": 4000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "CF2705.ZCE",
+    "date": "20261218",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 231296.1,
+    "close": 15340.0,
+    "settle": 15330.0,
+    "prior_week_close": 15245.0,
+    "t": {
+      "low": 14890.0,
+      "high": 15465.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 169.86989872487072,
+      "vol_ratio": 0.7034529089330733,
+      "next_low": 14890.0,
+      "next_high": 15465.0
+    },
+    "risk": {
+      "ts_code": "CF2705.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 16245.0,
+      "down_limit": 14405.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 64786,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 15325.0,
+      "band_pct": 6.0,
+      "tick": 5.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 64786,
+      "closing_table_position_limit_lots": 65537,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "M2701.DCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "configured",
+      "review_only"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": false,
+    "volume20": 642987.95,
+    "close": 3112.0,
+    "settle": 3114.0,
+    "prior_week_close": 3150.0,
+    "t": {
+      "low": 3048.0,
+      "high": 3254.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 44.75512979389294,
+      "vol_ratio": 1.03606864634738,
+      "next_low": 3048.0,
+      "next_high": 3254.0
+    },
+    "risk": {
+      "ts_code": "M2701.DCE",
+      "trade_date": "20261218",
+      "up_limit": 3249.0,
+      "down_limit": 2883.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 27808,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261218"
+        ],
+        "position_oi_date": "20261217",
+        "prior_oi": 556168,
+        "rule_check_lots": 27808,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261218"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_oi": 556168.0,
+      "close_oi": 413899.0,
+      "session_position_limit_lots": 27808,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "M2705.DCE",
+    "date": "20261218",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270519",
+    "at_least_20_future_sessions": true,
+    "volume20": 548720.1,
+    "close": 2902.0,
+    "settle": 2896.0,
+    "prior_week_close": 2896.0,
+    "t": {
+      "low": 2792.0,
+      "high": 2950.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 34.593622227983744,
+      "vol_ratio": 1.149266303748822,
+      "next_low": 2804.0,
+      "next_high": 2950.0
+    },
+    "risk": {
+      "ts_code": "M2705.DCE",
+      "trade_date": "20261218",
+      "up_limit": 3018.0,
+      "down_limit": 2678.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 97405,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": [],
+      "dce_basis": {
+        "position_source_dates": [
+          "20261218"
+        ],
+        "position_oi_date": "20261217",
+        "prior_oi": 1948108,
+        "rule_check_lots": 97405,
+        "position_basis": "session_date",
+        "closing_table_verified": false
+      }
+    },
+    "venue": {
+      "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+      "board": "both_prices_match_session_date",
+      "parameter_dates": [
+        "20261218"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_oi": 1948108.0,
+      "close_oi": 1912208.0,
+      "session_position_limit_lots": 97405,
+      "closing_table_position_limit_lots": null,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "sources": [
+        "dce"
+      ]
+    }
+  },
+  {
+    "code": "MA2701.ZCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": false,
+    "volume20": 1759423.5,
+    "close": 3409.0,
+    "settle": 3425.0,
+    "prior_week_close": 3328.0,
+    "t": {
+      "low": 2955.0,
+      "high": 3484.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 116.03897080207625,
+      "vol_ratio": 0.8439003325342984,
+      "next_low": 2955.0,
+      "next_high": 3484.0
+    },
+    "risk": {
+      "ts_code": "MA2701.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 3685.0,
+      "down_limit": 3139.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 3000,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 3412.0,
+      "band_pct": 8.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 3000,
+      "closing_table_position_limit_lots": 3000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2703.ZCE",
+    "date": "20261218",
+    "mapped": true,
+    "roles": [
+      "mapped"
+    ],
+    "delist": "20270312",
+    "at_least_20_future_sessions": true,
+    "volume20": 1159177.0,
+    "close": 3226.0,
+    "settle": 3231.0,
+    "prior_week_close": 3149.0,
+    "t": {
+      "low": 2727.0,
+      "high": 3255.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 103.33794659438504,
+      "vol_ratio": 0.9374512479494945,
+      "next_low": 2727.0,
+      "next_high": 3268.0
+    },
+    "risk": {
+      "ts_code": "MA2703.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 3412.0,
+      "down_limit": 2848.0,
+      "minimum_margin_pct": 11.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 103531,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 3130.0,
+      "band_pct": 9.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 103531,
+      "closing_table_position_limit_lots": 106404,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2705.ZCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 301094.7,
+    "close": 2953.0,
+    "settle": 2967.0,
+    "prior_week_close": 2896.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2705.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 3066.0,
+      "down_limit": 2718.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 37217,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 2892.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 37217,
+      "closing_table_position_limit_lots": 36240,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "MA2709.ZCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9341.05,
+    "close": 2699.0,
+    "settle": 2721.0,
+    "prior_week_close": 2657.0,
+    "t": null,
+    "risk": {
+      "ts_code": "MA2709.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 2828.0,
+      "down_limit": 2506.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 7.0,
+        "s_hedging_margin_rate": 7.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 25000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 2667.0,
+      "band_pct": 6.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 7.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 25000
+    }
+  },
+  {
+    "code": "RB2701.SHF",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270115",
+    "at_least_20_future_sessions": false,
+    "volume20": 356440.6,
+    "close": 3029.0,
+    "settle": 3037.0,
+    "prior_week_close": 3036.0,
+    "t": {
+      "low": 2980.0,
+      "high": 3097.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 25.355821418271937,
+      "vol_ratio": 0.7679481371112571,
+      "next_low": 2980.0,
+      "next_high": 3097.0
+    },
+    "risk": {
+      "ts_code": "RB2701.SHF",
+      "trade_date": "20261218",
+      "up_limit": 3193.0,
+      "down_limit": 2888.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261218",
+        "settle20261218",
+        "bars20261217",
+        "bars20261218",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        272658,
+        256698
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "position_rule": {
+        "description": "4,500手（规则档）",
+        "fixed_branch_lots": 4500,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2703.SHF",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "V_roll_preparation"
+    ],
+    "delist": "20270315",
+    "at_least_20_future_sessions": true,
+    "volume20": 66812.8,
+    "close": 2919.0,
+    "settle": 2933.0,
+    "prior_week_close": 2950.0,
+    "t": null,
+    "risk": {
+      "ts_code": "RB2703.SHF",
+      "trade_date": "20261218",
+      "up_limit": 3083.0,
+      "down_limit": 2790.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261218",
+        "settle20261218",
+        "bars20261217",
+        "bars20261218",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        481288,
+        482413
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "90,000手（规则档）",
+        "fixed_branch_lots": 90000,
+        "fraction": null
+      }
+    }
+  },
+  {
+    "code": "RB2705.SHF",
+    "date": "20261218",
+    "mapped": true,
+    "roles": [
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270517",
+    "at_least_20_future_sessions": true,
+    "volume20": 600821.4,
+    "close": 2947.0,
+    "settle": 2959.0,
+    "prior_week_close": 2969.0,
+    "t": {
+      "low": 2930.0,
+      "high": 3072.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 26.852182668514406,
+      "vol_ratio": 1.047256130138258,
+      "next_low": 2930.0,
+      "next_high": 3072.0
+    },
+    "risk": {
+      "ts_code": "RB2705.SHF",
+      "trade_date": "20261218",
+      "up_limit": 3114.0,
+      "down_limit": 2817.0,
+      "minimum_margin_pct": 7.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": null,
+      "position_source_date": null,
+      "session_open_limit_lots": null,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "param20261218",
+        "settle20261218",
+        "bars20261217",
+        "bars20261218",
+        "rb"
+      ],
+      "observed_single_side_oi": [
+        1793290,
+        1860176
+      ],
+      "band_pct": [
+        5.0,
+        5.0
+      ],
+      "settlement_margin_pct": {
+        "long_margin_rate": 7.0,
+        "short_margin_rate": 7.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "position_rule": {
+        "description": "单向持仓量×10%（规则档）",
+        "fixed_branch_lots": null,
+        "fraction": 0.1
+      }
+    }
+  },
+  {
+    "code": "SR2701.ZCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_current",
+      "configured",
+      "registered"
+    ],
+    "delist": "20270114",
+    "at_least_20_future_sessions": false,
+    "volume20": 268919.9,
+    "close": 5142.0,
+    "settle": 5143.0,
+    "prior_week_close": 5115.0,
+    "t": {
+      "low": 5007.0,
+      "high": 5248.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 53.951052811442466,
+      "vol_ratio": 1.0958219427122387,
+      "next_low": 5007.0,
+      "next_high": 5248.0
+    },
+    "risk": {
+      "ts_code": "SR2701.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 5371.0,
+      "down_limit": 4859.0,
+      "minimum_margin_pct": 10.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 10.0,
+        "short_margin_rate": 10.0,
+        "b_hedging_margin_rate": 10.0,
+        "s_hedging_margin_rate": 10.0
+      },
+      "session_position_limit_lots": 6000,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 5115.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 10.0,
+      "session_position_limit_lots": 6000,
+      "closing_table_position_limit_lots": 6000,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2705.ZCE",
+    "date": "20261218",
+    "mapped": true,
+    "roles": [
+      "V_current",
+      "V_roll_preparation",
+      "mapped"
+    ],
+    "delist": "20270514",
+    "at_least_20_future_sessions": true,
+    "volume20": 219425.8,
+    "close": 5196.0,
+    "settle": 5198.0,
+    "prior_week_close": 5152.0,
+    "t": {
+      "low": 5058.0,
+      "high": 5278.0,
+      "side": null,
+      "signal": "not_triggered",
+      "atr20": 54.68997870025096,
+      "vol_ratio": 1.122911956166842,
+      "next_low": 5058.0,
+      "next_high": 5278.0
+    },
+    "risk": {
+      "ts_code": "SR2705.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 5424.0,
+      "down_limit": 4906.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 52453,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 5165.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 52453,
+      "closing_table_position_limit_lots": 52117,
+      "session_open_limit_lots": 10000
+    }
+  },
+  {
+    "code": "SR2709.ZCE",
+    "date": "20261218",
+    "mapped": false,
+    "roles": [
+      "V_roll_preparation"
+    ],
+    "delist": "20270914",
+    "at_least_20_future_sessions": true,
+    "volume20": 9701.8,
+    "close": 5248.0,
+    "settle": 5249.0,
+    "prior_week_close": 5202.0,
+    "t": null,
+    "risk": {
+      "ts_code": "SR2709.ZCE",
+      "trade_date": "20261218",
+      "up_limit": 5474.0,
+      "down_limit": 4952.0,
+      "minimum_margin_pct": 6.0,
+      "settlement_margin_pct": {
+        "long_margin_rate": 6.0,
+        "short_margin_rate": 6.0,
+        "b_hedging_margin_rate": 6.0,
+        "s_hedging_margin_rate": 6.0
+      },
+      "session_position_limit_lots": 30000,
+      "position_source_date": "20261218",
+      "session_open_limit_lots": 10000,
+      "closing_table_position_limit_lots": null,
+      "issues": []
+    },
+    "venue": {
+      "status": "CZCE逐日结算原表与合约参考数据",
+      "board": "provider_absolute_vs_exchange_band_within_one_tick",
+      "sources": [
+        "cz20261217",
+        "cz20261218",
+        "xml"
+      ],
+      "settlement_basis_day": "20261217",
+      "prior_settle": 5213.0,
+      "band_pct": 5.0,
+      "tick": 1.0,
+      "general_settlement_margin_pct": 6.0,
+      "session_position_limit_lots": 30000,
+      "closing_table_position_limit_lots": 30000,
+      "session_open_limit_lots": 10000
+    }
+  }
+]

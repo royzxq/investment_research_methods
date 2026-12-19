@@ -1,0 +1,522 @@
+[
+  {
+    "near": "MA2701",
+    "far": "MA2705",
+    "date": "20261214",
+    "stage": "current",
+    "latest3": [
+      418.0,
+      402.0,
+      408.0
+    ],
+    "prior_week": 402.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.8096470700774873,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2701",
+    "far": "MA2705",
+    "date": "20261215",
+    "stage": "current",
+    "latest3": [
+      402.0,
+      408.0,
+      432.0
+    ],
+    "prior_week": 402.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.7743963235278835,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2701",
+    "far": "MA2705",
+    "date": "20261216",
+    "stage": "current",
+    "latest3": [
+      408.0,
+      432.0,
+      493.0
+    ],
+    "prior_week": 402.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.845881693012063,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2701",
+    "far": "MA2705",
+    "date": "20261217",
+    "stage": "current",
+    "latest3": [
+      432.0,
+      493.0,
+      520.0
+    ],
+    "prior_week": 402.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.8531089488606849,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2701",
+    "far": "MA2705",
+    "date": "20261218",
+    "stage": "current",
+    "latest3": [
+      493.0,
+      520.0,
+      458.0
+    ],
+    "prior_week": 402.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.9440097446511854,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2701",
+    "far": "RB2703",
+    "date": "20261214",
+    "stage": "current",
+    "latest3": [
+      63.0,
+      79.0,
+      99.0
+    ],
+    "prior_week": 79.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4265667294398277,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2701",
+    "far": "RB2703",
+    "date": "20261215",
+    "stage": "current",
+    "latest3": [
+      79.0,
+      99.0,
+      110.0
+    ],
+    "prior_week": 79.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4257584432941472,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2701",
+    "far": "RB2703",
+    "date": "20261216",
+    "stage": "current",
+    "latest3": [
+      99.0,
+      110.0,
+      104.0
+    ],
+    "prior_week": 79.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4584085808715064,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2701",
+    "far": "RB2703",
+    "date": "20261217",
+    "stage": "current",
+    "latest3": [
+      110.0,
+      104.0,
+      104.0
+    ],
+    "prior_week": 79.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4643734270682716,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2701",
+    "far": "RB2703",
+    "date": "20261218",
+    "stage": "current",
+    "latest3": [
+      104.0,
+      104.0,
+      104.0
+    ],
+    "prior_week": 79.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4602570708918738,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2701",
+    "far": "SR2705",
+    "date": "20261214",
+    "stage": "current",
+    "latest3": [
+      -39.0,
+      -37.0,
+      -42.0
+    ],
+    "prior_week": -37.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4530312584324852,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2701",
+    "far": "SR2705",
+    "date": "20261215",
+    "stage": "current",
+    "latest3": [
+      -37.0,
+      -42.0,
+      -41.0
+    ],
+    "prior_week": -37.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4568017026959743,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2701",
+    "far": "SR2705",
+    "date": "20261216",
+    "stage": "current",
+    "latest3": [
+      -42.0,
+      -41.0,
+      -44.0
+    ],
+    "prior_week": -37.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.406968975798665,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2701",
+    "far": "SR2705",
+    "date": "20261217",
+    "stage": "current",
+    "latest3": [
+      -41.0,
+      -44.0,
+      -50.0
+    ],
+    "prior_week": -37.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.3944279694334736,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2701",
+    "far": "SR2705",
+    "date": "20261218",
+    "stage": "current",
+    "latest3": [
+      -44.0,
+      -50.0,
+      -55.0
+    ],
+    "prior_week": -37.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.4086785566082047,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2705",
+    "far": "SR2709",
+    "date": "20261214",
+    "stage": "roll_preparation",
+    "latest3": [
+      -50.0,
+      -49.0,
+      -47.0
+    ],
+    "prior_week": -49.0,
+    "valid_count": 59,
+    "missing": [
+      "20260911",
+      "20260914"
+    ],
+    "vol_ratio": null,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2705",
+    "far": "SR2709",
+    "date": "20261215",
+    "stage": "roll_preparation",
+    "latest3": [
+      -49.0,
+      -47.0,
+      -51.0
+    ],
+    "prior_week": -49.0,
+    "valid_count": 60,
+    "missing": [
+      "20260914"
+    ],
+    "vol_ratio": null,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2705",
+    "far": "SR2709",
+    "date": "20261216",
+    "stage": "roll_preparation",
+    "latest3": [
+      -47.0,
+      -51.0,
+      -54.0
+    ],
+    "prior_week": -49.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.2756298419331158,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2705",
+    "far": "SR2709",
+    "date": "20261217",
+    "stage": "roll_preparation",
+    "latest3": [
+      -51.0,
+      -54.0,
+      -48.0
+    ],
+    "prior_week": -49.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.2680608840887373,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "SR2705",
+    "far": "SR2709",
+    "date": "20261218",
+    "stage": "roll_preparation",
+    "latest3": [
+      -54.0,
+      -48.0,
+      -51.0
+    ],
+    "prior_week": -49.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.2753246720152067,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2705",
+    "far": "MA2709",
+    "date": "20261214",
+    "stage": "roll_preparation",
+    "latest3": [
+      221.0,
+      242.0,
+      226.0
+    ],
+    "prior_week": 242.0,
+    "valid_count": 59,
+    "missing": [
+      "20260911",
+      "20260914"
+    ],
+    "vol_ratio": null,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2705",
+    "far": "MA2709",
+    "date": "20261215",
+    "stage": "roll_preparation",
+    "latest3": [
+      242.0,
+      226.0,
+      218.0
+    ],
+    "prior_week": 242.0,
+    "valid_count": 60,
+    "missing": [
+      "20260914"
+    ],
+    "vol_ratio": null,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2705",
+    "far": "MA2709",
+    "date": "20261216",
+    "stage": "roll_preparation",
+    "latest3": [
+      226.0,
+      218.0,
+      216.0
+    ],
+    "prior_week": 242.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.8965888980964908,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2705",
+    "far": "MA2709",
+    "date": "20261217",
+    "stage": "roll_preparation",
+    "latest3": [
+      218.0,
+      216.0,
+      225.0
+    ],
+    "prior_week": 242.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.8378909814767547,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "MA2705",
+    "far": "MA2709",
+    "date": "20261218",
+    "stage": "roll_preparation",
+    "latest3": [
+      216.0,
+      225.0,
+      246.0
+    ],
+    "prior_week": 242.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 0.8520246268665624,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2703",
+    "far": "RB2705",
+    "date": "20261214",
+    "stage": "roll_preparation",
+    "latest3": [
+      -16.0,
+      -19.0,
+      -24.0
+    ],
+    "prior_week": -19.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.1663887286222243,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2703",
+    "far": "RB2705",
+    "date": "20261215",
+    "stage": "roll_preparation",
+    "latest3": [
+      -19.0,
+      -24.0,
+      -26.0
+    ],
+    "prior_week": -19.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.0993972285702356,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2703",
+    "far": "RB2705",
+    "date": "20261216",
+    "stage": "roll_preparation",
+    "latest3": [
+      -24.0,
+      -26.0,
+      -24.0
+    ],
+    "prior_week": -19.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.0755081245343994,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2703",
+    "far": "RB2705",
+    "date": "20261217",
+    "stage": "roll_preparation",
+    "latest3": [
+      -26.0,
+      -24.0,
+      -29.0
+    ],
+    "prior_week": -19.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.0077820044762085,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  },
+  {
+    "near": "RB2703",
+    "far": "RB2705",
+    "date": "20261218",
+    "stage": "roll_preparation",
+    "latest3": [
+      -24.0,
+      -29.0,
+      -26.0
+    ],
+    "prior_week": -19.0,
+    "valid_count": 61,
+    "missing": [],
+    "vol_ratio": 1.0215968146996615,
+    "signal": "not_evaluated",
+    "reason": "no_ex_ante_anchor"
+  }
+]

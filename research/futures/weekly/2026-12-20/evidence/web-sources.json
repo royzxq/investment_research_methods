@@ -1,0 +1,121 @@
+[
+  {
+    "id": "mn",
+    "url": "https://ncp.mysteel.com/a/26121817/9C24F2E2E746F143.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:50.149339+08:00",
+    "response_sha256": "cb60886fce5ebe6589ad2b042dac65bf07f42fc0b5a04c5db407e4cb9204d54c"
+  },
+  {
+    "id": "mw",
+    "url": "https://ncp.mysteel.com/a/26121818/6509DE5D555AE23B.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:50.439368+08:00",
+    "response_sha256": "ebef9dbd0ee6cc9657fd3e99934fbca327864cfd6ada644a52624e6ed211c3d8"
+  },
+  {
+    "id": "mc",
+    "url": "https://ncp.mysteel.com/a/26121817/5AF4C47B6F7B7BFE.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:52.474939+08:00",
+    "response_sha256": "79e2def2e72f81b064befcf91ef7ff43728301652391b023f6a74a8669ae0131"
+  },
+  {
+    "id": "ma",
+    "url": "https://nenghua.mysteel.com/a/26121614/19BA68F798E0E5D6.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:48.775629+08:00",
+    "response_sha256": "cb55542a5a0ac37104473f062c6ea90c4c85774a026cb75e3742ea2800d5ac45"
+  },
+  {
+    "id": "rb",
+    "url": "https://news.mysteel.com/a/26121716/214E3F606D563EE3.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:49.922294+08:00",
+    "response_sha256": "9f4a499d27e7df32f2541d0d97eed7353df2a5fc6030a302d7832a578624fa90"
+  },
+  {
+    "id": "hs",
+    "url": "https://www.hsqh.net/col49/4620",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:49.294905+08:00",
+    "response_sha256": "53b01d20c441cf72c42a1b22795b6d063519a6770b2db229e946c099967fd71e"
+  },
+  {
+    "id": "gl",
+    "url": "https://www.glqh.com/jyts/51056.jhtml",
+    "status": 403,
+    "observed_at": "2026-12-20T01:00:50.176895+08:00",
+    "response_sha256": "4728f5097b23f258921b0ea005abfefe354bba4f79b747673213681e2625a1f2"
+  },
+  {
+    "id": "rbsp",
+    "url": "https://finance.sina.com.cn/money/future/indu/2026-12-18/doc-inkepxni1288618.shtml",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:53.533947+08:00",
+    "response_sha256": "378d28f37579dbbe20d81b6a58faa5159d79ba16a46f8f5927f265518a601600"
+  },
+  {
+    "id": "rbqty",
+    "url": "https://www.cnfin.com/dz-lb/detail/20261217/4510330_1.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:50.661310+08:00",
+    "response_sha256": "99ec3922e5196d50b748464dd27e1dd2bfd2098ce4315e80fb8845c485250f8f"
+  },
+  {
+    "id": "sr",
+    "url": "https://www.hisugar.com/home/articleContent?id=2026121811430636096833",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:51.481691+08:00",
+    "response_sha256": "cff4f5bb11ef929235bd0f0bf9e8f1aa59fbe992e70245ac83881ad041cccb7e"
+  },
+  {
+    "id": "cf",
+    "url": "https://www.eafutures.com/storage/file/20261218/eb1e18a27d7555b5e0bcb7e5cff4ce8c.pdf",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:52.384477+08:00",
+    "response_sha256": "a9047c18b12925b5bc3ac22a6d8351fc3ee8785c839e1acb5a6c02dff2b876d7"
+  },
+  {
+    "id": "evt",
+    "url": "https://www.hsqh.net/col180/24564",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:53.087011+08:00",
+    "response_sha256": "3ab910200fad95fc46aaad92c6324817221880b8afd41814c13eaf5ea01bea21"
+  },
+  {
+    "id": "rb14",
+    "url": "https://gc.mysteel.com/a/26121418/0E987965E03537A0.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:54.052922+08:00",
+    "response_sha256": "9c661195f5f62405af476c426063c0554913e29f47f9a45e3da6702ce7a41a0d"
+  },
+  {
+    "id": "mat",
+    "url": "https://finance.eastmoney.com/a/202612163956825957.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:54.122287+08:00",
+    "response_sha256": "1f0ba48be4b45b912232fb74c4c8df39a0fa5cd169dbe7dd9c55e82fdca2af4f"
+  },
+  {
+    "id": "map",
+    "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-18/doc-inkeptfi9499077.shtml",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:54.662820+08:00",
+    "response_sha256": "e2774969dbafd25b4c292c6a3b7f8c430ec55340d8064c1fcc18d44817774092"
+  },
+  {
+    "id": "mav",
+    "url": "https://qhweb.eastmoney.com/news/202612163956784075.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:53.460189+08:00",
+    "response_sha256": "b0ff7f3e16e2fcf609d5735a3a854f9ab59c4c16fd91daa7efa5eee4deeb0912"
+  },
+  {
+    "id": "mp",
+    "url": "https://www.cnfin.com/kx/detail/20261218/4511189_1.html",
+    "status": 200,
+    "observed_at": "2026-12-20T01:00:53.659223+08:00",
+    "response_sha256": "0d653b00230cc10af827e0151403838c62016f06baeb4aea080d2869bff215c7"
+  }
+]

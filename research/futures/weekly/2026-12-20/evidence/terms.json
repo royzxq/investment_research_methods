@@ -1,0 +1,4800 @@
+{
+  "terms": {
+    "SR2705": {
+      "delist": "20270514",
+      "last_20": "20270413",
+      "distance_from_dec18": 94,
+      "volume20": 219425.8,
+      "czce_expiry": "2027-05-14 15:00 北京时间"
+    },
+    "MA2703": {
+      "delist": "20270312",
+      "last_20": "20270204",
+      "distance_from_dec18": 53,
+      "volume20": 1159177.0,
+      "czce_expiry": "2027-03-12 15:00 北京时间"
+    },
+    "SR2701": {
+      "delist": "20270114",
+      "last_20": "20261216",
+      "distance_from_dec18": 18,
+      "volume20": 268919.9,
+      "czce_expiry": "2027-01-14 15:00 北京时间"
+    },
+    "CF2705": {
+      "delist": "20270514",
+      "last_20": "20270413",
+      "distance_from_dec18": 94,
+      "volume20": 231296.1,
+      "czce_expiry": "2027-05-14 15:00 北京时间"
+    },
+    "MA2701": {
+      "delist": "20270114",
+      "last_20": "20261216",
+      "distance_from_dec18": 18,
+      "volume20": 1759423.5,
+      "czce_expiry": "2027-01-14 15:00 北京时间"
+    },
+    "MA2705": {
+      "delist": "20270514",
+      "last_20": "20270413",
+      "distance_from_dec18": 94,
+      "volume20": 301094.7,
+      "czce_expiry": "2027-05-14 15:00 北京时间"
+    },
+    "CF2701": {
+      "delist": "20270114",
+      "last_20": "20261216",
+      "distance_from_dec18": 18,
+      "volume20": 234350.7,
+      "czce_expiry": "2027-01-14 15:00 北京时间"
+    },
+    "MA2709": {
+      "delist": "20270914",
+      "last_20": "20270817",
+      "distance_from_dec18": 180,
+      "volume20": 9341.05,
+      "czce_expiry": "2027-09-14 15:00 北京时间"
+    },
+    "SR2709": {
+      "delist": "20270914",
+      "last_20": "20270817",
+      "distance_from_dec18": 180,
+      "volume20": 9701.8,
+      "czce_expiry": "2027-09-14 15:00 北京时间"
+    },
+    "RB2701": {
+      "delist": "20270115",
+      "last_20": "20261217",
+      "distance_from_dec18": 19,
+      "volume20": 356440.6,
+      "czce_expiry": null
+    },
+    "RB2703": {
+      "delist": "20270315",
+      "last_20": "20270215",
+      "distance_from_dec18": 54,
+      "volume20": 66812.8,
+      "czce_expiry": null
+    },
+    "RB2705": {
+      "delist": "20270517",
+      "last_20": "20270414",
+      "distance_from_dec18": 95,
+      "volume20": 600821.4,
+      "czce_expiry": null
+    },
+    "M2705": {
+      "delist": "20270519",
+      "last_20": "20270416",
+      "distance_from_dec18": 97,
+      "volume20": 548720.1,
+      "czce_expiry": null
+    },
+    "M2701": {
+      "delist": "20270115",
+      "last_20": "20261217",
+      "distance_from_dec18": 19,
+      "volume20": 642987.95,
+      "czce_expiry": null
+    }
+  },
+  "sources": {
+    "CZCE": {
+      "source": "Tushare Pro fut_basic / trade_cal",
+      "observed_at": "2026-12-20T01:05:27.665789+08:00",
+      "fut_basic": [
+        {
+          "ts_code": "SR2705.ZCE",
+          "exchange": "CZCE",
+          "symbol": "SR705",
+          "list_date": "20260520",
+          "delist_date": "20270514",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "MA2703.ZCE",
+          "exchange": "CZCE",
+          "symbol": "MA703",
+          "list_date": "20260316",
+          "delist_date": "20270312",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "SR2701.ZCE",
+          "exchange": "CZCE",
+          "symbol": "SR701",
+          "list_date": "20260119",
+          "delist_date": "20270114",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "CF2705.ZCE",
+          "exchange": "CZCE",
+          "symbol": "CF705",
+          "list_date": "20260520",
+          "delist_date": "20270514",
+          "per_unit": 5.0
+        },
+        {
+          "ts_code": "MA2701.ZCE",
+          "exchange": "CZCE",
+          "symbol": "MA701",
+          "list_date": "20260119",
+          "delist_date": "20270114",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "MA2705.ZCE",
+          "exchange": "CZCE",
+          "symbol": "MA705",
+          "list_date": "20260520",
+          "delist_date": "20270514",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "CF2701.ZCE",
+          "exchange": "CZCE",
+          "symbol": "CF701",
+          "list_date": "20260119",
+          "delist_date": "20270114",
+          "per_unit": 5.0
+        },
+        {
+          "ts_code": "MA2709.ZCE",
+          "exchange": "CZCE",
+          "symbol": "MA709",
+          "list_date": "20260915",
+          "delist_date": "20270914",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "SR2709.ZCE",
+          "exchange": "CZCE",
+          "symbol": "SR709",
+          "list_date": "20260915",
+          "delist_date": "20270914",
+          "per_unit": 10.0
+        }
+      ],
+      "trade_cal": [
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270930",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270929",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270928",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270927",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270926",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270925",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270924",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270923",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270922",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270921",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270920",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270919",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270918",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270917",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270916",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270915",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270914",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270913",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270912",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270911",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270910",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270909",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270908",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270907",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270906",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270905",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270904",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270903",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270902",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270901",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270831",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270830",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270829",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270828",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270827",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270826",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270825",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270824",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270823",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270822",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270821",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270820",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270819",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270818",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270817",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270816",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270815",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270814",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270813",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270812",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270811",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270810",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270809",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270808",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270807",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270806",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270805",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270804",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270803",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270802",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270801",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270731",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270730",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270729",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270728",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270727",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270726",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270725",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270724",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270723",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270722",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270721",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270720",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270719",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270718",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270717",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270716",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270715",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270714",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270713",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270712",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270711",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270710",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270709",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270708",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270707",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270706",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270705",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270704",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270703",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270702",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270701",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270630",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270629",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270628",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270627",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270626",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270625",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270624",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270623",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270622",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270621",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270620",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270619",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270618",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270617",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270616",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270615",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270614",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270613",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270612",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270611",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270610",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270609",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270608",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270607",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270606",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270605",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270604",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270603",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270602",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270601",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270531",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270530",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270529",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270528",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270527",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270526",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270525",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270524",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270523",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270522",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270521",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270520",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270519",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270518",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270517",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270516",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270515",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270514",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270513",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270512",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270511",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270510",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270509",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270508",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270507",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270506",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270505",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270504",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270503",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270502",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270501",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270430",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270429",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270428",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270427",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270426",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270425",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270424",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270423",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270422",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270421",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270420",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270419",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270418",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270417",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270416",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270415",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270414",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270413",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270412",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270411",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270410",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270409",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270408",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270407",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270406",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270405",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270404",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270403",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270402",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270401",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270331",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270330",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270329",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270328",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270327",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270326",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270325",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270324",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270323",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270322",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270321",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270320",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270319",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270318",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270317",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270316",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270315",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270314",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270313",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270312",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270311",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270310",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270309",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270308",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270307",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270306",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270305",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270304",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270303",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270302",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270301",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270228",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270227",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270226",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270225",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270224",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270223",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270222",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270221",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270220",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270219",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270218",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270217",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270216",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270215",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270214",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270213",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270212",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270211",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270210",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270209",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270208",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270207",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270206",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270205",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270204",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270203",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270202",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270201",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270131",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270130",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270129",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270128",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270127",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270126",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270125",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270124",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270123",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270122",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270121",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270120",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270119",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270118",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270117",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270116",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270115",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270114",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270113",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270112",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270111",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270110",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270109",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270108",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270107",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270106",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270105",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270104",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270103",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270102",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20270101",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261231",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261230",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261229",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261228",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261227",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261226",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261225",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261224",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261223",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261222",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261221",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261220",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261219",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261218",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261217",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261216",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261215",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261214",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261213",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261212",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261211",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261210",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261209",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261208",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261207",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261206",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261205",
+          "is_open": 0
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261204",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261203",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261202",
+          "is_open": 1
+        },
+        {
+          "exchange": "CZCE",
+          "cal_date": "20261201",
+          "is_open": 1
+        }
+      ]
+    },
+    "SHFE": {
+      "source": "Tushare Pro fut_basic / trade_cal",
+      "observed_at": "2026-12-20T01:05:28.102745+08:00",
+      "fut_basic": [
+        {
+          "ts_code": "RB2701.SHF",
+          "exchange": "SHFE",
+          "symbol": "RB2701",
+          "list_date": "20260116",
+          "delist_date": "20270115",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "RB2703.SHF",
+          "exchange": "SHFE",
+          "symbol": "RB2703",
+          "list_date": "20260317",
+          "delist_date": "20270315",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "RB2705.SHF",
+          "exchange": "SHFE",
+          "symbol": "RB2705",
+          "list_date": "20260518",
+          "delist_date": "20270517",
+          "per_unit": 10.0
+        }
+      ],
+      "trade_cal": [
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270930",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270929",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270928",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270927",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270926",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270925",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270924",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270923",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270922",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270921",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270920",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270919",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270918",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270917",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270916",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270915",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270914",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270913",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270912",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270911",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270910",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270909",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270908",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270907",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270906",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270905",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270904",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270903",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270902",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270901",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270831",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270830",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270829",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270828",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270827",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270826",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270825",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270824",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270823",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270822",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270821",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270820",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270819",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270818",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270817",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270816",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270815",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270814",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270813",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270812",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270811",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270810",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270809",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270808",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270807",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270806",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270805",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270804",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270803",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270802",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270801",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270731",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270730",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270729",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270728",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270727",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270726",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270725",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270724",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270723",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270722",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270721",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270720",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270719",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270718",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270717",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270716",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270715",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270714",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270713",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270712",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270711",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270710",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270709",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270708",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270707",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270706",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270705",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270704",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270703",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270702",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270701",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270630",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270629",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270628",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270627",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270626",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270625",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270624",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270623",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270622",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270621",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270620",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270619",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270618",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270617",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270616",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270615",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270614",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270613",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270612",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270611",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270610",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270609",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270608",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270607",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270606",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270605",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270604",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270603",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270602",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270601",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270531",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270530",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270529",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270528",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270527",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270526",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270525",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270524",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270523",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270522",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270521",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270520",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270519",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270518",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270517",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270516",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270515",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270514",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270513",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270512",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270511",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270510",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270509",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270508",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270507",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270506",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270505",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270504",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270503",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270502",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270501",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270430",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270429",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270428",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270427",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270426",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270425",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270424",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270423",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270422",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270421",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270420",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270419",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270418",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270417",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270416",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270415",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270414",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270413",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270412",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270411",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270410",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270409",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270408",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270407",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270406",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270405",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270404",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270403",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270402",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270401",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270331",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270330",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270329",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270328",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270327",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270326",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270325",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270324",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270323",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270322",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270321",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270320",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270319",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270318",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270317",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270316",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270315",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270314",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270313",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270312",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270311",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270310",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270309",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270308",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270307",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270306",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270305",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270304",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270303",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270302",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270301",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270228",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270227",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270226",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270225",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270224",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270223",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270222",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270221",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270220",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270219",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270218",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270217",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270216",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270215",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270214",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270213",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270212",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270211",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270210",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270209",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270208",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270207",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270206",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270205",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270204",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270203",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270202",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270201",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270131",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270130",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270129",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270128",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270127",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270126",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270125",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270124",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270123",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270122",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270121",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270120",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270119",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270118",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270117",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270116",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270115",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270114",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270113",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270112",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270111",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270110",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270109",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270108",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270107",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270106",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270105",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270104",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270103",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270102",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20270101",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261231",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261230",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261229",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261228",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261227",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261226",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261225",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261224",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261223",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261222",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261221",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261220",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261219",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261218",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261217",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261216",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261215",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261214",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261213",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261212",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261211",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261210",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261209",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261208",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261207",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261206",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261205",
+          "is_open": 0
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261204",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261203",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261202",
+          "is_open": 1
+        },
+        {
+          "exchange": "SHFE",
+          "cal_date": "20261201",
+          "is_open": 1
+        }
+      ]
+    },
+    "DCE": {
+      "source": "Tushare Pro fut_basic / trade_cal",
+      "observed_at": "2026-12-20T01:05:28.616372+08:00",
+      "fut_basic": [
+        {
+          "ts_code": "M2705.DCE",
+          "exchange": "DCE",
+          "symbol": "M2705",
+          "list_date": "20260520",
+          "delist_date": "20270519",
+          "per_unit": 10.0
+        },
+        {
+          "ts_code": "M2701.DCE",
+          "exchange": "DCE",
+          "symbol": "M2701",
+          "list_date": "20260119",
+          "delist_date": "20270115",
+          "per_unit": 10.0
+        }
+      ],
+      "trade_cal": [
+        {
+          "exchange": "DCE",
+          "cal_date": "20270930",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270929",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270928",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270927",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270926",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270925",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270924",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270923",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270922",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270921",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270920",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270919",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270918",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270917",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270916",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270915",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270914",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270913",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270912",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270911",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270910",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270909",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270908",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270907",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270906",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270905",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270904",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270903",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270902",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270901",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270831",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270830",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270829",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270828",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270827",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270826",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270825",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270824",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270823",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270822",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270821",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270820",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270819",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270818",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270817",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270816",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270815",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270814",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270813",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270812",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270811",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270810",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270809",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270808",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270807",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270806",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270805",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270804",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270803",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270802",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270801",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270731",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270730",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270729",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270728",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270727",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270726",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270725",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270724",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270723",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270722",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270721",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270720",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270719",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270718",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270717",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270716",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270715",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270714",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270713",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270712",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270711",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270710",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270709",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270708",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270707",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270706",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270705",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270704",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270703",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270702",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270701",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270630",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270629",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270628",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270627",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270626",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270625",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270624",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270623",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270622",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270621",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270620",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270619",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270618",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270617",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270616",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270615",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270614",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270613",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270612",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270611",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270610",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270609",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270608",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270607",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270606",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270605",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270604",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270603",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270602",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270601",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270531",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270530",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270529",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270528",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270527",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270526",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270525",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270524",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270523",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270522",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270521",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270520",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270519",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270518",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270517",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270516",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270515",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270514",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270513",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270512",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270511",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270510",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270509",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270508",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270507",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270506",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270505",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270504",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270503",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270502",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270501",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270430",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270429",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270428",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270427",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270426",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270425",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270424",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270423",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270422",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270421",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270420",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270419",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270418",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270417",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270416",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270415",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270414",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270413",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270412",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270411",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270410",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270409",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270408",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270407",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270406",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270405",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270404",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270403",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270402",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270401",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270331",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270330",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270329",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270328",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270327",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270326",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270325",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270324",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270323",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270322",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270321",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270320",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270319",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270318",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270317",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270316",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270315",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270314",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270313",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270312",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270311",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270310",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270309",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270308",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270307",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270306",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270305",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270304",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270303",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270302",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270301",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270228",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270227",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270226",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270225",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270224",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270223",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270222",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270221",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270220",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270219",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270218",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270217",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270216",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270215",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270214",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270213",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270212",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270211",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270210",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270209",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270208",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270207",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270206",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270205",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270204",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270203",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270202",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270201",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270131",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270130",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270129",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270128",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270127",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270126",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270125",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270124",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270123",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270122",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270121",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270120",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270119",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270118",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270117",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270116",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270115",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270114",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270113",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270112",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270111",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270110",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270109",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270108",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270107",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270106",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270105",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270104",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270103",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270102",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20270101",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261231",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261230",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261229",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261228",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261227",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261226",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261225",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261224",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261223",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261222",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261221",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261220",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261219",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261218",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261217",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261216",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261215",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261214",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261213",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261212",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261211",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261210",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261209",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261208",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261207",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261206",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261205",
+          "is_open": 0
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261204",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261203",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261202",
+          "is_open": 1
+        },
+        {
+          "exchange": "DCE",
+          "cal_date": "20261201",
+          "is_open": 1
+        }
+      ]
+    }
+  }
+}

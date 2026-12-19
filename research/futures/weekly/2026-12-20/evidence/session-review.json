@@ -1,0 +1,198 @@
+{
+  "as_of": "2026-12-20",
+  "formal_start": "2026-12-21",
+  "closed_saturday_checked": true,
+  "ledger_open_day_reports": 0,
+  "expected_research_days": 5,
+  "scheduled_days_before_start": 0,
+  "isolated_replays": [
+    {
+      "day": "2026-12-18",
+      "isolated": true,
+      "initial_evaluation": "2026-12-19T18:32:41.589783+08:00",
+      "initial_result": "partial",
+      "verified_frozen_inputs": 5,
+      "recheck": {
+        "package_sha256": "88d7b6aa34e98811bc8ceef062429d3c0d1f430b5b07e63d0e2a9d9955c56465",
+        "snapshot_sha256": "5303512f91b44f4b7c6e0dd9d887c0045480553cf86fc863ebd5de6a43a15df9",
+        "status": "fresh"
+      },
+      "latest_bar_matches_current_replay": true,
+      "signal_count": 0
+    },
+    {
+      "day": "2026-12-17",
+      "isolated": true,
+      "initial_evaluation": "2026-12-19T18:33:32.161711+08:00",
+      "initial_result": "partial",
+      "verified_frozen_inputs": 5,
+      "recheck": {
+        "package_sha256": "fc5e5ba8faa8cfdde987a23c98910c99836f0f6893cccc0946d7aca7fb614843",
+        "snapshot_sha256": "729f86e35f51f9a7dadeac0bddf1ddabc877f629f016fa7b065d8bdb2e7b4a82",
+        "status": "fresh"
+      },
+      "latest_bar_matches_current_replay": true,
+      "signal_count": 0
+    }
+  ],
+  "rb_directional_review": [
+    {
+      "day": "2026-12-14",
+      "scope": "independent RB-only observation, not adopted handoff",
+      "source_digests": {
+        "2026-12-14-market-research-r2.md": "ddcac223e972ce379de8eb431a147ebc212a839e8b3c5c882889af80d7381988",
+        "rb-inputs.json": "417de81543e8a5a1d875794813d1a8c1f5acd60b4288e6121cf32a8863a3be22",
+        "rb-checks.json": "bec9db09eed85191fd0449f71e72a6da173479c74e9de68dc93e384fd922b0f3"
+      },
+      "input_time": "2026-12-14T19:11:54.883630+08:00",
+      "documented_signal_evaluation": "2026-12-14T20:53:56.127421+08:00",
+      "signal_on_day": "triggered",
+      "G4": "stress_fail_next_session",
+      "registration": null,
+      "original_clock": [
+        "2026-12-14",
+        "2026-12-16"
+      ],
+      "v1182_refresh": "2026-12-14T19:12:01.657763+08:00",
+      "v1182_coverage": [
+        "CF2701",
+        "M2701",
+        "MA2701",
+        "RB2701",
+        "SR2701"
+      ]
+    },
+    {
+      "day": "2026-12-15",
+      "scope": "independent RB-only observation, not adopted handoff",
+      "source_digests": {
+        "2026-12-15-market-research.md": "468e8d9e9cea280b5a7241f21af736131a0acf4d90ba144d584876ad52507174",
+        "rb-inputs.json": "6653c372f6b79124722aca06fee1caae7aff7239eafb13a0f5106a7b8d97dc91",
+        "rb-checks.json": "0f02e6f1cbae95185174fdf3492848e1dca2585e68b3b119b360439012ac8d09"
+      },
+      "input_time": "2026-12-15T18:32:11.395210+08:00",
+      "documented_signal_evaluation": "2026-12-15T18:35:29.874049+08:00",
+      "signal_on_day": "no_signal",
+      "G4": "stress_fail",
+      "registration": null,
+      "original_clock": [
+        "2026-12-14",
+        "2026-12-16"
+      ],
+      "v1182_refresh": "2026-12-15T18:32:00.528225+08:00",
+      "v1182_coverage": [
+        "CF2701",
+        "M2701",
+        "MA2701",
+        "RB2701",
+        "SR2701"
+      ]
+    }
+  ],
+  "original_clock_reset": false,
+  "private_ledger_published": false,
+  "prior_dce_recalculation": [
+    {
+      "recomputed": {
+        "ts_code": "M2701.DCE",
+        "trade_date": "20261209",
+        "up_limit": 3345.0,
+        "down_limit": 2967.0,
+        "minimum_margin_pct": 7.0,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "session_position_limit_lots": 68177,
+        "position_source_date": null,
+        "session_open_limit_lots": null,
+        "closing_table_position_limit_lots": null,
+        "issues": [],
+        "dce_basis": {
+          "position_source_dates": [
+            "20261208",
+            "20261209"
+          ],
+          "position_oi_date": "20261208",
+          "prior_oi": 1363547,
+          "rule_check_lots": 68177,
+          "position_basis": "both_confirmed",
+          "closing_table_verified": false
+        }
+      },
+      "prior_labelled_close": 68177,
+      "prior_intraday": 68177
+    },
+    {
+      "recomputed": {
+        "ts_code": "M2701.DCE",
+        "trade_date": "20261210",
+        "up_limit": 3367.0,
+        "down_limit": 2987.0,
+        "minimum_margin_pct": 7.0,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "session_position_limit_lots": 65325,
+        "position_source_date": "20261210",
+        "session_open_limit_lots": null,
+        "closing_table_position_limit_lots": null,
+        "issues": [],
+        "dce_basis": {
+          "position_source_dates": [
+            "20261210"
+          ],
+          "position_oi_date": "20261209",
+          "prior_oi": 1306512,
+          "rule_check_lots": 65325,
+          "position_basis": "session_date",
+          "closing_table_verified": false
+        }
+      },
+      "prior_labelled_close": 65325,
+      "prior_intraday": null
+    },
+    {
+      "recomputed": {
+        "ts_code": "M2701.DCE",
+        "trade_date": "20261211",
+        "up_limit": 3382.0,
+        "down_limit": 3000.0,
+        "minimum_margin_pct": 7.0,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "session_position_limit_lots": 59647,
+        "position_source_date": "20261211",
+        "session_open_limit_lots": null,
+        "closing_table_position_limit_lots": null,
+        "issues": [],
+        "dce_basis": {
+          "position_source_dates": [
+            "20261211"
+          ],
+          "position_oi_date": "20261210",
+          "prior_oi": 1192953,
+          "rule_check_lots": 59647,
+          "position_basis": "session_date",
+          "closing_table_verified": false
+        }
+      },
+      "prior_labelled_close": 59647,
+      "prior_intraday": null
+    }
+  ],
+  "raw": {
+    "path": "research/futures/maintenance/2026-12-19/evidence/2026-12-19-dce-parameters-codex.json",
+    "sha256": "ce0d2c9cc69674bac4e52f663af4ea1c229c8d5ec2df1c2aa4a5d2ec4b2a48c0"
+  },
+  "replay_reviewed_at": "2026-12-20T01:03:13.708726+08:00"
+}
