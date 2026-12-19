@@ -342,10 +342,12 @@ def validate_handoff(record, root):
             try:
                 from .research_exchange import _report_sections, _validate_pair
                 from .stock_price_map import SUPPORTED_SCHEMAS, validate_price_references
+                from .research_decision_review import bind_method
                 from .research_consistency import CAPITAL_SCHEMAS, d5_instances_enabled, extract_audit, validate_report
             except ImportError:
                 from research_exchange import _report_sections, _validate_pair
                 from stock_price_map import SUPPORTED_SCHEMAS, validate_price_references
+                from research_decision_review import bind_method
                 from research_consistency import CAPITAL_SCHEMAS, d5_instances_enabled, extract_audit, validate_report
             if meta.get("schema_version") not in SUPPORTED_SCHEMAS:
                 raise ValueError("Company completion requires a stock-research/v4, v3 or v2 pair")
@@ -365,6 +367,9 @@ def validate_handoff(record, root):
                 canonical = _check_ref(root, review.get("methods", {}).get("canonical"))
                 validate_report(text, document, root=Path(root),
                                 d5_instances=d5_instances_enabled(canonical),
+                                # Handoffs have the method pair but no publisher request.
+                                # Recheck the worksheet without inventing historical claims.
+                                decision_review=bind_method(canonical, {'constraints': []}),
                                 require_lifecycle=strict, require_acceptance=strict)
             report_input = _report_sections(report_raw)[0]
             if any(ref["sha256"] not in report_input for ref in review.get("methods", {}).values()):

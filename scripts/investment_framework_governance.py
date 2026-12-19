@@ -11,10 +11,14 @@ try:
     from .investment_maintenance import method_fingerprint
     from . import stock_framework_bundle
     from .research_consistency import D5_INSTANCE_MARKER
+    from .research_t1_selection import DIRECTION_MARKER, MARKER as T1_MARKER
+    from .research_decision_review import MARKER as REVIEW_MARKER
 except ImportError:
     from investment_maintenance import method_fingerprint
     import stock_framework_bundle
     from research_consistency import D5_INSTANCE_MARKER
+    from research_t1_selection import DIRECTION_MARKER, MARKER as T1_MARKER
+    from research_decision_review import MARKER as REVIEW_MARKER
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +52,18 @@ def check(root=ROOT):
         marker = D5_INSTANCE_MARKER.decode("ascii")
         if any(t.splitlines().count(marker) != 1 or t.count("d5-instance-stage:") != 1 for t in texts.values()):
             raise ValueError("D5 stage marker missing, duplicated or unsupported")
+    direction = "-common-v11-" in versions[0] or any("stock-t1-direction:" in t for t in texts.values())
+    if direction and any(t.splitlines().count(DIRECTION_MARKER.decode()) != 1 or t.count("stock-t1-direction:") != 1
+                         for t in texts.values()):
+        raise ValueError("T1 counter direction marker missing, duplicated or unsupported")
+    if direction or "-common-v10-" in versions[0] or any("stock-t1-selection:" in t for t in texts.values()):
+        if any(t.splitlines().count(T1_MARKER.decode()) != 1 or t.count("stock-t1-selection:") != 1
+               for t in texts.values()):
+            raise ValueError("T1 selection marker missing, duplicated or unsupported")
+    if direction or "-common-v10-" in versions[0] or "-common-v9-" in versions[0] or any("stock-decision-review:" in t for t in texts.values()):
+        if any(t.splitlines().count(REVIEW_MARKER.decode()) != 1 or t.count("stock-decision-review:") != 1
+               for t in texts.values()):
+            raise ValueError("stock decision review marker missing, duplicated or unsupported")
     if states[0] != states[1]:
         raise ValueError("Canonical and compact observation snapshots differ")
     compact = texts[FILES[1]]

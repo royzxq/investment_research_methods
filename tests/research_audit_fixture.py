@@ -78,3 +78,31 @@ def neutral_review_for(audit, document):
         risk_pricing=[dict(risk_id=r['id'],cashflow='none',capital_bridge='none',capital_cost='none',p1='offline residual',residual_reason='offline independent residual') for r in audit['risks'] if r['owner']!='eligibility'],
         joint_case=dict(support='offline evidence',countercase='offline alternative combination',decision='offline no automatic worst-case stacking'),
         sensitivities=[dict(topic='joint_case',change='offline inability example',base_v50=document['price_map']['v50']['base'],alternative_v50=None,delta=None,calculation='synthetic fixture has no countermodel',limitation='no claim of investment validity')])
+
+
+def decision_sheet_for(document, *, selection=False):
+    """Numeric fixture only for providers that received the v1 worksheet contract."""
+    from scripts.stock_price_map import validate_t1_delivery
+    pm = document['price_map']
+    try:
+        start = validate_t1_delivery(document)
+    except ValueError:
+        start = None  # Leave malformed deliveries for the actual price validator.
+    holding = None
+    if start is not None:
+        holding = dict(start=float(start), rate=.1, years=1, payouts=[], exit=26.4,
+                       required_exit=float(start) * 1.1, exit_basis='offline ex distribution equity',
+                       driver='revenue', required='year one target', why='higher sales unverified',
+                       lower=dict(price=12, requirement='prior sales supported'),
+                       upper=dict(price=pm['v50']['high'], requirement='record sales'), next='results')
+    if selection and holding is not None:
+        holding['selection'] = dict(support_exit=holding['required_exit'], support_basis='fixture at threshold',
+                                    cash_bridge='zero distribution scenario', counter='weak sales',
+                                    lower_required_exit=13.2, upper_required_exit=pm['v50']['high'] * 1.1)
+    return dict(capital=dict(basis='company', funding='offline CNY', risk='offline ERP',
+                weights='all equity', rates=[.1], reinvestment='flat earnings',
+                multiple={'basis': 'comparable', 'years': 'one', 'return': '10%',
+                          'distribution': 'flat', 'bridge': 'offline 10x'}),
+                residual=dict(d_base=dict(absorbed=[], residual='one-year forecast uncertainty',
+                              loss=[6, 12], sizing='offline stress', counter='stable history')),
+                holding=holding, r22=dict(before=.5, gap='no ETF forecast') if pm['p1'] else None)

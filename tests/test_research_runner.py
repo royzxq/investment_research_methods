@@ -194,6 +194,9 @@ if '本批验收语义two-price-controls/v3' in payload.decode() and doc['meta']
    lambda _: '<!-- research-acceptance:start -->\n```json\n'+json.dumps(acceptance)+'\n```\n<!-- research-acceptance:end -->',acceptance_block,flags=re.S)
  block+='\n\n'+acceptance_block
  if mode=='recovery_prose_majority': body+='\n恢复新增和追加时，现价≤P1且以上约束大部分解除即可恢复。\n'
+if b'<stock_control_inputs>' in payload and mode != 'missing_decision_sheet':
+ from research_audit_fixture import decision_sheet_for
+ block+='\n\n```stock-review-v1\n'+json.dumps(decision_sheet_for(doc, selection=b'stock-t1-selection/v1' in payload))+'\n```\n'
 if b'two-price-controls/v11' in payload and mode != 'missing_scorecard':
  from scripts import earnings_scorecard as scores
  context=json.loads(Path(re.search(r'仅使用本生成端的冻结预测输入：(.*?)（SHA256',payload.decode())[1]).read_text())
@@ -762,6 +765,15 @@ class ResearchRunnerTests(unittest.TestCase):
         self.assertEqual(entry['status'], 'failed')
         self.assertIn('V50.high', entry['reason'])
         self.assertEqual(list((self.methods/'research').rglob('*.json')), [])
+
+    def test_marker_rejects_missing_decision_sheet_before_publication(self):
+        for name, body in runner.framework_bytes(ROOT).items():
+            (self.methods / 'framework' / name).write_bytes(body)
+        with patch.dict(os.environ, {'MOCK_MODE': 'missing_decision_sheet'}):
+            entry = json.loads(self.execute().read_text())['results'][0]
+        self.assertEqual(entry['status'], 'failed')
+        self.assertIn('stock-review-v1', entry['reason'])
+        self.assertEqual(list((self.methods/'research').rglob('*-price-map-*.json')), [])
 
     def test_noncanonical_t1_is_retryable_and_never_published(self):
         for name, body in runner.framework_bytes(ROOT).items():

@@ -1,9 +1,14 @@
-<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335", "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97", "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d"} -->
+<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "5f3620e8eef6851f6450642407c4a24c629de0a132bbd6ad2563691fd8c26868", "dividend_framework_compact.md": "82b06b812ea01ad38cbcb6a281f686bf3b882835f60defd353ad1881312d17e4", "dividend_report_template.md": "a406ac565af841256b57464f5c23a5ec79b2cd4d48a58db10b0ae83409022297", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "2b80fbca0a7c45b7491145bf85017b8fb8f50a8bdd068000b830423498e3d725"} -->
 # 个股调研框架 · 精简版
 
-<!-- investment-method-version: stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1 -->
+<!-- investment-method-version: stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1 -->
 <!-- stock-strategy-scope: non_dividend; migrated-rules: R9=dividend-HD6 -->
 <!-- d5-instance-stage: v1 -->
+<!-- stock-decision-review: v1 -->
+<!-- stock-t1-selection: v1 -->
+<!-- stock-t1-direction: v1 -->
+
+按[共享规则](stock_research_common.md)逐股独立执行。§6.1 先对齐旧计划的完整 ID、作用范围和全部未解主张，各端自行取证。§4.1D 单独校准公司资本成本，核增长、留存和倍数，单因素敏感性保持其余调整。§4.1B 对新旧折扣同样核已计部分、残余金额区间、反证及单项影响，§6.6 缺 ETF 前瞻依据不收紧。§6.4 先由经营证据独立确定复评界限对应的除息末值 S，固定同一持有路径逐价反解所需末值 N 和同一经营量。较低价须有支持，核相邻格 N(T1−q)≤S≤N(T1) 及上沿。q 为人民币 0.01、港元 0.001。等号说明选择，缺证先补、仍不足明确不报。逐分支核反证，单变 S 时连续边界同向移动 ΔS/(1+h)^H，同一取整规则下可持平、不可反向。分配等联动须按新现金路径重算，方向未明保留缺口。两轨在价格节附本端复算表，旧冻结不追补。
 
 自动任务以共享C0的冻结research_route选轨：TTM税前股息率－同日中国人民币十年国债YTM严格>分市场阈值（默认A股2、港股3.5个百分点）进入红利，否则本轨；最新股票观测≤估值日且不超过7自然日，缺失/超龄/未来/错币种或同日同口径股息率冲突pending，重取仍缺不派研究。报告§0披露规则/阈值/读数/日期/来源/利差，恢复不重算；候选分类非质量或交易门槛。无该元数据按下述持有目的；旧批次不追补，切换逐条接续旧控制。
 
@@ -17,7 +22,7 @@
 
 对 **{{COMPANY_NAME}}（{{TICKER_OR_CODE}}）** 在 **{{VALUATION_DATE}}** 的中长期投资价值给出：评级 + 买入/观望/回避 + 增配/降配/观察 + Price Map（P1/T1/cap）+ 独立加仓约束、逻辑失效及持仓处置条件。市场范围：中国 A 股 + 港股。 先说明普通股回报来源、必要投入与反证，再核现价要求。机制权重只分配研究精力。分判价值、能否新增、持有理由及下一项关键证据。
 
-本次方法修订日期为 2026-12-12。2026-11-17 已同步 canonical §4.1D 已给价报告的中性校准，接续有依据假设、留空复核、观察用途及 §4.1B–D/§5.2A；实际采纳以匹配正文指纹的 adopted handoff 为准。历史市场状态不刷新，隔离估值不提升正式报价。下述采纳记录保留历史接续依据。
+本次方法修订日期为 2026-12-19。2026-11-17 已同步 canonical §4.1D 已给价报告的中性校准，接续有依据假设、留空复核、观察用途及 §4.1B–D/§5.2A；实际采纳以匹配正文指纹的 adopted handoff 为准。历史市场状态不刷新，隔离估值不提升正式报价。下述采纳记录保留历史接续依据。
 
 两价初始采纳日期：2026-10-18；当前方法由已采纳的两价及控制语义接续R22与共享股东分配一致性，版本身份见文件头及最新 adopted 方法副本。未涉及的固定核心参数沿用 canonical。业务数据取证适配日期为 2026-11-22。T1 持仓复评选价修订日期为 2026-11-27。正文历史状态日期：2026-10-11（A/H 最近实际交易日10/9），受限观测按块内日期。与[完整版](investment_framework.md)同步；方法、参数及歧义以完整版为准。
 

@@ -7,6 +7,10 @@
 
 研究计算及发布门禁见 [研究一致性](research-consistency.md)：报告内保留一份可核算输入与程序生成的可见表，校验利润桥、风险归属、基线折扣变化及冻结/解除合取。新runner批次强制检查，新交付为v4 + audit-v7（two-price-controls/v10；已冻结v9仍audit-v6、v8仍audit-v5、v7仍audit-v4、v6仍audit-v3、v1–v5仍audit-v2），忠实报价提取保留；计算检查只拒绝矛盾，不自动更改报价。
 
+冻结普通正文含 `stock-t1-selection: v1` 时，两轨先按共享 §6.4 从经营证据推导复评价格，再对固定现金流反解，正文与复算表同时给出。用 `python3 scripts/research_decision_review.py --t1-selection` 读取字段。可用 `python3 scripts/research_t1_selection.py 复算表.json --currency CNY` 预检，港股用 HKD。最终在原有 check 命令加 `--t1-selection`，render 不加。核对可见正文、相邻报价与经营余量，明确不报时说明替代尝试和补证条件。旧快照不加。
+
+冻结正文另含 `stock-t1-direction: v1` 时，依共享 §6.4 逐分支核反证，正文与 counter 对齐。单变 S 核同向或取整持平，联动时按净额重算，不确定写明取证条件。原字段说明、单股预检及最终 check 命令另加 `--t1-direction`。未启用的旧合同保持原样。
+
 ## 研究假设如何形成
 
 1. 收入、利润率、估值锚分别列低/中/高情景、证据日期、适用口径和最脆弱假设。利润须区分经常经营、一次性收入与估值收益；不得仅复制卖方目标价。
@@ -24,6 +28,8 @@
 - DDM、FCFE等不在FCFF自动计算覆盖范围的方法使用 `valuation.kind=other`，reason 定位专项计算及去重并提供真实未舍入V50。audit-v3及后续的PE模型（含独立权益加减项）使用 `profit_pe`，每情景必填`equity_adjustments`（无调整[]），核利润×真实PE＋权益调整＝股权价值，不将现金折入倍数/利润。旧冻结audit-v2仍按旧接口，确有复合模型用other完整披露，不以折入PE伪装纯PE。audit-v5及后续支持的持续经营非金融FCFF须用dcf_fcff逐年复算，详见研究一致性契约；其它非PE专项算术仍由研究者核对，不能声称程序自动验证DDM/FCFE或经济假设。旧audit-v1…v3的other保留原验证，不追补DCF。
 
 ## 定稿复算
+
+两轨使用带 `<!-- stock-decision-review: v1 -->` 的冻结普通框架时，先核同股共同未解清单，再与本端历史合并审议。其他端可读事实不含其估值和结论。各自独立选择参数，不能从他端区间倒推。按共享 §4.1B、§4.1D、§6.1、§6.4、§6.6 逐项写出证据及反证。把本端数字附在 §7 的 `stock-review-v1` JSON 围栏里，沿用价格地图 v4 和审计 v7。投研提示包含填表说明。手工可执行 `python3 scripts/research_decision_review.py` 读取同版说明。复算时给原 `research_consistency.py check` 追加 `--decision-review`，有冻结请求时追加 `--decision-request <request.json>`，手工红利无请求时追加 `--dividend`。无请求只校验表和本端历史，不能代替旧限制查验。旧冻结不加要求。
 
 两轨按各自已采纳模型完成，沿用共享 §4.1C、§4.1D、§5.2A、§6.4 和适用的 R6。先以本端独立预测定价，再做以下核对。旧冻结批次不追加工具输入或报告字段。
 

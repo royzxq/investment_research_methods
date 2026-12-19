@@ -9,14 +9,14 @@ try:
     from . import earnings_scorecard, research_acceptance, research_consistency, research_control_links, research_neutral, research_valuation, stock_price_map
     from .research_exchange import _strict_json, _report_sections
     from .research_quota import quota_message, log_tail
-    from . import research_review_inputs
+    from . import research_review_inputs, research_decision_review
     from .research_prompt_inputs import review_instructions
     from .research_shared_evidence import regular_bytes
 except ImportError:
     import earnings_scorecard, research_acceptance, research_consistency, research_control_links, research_neutral, research_valuation, stock_price_map
     from research_exchange import _strict_json, _report_sections
     from research_quota import quota_message, log_tail
-    import research_review_inputs
+    import research_review_inputs, research_decision_review
     from research_prompt_inputs import review_instructions
     from research_shared_evidence import regular_bytes
 
@@ -75,6 +75,14 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new):
     else:
         source = Path(__file__).with_name(checker)
         copy(source.parent, checker, hashlib.sha256(source.read_bytes()).hexdigest(), checker)
+    if (frozen.get('decision_review') or {}).get('t1_selection'):
+        checker = 'research_t1_selection.py'
+        if retry:
+            hashes[checker] = ledger[checker]
+            check_workspace(workspace, {checker: ledger[checker]})
+        else:
+            source = Path(__file__).with_name(checker)
+            copy(source.parent, checker, hashlib.sha256(source.read_bytes()).hexdigest(), checker)
     pack = task['data_pack']
     copy(run, pack['path'], pack['sha256'], pack['path'])
     raw = copy(bundle.parent, bundle.name, digest, 'evidence/bundle.json')
@@ -214,6 +222,17 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
                           'R21 只退出深化时填 clearance.stage=waiting_review，保留相应限制。'
                           '重建及逐股复评完成并附证据才可填 rebuild_review_complete 解除。')
     # The stock-only workspace has the frozen evidence, not the repo's scripts.
+    prior = frozen.get('decision_review')
+    if prior is not None:
+        if research_decision_review.common_inputs(prior) != research_decision_review.controls(task):
+            raise ValueError('wrong frozen control projection')
+        control_check += research_decision_review.instructions(prior)
+        if prior.get('t1_selection') and scoped_prompt and (run/'research_t1_selection.py').is_file():
+            currency = 'HKD' if task['code'].endswith('.HK') else 'CNY'
+            draft = (folder / DRAFT).relative_to(run)
+            flag = ' --t1-direction' if prior.get('t1_direction') else ''
+            control_check += (f'提交前另运行 python3 research_t1_selection.py {draft} --currency {currency}{flag}。'
+                              '若边界不成立回查经营与定价依据并修正正文、表和唯一报价。不可倒造支持值。\n')
     control_check += review_instructions(frozen.get('review_guidance'), scoped=True)
     control_check += research_review_inputs.instructions(frozen.get('review_checklist'), task, 'grok')
     previous = folder.parent / SUBMITTED
@@ -227,6 +246,8 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
                 valuation_date=request['valuation_date'], request_created_at=request['created_at'],
                 task_sources=task['sources'], data_pack_meta=task['data_pack_meta'], targets=frozen['targets'],
                 ai_watchlist=frozen['ai_watchlist'], baseline=frozen['research_baseline'], maintenance=frozen['maintenance'])
+    if prior is not None:
+        meta['data_pack_meta'] = research_decision_review.without_opinions(meta['data_pack_meta'])
     if scoped_prompt:
         meta.pop('task_sources')
         meta['data_pack_meta'] = {k:task['data_pack_meta'][k] for k in ('market', 'research_route')
@@ -379,7 +400,7 @@ def _assemble(folder, root, request, task, frozen, bundle_path, digest, failures
         raise ValueError('Grok draft requires nine nonempty research sections')
     sections[0] += '\n\n冻结批次 ' + request['batch_id'] + '。行情包 ' + task['data_pack']['sha256'] + '。共享事实包 ' + digest + '。\n\n'
     sections[0] += '\n'.join(f'- {k} `{v}`' for k, v in frozen['frameworks'].items())
-    # These three blocks have independent validators. Send their failures back together.
+    # These blocks have independent validators. Send their failures back together.
     try:
         earnings = draft['earnings']
         stock_price_map.fields(earnings, {'forecasts', 'forecast_gap', 'reviews'}, 'Grok earnings')
@@ -394,6 +415,12 @@ def _assemble(folder, root, request, task, frozen, bundle_path, digest, failures
             audit, document, root=root, d5_instances=frozen.get('d5_instances', False))
     except ValueError as exc:
         failures.append(f'audit: {exc}')
+    else:
+        if frozen.get('decision_review') is not None:
+            try:
+                research_decision_review.validate(sections[7], audit, document, frozen['decision_review'])
+            except ValueError as exc:
+                failures.append(f'stock-review-v1: {exc}')
     try:
         sections[7] += '\n\n' + research_acceptance.render_block(acceptance, audit, root=root)
     except ValueError as exc:
