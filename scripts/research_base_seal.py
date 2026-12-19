@@ -62,6 +62,10 @@ def fallback_path(run, task_id):
     return run/'execution'/task_id/'quota-fallback.json'
 
 
+def _grok_quota_exhausted(process):
+    return process.get('failure_kind') == 'grok_quota_exhausted' and process.get('retryable') is False
+
+
 def verified_fallback(run, task_id, methods, plan_hash):
     # Pins the originating Grok failure even for another stock still waiting
     # in the same dispatch. The provider error survives restarts of this task.
@@ -104,13 +108,20 @@ def verified_fallback(run, task_id, methods, plan_hash):
             and folder.parent.name == process.get('task_id') and folder.parent.parent.name == 'execution'
             and source.is_relative_to(methods/'output/runs/investment')
             and process.get('status') == 'failed' and process.get('generator') == 'grok'
-            and process.get('failure_kind') == 'grok_quota_exhausted' and process.get('retryable') is False,
+            and _grok_quota_exhausted(process),
             'missing confirmed Grok quota failure')
     for attempt in (path.parent/'grok', path.parent/'grok/retry-1'):
         require(not (attempt/'accepted.json').exists(), 'cannot replace an accepted Grok result')
         if (attempt/'launched.json').exists():
             require(read(attempt/'process.json').get('status') == 'failed', 'Grok attempt not terminal')
     return proof
+
+
+def correction_allows_dsh(process):
+    # Quota exhaustion stops Grok before publication. Other non-retryable
+    # failures may already have published files.
+    return (process.get('status') == 'failed' and process.get('generator') == 'grok'
+            and (process.get('retryable') is True or _grok_quota_exhausted(process)))
 
 
 def dsh_fallback(run, task_id, methods, plan_hash):
@@ -134,9 +145,9 @@ def dsh_fallback(run, task_id, methods, plan_hash):
             and previous == folder.parent/'retry-1/process.json'
             and parent == methods/'output/research_queue/sealed'/f'{run.name}-{task_id}.json'
             and intent['schema_version'] == 'grok-correction/v1' and intent['authorization'].strip()
-            and process.get('status') == 'failed' and process.get('generator') == 'grok'
+            and correction_allows_dsh(process)
             and process.get('task_id') == task_id and process.get('execution_plan_sha256') == plan_hash
-            and process.get('completed_at') and process.get('pid') and process.get('retryable') is True
+            and process.get('completed_at') and process.get('pid')
             and process['correction_of'] == read(previous)['grok_draft_sha256']
             and process['correction_of'] == sha((previous.parent/'runner/grok-draft.json').read_bytes())
             and read(folder/'launched.json')['request_sha256'] == sha((run/'request.json').read_bytes())

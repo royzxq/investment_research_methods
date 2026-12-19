@@ -11,12 +11,12 @@ import uuid
 
 try:
     from . import research_runner as runner
-    from .research_base_seal import BASE_KEYS, ORDERED_KEYS, ORDERED_SEAL, load_original_base
+    from .research_base_seal import BASE_KEYS, ORDERED_KEYS, ORDERED_SEAL, correction_allows_dsh, load_original_base
     from .research_exchange import (_strict_json, _contained_path, load_request,
                                     load_results, seal_schema, _timestamp)
 except ImportError:
     import research_runner as runner
-    from research_base_seal import BASE_KEYS, ORDERED_KEYS, ORDERED_SEAL, load_original_base
+    from research_base_seal import BASE_KEYS, ORDERED_KEYS, ORDERED_SEAL, correction_allows_dsh, load_original_base
     from research_exchange import (_strict_json, _contained_path, load_request,
                                    load_results, seal_schema, _timestamp)
 
@@ -351,7 +351,7 @@ def correct_grok(seal, exchange, methods=ROOT, *, authorization, cli=None, revie
             runner.write_new(folder/'queue-result.json', runner.encode(runner.manifest(request, raw, [result])))
         process = scheduler.require_stopped_process(folder)
         if process.get('status') == 'failed':
-            require(fallback_dsh and process.get('retryable') is True and not cancelled.is_set(),
+            require(fallback_dsh and correction_allows_dsh(process) and not cancelled.is_set(),
                     'Grok correction failed: ' + str(process.get('reason')))
             proof = dict(kind='grok_correction_failed', task_id=task['task_id'],
                          execution_plan_sha256=base['seal']['execution_plan_sha256'],

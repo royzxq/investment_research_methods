@@ -412,6 +412,9 @@ class GrokSupplementTests(unittest.TestCase):
 
     def quota_cli(self):
         self.grok_first()
+        self.write_quota_cli()
+
+    def write_quota_cli(self):
         self.grok_cli.write_text("""#!/usr/bin/env python3
 import sys,json
 if '--help' in sys.argv:
@@ -717,7 +720,7 @@ sys.exit(1)
             recovery.grok_correction(base, self.methods)
         self.assertNotIsInstance(damaged.exception, recovery.CorrectionNeedsReview)
 
-    def corrected_round(self, fallback=False, isolate=False, rollover=False):
+    def prepare_correction(self):
         self.grok_first()
         dispatch = scheduler.run_provider_entry
 
@@ -732,10 +735,14 @@ sys.exit(1)
         with patch.object(scheduler, 'run_provider_entry', side_effect=legacy):
             self.assembled_round(diverge=True, legacy_failure=True)
         self.assertEqual(self.read(self.execution/'dsh-review-route.json')['status'], 'incomplete_pair')
+        return dict(seal=self.seal, exchange=self.exchange, methods=self.methods, authorization='offline correction',
+                    cli=self.clis['grok'], reviewer_cli=self.clis['codex'], dsh_cli=self.clis['dsh'], timeout=15)
+
+    def corrected_round(self, fallback=False, isolate=False, rollover=False):
+        kwargs = self.prepare_correction()
         if fallback:
             (self.root/'deny-tool').touch()
-        kwargs = dict(authorization='offline correction', cli=self.clis['grok'], reviewer_cli=self.clis['codex'],
-                      fallback_dsh=fallback, dsh_cli=self.clis['dsh'], timeout=15)
+            kwargs['fallback_dsh'] = True
         if isolate:
             from datetime import datetime, timedelta
             from itertools import chain, repeat
@@ -750,9 +757,9 @@ sys.exit(1)
                 return dict(check(*args, **kwargs), classification='needs_review', needs_review=True)
             with patch.object(runner, 'framework_compatibility', side_effect=changed), \
                     patch.object(runner, 'stamp', side_effect=clock):
-                return recovery.correct_grok(self.seal, self.exchange, self.methods, **kwargs)
-        wrapper = recovery.correct_grok(self.seal, self.exchange, self.methods, **kwargs)
-        self.assertEqual(wrapper, recovery.correct_grok(self.seal, self.exchange, self.methods, **kwargs))
+                return recovery.correct_grok(**kwargs)
+        wrapper = recovery.correct_grok(**kwargs)
+        self.assertEqual(wrapper, recovery.correct_grok(**kwargs))
         if fallback:
             self.assertIn('interactive approval', self.read(self.execution/'grok/recovery/process.json')['reason'])
             self.assertTrue((self.execution/'dsh/accepted.json').exists())
@@ -764,6 +771,35 @@ sys.exit(1)
         self.assertTrue((self.execution/'dsh/accepted.json').exists())
         self.assertTrue((self.execution/'dsh-review-recovered-route.json').exists())
         return wrapper
+
+    def test_correction_quota_requires_explicit_dsh_fallback(self):
+        kwargs = self.prepare_correction()
+        original = self.seal.read_bytes()
+        self.write_quota_cli()
+        folder = self.execution/'grok/recovery'
+        with self.assertRaisesRegex(ValueError, 'grok_quota_exhausted'):
+            recovery.correct_grok(**kwargs)
+        process = self.read(folder/'process.json')
+        self.assertIs(process['retryable'], False)
+        self.assertEqual(process['failure_kind'], research_grok_draft.QUOTA_EXHAUSTED)
+        self.assertFalse((folder/'dsh-fallback.json').exists())
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
+
+        wrapper = recovery.correct_grok(**kwargs, fallback_dsh=True)
+        ctx = review.seals.load_base(wrapper, self.methods, self.exchange)
+        self.assertEqual(set(ctx['documents']), {'codex', 'dsh'})
+        self.assertEqual(ctx['seal']['quota_fallback']['source'],
+                         recovery.descriptor(folder/'process.json', self.methods))
+        self.assertEqual(original, self.seal.read_bytes())
+        self.assertEqual(wrapper, recovery.correct_grok(**kwargs, fallback_dsh=True))
+
+    def test_correction_publication_failure_blocks_dsh_fallback(self):
+        kwargs = self.prepare_correction()
+        with patch.object(runner, 'publish_pair', side_effect=OSError('publication interrupted')):
+            with self.assertRaisesRegex(ValueError, 'Grok correction failed: publication interrupted'):
+                recovery.correct_grok(**kwargs, fallback_dsh=True)
+        self.assertFalse((self.execution/'grok/recovery/dsh-fallback.json').exists())
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
 
     def test_failed_correction_replaces_only_the_failed_seat(self):
         wrapper = self.corrected_round(fallback=True)
