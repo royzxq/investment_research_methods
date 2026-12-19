@@ -83,6 +83,16 @@ class ReconciliationTests(unittest.TestCase):
         self.assertTrue(out['issues'][0]['candidates'][0]['matches_live_methods'])
         self.assertFalse(out['issues'][0]['candidates'][0]['methods_match'])
 
+    def test_focused_evidence_can_be_later_than_weekly_cutoff(self):
+        record = dict(self.record(), evidence_cutoff='2026-10-11T02:00:00+08:00',
+                      focused_evidence_cutoff='2026-10-11T19:45:00+08:00')
+        path = maintenance.write_handoff(self.root, record)
+        for compare in (None, path):
+            with self.assertRaisesRegex(ValueError, 'later than requested'):
+                reconcile.collect(self.root, cutoff('2026-10-11T19:44:59+08:00'), compare)
+            out = reconcile.collect(self.root, cutoff('2026-10-11T19:45:00+08:00'), compare)
+            self.assertEqual(out['summary']['pending'], 2)
+
     def test_future_handoff_or_changed_source_cannot_be_used(self):
         record = dict(self.record(), evidence_cutoff='2026-10-11T09:00:00+08:00')
         path = maintenance.write_handoff(self.root, record)

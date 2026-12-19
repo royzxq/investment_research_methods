@@ -9,10 +9,11 @@ import argparse
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from contextlib import contextmanager
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -72,10 +73,11 @@ def atomic_json(path, value):
 
 
 @contextmanager
-def queue_lock(root):
+def queue_lock(root, *, shared=False):
     root.mkdir(parents=True, exist_ok=True)
     with (root / 'queue.lock').open('a') as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        mode = fcntl.LOCK_SH if shared else fcntl.LOCK_EX
+        fcntl.flock(stream, mode | fcntl.LOCK_NB)
         try:
             yield
         finally:
@@ -236,11 +238,78 @@ def sync_started(state, methods):
     return rounds
 
 
+def _major_downside(kind, facts):
+    if not isinstance(facts, dict):
+        return False
+    if kind == 'forecast' and set(facts) == {'type'}:
+        return facts['type'] in ('首亏', '续亏', '预亏')
+    if kind == 'forecast':
+        if set(facts) != {'type', 'p_change_min', 'p_change_max'} or facts['type'] != '预减':
+            return False
+        low, high = facts['p_change_min'], facts['p_change_max']
+        return all(type(n) in (float, int) and math.isfinite(n) for n in (low, high)) and low <= high <= -50
+    if not all(type(n) in (float, int) and math.isfinite(n) for n in facts.values()):
+        return False
+    if kind == 'express' and set(facts) == {'yoy_net_profit'}:
+        return facts['yoy_net_profit'] <= -50
+    return kind in ('report', 'express') and set(facts) == {'n_income'} and facts['n_income'] < 0
+
+
+def _held_earnings_exception(entry, started, now):
+    """Only a new dated disclosure in today's immutable request can shorten the interval."""
+    today = now.astimezone(ZONE).date()
+    if (entry.get('valuation_date') != today.isoformat()
+            or not re.fullmatch(r'(SH|SZ)-[0-9]{6}', entry['task_id'])
+            or 'candidate_order' in entry):
+        return None
+    try:
+        request, raw, _ = read_request(Path(entry['request']))
+        created = _timestamp(request['created_at'], 'created_at')
+        if (hashlib.sha256(raw).hexdigest() != entry['request_sha256']
+                or request['batch_id'] != entry['batch_id'] or request['valuation_date'] != today.isoformat()
+                or created.astimezone(ZONE).date() != today or created > now):
+            return None
+        task, = [t for t in request['tasks'] if t['task_id'] == entry['task_id']]
+        if 'earnings_disclosure' not in task['sources']:
+            return None
+        trigger = task['data_pack_meta']['research_trigger']
+        if trigger['event_key'] != entry['event_key']:
+            return None
+        code = entry['task_id'].split('-')[1]
+        source = trigger['evidence']['earnings_disclosure']
+        since = max(started.astimezone(ZONE).date(), date.fromisoformat(source['anchor_date']))
+        for key, event in source['events'].items():
+            try:
+                if not event.get('held_as_of') or not event.get('downside'):
+                    continue
+                market, ticker, kind, period = key.split(':')
+                if (market != 'A' or ticker != code or period != event['period_end']
+                        or not re.fullmatch(r'[0-9]{8}', period) or not re.fullmatch(r'[0-9]{8}', event['ann_date'])):
+                    continue
+                date.fromisoformat(f'{period[:4]}-{period[4:6]}-{period[6:]}')
+                ann = event['ann_date']
+                announced = date.fromisoformat(f'{ann[:4]}-{ann[4:6]}-{ann[6:]}')
+                held = date.fromisoformat(event['held_as_of'])
+                notified = date.fromisoformat(event['notified_on'])
+                if (since < announced <= notified <= today and today - RESEARCH_INTERVAL <= held <= today
+                        and (kind == 'forecast' or period <= ann)
+                        and _major_downside(kind, event['downside'])):
+                    return dict(event=key, announced=ann, held_as_of=held.isoformat(), downside=event['downside'])
+            except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+                # Each disclosure must qualify independently. An invalid sibling is not a veto.
+                continue
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
+        # Incomplete legacy or damaged proof must never shorten the original interval.
+        return None
+    return None
+
+
 def cooldown_until(state, entry, now):
     previous = state['last_started'].get(entry['task_id'])
     if previous:
-        eligible = _timestamp(previous['started_at'], 'research started_at') + RESEARCH_INTERVAL
-        if now < eligible:
+        started = _timestamp(previous['started_at'], 'research started_at')
+        eligible = started + RESEARCH_INTERVAL
+        if now < eligible and not _held_earnings_exception(entry, started, now):
             return eligible.astimezone(ZONE).isoformat()
     return None
 
@@ -710,6 +779,9 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
             continue
         receipt = dict(generator=generator, manifest=str(result_manifest.relative_to(methods)),
                        manifest_sha256=hashlib.sha256(result_manifest.read_bytes()).hexdigest(), actual_model=model)
+        if (generator == 'grok' and not supplement and attempt == 2 and result['status'] == 'failed'
+                and process.get('failure_kind') == research_grok_draft.ATTEMPTS_EXHAUSTED):
+            receipt.update(failure_kind=process['failure_kind'], reason=result['reason'])
         if (generator == 'grok' and result['status'] == 'failed'
                 and process.get('failure_kind') == research_grok_draft.QUOTA_EXHAUSTED):
             receipt.update(failure_kind=process['failure_kind'], reason=result['reason'])
@@ -763,15 +835,18 @@ def review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
     failures = []
     for entry in state['entries'].values():
         task_id = entry['task_id']
-        if (entry.get('grok_supplement', {}).get('status') != 'incomplete_pair'
+        third = 'dsh' if entry.get('research_order') == research_runtime.GROK_FIRST else 'grok'
+        if (entry.get(third + '_supplement', {}).get('status') != 'incomplete_pair'
                 or entry['status'] != 'completed' or (task_id, entry['event_key']) in held
                 or cancelled.is_set()):
             continue
         base = Path(entry['sealed'])
         wrappers = [p for p in base.parent.glob(base.stem+'-recovery-*.json')
-                    if not p.stem.endswith('-grok-pricing')]
+                    if not p.stem.endswith(('-grok-pricing', '-dsh-pricing'))]
+        if third == 'dsh':
+            wrappers = [p for p in wrappers if p.stem == base.stem + '-recovery-grok']
         restore = base.with_name(base.stem+'-publication-restore.json')
-        if restore.exists():
+        if third == 'grok' and restore.exists():
             wrappers.append(restore)
         if not wrappers:
             continue
@@ -781,17 +856,18 @@ def review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
             request, raw, _ = read_request(Path(entry['request']))
             run = methods/'output/runs/investment'/request['valuation_date']/request['batch_id']
             route = research_grok_review.live_route(wrappers[0], run, request, task_id, methods)
-            dest = research_grok_review.route_file(run, task_id).with_name('grok-review-recovered-route.json')
+            dest = research_grok_review.route_file(run, task_id, third).with_name(f'{third}-review-recovered-route.json')
             research_grok_review.record(dest, route)
-            entry['grok_recovered_route'] = str(dest)
+            entry[third + '_recovered_route'] = str(dest)
             supplement = dict(status=route['status'])
             if route['status'] == 'triggered':
-                status, receipt = run_provider_entry(entry, 'grok', request, raw, run, methods, clis,
-                                                     timeout, cancelled, event_log, run_id, grok_quota=grok_quota)
+                status, receipt = run_provider_entry(entry, third, request, raw, run, methods, clis,
+                                                     timeout, cancelled, event_log, run_id, grok_quota=grok_quota,
+                                                     supplement=True)
                 supplement = dict(status=status, **receipt)
         except (ValueError, OSError) as exc:
             supplement = dict(status='failed', reason=str(exc))
-        entry['grok_supplement'] = supplement
+        entry[third + '_supplement'] = supplement
         if supplement['status'] in ('failed', 'skipped_quota_exhausted'):
             failures.append(dict(task_id=task_id, **supplement))
         atomic_json(state_root/'state.json', state)
@@ -902,8 +978,15 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
             if not cli or not os.access(cli, os.X_OK):
                 raise ValueError(f'{generator} executable unavailable; no quota reserved')
             preflight_profile(cli, profile, methods, codex_check=check_codex_cli)
-        reserve(state, now, held=held)
+        selected = reserve(state, now, held=held)
         atomic_json(state_path, state)
+        for entry in selected:
+            previous = state['last_started'].get(entry['task_id'])
+            if previous:
+                started = _timestamp(previous['started_at'], 'research started_at')
+                if now < started + RESEARCH_INTERVAL:
+                    journal(event_log, 'held_earnings_admitted', run_id=run_id, task_id=entry['task_id'],
+                            batch_id=entry['batch_id'], details=_held_earnings_exception(entry, started, now))
         journal(event_log,'quota_reserved',run_id=run_id,details=dict(
             used=len(state['days'][now.date().isoformat()]),
             selected=[dict(task_id=e['task_id'],priority=e['priority'])
@@ -913,6 +996,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         contexts, jobs, outcomes, errors = {}, deque(), {}, {}
         consumers, sealed, bindings, thirds = {}, {}, {}, {}
         supplement_failures = []
+        partial_successes = []
         def persist_entry(entry, error=None):
             if error is not None:
                 entry.update(status='interrupted', error=str(error))
@@ -1023,20 +1107,27 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                                 continue
                             if generator == 'codex' and chain and not cancelled.is_set():
                                 continuations.append((entry, chain[0], request, raw, run))
-                            if (binding and generator == 'grok'
-                                    and results['grok'][1].get('failure_kind') == research_grok_draft.QUOTA_EXHAUSTED):
-                                # Save the substitution before queuing DSH. A restart
-                                # resumes that seat, even if today's quota is fresh.
+                            if (binding and generator == 'grok' and results['grok'][1].get('failure_kind') in (
+                                    research_grok_draft.QUOTA_EXHAUSTED, research_grok_draft.ATTEMPTS_EXHAUSTED)):
+                                # Keep the failed attempt for restart without binding
+                                # an interrupted substitution or sealing a partial pair.
+                                if cancelled.is_set():
+                                    continue
                                 status, receipt = results['grok']
                                 source = grok_quota.source
                                 if status == 'failed':
                                     source = grok_quota.evidence((methods/receipt['manifest']).parent, methods)
                                 proof = dict(task_id=task_id, execution_plan_sha256=binding['execution_plan_sha256'],
                                              source=source)
+                                if receipt['failure_kind'] == research_grok_draft.ATTEMPTS_EXHAUSTED:
+                                    proof.update(kind=receipt['failure_kind'], first=grok_quota.evidence(
+                                        run/'execution'/task_id/'grok', methods))
                                 seals = research_grok_review.seals
                                 research_grok_review.record(seals.fallback_path(run, task_id), proof)
                                 bindings[task_id] = seals.ordered_binding(run, request, raw, task_id, methods)
                                 entry['grok_fallback'] = dict(status=status, **receipt)
+                                journal(event_log, 'grok_fallback', run_id=run_id, task_id=task_id,
+                                        batch_id=entry['batch_id'], details=entry['grok_fallback'])
                                 consumers[task_id], thirds[task_id] = ('dsh',), None
                                 continuations.append((entry, 'dsh', request, raw, run))
                                 continue
@@ -1051,6 +1142,14 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                             if task_id not in sealed and all(g in results for g in base):
                                 # Publish the pair before any conditional review.
                                 seal_entry(entry, state_root, request, results, event_log, run_id, binding)
+                                missing = [g for g in base if results[g][0] != 'completed']
+                                if entry['status'] == 'completed' and missing:
+                                    issue = dict(task_id=task_id, missing=missing,
+                                        reasons=[_strict_json((methods/results[g][1]['manifest']).read_bytes(),
+                                            'failed provider')['results'][0]['reason'] for g in missing])
+                                    partial_successes.append(issue)
+                                    journal(event_log, 'partial_success', run_id=run_id, task_id=task_id,
+                                            batch_id=entry['batch_id'], status='partial_success', details=issue)
                                 sealed[task_id] = entry['status']
                                 if third:
                                     key = third + '_supplement'
@@ -1087,9 +1186,11 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         supplement_failures.extend(review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                                                           held, event_log, run_id, grok_quota))
         journal(event_log,'finished',run_id=run_id,details=dict(deferred=len(pending), failures=failures,
-                                                               supplement_failures=supplement_failures))
+                                                               supplement_failures=supplement_failures,
+                                                               partial_successes=partial_successes))
         return dict(mode='run', used=len(state['days'].get(now.date().isoformat(), {})),
                     deferred=len(pending), rejected=rejected, failures=failures, supplement_failures=supplement_failures,
+                    partial_successes=partial_successes,
                     manual_held=manual_held, cooldown_skipped=cooldown_skipped)
 
 

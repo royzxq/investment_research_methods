@@ -62,6 +62,10 @@ def fallback_path(run, task_id):
     return run/'execution'/task_id/'quota-fallback.json'
 
 
+def _grok_quota_exhausted(process):
+    return process.get('failure_kind') == 'grok_quota_exhausted' and process.get('retryable') is False
+
+
 def verified_fallback(run, task_id, methods, plan_hash):
     # Pins the originating Grok failure even for another stock still waiting
     # in the same dispatch. The provider error survives restarts of this task.
@@ -70,6 +74,30 @@ def verified_fallback(run, task_id, methods, plan_hash):
         return None
     require(not path.is_symlink(), 'invalid quota fallback path')
     proof = read(path)
+    # v3 calls this slot quota_fallback. Only the original untagged proof is
+    # transferable across listings. Retry exhaustion is local to this stock.
+    if isinstance(proof, dict) and proof.get('kind') == 'grok_attempts_exhausted':
+        fields(proof, {'task_id', 'execution_plan_sha256', 'source', 'first', 'kind'}, 'retry fallback')
+        require(proof['task_id'] == task_id and proof['execution_plan_sha256'] == plan_hash,
+                'retry fallback plan mismatch')
+        first = path.parent/'grok'
+        for n, (folder, key) in enumerate(((first, 'first'), (first/'retry-1', 'source')), 1):
+            src, data = _artifact(proof[key], methods, 'Grok failed attempt')
+            process = _strict_json(data, 'Grok failed process')
+            entry = read(folder/'entry.json')
+            claim = read(folder/'launched.json')
+            require(src == folder/'process.json' and not (folder/'accepted.json').exists()
+                    and process.get('generator') == 'grok' and process.get('task_id') == task_id
+                    and process.get('execution_plan_sha256') == plan_hash and process.get('attempt') == n
+                    and process.get('status') == 'failed' and process.get('completed_at')
+                    and process.get('retryable') is (n == 1)
+                    and process.get('failure_kind') == (None if n == 1 else proof['kind'])
+                    and type(process.get('pid')) is int and process['pid'] > 0
+                    and claim['request_sha256'] == sha((run/'request.json').read_bytes())
+                    and all(process[k] == entry[k] for k in ('task_id','generator','status','reason','started_at','completed_at'))
+                    and entry['report'] is None and entry['price_map'] is None,
+                    'retry fallback requires two failed Grok attempts for this task')
+        return proof
     fields(proof, {'task_id', 'execution_plan_sha256', 'source'}, 'quota fallback')
     require(proof['task_id'] == task_id and proof['execution_plan_sha256'] == plan_hash,
             'quota fallback plan mismatch')
@@ -80,12 +108,54 @@ def verified_fallback(run, task_id, methods, plan_hash):
             and folder.parent.name == process.get('task_id') and folder.parent.parent.name == 'execution'
             and source.is_relative_to(methods/'output/runs/investment')
             and process.get('status') == 'failed' and process.get('generator') == 'grok'
-            and process.get('failure_kind') == 'grok_quota_exhausted' and process.get('retryable') is False,
+            and _grok_quota_exhausted(process),
             'missing confirmed Grok quota failure')
     for attempt in (path.parent/'grok', path.parent/'grok/retry-1'):
         require(not (attempt/'accepted.json').exists(), 'cannot replace an accepted Grok result')
         if (attempt/'launched.json').exists():
             require(read(attempt/'process.json').get('status') == 'failed', 'Grok attempt not terminal')
+    return proof
+
+
+def correction_allows_dsh(process):
+    # Quota exhaustion stops Grok before publication. Other non-retryable
+    # failures may already have published files.
+    return (process.get('status') == 'failed' and process.get('generator') == 'grok'
+            and (process.get('retryable') is True or _grok_quota_exhausted(process)))
+
+
+def dsh_fallback(run, task_id, methods, plan_hash):
+    # A later authorized correction cannot change the original v3 binding.
+    original = verified_fallback(run, task_id, methods, plan_hash)
+    folder = run/'execution'/task_id/'grok/recovery'
+    path = folder/'dsh-fallback.json'
+    if not path.exists() or original:
+        return original
+    proof = read(path)
+    fields(proof, {'kind', 'task_id', 'execution_plan_sha256', 'source', 'intent'}, 'correction fallback')
+    require(not path.is_symlink() and proof['kind'] == 'grok_correction_failed'
+            and proof['task_id'] == task_id and proof['execution_plan_sha256'] == plan_hash,
+            'invalid correction fallback')
+    src, raw = _artifact(proof['source'], methods, 'Grok correction failure')
+    authorization, data = _artifact(proof['intent'], methods, 'Grok correction intent')
+    process, intent = _strict_json(raw, 'correction'), _strict_json(data, 'intent')
+    parent, _ = _artifact(intent['base_seal'], methods, 'original sealed pair')
+    previous, _ = _artifact(intent['previous'], methods, 'original failed retry')
+    require(src == folder/'process.json' and authorization == folder/'intent.json'
+            and previous == folder.parent/'retry-1/process.json'
+            and parent == methods/'output/research_queue/sealed'/f'{run.name}-{task_id}.json'
+            and intent['schema_version'] == 'grok-correction/v1' and intent['authorization'].strip()
+            and correction_allows_dsh(process)
+            and process.get('task_id') == task_id and process.get('execution_plan_sha256') == plan_hash
+            and process.get('completed_at') and process.get('pid')
+            and process['correction_of'] == read(previous)['grok_draft_sha256']
+            and process['correction_of'] == sha((previous.parent/'runner/grok-draft.json').read_bytes())
+            and read(folder/'launched.json')['request_sha256'] == sha((run/'request.json').read_bytes())
+            and read(folder/'entry.json')['status'] == 'failed' and not (folder/'accepted.json').exists(),
+            'DSH requires a failed, authorized Grok correction')
+    base = load_original_base(parent, methods, Path(read(parent)['request']).parent)
+    require(set(base['documents']) == {'codex'} and base['entries']['grok']['status'] == 'failed'
+            and base['seal']['execution_plan_sha256'] == plan_hash, 'cannot replace an accepted seat')
     return proof
 
 
@@ -103,7 +173,7 @@ def ordered_binding(run, request, raw, task_id, methods):
     return dict(execution_plan_sha256=digest, quota_fallback=verified_fallback(run, task_id, methods, digest))
 
 
-def verify_ordered_receipts(run, seal, entries, methods, request_path):
+def verify_ordered_receipts(run, seal, entries, methods, request_path, *, corrected_grok=False):
     # A v2 request names the original seats. Only an authenticated v3 plan
     # can substitute Grok for the second seat, never a hand-edited v2 seal.
     task = seal['task_id']
@@ -113,6 +183,8 @@ def verify_ordered_receipts(run, seal, entries, methods, request_path):
         folder = run/'execution'/task/generator
         path = _contained_path(methods, item['manifest'], 'ordered manifest')
         attempt = folder/'retry-1' if (folder/'retry-1/entry.json').exists() else folder
+        if corrected_grok and generator == 'grok':
+            attempt = folder/'recovery'
         entry = entries[generator]
         require(path == attempt/'queue-result.json' and read(attempt/'entry.json') == entry,
                 'ordered result differs from terminal attempt')

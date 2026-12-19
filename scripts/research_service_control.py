@@ -1,5 +1,7 @@
 """Reload or pause the installed research schedule without cancelling research."""
 import argparse
+from contextlib import contextmanager
+import fcntl
 import os
 from pathlib import Path
 import plistlib
@@ -16,6 +18,18 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@contextmanager
+def _service_control_lock():
+    path = ROOT / 'output/locks/research-service.lock'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('a') as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError('另一个启停命令正在执行，请稍后重试。') from exc
+        yield
+
+
 def _known_calendar(value):
     # Both deployed legacy schedules and the current renderer remain valid.
     # Exact integer checks exclude bool, which compares equal to 0/1 in Python.
@@ -27,6 +41,16 @@ def _known_calendar(value):
             and all(isinstance(item, dict) and set(item) == {'Minute'}
                     and type(item['Minute']) is int and item['Minute'] == minute
                     for item, minute in zip(value, (0, 15, 30, 45))))
+
+
+def _loaded_service(target):
+    current = subprocess.run(['launchctl', 'print', target], capture_output=True,
+                             text=True, timeout=30)
+    if current.returncode == 0:
+        return current.stdout
+    if current.returncode == 113 and 'Could not find service' in current.stderr:
+        return None
+    raise RuntimeError(f'无法确认服务状态：{current.stderr.strip()}')
 
 
 def manage(action):
@@ -52,18 +76,20 @@ def manage(action):
                 or 'StartInterval' in settings):
             raise ValueError('已安装 plist 不符合每日05:00排期，请按 deploy/README.md 重新安装。')
     try:
-        # Prevent a scheduled invocation from claiming work between print and bootout.
-        with queue_lock(ROOT / 'output/research_queue'):
-            current = subprocess.run(['launchctl', 'print', target], capture_output=True,
-                                     text=True, timeout=30)
-            loaded = current.returncode == 0
-            if not loaded and not (current.returncode == 113 and 'Could not find service' in current.stderr):
-                raise RuntimeError(f'无法确认服务状态：{current.stderr.strip()}')
+        # Serialize launchctl changes while the shared queue lock excludes research writers.
+        with _service_control_lock(), queue_lock(ROOT / 'output/research_queue', shared=True):
+            current = _loaded_service(target)
+            loaded = current is not None
             if loaded:
-                if re.search(r'^\s*(?:pid = [1-9]\d*|state = running)\s*$', current.stdout, re.M):
+                if re.search(r'^\s*(?:pid = [1-9]\d*|state = running)\s*$', current, re.M):
                     raise RuntimeError('研究仍在运行，本次未启停服务；请等待完成后重试。')
-                subprocess.run(['launchctl', 'bootout', '--wait', target], check=True,
-                               capture_output=True, text=True, timeout=30)
+                try:
+                    subprocess.run(['launchctl', 'bootout', '--wait', target], check=True,
+                                   capture_output=True, text=True, timeout=30)
+                except subprocess.CalledProcessError:
+                    # Another launchctl caller may already have unloaded the service.
+                    if action != 'stop' or _loaded_service(target) is not None:
+                        raise
             if action == 'stop':
                 return '研究定时服务已停止，plist和全部台账保留。' if loaded else '研究定时服务未加载，plist和全部台账保留。'
             subprocess.run(['launchctl', 'enable', target], check=True,

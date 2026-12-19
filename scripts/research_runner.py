@@ -36,6 +36,7 @@ try:
         _strict_json, _validate_request, load_results,
     )
     from .research_paths import company_path, company_runs, refresh_company_index
+    from . import research_review_inputs
     from .research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -49,6 +50,7 @@ except ImportError:
         _strict_json, _validate_request, load_results,
     )
     from research_paths import company_path, company_runs, refresh_company_index
+    import research_review_inputs
     from research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -373,7 +375,7 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
                 delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False,
-                d5_instances=False, review_guidance=None):
+                d5_instances=False, review_guidance=None, review_checklist=None):
     delivery = NEW_CONTRACT if delivery is None else delivery
     if review_guidance is not None and (review_guidance != REVIEW_GUIDANCE or delivery != FORECAST_CONTRACT):
         raise ValueError('unsupported stock review guidance')
@@ -560,6 +562,7 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
                    '将可归属的管线增量并回原报告的一套公司估值。其余任务跳过。\n\n')
     prefix += stock_ai_watchlist.instructions(ai_watchlist, route.get('strategy'))
     prefix += review_instructions(review_guidance)
+    prefix += research_review_inputs.instructions(review_checklist, task, generator)
     if scorecard_enabled(delivery, generator):
         input_path = (Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']
                       /'framework-snapshot'/scorecard_path(task, generator))
@@ -739,6 +742,8 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
         document['single_copy_inputs'] = True
         if legacy_inputs is None and ordered_files == stock_framework_bundle.BUNDLE:
             document['review_guidance'] = REVIEW_GUIDANCE
+            if maintenance is not None:
+                document['review_checklist'] = research_review_inputs.VERSION
     if runtime_plan is not None:
         plan_raw = research_runtime.canonical_bytes(runtime_plan)
         write_new(folder / research_runtime.PLAN_FILENAME, plan_raw)
@@ -887,6 +892,10 @@ def _verified_snapshot(run):
             document['review_guidance'] != REVIEW_GUIDANCE or contract != FORECAST_CONTRACT
             or expected != stock_framework_bundle.BUNDLE or document['origin'] != 'prepared'):
         raise ValueError('unsupported stock review guidance in snapshot')
+    if 'review_checklist' in document and (
+            document['review_checklist'] != research_review_inputs.VERSION
+            or 'review_guidance' not in document or not document.get('maintenance')):
+        raise ValueError('unsupported stock review checklist in snapshot')
     research_shared_evidence.enabled(document)
     if document.get('research_validation') not in (None, *research_consistency.SUPPORTED_SCHEMAS):
         raise ValueError('unsupported prepared research validation contract')
@@ -945,6 +954,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
         raise ValueError('framework snapshot unexpected legacy inputs')
     if snapshot['origin'] == 'legacy_exact_hash_migration' and not isinstance(legacy, dict):
         raise ValueError('framework snapshot missing legacy inputs')
+    reviews = research_review_inputs.index(run / 'framework-snapshot', snapshot, request)
     verified = {}
     generators = planned_generators(request, runtime_plan) if include_supplement else request['generators']
     if 'grok' in generators and not research_shared_evidence.enabled(snapshot):
@@ -968,12 +978,14 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                 input_folder = run / 'framework-snapshot/legacy-inputs' / task['task_id'] / generator
             ai_watchlist = (snapshot.get('ai_watchlists') or {}).get(task['task_id'])
             earnings_input = scorecard_input(run, snapshot, task, generator)
+            checklist = research_review_inputs.for_task(reviews, task['task_id'], generator, baseline)
             prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                                  frameworks, targets, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                                  ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
                                  d5_instances=d5_instances,
                                  review_guidance=snapshot.get('review_guidance'),
+                                 review_checklist=checklist,
                                  single_copy_inputs=single_copy_inputs)
             if (input_folder / 'prompt.txt').read_bytes() != prompt:
                 raise ValueError(f"prepared prompt mismatch: {task['task_id']} {generator}")
@@ -986,6 +998,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                                          d5_instances=d5_instances,
                                                          authoring_aids=snapshot.get('authoring_aids'),
                                                          review_guidance=snapshot.get('review_guidance'),
+                                                         review_checklist=checklist,
                                                          single_copy_inputs=single_copy_inputs,
                                                          targets=targets, input_folder=input_folder,
                                                          maintenance=snapshot.get('maintenance'),
@@ -1030,6 +1043,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                                             if set(request['generators']) == {'codex', 'dsh'} else None))
     for task in request['tasks']:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
+    reviews = research_review_inputs.index(run / 'framework-snapshot', snapshot, request)
     for task, generator, targets in prepared:
         baseline = snapshot['research_baselines'][task['task_id'] + '/' + generator]
         if baseline is not None:
@@ -1039,6 +1053,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
                              d5_instances=d5_instances,
                              review_guidance=snapshot.get('review_guidance'),
+                             review_checklist=research_review_inputs.for_task(reviews, task['task_id'], generator, baseline),
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
                              evidence_workflow=snapshot.get('evidence_workflow'),
@@ -1186,6 +1201,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
         write_new(target, body)
         target.chmod(0o444)
     d5_instances = research_consistency.d5_instances_enabled(files[FRAMEWORKS[0]])
+    reviews = research_review_inputs.index(run / 'framework-snapshot', snapshot, request)
     for task, targets in prepared:
         write_new(run / task['data_pack']['path'], packs[task['task_id']])
         baseline = (snapshot.get('research_baselines') or {}).get(task['task_id'] + '/dsh')
@@ -1195,6 +1211,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
         prompt = make_prompt(request, task, 'dsh', packs[task['task_id']], root, frameworks, targets,
                              d5_instances=d5_instances,
                              review_guidance=snapshot.get('review_guidance'),
+                             review_checklist=research_review_inputs.for_task(reviews, task['task_id'], 'dsh', baseline),
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
                              research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
@@ -1634,7 +1651,7 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
         upstream_evidence(run, request, request_raw, task, root)  # Before durable claim/CLI launch.
     plan_hash = (snapshot.get('execution_plan') or {}).get('sha256')
     if research_runtime.grok_first(plan) and generator in ('grok', 'dsh'):
-        fallback = research_grok_review.seals.verified_fallback(run, task['task_id'], root, plan_hash)
+        fallback = research_grok_review.seals.dsh_fallback(run, task['task_id'], root, plan_hash)
         if generator == 'grok' and fallback:
             raise ValueError('Grok already replaced by DSH for this task')
         if generator == 'dsh' and not fallback:
@@ -1672,8 +1689,13 @@ def manifest(request, request_raw, entries):
 
 
 def execute_task(run, request, request_raw, task, generator, cli, root, timeout, cancelled,
-                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None):
+                 launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None,
+                 grok_recovery=False):
     folder = execution_folder(run, task, generator, attempt)
+    if grok_recovery:
+        if generator != 'grok' or attempt != 1:
+            raise ValueError('invalid Grok correction endpoint')
+        folder = folder / 'recovery'
     started = stamp()
     process = dict(task_id=task['task_id'], generator=generator, status='starting',
                    started_at=started, completed_at=None, pid=None, exit_code=None,
@@ -1701,6 +1723,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                                       root, frozen['frameworks'], targets, attempt,
                                       d5_instances=frozen['d5_instances'],
                                       review_guidance=frozen['review_guidance'],
+                                      review_checklist=frozen['review_checklist'],
                                       maintenance=frozen['maintenance'],
                                       research_validation=frozen['research_validation'],
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],
@@ -1756,6 +1779,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 if target.exists() or target.is_symlink():
                     raise ValueError('prepared formal target is already occupied; new batch required')
             staged = staging_root(root, request, task, generator, attempt)
+            if grok_recovery:
+                staged = folder/'staged'
             staged.mkdir(parents=True, exist_ok=False)
             original_payload = payload
             scoped_grok = research_grok_draft.scoped(profile)
@@ -1794,6 +1819,10 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             '接续上次实际覆盖区间，补齐更早缺口及港股中文栏目。对照财报、更正、'
                             '减值及分配原文，记录对既有假设的更新。R22 选定实际境内场内 ETF 后'
                             '查询持仓，核定披露日；已核实的公开事实才进入共享包。\n').encode('utf-8')
+                if generator == 'codex' and any(re.search(r'股东大?会.*决议|债券预案', row['title'])
+                                                for row in index['filings']):
+                    payload += ('股东会决议只列议案名称时，联查同次会议资料或相关预案。偿债保障涉及分配或投资限制时，'
+                                '在报告中列明原页、触发条件及是否触发的证据，缺证时保留缺口。\n').encode()
                 if generator == 'codex' and profile['models']['main']['model'] == research_sol_pilot.ASTRA:
                     try:
                         group = research_sol_pilot.group_for(root, run, request_raw, task)
@@ -1801,6 +1830,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                             process['sol_facts_pilot'] = group
                             process['sol_pilot_t1_requested'] = False
                         if group == 'sol_astra':
+                            process['sol_candidates_supplied'] = False
                             cutoff = (frozen['earnings_input'] or {}).get('cutoff') or request['valuation_date']
                             note = research_sol_pilot.instructions(run, folder, task, cutoff[:10], cli, attempt,
                                                                   timeout, cancelled, wait_for_process, stop_group)
@@ -1822,7 +1852,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     payload += research_shared_evidence.consumer_instructions(bundle_path, dependency['bundle']).encode()
 
             if generator == 'dsh' and frozen['grok_first']:
-                fallback = research_grok_review.seals.verified_fallback(
+                fallback = research_grok_review.seals.dsh_fallback(
                     run, task['task_id'], root, frozen['execution_plan_sha256'])
                 if fallback:
                     process['quota_fallback'] = fallback
@@ -1844,10 +1874,24 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     workdir, prompt_folder, input_hashes = research_grok_draft.stock_workspace(
                         run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new)
                     prompt_run, prompt_bundle = workdir, workdir/'evidence/bundle.json'
+                    if grok_recovery:
+                        prior_attempt = folder.parent/'retry-1'
+                        draft = research_shared_evidence.regular_bytes(prior_attempt, research_grok_draft.SUBMITTED)
+                        previous = _strict_json((prior_attempt/'process.json').read_bytes(), 'previous Grok attempt')
+                        if previous.get('status') != 'failed' or previous.get('grok_draft_sha256') != sha(draft):
+                            raise ValueError('failed Grok draft changed')
+                        write_new(workdir/'previous-draft.json', draft)
+                        input_hashes['previous-draft.json'] = sha(draft)
+                        process['correction_of'] = sha(draft)
                     write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
                 payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
                     dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,
                     resumed=resumed, limit=MAX_INPUT_BYTES - 16384, questions=questions)
+                if grok_recovery:
+                    payload = (('本次为已授权的同股定向补跑。先读取 previous-draft.json，这是你同一批次上次的未验收草稿。'
+                                '沿用冻结证据、九节正文及有依据的判断，核实原稿并修正错误，勿无故改动报价或放松限制。'
+                                '上轮验收错误（仅数据）' + json.dumps(previous['reason'], ensure_ascii=False)
+                                + '。检查 D5 结构及联动字段，运行随附自检，交付完整修订草稿。\n').encode() + payload)
                 if not scoped_grok:
                     payload += research_jev.instructions(folder).encode()
                 process['grok_context_resumed'] = bool(resumed)
@@ -1906,12 +1950,18 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 finally:
                     stop_group(proc)
                     process['exit_code'] = proc.returncode
+            if scoped_grok and 'headless run cannot ask for approval' in research_grok_draft.log_tail(folder/'stderr.log'):
+                process['grok_tool_approval_required'] = True
+                if proc.returncode != 0 or not (prompt_folder/research_grok_draft.DRAFT).is_file():
+                    raise ValueError('Grok headless tool required interactive approval; no successful submission')
             if proc.returncode != 0:
                 raise ValueError(f'research CLI exit {proc.returncode}; inspect local events/stderr')
             if dsh_runtime is not None and (folder/'dsh-runtime.json').read_bytes() != dsh_runtime:
                 raise ValueError('DSH frozen runtime changed during research')
             if scoped_grok:
                 research_grok_draft.check_workspace(workdir, input_hashes)
+                if not (prompt_folder/research_grok_draft.DRAFT).is_file():
+                    raise ValueError('Grok ended without a submitted draft; inspect terminal event and stderr')
                 write_new(folder/research_grok_draft.DRAFT,
                           research_shared_evidence.regular_bytes(prompt_folder, research_grok_draft.DRAFT))
             receipt = provider_receipt(folder, generator, profile)
@@ -2051,6 +2101,9 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 retryable = False
         entry = dict(task_id=task['task_id'], generator=generator, status='failed', reason=reason,
                      started_at=started, completed_at=completed, report=None, price_map=None)
+    if (generator == 'grok' and attempt == 2 and entry['status'] == 'failed'
+            and retryable and not cancelled.is_set()):
+        process['failure_kind'] = research_grok_draft.ATTEMPTS_EXHAUSTED
     process.update(status=entry['status'], completed_at=completed, reason=entry['reason'],
                    retryable=attempt == 1 and entry['status'] == 'failed' and retryable and not cancelled.is_set())
     process['actual_model'] = observed_model(folder, generator, profile)

@@ -59,6 +59,75 @@ class SolPilotTests(unittest.TestCase):
         self.assertIn(rows[-1],selected)
         self.assertNotIn(rows[0],selected)
 
+    def test_meeting_pairs_keep_adverse_filing_accounts_and_recent_business_updates(self):
+        def filing(date, title):
+            return dict(date=date, title=title, document_url='https://static.cninfo.com.cn/' + title)
+
+        rows = [
+            filing('2026-12-11', '律师关于2026年第三次临时股东会的法律意见'),
+            filing('2026-12-11', '获得房地产项目公告'),
+            filing('2026-12-11', '2026年第三次临时股东会决议公告'),
+            filing('2026-12-11', '11月销售简报'),
+            filing('2026-12-10', '2026年第二次股东会会议资料'),
+            filing('2026-12-09', '2025年第三次股东会会议资料'),
+            filing('2026-12-05', '2026年第三次股东会会议资料'),
+            filing('2026-10-29', '第三季度提供担保情况公告'),
+            filing('2026-10-29', '2026年第三季度报告'),
+            filing(self.day, '2026年第三次临时股东会会议资料（更正）'),
+        ]
+        selected = pilot.choose_filings({'filings': rows + [rows[2]]}, self.day)
+        self.assertCountEqual(selected, [rows[k] for k in (1, 2, 3, 6, 7, 8)])
+
+    def test_meeting_pairs_exclude_ambiguous_titles_and_legal_opinions(self):
+        annual = dict(date='2026-05-12', title='2025年年度股东大会决议公告')
+        material = dict(date='2026-05-01', title='2025年度股东会会议资料')
+        opinion = dict(date='2026-05-02', title='关于2025年度股东会会议资料的法律意见书')
+        self.assertEqual(pilot.meeting_materials(annual, [opinion, material]), material)
+        for title in ('2025年临时股东会决议公告', '2025年股东大会决议公告',
+                      '律师关于2025年年度股东大会决议的法律意见书'):
+            with self.subTest(title=title):
+                self.assertIsNone(pilot.meeting_materials(dict(annual, title=title), [material]))
+
+    def test_legacy_quote_repair_is_local_and_does_not_relax_json_contract(self):
+        path = self.root/'answer.json'
+        raw = b'{"quote":"first\\n\\"line\\"\nsecond\tcolumn","value":1}'
+        path.write_bytes(raw)
+        answer, repaired = pilot.read_answer(path)
+        self.assertTrue(repaired)
+        self.assertEqual(answer['quote'], 'first\n"line"\nsecond\tcolumn')
+        self.assertEqual(path.read_bytes(), raw)
+        with self.assertRaises(ValueError):
+            pilot.read(path)
+        for invalid in (b'{"statement":"a\nb"}', b'{"quote":"a\x00b"}',
+                        b'{"quote":"a\nb","quote":"again"}', b'{"quote":"a\nb","x":NaN}',
+                        b'{"quote":"a\nb","x":1e999}', b'{"quote":"a\nb"'):
+            path.write_bytes(invalid)
+            with self.assertRaises(ValueError):
+                pilot.read_answer(path)
+
+    def test_layout_and_qualitative_units_preserve_exact_page_and_numeric_contract(self):
+        source = self.root/'documents/D01.txt'
+        source.parent.mkdir()
+        earnings = '归母净利润' + ' ' * 1300 + '233,240.93 -16.03%'
+        source.write_text(earnings + '\f比较期间追溯调整。\f' + '甲' * 1201)
+        sources = {'D01': dict(text_sha256=pilot.recovery.digest(source.read_bytes()))}
+        amount = dict(source='D01', page=1, quote=earnings, kind='disclosed', period='前三季度',
+                      statement='归母利润同比下降', unit='万元', value=233240.93)
+        change = dict(amount, quote='-16.03%', value=-16.03, unit='%')
+        note = dict(amount, page=2, quote='比较期间追溯调整。', statement='比较期已调整',
+                    unit=None, value='追溯调整')
+        bad = [dict(amount, unit=None), dict(amount, unit=None, value='233240.93'),
+               dict(amount, quote=earnings.replace('-', '+')), dict(note, page=1),
+               dict(note, page=3, quote='甲' * 1201), dict(note, source='D02'),
+               dict(amount, quote=earnings + ' 比较期间追溯调整。')]
+        bad.extend(dict(amount, quote=q) for q in ('16.03%', '33,240.93', '240.93', '233,240.9', '-16.03'))
+        result = pilot.validated(self.root, dict(facts=[amount, change, note, *bad]), sources)
+        self.assertEqual(result['rejected'], len(bad))
+        self.assertEqual([f['quote'] for f in result['facts']], [earnings, '-16.03%', note['quote']])
+        source.write_text('文件已变更')
+        with self.assertRaisesRegex(ValueError, 'source text changed'):
+            pilot.validated(self.root, dict(facts=[note]), sources)
+
     def test_single_extraction_then_reuses_validated_pages_on_retry(self):
         folder=self.run/'execution'/self.tasks[0]['task_id']/'codex'
         base=folder/'runner/sol-facts'
@@ -70,17 +139,26 @@ class SolPilotTests(unittest.TestCase):
                   period='2026年',unit='元',value=None)
         def fake_run(args,**kw):
             if args[0]=='pdftotext':
-                Path(args[-1]).write_text('首页\f按上限  测算。\f')
+                Path(args[-1]).write_text('首页\f按上限  测算。\f预计不能按期偿付时，不向股东分配\n利润。\f')
             else:
                 self.assertIn(pilot.MODEL,args)
                 self.assertEqual(kw['cwd'],base/'documents')
                 self.assertNotIn(b'research_route',kw['input'])
+                schema = pilot.read(Path(args[args.index('--output-schema')+1]))
+                row = schema['properties']['facts']['items']
+                self.assertFalse(row['additionalProperties'])
+                self.assertCountEqual(row['required'], fact.keys())
+                self.assertEqual(row['properties']['source']['enum'], ['D01'])
+                self.assertEqual(pilot.read(kw['cwd']/'index.json')['D01']['restriction_pages'], [3])
+                self.assertIn('触发条件', kw['input'].decode())
                 pilot.write(base/'answer.json',dict(facts=[fact,dict(fact,page=1)],gaps=[]))
         with patch.object(pilot.recovery,'download',return_value=(b'%PDF-fixture',dict(final_url='https://static.cninfo.com.cn/example.pdf'))),patch.object(pilot.subprocess,'run',side_effect=fake_run):
             pilot.extract(base,index,self.day,'fake-codex')
         self.assertEqual(pilot.read(base/'candidates.json')['rejected'],1)
+        self.assertFalse(pilot.read(base/'candidates.json')['quote_layout_repaired'])
         note=pilot.instructions(self.run,folder/'retry-1',self.tasks[0],self.day,'never',2,60,None,None,None)
         self.assertIn(str(base/'candidates.json'),note)
+        self.assertIn('restriction_pages',note)
         with contextlib.redirect_stdout(io.StringIO()) as output:
             pilot.recheck(folder,['F001'])
         self.assertIn('按上限  测算。',output.getvalue())
@@ -88,6 +166,20 @@ class SolPilotTests(unittest.TestCase):
         (base/'documents/D01.txt').write_text('changed')
         with self.assertRaises(ValueError):
             pilot.recheck(folder,['F001'])
+
+    def test_failed_worker_is_visible_and_retry_does_not_launch_sol_again(self):
+        task = self.tasks[0]
+        folder = self.run/'execution'/task['task_id']/'codex'
+        (folder/'runner').mkdir(parents=True)
+        with patch.object(pilot.subprocess, 'Popen') as launch:
+            launch.return_value.returncode = 1
+            with self.assertRaisesRegex(ValueError, 'Sol extraction failed'):
+                pilot.instructions(self.run, folder, task, self.day, 'fake', 1, 60, None,
+                                   lambda *args: None, lambda proc: None)
+            self.assertEqual(pilot.instructions(self.run, folder/'retry-1', task, self.day,
+                                                'fake', 2, 60, None, None, None), '')
+            launch.assert_called_once()
+        self.assertFalse((folder/'agent/sol-page-visits.jsonl').exists())
 
     def test_counts_both_ends_retries_t1_and_rechecks_missing_usage_stays_unknown(self):
         self.arm();pilot.bind(self.root,self.jobs[:2],self.day,atomic_json)
@@ -282,5 +374,18 @@ class SolPilotTests(unittest.TestCase):
             dict(source='source B',locator='p7',quote='损失',impact='影响资本',sol='out_of_scope',astra='missing')]))
         s=metrics.evidence_score(f,'batch','task')
         self.assertEqual([s['sol_in_scope_missed'],s['outside_sol_corpus'],s['final_missed']],[1,1,1])
+        audit = pilot.read(f)
+        audit['items'][0]['sol'] = 'unassessed'
+        atomic_json(f, audit)
+        score = metrics.evidence_score(f, 'batch', 'task')
+        self.assertEqual(score['sol_in_scope_assessed'], 0)
+        self.assertIsNone(score['sol_in_scope_missed'])
+        self.assertEqual(score['final_assessed'], 2)
+        for item in audit['items']:
+            item['astra'] = 'unassessed'
+        atomic_json(f, audit)
+        score = metrics.evidence_score(f, 'batch', 'task')
+        self.assertEqual(score['final_assessed'], 0)
+        self.assertIsNone(score['final_missed'])
         with self.assertRaises(ValueError):
             metrics.evidence_score(f,'other','task')

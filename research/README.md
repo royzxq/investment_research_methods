@@ -118,7 +118,7 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 ### Grok Build 自动补充报告
 
-按 [生产配置顺序](../deploy/README.md#切换个股研究顺序) 冻结三个生成端。Grok 和 DSH 分别基于同股 Codex 验收事实包独立补证和估值。`grok_first` 对应 `research-execution-plan/v3` 和 `research-sealed/v3`，双端封口登记 Codex、Grok 两份回执及执行计划指纹。遇明确额度耗尽时，封口登记 Codex、DSH 及逐股替补凭证，保留额度错误来源，终止本股第三端派发。无替补时，分歧复核的 DSH 交付沿用原 `stock-research-result/v2`，另以 `*-dsh-pricing.json` 绑定第三份报告、原封口和逐项汇总。第三端验收失败时保留双端结果。`dsh_first` 继续使用 v2 执行计划与双端封口，Grok 负责分歧复核。
+按 [生产配置顺序](../deploy/README.md#切换个股研究顺序) 冻结三个生成端。Grok 和 DSH 分别基于同股 Codex 验收事实包独立补证和估值。`grok_first` 对应 `research-execution-plan/v3` 和 `research-sealed/v3`，双端封口登记 Codex、Grok 两份回执及执行计划指纹。遇明确额度耗尽或同股 Grok 两次实际执行均失败时，封口登记 Codex、DSH 及逐股替补凭证，保留额度或两次失败的证据，终止本股第三端派发。无替补时，分歧复核的 DSH 交付沿用原 `stock-research-result/v2`，另以 `*-dsh-pricing.json` 绑定第三份报告、原封口和逐项汇总。第三端验收失败时保留双端结果。`dsh_first` 继续使用 v2 执行计划与双端封口，Grok 负责分歧复核。
 
 双端正式封口后，以同一指标的较低报价为分母，P1 价差严格超过 15%、T1 价差严格超过 20%，或同一指标一端有报价而另一端明确无报价，任一条件成立且有可用的第三端时，该端使用同一份事实包进行补证和估值。Grok 报告第 0 节记录事实包哈希、沿用与纠错范围，正文和价格地图以 `-research-grok.md` 和 `-price-map-grok.json` 单独归档。正式配对可用 `latest-company --generator grok` 查询。
 
@@ -130,7 +130,9 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 ### 明确授权的失败席位补充
 
-`scripts/research_recovery.py` 只恢复原 `codex/dsh` 配对中明确失败且无交付的 DSH 席位。先 `prepare` 绑定授权、原封口及方法快照的 SHA，创建 exchange/recoveries 下的独立 DSH-only 请求；`execute` 复用原模型、方法、数据包和同端基线及标准共享门禁，每席最多两次。成功研究中的拒绝、冻结或无报价不能据此重跑。原 Codex、全部失败及原封口保持不变，不重置普通调度额度或冷却。
+`scripts/research_recovery.py correct-grok` 可在明确授权下对当日已封口的 Codex 成功、Grok 两次失败且有可核验草稿的旧任务，独立修订一次并追加恢复封口。修订历史失败须另加 `--historical-date YYYY-MM-DD`，与原批次的估值日完全一致。仍使用原始证据截止、模型与方法，授权和发布记录使用实际时间。补跑仍交付失败时，显式指定 `--fallback-dsh` 可由 DSH 接替，沿用原事实包、冻结计划和既有报价记录。原始报告、失败记录、额度与冷却保留。兼容性检查返回 `needs_review` 时仅保留隔离修订并返回状态码 2，不生成正式恢复封口。
+
+`scripts/research_recovery.py prepare` 只恢复原 `codex/dsh` 配对中明确失败且无交付的 DSH 席位。先 `prepare` 绑定授权、原封口及方法快照的 SHA，创建 exchange/recoveries 下的独立 DSH-only 请求；`execute` 复用原模型、方法、数据包和同端基线及标准共享门禁，每席最多两次。成功研究中的拒绝、冻结或无报价不能据此重跑。原 Codex、全部失败及原封口保持不变，不重置普通调度额度或冷却。
 
 只有验收成功的私有恢复封口才能发布 `research-sealed-recovery/v1`，分别绑定原封口、新 DSH 封口和唯一 intent。正常消费者先消费原封口再合并补充；报价库精确复用旧 Codex 来源，只登记新 DSH；同日目标行或报价来源冲突在 CSV 前 held，不覆盖人工改价。恢复后的双端报价先发布。已冻结 Grok 逐项定价的批次按同一规则复核分歧项。协议及失败边界见 [恢复 ADR](../docs/adr/ADR-20261024-research-seat-recovery.md)。
 

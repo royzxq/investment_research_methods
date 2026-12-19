@@ -412,6 +412,9 @@ class GrokSupplementTests(unittest.TestCase):
 
     def quota_cli(self):
         self.grok_first()
+        self.write_quota_cli()
+
+    def write_quota_cli(self):
         self.grok_cli.write_text("""#!/usr/bin/env python3
 import sys,json
 if '--help' in sys.argv:
@@ -472,9 +475,47 @@ sys.exit(1)
         self.grok_cli.write_text(self.grok_cli.read_text().replace('insufficient_quota', 'HTTP 429 per minute'))
         self.assertEqual(self.tick()['failures'], [])
         self.assertTrue((self.execution/'grok/retry-1/launched.json').is_file())
-        self.assertFalse((self.execution/'dsh/launched.json').exists())
-        self.assertIsNone(self.read(self.seal)['quota_fallback'])
+        self.assertTrue((self.execution/'dsh/accepted.json').exists())
+        proof = self.read(self.seal)['quota_fallback']
+        self.assertEqual(proof['kind'], 'grok_attempts_exhausted')
+        self.assertEqual(set(review.seals.load_base(self.seal, self.methods, self.exchange)['documents']), {'codex','dsh'})
+        (self.execution/'grok/process.json').write_text('{}')
+        with self.assertRaises(ValueError):
+            review.seals.load_base(self.seal, self.methods, self.exchange)
+
+    def test_partial_after_grok_and_dsh_failure(self):
+        self.quota_cli()
+        self.grok_cli.write_text(self.grok_cli.read_text().replace('insufficient_quota', 'bad delivery'))
+        with patch.dict(os.environ, {'MOCK_PARALLEL_FAIL': self.task_id + ':dsh'}):
+            result = self.tick()
+        self.assertEqual(result['partial_successes'][0]['missing'], ['dsh'])
         self.assertEqual(set(review.seals.load_base(self.seal, self.methods, self.exchange)['documents']), {'codex'})
+
+    def test_collect_d5_earnings_risk_and_r14_together(self):
+        rule = dict(id='D5:repair', stage='deepening', action='freeze', scope=['entry','add'],
+                    lifecycle='persistent', status='blocking', reason='D5')
+        draft = dict(audit=dict(constraints=[rule], risks=[dict(id='X', owner='margin')],
+                         valuation_review=dict(neutral_review=dict(risk_pricing=[]))),
+                     earnings=dict(forecasts=[{},{}], forecast_gap='gap'),
+                     r14=dict(stress_test='unknown', constraint_ids=['D5:repair']))
+        errors = research_control_links.draft_errors([rule], []) + research_control_links.cross_checks(draft)
+        for key in ('clearance.stage', 'forecast_gap', 'risk_pricing', 'R14'):
+            self.assertIn(key, ' '.join(errors))
+
+    def test_attempt_exhaustion_is_per_listing_and_survives_restart(self):
+        self.quota_cli()
+        self.grok_cli.write_text(self.grok_cli.read_text().replace('insufficient_quota', 'bad response'))
+        self.request['tasks'].append(self.control_task)
+        self.request_path.write_bytes(runner.encode(self.request))
+        plans = dict(execute=True, clis=self.clis, timeout=15, runtime_config=self.config, max_concurrency=1)
+        result = scheduler.tick(self.exchange, self.methods, **plans)
+        self.assertEqual(result['failures'], [])
+        self.assertEqual(result['used'], 2)
+        self.assertEqual(len(list(self.run.glob('execution/*/grok/retry-1/launched.json'))), 2)
+        self.assertEqual(len(list(self.run.glob('execution/*/dsh/accepted.json'))), 2)
+        trace = self.read(self.trace)
+        self.tick()
+        self.assertEqual(self.read(self.trace), trace)
 
     def test_grok_first_quota_substitutes_and_skips_later_launches(self):
         self.quota_cli()
@@ -633,7 +674,151 @@ sys.exit(1)
         with self.assertRaises(ValueError):
             review.seals.load_base(self.seal, self.methods, self.exchange)
 
-    def assembled_round(self, diverge=False):
+    def test_missing_capital_inputs_are_reported_together(self):
+        row = dict(opening=185952, capex=None, da=None, other=7511, closing=193463)
+        bridge = dict(status='approximate', rows=[row])
+        draft = dict(audit=dict(valuation_review=dict(neutral_review=dict(capital_bridge=bridge))))
+        def check():
+            return research_control_links.cross_checks(draft)
+        message = ' '.join(check())
+        for term in ('capex', 'da', 'unavailable', 'rows'):
+            self.assertIn(term, message)
+        bridge.update(status='unavailable')
+        self.assertTrue(check())
+        bridge.update(rows=[])
+        self.assertFalse(check())
+        bridge.update(status='approximate', rows=[dict(row, capex=0, da=0)])
+        self.assertFalse(check())
+        for invalid in (True, '0'):
+            bridge['rows'][0]['capex'] = invalid
+            self.assertTrue(check())
+        draft['audit']['valuation_review']['neutral_review']['capital_bridge'] = [row]
+        self.assertIn('capital_bridge', ' '.join(check()))
+
+    def test_historical_correction_requires_explicit_matching_date(self):
+        check = recovery._check_correction_date
+        check('2026-12-12', '2026-12-12', None)
+        check('2026-12-12', '2026-12-16', '2026-12-12')
+        for explicit in (None, '2026-12-13'):
+            with self.assertRaises(ValueError):
+                check('2026-12-12', '2026-12-16', explicit)
+        with self.assertRaises(ValueError):
+            check('2026-12-17', '2026-12-16', '2026-12-17')
+
+    def test_isolated_correction_keeps_original_and_reports_review(self):
+        with self.assertRaises(recovery.CorrectionNeedsReview) as raised:
+            self.corrected_round(isolate=True, rollover=True)
+        self.assertIn('-r2.md', raised.exception.report)
+        self.assertFalse(list(self.seal.parent.glob('*-recovery-*.json')))
+        self.assertFalse((self.execution/'grok/recovery/recovered-seal.json').exists())
+        self.assertEqual(set(review.seals.load_base(self.seal, self.methods, self.exchange)['documents']), {'codex'})
+        base = recovery.load_base(self.seal, self.methods, self.exchange)
+        with self.assertRaises(recovery.CorrectionNeedsReview):
+            recovery.grok_correction(base, self.methods)
+        (self.methods/raised.exception.report).write_text('changed')
+        with self.assertRaises(ValueError) as damaged:
+            recovery.grok_correction(base, self.methods)
+        self.assertNotIsInstance(damaged.exception, recovery.CorrectionNeedsReview)
+
+    def prepare_correction(self):
+        self.grok_first()
+        dispatch = scheduler.run_provider_entry
+
+        def legacy(*args, **kwargs):
+            status, receipt = dispatch(*args, **kwargs)
+            if args[1] == 'grok':
+                # The pre-fallback scheduler sealed the failed second attempt.
+                receipt.pop('failure_kind')
+                receipt.pop('reason')
+            return status, receipt
+
+        with patch.object(scheduler, 'run_provider_entry', side_effect=legacy):
+            self.assembled_round(diverge=True, legacy_failure=True)
+        self.assertEqual(self.read(self.execution/'dsh-review-route.json')['status'], 'incomplete_pair')
+        return dict(seal=self.seal, exchange=self.exchange, methods=self.methods, authorization='offline correction',
+                    cli=self.clis['grok'], reviewer_cli=self.clis['codex'], dsh_cli=self.clis['dsh'], timeout=15)
+
+    def corrected_round(self, fallback=False, isolate=False, rollover=False):
+        kwargs = self.prepare_correction()
+        if fallback:
+            (self.root/'deny-tool').touch()
+            kwargs['fallback_dsh'] = True
+        if isolate:
+            from datetime import datetime, timedelta
+            from itertools import chain, repeat
+            now = runner.stamp()
+            tomorrow = (datetime.fromisoformat(now) + timedelta(days=1)).isoformat()
+            # Authorize just before midnight, or explicitly correct a past valuation.
+            clock = chain([now], repeat(tomorrow)) if rollover else repeat(tomorrow)
+            if not rollover:
+                kwargs['historical_date'] = self.day
+            check = runner.framework_compatibility
+            def changed(*args, **kwargs):
+                return dict(check(*args, **kwargs), classification='needs_review', needs_review=True)
+            with patch.object(runner, 'framework_compatibility', side_effect=changed), \
+                    patch.object(runner, 'stamp', side_effect=clock):
+                return recovery.correct_grok(**kwargs)
+        wrapper = recovery.correct_grok(**kwargs)
+        self.assertEqual(wrapper, recovery.correct_grok(**kwargs))
+        if fallback:
+            self.assertIn('interactive approval', self.read(self.execution/'grok/recovery/process.json')['reason'])
+            self.assertTrue((self.execution/'dsh/accepted.json').exists())
+            self.assertFalse((self.execution/'dsh-review-recovered-route.json').exists())
+            return wrapper
+        route = review.live_route(wrapper, self.run, self.request, self.task_id, self.methods)
+        self.assertEqual(route['status'], 'triggered')
+        self.assertEqual(self.tick()['supplement_failures'], [])
+        self.assertTrue((self.execution/'dsh/accepted.json').exists())
+        self.assertTrue((self.execution/'dsh-review-recovered-route.json').exists())
+        return wrapper
+
+    def test_correction_quota_requires_explicit_dsh_fallback(self):
+        kwargs = self.prepare_correction()
+        original = self.seal.read_bytes()
+        self.write_quota_cli()
+        folder = self.execution/'grok/recovery'
+        with self.assertRaisesRegex(ValueError, 'grok_quota_exhausted'):
+            recovery.correct_grok(**kwargs)
+        process = self.read(folder/'process.json')
+        self.assertIs(process['retryable'], False)
+        self.assertEqual(process['failure_kind'], research_grok_draft.QUOTA_EXHAUSTED)
+        self.assertFalse((folder/'dsh-fallback.json').exists())
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
+
+        wrapper = recovery.correct_grok(**kwargs, fallback_dsh=True)
+        ctx = review.seals.load_base(wrapper, self.methods, self.exchange)
+        self.assertEqual(set(ctx['documents']), {'codex', 'dsh'})
+        self.assertEqual(ctx['seal']['quota_fallback']['source'],
+                         recovery.descriptor(folder/'process.json', self.methods))
+        self.assertEqual(original, self.seal.read_bytes())
+        self.assertEqual(wrapper, recovery.correct_grok(**kwargs, fallback_dsh=True))
+
+    def test_correction_publication_failure_blocks_dsh_fallback(self):
+        kwargs = self.prepare_correction()
+        with patch.object(runner, 'publish_pair', side_effect=OSError('publication interrupted')):
+            with self.assertRaisesRegex(ValueError, 'Grok correction failed: publication interrupted'):
+                recovery.correct_grok(**kwargs, fallback_dsh=True)
+        self.assertFalse((self.execution/'grok/recovery/dsh-fallback.json').exists())
+        self.assertFalse((self.execution/'dsh/launched.json').exists())
+
+    def test_failed_correction_replaces_only_the_failed_seat(self):
+        wrapper = self.corrected_round(fallback=True)
+        ctx = review.seals.load_base(wrapper, self.methods, self.exchange)
+        self.assertEqual(set(ctx['documents']), {'codex','dsh'})
+        self.assertEqual(ctx['seal']['quota_fallback']['kind'], 'grok_correction_failed')
+        (self.execution/'grok/recovery/process.json').write_text('{}')
+        with self.assertRaises((KeyError, ValueError)):
+            review.seals.load_base(wrapper, self.methods, self.exchange)
+
+    def test_correction_only_replaces_failed_seat(self):
+        wrapper = self.corrected_round()
+        self.assertEqual(set(review.seals.load_base(self.seal, self.methods, self.exchange)['documents']), {'codex'})
+        self.assertEqual(set(review.seals.load_base(wrapper, self.methods, self.exchange)['documents']), {'codex','grok'})
+        (self.execution/'grok/recovery/intent.json').write_text('{}')
+        with self.assertRaises(ValueError):
+            review.seals.load_base(wrapper, self.methods, self.exchange)
+
+    def assembled_round(self, diverge=False, legacy_failure=False):
         production = runtime.load_config(Path(__file__).resolve().parents[1]/'config/research_runtime.production.json')
         profile_id = production['active']['grok']
         self.config['profiles'][-1] = next(p for p in production['profiles'] if p['profile_id'] == profile_id)
@@ -683,7 +868,14 @@ Path('new-source.txt').write_bytes(excerpt)
 source = dict(path='new-source.txt', sha256=hashlib.sha256(excerpt).hexdigest(),
               quote=excerpt.decode(), as_of='2000-01-01')
 draft['r14']['inputs']['exposure']['sources'] = [source]
-if retry:
+correcting = Path('previous-draft.json').is_file()
+legacy_failure = (fixture.parent/'legacy-failure').exists()
+if correcting:
+    assert legacy_failure and 'previous-draft.json' in prompt
+    if (fixture.parent/'deny-tool').exists():
+        print('headless run cannot ask for approval',file=sys.stderr)
+        sys.exit(0)
+elif retry:
     assert '接续同股原会话' in prompt
     assert all(msg in prompt for msg in ('global restriction must cover entry and add', 'missing_credit', 'missing_loss'))
     assert (path.parents[2]/'agent/grok-draft.json').is_file()
@@ -693,10 +885,14 @@ else:
     for ident in ('missing_credit','missing_loss'):
         draft['quote']['monitoring'].append(dict(id=ident, kind='add_constraint', state='triggered'))
 
+if retry and legacy_failure:
+    draft['earnings']['forecast_gap'] = 'invalid'
 path.write_text(json.dumps(draft))
 import subprocess
 checked = subprocess.run([sys.executable, 'research_control_links.py', str(path)], capture_output=True, text=True)
-if retry:
+if retry and legacy_failure:
+    assert checked.returncode != 0
+elif retry or correcting:
     assert checked.returncode == 0, checked.stderr
 else:
     assert checked.returncode and all(ident in checked.stderr for ident in ('scope_test', 'missing_credit', 'missing_loss'))
@@ -704,6 +900,8 @@ print(json.dumps(dict(type='system', subtype='init', session_id=session, model='
 print(json.dumps(dict(type='result', subtype='success', is_error=False, session_id=session,
                       result='GROK_DRAFT_READY ' + hashlib.sha256(path.read_bytes()).hexdigest())))
 """)
+        if legacy_failure:
+            (self.root/'legacy-failure').touch()
         with ThreadPoolExecutor(1) as pool:
             future = pool.submit(self.tick)
             accepted_path = self.execution/'codex/accepted.json'
@@ -744,6 +942,10 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         self.assertEqual(before['grok_session_id'], after['grok_session_id'])
         self.assertEqual(before['shared_evidence_dependency_sha256'], after['shared_evidence_dependency_sha256'])
         self.assertNotEqual(before['grok_draft_sha256'], after['grok_draft_sha256'])
+        if legacy_failure:
+            self.assertIn('forecast_gap', after['reason'])
+            self.assertEqual(result['partial_successes'][0]['missing'], ['grok'])
+            return
         self.assertGreaterEqual(after['grok_assembly_seconds'], 0)
         self.assertEqual(self.read(retry/'accepted.json')['results'][0]['status'], 'completed')
         self.assertEqual(result['failures'], [])
