@@ -1,5 +1,9 @@
 [mcp_servers.stock_analysis]
 command = "/bin/sh"
-args = ["-c", 'root=$(git rev-parse --show-toplevel) || exit; export STOCK_CACHE_DIR="$root/output/cache/stock-analysis"; exec "$root/output/runtime/stock-analysis-0.2.11/bin/stock-analysis-mcp"']
+args = ["-c", 'root=$(git rev-parse --show-toplevel) || exit; unset PYTHONPATH PYTHONHOME; export STOCK_CACHE_DIR="$root/output/cache/stock-analysis"; bin="$root/output/runtime/stock-analysis-0.2.11/bin"; exec "$bin/python" -I -B "$bin/stock-analysis-mcp"']
 enabled_tools = ["get_announcements", "get_etf_details"]
 tool_timeout_sec = 500
+
+# Only the fixed announcement lookup is preapproved. ETF details inherit client policy.
+[mcp_servers.stock_analysis.tools.get_announcements]
+approval_mode = "approve"

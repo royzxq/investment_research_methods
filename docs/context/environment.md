@@ -69,7 +69,7 @@ API 的网络、币种、字段口径仍按每次实际返回核验；安装/预
 
 ## Codex 项目级公告与 ETF 持仓查询（2026-11-24）
 
-本项目的 [Codex 配置](../../.codex/config.toml) 通过 stdio 启动 `stock_analysis`，允许 `get_announcements` 和 `get_etf_details`。本机已信任该项目。自动个股研究的 Codex CLI 也从仓库根启动并以该目录为工作路径。DSH 可通过同股 Codex 共享事实包读到研究员已核验的披露。上游 [0.2.11 源码](https://github.com/Weaxs/stock-analysis-plugin/tree/1d98e97424f7adbf33ef1fad84295129a4d67de2) 装在 `output/runtime/stock-analysis-0.2.11`，公开数据缓存写入 `output/cache/stock-analysis`。
+本项目的 [Codex 配置](../../.codex/config.toml) 通过 stdio 启动 `stock_analysis`，允许 `get_announcements` 和 `get_etf_details`。仅公告目录工具 `get_announcements` 配置逐工具 `approval_mode = "approve"`，ETF 查询沿用客户端审批策略。服务端程序来自固定版本的本机安装，升级时须先复查工具名、参数与实际处理器。项目配置须在受信任的工作区加载。自动个股研究的 Codex CLI 也从仓库根启动并以该目录为工作路径。DSH 可通过同股 Codex 共享事实包读到研究员已核验的披露。上游 [0.2.11 源码](https://github.com/Weaxs/stock-analysis-plugin/tree/1d98e97424f7adbf33ef1fad84295129a4d67de2) 装在 `output/runtime/stock-analysis-0.2.11`，公开数据缓存写入 `output/cache/stock-analysis`。
 
 项目配置从启动目录解析当前 Git worktree 的根，在该 worktree 的 `output/` 下启动插件并写缓存。需要使用工具的每个 worktree 均从其根目录安装同一提交。
 
