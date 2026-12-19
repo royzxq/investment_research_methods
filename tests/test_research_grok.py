@@ -129,6 +129,7 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertEqual(seal_bytes, self.seal.read_bytes())
         self.assertEqual([e['generator'] for e in json.loads(seal_bytes)['results']], ['codex', 'dsh'])
         folder = self.execution/'grok'
+        self.assertEqual(self.read(folder/'process.json')['grok_permission_mode_requested'], 'auto')
         self.assertEqual(self.read(folder/'runner/evidence-dependency.json'),
                          self.read(self.execution/'dsh/runner/evidence-dependency.json'))
         prompt = (folder/'jev-runtime-prompt.txt').read_text()
@@ -396,6 +397,67 @@ class GrokSupplementTests(unittest.TestCase):
         self.config['profiles'][-1]['tools'] = dict(assembly='local-draft/v1',
             routing=review.POLICY, pricing='reviewed-quotes/v2')
 
+    def test_grok_permissions_cannot_be_supplied_through_model_options(self):
+        self.grok_first()
+        profile = self.config['profiles'][-1]
+        for key, value in [('model', '--always-approve'), ('effort', '--allow')]:
+            main = dict(profile['models']['main'], **{key: value})
+            invalid = dict(profile, models=dict(profile['models'], main=main))
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'CLI options'):
+                runner.command('grok', 'grok', self.execution/'grok', self.methods, invalid)
+
+    def test_grok_approval_needs_stock_profile_and_verified_launch_directory(self):
+        self.grok_first()
+        profile = self.config['profiles'][-1]
+        folder = self.execution.resolve()/'grok'
+        workspace = folder/'stock-workspace'
+        (workspace/'agent').mkdir(parents=True)
+        (folder/'input.json').write_text('{}')
+
+        def mode(cwd, profile=profile, folder=folder):
+            args = runner.command('grok', 'grok', folder, self.methods, profile, workdir=cwd)
+            self.assertEqual(args.count('--permission-mode'), 1)
+            self.assertEqual(args[args.index('--sandbox') + 1], 'workspace')
+            self.assertEqual(args[args.index('--permission-mode') + 1], 'auto')
+            self.assertNotIn('--always-approve', args)
+            self.assertNotIn('bypassPermissions', args)
+            return [args[i+1] for i, flag in enumerate(args) if flag == '--allow']
+
+        expected = ['Edit(agent/grok-draft.json)', 'Bash(shasum -a 256 agent/grok-draft.json)']
+        self.assertEqual(mode(workspace), expected)
+        self.assertEqual(mode(None), [])
+        self.assertEqual(mode(workspace, dict(profile, tools={'assembly': 'local-draft/v1'})), [])
+        legacy = dict(profile, tools={'assembly': 'local-draft/v1', 'routing': 'base-divergence/v2'})
+        self.assertEqual(mode(workspace, legacy), [])
+        recovery = folder/'recovery'
+        (recovery/'stock-workspace/agent').mkdir(parents=True)
+        (recovery/'input.json').write_text('{}')
+        self.assertEqual(mode(recovery/'stock-workspace', folder=recovery), expected)
+        fake = self.run/'loose/grok/stock-workspace'
+        (fake/'agent').mkdir(parents=True)
+        with self.assertRaisesRegex(ValueError, 'isolated Grok stock workspace'):
+            mode(fake, folder=fake.parent)
+        draft = workspace/'agent/grok-draft.json'
+        draft.write_text('occupied')
+        with self.assertRaisesRegex(ValueError, 'isolated Grok stock workspace'):
+            mode(workspace)
+        draft.unlink()
+        draft.symlink_to(folder/'input.json')
+        with self.assertRaisesRegex(ValueError, 'isolated Grok stock workspace'):
+            mode(workspace)
+        draft.unlink()
+        with self.assertRaisesRegex(ValueError, 'isolated Grok stock workspace'):
+            mode(self.methods.resolve())
+        other = self.methods.resolve()/'output/runs/futures/grok/stock-workspace'
+        other.mkdir(parents=True)
+        with self.assertRaisesRegex(ValueError, 'isolated Grok stock workspace'):
+            mode(other, folder=other.parent)
+        (workspace/'agent').rmdir()
+        workspace.rmdir()
+        workspace.symlink_to(other, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, 'isolated Grok stock workspace'):
+            mode(workspace)
+
     def test_grok_first_config_and_frozen_order(self):
         self.grok_first()
         raw = self.request_path.read_bytes()
@@ -418,7 +480,7 @@ class GrokSupplementTests(unittest.TestCase):
         self.grok_cli.write_text("""#!/usr/bin/env python3
 import sys,json
 if '--help' in sys.argv:
- for flag in '--single --permission-mode --sandbox --no-memory --no-plan --rules --output-format --session-id --resume'.split():
+ for flag in '--single --allow --permission-mode --sandbox --no-memory --no-plan --rules --output-format --session-id --resume'.split():
   print('  '+flag)
  sys.exit()
 print(json.dumps(dict(type='result', subtype='error_during_execution', is_error=True, errors=[dict(code='insufficient_quota')])))
@@ -842,7 +904,7 @@ if '--ignore-user-config' in args:
 import hashlib, json, re, sys
 from pathlib import Path
 if '--help' in sys.argv:
-    for flag in '--single --permission-mode --sandbox --no-memory --no-plan --rules --output-format --session-id --resume'.split():
+    for flag in '--single --allow --permission-mode --sandbox --no-memory --no-plan --rules --output-format --session-id --resume'.split():
         print('  ' + flag)
     sys.exit()
 path = Path(re.search(r'写入 (.*?)。', sys.argv[sys.argv.index('--rules') + 1])[1])
@@ -850,6 +912,14 @@ retry = '--resume' in sys.argv
 session = sys.argv[sys.argv.index('--resume' if retry else '--session-id') + 1]
 prompt = sys.stdin.read()
 assert Path.cwd().name == 'stock-workspace'
+assert sys.argv.count('--permission-mode') == 1
+assert sys.argv[sys.argv.index('--permission-mode') + 1] == 'auto'
+draft_name = ('retry-1/' if retry else '') + 'agent/grok-draft.json'
+assert path == Path(draft_name)
+assert 'shasum -a 256 ' + draft_name in sys.argv[sys.argv.index('--rules') + 1]
+assert [sys.argv[i+1] for i, f in enumerate(sys.argv) if f == '--allow'] == [
+    'Edit(' + draft_name + ')', 'Bash(shasum -a 256 ' + draft_name + ')']
+assert sys.argv[sys.argv.index('--sandbox') + 1] == 'workspace'
 assert not (Path.cwd()/'execution').exists()
 assert not list(Path.cwd().rglob('*-dsh.*'))
 assert 'research_trigger' not in prompt and 't1_gap_gt_20pct' not in prompt
@@ -937,6 +1007,9 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
         before, after = self.read(first/'process.json'), self.read(retry/'process.json')
         for ident in ('scope_test', 'missing_credit', 'missing_loss'):
             self.assertIn(ident, before['reason'])
+        for attempt in (before, after):
+            self.assertEqual(attempt['grok_permission_mode_requested'], 'auto')
+            self.assertEqual(len(attempt['grok_allow_rules_requested']), 2)
         self.assertFalse(before['grok_context_resumed'])
         self.assertTrue(after['grok_context_resumed'])
         self.assertEqual(before['grok_session_id'], after['grok_session_id'])

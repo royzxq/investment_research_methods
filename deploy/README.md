@@ -84,6 +84,8 @@ AI 每天07:30/22:00消费已封口结果；用户2026-10-08已明确授权真�
 
 Codex 原生失败诊断明确报告账户额度耗尽时，任务保留失败和供应商提供的恢复时间提示，跳过当前尝试的立即重试。普通限频及暂时执行错误继续走原重试规则。
 
+Grok Build 进程使用 `--permission-mode auto` 和 `--sandbox workspace`。只有采用 `base-divergence/v3` 与 `reviewed-quotes/v2` 的单股草稿，在核实启动目录及未占用的文件路径后，额外允许编辑本次 `agent/grok-draft.json` 和运行精确命令 `shasum -a 256 agent/grok-draft.json`。重试使用 `retry-1/` 前缀，授权补跑使用独立目录。其他配置沿用自动判定。其余工具仍受 CLI 权限、钩子与管理策略约束。需要交互且未交付时按失败处理，不能自动升级为全部放行。工作区沙箱仍允许联网和读取工作区外文件。每次尝试的 `process.json` 记录请求模式和附加规则，不代表实际批准结果。
+
 运行器从 PATH 查找 `grok`，调度 CLI 也接受 `--grok-cli /绝对路径/grok`。Grok Build 使用本机 CLI 的模型和推理设置，实际模型取自事件流；生产配置 `grok-build-reviewed-pricing-v2` 以 `--single` 在工作区沙箱内启动，每股使用独立会话 ID。Grok 只提交研究草稿及其 SHA-256。本地装配器生成九节报告、价格地图和审计表，复核冻结行情、证据哈希与实际 CLI 会话后进入原有发布验收。Grok 可在单股工作目录对草稿运行 `python3 research_control_links.py agent/grok-draft.json`，逐项核对限制的适用范围，以及监测项与同名审计约束的状态、范围和解除证据。提交后本地装配器独立复核，按字段位置和 ID 一次返回这两类问题的完整清单。首次交付错误时，队列至多再试一次，用 `--resume` 接续已初始化的原会话，读取前稿并接收具体错误。原会话尚未初始化时按首次输入启动。每次尝试单独留档。旧配置仍接收既有 CLI 结构化回执。查看正式报告及同日修订的归档规则见[研究输出契约](../research/README.md#grok-build-自动补充报告)。
 
 ## Codex 先行、DSH 增量研究（2026-10-29）

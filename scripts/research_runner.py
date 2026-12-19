@@ -1281,14 +1281,14 @@ def default_cli(generator, profile=None):
     return shutil.which(research_harness.get_adapter(profile['harness']).executable)
 
 
-def command(cli, generator, folder, root, profile=None):
+def command(cli, generator, folder, root, profile=None, *, workdir=None):
     profile = research_runtime.default_profile(generator) if profile is None else profile
     adapter = research_harness.get_adapter(profile['harness'])
     adapter.validate_profile(profile)
     delivery = None
     if research_grok_draft.enabled(profile):
         target = research_grok_draft.scoped_folders(folder)[1] if research_grok_draft.scoped(profile) else folder
-        delivery = research_grok_draft.submission_rules(target)
+        delivery = research_grok_draft.submission_rules(target, scoped=adapter.uses_stock_allow_rules(profile))
     elif adapter.requires_delivery_instruction:
         targets = _strict_json((folder / 'targets.json').read_bytes(), 'targets')
         first = folder.parent if folder.name == 'retry-1' else folder
@@ -1313,6 +1313,22 @@ def command(cli, generator, folder, root, profile=None):
     context = research_harness.LaunchContext(folder, root, generator,
                                             research_jev.registration(folder), delivery)
     args = adapter.command(cli, context, profile)
+    if workdir is not None and research_grok_draft.scoped(profile):
+        workspace, attempt = research_grok_draft.scoped_folders(folder)
+        base = Path(root).resolve() / 'output/runs/investment'
+        draft = attempt / research_grok_draft.DRAFT
+        if (workdir != workspace or not workspace.is_relative_to(base)
+                or not re.fullmatch(r'\d{4}-\d{2}-\d{2}/[0-9a-f]{32}/execution/'
+                                    r'(?:HK-\d{5}|(?:SH|SZ)-\d{6})/grok/(?:recovery/)?stock-workspace',
+                                    workspace.relative_to(base).as_posix())
+                or not draft.parent.is_dir() or draft.parent.resolve() != draft.parent
+                or draft.is_symlink() or draft.exists()):
+            raise ValueError('expected an isolated Grok stock workspace and unused draft path')
+        if adapter.uses_stock_allow_rules(profile):
+            # Never allow an interpreter, wildcard command, or a path from a prompt.
+            # The only variable portion is the runner-owned retry prefix.
+            relative = draft.relative_to(workspace).as_posix()
+            args.extend(['--allow', f'Edit({relative})', '--allow', f'Bash(shasum -a 256 {relative})'])
     if research_grok_draft.enabled(profile):
         if folder.name == 'retry-1':
             session = research_grok_draft.previous_session(folder.parent)
@@ -1927,7 +1943,13 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             env['PYTHONDONTWRITEBYTECODE'] = '1'
             env = adapter.launch_environment(env, profile, research_harness.LaunchContext(
                 folder, root, generator, research_jev.registration(folder), None))
-            args = command(cli, generator, folder, root, profile)
+            if scoped_grok:
+                args = command(cli, generator, folder, root, profile, workdir=workdir)
+            else:
+                args = command(cli, generator, folder, root, profile)
+            if adapter.harness_id == 'grok-build-cli':
+                process['grok_permission_mode_requested'] = args[args.index('--permission-mode') + 1]
+                process['grok_allow_rules_requested'] = [args[i+1] for i, flag in enumerate(args) if flag == '--allow']
             # Hold the original bytes in this process, not a child-writable
             # process.json field, so changing the encoding/version cannot make
             # a malformed response acceptable. Historical v1 stays v1.

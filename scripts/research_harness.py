@@ -294,10 +294,24 @@ class GrokBuildAdapter(CLIAdapter):
     executable = 'grok'
     requires_delivery_instruction = True
 
+    def validate_profile(self, profile):
+        super().validate_profile(profile)
+        for value in profile['models']['main'].values():
+            if value is not None and value.lstrip().startswith('-'):
+                raise ValueError('Grok model and effort must not be CLI options')
+
+    @staticmethod
+    def uses_stock_allow_rules(profile):
+        # Legacy plans retain the original classifier-only policy.
+        return profile.get('tools') == {
+            'assembly': 'local-draft/v1', 'routing': 'base-divergence/v3', 'pricing': 'reviewed-quotes/v2'}
+
     def preflight(self, cli, root, profile, codex_check=None):
         super().preflight(cli, root, profile, codex_check)
         required = ['--single', '--sandbox', '--permission-mode', '--no-memory', '--no-plan',
                     '--rules', '--output-format']
+        if self.uses_stock_allow_rules(profile):
+            required.append('--allow')
         if profile.get('tools', {}).get('assembly'):
             required.extend(['--session-id', '--resume'])
         else:

@@ -204,9 +204,13 @@ def draft_receipt(folder, write_new, encode):
     return receipt
 
 
-def submission_rules(folder):
-    return (f'现在执行研究。用工具读取冻结证据、计算、并将研究草稿写入 {folder / DRAFT}。'
-            '本地运行器装配并验收报告与价格地图。完成后用 sha256sum 或 shasum -a 256 计算草稿指纹。'
+def submission_rules(folder, *, scoped=False):
+    # Keep the checksum command identical to the scoped CLI rule.
+    relative = 'retry-1/' + DRAFT if folder.name == 'retry-1' else DRAFT
+    destination = relative if scoped else folder / DRAFT
+    checksum = (f'在工作目录运行 shasum -a 256 {relative}' if scoped else '用 sha256sum 或 shasum -a 256')
+    return (f'现在执行研究。用工具读取冻结证据、计算、并将研究草稿写入 {destination}。'
+            f'本地运行器装配并验收报告与价格地图。完成后{checksum} 计算草稿指纹。'
             '末行仅写 GROK_DRAFT_READY 空格及64位小写 SHA256。不可在尚未写入时返回完成。')
 
 
