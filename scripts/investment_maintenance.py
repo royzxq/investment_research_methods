@@ -166,9 +166,11 @@ def _history_files(root, as_of, before_revision=None):
                 continue
             if path.resolve() != path:
                 raise ValueError("Handoff must be a regular in-tree path")
-            prior = files.setdefault(key, path)
-            if prior != path and prior.read_bytes() != path.read_bytes():
+            raw = path.read_bytes()
+            original, copies = files.setdefault(key, (raw, []))
+            if original != raw:
                 raise ValueError(f"Conflicting handoff bytes: {path.name}")
+            copies.append(path)
         for index in (base / "research/investment/weekly").glob("*/evidence/investment-*-archive.json"):
             day = index.parents[1].name
             if index.name != f"investment-{day}-archive.json" or day > as_of:
@@ -187,10 +189,10 @@ def _history_files(root, as_of, before_revision=None):
     for key, pin in pins.items():
         if key not in files:
             missing.append(pin)
-        elif hashlib.sha256(files[key].read_bytes()).hexdigest() != pin["sha256"]:
+        elif hashlib.sha256(files[key][0]).hexdigest() != pin["sha256"]:
             raise ValueError(f"Archive digest mismatch: {pin['id']}")
         else:
-            raw = _load_json(files[key].read_bytes())
+            raw = _load_json(files[key][0])
             scopes = [_scope(row) for row in raw.get("statement_corrections", [])]
             methods = {k: v["method_sha256"] for k, v in raw["methods"].items()}
             dispositions = {(_review_key(r), r["status"]) for r in raw.get("reviews", [])}
@@ -509,6 +511,18 @@ def write_handoff(root, record):
     return path
 
 
+def _validated_copy(raw, copies):
+    """Prefer the checkout, but require all evidence in a single root."""
+    record = _load_json(raw)
+    for path in copies:
+        try:
+            return path, validate_handoff(record, _owner(path))
+        except FileNotFoundError:
+            # Only absent evidence can fall back. Hash or provenance errors must surface.
+            if path == copies[-1]:
+                raise
+
+
 def _adoption_history(root, as_of, *, before_revision=None):
     """Validate the entire dated history before looking for a method match."""
     records = []
@@ -517,9 +531,9 @@ def _adoption_history(root, as_of, *, before_revision=None):
     if missing:
         raise ValueError("archive_required: set INVESTMENT_ARCHIVE_ROOT for " +
                          ", ".join(pin["id"] for pin in missing))
-    for path in files:
+    for raw, copies in files:
+        path, record = _validated_copy(raw, copies)
         base = _owner(path)
-        record = validate_handoff(_load_json(path.read_bytes()), base)
         if path != weekly_path(base, record["as_of"], "handoff", record.get("revision")):
             raise ValueError("Handoff filename differs from identity")
         if any(item not in seen for item in record.get("supersedes", [])):

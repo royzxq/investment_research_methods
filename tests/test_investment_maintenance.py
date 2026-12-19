@@ -77,6 +77,49 @@ class MaintenanceTests(unittest.TestCase):
             methods = dict(self.live_methods(), canonical=maintenance.file_ref(other,"framework/investment_framework.md"))
             self.assertIsNone(maintenance.select_adopted(other, first["as_of"], methods))
 
+    def test_identical_handoff_uses_one_complete_root_for_diagnosis_selection_and_freeze(self):
+        from scripts import research_runner as runner
+        row = self.package()
+        day = row["as_of"]
+        maintenance.write_handoff(self.root, row)
+        checkout = self.root / "export"
+        shutil.copytree(self.root / "framework", checkout / "framework")
+        shutil.copytree(self.root / "research", checkout / "research")
+        report = row["reports"]["market_research"]["path"]
+        methods = self.live_methods()
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            self.assertNotIn("source_root", maintenance.select_adopted(checkout, day, methods))
+            (checkout / report).unlink()
+            info = maintenance.diagnose_adoption(checkout, day, methods)
+            self.assertEqual(info["selected_id"], row["id"])
+            selected = maintenance.select_adopted(checkout, day, methods)
+            self.assertEqual(selected["source_root"], str(self.root.resolve()))
+            run = checkout / "output/run"
+            snapshot = run / "framework-snapshot"
+            shutil.copytree(checkout / "framework", snapshot)
+            frozen = runner.freeze_maintenance(run, checkout, day)
+            self.assertEqual((snapshot / "maintenance" / report).read_bytes(), (self.root / report).read_bytes())
+            self.assertEqual(frozen["handoff"]["sha256"], selected["sha256"])
+            self.assertFalse((checkout / report).exists())
+
+    def test_duplicate_handoffs_cannot_mask_tampering_or_combine_partial_evidence(self):
+        row = self.package()
+        day = row["as_of"]
+        maintenance.write_handoff(self.root, row)
+        checkout = self.root / "export"
+        shutil.copytree(self.root / "framework", checkout / "framework")
+        shutil.copytree(self.root / "research", checkout / "research")
+        local = checkout / row["reports"]["market_research"]["path"]
+        methods = self.live_methods()
+        with patch.dict(os.environ, INVESTMENT_ARCHIVE_ROOT=str(self.root)):
+            local.write_text("tampered")
+            with self.assertRaisesRegex(ValueError, "Source hash changed"):
+                maintenance.select_adopted(checkout, day, methods)
+            local.unlink()
+            (self.root / row["reports"]["change_decision"]["path"]).unlink()
+            with self.assertRaises(FileNotFoundError):
+                maintenance.select_adopted(checkout, day, methods)
+
     def test_archive_duplicate_conflict_and_withdrawal_are_not_silent(self):
         first = self.package()
         original = maintenance.write_handoff(self.root, first)
