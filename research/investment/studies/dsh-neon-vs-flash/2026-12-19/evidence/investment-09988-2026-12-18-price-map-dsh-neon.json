@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "code": "09988.HK",
+    "generator": "dsh",
+    "valuation_date": "2026-12-18",
+    "currency": "HKD",
+    "name": "阿里巴巴-W",
+    "report_path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-dsh.md",
+    "schema_version": "stock-research/v4"
+  },
+  "price_map": {
+    "mode": "frozen",
+    "reason": "R13长端利率未趋势逆转且12-09已加息至4.00%–4.25%（12-17美债10年4.99%/30年5.38%），叠加R8订单与利用率缺证、R3隐含降息压测未全证、BIS远程访问规则/FAQ存量新服务合同缺证、Apex实体清单及约42亿美元预付款可回收性未证、以及NVIDIA停运H200与12月国会审查下发行人可交付容量缺证；价值可条件估计并保留观察P1，entry与add均受阻；holding保留EU DSA实施审计与美股证券诉讼两项独立复评",
+    "v50": {
+      "low": 38.07,
+      "base": 61.535,
+      "high": 93.451
+    },
+    "p1": {
+      "base": 46.151
+    },
+    "t1": {
+      "price_condition": "股价≥61.205港元/股"
+    }
+  },
+  "research_controls": {
+    "entry": {
+      "status": "blocked",
+      "refs": [
+        "R13",
+        "R8",
+        "R3",
+        "BIS_COMPUTE_20261119",
+        "APEX_ENTITY_LIST_20261125",
+        "R6_NVIDIA_CONGRESS_20261201"
+      ]
+    },
+    "add": {
+      "status": "blocked",
+      "refs": [
+        "R13",
+        "R8",
+        "R3",
+        "BIS_COMPUTE_20261119",
+        "APEX_ENTITY_LIST_20261125",
+        "R6_NVIDIA_CONGRESS_20261201",
+        "R14_COST_BRIDGE"
+      ]
+    },
+    "holding": {
+      "status": "review_required",
+      "refs": [
+        "ALERT_GOV_202610",
+        "SEC_LITIGATION_20261119"
+      ]
+    }
+  },
+  "monitoring": [
+    {
+      "id": "R13",
+      "kind": "entry_constraint",
+      "state": "triggered",
+      "variable": "美国10年期与30年期国债CMT收益率",
+      "current": "10年期4.99%、30年期5.38%（12月1–8日10年期连续6个交易日严格高于5%）",
+      "as_of": "2026-12-17",
+      "trigger": "30年期CMT升破5.61%或10年期再度连续5个交易日严格高于5%→维持/加严冻结；30年期同口径经后续月度窗口与官方数据确认趋势性回落且公司盈利兑现支持→进入R13逐股复评",
+      "action": "维持entry与add冻结，禁止对长久期资产左侧抄底；未确认趋势逆转不解除R13",
+      "source": "美国财政部 Daily Treasury Par Yield Curve Rates 2026-12 XML（NEW_DATE 2026-12-17，BC_10YEAR/BC_30YEAR）https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+      "public_search": "Daily Treasury Par Yield Curve Rates December 17 2026 10-year 30-year",
+      "next_check": "每交易日CMT及2027-01 FOMC议息声明"
+    },
+    {
+      "id": "BIS_COMPUTE_20261119",
+      "kind": "entry_constraint",
+      "state": "unknown",
+      "variable": "BIS远程访问先进半导体规则与FAQ授权进度",
+      "current": "规则2026-11-19生效，12-01 FAQ对11-19既有超1200万TPP远程服务给90天宽限至2027-02-17，新服务无宽限；中报第23页称影响境外算力且财务影响无法合理估计",
+      "as_of": "2026-12-01",
+      "trigger": "公司公告或监管文件披露受影响存量/新增远程算力规模、咨询意见授权结果、替代供给成本与收入影响→重算AI云与AI Labs路径并复评；2027-02-17宽限到期仍未获授权或未量化→维持entry/add资格限制",
+      "action": "核对AI云与AI Labs收入/利润率及CapEx假设，重评entry与add资格",
+      "source": "美国商务部BIS Remote Access Rule FAQs（2026-12-01，第1–2页）https://www.bis.gov/media/documents/faq-12.1.2026.pdf ；阿里巴巴FY2027中报第23页 https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103239.pdf",
+      "public_search": "BIS Remote Access Rule FAQ December 1 2026 February 17 2027 Alibaba",
+      "next_check": "2027-02-17 90天授权截止日及2027-02季度业绩"
+    },
+    {
+      "id": "APEX_ENTITY_LIST_20261125",
+      "kind": "entry_constraint",
+      "state": "unknown",
+      "variable": "Apex Enterprise Solutions实体清单状态与预付款可回收性",
+      "current": "2026-11-23生效/11-25刊登列入实体清单，全部EAR物项推定拒绝，在途豁免12-23截止；公司11-24否认指控但未披露预付款金额及可回收性",
+      "as_of": "2026-11-25",
+      "trigger": "BIS除名或授予许可/例外，或公司正式公告量化受影响收入、算力预付款减值与替代成本→重算利润率/资本桥并复评；出现实质减值或业务中断→下修情景并重评持仓",
+      "action": "复核entry与add资格及d_base残余口径误差，必要时重算V50",
+      "source": "美国联邦公报 91 FR 76148–76150（2026-11-25，第2页）https://www.govinfo.gov/content/pkg/FR-2026-11-25/pdf/2026-23999.pdf ；海峡时报2026-11-24阿里巴巴书面回应",
+      "public_search": "Federal Register 91 FR 76148 Apex Enterprise Solutions Alibaba Entity List",
+      "next_check": "2026-12-23在途豁免截止及后续BIS规则/公司公告"
+    },
+    {
+      "id": "R6_NVIDIA_CONGRESS_20261201",
+      "kind": "entry_constraint",
+      "state": "unknown",
+      "variable": "NVIDIA对华停运H200及美国国会出口管制审查与可交付算力",
+      "current": "NVIDIA 10-Q称11月起停运H200至中国且不寻求后继许可；12-13众院特设委要求商务部2027-01-13前简报（含50%规则暂停于2027-01-11到期），12-17商务部长参院作证重申强化执法；公司未量化可交付容量与国产替代进度",
+      "as_of": "2026-12-17",
+      "trigger": "2027-01-11 50%规则暂停到期或2027-01-13商务部简报出台新限制→重评境外算力供给；公司披露可交付容量、客户履约回款与平头哥国产替代成本→重评entry/add资格",
+      "action": "核查AI云交付容量与资本开支回收路径，复评entry与add资格",
+      "source": "NVIDIA Form 10-Q（2026-12-09，第31页）；美国众院中国特设委员会主席致商务部长函（2026-12-13）https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/letter-to-secretary-lutnick-on-follow-ups-to-november-rule.pdf ；美国参院银行委员会商务部长证词（2026-12-17）",
+      "public_search": "NVIDIA 10-Q H200 China November 2026 Howard Lutnick Senate Banking December 17 2026",
+      "next_check": "2027-01-11 50%规则暂停到期及2027-01-13商务部简报"
+    },
+    {
+      "id": "R14_COST_BRIDGE",
+      "kind": "add_constraint",
+      "state": "unknown",
+      "variable": "中国工业生产者燃料动力类购进价格与公司履约用电成本桥",
+      "current": "2026年11月燃料动力类购进同比+21.8%、环比+2.5%，购进总项+8.4%高于出厂+5.3%（剪刀差3.1pp）；公司仍无燃油/电力成本占比、传导与OCF桥披露",
+      "as_of": "2026-12-09",
+      "trigger": "12月燃料动力类购进同比继续扩大且财报仍缺成本桥→维持add限制；公司披露燃油/电力占比、传导或套保及100→130美元OCF压力桥→完成R14压力验收并复评add",
+      "action": "仅限制add；补齐四项输入后决定是否解除R14_COST_BRIDGE或提高r_v5并取消追加",
+      "source": "国家统计局《2026年11月份工业生产者出厂价格》正文及主要数据表（2026-12-09）https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261209_1966049.html",
+      "public_search": "国家统计局 2026年11月 工业生产者出厂价格 燃料动力类 21.8%",
+      "next_check": "2027-01上旬12月PPI发布及2027-02季度业绩"
+    },
+    {
+      "id": "FCF_CAPEX",
+      "kind": "general",
+      "state": "watching",
+      "variable": "季度自由现金流、资本开支与AI云外部经常性收入/EBITA",
+      "current": "2026年9月季FCF -34,472百万元、CapEx 50,477百万元，半年FCF -79,142百万元；AI云外部经常性收入约370亿元(+67%)、分部EBITA 8,838百万元(+121%，EBITA率14.5%)",
+      "as_of": "2026-11-19",
+      "trigger": "12月季AI云外部经常性收入同比增速降至30%以下、EBITA率回落，或单季FCF流出再度扩大且无回收证据→重算利润率、现金桥、T1持有回报及V5，并复评R8与持仓逻辑",
+      "action": "校验FY2027E 6.3%经常净利率、T1 61.205港元及资本回收假设",
+      "source": "阿里巴巴2026年9月季业绩公告第10/12/39页 https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1119/2026111900873.pdf ；FY2027中报第14/18页 https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103239.pdf",
+      "public_search": "Alibaba September quarter 2026 free cash flow capital expenditure AI Cloud adjusted EBITA",
+      "next_check": "2027-02截至2026年12月季业绩公告"
+    },
+    {
+      "id": "SEC_LITIGATION_20261119",
+      "kind": "thesis_invalidation",
+      "state": "unknown",
+      "variable": "美国纽约南区证券集体诉讼（Bihan v. Alibaba, 1:26-cv-10158）进展",
+      "current": "2026-11-19收案，集体期2024-05-23至2026-11-11；12-10法院登记Entry #12，首席原告申请截止2027-01-19，尚无判决、和解或计提金额",
+      "as_of": "2026-12-14",
+      "trigger": "法院驳回起诉或作出和解/判决并披露金额与计提安排→完成持仓复评；出现不利实质裁决、大额赔偿计提或新增同类诉讼→升级holding审查并重估r_gov",
+      "action": "维持holding独立复评，不自动扩大entry/add，不编造未决赔偿折扣",
+      "source": "美国纽约南区联邦法院 Bihan v. Alibaba Group Holding Limited, 1:26-cv-10158（CourtListener 2026-12-10 docket）https://www.courtlistener.com/docket/75144079/feed/ ；Robbins Geller 2026-12-14公告",
+      "public_search": "Bihan v. Alibaba Group 1:26-cv-10158 January 19 2027 lead plaintiff",
+      "next_check": "2027-01-19首席原告申请截止及后续动议裁定"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "Flash": {
+    "files": {
+      "report": {
+        "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-dsh.md",
+        "sha256": "996890a270b195b883e0a9a61b6a4ef7ae60019970016fcd6956f4235233de03"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-price-map-dsh.json",
+        "sha256": "2d5d178d3ad03fda3e69a8f5d99b0a587c372f99b2ef5600946ac70b8d604c5c"
+      }
+    },
+    "model": "deepseek-flash",
+    "checks": {
+      "purpose": {
+        "status": "holding_return"
+      },
+      "evidence": {
+        "status": "mechanical_pass",
+        "citation_markers": 12,
+        "verified_evidence": 9,
+        "required_evidence": 9,
+        "semantic_verification": "not_performed"
+      },
+      "validation": {
+        "status": "passed",
+        "discount_factor": 0.75
+      },
+      "jev": {
+        "status": "skipped",
+        "jev_batches_started": 0,
+        "backend_tool_submissions": 0
+      },
+      "compatibility": {
+        "classification": "exact",
+        "needs_review": false
+      }
+    },
+    "t1": {
+      "status": "holding_return",
+      "reason": "原文条件与给定报价一致。按利润年增8%、退出市盈率15倍、派息率25%的基准假设，从61.503港元/股继续持有三年的预计年化回报为9.64%，低于10%的要求。因此，报告明确选用V50基准，股价达到或超过该价时开始评估减仓。",
+      "citation": "依赖在上沿（93.403）之前已出现，按 §6.4“取较早起点”并以本轮 V50 基准的明确金额作为单一 T1 表达式：**「股价≥61.503港元/股」**。精确 10% 起点 60.91 仅比 V50 基准低约 0.6 港元，不改变复评起点；不把 60.91 或现价 82.00 作为第二报价。T1 是复核/减仓评估起点，不是自动清仓价或承诺卖价。",
+      "value": 61.503
+    },
+    "citations": {
+      "schema_version": "research-evidence-citations/v1",
+      "status": "mechanical_pass",
+      "report_sha256": "996890a270b195b883e0a9a61b6a4ef7ae60019970016fcd6956f4235233de03",
+      "citation_markers": 12,
+      "verified_evidence": 9,
+      "required_evidence": 9,
+      "issues": [],
+      "semantic_verification": "not_performed"
+    },
+    "framework": "exact"
+  },
+  "Neon": {
+    "files": {
+      "report": {
+        "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-dsh.md",
+        "sha256": "b307d9e05301d59aebf52bd6104ec2a9368036b576da5e383a6481543d2038de"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-price-map-dsh.json",
+        "sha256": "a7b54ac1e4c7e36931631db7e1be27d3825fb4e347a1e7aa9f4359e48cbee04e"
+      }
+    },
+    "model": "gemini-4-neon",
+    "checks": {
+      "purpose": {
+        "status": "holding_return"
+      },
+      "evidence": {
+        "status": "mechanical_pass",
+        "citation_markers": 10,
+        "verified_evidence": 10,
+        "required_evidence": 8,
+        "semantic_verification": "not_performed"
+      },
+      "validation": {
+        "status": "passed",
+        "discount_factor": 0.75
+      },
+      "jev": {
+        "status": "skipped",
+        "jev_batches_started": 0,
+        "backend_tool_submissions": 0
+      },
+      "compatibility": {
+        "classification": "exact",
+        "needs_review": false
+      }
+    },
+    "t1": {
+      "status": "holding_return",
+      "reason": "报告明确将“股价≥61.205港元/股”设为开始评估存量持仓是否减仓的条件。按每股盈利年增8%、派息率25%和期末市盈率15倍测算，在该价继续持有三年恰好达到10%的年化必要回报。股价再高，达到同一回报就需要更快的盈利增长或更高的期末估值。",
+      "citation": "**为何从 61.205 而非上沿 93.451 开始复评**：在 `61.205` 处，实现 10.0% IRR 恰好只需已验证的基准路径（8.00%/年 EPS 增速、FY2030E 净利率 6.30%）；一旦高于 `61.205`，合理回报即刻开始依赖尚未验证的盈利加速或倍数扩张",
+      "value": 61.205
+    },
+    "citations": {
+      "schema_version": "research-evidence-citations/v1",
+      "status": "mechanical_pass",
+      "report_sha256": "b307d9e05301d59aebf52bd6104ec2a9368036b576da5e383a6481543d2038de",
+      "citation_markers": 10,
+      "verified_evidence": 10,
+      "required_evidence": 8,
+      "issues": [],
+      "semantic_verification": "not_performed"
+    },
+    "framework": "exact",
+    "archive_files": {
+      "report": {
+        "path": "research/investment/studies/dsh-neon-vs-flash/2026-12-19/evidence/investment-09988-2026-12-18-research-dsh-neon.md",
+        "sha256": "fbf6eb099b20def7d02117afb70a2ed8be5bb6751a43b653a776e4e8fe73f74b"
+      },
+      "price_map": {
+        "path": "research/investment/studies/dsh-neon-vs-flash/2026-12-19/evidence/investment-09988-2026-12-18-price-map-dsh-neon.json",
+        "sha256": "a7b54ac1e4c7e36931631db7e1be27d3825fb4e347a1e7aa9f4359e48cbee04e"
+      }
+    }
+  }
+}
