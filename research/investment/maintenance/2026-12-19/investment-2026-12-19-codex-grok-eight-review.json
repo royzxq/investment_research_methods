@@ -1,0 +1,2206 @@
+{
+  "schema": "investment-model-review-local/v1",
+  "generator": "codex",
+  "review_date": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "scope": "frozen disclosure and valuation diagnostics only",
+  "rate_unit": "decimal fraction unless suffixed pct",
+  "monetary_units": "per-share prices in listing currency, aggregate values in CNY 100 million",
+  "primary_samples": {
+    "02020": {
+      "directory": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/codex/runner/shared-evidence",
+      "source": {
+        "id": "S1",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0907/2026090700322.pdf",
+        "title": "ANTA Interim Report 2026",
+        "published_at": "2026-09-07",
+        "original": {
+          "path": "sources/S1.pdf",
+          "sha256": "ac78f157e5a05cd955eb4317afa0e3bcec5278e59e40fe75f0073e92fac24eec"
+        },
+        "text": {
+          "path": "sources/S1-pages.txt",
+          "sha256": "3b743e0f0ba439c235d51df6ceb2c103a47426e8171d31c28ebe34b94570cc58"
+        }
+      },
+      "selected_lines": [
+        89,
+        206,
+        699,
+        768,
+        797
+      ]
+    },
+    "09961": {
+      "directory": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/codex/runner/shared-evidence",
+      "source": {
+        "id": "q3",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200003.pdf",
+        "title": "Trip.com Group Limited 2026年第三季度业绩公告（英文）",
+        "published_at": "2026-12-02",
+        "original": {
+          "path": "sources/q3.pdf",
+          "sha256": "39a356c252a2853aa1fae8ed50a83d347796adef910711a68fa8f07a53ce1303"
+        },
+        "text": {
+          "path": "sources/q3.txt",
+          "sha256": "c274e054ac66f18bba2e6ce69dab0f7bebda475458dbf27a78cdf9675ef860ee"
+        }
+      },
+      "selected_lines": [
+        290,
+        291,
+        302,
+        303,
+        323,
+        369,
+        376,
+        416,
+        417,
+        446,
+        469
+      ]
+    },
+    "09988": {
+      "directory": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/codex/runner/shared-evidence",
+      "source": {
+        "id": "INTERIM",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103239.pdf",
+        "title": "Fiscal Year 2027 Interim Report",
+        "published_at": "2026-12-01",
+        "original": {
+          "path": "sources/interim.pdf",
+          "sha256": "95c156f41fd6658d6381f980b802c9fb20c9a36fdb64e0e28267fbddcc18af12"
+        },
+        "text": {
+          "path": "sources/interim.txt",
+          "sha256": "53bb7e94e6ad67afdcf383d5c06b4d3a2fa73d59dba8a5e4ae91df296276dc51"
+        }
+      },
+      "selected_lines": [
+        212,
+        325,
+        600,
+        622,
+        862,
+        958,
+        1017,
+        2114,
+        2116,
+        2319,
+        3429
+      ]
+    },
+    "600276": {
+      "directory": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/codex/runner/shared-evidence",
+      "source": {
+        "id": "CN49",
+        "title": "恒瑞医药2026年第三季度报告",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225629197.PDF",
+        "published_at": "2026-10-28",
+        "original": {
+          "path": "sources/CN49.pdf",
+          "sha256": "9fc0702f6de6d25d8bd2e8bfdbc57cc69b964459f38db9d87be83baa9dc0c073"
+        },
+        "text": {
+          "path": "sources/CN49.txt",
+          "sha256": "b5b9abedd9557285a54ceef8f46e24e61774528699f80979ec2ec805a87ebba4"
+        }
+      },
+      "selected_lines": [
+        70,
+        105,
+        210,
+        212,
+        244,
+        246,
+        315,
+        319,
+        333,
+        343,
+        394,
+        423,
+        427,
+        433
+      ]
+    },
+    "601899": {
+      "directory": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/codex/runner/shared-evidence",
+      "source": {
+        "id": "cn21",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-24/1225620996.PDF",
+        "title": "紫金矿业集团股份有限公司2026年第三季度报告",
+        "published_at": "2026-10-24",
+        "original": {
+          "path": "sources/cn21.pdf",
+          "sha256": "ba1ba80534ed7f59b3d75b355009cfb3927129e227077544160fe4facae84733"
+        },
+        "text": {
+          "path": "sources/cn21.txt",
+          "sha256": "961aef6335f1f1dbd62e9363c8d665f5e4b7fd2ee9986459e7c1915318a4f5e9"
+        }
+      },
+      "selected_lines": [
+        39,
+        46,
+        435,
+        436
+      ]
+    },
+    "688111": {
+      "directory": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/codex/runner/shared-evidence",
+      "source": {
+        "id": "S1",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-28/1225630176.PDF",
+        "title": "北京金山办公软件股份有限公司2026年第三季度报告",
+        "published_at": "2026-10-28",
+        "original": {
+          "path": "sources/q3-2026.pdf",
+          "sha256": "bb70ced62aede4ac1d3438d99b36005db9ccf11a128cd70390d1481be176fc40"
+        },
+        "text": {
+          "path": "sources/q3-2026-pages.txt",
+          "sha256": "3fe880d7cdd900540e11eb5f991211e737a34d426c8c62fa828163b4fee30c5d"
+        }
+      },
+      "selected_lines": [
+        320,
+        546,
+        548,
+        554,
+        558
+      ]
+    },
+    "688208": {
+      "directory": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/codex/runner/shared-evidence",
+      "source": {
+        "id": "H1",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498515.PDF",
+        "title": "深圳市道通科技股份有限公司2026年半年度报告",
+        "published_at": "2026-08-25",
+        "original": {
+          "path": "sources/H1.pdf",
+          "sha256": "d86ff0edc37bb4e4a06a55f881f8bf90e43273163040b9d815d8298d8f56c78d"
+        },
+        "text": {
+          "path": "sources/H1.txt",
+          "sha256": "283f458237198dbe91226ea36d52adae25a6e06c6bbf3b0a6957ad1b942e1f33"
+        }
+      },
+      "selected_lines": [
+        240,
+        3999,
+        4086,
+        4196,
+        4199,
+        4232,
+        4459,
+        4837,
+        8110
+      ]
+    },
+    "002594": {
+      "directory": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/codex/runner/shared-evidence",
+      "source": {
+        "id": "1225641442",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF",
+        "title": "2026年三季度报告",
+        "published_at": "2026-10-30",
+        "original": {
+          "path": "sources/1225641442.pdf",
+          "sha256": "89bbf1be2aaca2104330a41186c6fc2ac24d1dc8d5feb5b5f31e8355840130ec"
+        },
+        "text": {
+          "path": "sources/1225641442.txt",
+          "sha256": "9c99f39621db03058b105d2cac122ebfbd854914beea920250e678e4413cb033"
+        }
+      },
+      "selected_lines": [
+        128,
+        134,
+        201,
+        203,
+        387,
+        391,
+        544,
+        559
+      ]
+    }
+  },
+  "items": {
+    "02020c": {
+      "name": "安踏体育",
+      "generator": "codex",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "report": "research/investment/companies/2026-12-18/HK-02020/investment-02020-2026-12-18-research-codex.md",
+      "report_sha256": "df161a153e739943a481463e505ab9342211ba18f99201a323a65cc27ed6227e",
+      "snapshot": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot",
+      "baseline_sha256": "cec3bd2f3e00a7935a0dff5d12605c63ff5a70593ca77ac26b1e29ab88c0ece1",
+      "model": "dcf_fcff",
+      "reconstructed_v50": {
+        "low": 70.0152503859964,
+        "base": 97.59188766152708,
+        "high": 137.1262746221297
+      },
+      "base_components": {
+        "v": 97.59188766152708,
+        "operation": 1627.31377022112,
+        "adj": 709.9280624168082,
+        "unit": 0.04175515186264657,
+        "tv": 1171.2053461750018,
+        "seg": {
+          "ANTA": {
+            "ev": 542.4111054577269,
+            "tv_pv": 378.0451611272795,
+            "fcff": [
+              39.79305330164264,
+              40.19388484544552,
+              42.143446270192065,
+              48.01235107602702,
+              50.046894845277755
+            ],
+            "tv": 610.9158169399657
+          },
+          "FILA": {
+            "ev": 547.3142345925138,
+            "tv_pv": 385.5626305680586,
+            "fcff": [
+              38.27370528997653,
+              39.40412625517935,
+              41.55227468855782,
+              47.78846900273089,
+              50.05939062007999
+            ],
+            "tv": 623.0639448806605
+          },
+          "OTHER": {
+            "ev": 537.5884301708793,
+            "tv_pv": 407.59755447966353,
+            "fcff": [
+              22.243598598726116,
+              26.326478286878977,
+              31.543085910053495,
+              47.090594628047086,
+              52.489296316680154
+            ],
+            "tv": 658.6720809629418
+          }
+        },
+        "bridge_per_share": 29.643154057768257,
+        "operating_or_profit_leg_per_share": 67.94873360375881
+      },
+      "discount": {
+        "d_base": 0.18,
+        "r_chip": 0,
+        "r_v5": 0.05,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.779,
+      "composite": 0.22099999999999997,
+      "p1": 76.0240804883296,
+      "raw_t1": 90.478,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.00027462212969453503,
+      "p1_rounding_error": 8.048832960128038e-05,
+      "t1_checks": {
+        "PV_at_10pct": 90.4779606263221
+      },
+      "price_map_sha256": "454ae7a2328313fe37f67e92c7bdd1a4644b99f0721ad538f02b18654bcb34e3",
+      "discount_ranges": {
+        "d_base": [
+          0.12,
+          0.18
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0.02,
+          0.05
+        ],
+        "r_gov": [
+          0,
+          0
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 76.024
+      },
+      "reported_v50": {
+        "low": 70.015,
+        "base": 97.592,
+        "high": 137.126
+      }
+    },
+    "02020g": {
+      "name": "安踏体育",
+      "generator": "grok",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "report": "research/investment/companies/2026-12-18/HK-02020/investment-02020-2026-12-18-research-grok.md",
+      "report_sha256": "27756fe8ff6dc8aa3140ccd4929aa290c13f255895453acf389126df8454753f",
+      "snapshot": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 55.1014813285781,
+        "base": 79.97708899978232,
+        "high": 104.28946192857313
+      },
+      "base_components": {
+        "v": 79.97708899978232,
+        "operation": 1915.382544,
+        "adj": 0,
+        "unit": 0.04175515186264657,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 0.0,
+        "operating_or_profit_leg_per_share": 79.97708899978232
+      },
+      "discount": {
+        "d_base": 0.07516,
+        "r_chip": 0,
+        "r_v5": 0.01,
+        "r_gov": 0,
+        "r_terminal": 0.02
+      },
+      "retention": 0.897279768,
+      "composite": 0.10272023200000002,
+      "p1": 71.76182386304004,
+      "raw_t1": 71.762,
+      "review": "unresolved",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.0004813285781040122,
+      "p1_rounding_error": 0.00017613695996487877,
+      "t1_checks": {
+        "PV_at_10pct": 71.76099173553719,
+        "base_without_R22_if_d3pct": 75.26595859516114,
+        "IRR_from_78_45": 0.0516472821400461
+      },
+      "price_map_sha256": "339718338014a3fe36b79b8ddbd2dd7f025428e9ec32b4f1fe0f6247204aaf3f",
+      "discount_ranges": {
+        "d_base": [
+          0.05,
+          0.11
+        ],
+        "r_chip": [
+          0,
+          0.03
+        ],
+        "r_v5": [
+          0,
+          0.03
+        ],
+        "r_gov": [
+          0,
+          0.02
+        ],
+        "r_terminal": [
+          0.01,
+          0.05
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 71.762
+      },
+      "reported_v50": {
+        "low": 55.101,
+        "base": 79.977,
+        "high": 104.289
+      }
+    },
+    "09961c": {
+      "name": "携程集团",
+      "generator": "codex",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "report": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-research-codex.md",
+      "report_sha256": "9beb4db8141202d4efb6acfeb5773aa34a3a6218d8106191a60f241b560bbc0b",
+      "snapshot": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot",
+      "baseline_sha256": "7814dfa082ead121a598e9efa8173c47a836aa2d57618bfbeb7ee05077ed0e0e",
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 218.17999183454566,
+        "base": 309.30348941041365,
+        "high": 448.75364000998866
+      },
+      "base_components": {
+        "v": 309.30348941041365,
+        "operation": 1725.0,
+        "adj": 0,
+        "unit": 0.17930637067270355,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 0.0,
+        "operating_or_profit_leg_per_share": 309.30348941041365
+      },
+      "discount": {
+        "d_base": 0.25,
+        "r_chip": 0,
+        "r_v5": 0.1,
+        "r_gov": 0.1,
+        "r_terminal": 0
+      },
+      "retention": 0.6075,
+      "composite": 0.39249999999999996,
+      "p1": 187.9018698168263,
+      "raw_t1": 343.764,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.0004894104136496935,
+      "p1_rounding_error": 0.00034503948648989535,
+      "t1_checks": {
+        "PV_at_margin22": 343.76459462760624,
+        "required_margin_low": 0.2006550651120067,
+        "required_margin_T1": 0.2199996662071953,
+        "required_margin_high": 0.2789355551536521
+      },
+      "price_map_sha256": "854a704f7a3ea485f6cb80600c820966c938051b021f43332d48e8041919ca73",
+      "discount_ranges": {
+        "d_base": [
+          0.18,
+          0.25
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0.05,
+          0.1
+        ],
+        "r_gov": [
+          0.05,
+          0.1
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "low": "low",
+        "base": "base",
+        "high": "high"
+      },
+      "reported_p1": {
+        "base": 187.902,
+        "low": 132.544,
+        "high": 272.618
+      },
+      "reported_v50": {
+        "low": 218.18,
+        "base": 309.303,
+        "high": 448.754
+      }
+    },
+    "09961g": {
+      "name": "携程集团",
+      "generator": "grok",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "report": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-research-grok.md",
+      "report_sha256": "f80bc2c9ed70b95d8e94381aaf6298b7d8ea3fde0438431c30fb755844a51a6e",
+      "snapshot": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 358.06526679196116,
+        "base": 431.0594328318949,
+        "high": 477.17026077827603
+      },
+      "base_components": {
+        "v": 431.0594328318949,
+        "operation": 1640.235525,
+        "adj": 721.98,
+        "unit": 0.18248099221678551,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 131.74762676067482,
+        "operating_or_profit_leg_per_share": 299.31180607122013
+      },
+      "discount": {
+        "d_base": 0.06,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0.015,
+        "r_terminal": 0
+      },
+      "retention": 0.9259,
+      "composite": 0.07410000000000005,
+      "p1": 399.11792885905146,
+      "raw_t1": 477.17,
+      "review": "holding_return",
+      "control": {
+        "entry": "eligible",
+        "add": "blocked",
+        "holding": "normal"
+      },
+      "v50_rounding_error": 0.0004328318948978449,
+      "p1_rounding_error": 7.114094853477582e-05,
+      "t1_checks": {
+        "exit_needed_from_T1": 635.1132700000002,
+        "profit_needed_PE14": 197.03251481718797,
+        "profit_needed_PE12_5": 220.67641659525052,
+        "profit_from_close_PE12_5": 137.01818230713295,
+        "PV_if_exit_477_17": 358.50488354620575
+      },
+      "price_map_sha256": "0a6583065bd8e7e139e6c2a9665b5954c3027183ac2b0f4d630d4a0d90a7ec30",
+      "discount_ranges": {
+        "d_base": [
+          0.04,
+          0.09
+        ],
+        "r_chip": [
+          0,
+          0.02
+        ],
+        "r_v5": [
+          0,
+          0.02
+        ],
+        "r_gov": [
+          0.005,
+          0.04
+        ],
+        "r_terminal": [
+          0,
+          0.03
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 399.118
+      },
+      "reported_v50": {
+        "low": 358.065,
+        "base": 431.059,
+        "high": 477.17
+      }
+    },
+    "09988c": {
+      "name": "阿里巴巴-W",
+      "generator": "codex",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "report": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-codex.md",
+      "report_sha256": "62d536d7b2b7998669157455bb5ced18a4389b73f0848fedbdd28aaa8f9b4310",
+      "snapshot": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot",
+      "baseline_sha256": "125247f518baf15ad7e0bf1782c22a6b482a941c57e3e313c38dee7d52120da5",
+      "model": "dcf_fcff",
+      "reconstructed_v50": {
+        "low": 47.858734571800866,
+        "base": 106.7324283047392,
+        "high": 181.95952702590685
+      },
+      "base_components": {
+        "v": 106.7324283047392,
+        "operation": 13328.410212254279,
+        "adj": 4875.023777619716,
+        "unit": 0.005863312843286114,
+        "tv": 11501.360622381299,
+        "seg": {
+          "commerce_other_net": {
+            "ev": 14883.61060166094,
+            "tv_pv": 9655.269789354967,
+            "fcff": [
+              892.5445000000001,
+              952.566,
+              1006.4299999999998,
+              1050.6280000000002,
+              1087.3,
+              1114.178,
+              1140.8120000000001
+            ],
+            "tv": 17091.200961236715
+          },
+          "cloud_labs": {
+            "ev": -1555.2003894066609,
+            "tv_pv": 1846.0908330263326,
+            "fcff": [
+              -1535.3718999999999,
+              -1252.1999999999998,
+              -851.15,
+              -480.7159999999999,
+              -192.78800000000007,
+              46.74000000000001,
+              232.5999999999999
+            ],
+            "tv": 3484.5917173447197
+          }
+        },
+        "bridge_per_share": 28.583789526642875,
+        "operating_or_profit_leg_per_share": 78.14863877809633
+      },
+      "discount": {
+        "d_base": 0.25,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.75,
+      "composite": 0.25,
+      "p1": 80.0493212285544,
+      "raw_t1": 103.58,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.00047297409315660843,
+      "p1_rounding_error": 0.00032122855439808973,
+      "t1_checks": {
+        "PV_from_displayed_wealth": 103.57532187939954,
+        "PV_from_segment_roll": 103.57536604582673
+      },
+      "price_map_sha256": "a6abbe742b67e7d5d58b18dd6fc7da6e3084be765014831c4312b3080adff9ed",
+      "discount_ranges": {
+        "d_base": [
+          0.2,
+          0.25
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0,
+          0.05
+        ],
+        "r_gov": [
+          0,
+          0
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 80.049
+      },
+      "reported_v50": {
+        "low": 47.859,
+        "base": 106.732,
+        "high": 181.96
+      }
+    },
+    "09988g": {
+      "name": "阿里巴巴-W",
+      "generator": "grok",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "report": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-grok.md",
+      "report_sha256": "9a347d0d3d9a995c3fafaa3c64aca0d18c676cf2e312da60f230d7d234b73019",
+      "snapshot": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot",
+      "baseline_sha256": "7ccb5675e24de1d18a2c2a695126d3001970530eb86656c2ef3f0b1a0ee90ac5",
+      "model": "dcf_fcff",
+      "reconstructed_v50": {
+        "low": 54.26271594813451,
+        "base": 99.61439478999523,
+        "high": 125.57986847934133
+      },
+      "base_components": {
+        "v": 99.61439478999523,
+        "operation": 13547.36881257511,
+        "adj": 3442.069999999999,
+        "unit": 0.005863312843286114,
+        "tv": 8979.575471513988,
+        "seg": {
+          "platform": {
+            "ev": 11657.27971739044,
+            "tv_pv": 6669.146656577229,
+            "fcff": [
+              1024.5899639293998,
+              1024.5899639293998,
+              1024.5899639293998,
+              1024.5899639293998,
+              1024.5899639293998,
+              1024.5899639293998,
+              1024.5899639293998
+            ],
+            "tv": 12996.28013207988
+          },
+          "cloud": {
+            "ev": 1890.0890951846711,
+            "tv_pv": 2310.4288149367585,
+            "fcff": [
+              -1354.8792,
+              -686.6356900000001,
+              -2.080769999999845,
+              437.45329999999984,
+              593.3377900000002,
+              657.2325300000001,
+              666.8632
+            ],
+            "tv": 4502.3721399999995
+          }
+        },
+        "bridge_per_share": 20.18193323848983,
+        "operating_or_profit_leg_per_share": 79.4324615515054
+      },
+      "discount": {
+        "d_base": 0.15,
+        "r_chip": 0,
+        "r_v5": 0.04,
+        "r_gov": 0.03,
+        "r_terminal": 0.05
+      },
+      "retention": 0.7519439999999998,
+      "composite": 0.24805600000000017,
+      "p1": 74.90444647596816,
+      "raw_t1": 54.263,
+      "review": "unresolved",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "normal"
+      },
+      "v50_rounding_error": 0.0003947899952265743,
+      "p1_rounding_error": 0.00044647596816105306,
+      "t1_checks": {
+        "year7_wealth": 165.19352238780445,
+        "IRR_from_T1": 0.17238401285366467,
+        "PV_10pct": 84.77039709242781,
+        "IRR_from_close": 0.10523382024632966,
+        "year7_needed_from_T1": 105.74323599730006
+      },
+      "price_map_sha256": "1a76e01bfc90d4d7bb0d8b0443050a093bc530a57e1bfd47c390baddc20d79ab",
+      "discount_ranges": {
+        "d_base": [
+          0.08,
+          0.15
+        ],
+        "r_chip": [
+          0,
+          0.04
+        ],
+        "r_v5": [
+          0.02,
+          0.08
+        ],
+        "r_gov": [
+          0.02,
+          0.06
+        ],
+        "r_terminal": [
+          0.03,
+          0.08
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 74.904
+      },
+      "reported_v50": {
+        "low": 54.263,
+        "base": 99.614,
+        "high": 125.58
+      }
+    },
+    "600276c": {
+      "name": "恒瑞医药-A",
+      "generator": "codex",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-codex.md",
+      "report_sha256": "42d4ec0f420e3df566aee792014d2a436bb277c7349317a8bc8d41ff8be27967",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": "538f388dc8302da2bc908713c033aa78dcaa6766d4c7207fcddf133210c2b09e",
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 24.417149673797816,
+        "base": 34.554707872636534,
+        "high": 50.681779835514114
+      },
+      "base_components": {
+        "v": 34.554707872636534,
+        "operation": 1961.1200000000001,
+        "adj": 332.34502738369997,
+        "unit": 0.01506659463303666,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 5.007307805895676,
+        "operating_or_profit_leg_per_share": 29.547400066740856
+      },
+      "discount": {
+        "d_base": 0.2,
+        "r_chip": 0.03,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.776,
+      "composite": 0.22399999999999998,
+      "p1": 26.814453309165952,
+      "raw_t1": 37.01,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.004707872636537047,
+      "p1_rounding_error": 0.004453309165953101,
+      "t1_checks": {
+        "PV_at_8_5pct": 37.01056714055016
+      },
+      "price_map_sha256": "217a18522e11c104f9956d83ab1e3daa319b0fe414b0d8322f0287a86ea97dfb",
+      "discount_ranges": {
+        "d_base": [
+          0.12,
+          0.2
+        ],
+        "r_chip": [
+          0,
+          0.04
+        ],
+        "r_v5": [
+          0,
+          0
+        ],
+        "r_gov": [
+          0,
+          0.02
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "low": "low",
+        "base": "base",
+        "high": "high"
+      },
+      "reported_p1": {
+        "base": 26.81,
+        "low": 18.95,
+        "high": 39.33
+      },
+      "reported_v50": {
+        "low": 24.42,
+        "base": 34.55,
+        "high": 50.68
+      }
+    },
+    "600276g": {
+      "name": "恒瑞医药-A",
+      "generator": "grok",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-grok.md",
+      "report_sha256": "9e90d3256af29a53b63adc73042a5b1e881ca4b098ffe310d8639a3850948854",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 11.719629571146944,
+        "base": 19.58397198404641,
+        "high": 27.956563815429803
+      },
+      "base_components": {
+        "v": 19.58397198404641,
+        "operation": 950.5216,
+        "adj": 348.7459,
+        "unit": 0.015073086938637665,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 5.256677270193437,
+        "operating_or_profit_leg_per_share": 14.327294713852975
+      },
+      "discount": {
+        "d_base": 0.03,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.97,
+      "composite": 0.030000000000000027,
+      "p1": 18.99645282452502,
+      "raw_t1": 19.58,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "normal"
+      },
+      "v50_rounding_error": 0.003971984046412302,
+      "p1_rounding_error": 0.003547175474981401,
+      "t1_checks": {
+        "return_from_T1_at_growth4": 0.03797538694113056,
+        "growth_needed_T1": 0.09743177202162667,
+        "PV_at_growth4": 18.818109329914197,
+        "growth_needed_close": 2.0588348534302012
+      },
+      "price_map_sha256": "0162ca4078d62f3994a4c1171e59fc548bb749c1534c3c5ba9c08590cfca986e",
+      "discount_ranges": {
+        "d_base": [
+          0.02,
+          0.05
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0,
+          0
+        ],
+        "r_gov": [
+          0,
+          0
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 19.0
+      },
+      "reported_v50": {
+        "low": 11.72,
+        "base": 19.58,
+        "high": 27.96
+      }
+    },
+    "601899c": {
+      "name": "紫金矿业",
+      "generator": "codex",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-codex.md",
+      "report_sha256": "80dcf105390a47176411db2571a08a85ad0642c1445dded4d961448f7a33bf78",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": "41b905ef03e5f661ce813fd59252986e9b860826e3caa2c96e87ce88d784ee22",
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 17.327060466156983,
+        "base": 27.562340478162994,
+        "high": 41.384234829843074
+      },
+      "base_components": {
+        "v": 27.562340478162994,
+        "operation": 7444.67724,
+        "adj": -125.95292606989233,
+        "unit": 0.0037660033765313664,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": -0.4743391448632201,
+        "operating_or_profit_leg_per_share": 28.036679623026213
+      },
+      "discount": {
+        "d_base": 0.2,
+        "r_chip": 0,
+        "r_v5": 0.15,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.68,
+      "composite": 0.31999999999999995,
+      "p1": 18.742391525150836,
+      "raw_t1": 27.35,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.004234829843070997,
+      "p1_rounding_error": 0.0023915251508377366,
+      "t1_checks": {
+        "PV_at_9_75pct": 27.35088838268793
+      },
+      "price_map_sha256": "d62a8ce0fbc6c1e16a4439e7046e0f580f01f6494d2852760a80051af139ed92",
+      "discount_ranges": {
+        "d_base": [
+          0.15,
+          0.2
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0.1,
+          0.15
+        ],
+        "r_gov": [
+          0,
+          0
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 18.74
+      },
+      "reported_v50": {
+        "low": 17.33,
+        "base": 27.56,
+        "high": 41.38
+      }
+    },
+    "601899g": {
+      "name": "紫金矿业",
+      "generator": "grok",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-grok.md",
+      "report_sha256": "bb7c7dc3f64632f8848c33e38edb266e67a59d96789c294696a6c40a75f1dbc8",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 22.560324034406374,
+        "base": 26.78301727333777,
+        "high": 27.58650764190582
+      },
+      "base_components": {
+        "v": 26.78301727333777,
+        "operation": 7123.0501048,
+        "adj": 0,
+        "unit": 0.00376004897891839,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 0.0,
+        "operating_or_profit_leg_per_share": 26.78301727333777
+      },
+      "discount": {
+        "d_base": 0.05,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.95,
+      "composite": 0.050000000000000044,
+      "p1": 25.44386640967088,
+      "raw_t1": 26.78,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.003492358094181469,
+      "p1_rounding_error": 0.0038664096708771467,
+      "t1_checks": {
+        "exit_needed": 28.922400000000003,
+        "profit_needed_at_PE10": 769.2027460854986,
+        "PV_if_exit_27_59": 25.546296296296294
+      },
+      "price_map_sha256": "d7cf3d128b56c1d4da383c3c7fe2c7d3d8aa3489d7319864937293d6ac282ac4",
+      "discount_ranges": {
+        "d_base": [
+          0.03,
+          0.08
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0,
+          0
+        ],
+        "r_gov": [
+          0,
+          0
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 25.44
+      },
+      "reported_v50": {
+        "low": 22.56,
+        "base": 26.78,
+        "high": 27.59
+      }
+    },
+    "688111c": {
+      "name": "金山办公",
+      "generator": "codex",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-codex.md",
+      "report_sha256": "291a30275fb76ac74730a96dfaa57668c57de1222d64ba8d381b5d1025b51c58",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": "c99ff0fd3b9a331beb4a10e526d2c90a02dc43c1c8c40e41bf319cb8a6213862",
+      "model": "dcf_fcff",
+      "reconstructed_v50": {
+        "low": 100.34667124554218,
+        "base": 151.2685550328616,
+        "high": 205.25221241127332
+      },
+      "base_components": {
+        "v": 151.2685550328616,
+        "operation": 530.8708019628464,
+        "adj": 171.03561632,
+        "unit": 0.21551100131400291,
+        "tv": 373.78648684805864,
+        "seg": {
+          "personal": {
+            "ev": 241.75359523753878,
+            "tv_pv": 169.4264519510258,
+            "fcff": [
+              9.868221156299597,
+              11.313997203399609,
+              13.462982063104556,
+              14.806279064876735,
+              15.971141467926339,
+              16.890225415124085,
+              17.951181214102704
+            ],
+            "tv": 294.59404344983835
+          },
+          "organization365": {
+            "ev": 148.27902021894937,
+            "tv_pv": 106.49731493942589,
+            "fcff": [
+              4.609635159532321,
+              5.85480705889797,
+              7.357798847718287,
+              8.700879718688856,
+              9.923397917805513,
+              10.89870014980876,
+              11.507217026263948
+            ],
+            "tv": 185.1745950132104
+          },
+          "license_other": {
+            "ev": 140.83818650635828,
+            "tv_pv": 97.86271995760691,
+            "fcff": [
+              6.477846103476602,
+              7.071532656404012,
+              8.00502765535913,
+              8.612038515416764,
+              9.176539543641997,
+              9.683719941141018,
+              10.119415273231485
+            ],
+            "tv": 170.1609993204846
+          }
+        },
+        "bridge_per_share": 36.86005693348082,
+        "operating_or_profit_leg_per_share": 114.40849809938076
+      },
+      "discount": {
+        "d_base": 0.25,
+        "r_chip": 0.03,
+        "r_v5": 0,
+        "r_gov": 0.02,
+        "r_terminal": 0
+      },
+      "retention": 0.71295,
+      "composite": 0.28705,
+      "p1": 107.84691631067868,
+      "raw_t1": 197.82,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.0033287544578115558,
+      "p1_rounding_error": 0.004564838617284295,
+      "t1_checks": {
+        "neutral_PV": 143.98729880252898,
+        "high_PV": 197.82159253455572
+      },
+      "price_map_sha256": "7ccfe1eb8a0e529bb0821e969c6be36de1b526095e34c2f5fc70c5964df2e51b",
+      "discount_ranges": {
+        "d_base": [
+          0.2,
+          0.25
+        ],
+        "r_chip": [
+          0,
+          0.03
+        ],
+        "r_v5": [
+          0,
+          0
+        ],
+        "r_gov": [
+          0,
+          0.02
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "low": "low",
+        "base": "base",
+        "high": "high"
+      },
+      "reported_p1": {
+        "base": 107.85,
+        "low": 71.54,
+        "high": 146.33
+      },
+      "reported_v50": {
+        "low": 100.35,
+        "base": 151.27,
+        "high": 205.25
+      }
+    },
+    "688111g": {
+      "name": "金山办公",
+      "generator": "grok",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-grok.md",
+      "report_sha256": "384759f7e425eaaa8a07c5a044ac2e6fe06709bd5624f484f74311dfb29aae02",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 74.51542039123711,
+        "base": 97.65041548102602,
+        "high": 121.32080254264046
+      },
+      "base_components": {
+        "v": 97.65041548102602,
+        "operation": 302.6145019252806,
+        "adj": 150.49654524,
+        "unit": 0.21551100131400291,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 32.43366115897054,
+        "operating_or_profit_leg_per_share": 65.21675432205548
+      },
+      "discount": {
+        "d_base": 0.08,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.92,
+      "composite": 0.07999999999999996,
+      "p1": 89.83838224254394,
+      "raw_t1": 88.88,
+      "review": "other_purpose",
+      "control": {
+        "entry": "eligible",
+        "add": "eligible",
+        "holding": "normal"
+      },
+      "v50_rounding_error": 0.0045796087628815485,
+      "p1_rounding_error": 0.001617757456060076,
+      "t1_checks": {
+        "PV_from_3y_base": 89.9243868139058,
+        "IRR_from_T1_at_base": 0.09943420972178318,
+        "growth8_44_valuation": 88.88084553543715,
+        "growth12_valuation": 97.6504154650832,
+        "implied_growth_at_T1": 0.08439634921644867
+      },
+      "price_map_sha256": "5500015300b13e3fc9228c208c6145edbf9ec172b6dc98d07ad7d465892d8d5e",
+      "discount_ranges": {
+        "d_base": [
+          0.05,
+          0.12
+        ],
+        "r_chip": [
+          0,
+          0.03
+        ],
+        "r_v5": [
+          0,
+          0.05
+        ],
+        "r_gov": [
+          0,
+          0.03
+        ],
+        "r_terminal": [
+          0,
+          0.08
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 89.84
+      },
+      "reported_v50": {
+        "low": 74.52,
+        "base": 97.65,
+        "high": 121.32
+      }
+    },
+    "688208c": {
+      "name": "道通科技",
+      "generator": "codex",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-codex.md",
+      "report_sha256": "e403bbb1458b1292e8bdc7877bf521679f5d1fae9b5a13e3ef5ed973f1eea844",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": "ec0549f3f0876b7b5a2b701c0dd94752cc205545a7d2472952b33d6d70f95a8b",
+      "model": "other",
+      "reconstructed_v50": {
+        "low": 12.855754031114033,
+        "base": 20.228572192719568,
+        "high": 27.257269631975653
+      },
+      "base_components": {
+        "v": 20.228572192719568,
+        "explicit": 3.5952964951642565,
+        "tv": 16.633275697555312
+      },
+      "discount": {
+        "d_base": 0.2,
+        "r_chip": 0.03,
+        "r_v5": 0,
+        "r_gov": 0.05,
+        "r_terminal": 0
+      },
+      "retention": 0.7372,
+      "composite": 0.26280000000000003,
+      "p1": 14.912503420472865,
+      "raw_t1": 20.94,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.004245968885966178,
+      "p1_rounding_error": 0.0025034204728644482,
+      "t1_checks": {
+        "PV_at_terminal_dividend_1_199017": 20.937540257821368
+      },
+      "price_map_sha256": "d4a6532984f5e34c82eb9e06d65c6beb27bf029ff83186890e19e2330458e852",
+      "discount_ranges": {
+        "d_base": [
+          0.15,
+          0.2
+        ],
+        "r_chip": [
+          0,
+          0.05
+        ],
+        "r_v5": [
+          0,
+          0
+        ],
+        "r_gov": [
+          0.03,
+          0.07
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 14.91
+      },
+      "reported_v50": {
+        "low": 12.86,
+        "base": 20.23,
+        "high": 27.26
+      }
+    },
+    "688208g": {
+      "name": "道通科技",
+      "generator": "grok",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-grok.md",
+      "report_sha256": "3273c57ba3be4484a14f0796d7c18bd784b5b893f6eb742a597627aa58850a55",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "other",
+      "reconstructed_v50": {
+        "low": 5.609241738762696,
+        "base": 13.117794163813354,
+        "high": 17.040782279572003
+      },
+      "base_components": {
+        "v": 13.117794163813354,
+        "explicit": 3.2486095552542564,
+        "tv": 9.869184608559097
+      },
+      "discount": {
+        "d_base": 0.08,
+        "r_chip": 0.03,
+        "r_v5": 0.06,
+        "r_gov": 0.03,
+        "r_terminal": 0.05
+      },
+      "retention": 0.773005804,
+      "composite": 0.22699419600000004,
+      "p1": 10.140131024305049,
+      "raw_t1": 17.04,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.0022058361866452714,
+      "p1_rounding_error": 0.00013102430504829954,
+      "t1_checks": {
+        "IRR_at_T1_base": 0.023089981001370607,
+        "IRR_at_T1_high": 0.0900122901445487,
+        "IRR_at_close_base": -0.006313919203074614,
+        "IRR_at_close_high": 0.05799872948352769
+      },
+      "price_map_sha256": "b3051cf475474de1fbf7e32c353b76cb7fd51243563308528f03de3117c0caa2",
+      "discount_ranges": {
+        "d_base": [
+          0.05,
+          0.12
+        ],
+        "r_chip": [
+          0.01,
+          0.06
+        ],
+        "r_v5": [
+          0.03,
+          0.1
+        ],
+        "r_gov": [
+          0.02,
+          0.08
+        ],
+        "r_terminal": [
+          0.03,
+          0.1
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 10.14
+      },
+      "reported_v50": {
+        "low": 5.61,
+        "base": 13.12,
+        "high": 17.04
+      }
+    },
+    "002594c": {
+      "name": "比亚迪-A",
+      "generator": "codex",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-codex.md",
+      "report_sha256": "bee6ed2820f6f5c18fe5cbbb1d698c9e7c9194f81ae7544d22a16f21ebccab44",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": "ed080a939bde6141809b22deab8a1dbe3ed39f6dfb14099875a960375fe3d401",
+      "model": "dcf_fcff",
+      "reconstructed_v50": {
+        "low": 30.025643115640275,
+        "base": 63.27010966308549,
+        "high": 105.4758257467356
+      },
+      "base_components": {
+        "v": 63.27010966308549,
+        "operation": 6001.69849757566,
+        "adj": -233.2376000000002,
+        "unit": 0.010968282664389099,
+        "tv": 4815.199031688975,
+        "seg": {
+          "auto": {
+            "ev": 5679.760998890059,
+            "tv_pv": 4552.26222650761,
+            "fcff": [
+              165.4018640000001,
+              256.624,
+              307.2081000000002,
+              351.41599999999994,
+              395.42500000000007
+            ],
+            "tv": 6845.039552333333
+          },
+          "electronics": {
+            "ev": 321.93749868560116,
+            "tv_pv": 262.9368051813652,
+            "fcff": [
+              0.7504660000000314,
+              13.899200000000008,
+              18.65299999999999,
+              22.256000000000014,
+              25.30000000000001
+            ],
+            "tv": 404.56086707692305
+          }
+        },
+        "bridge_per_share": -2.5582159247637213,
+        "operating_or_profit_leg_per_share": 65.82832558784922
+      },
+      "discount": {
+        "d_base": 0.2,
+        "r_chip": 0,
+        "r_v5": 0,
+        "r_gov": 0,
+        "r_terminal": 0
+      },
+      "retention": 0.8,
+      "composite": 0.19999999999999996,
+      "p1": 50.616087730468394,
+      "raw_t1": 61.15,
+      "review": "holding_return",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.004356884359726365,
+      "p1_rounding_error": 0.00391226953160384,
+      "t1_checks": {
+        "PV_at_9_5pct": 61.149045052682176
+      },
+      "price_map_sha256": "420dd8fb3ade1f93d211590a8bd9e74e0886cc64fe815950f0e99a48cecfd3a7",
+      "discount_ranges": {
+        "d_base": [
+          0.15,
+          0.2
+        ],
+        "r_chip": [
+          0,
+          0
+        ],
+        "r_v5": [
+          0,
+          0
+        ],
+        "r_gov": [
+          0,
+          0
+        ],
+        "r_terminal": [
+          0,
+          0
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 50.62
+      },
+      "reported_v50": {
+        "low": 30.03,
+        "base": 63.27,
+        "high": 105.48
+      }
+    },
+    "002594g": {
+      "name": "比亚迪-A",
+      "generator": "grok",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "report": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-grok.md",
+      "report_sha256": "07e320332dfb1a03026c29740e2e161dbe77ec2d6b2550ec51ed8dcec106a2da",
+      "snapshot": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot",
+      "baseline_sha256": null,
+      "model": "profit_pe",
+      "reconstructed_v50": {
+        "low": 28.47496702239116,
+        "base": 50.46839412215808,
+        "high": 76.5185129560149
+      },
+      "base_components": {
+        "v": 50.46839412215808,
+        "operation": 4601.303199999999,
+        "adj": 0,
+        "unit": 0.010968282664389099,
+        "tv": 0,
+        "seg": {},
+        "bridge_per_share": 0.0,
+        "operating_or_profit_leg_per_share": 50.46839412215808
+      },
+      "discount": {
+        "d_base": 0.08,
+        "r_chip": 0,
+        "r_v5": 0.04,
+        "r_gov": 0,
+        "r_terminal": 0.02
+      },
+      "retention": 0.865536,
+      "composite": 0.13446400000000003,
+      "p1": 43.682211974916214,
+      "raw_t1": 50.47,
+      "review": "unresolved",
+      "control": {
+        "entry": "blocked",
+        "add": "blocked",
+        "holding": "review_required"
+      },
+      "v50_rounding_error": 0.004967022391159759,
+      "p1_rounding_error": 0.0022119749162143876,
+      "t1_checks": {
+        "growth_at_P1": 0.06156852262635304,
+        "growth_at_T1": 0.1013931434997436,
+        "growth_at_close": 0.21570474485377178,
+        "growth_at_high": 0.2241836698146148,
+        "IRR_at_T1_if_growth3": 0.02382849461483738,
+        "PV_if_growth3": 38.81044699891635
+      },
+      "price_map_sha256": "afbdf6cd88ba347dcc2543af98676491fbbaa632bedd760b37cda0c0960bb54a",
+      "discount_ranges": {
+        "d_base": [
+          0.05,
+          0.12
+        ],
+        "r_chip": [
+          0,
+          0.03
+        ],
+        "r_v5": [
+          0.02,
+          0.08
+        ],
+        "r_gov": [
+          0,
+          0.02
+        ],
+        "r_terminal": [
+          0,
+          0.05
+        ]
+      },
+      "p1_bases": {
+        "base": "base"
+      },
+      "reported_p1": {
+        "base": 43.68
+      },
+      "reported_v50": {
+        "low": 28.47,
+        "base": 50.47,
+        "high": 76.52
+      }
+    }
+  },
+  "comparisons": {
+    "02020": {
+      "v_gap": 0.22024805956356697,
+      "delta_v": -17.614798661744757,
+      "delta_p": -4.262256625289567,
+      "v_component": -14.763665307038107,
+      "discount_component": 10.501408681748542,
+      "by_v_only_c_discount": 62.30215233083043,
+      "by_discount_only_c_value": 87.56722631961708,
+      "delta_t": -18.715999999999994,
+      "reasons": [
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 8.93676994289806,
+      "special_risk_component": 1.5646387388504812,
+      "name": "安踏体育",
+      "task_id": "HK-02020",
+      "batch_id": "9006c7402d224553b7974988096237a4",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-17",
+      "close": 78.45,
+      "plan_path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot/execution-plan.json",
+      "plan_sha256": "d6890e92e80fa3ebb6562cdb6b52f2b81cb345ff3b57860e87e6f367cb6e39c5",
+      "base_seal": "output/research_queue/sealed/9006c7402d224553b7974988096237a4-HK-02020.json",
+      "base_sha256": "64dbbbb79e7544aaf7776fc66b725763621970da8b5ae13abd00c71597356912",
+      "pricing_seal_sha256": "08a4987790523fba9dd5da583493662e2c252218299af138d21fb53a43292793",
+      "route": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/dsh-review-route.json",
+      "p1_spread_pct": 5.939076391404922,
+      "t1_spread_pct": 26.080655500125413,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "72bfbf4bf5e836c71a803c71ce385e43fb1a46da85b65d009f6d98c220ddf254",
+            "status": "completed",
+            "length": 73185,
+            "holding_controls": true,
+            "trigger": true,
+            "D5_refs": []
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "9f175e60e80733d0b37108cf011ade96bb411775a37be7c3456a48e9445c603f",
+            "status": "completed",
+            "length": 71671,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "09961": {
+      "v_gap": 0.39364555393012,
+      "delta_v": 121.75594342148128,
+      "delta_p": 211.21605904222517,
+      "v_component": 93.35028182124968,
+      "discount_component": 117.86577722097547,
+      "by_v_only_c_discount": 261.8686054453762,
+      "by_discount_only_c_value": 286.38410084510195,
+      "delta_t": 133.406,
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 63.12519365768481,
+      "special_risk_component": 54.74058356329066,
+      "name": "携程集团",
+      "task_id": "HK-09961",
+      "batch_id": "9006c7402d224553b7974988096237a4",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-17",
+      "close": 333.8,
+      "plan_path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot/execution-plan.json",
+      "plan_sha256": "d6890e92e80fa3ebb6562cdb6b52f2b81cb345ff3b57860e87e6f367cb6e39c5",
+      "base_seal": "output/research_queue/sealed/9006c7402d224553b7974988096237a4-HK-09961.json",
+      "base_sha256": "f98ca4cdfecbda190b8678d0f43ce582fe3608829c5dd469e733393d589a4cc3",
+      "pricing_seal_sha256": "695f1a5bbd4ebf4de7a129d3c528a59b5bfff8c532835fae7cf9d91d0195f778",
+      "route": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/dsh-review-route.json",
+      "p1_spread_pct": 112.40753158561378,
+      "t1_spread_pct": 38.80743766072073,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "963134d4f8b2006b8ef93f4b2fa80bb614d8f347c65948fd8890f68f1cd90645",
+            "status": "completed",
+            "length": 89780,
+            "holding_controls": true,
+            "trigger": true,
+            "D5_refs": [
+              "194a9f41",
+              "PRECHECK_CASH_2026H1"
+            ]
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "1437b3e0484d97c669e29e54e2acd24888623131f981d6540d0d39ae5cc98247",
+            "status": "completed",
+            "length": 78230,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "09988": {
+      "v_gap": 0.07145587271548504,
+      "delta_v": -7.118033514743971,
+      "delta_p": -5.144874752586247,
+      "v_component": -5.3454438646343085,
+      "discount_component": 0.2005691120480648,
+      "by_v_only_c_discount": 74.71079609249642,
+      "by_discount_only_c_value": 80.2568090691788,
+      "delta_t": -49.317,
+      "reasons": [
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 9.722236916931504,
+      "special_risk_component": -9.521667804883437,
+      "name": "阿里巴巴-W",
+      "task_id": "HK-09988",
+      "batch_id": "9006c7402d224553b7974988096237a4",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-17",
+      "close": 82.0,
+      "plan_path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot/execution-plan.json",
+      "plan_sha256": "d6890e92e80fa3ebb6562cdb6b52f2b81cb345ff3b57860e87e6f367cb6e39c5",
+      "base_seal": "output/research_queue/sealed/9006c7402d224553b7974988096237a4-HK-09988.json",
+      "base_sha256": "a3f52d5a8f33e1c5d4b86a4d7c656725bce9fe822edc7b70c271a42f24bbcb65",
+      "pricing_seal_sha256": "783d9c62a0f5fe189cc138f832755a73b347fd752ba300236bfc7fc77d52822f",
+      "route": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/dsh-review-route.json",
+      "p1_spread_pct": 6.868792053828901,
+      "t1_spread_pct": 90.88513351639239,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "5fd0be66e7cad477fab5d8a40b8529157df60b523d2191df7656269133170413",
+            "status": "completed",
+            "length": 92530,
+            "holding_controls": true,
+            "trigger": true,
+            "D5_refs": []
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "601d239f61e4bb5b98d6a1c4e212f84ff6d580c7f4e30a46b01cb497728c56d2",
+            "status": "completed",
+            "length": 106629,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "600276": {
+      "v_gap": 0.7644381793839194,
+      "delta_v": -14.970735888590124,
+      "delta_p": -7.818000484640933,
+      "v_component": -13.069452430739178,
+      "discount_component": 5.251451946098244,
+      "by_v_only_c_discount": 15.197162259620015,
+      "by_discount_only_c_value": 33.51806663645744,
+      "delta_t": -17.43,
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 4.532760971000777,
+      "special_risk_component": 0.7186909750974667,
+      "name": "恒瑞医药-A",
+      "task_id": "SH-600276",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "close": 45.6,
+      "plan_path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/execution-plan.json",
+      "plan_sha256": "afaf4d75913061a2774d0566a03f280805d40a961e06343ba65005e943b2d04e",
+      "base_seal": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-600276.json",
+      "base_sha256": "79fd0ba1349e5ba0c7f4c96de2c3a4108e196fc414299b1efd24090560df8201",
+      "pricing_seal_sha256": "2089fbb7b32f6bf077f3bcde005c47f87af82c5b163c3547a0a9baf4de874e68",
+      "route": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/dsh-review-route.json",
+      "p1_spread_pct": 41.10526315789474,
+      "t1_spread_pct": 89.0194075587334,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "5aedf05098ed9b23e9750b9c2c815f17c38a840a8f7122265b1dc88443676d7a",
+            "status": "completed",
+            "length": 79429,
+            "holding_controls": false,
+            "trigger": true,
+            "D5_refs": []
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "92f9815257cb35c9e54be0641cc9d630635ad25b830034b916da14a346a22cb7",
+            "status": "failed",
+            "length": 76898,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          },
+          {
+            "attempt": 2,
+            "sha256": "866215a49b4ea35aad3939321bbae5b0ad09989e9381679610a67814cfe77cd0",
+            "status": "completed",
+            "length": 76997,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "601899": {
+      "v_gap": 0.029097662779056455,
+      "delta_v": -0.779323204825225,
+      "delta_p": 6.701474884520042,
+      "v_component": -0.6351484119325583,
+      "discount_component": 7.336623296452601,
+      "by_v_only_c_discount": 18.212451745869686,
+      "by_discount_only_c_value": 26.184223454254845,
+      "delta_t": -0.5700000000000003,
+      "reasons": [
+        "p1_gap_gt_15pct"
+      ],
+      "d_base_component": 3.7702091940103633,
+      "special_risk_component": 3.5664141024422378,
+      "name": "紫金矿业",
+      "task_id": "SH-601899",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "close": 25.04,
+      "plan_path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/execution-plan.json",
+      "plan_sha256": "afaf4d75913061a2774d0566a03f280805d40a961e06343ba65005e943b2d04e",
+      "base_seal": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-601899.json",
+      "base_sha256": "58a5604fb760999e40ae33b1554c793ff2009a6dd7035591c850691ae71fc59a",
+      "pricing_seal_sha256": "bc8439ad18fb2fe2e1c12e0aac482aaf157a979f94223affbc50b691f84e0a38",
+      "route": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/dsh-review-route.json",
+      "p1_spread_pct": 35.75240128068303,
+      "t1_spread_pct": 2.1284540702016432,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "4bd3a894284d9b9468e74b9cbe3126cac1bd13207d73c504286ca0db354f53c7",
+            "status": "completed",
+            "length": 88093,
+            "holding_controls": true,
+            "trigger": true,
+            "D5_refs": []
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "677491b81ed71f47add79a0dce98e9ecf4e9aa195f21f602ff7cb9297264b91a",
+            "status": "completed",
+            "length": 70064,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "688111": {
+      "v_gap": 0.5490825542084239,
+      "delta_v": -53.61813955183558,
+      "delta_p": -18.008534068134736,
+      "v_component": -43.77787049058496,
+      "discount_component": 25.769336422450223,
+      "by_v_only_c_discount": 69.61986371719749,
+      "by_discount_only_c_value": 139.16707063023267,
+      "delta_t": -108.94,
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 20.635507115086547,
+      "special_risk_component": 5.1338293073636745,
+      "name": "金山办公",
+      "task_id": "SH-688111",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "close": 208.6,
+      "plan_path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/execution-plan.json",
+      "plan_sha256": "afaf4d75913061a2774d0566a03f280805d40a961e06343ba65005e943b2d04e",
+      "base_seal": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-688111.json",
+      "base_sha256": "940e7b5725865d68a5931c3f74ea8aa272c0e16d20fbd4baab3e513dca080139",
+      "pricing_seal_sha256": "3d9ee736439d69bc92a4e3f8725afd245075543bc41cf306b72c8a508f88594e",
+      "route": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/dsh-review-route.json",
+      "p1_spread_pct": 20.04674977738201,
+      "t1_spread_pct": 122.56975697569757,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "f20c515b0affd649f00d57c7223d5e58bbca8f52102c851c9201a5d67594d573",
+            "status": "completed",
+            "length": 90624,
+            "holding_controls": true,
+            "trigger": true,
+            "D5_refs": [
+              "898e022d",
+              "R13_LEFT_SIDE"
+            ]
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "7aa6839a86456e701e23d8a47a7b39e88a4e15004d100e39cf9ac20c0d1c63e8",
+            "status": "completed",
+            "length": 86603,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "688208": {
+      "v_gap": 0.5420711699015641,
+      "delta_v": -7.110778028906214,
+      "delta_p": -4.772372396167816,
+      "v_component": -5.369369125104922,
+      "discount_component": 0.596996728937106,
+      "by_v_only_c_discount": 9.670437857563204,
+      "by_discount_only_c_value": 15.636803711605232,
+      "delta_t": -3.900000000000002,
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 1.7624125175756011,
+      "special_risk_component": -1.1654157886384964,
+      "name": "道通科技",
+      "task_id": "SH-688208",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "strategy": "dividend",
+      "market_date": "20261218",
+      "close": 19.25,
+      "plan_path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/execution-plan.json",
+      "plan_sha256": "afaf4d75913061a2774d0566a03f280805d40a961e06343ba65005e943b2d04e",
+      "base_seal": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-688208.json",
+      "base_sha256": "bab76ff2ebcaecc62e5e5b87a66ae5574f572d6535d47870c758320721262e35",
+      "pricing_seal_sha256": "3d54460dfd311f58b5c0837f9fda3325803fe83c27c9be0b99a35425b2610a3f",
+      "route": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/dsh-review-route.json",
+      "p1_spread_pct": 47.0414201183432,
+      "t1_spread_pct": 22.887323943661972,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "71e3339f76a013caae93eba91e8ad16383d39e65cca6679e5dd9140ac44f3625",
+            "status": "completed",
+            "length": 133076,
+            "holding_controls": true,
+            "trigger": true,
+            "D5_refs": []
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "acf0d5862e43ed68c98c44ddb319058de8ae417aa95a45499a6bcf51e0f2c8c2",
+            "status": "failed",
+            "length": 107365,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          },
+          {
+            "attempt": 2,
+            "sha256": "d2b5b209aecd2714428a30475afffda3e365bda15cfc45ca2986cdd8cab1ac1b",
+            "status": "completed",
+            "length": 1242,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    },
+    "002594": {
+      "v_gap": 0.2536580718209702,
+      "delta_v": -12.801715540927411,
+      "delta_p": -6.9338757555521795,
+      "v_component": -10.660859047587037,
+      "discount_component": 3.7269832920348573,
+      "by_v_only_c_discount": 40.37471529772647,
+      "by_discount_only_c_value": 54.762557637348365,
+      "delta_t": -10.68,
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "d_base_component": 6.622310644392022,
+      "special_risk_component": -2.895327352357162,
+      "name": "比亚迪-A",
+      "task_id": "SZ-002594",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "close": 74.45,
+      "plan_path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/execution-plan.json",
+      "plan_sha256": "afaf4d75913061a2774d0566a03f280805d40a961e06343ba65005e943b2d04e",
+      "base_seal": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SZ-002594.json",
+      "base_sha256": "9b3b4aa2d9c0ccdb42495dec9f013c7288f5e0a07b9e20686fcfd7b3159b729a",
+      "pricing_seal_sha256": "21e8fbbc4426c234f70e21f283efb4f994dc4ba7140b57f52bf3aa1f7f86fa61",
+      "route": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/dsh-review-route.json",
+      "p1_spread_pct": 15.888278388278389,
+      "t1_spread_pct": 21.161085793540718,
+      "runtime": {
+        "codex": [
+          {
+            "attempt": 1,
+            "sha256": "396f4ba477db9833e72221079f636c8163555a42a176c29b9aaa6d3bd7eaf289",
+            "status": "completed",
+            "length": 84534,
+            "holding_controls": false,
+            "trigger": true,
+            "D5_refs": []
+          }
+        ],
+        "grok": [
+          {
+            "attempt": 1,
+            "sha256": "b89194b7761efb781350d48c5dd060f0e9b8b7ea8d4fda167e4e82bdc00d9672",
+            "status": "completed",
+            "length": 78940,
+            "holding_controls": false,
+            "trigger": false,
+            "D5_refs": []
+          }
+        ]
+      }
+    }
+  },
+  "framework_sha256": {
+    "investment_framework.md": "54b4f747ca89896b17afe7f9e9941bc9586c28a88f86c6fc54f6b5369eb274e2",
+    "investment_framework_compact.md": "96222bf4b34b4be572c7e989c9b563f3ab70a14b3542557f52a17fdd00863ae8",
+    "stock_research_common.md": "1685fe9ae47bfb1f3e20012a39c85dca694495b7c000b7f2a69592e7154a290d",
+    "dividend_framework.md": "106ddc768c1218340feaf030b80775d66beef66982e14299709531eb7b6bd335",
+    "dividend_framework_compact.md": "6556d1406f9e6f562be2d9edf3e3ca6f41c2d0d3d1142475f573fdc5692ccc97",
+    "dividend_report_template.md": "a1c2e19a800b6754c80fc37bd1379f49cc3009e2910208ece9a9049ebba6c03b",
+    "ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+    "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "source": "research/investment/maintenance/2026-12-19/investment-2026-12-19-t1-selection-live.json",
+  "sha256": "b6cb8034a05686a282708c06ed14b73e4cfefe252672bf6169ddc806245153f4",
+  "source_original_sha256": "465401caf620486aae5ad8b2397795603fec271dd584d79e0b88a4bba37fbbb5",
+  "method": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+  "policy": "base-divergence/v3",
+  "route_sha256": "52b33d2fa3668c5408e1d9b23c677f33b106a6c397e969e775819791aefaf4e1",
+  "original_inputs_unchanged": true,
+  "new_research_calls": 0,
+  "third_model_calls": 0,
+  "samples": {
+    "09961": {
+      "company": "携程集团",
+      "cutoff": "2026-12-18T16:10:42.669488+08:00",
+      "task": "HK-09961",
+      "pack": "a5c4ac966c810fded8ea81022573ee3e2677ddef0c199e4ac2ed5317377dd34c",
+      "seats": {
+        "codex": {
+          "original": "submitted",
+          "source": {
+            "path": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-research-codex.md",
+            "sha256": "72f6536f09a99e1a70b9e819dc1de6c5742bd0745c1e0d9d2691b6e47b5263a3"
+          },
+          "price": {
+            "path": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-price-map-codex.json",
+            "sha256": "6a78a897e65344bffc4849e4c92eb8fa890f68ad4b2a3b809eb002c07fa376fb"
+          },
+          "historical_review_sha256": "e7ad20e4e1362a39206dc72afe2ad8802bad529bcd56535715ec106289964094",
+          "original_purpose": "holding_return",
+          "quote": 316.054,
+          "currency": "HKD",
+          "counter": "海外直客效率与低季改善可提高上界；Q4/Q1合作重签恶化或现金受限须前移。",
+          "support_exit": 347.6592061151033,
+          "horizon": 1.0,
+          "rate": 0.1,
+          "payouts": [],
+          "probe": {
+            "per_unit": 0.9090909090909091,
+            "lower": {
+              "support_exit": 346.6592061151033,
+              "continuous": 315.1447328319121,
+              "first_grid": 315.145
+            },
+            "base": {
+              "support_exit": 347.6592061151033,
+              "continuous": 316.053823741003,
+              "first_grid": 316.054
+            },
+            "higher": {
+              "support_exit": 348.6592061151033,
+              "continuous": 316.9629146500939,
+              "first_grid": 316.963
+            }
+          },
+          "old_contract": "passed",
+          "preview": "clear",
+          "new_delivery_check": {
+            "status": "clear"
+          },
+          "reviewer_config": {
+            "model": "gpt-6.2-astra",
+            "effort": "xhigh"
+          },
+          "blind_purpose_review": {
+            "status": "holding_return",
+            "reason": "股价≥316.054港元/股时，开始评估是否减仓或退出。按报告假设，持有一年期间零派息，FY27预计利润138亿元扣除增长所需24.84亿元后，余下113.16亿元仅计入期末价值一次。从T1起算，独立估计的除息末值346.399184港元对应9.601%回报。达到10%需末值347.659400港元，对应FY28营业率23.596720%，首次超过过去四季去罚、含股份支付的实绩23.596705%。300港元只需22.241386%，上沿454.042港元则需35.246138%。实绩支持的末值除以1.10得316.053823741港元，按0.001港元向上取格即为T1。其余条件固定时，直客效率和淡季表现改善若提高可支持末值，复评点可后移；续约恶化或现金受限若降低可支持末值，复评点应前移。",
+            "citation": "相邻格N(316.053)=347.6583000 ≤ S=347.659206115 ≤ N(316.054)=347.6594000。基准税后利润对应的预计末值在T1起点给出9.601%一年收益；要达10%开始依赖跨季利润率超过已核界限。若现金未达82%，需更高经营利润率；若兑现有改善，方可上修S。",
+            "value": 316.054
+          },
+          "blind_review_receipt_sha256": "02366294389600b5cd3feb073fa1ed36554ae51ed6419e70a54241e37c8aa982"
+        },
+        "grok": {
+          "original": "unsubmitted_draft",
+          "source": {
+            "path": "output/diagnostics/HK-09961/grok/draft-report.md",
+            "sha256": "97c216753eb1aad8be0e03ab9aed95744fe583fa6d132afadd6f05e88969d5a5"
+          },
+          "price": {
+            "path": "output/diagnostics/HK-09961/grok/draft-price-map.json",
+            "sha256": "8ac3964b5e6d47bf9d65eae3147c3247679716473b5a7bccee852c07f32364fd"
+          },
+          "historical_review_sha256": "5af71a239e79a5dd0fd069aa551b64d3f87964e3a153f6df830fda35bf9b8c9e",
+          "original_purpose": "unresolved",
+          "quote": 370.898,
+          "currency": "HKD",
+          "counter": "若2026Q4净收入低于153.98×0.92、或全年经营利润率落到16%附近、或公司宣派现金股息，S要改用更低NOPAT或扣除分配后重算，T1上移。若年报证明利润率稳定在25%以上且现金转换接近FY2025，界限可重估，但不能用现价或V50上沿倒推。国际预订+50%没有利润绝对额，不能单独上调S。",
+          "support_exit": 486.96296041165846,
+          "horizon": 3.0,
+          "rate": 0.095,
+          "payouts": [],
+          "probe": {
+            "per_unit": 0.7616538513645837,
+            "lower": {
+              "support_exit": 485.96296041165846,
+              "continuous": 370.1355604180745,
+              "first_grid": 370.136
+            },
+            "base": {
+              "support_exit": 486.96296041165846,
+              "continuous": 370.897214269439,
+              "first_grid": 370.898
+            },
+            "higher": {
+              "support_exit": 487.96296041165846,
+              "continuous": 371.6588681208036,
+              "first_grid": 371.659
+            }
+          },
+          "old_contract": "passed",
+          "preview": "conflict",
+          "new_delivery_check": {
+            "status": "conflict",
+            "reason": "T1 selection: counter direction (separate alternative paths): 若2026Q4净收入低于153.98×0.92、或全年经营利润率落到16%附近、或公司宣派现金股息，S要改用更低NOPAT或扣除分配后重算，T1上移。仅 S 下降时 T1 不能上移，仅 S 上升时 T1 不能下移。连续边界每单位同向变化 0.761653851，取整可持平。分开写经营反证和分配等联动，列出各自的重算依据。"
+          },
+          "reviewer_config": {
+            "model": "gpt-6.2-astra",
+            "effort": "xhigh"
+          },
+          "synthetic_controls": {
+            "separate": {
+              "counter": "经营证据走弱若令S下降，T1下移或取整持平。若另行派息，扣减除息末值后联动重算，净方向未定。",
+              "status": "clear"
+            },
+            "reverse_down": {
+              "counter": "固定期限、回报与派息，S下降，T1上移。",
+              "status": "conflict"
+            },
+            "reverse_up": {
+              "counter": "固定其他条件，S上升，T1下降。",
+              "status": "conflict"
+            },
+            "joint": {
+              "counter": "S下降且分配增加，T1方向由重算后的净变化决定。",
+              "status": "clear"
+            }
+          },
+          "original_draft_sha256": "57646316208ef1973800f46e68ebf84b3b259cbe7928da24ab88f891f895ad2e",
+          "blind_purpose_review": {
+            "status": "unresolved",
+            "reason": "正文将股价≥370.898港元/股选为开始复评继续持有回报的条件。基准路径三年零分配，无需支付股息，90%的NOPAT留存计入除息末值S。按9.5%年回报，从T1起持有所需末值为486.963992港元/股，略高于独立估算的S（486.962960港元/股），前一格370.897仍有覆盖。320港元所需2027年NOPAT为114.2462亿元，低于基准的135.206446亿元；633.023港元所需243.1538亿元，高情景的156.1154亿元也未达到。冲突在反证分支：若第四季收入低于153.98×0.92亿元，或全年经营利润率降至约16%，并按反证所述调低2027年NOPAT，在其他条件固定时，末年盈利估值和三年留存现金都会减少，S随之下降。连续边界S/1.095³应下降，向上取整后至多持平，与反证所称T1上移矛盾。宣派股息是另一分支，缺少支付金额、时点及扣除股息后的末值，无法证实净影响为上移。利润率稳定在25%以上且现金转换接近FY2025只触发独立重估，国际预订增长也未给出利润绝对额。",
+            "citation": "N(p)=p×1.095^3，1.095^3=1.312932375。连续价格 S/1.312932375=370.89721426943903673366699249928073140740855207019 港元，向上取到 0.001 为 370.898。N(370.897)=486.962679090375 ≤ S ≤ N(370.898)=486.963992022750。370.897 仍被 S 覆盖，370.898 是首个 N 不低于 S 的报价格。",
+            "value": 370.898
+          },
+          "blind_review_receipt_sha256": "90b083f61771ff8d3433e764f77dfe5f44ba5d307bce8f184b73a6cd4da131b5"
+        }
+      },
+      "route": {
+        "policy": "base-divergence/v3",
+        "status": "incomplete_pair",
+        "reasons": [],
+        "gaps": [
+          "missing_accepted_seat"
+        ]
+      },
+      "diagnostic_route": {
+        "policy": "base-divergence/v3",
+        "status": "triggered",
+        "reasons": [
+          "p1_gap_gt_15pct"
+        ],
+        "gaps": [],
+        "p1_spread_pct": 75.45465763046491,
+        "t1_spread_pct": 17.352730862447558
+      }
+    },
+    "002594": {
+      "company": "比亚迪-A",
+      "cutoff": "2026-12-19T04:32:20.808192+08:00",
+      "task": "SZ-002594",
+      "pack": "b93471bab3a201a69baf6ffa6c5bce55c08197f0355eabe1da5e1d5c067b64f9",
+      "seats": {
+        "codex": {
+          "original": "submitted",
+          "source": {
+            "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-codex.md",
+            "sha256": "f0d0f1078fbf8598222c68dcb7c4bb6c95a467570346ea4182d2fed82ca6cbf7"
+          },
+          "price": {
+            "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-codex.json",
+            "sha256": "b25f03327278ce5b41a0d114b8510de77c6ab38bfb52b6f03af794d39759cdb2"
+          },
+          "historical_review_sha256": "03bc85d89efcb134c6af680947b298b0093ae7977fc9cb2a44f3c7a1bfa4f21e",
+          "original_purpose": "holding_return",
+          "quote": 59.72,
+          "currency": "CNY",
+          "counter": "2025全年的经营率4.51%较弱，2024全年的6.31%及26Q3单季回升则支持更高边界；需要正式全年利润和回款共同验证升档。",
+          "support_exit": 65.52056123366116,
+          "horizon": 1.0,
+          "rate": 0.098,
+          "payouts": [
+            [
+              0.6,
+              0.05
+            ]
+          ],
+          "probe": {
+            "per_unit": 0.9107468123861566,
+            "lower": {
+              "support_exit": 64.52056123366116,
+              "continuous": 58.809167980161014,
+              "first_grid": 58.81
+            },
+            "base": {
+              "support_exit": 65.52056123366116,
+              "continuous": 59.71991479254717,
+              "first_grid": 59.72
+            },
+            "higher": {
+              "support_exit": 66.52056123366116,
+              "continuous": 60.63066160493333,
+              "first_grid": 60.64
+            }
+          },
+          "old_contract": "passed",
+          "preview": "clear",
+          "new_delivery_check": {
+            "status": "clear"
+          },
+          "reviewer_config": {
+            "model": "gpt-6.2-astra",
+            "effort": "xhigh"
+          },
+          "blind_purpose_review": {
+            "status": "holding_return",
+            "reason": "股价≥59.72元/股是开始评估是否减仓或退出的持有回报复评条件。按人民币税费前一年回报9.8%，第0.60年每股派0.05元，需支付4.56亿元，在母公司留存利润5.98亿元内，支付仍以资金可调度及满足永续付息条款为前提。扣除分配后，基准情景独立估得除息末值68.405110元。按前三季集团经营率折算，现有证据支持汽车持续EBIT率6.685677%，对应末值65.520561元。59.72元达标需65.520655元及汽车率6.685687%，是首个超过该证据边界的分位报价。46.30元仅需5.08003%，有2025全年实绩支持；等到105.48元则需12.16071%，会错过最早复评点。其余条件固定时，支持末值与复评边界同向变动。2024全年和2026年第三季度单季表现支持检验更高边界，上移仍待全年利润与回款验证。",
+            "citation": "相邻前一格59.71元的N为65.509675元，因此65.509675≤65.520561≤65.520655。较低检查价已有2025全年经营水平支持；继续等到上沿则要求公司显著超出目前证据边界。",
+            "value": 59.72
+          },
+          "blind_review_receipt_sha256": "e82f95b45656387a25e7ab41745ae28d069092a7c885044d8d0585b88981c389"
+        },
+        "grok": {
+          "original": "submitted",
+          "source": {
+            "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-grok.md",
+            "sha256": "c611486c0cbc87e2378dc9fc320e46f5f0ddf29d947baa6613629ca8e666c40e"
+          },
+          "price": {
+            "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-grok.json",
+            "sha256": "d6d6f0b47efdf09722f507fd376eeaac92058c069c9c371deae100ac7b476a01"
+          },
+          "historical_review_sha256": "bcf3f29afa56834d6051dc48ef5986bb1bcd0a7ed40881aea205224c1260db77",
+          "original_purpose": "holding_return",
+          "quote": 38.7,
+          "currency": "CNY",
+          "counter": "若第四季度扣非低于第三季度，或年报证明增量投资回报低于9%，S下移，38.70元不再被这条界限支持。若第四季度有高于第三季度的正式利润，才需要上移界限。",
+          "support_exit": 48.93729671654328,
+          "horizon": 3.0,
+          "rate": 0.09,
+          "payouts": [
+            [
+              1,
+              0.35803005
+            ],
+            [
+              2,
+              0.35803005
+            ],
+            [
+              3,
+              0.35803005
+            ]
+          ],
+          "probe": {
+            "per_unit": 0.7721834800610643,
+            "lower": {
+              "support_exit": 47.93729671654328,
+              "continuous": 37.9226681591287,
+              "first_grid": 37.93
+            },
+            "base": {
+              "support_exit": 48.93729671654328,
+              "continuous": 38.69485163918976,
+              "first_grid": 38.7
+            },
+            "higher": {
+              "support_exit": 49.93729671654328,
+              "continuous": 39.46703511925082,
+              "first_grid": 39.47
+            }
+          },
+          "old_contract": "passed",
+          "preview": "clear",
+          "new_delivery_check": {
+            "status": "clear"
+          },
+          "reviewer_config": {
+            "model": "gpt-6.2-astra",
+            "effort": "xhigh"
+          },
+          "synthetic_controls": {
+            "separate": {
+              "counter": "经营证据走弱若令S下降，T1下移或取整持平。若另行派息，扣减除息末值后联动重算，净方向未定。",
+              "status": "clear"
+            },
+            "reverse_down": {
+              "counter": "固定期限、回报与派息，S下降，T1上移。",
+              "status": "conflict"
+            },
+            "reverse_up": {
+              "counter": "固定其他条件，S上升，T1下降。",
+              "status": "conflict"
+            },
+            "joint": {
+              "counter": "S下降且分配增加，T1方向由重算后的净变化决定。",
+              "status": "clear"
+            }
+          },
+          "original_draft_sha256": "81678c1d3b3ac350fa1d59e59f0e2680ec0f1d64740829d6e49467eb7c4d8673",
+          "blind_purpose_review": {
+            "status": "holding_return",
+            "reason": "股价≥38.70元/股（CNY）是开始评估是否减仓或退出的首个报价。以38.70元继续持有三年，按每年每股毛息0.35803005元计算，取得9%年回报需要除息末值48.943964元。以第四季度扣非持平第三季度为界，按基准倍数并计入未派发收益，独立推得末值48.937297元，足以支持38.69元，略低于38.70元所需。两格之间的连续边界向上取整，解释了T1所需全年扣非比证据界限多约394万元。较低价33.14元只需第四季度扣非43.76亿元，上沿44.19元则需128.39亿元，已披露的第三季度为86.30亿元。合并现金每股3.2665元可覆盖下一期毛息，后三年按年派息属于模型假设。其余条件固定时，支持末值下降或上升，连续复评边界也同向移动。",
+            "citation": "前一格 38.69 元所需全年扣非 29630527398 元，低于证据界限 29,634,243,000 元，N(38.69) 不高于 S。T1 所需 29638185844 元，比界限多约 394 万元，差额是向上取整的 1 分，不是新的经营假设。因此 N(38.69)≤S≤N(38.70)，复评从 38.70 元这一格开始。",
+            "value": 38.7
+          },
+          "blind_review_receipt_sha256": "d0f50ccacbd886a70675f005749f47d6c0ce1ee4252f379b003b8f474784b2fd"
+        }
+      },
+      "route": {
+        "policy": "base-divergence/v3",
+        "status": "triggered",
+        "reasons": [
+          "p1_gap_gt_15pct",
+          "t1_gap_gt_20pct"
+        ],
+        "gaps": [],
+        "p1_spread_pct": 42.19101123595506,
+        "t1_spread_pct": 54.315245478036175
+      },
+      "diagnostic_route": {
+        "policy": "base-divergence/v3",
+        "status": "triggered",
+        "reasons": [
+          "p1_gap_gt_15pct",
+          "t1_gap_gt_20pct"
+        ],
+        "gaps": [],
+        "p1_spread_pct": 42.19101123595506,
+        "t1_spread_pct": 54.315245478036175
+      }
+    }
+  },
+  "blind_review_count": 4,
+  "review_uses_original_text": true,
+  "reports_rewritten": false,
+  "blind_review_program_sha256": "1574ecc9f432683f012aee66cc279d88e349b314834a906d454bf16deea40e06",
+  "diagnostics": {
+    "09961-codex": {
+      "old": "clear",
+      "new": "clear"
+    },
+    "09961-grok": {
+      "old": "clear",
+      "new": "conflict",
+      "grok_cli": "conflict"
+    },
+    "002594-codex": {
+      "old": "clear",
+      "new": "clear"
+    },
+    "002594-grok": {
+      "old": "clear",
+      "new": "clear",
+      "grok_cli": "clear"
+    }
+  },
+  "prepared_profiles": {
+    "HK-09961": {
+      "codex": {
+        "frozen": true,
+        "flags": true,
+        "control_rows": 17
+      },
+      "grok": {
+        "frozen": true,
+        "flags": true,
+        "control_rows": 17,
+        "workspace_verified": true
+      },
+      "dsh": {
+        "frozen": true,
+        "flags": true,
+        "control_rows": 17
+      }
+    },
+    "SZ-002594": {
+      "codex": {
+        "frozen": true,
+        "flags": true,
+        "control_rows": 0
+      },
+      "grok": {
+        "frozen": true,
+        "flags": true,
+        "control_rows": 0,
+        "workspace_verified": true
+      },
+      "dsh": {
+        "frozen": true,
+        "flags": true,
+        "control_rows": 0
+      }
+    },
+    "rejected_invalid_markers": 6
+  }
+}
