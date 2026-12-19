@@ -106,6 +106,24 @@ class CloseTests(unittest.TestCase):
     def execute(self, **kwargs):
         return close.run(self.root,self.root,self.store,self.now,**kwargs)
 
+    def test_first_close_and_backfill_reach_fetch_without_continuity_sources(self):
+        # Exercise real manifest discovery and collection in an empty checkout.
+        with (patch.object(close.subprocess, "check_output", return_value="same-commit"),
+              patch.object(close.handoff, "method_fingerprint", return_value={"sha256": "same-method"}),
+              patch.object(close, "calendar", return_value={"DCE": ["20261217", "20261218"]}),
+              patch.object(refresh, "fetch_isolated", return_value=(None, None, "offline_probe")) as fetch):
+            attempts = self.execute(since="2026-12-17")
+        self.assertEqual([call.args[1] for call in fetch.call_args_list], ["20261218", "20261217"])
+        self.assertEqual([a["backfill"] for a in attempts], [False, True])
+        for attempt in attempts:
+            self.assertEqual(attempt["detail"], "offline_probe")
+            self.assertEqual(attempt["baseline"]["published"], {})
+            self.assertEqual(attempt["continuity_status"], "collected")
+            folder = self.root / attempt["continuity"]
+            self.assertEqual({p.name for p in folder.iterdir()},
+                             {"plans.json", "anchors.json", "continuity.json"})
+            self.assertEqual(close.continuity.read_json(folder / "continuity.json")["consumed"], [])
+
     def test_closed_dates_incomplete_calendar_and_preclose_never_fetch(self):
         with patch.object(close, "assess") as assess, patch.object(close, "calendar", return_value={"DCE":[]}) as cal:
             self.assertEqual(self.execute()[0]["status"],"closed")

@@ -101,7 +101,9 @@ def assess(root, published, store, attempt, prior):
                                for name in ("plans.json", "anchors.json", "continuity.json")]
     # Only this call's expendable export is removed. The immutable evidence
     # objects, entry IDs and complete review scope stay available to the reviewer.
-    shutil.rmtree(folder / "sources")
+    sources = folder / "sources"
+    if sources.exists():  # No source copies are exported when no entries are eligible.
+        shutil.rmtree(sources)
     attempt.update(baseline=base, continuity=str(folder.relative_to(root)),
                    continuity_status=history["status"], conflicts=len(history["conflicts"]),
                    review_scope=len(history["review_scope"]))
