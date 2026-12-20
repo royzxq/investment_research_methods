@@ -196,7 +196,15 @@ if '本批验收语义two-price-controls/v3' in payload.decode() and doc['meta']
  if mode=='recovery_prose_majority': body+='\n恢复新增和追加时，现价≤P1且以上约束大部分解除即可恢复。\n'
 if b'<stock_control_inputs>' in payload and mode != 'missing_decision_sheet':
  from research_audit_fixture import decision_sheet_for
- block+='\n\n```stock-review-v1\n'+json.dumps(decision_sheet_for(doc, selection=b'stock-t1-selection/v1' in payload))+'\n```\n'
+ def fence(sheet):return '```stock-review-v1\n'+json.dumps(sheet)+'\n```'
+ sheet=decision_sheet_for(doc, selection=b'stock-t1-selection/v1' in payload)
+ if b'stock-t1-cash/v1' in payload and sheet['holding'] is not None:
+  from scripts import research_t1_cash as cash
+  sheet['holding']['cash_review']=dict(basis='offline retention',day_basis=365,events=[],branches=[],equality='at')
+  table=cash.render(cash.preview(sheet,doc['meta']['currency'],day))
+  body=body.replace('## 8. section',table+'\n\n'+fence(sheet)+'\n\n## 8. section')
+ else:
+  block+='\n\n'+fence(sheet)+'\n'
 if b'two-price-controls/v11' in payload and mode != 'missing_scorecard':
  from scripts import earnings_scorecard as scores
  context=json.loads(Path(re.search(r'仅使用本生成端的冻结预测输入：(.*?)（SHA256',payload.decode())[1]).read_text())

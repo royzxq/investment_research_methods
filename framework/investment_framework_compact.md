@@ -1,12 +1,18 @@
-<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "5f3620e8eef6851f6450642407c4a24c629de0a132bbd6ad2563691fd8c26868", "dividend_framework_compact.md": "82b06b812ea01ad38cbcb6a281f686bf3b882835f60defd353ad1881312d17e4", "dividend_report_template.md": "a406ac565af841256b57464f5c23a5ec79b2cd4d48a58db10b0ae83409022297", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "2b80fbca0a7c45b7491145bf85017b8fb8f50a8bdd068000b830423498e3d725"} -->
+<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "a40d88dab3c8dbce1a8f754bc7f3b35da3639bc2d1d2cec7770e17097311ff45", "dividend_framework_compact.md": "bee37897ee0d9230b47b1ce49082108e97dac6d3826cea60ebd7543331531866", "dividend_report_template.md": "15059b24333612db95c254f911ebe831cff793bb57f20d2c4209a53672972b85", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "6d4229b8357867096eeba6d60a4ee7331f22881ec860bb67a444f84ba850c2f0"} -->
 # 个股调研框架 · 精简版
 
-<!-- investment-method-version: stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1 -->
+交付方法修订于 2026-12-20。市场观察日见原位状态块。
+
+<!-- investment-method-version: stock-strategy-split-v5-common-v13-dcf-v4-ai-v1-pipeline-v1 -->
 <!-- stock-strategy-scope: non_dividend; migrated-rules: R9=dividend-HD6 -->
 <!-- d5-instance-stage: v1 -->
 <!-- stock-decision-review: v1 -->
 <!-- stock-t1-selection: v1 -->
 <!-- stock-t1-direction: v1 -->
+<!-- stock-t1-cash: v1 -->
+<!-- stock-delivery-preflight: v1 -->
+
+冻结本版时，两轨均按共享 §4.1A/B、§6.1/6.4/6.6 核对。只给有报价的 T1 附逐笔新增权利与累计可派依据，程序生成分配小表。联动反证逐个条件重算连续边界与取整，单变末值仍验方向。缺关键证据说明条件，原端消除矛盾并重审后再采信。各端独立取值。本版交付依共享 §6.1。跨表保留十进制原值，报价用价格地图已舍入值，按该上沿重算持有要求。原端提交前合并核对，修订后复检。逐笔 P1 分列 V50 基准、所选情景、显式折扣与相对基准总降幅，零收费亦列，缺报价不补。诊断不影响交付、用途或路由。
 
 按[共享规则](stock_research_common.md)逐股独立执行。§6.1 先对齐旧计划的完整 ID、作用范围和全部未解主张，各端自行取证。§4.1D 单独校准公司资本成本，核增长、留存和倍数，单因素敏感性保持其余调整。§4.1B 对新旧折扣同样核已计部分、残余金额区间、反证及单项影响，§6.6 缺 ETF 前瞻依据不收紧。§6.4 先由经营证据独立确定复评界限对应的除息末值 S，固定同一持有路径逐价反解所需末值 N 和同一经营量。较低价须有支持，核相邻格 N(T1−q)≤S≤N(T1) 及上沿。q 为人民币 0.01、港元 0.001。等号说明选择，缺证先补、仍不足明确不报。逐分支核反证，单变 S 时连续边界同向移动 ΔS/(1+h)^H，同一取整规则下可持平、不可反向。分配等联动须按新现金路径重算，方向未明保留缺口。两轨在价格节附本端复算表，旧冻结不追补。
 

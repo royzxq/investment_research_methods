@@ -11,6 +11,11 @@
 
 冻结正文另含 `stock-t1-direction: v1` 时，依共享 §6.4 逐分支核反证，正文与 counter 对齐。单变 S 核同向或取整持平，联动时按净额重算，不确定写明取证条件。原字段说明、单股预检及最终 check 命令另加 `--t1-direction`。未启用的旧合同保持原样。
 
+冻结正文含 `stock-t1-cash: v1` 时，字段说明用 `python3 scripts/research_decision_review.py --t1-cash`。有 T1 时用 `python3 scripts/research_t1_cash.py 复算表.json --currency CNY --as-of YYYY-MM-DD --table`（港股用 HKD，日期为估值日），复制完整生成段到 §7 复算表之前。Grok 草稿输入用原草稿，省去 `--table` 看复算，由组装器插表。最终 `check` 再加 `--t1-cash`，`render` 不加。按共享 §6.4 逐条核对收款权利、付款主体和联动条件，缺口不补零，修订后重新复算与审核。折扣提示仅留校验记录。旧冻结不加新字段。
+
+冻结普通正文含 `stock-delivery-preflight: v1` 时，字段说明、`render` 和最终 `check` 均再加 `--delivery-preflight`，按共享 §6.1 复用十进制输入，比较上沿取报价地图已舍入值并更新所需末值与经营反解。Grok 在本股工作目录提交前用 `python3 -B research_grok_preflight.py agent/grok-draft.json` 试组装，重试路径加 `retry-1/`。按 errors 一并核对并复检。只核当前草稿哈希，不替代正式验收。并行观察见 `decision_review.discount_diagnostics.pricing`，情景降幅与显式折扣按乘法合成，零收费也列，诊断异常不退回。
+
+
 ## 研究假设如何形成
 
 1. 收入、利润率、估值锚分别列低/中/高情景、证据日期、适用口径和最脆弱假设。利润须区分经常经营、一次性收入与估值收益；不得仅复制卖方目标价。

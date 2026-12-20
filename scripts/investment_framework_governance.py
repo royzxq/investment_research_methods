@@ -11,14 +11,16 @@ try:
     from .investment_maintenance import method_fingerprint
     from . import stock_framework_bundle
     from .research_consistency import D5_INSTANCE_MARKER
+    from .research_t1_cash import MARKER as CASH_MARKER
     from .research_t1_selection import DIRECTION_MARKER, MARKER as T1_MARKER
-    from .research_decision_review import MARKER as REVIEW_MARKER
+    from .research_decision_review import MARKER as REVIEW_MARKER, PREFLIGHT_MARKER
 except ImportError:
     from investment_maintenance import method_fingerprint
     import stock_framework_bundle
     from research_consistency import D5_INSTANCE_MARKER
+    from research_t1_cash import MARKER as CASH_MARKER
     from research_t1_selection import DIRECTION_MARKER, MARKER as T1_MARKER
-    from research_decision_review import MARKER as REVIEW_MARKER
+    from research_decision_review import MARKER as REVIEW_MARKER, PREFLIGHT_MARKER
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +54,15 @@ def check(root=ROOT):
         marker = D5_INSTANCE_MARKER.decode("ascii")
         if any(t.splitlines().count(marker) != 1 or t.count("d5-instance-stage:") != 1 for t in texts.values()):
             raise ValueError("D5 stage marker missing, duplicated or unsupported")
-    direction = "-common-v11-" in versions[0] or any("stock-t1-direction:" in t for t in texts.values())
+    preflight = "-common-v13-" in versions[0] or any("stock-delivery-preflight:" in t for t in texts.values())
+    if preflight and any(t.splitlines().count(PREFLIGHT_MARKER.decode()) != 1 or
+                         t.count("stock-delivery-preflight:") != 1 for t in texts.values()):
+        raise ValueError("stock delivery preflight marker missing, duplicated or unsupported")
+    cash = preflight or "-common-v12-" in versions[0] or any("stock-t1-cash:" in t for t in texts.values())
+    if cash and any(t.splitlines().count(CASH_MARKER.decode()) != 1 or t.count("stock-t1-cash:") != 1
+                    for t in texts.values()):
+        raise ValueError("stock T1 cash marker missing, duplicated or unsupported")
+    direction = cash or "-common-v11-" in versions[0] or any("stock-t1-direction:" in t for t in texts.values())
     if direction and any(t.splitlines().count(DIRECTION_MARKER.decode()) != 1 or t.count("stock-t1-direction:") != 1
                          for t in texts.values()):
         raise ValueError("T1 counter direction marker missing, duplicated or unsupported")
@@ -116,6 +126,11 @@ def check(root=ROOT):
                 continue
             texts[name] = contents[name].decode()
             fingerprints[name] = method_fingerprint(contents[name])
+        common, dividend = ('v13', 'v11') if preflight else ('v12', 'v10')
+        if cash and (f"-common-{common}-" not in versions[0] or
+                     texts['stock_research_common.md'].splitlines().count(f"<!-- stock-common-version: stock-common-{common} -->") != 1
+                     or dividend_versions[0] != f"dividend-quality-{dividend}"):
+            raise ValueError("stock T1 cash requires matching ordinary, common and dividend versions")
         template = texts['dividend_report_template.md']
         if re.findall(r'(?m)^## ([0-8])\.', template) != list('012345678'):
             raise ValueError('dividend report must retain nine sections')

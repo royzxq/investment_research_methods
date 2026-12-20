@@ -32,6 +32,26 @@ class AuthoringTests(unittest.TestCase):
                             self.assertEqual('research_consistency.py ' + expected in guide, marked)
                         self.assertNotIn('stock_price_map.py check --d5-instances', guide)
 
+    def test_decimal_option_follows_frozen_method_on_render_and_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = dict(code='09988.HK', name='Test', data_pack_meta={})
+            for generator in ('codex', 'dsh'):
+                for marked in (False, True):
+                    prior = dict(t1_cash='v1', t1_direction='v1', t1_selection='v1')
+                    if marked:
+                        prior.update(delivery_preflight='v1')
+                    frozen = dict(targets=dict(report_path='report.md', price_map_path='price.json'),
+                                  frameworks={}, research_baseline=None, d5_instances=True, decision_review=prior)
+                    folder = root/str(marked)/generator
+                    for attempt in (folder, folder/'retry-1'):
+                        note = authoring.prepare(attempt,root,root,root,dict(valuation_date='2026-12-11'),
+                                                 task,generator,frozen,research_runner.write_new)
+                        guide = (attempt/'runner/authoring/format.md').read_text()
+                        for output in (note, guide):
+                            self.assertEqual(output.count(' --delivery-preflight'), 2 if marked else 0)
+                            self.assertEqual('render --d5-instances --delivery-preflight' in output, marked)
+
     def test_section_addresses_partition_original_sed_lines(self):
         text = ('# 历史报告\r\n## 0. 范围\n保留\u2028同一行\n'
                 '```markdown\n## 示例标题\n```\n## 7. 条件\n'

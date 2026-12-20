@@ -47,7 +47,7 @@ def eligible_t1(value, review):
     return value if review is None or review['status'] == 'holding_return' else None
 
 
-def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None, holding=None, direction=None):
+def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None, holding=None, direction=None, cash_review=None):
     if value is None:
         return dict(value=None, status='no_quote', reason='本轮没有数字T1', citation=None)
     try:
@@ -67,6 +67,18 @@ def review_t1_purpose(generator, value, condition, report, cli, timeout, cancell
                        '若同时改变分配等条件，核新现金路径、除息末值和净影响，不能机械套用单因素方向。'
                        '不能从利润变化直接推断S，不能把独立的上行分支误作下行分支的结论。'
                        '对明确矛盾或关键分支缺少必要论证选unresolved，写明冲突条件，不因未用特定措辞判错。\n')
+        if cash_review is not None:
+            facts['cash_review'] = cash_review
+            prompt += (
+                '本轮增加逐笔分配与联动反证复核。先从原文找本端选定的T1经营界限、持有身份、期限与证据，再核现金表。'
+                '逐笔区分已支付的历史依据、已除息权利、未来已公告和预测，核付款主体在付款日的可派能力及留存扣减。'
+                '不以合并余额直接证明母公司可付。允许有依据的代理、条件预测或零分配，不因同额历史先例否定新预测。'
+                '检查同一主体、场景和期限内的首年笔数、总额与全文陈述，区分新买者、存量持有人和不同的估值情景。'
+                '支持路径与中性预测可以不同。只有足以改变选点的矛盾或缺证才影响本项审核。'
+                '逐条对照反证与正文，包括未列入表中的情景。金额与时点已足够时，复算增减现金现值加除息余值现值变化，'
+                '核已给定联动仍声称无法判断、重复计入、分支混列或方向错误。定量冲突须指出哪笔、哪个条件及其影响。'
+                '缺关键假设的假想分支可保留未知，不要求给所有未来情形编数。连续边界同向时取整可持平。'
+                '旧材料只核可见内容，不因缺新版格式或字段否定。P1折扣分歧不单独影响T1用途。\n')
         verdict = collect_review(facts, {generator: report},
                                  cli, timeout, cancelled, model_options, prompt=prompt,
                                  **({'usage_log': usage_log} if usage_log else {}))
