@@ -275,7 +275,7 @@ def validate_valuation_review(audit, document):
             raise ValueError('reverse no_solution claim has a solution')
 
 
-def validate_audit(audit, document, *, root=None, d5_instances=False):
+def validate_audit(audit, document, *, root=None, d5_instances=False, values_out=None):
     validate_document(document)
     require(document['meta'].get('generator') in REPORT_GENERATORS, 'research audit requires declared generator')
     fields(audit, {'schema_version', 'identity', 'valuation', 'discounts', 'risks',
@@ -442,6 +442,8 @@ def validate_audit(audit, document, *, root=None, d5_instances=False):
         require(quote_round(values[scenario] * factor, document['meta']['currency']) == number(pm['p1'][quote], 'P1'),
                 'research audit P1 formula disagrees with explicit report quote: ' + quote)
 
+    if values_out is not None and values is not None:
+        values_out.update(values)
     if audit['schema_version'] in SCOPED_SCHEMAS:
         unresolved = validate_scoped_controls(audit, document, root=root, d5_instances=d5_instances)
         return {'schema_version': audit['schema_version'], 'status': 'passed', 'discount_factor': float(factor) if factor is not None else None,
@@ -796,7 +798,8 @@ def validate_report(report, document, *, root=None, expected_baseline=None, requ
         _validate_delivery_control_ownership(audit, document)
     if expected_schema is not None:
         require(audit.get('schema_version') == expected_schema, 'frozen audit contract mismatch')
-    result = validate_audit(audit, document, root=root, d5_instances=d5_instances)
+    values = {}
+    result = validate_audit(audit, document, root=root, d5_instances=d5_instances, values_out=values)
     if require_lifecycle:
         require(audit['schema_version'] in SCOPED_SCHEMAS, 'new controls semantics require scoped audit')
         for rule in audit['constraints']:
@@ -821,11 +824,40 @@ def validate_report(report, document, *, root=None, expected_baseline=None, requ
             from . import research_decision_review
         except ImportError:
             import research_decision_review
-        result['decision_review'] = research_decision_review.validate(report, audit, document, decision_review)
+        result['decision_review'] = research_decision_review.validate(report, audit, document, decision_review, values=values)
+        if decision_review.get('t1_cash'):
+            research_decision_review.verify_visible_cash(report, result['decision_review']['holding'])
     return result
 
 
-def isolate_report(report, document, *, root=None):
+def audit_json(value, depth=0):
+    """Emit Decimal inputs as JSON numbers without a binary float round trip."""
+    if isinstance(value, Decimal):
+        require(value.is_finite(), 'nonfinite audit input')
+        return str(value)
+    if not isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False, allow_nan=False)
+    if isinstance(value, dict):
+        left, right = '{', '}'
+        parts = (json.dumps(k, ensure_ascii=False) + ': ' + audit_json(v, depth+1) for k, v in value.items())
+    else:
+        left, right = '[', ']'
+        parts = (audit_json(v, depth+1) for v in value)
+    if not value:
+        return left + right
+    newline = '\n' + '  ' * depth
+    indent = newline + '  '
+    return left + indent + (',' + indent).join(parts) + newline + right
+
+
+def encode_audit(audit, *, exact):
+    if exact:
+        return audit_json(audit)
+    # Historical renderings are bound by report and baseline hashes.
+    return json.dumps(audit, ensure_ascii=False, indent=2, allow_nan=False, default=json_number)
+
+
+def isolate_report(report, document, *, root=None, exact=False):
     """Update only isolation state in a derived report; source bytes stay intact."""
     audit = extract_audit(report)
     require('METHOD_COMPATIBILITY' not in {row['id'] for row in audit['constraints']},
@@ -842,8 +874,7 @@ def isolate_report(report, document, *, root=None):
         audit['release_all_of'].append('METHOD_COMPATIBILITY')
     audit['constraints'].append(rule)
     pattern = re.escape(START) + r'.*?' + re.escape(END)
-    replacement = START + '\n```json\n' + json.dumps(audit, ensure_ascii=False, indent=2,
-        allow_nan=False, default=json_number) + '\n```\n' + END
+    replacement = START + '\n```json\n' + encode_audit(audit, exact=exact) + '\n```\n' + END
     report = re.sub(pattern, lambda _: replacement, report, count=1, flags=re.S)
     report = re.sub(re.escape(VIEW_START) + r'.*?' + re.escape(VIEW_END),
                     lambda _: render_checks(audit, document), report, count=1, flags=re.S)
@@ -857,13 +888,12 @@ def isolate_report(report, document, *, root=None):
     return report
 
 
-def render_report_block(audit, document, *, root=None, d5_instances=False):
+def render_report_block(audit, document, *, root=None, d5_instances=False, values_out=None, exact=False):
     validate_audit(audit, document, root=root, d5_instances=d5_instances)
-    encoded = json.dumps(audit, ensure_ascii=False, indent=2, allow_nan=False, default=json_number)
-    # The visible table must bind to the exact serialized inputs, including any
-    # Decimal-to-JSON precision loss, rather than a higher-precision transient object.
+    encoded = encode_audit(audit, exact=exact)
+    # The visible table and downstream reviews bind to the persisted audit.
     serialized = json.loads(encoded, parse_float=Decimal) if audit['schema_version'] in VALUATION_SCHEMAS else audit
-    validate_audit(serialized, document, root=root, d5_instances=d5_instances)
+    validate_audit(serialized, document, root=root, d5_instances=d5_instances, values_out=values_out)
     return (render_checks(serialized, document) + '\n\n<details><summary>计算、风险归属与解除条件审计输入</summary>\n\n'
             + START + '\n```json\n' + encoded
             + '\n```\n' + END + '\n\n</details>\n')
@@ -880,6 +910,8 @@ def main(argv=None):
     parser.add_argument('--require-lifecycle', action='store_true', help='new controls semantics; legacy check remains readable')
     parser.add_argument('--require-acceptance', action='store_true', help='new evidence/all-of gate; preserve legacy checks')
     parser.add_argument('--d5-instances', action='store_true', help='apply D5 stages to named plans for d5-instance-stage v1')
+    parser.add_argument('--delivery-preflight', action='store_true', help='use exact decimal audit rendering and report the P1 scenario bridge')
+    parser.add_argument('--t1-cash', action='store_true', help='verify distribution ledger and joint T1 branches')
     parser.add_argument('--t1-direction', action='store_true', help='also verify the holding counter direction')
     parser.add_argument('--t1-selection', action='store_true', help='validate the evidence-based T1 boundary')
     parser.add_argument('--decision-review', action='store_true', help='validate the stock-review-v1 worksheet')
@@ -898,7 +930,9 @@ def main(argv=None):
         if args.command == 'check':
             require(args.report is not None, 'check requires --report')
             prior = None
-            if args.t1_direction or args.t1_selection or args.decision_review or args.decision_request or args.dividend:
+            if args.delivery_preflight:
+                args.t1_cash = True
+            if args.t1_cash or args.t1_direction or args.t1_selection or args.decision_review or args.decision_request or args.dividend:
                 prior = {'constraints': [], 'strategy': 'dividend' if args.dividend else None}
                 if args.decision_request:
                     try:
@@ -912,9 +946,13 @@ def main(argv=None):
                     prior = research_decision_review.controls(tasks[0])
                     if args.dividend:
                         prior['strategy'] = 'dividend'
-                if args.t1_direction:
+                if args.delivery_preflight:
+                    prior['delivery_preflight'] = 'v1'
+                if args.t1_cash:
+                    prior['t1_cash'] = 'v1'
+                if args.t1_direction or args.t1_cash:
                     prior['t1_direction'] = 'v1'
-                if args.t1_selection or args.t1_direction:
+                if args.t1_selection or args.t1_direction or args.t1_cash:
                     prior['t1_selection'] = 'v1'
             print(json.dumps(validate_report(args.report.read_text(), document, root=args.root, decision_review=prior,
                                             d5_instances=args.d5_instances,
@@ -923,7 +961,8 @@ def main(argv=None):
         else:
             require(args.audit is not None, 'render requires --audit')
             audit = load_json(args.audit)
-            rendered = render_report_block(audit, document, root=args.root, d5_instances=args.d5_instances)
+            rendered = render_report_block(audit, document, root=args.root, d5_instances=args.d5_instances,
+                                           exact=args.delivery_preflight)
             if args.acceptance is not None:
                 try:
                     from . import research_acceptance

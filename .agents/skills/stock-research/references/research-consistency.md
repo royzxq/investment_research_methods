@@ -114,6 +114,14 @@ DCF审计不增加价格档，不改五项折扣，不将现金流、资本桥�
 
 上例需补齐五项。已有审计块时程序核对原参数与区间；旧报告无块时由模型逐项抽取原句、值和区间并核验语义，程序仅确认原文和哈希，不谎称已理解原句。旧否决/不可估报告从未给某项参数时，该项value与range可为null，quote引用原报告的不可估/未提供说明，本期该项用initial并解释首次论证；不能补造历史参数，也不能丢弃整个冻结基线。基线的经营模型失效时仍记录它并说明模型变化，不继承其无效利润/报价。确无本端正式基线才使baseline整体为null；不得因旧地图冻结而回退到更早的有价基线。
 
+### 共享 v12 分配和反证
+
+冻结正文含 `stock-t1-cash: v1` 时，字段说明用 `python3 scripts/research_decision_review.py --t1-cash`。有 T1 时用 `python3 scripts/research_t1_cash.py 复算表.json --currency CNY --as-of YYYY-MM-DD --table`（港股用 HKD，日期为估值日），复制完整生成段到 §7 复算表之前。Grok 草稿输入用原草稿，省去 `--table` 看复算，由组装器插表。最终 `check` 再加 `--t1-cash`，`render` 不加。按共享 §6.4 逐条核对收款权利、付款主体和联动条件，缺口不补零，修订后重新复算与审核。折扣提示仅留校验记录。旧冻结不加新字段。
+
+冻结普通正文含 `stock-delivery-preflight: v1` 时，字段说明、`render` 和最终 `check` 均再加 `--delivery-preflight`，按共享 §6.1 复用十进制输入，比较上沿取报价地图已舍入值并更新所需末值与经营反解。Grok 在本股工作目录提交前用 `python3 -B research_grok_preflight.py agent/grok-draft.json` 试组装，重试路径加 `retry-1/`。按 errors 一并核对并复检。只核当前草稿哈希，不替代正式验收。并行观察见 `decision_review.discount_diagnostics.pricing`，情景降幅与显式折扣按乘法合成，零收费也列，诊断异常不退回。
+
+在原 stock-review-v1 内扩展 holding，数字 T1 逐笔对应 payouts，零笔给依据。可选顶层 discount_basis 按报价键和折扣键记录 v50、net（其余保留率后）或自选基数及来源。诊断结果见 decision_review.discount_diagnostics。数值比较不判定同一经济损失，不得因提示重试或撤回。原有定价、控制和验收不变。
+
 ## 风险唯一归属
 
 新方法先执行 canonical §4.1B 全局经济去重、§4.1C 资本桥及 §1.3 三值条件。按“事实/期间→机制→已吸收→残余→唯一位置→敏感性”复核；同损失多条命中只裁决一次，unknown不补成立数。基金NAV/第三方负债、现金/利息、预测项目/必要投入须成对闭合，不把未知变成100%损失，也不默认全部现金自由。语义复核未能约束参数时交条件情景或阻断相应估值，不能凭算术passed宣告经济问题解决。

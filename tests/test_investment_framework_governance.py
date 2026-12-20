@@ -28,6 +28,32 @@ class InvestmentGovernanceTests(unittest.TestCase):
     def test_current_pair_has_complete_structure(self):
         self.assertEqual(check(self.root)["status"], "passed")
 
+    def test_cash_requires_signed_pair_and_matching_shared_scope(self):
+        marker = "<!-- stock-t1-cash: v1 -->"
+        for name in FILES:
+            path = self.root / "framework" / name
+            original = path.read_text()
+            for wrong in ("", marker + "\n" + marker, marker.replace("v1", "v2")):
+                path.write_text(original.replace(marker, wrong))
+                with self.assertRaisesRegex(ValueError, "T1 cash marker"):
+                    check(self.root)
+            path.write_text(original)
+        self.replace("stock_research_common.md", "stock-common-v13", "stock-common-v12")
+        sync(self.root)
+        with self.assertRaisesRegex(ValueError, "matching ordinary"):
+            check(self.root)
+
+    def test_both_editions_must_bind_the_same_preflight(self):
+        marker = "<!-- stock-delivery-preflight: v1 -->"
+        for name in FILES:
+            path = self.root / "framework" / name
+            original = path.read_text()
+            for wrong in ("", marker + "\n" + marker, marker.replace("v1", "v2")):
+                path.write_text(original.replace(marker, wrong))
+                with self.assertRaisesRegex(ValueError, "delivery preflight marker"):
+                    check(self.root)
+            path.write_text(original)
+
     def test_d5_stage_marker_is_part_of_both_editions(self):
         marker = "<!-- d5-instance-stage: v1 -->"
         self.replace(FILES[1], marker, marker + "\n" + marker)

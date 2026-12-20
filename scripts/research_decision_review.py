@@ -10,17 +10,18 @@ import re
 from decimal import Decimal, DecimalException, localcontext
 
 try:
-    from . import research_t1_selection as selection
+    from . import research_t1_selection as selection, research_t1_cash, research_discount_diagnostics
     from . import research_consistency as audit_rules
     from .stock_price_map import (fields, no_duplicates, number, quantum, reject_constant,
                                   require, string, validate_t1_delivery)
 except ImportError:
-    import research_t1_selection as selection
+    import research_t1_selection as selection, research_t1_cash, research_discount_diagnostics
     import research_consistency as audit_rules
     from stock_price_map import (fields, no_duplicates, number, quantum, reject_constant,
                                  require, string, validate_t1_delivery)
 
 MARKER = b'<!-- stock-decision-review: v1 -->'
+PREFLIGHT_MARKER = b'<!-- stock-delivery-preflight: v1 -->'
 FENCE = '```stock-review-v1'
 START, END = '<stock_control_inputs>', '</stock_control_inputs>'
 
@@ -73,6 +74,20 @@ def controls(task):
 
 def bind_method(canonical, prior):
     lines = canonical.splitlines()
+    preflight = b'stock-delivery-preflight:' in canonical or b'-common-v13-' in canonical
+    if preflight:
+        require(lines.count(PREFLIGHT_MARKER) == canonical.count(b'stock-delivery-preflight:') == 1,
+                'missing, duplicated or unsupported delivery preflight marker')
+        prior = dict(prior, delivery_preflight='v1')
+    if preflight or b'stock-t1-cash:' in canonical or b'-common-v12-' in canonical:
+        require(lines.count(research_t1_cash.MARKER) == canonical.count(b'stock-t1-cash:') == 1,
+                'missing, duplicated or unsupported T1 cash marker')
+        version = b'-common-v13-' if preflight else b'-common-v12-'
+        require(not any(b'investment-method-version:' in line and version not in line for line in lines),
+                'T1 cash and method version disagree')
+        require(lines.count(selection.DIRECTION_MARKER) == 1, 'T1 cash requires direction')
+        require(lines.count(selection.MARKER) == lines.count(MARKER) == 1, 'T1 cash requires selection and review')
+        prior = dict(prior, t1_cash='v1')
     if selection.DIRECTION_MARKER in lines:
         require(selection.MARKER in lines, 'T1 counter direction requires T1 selection')
         prior = dict(prior, t1_direction='v1')
@@ -83,7 +98,9 @@ def bind_method(canonical, prior):
 
 
 def for_task(canonical, task):
-    if not set(canonical.splitlines()).intersection({MARKER, selection.MARKER, selection.DIRECTION_MARKER}):
+    if (b'stock-delivery-preflight:' not in canonical and b'-common-v13-' not in canonical and
+            b'stock-t1-cash:' not in canonical and b'-common-v12-' not in canonical and
+            not set(canonical.splitlines()).intersection({MARKER, selection.MARKER, selection.DIRECTION_MARKER})):
         return None
     return bind_method(canonical, controls(task))
 
@@ -94,7 +111,14 @@ def common_inputs(prior):
     require(prior.get('t1_direction') is None or
             (prior.get('t1_direction') == 'v1' and prior.get('t1_selection') == selection.VERSION),
             'unknown T1 direction version or missing selection')
-    return {k: v for k, v in prior.items() if k not in ('t1_selection', 't1_direction')}
+    require(prior.get('t1_cash') is None or
+            (prior.get('t1_cash') == 'v1' and prior.get('t1_direction') == 'v1'),
+            'unknown T1 cash version or missing direction')
+    require(prior.get('delivery_preflight') is None or
+            (prior.get('delivery_preflight') == 'v1' and prior.get('t1_cash') == 'v1'),
+            'unknown delivery preflight or missing T1 cash')
+    return {k: v for k, v in prior.items()
+            if k not in ('t1_selection', 't1_direction', 't1_cash', 'delivery_preflight')}
 
 
 def without_opinions(meta):
@@ -234,7 +258,7 @@ def _cashflows(case, rate):
     return pv, (1 + rate) ** years
 
 
-def _r22(r, audit, pm, tick):
+def _r22(r, audit, pm, tick, *, allow_export=False):
     current = audit['discounts']['d_base']['value']
     if r is None:
         require(pm['p1'] is None, 'P1 needs the R22 determination')
@@ -242,8 +266,12 @@ def _r22(r, audit, pm, tick):
     if isinstance(r, dict) and 'gap' in r:
         fields(r, {'before', 'gap'}, 'unquantified R22')
         string(r['gap'], 'R22 evidence gap')
-        require(number(r['before'], 'R22.before') == number(current, 'd_base'),
-                'missing ETF forecast or comparability cannot tighten d_base')
+        before, actual = number(r['before'], 'R22.before'), number(current, 'd_base')
+        if allow_export and actual < before and Decimal(str(float(actual))) == before:
+            # A worksheet copied from the old JSON export can contain its exact
+            # shorter representation. Never accept even a tiny increase in d_base.
+            return dict(kind='legacy_float_export', before=str(before), audited=str(actual))
+        require(before == actual, 'missing ETF forecast or comparability cannot tighten d_base')
         return
     fields(r, {'years', 'payouts', 'exit', 'cost', 'etf', 'extra', 'floor', 'comparable',
                'source', 'before', 'limit'}, 'R22')
@@ -300,7 +328,11 @@ def holding_check(case, document, *, select=False, direction=False):
         if which == 'lower':
             require(number(value, 'lower', positive=True) < start, 'lower comparison must precede T1')
         elif pm['v50'] is not None:
-            require(number(value, 'upper') == number(pm['v50']['high'], 'V50.high'), 'upper must use V50.high')
+            high = number(pm['v50']['high'], 'V50.high')
+            if number(value, 'upper') != high:
+                hint = (f'; recompute selection.upper_required_exit = {(high-cash)*factor:.9f}'
+                        ' and its business requirement' if select else '')
+                raise ValueError(f'holding.upper.price: upper must use V50.high = {high} (quoted), got {value}{hint}')
         else:
             require(value is None, 'explain alternative sensitivity when high is missing')
     p1 = pm['p1'] or {}
@@ -320,29 +352,71 @@ def holding_check(case, document, *, select=False, direction=False):
     return result
 
 
-def validate(report, audit, document, prior):
+def verify_visible_cash(report, holding_result):
+    if not holding_result:
+        return
+    if __package__:
+        from .research_exchange import _report_sections
+    else:
+        from research_exchange import _report_sections
+    visible = _report_sections(report.encode('utf-8'))[7]
+    table = research_t1_cash.render(holding_result['cash_review']).splitlines()[1:-1]
+    require('\n'.join(table) in visible, 'T1 cash: generated table must be visible in section 7')
+
+
+def validate(report, audit, document, prior, *, values=None):
     common_inputs(prior)  # Validate the version pair even on manual or maintenance checks.
     errors = control_errors(prior, audit['constraints'])
-    require(not errors, 'frozen controls: ' + ' | '.join(errors))
+    if errors:
+        errors = ['frozen controls: ' + ' | '.join(errors)]
     sheet = extract(report)
-    fields(sheet, {'capital', 'residual', 'r22', 'holding'}, 'stock-review-v1')
+    cash_enabled = prior.get('t1_cash') == 'v1'
+    require(isinstance(sheet, dict), 'stock-review-v1: expected object')
     tick = quantum(document['meta']['currency'])
     pm = document['price_map']
-    try:
-        with localcontext() as ctx:
-            ctx.prec = 36
-            _capital(sheet['capital'], audit, pm, tick)
-            if pm['v50'] is not None:
-                _residual(sheet['residual'], audit)
-            else:
-                require(sheet['residual'] == {}, 'no V50, no new residual pricing')
-            _r22(sheet['r22'], audit, pm, tick)
-            result = holding_check(sheet['holding'], document, select=prior.get('t1_selection') == selection.VERSION,
-                                   direction=prior.get('t1_direction') == 'v1')
-            if prior.get('strategy') == 'dividend' and result and sheet['holding']['payouts']:
-                require('coverage' in sheet['holding'], 'dividend path needs distribution coverage')
-    except DecimalException as exc:
-        raise ValueError('invalid worksheet arithmetic') from exc
+    # These groups depend on the same quote, not on one another. Never infer
+    # missing inputs or use the success of one group to override another.
+    def check(label, fn, *args, **kwargs):
+        try:
+            with localcontext() as ctx:
+                ctx.prec = 36
+                return fn(*args, **kwargs)
+        except (ValueError, KeyError, TypeError, AttributeError, ArithmeticError, IndexError) as exc:
+            message = 'invalid worksheet arithmetic' if isinstance(exc, DecimalException) else str(exc)
+            errors.append(message if message.startswith(label + ':') else f'{label}: {message}')
+
+    check('stock-review-v1', fields, sheet, {'capital', 'residual', 'r22', 'holding'}, 'stock-review-v1',
+          optional={'discount_basis'} if cash_enabled else set())
+    if 'capital' in sheet:
+        check('capital', _capital, sheet['capital'], audit, pm, tick)
+    if 'residual' in sheet:
+        if pm['v50'] is not None:
+            check('residual', _residual, sheet['residual'], audit)
+        else:
+            check('residual', require, sheet['residual'] == {}, 'no V50, no new residual pricing')
+    projection = None
+    if 'r22' in sheet:
+        projection = check('r22', _r22, sheet['r22'], audit, pm, tick,
+                           allow_export=prior.get('delivery_preflight') == 'v1')
+    if 'holding' not in sheet:
+        raise ValueError(' | '.join(errors))
+    holding = sheet['holding']
+    legacy = ({k: v for k, v in holding.items() if k != 'cash_review'}
+              if cash_enabled and isinstance(holding, dict) else holding)
+    result = check('holding', holding_check, legacy, document, select=prior.get('t1_selection') == selection.VERSION,
+                   direction=prior.get('t1_direction') == 'v1')
+    if cash_enabled:
+        view = None
+        if holding is not None:
+            view = check('cash_review', research_t1_cash.check, holding, document['meta']['valuation_date'], tick)
+            if result is not None:
+                result['cash_review'] = view
+        if holding is None or view is not None:
+            check('cash_review', research_t1_cash.verify_view, report, view)
+    if prior.get('strategy') == 'dividend' and isinstance(holding, dict) and holding.get('payouts'):
+        check('holding', require, 'coverage' in holding, 'dividend path needs distribution coverage')
+    if errors:
+        raise ValueError(' | '.join(errors))
     # Removing one charge at a time holds every other charge fixed. These
     # diagnostics are deliberately not summed or inserted into the price map.
     impacts = {}
@@ -351,7 +425,13 @@ def validate(report, audit, document, prior):
         for key in sheet['residual']:
             d = number(audit['discounts'][key]['value'], key)
             impacts[key] = float(number(base, 'P1') * d / (1 - d))
-    return dict(control_rows=len(prior['constraints']), holding=result, p1_single_removal=impacts)
+    checked = dict(control_rows=len(prior['constraints']), holding=result, p1_single_removal=impacts)
+    if projection:
+        checked['r22_precision'] = projection
+    if cash_enabled:
+        checked['discount_diagnostics'] = research_discount_diagnostics.diagnose(
+            audit, sheet, values, quotes=pm['p1'] if prior.get('delivery_preflight') else None)
+    return checked
 
 
 def instructions(prior):
@@ -386,15 +466,26 @@ def instructions(prior):
         'why写最早需复评的依据，next写下一证据。T1≤任一已报P1另加overlap说明。红利路径含分配时另加coverage对象'
         '{available,needed,basis}，按关键支付时点可派与所需每股金额、母公司或适用支付主体依据填写。'
         '情景价值、现价或买入上限不能独自证明T1。\n\n') + (selection.instructions() if prior.get('t1_selection') else '') + (
-        selection.direction_instructions() if prior.get('t1_direction') else '')
+        selection.direction_instructions() if prior.get('t1_direction') else '') + (
+        research_t1_cash.instructions() + research_discount_diagnostics.instructions() if prior.get('t1_cash') else '') + (
+        '交付前按共享§6.1核对。金额及比率用十进制原值跨表复用。未量化R22时before与d_base.value精确相等。'
+        '每个非零折扣均须在residual有依据。holding.upper.price取价格地图已舍入的V50.high，'
+        '并重算upper_required_exit及相应经营条件。估值计算仍用未舍入输入。'
+        '折扣观察分列基准、选用情景、显式折扣及相对基准的总变动，零收费也列，不作为改价或退回依据。'
+        '可选discount_basis示例 {"base":{"d_base":"v50","r_gov":"net"}}，基数由本端独立说明。\n'
+        if prior.get('delivery_preflight') else '')
 
 
 
 if __name__ == '__main__':
     import sys
     template = dict(company='手工研究，另核原始控制', constraints=[])
-    if '--t1-direction' in sys.argv:
+    if '--delivery-preflight' in sys.argv:
+        template['delivery_preflight'] = 'v1'
+    if '--t1-cash' in sys.argv or 'delivery_preflight' in template:
+        template['t1_cash'] = 'v1'
+    if '--t1-direction' in sys.argv or 't1_cash' in template:
         template['t1_direction'] = 'v1'
-    if '--t1-selection' in sys.argv or '--t1-direction' in sys.argv:
+    if '--t1-selection' in sys.argv or 't1_direction' in template:
         template['t1_selection'] = selection.VERSION
     print(instructions(template))

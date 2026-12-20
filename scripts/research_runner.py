@@ -568,6 +568,13 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
         prefix += research_decision_review.instructions(decision_review)
         if decision_review.get('t1_selection'):
             flag = ' --t1-direction' if decision_review.get('t1_direction') else ''
+            if decision_review.get('t1_cash'):
+                flag += ' --t1-cash'
+                if decision_review.get('delivery_preflight'):
+                    prefix += '本批 research_consistency.py render 和 check 均另加 --delivery-preflight，保留审计原数。\n'
+                currency = 'HKD' if task['code'].endswith('.HK') else 'CNY'
+                prefix += (f"有T1报价时将本端复算表JSON用 python3 scripts/research_t1_cash.py 表.json "
+                           f"--as-of {request['valuation_date']} --currency {currency} --table 生成的整段原样放在价格节复算表前。\n")
             prefix += f'本批 research_consistency.py check 另加 --decision-review --t1-selection{flag}。仅check用此参数。\n'
     prefix += review_instructions(review_guidance)
     prefix += research_review_inputs.instructions(review_checklist, task, generator)
@@ -1463,7 +1470,7 @@ def framework_compatibility(run, root, frozen_hashes, as_of, maintenance=None):
     return document
 
 
-def isolate_pair(entry, staged, root, request, task, generator, compatibility):
+def isolate_pair(entry, staged, root, request, task, generator, compatibility, *, exact=False):
     """Preserve completed research as an unadopted revision, with explicit context.
 
     The provider's receipt and original staged pair stay untouched for audit.
@@ -1505,7 +1512,7 @@ def isolate_pair(entry, staged, root, request, task, generator, compatibility):
                 price['price_map']['p2'].update(status='cancelled', price=None,
                     reason='方法接续待复核 needs_review；原P2不可算，未生成观察价位：' + original_reason)
     if research_consistency.START in report_text:
-        report_text = research_consistency.isolate_report(report_text, price, root=root)
+        report_text = research_consistency.isolate_report(report_text, price, root=root, exact=exact)
     report_raw = (note.lstrip() + report_text).encode('utf-8')
     adjusted = dict(entry)
     # A provider can already have been assigned r2. Use a separate staging root
@@ -1905,7 +1912,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
                         process['grok_route_seal_sha256'] = route['seal_sha256']
                     workdir, prompt_folder, input_hashes = research_grok_draft.stock_workspace(
-                        run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new)
+                        run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new,
+                        request=request)
                     prompt_run, prompt_bundle = workdir, workdir/'evidence/bundle.json'
                     if grok_recovery:
                         prior_attempt = folder.parent/'retry-1'
@@ -2047,6 +2055,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     if frozen.get('decision_review') is not None and t1 is not None:
                         sheet = research_decision_review.extract(report_raw.decode('utf-8'))
                         review_extra['holding'] = sheet['holding']
+                        if frozen['decision_review'].get('t1_cash'):
+                            review_extra['cash_review'] = audit_result['decision_review']['holding']['cash_review']
                         if frozen['decision_review'].get('t1_direction'):
                             review_extra['direction'] = audit_result['decision_review']['holding']['selection']['direction']
                     purpose = research_quote_review.review_t1_purpose(
@@ -2096,7 +2106,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 process['framework_compatibility'] = compatibility['classification']
                 process['needs_review'] = compatibility['needs_review']
                 if compatibility['needs_review']:
-                    entry, staged = isolate_pair(entry, staged, root, request, task, generator, compatibility)
+                    entry, staged = isolate_pair(entry, staged, root, request, task, generator, compatibility,
+                                                 exact=bool((frozen.get('decision_review') or {}).get('delivery_preflight')))
                     save(check_path, manifest(request, request_raw, [entry]))
                     load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
                 if frozen['research_validation']:
