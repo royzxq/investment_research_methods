@@ -1,9 +1,9 @@
-<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "a40d88dab3c8dbce1a8f754bc7f3b35da3639bc2d1d2cec7770e17097311ff45", "dividend_framework_compact.md": "bee37897ee0d9230b47b1ce49082108e97dac6d3826cea60ebd7543331531866", "dividend_report_template.md": "15059b24333612db95c254f911ebe831cff793bb57f20d2c4209a53672972b85", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "6d4229b8357867096eeba6d60a4ee7331f22881ec860bb67a444f84ba850c2f0"} -->
+<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "f1d06c03cfca8d46a92f4302ef7bd97507ca7b677f5df9012f722eca8c95bc64", "dividend_framework_compact.md": "6e436fc62663d9e9f8a2a7ec0640e0d44c555dfe3904129261284726ff9c34ad", "dividend_report_template.md": "0b2bfd3baad6c20fb97ae24153e9629ab5c2558ed08cb3ac468d98618e1ae4c5", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "394b6b778e60551aff3e586f3786fdee3284dc8632a024a96cd8dd94e9f53d4d"} -->
 # 个股调研框架 · 精简版
 
-交付方法修订于 2026-12-20。市场观察日见原位状态块。
+交付方法修订于 2026-12-21。市场观察日见原位状态块。
 
-<!-- investment-method-version: stock-strategy-split-v5-common-v13-dcf-v4-ai-v1-pipeline-v1 -->
+<!-- investment-method-version: stock-strategy-split-v5-common-v14-dcf-v4-ai-v1-pipeline-v1 -->
 <!-- stock-strategy-scope: non_dividend; migrated-rules: R9=dividend-HD6 -->
 <!-- d5-instance-stage: v1 -->
 <!-- stock-decision-review: v1 -->
@@ -11,6 +11,9 @@
 <!-- stock-t1-direction: v1 -->
 <!-- stock-t1-cash: v1 -->
 <!-- stock-delivery-preflight: v1 -->
+<!-- stock-holding-disposition: v1 -->
+
+本次交付新增[已持仓且缺报价时的持仓处置](stock_research_common.md#已持仓且缺报价)。两轨以同一上市证券的已核持仓证明为前提，逐端核 P1 基准与 T1。
 
 冻结本版时，两轨均按共享 §4.1A/B、§6.1/6.4/6.6 核对。只给有报价的 T1 附逐笔新增权利与累计可派依据，程序生成分配小表。联动反证逐个条件重算连续边界与取整，单变末值仍验方向。缺关键证据说明条件，原端消除矛盾并重审后再采信。各端独立取值。本版交付依共享 §6.1。跨表保留十进制原值，报价用价格地图已舍入值，按该上沿重算持有要求。原端提交前合并核对，修订后复检。逐笔 P1 分列 V50 基准、所选情景、显式折扣与相对基准总降幅，零收费亦列，缺报价不补。诊断不影响交付、用途或路由。
 
@@ -28,7 +31,7 @@
 
 对 **{{COMPANY_NAME}}（{{TICKER_OR_CODE}}）** 在 **{{VALUATION_DATE}}** 的中长期投资价值给出：评级 + 买入/观望/回避 + 增配/降配/观察 + Price Map（P1/T1/cap）+ 独立加仓约束、逻辑失效及持仓处置条件。市场范围：中国 A 股 + 港股。 先说明普通股回报来源、必要投入与反证，再核现价要求。机制权重只分配研究精力。分判价值、能否新增、持有理由及下一项关键证据。
 
-本次方法修订日期为 2026-12-19。2026-11-17 已同步 canonical §4.1D 已给价报告的中性校准，接续有依据假设、留空复核、观察用途及 §4.1B–D/§5.2A；实际采纳以匹配正文指纹的 adopted handoff 为准。历史市场状态不刷新，隔离估值不提升正式报价。下述采纳记录保留历史接续依据。
+本次方法修订日期为 2026-12-21。2026-11-17 已同步 canonical §4.1D 已给价报告的中性校准，接续有依据假设、留空复核、观察用途及 §4.1B–D/§5.2A；实际采纳以匹配正文指纹的 adopted handoff 为准。历史市场状态不刷新，隔离估值不提升正式报价。下述采纳记录保留历史接续依据。
 
 两价初始采纳日期：2026-10-18；当前方法由已采纳的两价及控制语义接续R22与共享股东分配一致性，版本身份见文件头及最新 adopted 方法副本。未涉及的固定核心参数沿用 canonical。业务数据取证适配日期为 2026-11-22。T1 持仓复评选价修订日期为 2026-11-27。正文历史状态日期：2026-10-11（A/H 最近实际交易日10/9），受限观测按块内日期。与[完整版](investment_framework.md)同步；方法、参数及歧义以完整版为准。
 

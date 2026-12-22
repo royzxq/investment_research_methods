@@ -5,22 +5,31 @@ The report carries a separate worksheet. v4 price maps and v7 audit stay intact.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import subprocess
+from datetime import datetime
 from decimal import Decimal, DecimalException, localcontext
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 try:
     from . import research_t1_selection as selection, research_t1_cash, research_discount_diagnostics
     from . import research_consistency as audit_rules
-    from .stock_price_map import (fields, no_duplicates, number, quantum, reject_constant,
+    from .stock_price_map import (fields, iso_date, no_duplicates, number, quantum, reject_constant,
                                   require, string, validate_t1_delivery)
 except ImportError:
     import research_t1_selection as selection, research_t1_cash, research_discount_diagnostics
     import research_consistency as audit_rules
-    from stock_price_map import (fields, no_duplicates, number, quantum, reject_constant,
+    from stock_price_map import (fields, iso_date, no_duplicates, number, quantum, reject_constant,
                                  require, string, validate_t1_delivery)
 
 MARKER = b'<!-- stock-decision-review: v1 -->'
+HOLDING_MARKER = b'<!-- stock-holding-disposition: v1 -->'
+DISPOSITIONS = dict(normal='继续持有', review_required='复核持仓', unknown='补证后复核',
+                    invalidated='持有逻辑失效，评估减仓或退出', exit_required='要求退出')
+DISPOSITION_FIELDS = {'status', 'reason', 'thesis', 'evidence', 'reduce_if', 'exit_if', 'next_review', 'counterevidence'}
 PREFLIGHT_MARKER = b'<!-- stock-delivery-preflight: v1 -->'
 FENCE = '```stock-review-v1'
 START, END = '<stock_control_inputs>', '</stock_control_inputs>'
@@ -72,9 +81,100 @@ def controls(task):
                 constraints=list(grouped.values()))
 
 
+def validate_proof(proof, code, valuation_day):
+    """Validate only the two permitted fields. A request alone cannot establish a holding."""
+    fields(proof, {'code', 'held_as_of'}, 'holding proof')
+    require(proof['code'] == code and re.fullmatch(r'[0-9]{6}\.(SH|SZ)|[0-9]{5}\.HK', code),
+            'holding proof listing mismatch')
+    held = iso_date(proof['held_as_of'], 'holding proof date')
+    require(0 <= (iso_date(valuation_day, 'valuation date') - held).days <= 7, 'holding proof outside valuation window')
+    return held
+
+
+def live_proof(methods, code, valuation_day):
+    """Use the independent ledger owner. Never log stdout/stderr or pass trade data."""
+    ai = Path(methods).resolve().parent/'ai_investment'
+    try:
+        result = subprocess.run([str(ai/'myenv/bin/python'), 'scripts/research_holding.py',
+                                 '--code', code, '--as-of', valuation_day],
+                                cwd=ai, capture_output=True, check=True, timeout=30)
+        proof = json.loads(result.stdout, object_pairs_hook=no_duplicates, parse_constant=reject_constant)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        raise ValueError('holding verification unavailable') from None
+    fields(proof, {'code', 'held_as_of'}, 'holding proof')
+    require(proof['code'] == code, 'holding proof listing mismatch')
+    if proof['held_as_of'] is None:
+        return None
+    held = validate_proof(proof, code, valuation_day)
+    return proof if 0 <= (datetime.now(ZoneInfo('Asia/Shanghai')).date() - held).days <= 7 else None
+
+
+def freeze_proofs(methods, request):
+    proofs = {}
+    for task in request['tasks']:
+        if 'holding_proof' not in task['data_pack_meta']:
+            continue
+        code, day = task['code'], request['valuation_date']
+        original = validate_proof(task['data_pack_meta']['holding_proof'], code, day)
+        current = live_proof(methods, code, day)
+        if current and validate_proof(current, code, day) >= original:
+            proofs[task['task_id']] = current
+    return proofs
+
+
+def verify_launch(methods, prior, task, valuation_day):
+    """Only a real provider start can check live holdings again, never a historical replay."""
+    proof = (prior or {}).get('holding_proof')
+    if proof is None:
+        return
+    code = task['code']
+    held = validate_proof(proof, code, valuation_day)
+    current = live_proof(methods, code, valuation_day)
+    require(current is not None and validate_proof(current, code, valuation_day) >= held
+            and 0 <= (datetime.now(ZoneInfo('Asia/Shanghai')).date() - held).days <= 7,
+            'holding no longer confirmed, cannot launch the frozen held research')
+
+
+def holding_method(canonical):
+    if b'stock-holding-disposition:' not in canonical and b'-common-v14-' not in canonical:
+        return False
+    require(canonical.splitlines().count(HOLDING_MARKER) == canonical.count(b'stock-holding-disposition:') == 1,
+            'missing, duplicated or unsupported holding disposition marker')
+    return True
+
+
+def manual_holding_method(root, report, meta):
+    """Only a matching historical batch can exempt a v4 check from installed rules."""
+    root = Path(root)
+    canonical = root/'framework/investment_framework.md'
+    if not canonical.is_file() or not holding_method(canonical.read_bytes()):
+        return False
+    if __package__:
+        from .research_exchange import _report_sections, load_request
+    else:
+        from research_exchange import _report_sections, load_request
+    header = _report_sections(report.encode('utf-8'))[0]
+    day = iso_date(meta['valuation_date'], 'valuation date').isoformat()
+    for batch in re.findall(r'(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])', header):
+        run = root/'output/runs/investment'/day/batch
+        path = run/'framework-snapshot/investment_framework.md'
+        if not path.is_file():
+            continue
+        original = path.read_bytes()
+        if not holding_method(original) and hashlib.sha256(original).hexdigest() in header:
+            request = load_request(run/'request.json')
+            if (request['batch_id'] == batch and request['valuation_date'] == day
+                    and any(task['code'] == meta['code'] for task in request['tasks'])):
+                return False
+    return True
+
+
 def bind_method(canonical, prior):
     lines = canonical.splitlines()
-    preflight = b'stock-delivery-preflight:' in canonical or b'-common-v13-' in canonical
+    disposition = holding_method(canonical)
+    if disposition:
+        prior = dict(prior, holding_disposition='v1')
+    preflight = disposition or b'stock-delivery-preflight:' in canonical or b'-common-v13-' in canonical
     if preflight:
         require(lines.count(PREFLIGHT_MARKER) == canonical.count(b'stock-delivery-preflight:') == 1,
                 'missing, duplicated or unsupported delivery preflight marker')
@@ -82,7 +182,7 @@ def bind_method(canonical, prior):
     if preflight or b'stock-t1-cash:' in canonical or b'-common-v12-' in canonical:
         require(lines.count(research_t1_cash.MARKER) == canonical.count(b'stock-t1-cash:') == 1,
                 'missing, duplicated or unsupported T1 cash marker')
-        version = b'-common-v13-' if preflight else b'-common-v12-'
+        version = b'-common-v14-' if disposition else b'-common-v13-' if preflight else b'-common-v12-'
         require(not any(b'investment-method-version:' in line and version not in line for line in lines),
                 'T1 cash and method version disagree')
         require(lines.count(selection.DIRECTION_MARKER) == 1, 'T1 cash requires direction')
@@ -97,12 +197,25 @@ def bind_method(canonical, prior):
     return prior if MARKER in lines else None
 
 
-def for_task(canonical, task):
-    if (b'stock-delivery-preflight:' not in canonical and b'-common-v13-' not in canonical and
+def for_task(canonical, task, snapshot=None, valuation_day=None):
+    if (not holding_method(canonical) and b'stock-delivery-preflight:' not in canonical and b'-common-v13-' not in canonical and
             b'stock-t1-cash:' not in canonical and b'-common-v12-' not in canonical and
             not set(canonical.splitlines()).intersection({MARKER, selection.MARKER, selection.DIRECTION_MARKER})):
         return None
-    return bind_method(canonical, controls(task))
+    prior = bind_method(canonical, controls(task))
+    if prior.get('holding_disposition'):
+        proofs = (snapshot or {}).get('holding_proofs')
+        require(isinstance(proofs, dict), 'missing frozen holding proofs')
+        proof = proofs.get(task['task_id'])
+        if proof is not None:
+            requested = task['data_pack_meta'].get('holding_proof')
+            original = validate_proof(requested, task['code'], valuation_day)
+            held = validate_proof(proof, task['code'], valuation_day)
+            captured = datetime.fromisoformat(snapshot['captured_at'])
+            require(captured.utcoffset() is not None and 0 <= (captured.astimezone(ZoneInfo('Asia/Shanghai')).date() - held).days <= 7
+                    and held >= original, 'invalid frozen holding proof')
+        prior['holding_proof'] = proof
+    return prior
 
 
 def common_inputs(prior):
@@ -117,12 +230,18 @@ def common_inputs(prior):
     require(prior.get('delivery_preflight') is None or
             (prior.get('delivery_preflight') == 'v1' and prior.get('t1_cash') == 'v1'),
             'unknown delivery preflight or missing T1 cash')
+    if 'holding_disposition' in prior or 'holding_proof' in prior:
+        require(prior.get('holding_disposition') == 'v1' and prior.get('delivery_preflight') == 'v1',
+                'holding disposition requires delivery preflight')
     return {k: v for k, v in prior.items()
-            if k not in ('t1_selection', 't1_direction', 't1_cash', 'delivery_preflight')}
+            if k not in ('t1_selection', 't1_direction', 't1_cash', 'delivery_preflight',
+                         'holding_disposition', 'holding_proof')}
 
 
 def without_opinions(meta):
     """Keep trigger dates and facts. Never send an upstream decision as an independent research input."""
+    if 'holding_proof' in meta:
+        meta = {k: v for k, v in meta.items() if k != 'holding_proof'}  # Only the rechecked projection is authoritative.
     trigger = meta.get('research_trigger') or {}
     evidence = trigger.get('evidence')
     if not evidence:
@@ -171,6 +290,98 @@ def extract(report):
     blocks = re.findall(r'^' + FENCE + r'[ \t]*\n(.*?)^\x60{3}[ \t]*$', report, re.M | re.S)
     require(len(blocks) == 1 and report.count(FENCE) == 1, 'require one fenced stock-review-v1 JSON worksheet')
     return json.loads(blocks[0], parse_float=Decimal, object_pairs_hook=no_duplicates, parse_constant=reject_constant)
+
+
+def _disposition(sheet, document, *, required):
+    if not required:
+        require('holding_disposition' not in sheet, 'holding_disposition without a verified holding and a missing quote')
+        return None
+    value = sheet.get('holding_disposition')
+    fields(value, DISPOSITION_FIELDS, 'holding_disposition')
+    for key in DISPOSITION_FIELDS:
+        text = string(value[key], 'holding_disposition.' + key)
+        require(text == text.strip() and len(text.splitlines()) == 1 and re.search(r'\w', text)
+                and text.casefold() not in {'无', '待补', '待定', '无意见', '不适用', '未知', 'null', 'none', 'n/a', 'tbd'},
+                'holding_disposition.' + key + ': provide a substantive single line')
+    explanations = {value[key].casefold() for key in DISPOSITION_FIELDS - {'status'}}
+    require(len(explanations) > 1 and any(len(text) > 1 for text in explanations),
+            'holding_disposition: explanations cannot all be identical or single characters')
+    status = value['status']
+    require(status in DISPOSITIONS and status == document['research_controls']['holding']['status'],
+            'holding_disposition status disagrees with holding controls')
+    return value
+
+
+def _unpriced(document):
+    pm = document['price_map']
+    t1 = validate_t1_delivery(document)
+    return (pm['p1'] or {}).get('base') is None or t1 is None
+
+
+def verify_visible_disposition(report, value):
+    if value is None and '已有持仓处置｜' not in report:
+        return
+    if __package__:
+        from .research_exchange import _report_sections
+    else:
+        from research_exchange import _report_sections
+    location = '<stock-review-worksheet-location>'
+    require(location not in report, 'ambiguous stock-review-v1 location')
+    # Mark the start before removing fenced content. The JSON cannot supply visible prose.
+    marked = report.replace(FENCE, location + '\n' + FENCE, 1)
+    sections = _report_sections(marked.encode('utf-8'))
+    headings = [(index, line.strip()) for index, section in sections.items()
+                for line in section.splitlines() if '已有持仓处置｜' in line]
+    if value is None:
+        require(not headings, 'visible holding_disposition without an authorized opinion')
+        return
+    require(location in sections[7], 'holding_disposition worksheet must be in section 7')
+    sections[7] = sections[7].replace(location, '')
+    heading = '已有持仓处置｜' + DISPOSITIONS[value['status']]
+    require(headings == [(1, heading)]
+            and all(value[key] in sections[1] or value[key] in sections[7]
+                    for key in DISPOSITION_FIELDS - {'status'}),
+            'holding_disposition must be visible in the summary and price section')
+
+
+def holding_disposition(report, document, *, held_as_of):
+    """Read one verified report. A missing T1 leaves the T1 worksheet itself null."""
+    if held_as_of is not None:
+        meta = document['meta']
+        validate_proof(dict(code=meta['code'], held_as_of=held_as_of), meta['code'], meta['valuation_date'])
+    value = _disposition(extract(report), document, required=held_as_of is not None and _unpriced(document))
+    verify_visible_disposition(report, value)
+    return value
+
+
+def frozen_review(document, *, task, methods, batch_id, generator):
+    """Use the verified frozen request, not a newer account snapshot or freeform text."""
+    if __package__:
+        from . import research_runner as runner
+    else:
+        import research_runner as runner
+    meta = document['meta']
+    day = meta['valuation_date']
+    iso_date(day, 'valuation date')
+    require(re.fullmatch('[0-9a-f]{32}', batch_id) and meta['code'] == task['code']
+            and meta['generator'] == generator, 'holding disposition identity mismatch')
+    root = Path(methods).resolve(strict=True)
+    run = root/'output/runs/investment'/day/batch_id
+    require(run.resolve() == run and (run/'framework-snapshot/manifest.json').is_file(),
+            'missing frozen holding snapshot')
+    raw = (run/'request.json').read_bytes()
+    request, _, _, prepared = runner.verify_prepared(run, raw, root, include_supplement=generator == 'grok')
+    frozen = prepared.get((task['task_id'], generator))
+    require(request['batch_id'] == batch_id and request['valuation_date'] == day and task in request['tasks']
+            and frozen is not None, 'holding disposition request mismatch')
+    return frozen.get('decision_review') or {}
+
+
+def published_disposition(report, document, *, task, methods, batch_id, generator):
+    prior = frozen_review(document, task=task, methods=methods, batch_id=batch_id, generator=generator)
+    if 'holding_proof' not in prior:  # Older contracts never requested this opinion.
+        return None
+    return holding_disposition(report, document, held_as_of=(prior['holding_proof'] or {}).get('held_as_of'))
 
 
 def _texts(obj, names):
@@ -385,8 +596,19 @@ def validate(report, audit, document, prior, *, values=None):
             message = 'invalid worksheet arithmetic' if isinstance(exc, DecimalException) else str(exc)
             errors.append(message if message.startswith(label + ':') else f'{label}: {message}')
 
+    optional = {'discount_basis'} if cash_enabled else set()
+    disposition = None
+    if prior.get('holding_disposition'):
+        optional.add('holding_disposition')
+        # Maintenance has neither a request nor a ledger. Validate a recorded opinion
+        # there without inventing a historical account fact or authorizing a new one.
+        proof = prior.get('holding_proof')
+        if proof is not None:
+            validate_proof(proof, document['meta']['code'], document['meta']['valuation_date'])
+        held = proof is not None or ('holding_proof' not in prior and 'holding_disposition' in sheet)
+        disposition = check('holding_disposition', _disposition, sheet, document, required=held and _unpriced(document))
     check('stock-review-v1', fields, sheet, {'capital', 'residual', 'r22', 'holding'}, 'stock-review-v1',
-          optional={'discount_basis'} if cash_enabled else set())
+          optional=optional)
     if 'capital' in sheet:
         check('capital', _capital, sheet['capital'], audit, pm, tick)
     if 'residual' in sheet:
@@ -426,12 +648,33 @@ def validate(report, audit, document, prior, *, values=None):
             d = number(audit['discounts'][key]['value'], key)
             impacts[key] = float(number(base, 'P1') * d / (1 - d))
     checked = dict(control_rows=len(prior['constraints']), holding=result, p1_single_removal=impacts)
+    if disposition is not None:
+        checked['holding_disposition'] = disposition
     if projection:
         checked['r22_precision'] = projection
     if cash_enabled:
         checked['discount_diagnostics'] = research_discount_diagnostics.diagnose(
             audit, sheet, values, quotes=pm['p1'] if prior.get('delivery_preflight') else None)
     return checked
+
+
+def _holding_instructions(prior):
+    if 'holding_proof' not in prior:
+        return ''
+    proof = prior['holding_proof']
+    if not proof:
+        return '未确认该证券当前持仓。跳过专项处置分析，复算表省略 holding_disposition。常规三项研究控制照旧。\n'
+    return (
+        f"已核同一上市证券 {proof['code']}，持仓基准日 {proof['held_as_of']}。"
+        '仅当本端 P1.base 缺失（含仅区间）或明确不报 T1，执行共享§6.1已有持仓处置。'
+        '两价齐全时省略。§7 stock-review-v1 增加 holding_disposition 对象，和 holding 平级，'
+        '后者只核 T1，明确不报 T1 时仍为 null。对象恰含八个单行非空字符串，禁止占位。'
+        'status 与 research_controls.holding.status 一致，reason 写缺价原因，thesis 写原持有逻辑和有效性，'
+        'evidence 写证据或具体缺口，reduce_if 写减仓评估条件，exit_if 写退出条件，'
+        'next_review 写复核日期或明确披露事件，counterevidence 写可推翻判断的反证。'
+        '§1 单独一行写「已有持仓处置｜中文结论」，去掉引号，结论按 ' +
+        json.dumps(DISPOSITIONS, ensure_ascii=False) +
+        ' 映射。其余七项原文分别在 §1 或 §7 正文可见。不得自行编造仓位、交易或价格。\n')
 
 
 def instructions(prior):
@@ -473,7 +716,7 @@ def instructions(prior):
         '并重算upper_required_exit及相应经营条件。估值计算仍用未舍入输入。'
         '折扣观察分列基准、选用情景、显式折扣及相对基准的总变动，零收费也列，不作为改价或退回依据。'
         '可选discount_basis示例 {"base":{"d_base":"v50","r_gov":"net"}}，基数由本端独立说明。\n'
-        if prior.get('delivery_preflight') else '')
+        if prior.get('delivery_preflight') else '') + _holding_instructions(prior)
 
 
 

@@ -38,9 +38,14 @@ class InvestmentGovernanceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "T1 cash marker"):
                     check(self.root)
             path.write_text(original)
-        self.replace("stock_research_common.md", "stock-common-v13", "stock-common-v12")
+        self.replace("stock_research_common.md", "stock-common-v14", "stock-common-v13")
         sync(self.root)
         with self.assertRaisesRegex(ValueError, "matching ordinary"):
+            check(self.root)
+
+    def test_holding_delivery_requires_the_same_marker_in_both_editions(self):
+        self.replace(FILES[1], '<!-- stock-holding-disposition: v1 -->', '')
+        with self.assertRaisesRegex(ValueError, 'holding disposition'):
             check(self.root)
 
     def test_both_editions_must_bind_the_same_preflight(self):

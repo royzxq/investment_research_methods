@@ -566,6 +566,9 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
             raise ValueError('wrong frozen control projection')
         prefix = prefix.replace('另一生成端报告只能作标明来源的参考，不能照抄成独立结论', '不读他端报告、报价和结论，按共同旧限制独立判断')
         prefix += research_decision_review.instructions(decision_review)
+        if 'holding_proof' in decision_review:
+            prefix += '本批 research_consistency.py check 另加 --holding-check --decision-request ' + str(
+                Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']/'request.json') + '。\n'
         if decision_review.get('t1_selection'):
             flag = ' --t1-direction' if decision_review.get('t1_direction') else ''
             if decision_review.get('t1_cash'):
@@ -731,7 +734,8 @@ def freeze_maintenance(run, root, as_of):
 
 
 def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, research_validation=None,
-                             research_request=None, delivery=None, runtime_plan=None, evidence_workflow=None):
+                             research_request=None, delivery=None, runtime_plan=None, evidence_workflow=None,
+                             holding_proofs=None):
     folder = run / 'framework-snapshot'
     if folder.exists():
         raise ValueError('framework snapshot preparation incomplete; preserve this batch and rebuild')
@@ -747,6 +751,8 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
                     frameworks={name: dict(path=name, sha256=sha(raw))
                                 for name, raw in contents.items()},
                     legacy_inputs=legacy_inputs, maintenance=maintenance)
+    if holding_proofs is not None:
+        document['holding_proofs'] = holding_proofs
     if stock_framework_bundle.AI_SUPPLEMENT in contents and research_request is not None and legacy_inputs is None:
         watchlists = stock_ai_watchlist.freeze(root, research_request)
         if watchlists:
@@ -978,7 +984,12 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
     generators = planned_generators(request, runtime_plan) if include_supplement else request['generators']
     if 'grok' in generators and not research_shared_evidence.enabled(snapshot):
         raise ValueError('Grok supplement requires the frozen Codex evidence workflow')
+    if research_decision_review.holding_method(canonical):
+        proofs = snapshot.get('holding_proofs')
+        if not isinstance(proofs, dict) or not set(proofs) <= {t['task_id'] for t in request['tasks']}:
+            raise ValueError('invalid frozen holding proofs')
     for task in request['tasks']:
+        prior = research_decision_review.for_task(canonical, task, snapshot, request['valuation_date'])
         for generator in generators:
             folder = run / 'execution' / task['task_id'] / generator
             targets = _strict_json((folder / 'targets.json').read_bytes(), 'targets')
@@ -1003,7 +1014,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                                  ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
                                  d5_instances=d5_instances,
-                                 decision_review=research_decision_review.for_task(canonical, task),
+                                 decision_review=prior,
                                  review_guidance=snapshot.get('review_guidance'),
                                  review_checklist=checklist,
                                  single_copy_inputs=single_copy_inputs)
@@ -1017,7 +1028,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
                                                          d5_instances=d5_instances,
                                                          authoring_aids=snapshot.get('authoring_aids'),
-                                                         decision_review=research_decision_review.for_task(canonical, task),
+                                                         decision_review=prior,
                                                          review_guidance=snapshot.get('review_guidance'),
                                                          review_checklist=checklist,
                                                          single_copy_inputs=single_copy_inputs,
@@ -1055,10 +1066,12 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
             with stock_lock(root, task['task_id'], generator):
                 targets = unoccupied_targets(root, request, task, generator)
             prepared.append((task, generator, targets))
+    holding_proofs = (research_decision_review.freeze_proofs(root, request)
+                      if research_decision_review.holding_method(contents[FRAMEWORKS[0]]) else None)
     run.mkdir(parents=True, exist_ok=False)
     snapshot = write_framework_snapshot(run, contents, root, request['valuation_date'],
                                         research_validation=NEW_CONTRACT['audit_schema'], research_request=request,
-                                        delivery=NEW_CONTRACT, runtime_plan=runtime_plan,
+                                        delivery=NEW_CONTRACT, runtime_plan=runtime_plan, holding_proofs=holding_proofs,
                                         evidence_workflow=(research_shared_evidence.GROK_WORKFLOW if research_runtime.grok_first(runtime_plan)
                                             else research_shared_evidence.WORKFLOW
                                             if set(request['generators']) == {'codex', 'dsh'} else None))
@@ -1073,7 +1086,8 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
         prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
                              d5_instances=d5_instances,
-                             decision_review=research_decision_review.for_task(contents[FRAMEWORKS[0]], task),
+                             decision_review=research_decision_review.for_task(
+                                 contents[FRAMEWORKS[0]], task, snapshot, request['valuation_date']),
                              review_guidance=snapshot.get('review_guidance'),
                              review_checklist=research_review_inputs.for_task(reviews, task['task_id'], generator, baseline),
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
@@ -1131,6 +1145,9 @@ def _recovery_inputs(request, raw, packs, parent_run, root):
     if 'ai_watchlists' in snapshot:
         inherited['ai_watchlists'] = {t['task_id']: snapshot['ai_watchlists'][t['task_id']] for t in request['tasks']
                                      if t['task_id'] in snapshot['ai_watchlists']}
+    if 'holding_proofs' in snapshot:
+        inherited['holding_proofs'] = {t['task_id']: snapshot['holding_proofs'][t['task_id']]
+                                      for t in request['tasks'] if t['task_id'] in snapshot['holding_proofs']}
     if research_shared_evidence.enabled(snapshot):
         inherited['evidence_parent_request'] = dict(path=(parent_run / 'request.json').relative_to(root).as_posix(), sha256=sha(parent_raw))
     inherited['execution_plan'] = dict(path=research_runtime.PLAN_FILENAME, sha256=sha(plan_raw))
@@ -1232,7 +1249,8 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
                             sha256=baseline['sha256'])
         prompt = make_prompt(request, task, 'dsh', packs[task['task_id']], root, frameworks, targets,
                              d5_instances=d5_instances,
-                             decision_review=research_decision_review.for_task(files[FRAMEWORKS[0]], task),
+                             decision_review=research_decision_review.for_task(
+                                 files[FRAMEWORKS[0]], task, snapshot, request['valuation_date']),
                              review_guidance=snapshot.get('review_guidance'),
                              review_checklist=research_review_inputs.for_task(reviews, task['task_id'], 'dsh', baseline),
                              maintenance=snapshot.get('maintenance'), research_validation=snapshot.get('research_validation'),
@@ -1979,6 +1997,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         or stdin.read(len(payload) + 1) != payload):
                     raise ValueError('frozen runtime stdin does not match the complete payload')
                 stdin.seek(0)
+                research_decision_review.verify_launch(root, frozen.get('decision_review'), task,
+                                                       request['valuation_date'])
                 check_launch_day(run, request, task, launch_date)
                 proc = subprocess.Popen(args, cwd=workdir, env=env, stdin=stdin,
                                         stdout=stdout, stderr=stderr, start_new_session=True)
@@ -2074,6 +2094,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 # after research, before anything can reach company discovery.
                 _, _, _, rechecked = verify_prepared(run, request_raw, root, include_supplement=generator == 'grok')
                 final_profile = rechecked[(task['task_id'], generator)]
+                if final_profile['decision_review'] != frozen['decision_review']:
+                    raise ValueError('frozen decision review changed during research')
                 if final_profile['earnings_input'] != frozen['earnings_input']:
                     raise ValueError('frozen earnings input changed during research')
                 if (final_profile['execution_profile'] != profile

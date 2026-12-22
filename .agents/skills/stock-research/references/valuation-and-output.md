@@ -15,6 +15,15 @@
 
 冻结普通正文含 `stock-delivery-preflight: v1` 时，字段说明、`render` 和最终 `check` 均再加 `--delivery-preflight`，按共享 §6.1 复用十进制输入，比较上沿取报价地图已舍入值并更新所需末值与经营反解。Grok 在本股工作目录提交前用 `python3 -B research_grok_preflight.py agent/grok-draft.json` 试组装，重试路径加 `retry-1/`。按 errors 一并核对并复检。只核当前草稿哈希，不替代正式验收。并行观察见 `decision_review.discount_diagnostics.pricing`，情景降幅与显式折扣按乘法合成，零收费也列，诊断异常不退回。
 
+### 核实持仓后处理缺报价
+
+现行普通与红利研究执行[共享 §6.1](../../../../framework/stock_research_common.md#已持仓且缺报价)。旧批次以冻结的普通正文有无独立标记 `stock-holding-disposition: v1` 为准，不追补。
+
+- 自动研究只采用本端提示中的持仓核实结果。按本端底稿给出的参数运行 `research_consistency.py check`，追加 `--holding-check --decision-request <本批冻结的 request.json>`。禁止改用当前账户、其他端、旧报告或任务来源推定持仓。Grok 沿用本股工作区内的预检。
+- 手工新研究仅在本机通过 `../ai_investment/myenv/bin/python ../ai_investment/scripts/research_holding.py --code <含市场后缀的证券代码> --as-of <估值日 YYYY-MM-DD>` 查证。代码须完全一致且 `held_as_of` 有效，不得推断账户、股数和成本。无证明跳过此专项分析。原有最终检查加 `--holding-check`，手工红利同时加 `--dividend`。程序重新查证，若持仓变化，应按核实结果调整后再验。工具失败不得声称已验收。
+- 确认持有且本端 P1 为空、P1 只有区间，或明确未报 T1 时，在 §7 的 `stock-review-v1` 增加 `holding_disposition`。其余情形省略此键。不要改原 `holding` 的 T1 复算用途，不报 T1 时该键仍为 null。
+- 处置对象只填八个非空单行字符串。用 `status` 复述本端 `research_controls.holding.status`。另填 `reason` 缺价原因、`thesis` 原持有逻辑及当前有效性、`evidence` 关键证据或具体缺口、`reduce_if` 减仓评估条件、`exit_if` 退出条件、`next_review` 复评日期或明确披露事件、`counterevidence` 可推翻意见的证据。七项内容分别逐字呈现在 §1 或 §7 正文，不用占位词。
+- §1 单独一行写 `已有持仓处置｜中文结论`。按 `normal`、`review_required`、`unknown`、`invalidated`、`exit_required` 顺序对应“继续持有”“复核持仓”“补证后复核”“持有逻辑失效，评估减仓或退出”“要求退出”。不得从缺价或冻结直接推出退出，不推算真实减仓比例、股数或成交。
 
 ## 研究假设如何形成
 

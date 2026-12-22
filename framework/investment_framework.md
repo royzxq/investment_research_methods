@@ -1,5 +1,5 @@
-<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "a40d88dab3c8dbce1a8f754bc7f3b35da3639bc2d1d2cec7770e17097311ff45", "dividend_framework_compact.md": "bee37897ee0d9230b47b1ce49082108e97dac6d3826cea60ebd7543331531866", "dividend_report_template.md": "15059b24333612db95c254f911ebe831cff793bb57f20d2c4209a53672972b85", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "6d4229b8357867096eeba6d60a4ee7331f22881ec860bb67a444f84ba850c2f0"} -->
-<!-- investment-method-version: stock-strategy-split-v5-common-v13-dcf-v4-ai-v1-pipeline-v1 -->
+<!-- stock-framework-dependencies: {"ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0", "dividend_framework.md": "f1d06c03cfca8d46a92f4302ef7bd97507ca7b677f5df9012f722eca8c95bc64", "dividend_framework_compact.md": "6e436fc62663d9e9f8a2a7ec0640e0d44c555dfe3904129261284726ff9c34ad", "dividend_report_template.md": "0b2bfd3baad6c20fb97ae24153e9629ab5c2558ed08cb3ac468d98618e1ae4c5", "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca", "stock_research_common.md": "394b6b778e60551aff3e586f3786fdee3284dc8632a024a96cd8dd94e9f53d4d"} -->
+<!-- investment-method-version: stock-strategy-split-v5-common-v14-dcf-v4-ai-v1-pipeline-v1 -->
 <!-- stock-strategy-scope: non_dividend; migrated-rules: R9=dividend-HD6 -->
 <!-- d5-instance-stage: v1 -->
 <!-- stock-decision-review: v1 -->
@@ -7,6 +7,9 @@
 <!-- stock-t1-direction: v1 -->
 <!-- stock-t1-cash: v1 -->
 <!-- stock-delivery-preflight: v1 -->
+<!-- stock-holding-disposition: v1 -->
+
+本次交付新增[已持仓且缺报价时的持仓处置](stock_research_common.md#已持仓且缺报价)。两轨以同一上市证券的已核持仓证明为前提，逐端核 P1 基准与 T1。
 
 冻结本版时，两轨均按共享 §4.1A/B、§6.1/6.4/6.6 核对。只给有报价的 T1 附逐笔新增权利与累计可派依据，程序生成分配小表。联动反证逐个条件重算连续边界与取整，单变末值仍验方向。缺关键证据说明条件，原端消除矛盾并重审后再采信。各端独立取值。本版交付依共享 §6.1。跨表保留十进制原值，报价用价格地图已舍入值，按该上沿重算持有要求。原端提交前合并核对，修订后复检。逐笔 P1 分列 V50 基准、所选情景、显式折扣与相对基准总降幅，零收费亦列，缺报价不补。诊断不影响交付、用途或路由。
 
@@ -24,7 +27,7 @@
 <!-- 常驻维护说明：完整版保存权威规则定义；局部更新对应条款，修订历史留在 git，逐期市场记录留在日期报告。方法或参数变更仍以 PR 审阅并经人工确认后合并，不自动 push 到 main。 -->
 
 > 两价初始采纳日期：2026-10-18。用户当时明确授权根据回测本地生产采纳，不要求前瞻影子期；该日期的记录不代表当前发布状态，后续方法采纳见下文。以下既有状态与观测未重算。原整理日期：2026-10-11。当时状态和证据边界见 [本期市场研究](../research/investment/weekly/2026-10-11/investment-2026-10-11-market-research.md)与[变化决策](../research/investment/weekly/2026-10-11/investment-2026-10-11-change-decision.md)；历史状态留在日期报告及 git。
-> 本次方法修订日期为 2026-12-19。方法采纳看匹配正文指纹的 adopted 记录。
+> 本次方法修订日期为 2026-12-21。方法采纳看匹配正文指纹的 adopted 记录。
 > 阅读顺序：数据契约 → Precheck → 适用机制 → Gate 与风险 → 估值、Terminal、Price Map。个股按条款的适用对象核验，条件与例外以对应权威定义为准。
 > 控制语义采纳接续：`stock-two-price-controls-v2` 最初于2026-10-19隔离验证，后随 PR #51（2026-10-20，合并提交 `346caada9172b4346c6b9246cb66978b06024ba4`）进入 main，并由10/25、11/01 adopted handoff 接续；原“仅隔离、未采纳”注记已不代表当前生产状态。以下历史市场状态未刷新。
 > 方法增补日期：2026-11-06。用户明确采纳 ETF 身份、实际流动性与相对行业表现的价格映射（R22，§6.6），并授权检查兼容性后同步生产。新准备的研究使用本版，旧批次仍按原冻结方法完成并在发布前核兼容；不追改历史报价。原正文状态日期与受限观测块保持原值。采纳、验证与部署凭证见[生产接续记录](../research/investment/maintenance/2026-11-06/investment-2026-11-06-etf-relative-production-codex.md)。

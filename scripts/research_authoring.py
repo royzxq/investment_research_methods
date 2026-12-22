@@ -200,6 +200,8 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
                         review_option += render_option
                         render = 'python3 scripts/research_consistency.py render' + d5_option
                         guide = guide.replace(render + ' ', render + render_option + ' ')
+        if 'holding_proof' in frozen['decision_review']:
+            review_option += ' --holding-check --decision-request ' + shlex.quote(str(run/'request.json'))
         invocation = 'python3 scripts/research_consistency.py check' + d5_option
         guide = guide.replace(invocation + ' ', invocation + review_option + ' ')
         guide += ('\n本次按提示在价格节附 stock-review-v1 复算表。render 不替你填写。'

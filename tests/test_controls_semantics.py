@@ -72,8 +72,16 @@ class ControlsSemanticsTests(unittest.TestCase):
             (root/'price.json').write_text(json.dumps(doc))
             (root/'audit.json').write_text(json.dumps(check))
             (root/'report.md').write_text(audit.render_report_block(check, doc))
+            # An audit fragment alone is not a current v4 report. Exercise the
+            # frozen D5 option under a pre-disposition framework explicitly.
+            current = subprocess.run([sys.executable, audit.__file__, 'check', '--report', 'report.md',
+                                      '--price-map', 'price.json'], cwd=root, capture_output=True, text=True)
+            self.assertEqual(current.returncode, 2, current.stderr)
+            self.assertIn('requires sections 0-8', current.stderr)
+            (root/'framework').mkdir()
+            (root/'framework/investment_framework.md').write_text('stock-strategy-split-v5-common-v13-dcf-v4')
             for command in (['render', '--audit', 'audit.json'], ['check', '--report', 'report.md']):
-                args = [sys.executable, audit.__file__, *command, '--price-map', 'price.json']
+                args = [sys.executable, audit.__file__, *command, '--price-map', 'price.json', '--root', str(root)]
                 old = subprocess.run(args, cwd=root, capture_output=True, text=True)
                 self.assertEqual(old.returncode, 0, old.stderr)
                 new = subprocess.run([*args, '--d5-instances'], cwd=root, capture_output=True, text=True)
