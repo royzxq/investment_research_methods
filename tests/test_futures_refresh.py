@@ -712,6 +712,35 @@ class RefreshTests(unittest.TestCase):
         self.assertIn("futures-refresh-fetch", command[-1])
         self.assertNotIn("TUSHARE_TOKEN", " ".join(command))
 
+    def test_fetch_renews_dated_context_without_downgrading_fresh_signals(self):
+        old, new = self.root / "previous.json", self.root / "today.json"
+        for p in (old, new):
+            p.write_text("{}")
+        for version, status, retry, expected in (
+                (refresh.coverage.VERSION, "complete", "skip", old),
+                (refresh.coverage.VERSION, "unknown", "complete", new),
+                (refresh.coverage.VERSION, "partial", "offline", old),
+                ("v1.18.4", "not_collected", "complete", new),
+                ("v1.18.4", "not_collected", "bad_core", old)):
+            with self.subTest(version=version, status=status, retry=retry):
+                original = dict(refresh_status="fresh", input_script_version=version, issues=[], trend=[],
+                                observations=dict(status=status, issues=[]))
+                fetched = dict(refresh_status="failed" if retry == "bad_core" else "fresh",
+                               observations=dict(status="complete", issues=[]), issues=[], trend=[])
+                with patch.object(refresh, "evaluate", side_effect=[{}, original, fetched]), \
+                        patch.object(refresh, "save_report", return_value=("report", "md")) as save, \
+                        patch.object(refresh, "fetch_isolated",
+                                     return_value=(new, self.snapshot, "offline" if retry == "offline" else None)) as fetch, \
+                        redirect_stdout(io.StringIO()):
+                    code = refresh.main(["--as-of", self.day, "--input", str(old),
+                                         "--snapshot", str(self.snapshot), "--fetch"])
+                result = save.call_args.args[0]
+                self.assertEqual(code, 0)
+                self.assertEqual(result["issues"], [])
+                self.assertEqual(result["input_selection"]["selected"], str(expected))
+                self.assertEqual(fetch.call_count, int(retry != "skip"))
+                self.assertEqual(bool(result["observations"]["issues"]), retry in ("offline", "bad_core"))
+
     def test_check_only_never_writes_or_fetches(self):
         source = self.root / "inputs.json"
         source.write_text(json.dumps(self.payload))

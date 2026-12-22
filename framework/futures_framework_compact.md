@@ -1,6 +1,6 @@
 # 期货研究执行导航 v3.0
 
-方法日期：2026-10-11（Asia/Shanghai）。与[完整版](futures_framework.md)共用30个规则锚，执行条件等价；取证/API见[数据协议](FUTURES_DATA_PROTOCOL.md)。当前信号重评与账户缺口见末节。新参数待验证，不代表已回测盈利。
+方法日期：2026-10-11。状态日期：2026-12-21（Asia/Shanghai）。与[完整版](futures_framework.md)共用30个规则锚，执行条件等价；取证/API见[数据协议](FUTURES_DATA_PROTOCOL.md)。当前信号重评与账户缺口见末节。新参数待验证，不代表已回测盈利。
 
 ## 0. 决策链总览
 
@@ -171,9 +171,20 @@ fail+necessary unknown仍incomplete，不丢fail。未触发不等于反证、�
 <a id="r-v3-tools"></a>
 future_data取候选行情；futures_strategy算T/V与计划；futures_risk size-v3算风险；futures_refresh复用前述工具核新鲜度/原计划有效期并留存刷新；futures_handoff按类型核采纳、规则/计算兼容及来源；futures_continuity冻结跨worktree候选/纠错/V锚；validate_futures_audit验结构；governance --check验双版/30锚/迁移。工具均不证实产业因果/来源/成交/许可。旧A/B/D8/固定TP仅历史，接口见[协议](FUTURES_DATA_PROTOCOL.md)。
 
+黄金 AU、原油 SC 仅用于解释实际候选风险。按各自最近已完成行情日的主力映射取真实合约。SC 近端价差用主力与其后最近一个已挂牌且当日有成交的月份，按同日结算价近减远。映射、合约或行情缺口逐项列出，不沿用到期合约。
+
 ## 5. 当前状态与迁移
 
 <a id="r-v3-state"></a>
+<!-- futures-observation-trial:start -->
+**四周观察**按北京时间研究日 2026-12-21 至 2027-01-17（含首尾）执行。周更保留本段，在 12/27、01/03、01/10、01/17 四个周日分别记录结果。
+
+- 甲醇 MA 与豆粕 M、螺纹 RB 并列优先。逐周核对到港、港口库存、甲醇制烯烃（MTO）开工与现货，区分供应收缩和需求回升，列出最强反证。新机会仍最多深研 2 个，甲醇的压力和周末约束不变。
+- 十年期国债期货（品种代码 T）和沪铝 AL 仅作池外附加观察。两者不进入顺势或回归候选，不登记执行计划。
+
+末期总结 MA 的反证及 T、AL 的证据缺口、一手风险和相对五品种新增的信息。2027-01-18 起试观察自动结束，MA 恢复常规优先级。缺期不顺延，执行范围与风控不变。
+<!-- futures-observation-trial:end -->
+
 2026-12-20 周更按 origin/main `ebeccb3` 的 v3.0 复核至 12/18。12/14 豆粕主力转 05、甲醇转 03。本周补查五品种主力和配置共 50 个合约日，仅 RB2705 在 14 日向下突破。15、16 日压力损失最低为计划风险的 2.50、2.35 倍，未登记，原窗口于 16 日结束。18 日十张合约均未触发 T。六组月差缺事前经济锚，V 未评估。[市场研究](../research/futures/weekly/2026-12-20/2026-12-20-market-research.md) · [执行审计](../research/futures/weekly/2026-12-20/2026-12-20-execution-audit.md)
 
 五个原案入场均过期。若有 2701 敞口，先核退出回单。RB 旧多头参考止损 3051 于 12/10 被穿，MA/SR/CF 与 M/RB 的期限边界分别为 12/16、17。实际持仓、退出与收益未知。撤回 M2701 在 12/09–11 的独立日终限额依据。18 日盘中为 27808 手，21 日须核换档和当场参数。方法不变。[变化判定](../research/futures/weekly/2026-12-20/2026-12-20-change-decision.md) · [刷新](../research/futures/refresh/2026-12-20/2026-12-20-signal-refresh-r2.json) · [锚维护](../research/futures/anchors/2026-12-20/2026-12-20-anchors.json) · [采纳交接](../research/futures/weekly/2026-12-20/2026-12-20-handoff.json)

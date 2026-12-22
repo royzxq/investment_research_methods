@@ -23,18 +23,18 @@ import tempfile
 from zoneinfo import ZoneInfo
 
 try:
-    from . import futures_coverage as coverage, futures_public_risk
+    from . import futures_coverage as coverage, futures_public_risk, futures_observations
     from .futures_strategy import RULE_VERSION, TREND_PRODUCTS, REVERSION_PRODUCTS, trend_inputs, reversion_inputs
     from .price_evidence import completed_day_cutoff
     from .research_paths import ROOT, iso_date, snapshot_complete, artifact_path
 except ImportError:
-    import futures_coverage as coverage, futures_public_risk
+    import futures_coverage as coverage, futures_public_risk, futures_observations
     from futures_strategy import RULE_VERSION, TREND_PRODUCTS, REVERSION_PRODUCTS, trend_inputs, reversion_inputs
     from price_evidence import completed_day_cutoff
     from research_paths import ROOT, iso_date, snapshot_complete, artifact_path
 
 CHINA = ZoneInfo("Asia/Shanghai")
-VERSION = "1.4"
+VERSION = "1.5"
 CALENDAR_SOURCE = "future_data v1.18 family: Tushare Pro trade_cal(exchange=SSE); actual dated sessions"
 
 
@@ -484,6 +484,25 @@ def verify_coverage(payload, lines, as_of, now, plans, anchors, continuity, repo
     return days
 
 
+def observation_context(payload, lines, as_of, now):
+    """The optional context cannot supply, invalidate or extend an execution signal."""
+    if payload["script_version"] != coverage.VERSION:
+        return dict(status="not_collected", issues=["legacy_package_without_observations"])
+    try:
+        doc = payload["observations"]
+        digest_line = "observations_sha256=" + coverage.digest(doc)
+        if [line for line in lines if line.startswith("observations_sha256=")] != [digest_line]:
+            raise ValueError("observation_snapshot_mismatch")
+        if stamp(payload["as_of_date"]) != as_of:
+            raise ValueError("observation_stale_as_of")
+        cutoff = min(as_of, completed_day_cutoff(now))
+        summary = futures_observations.verify(doc, as_of, cutoff, now)
+        return dict(summary, status="partial" if summary["issues"] else "complete")
+    except (KeyError, ValueError, TypeError, AttributeError, RuntimeError, OverflowError) as exc:
+        return dict(status="unknown", issues=[str(exc) if isinstance(exc, (RuntimeError, ValueError))
+                                              else "observation_evidence_invalid"])
+
+
 def evaluate(payload, snapshot, as_of, now, *, anchors=None, plans=None, continuity=None):
     """Pure calculation except reading the paired snapshot. No network or writes."""
     as_of = stamp(as_of)
@@ -528,7 +547,7 @@ def evaluate(payload, snapshot, as_of, now, *, anchors=None, plans=None, continu
             version_match = re.search(r"脚本\s+(v\d+(?:\.\d+)+)(?![\d.])", line)
             if version_match is None or version_match[1] != script_version:
                 raise ValueError("snapshot_version_mismatch")
-        if script_version in ("v1.18.3", coverage.VERSION):
+        if script_version in ("v1.18.3", "v1.18.4", coverage.VERSION):
             venue_days = verify_coverage(payload, lines, as_of, now, plans, anchors, continuity, report)
         elif script_version not in ("v1.18", "v1.18.1", "v1.18.2"):
             raise ValueError("unknown_market_package_version")
@@ -536,6 +555,7 @@ def evaluate(payload, snapshot, as_of, now, *, anchors=None, plans=None, continu
             raise ValueError("calendar_degraded_to_weekdays")
         else:
             report["contract_coverage"] = "legacy_single_contract_mapping_unverified"
+        report["observations"] = observation_context(payload, lines, as_of, now)
         items = payload.get("trend")
         if not isinstance(items, list):
             raise ValueError("trend_inputs_missing")
@@ -871,6 +891,13 @@ def render_markdown(report, target):
             lines.append(f"- 公开风控待核　{gap['contract']}　{gap['trade_date']}　{'、'.join(gap['issues'])}")
     elif report.get("contract_coverage"):
         lines += ["", "旧包只核原合约，未验证换月覆盖。"]
+    context = report.get("observations")
+    if context:
+        lines += ["", "## 独立观察（不交易）", ""]
+        if context.get("products"):
+            lines.extend("- " + line for line in futures_observations.render(context))
+        else:
+            lines.append("观察资料未核实，不能引用旧月份。" + "、".join(context["issues"]))
     selection = report.get("input_selection", {})
     if selection:
         lines += ["", f"所用输入：`{selection.get('selected')}`。来源选择与跳过记录见 input_selection。"]
@@ -923,7 +950,7 @@ def main(argv=None):
             source_hash = None
             result = evaluate({}, None, as_of, now)
             result["issues"] = [f"input_read_failed:{type(exc).__name__}"]
-        if args.fetch and result.get("input_script_version") != coverage.VERSION:
+        if args.fetch and result.get("input_script_version") not in ("v1.18.4", coverage.VERSION):
             result["refresh_status"] = "failed"
             result["issues"].append("require_current_contract_coverage")
         attempted.append(dict(path=str(path), snapshot=str(snap), refresh_status=result["refresh_status"],
@@ -936,19 +963,26 @@ def main(argv=None):
             report, selected, snapshot, selected_hash = result, path, snap, source_hash
         if result["refresh_status"] == "fresh":
             break
-    if args.fetch and report["refresh_status"] != "fresh":
+    # A holiday or a pre-open run can reuse Friday's execution prices. Its dated
+    # observation scope may have changed, even with the same completed session.
+    fresh_core = report["refresh_status"] == "fresh"
+    context = report["observations"] if fresh_core else {}
+    if args.fetch and (not fresh_core or context.get("status") != "complete"):
         path, snap, error = fetch_isolated(ROOT, as_of, args.python, extra=extra)
-        if error:
-            report["issues"].append(error)
-            if report["refresh_status"] == "fresh":
-                report["refresh_status"] = "partial"
-        else:
+        if not error:
             try:
                 payload, source_hash = load_json(path, with_digest=True)
-                report = evaluate(payload, snap, as_of, datetime.now(CHINA), anchors=anchors, plans=plans, continuity=continuity)
-                selected, snapshot, selected_hash = path, snap, source_hash
+                updated = evaluate(payload, snap, as_of, datetime.now(CHINA), anchors=anchors,
+                                   plans=plans, continuity=continuity)
+                if fresh_core and (updated["refresh_status"] != "fresh" or
+                                   updated.get("observations", {}).get("status") not in ("complete", "partial")):
+                    error = "observation_retry_unusable"
+                else:
+                    report, selected, snapshot, selected_hash = updated, path, snap, source_hash
             except (OSError, ValueError, UnicodeError) as exc:
-                report["issues"].append(f"collector_package_invalid:{type(exc).__name__}")
+                error = f"collector_package_invalid:{type(exc).__name__}"
+        if error:
+            (context if fresh_core else report)["issues"].append(error)
     report["input_selection"] = dict(selected=str(selected) if selected else None,
                                     selected_sha256=selected_hash, attempted=attempted,
                                     selected_snapshot=str(snapshot) if snapshot else None)

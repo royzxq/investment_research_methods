@@ -1,6 +1,10 @@
 # 项目状态与迁移边界
 
-2026-12-19 本机已接通股票关联工作区的只读采纳与[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#跨工作区接续)，当前接续 12 月 19 日 r2 的 42 项待办，12 月 13 日 r2、r3 和 12 月 19 日 r2 及原始配对继续留本机。期货 v1.18.4 按实际月份取样并[逐场核对豆粕限仓与保证金](../../research/futures/maintenance/2026-12-19/2026-12-19-dce-parameters-codex.md)，12 月 17、18 日重放通过。工作日 19:30 运行[盘后核验](../../.agents/skills/futures-weekly-review/references/refresh-and-handoff.md#交易日盘后任务)，从 12 月 21 日起检查漏跑。调度已回读，首次跨日运行待核。周日周更及周一盘前读同一台账。方法与风险参数未改，本机实现不代表 main 已部署。
+2026-12-21 本地期货取数更新至 v1.18.5，黄金与原油按真实主力月份更新。四周内十年国债和沪铝仅观察、甲醇并列优先，按[当期状态](../../framework/futures_framework.md#r-v3-state)到期恢复常规。盘前、盘后、周更任务均已同步。发布基线缺新版观察区时由盘前和周更另行补核，见[维护与实取验证](../../research/futures/maintenance/2026-12-21/2026-12-21-observation-update-codex.md)。
+
+2026-12-20 期货日常深研统一在北京时间周一至周五 08:00 进行。19:30 [盘后任务](../../.agents/skills/futures-weekly-review/references/refresh-and-handoff.md#交易日盘后任务)只刷新数据、检查风险，将触发信号和待核项交给下一次盘前。周日周更仍读同一台账。仅盘前任务获授权通过现有飞书投资决策机器人私聊发送机会及重要变化。条件单建议列明触发价、止盈价、止损价及有效期，趋势策略注明无固定止盈和跟踪退出规则。通知回执保存在主项目 `research/futures/local-continuity/preopen/`，不触发交易。
+
+2026-12-19 本机已接通股票关联工作区的只读采纳与[逐项对账](../../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#跨工作区接续)，当前接续 12 月 19 日 r2 的 42 项待办，12 月 13 日 r2、r3 和 12 月 19 日 r2 及原始配对继续留本机。期货 v1.18.4 按实际月份取样并[逐场核对豆粕限仓与保证金](../../research/futures/maintenance/2026-12-19/2026-12-19-dce-parameters-codex.md)，12 月 17、18 日重放通过。工作日 19:30 运行[盘后核验](../../.agents/skills/futures-weekly-review/references/refresh-and-handoff.md#交易日盘后任务)，从 12 月 21 日起检查漏跑。调度已回读，首次跨日运行待核。方法与风险参数未改，本机实现不代表 main 已部署。
 
 2026-12-13 股票 v5 执行复核已在本地接入。新准备的八文件 v11 批次冻结 `stock-review-guidance/v1` 提示，逐项核反解、持有回报、资产交叉、事件时点和触发依据。旧批次不追补。周更反馈的 `control_reviews` 按不同研究端的首笔、追加和持有差异定位原文，`reverse_check` 用原估值模型复算可比的利润倍数。见[执行更新与验证](../../research/investment/maintenance/2026-12-13/investment-2026-12-13-execution-update-codex.md)及[招行、小米隔离对照](../../research/investment/maintenance/2026-12-13/investment-2026-12-13-model-comparison-codex.md)。方法、阈值及 r2 交接保持原样，隔离交付不清除待复评。
 

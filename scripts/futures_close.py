@@ -124,7 +124,7 @@ def assess(root, published, store, attempt, prior):
                                  economic_review_completed_at=None, account=None)
     report["method"]["collector_sources"] = {
         name: refresh.digest((root / "scripts" / name).read_bytes())
-        for name in ("future_data.py", "futures_coverage.py", "futures_public_risk.py", "futures_close.py")}
+        for name in ("future_data.py", "futures_coverage.py", "futures_observations.py", "futures_public_risk.py", "futures_close.py")}
     files = [("market-inputs", raw, raw_hash), ("data-snapshot", snapshot, report.get("evaluated_snapshot_sha256"))]
     for name, value, role in (("plans", plans, "registered-plans"), ("anchors", anchors, "frozen-anchors"),
                               ("continuity", history, "continuity")):
@@ -134,6 +134,8 @@ def assess(root, published, store, attempt, prior):
                 for r in report["trend"] + report["economic_reversion"])
     attempt.update(status="stale" if stale else report["refresh_status"], report=str(target.relative_to(root)),
                    sha256=refresh.digest(target.read_bytes()), evaluated_at=report["evaluated_at"],
+                   observation_status=report.get("observations", {}).get("status", "unknown"),
+                   observation_issues=report.get("observations", {}).get("issues", []),
                    detections=hits, issues=report["issues"], trend_count=len(report["trend"]),
                    spread_count=len(report["economic_reversion"]), plan_count=len(report["registered_plan_windows"]))
     return attempt

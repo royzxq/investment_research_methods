@@ -50,7 +50,9 @@ python3 scripts/futures_continuity.py collect --as-of YYYY-MM-DD --out-dir outpu
 
 北京时间工作日 19:30 调度，按 DCE、SHFE、CZCE 返回的逐日开闭标记核期。18:00 前不作当天收盘检查。启动日含在 `--since` 中，先核今天，再补缺日。休市不造新信号。检查 `research/futures/local-continuity/close/<日期>/` 各次记录和报告哈希，按日区分未查、closed、calendar_unavailable、failed、stale、partial、fresh。已完成的同日结果核验后复用，过去的 partial 仍列在本次结果中。输入更新可用 `--retry` 另存当天修订及起始日以来仍为 partial 的补查修订。保留原时钟和过往完整记录。
 
-刷新单列首次发现时间与原截止。研究复核完成时另在本地审计记录真实时间及依据，不把机械评估当完成复核。查 `continuity.json` 的全部存量、冲突与撤回。需要重读证据时按同一共享索引重新 collect 到新的隔离目录，核对原 entry_id。机械刷新不登记新计划。周更和周一盘前按逐日台账追缺，复核当期映射及实际适用参数。
+盘后只刷新数据和检查风险。查 `continuity.json` 的全部存量、冲突与撤回，结合主项目 `research/futures/local-continuity/preopen/` 的有效方案核对风险，不从提醒推断持仓。需要重读证据时按同一共享索引重新 collect 到新的隔离目录，核对原 entry_id。新触发保留原信号日、首次发现时间和原截止。若有风险变化、缺口或待复核信号，在对应 `close/<日期>/` 下另存 `risk-<时间戳>.md`，引用原台账和证据。盘后不深研新机会、不登记新计划、不发飞书。
+
+周更和工作日盘前按逐日台账追缺，复核当期映射及实际适用参数。日常深研集中在 08:00 盘前。先核存量风险，再查刷新结果中的 `detections`，即使没有风险交接文件也要读原台账。从上次成功核验的截止时刻补查隔夜、周末、长假及漏跑时段。研究复核完成时另记真实时间及依据，不把机械评估当完成复核，不延长原信号窗口。
 
 ## 3. 取数和轻量刷新
 
@@ -60,7 +62,9 @@ python3 scripts/futures_continuity.py collect --as-of YYYY-MM-DD --out-dir outpu
 <环境文档中的python> scripts/futures_refresh.py --as-of YYYY-MM-DD --fetch --plans <本轮continuity/plans.json> --anchors <本轮continuity/anchors.json> --continuity <本轮continuity/continuity.json>
 ```
 
-v1.18.4 先单独运行 future_data.py 时，两次调用均传入上述三个文件。新版 `coverage` 核验按交易所最近完成日查到的具体映射、配置、已登记和待复核月份、V 当前及准备对与锚。每一张真实合约单独取数，标签仅用于研究。以 `contract_coverage` 看行情，以 `refresh_status` 及逐腿缺口查风险、原计划和其余问题。v1.18.3 可从冻结原料重新核对豆粕，早期包只证明原有覆盖。只在本地保存含原计划和私有来源的证据。
+v1.18.5 先单独运行 future_data.py 时，两次调用均传入上述三个文件。新版 `coverage` 核验按交易所最近完成日查到的具体映射、配置、已登记和待复核月份、V 当前及准备对与锚。每一张真实合约单独取数，标签仅用于研究。以 `contract_coverage` 看行情，以 `refresh_status` 及逐腿缺口查风险、原计划和其余问题。v1.18.3 可从冻结原料重新核对豆粕，早期包只证明原有覆盖。只在本地保存含原计划和私有来源的证据。
+
+另查 [只读市场观察](../../../../framework/FUTURES_DATA_PROTOCOL.md#只读市场观察) 的 `observations`，按研究日核临时优先级及附加观察是否生效，核 AU/SC 及原油后腿的实际月份。盘后仅核价格和缺口，盘前与周更按研究职责使用。旧包缺观察区时另取当期证据，不能把过期 AU/SC 列作为现行参考。只读观察与 `detections`、V 经济锚和正式执行计划分开。
 
 按[豆粕逐场核对](../../../../framework/FUTURES_DATA_PROTOCOL.md#大商所豆粕逐场核对)查看 `coverage.meal_session_risk`。区分行情日、参数行日期与持仓量基准日。盘中和结算保证金分别取证，切勿将盘中限仓复制为日终或下一场额度。
 

@@ -411,6 +411,7 @@ class V3DataIntegrationTests(unittest.TestCase):
                 patch.object(module, "_trade_cal", return_value=market["trading_dates"]), \
                 patch.object(module, "CAL_DEGRADED", []), patch.object(module, "INDICATOR_CONTRACTS", ["M2701"]), \
                 patch.object(module, "daily", return_value=frame), patch.object(module, "research_pairs", return_value=[]), \
+                patch.object(module, "_query", side_effect=RuntimeError("offline")), \
                 patch.object(module, "contract_details"), \
                 patch.object(module.futures_coverage, "collect", return_value=(
                     dict(roles={"M2701": ["configured"]}, pairs=[]), {"DCE": market["trading_dates"]})), \

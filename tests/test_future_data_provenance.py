@@ -161,7 +161,7 @@ class V3IdentityExportTests(unittest.TestCase):
         frame, _ = self.frame()
         result = self.collect({"M2701": frame})
         row = result["trend"][0]
-        self.assertEqual(result["script_version"], "v1.18.4")
+        self.assertEqual(result["script_version"], data.futures_coverage.VERSION)
         self.assertEqual(row["status"], "valid")
         market = row["market_inputs"]
         for key, value in frame.attrs["provenance"].items():
@@ -190,10 +190,11 @@ class V3IdentityExportTests(unittest.TestCase):
         self.assertTrue(all(x["ts_code"] == "M2701.DCE" and x["response_ts_code"] == " m2701.dce " for x in market["records"]))
         with tempfile.TemporaryDirectory() as folder:
             snapshot = Path(folder) / "snapshot.txt"
-            snapshot.write_text("== v3.0 框架数据脚本 v1.18.4 | AS_OF=20261011 |\n"
+            snapshot.write_text(f"== v3.0 框架数据脚本 {data.futures_coverage.VERSION} | AS_OF=20261011 |\n"
                                 f"coverage_sha256={data.futures_coverage.digest(payload['coverage'])}\n"
+                                f"observations_sha256={data.futures_coverage.digest(payload['observations'])}\n"
                                 f"T M2701: {original['status']} / {original['signal']} / {original['side']}\n"
-                                "== 快照完成 | AS_OF=20261011 | 脚本 v1.18.4 | 本行存在即输出完整 ==\n")
+                                f"== 快照完成 | AS_OF=20261011 | 脚本 {data.futures_coverage.VERSION} | 本行存在即输出完整 ==\n")
             now = max(datetime.fromisoformat(payload["coverage"]["observed_at"]), datetime.fromisoformat(market["fetched_at"]), datetime.fromisoformat("2026-10-11T23:00:00+08:00"))
             result = refresh.evaluate(payload, snapshot, "20261011", now)
         row = next(x for x in result["trend"] if x["contract"] == "M2701")
