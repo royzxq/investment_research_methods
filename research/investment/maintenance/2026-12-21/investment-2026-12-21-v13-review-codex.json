@@ -1,0 +1,4158 @@
+{
+  "generator": "codex",
+  "review_date": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "checked_at": "2026-12-21T06:39:43+08:00",
+  "scope": "仅限 05:00 正式批次，按批次、证券、模型与尝试核对。复核留存材料，无新模型调用。文件路径相对投研仓库，line_sha256 含原行换行符。可变日志以所列行或本次读取快照为准。",
+  "run_id": "research-030b57fd995445c4bd1293fbe2c3683b",
+  "batch": "be4eb09735954569babef14e91349fc3",
+  "schedule": {
+    "start": "2026-12-21T05:00:05+08:00",
+    "end": "2026-12-21T06:26:15+08:00",
+    "daily_check": {
+      "path": "output/research_queue/daily-check.json",
+      "sha256": "538c702e9e46f46a2f87045239b657606b66052c87c8af4f9f66c2c877f50d21"
+    },
+    "state_at_check": {
+      "path": "output/research_queue/state.json",
+      "sha256": "95523b75fa1ab2f585232382a87fbcd911fdf234a838d7a3b982f0cbefa7e512"
+    },
+    "service_summary": {
+      "path": "output/research_queue/service.log",
+      "line": 1197,
+      "line_sha256": "377486f3d8f3cbcc47197521077818207b2de39e4e3a8361ec1ee5c741a6f59d"
+    },
+    "service": {
+      "mode": "run",
+      "used": 5,
+      "deferred": 9,
+      "failures": [],
+      "supplement_failures": [],
+      "partial_successes": [],
+      "rejected": []
+    },
+    "events": [
+      {
+        "ts": "2026-12-21T05:00:05+08:00",
+        "event": "check_started",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34358,
+          "line_sha256": "006ef1f8b5eb24046f5760067b97ab7853e600514416e8fd15601e976c1e38aa"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:12+08:00",
+        "task_id": "SH-601318",
+        "event": "cooldown_skipped",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34359,
+          "line_sha256": "3ceea41650a3ed7a888e5f778e81e90b7572cdd00140d836aa28c85ab87d70f9"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:12+08:00",
+        "task_id": "SH-601717",
+        "event": "cooldown_skipped",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34360,
+          "line_sha256": "5f455cc9839e2e9eb4f8825c64a6876bf1206839008c5c10f205b448e5d9c529"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:12+08:00",
+        "task_id": "SH-601899",
+        "event": "cooldown_skipped",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34361,
+          "line_sha256": "7688f1d747820464b08c088f1ab2cb25b302043be55c655c055318b796aaaf58"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:12+08:00",
+        "task_id": "SZ-300750",
+        "event": "cooldown_skipped",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34362,
+          "line_sha256": "9e5eed96aa4341fcaacfdb41b0189cb63d5a3ec0b577320edca0e17f35a75cbc"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:12+08:00",
+        "event": "queue_checked",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34363,
+          "line_sha256": "8591ccd6a47f755d0ebb40f41d9c83833bf7bccfc4429596cebdc1d36f70e4e9"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:12+08:00",
+        "event": "quota_reserved",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34364,
+          "line_sha256": "b2f167f08e88eec535318ba87a659ae31bfba767ab082c34d4f6a045185d2ca3"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:14+08:00",
+        "event": "parallel_dispatch_started",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34365,
+          "line_sha256": "7b5263cfb180b7cf332ee993d73822aef41095f821380200aa71558220ab9d69"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:14+08:00",
+        "task_id": "HK-00700",
+        "generator": "codex",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34366,
+          "line_sha256": "846d7d805853a3b96dd74c14b3388ff16e3701c569b105b0fff6ad7e993f6f50"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:14+08:00",
+        "task_id": "SH-600036",
+        "generator": "codex",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34367,
+          "line_sha256": "1fb0ecc45a496b223640cbf1e83828c7b8d62e775e3f3d2712ea087476bc8135"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:14+08:00",
+        "task_id": "HK-02318",
+        "generator": "codex",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34368,
+          "line_sha256": "a4ae8e929fb9e75d128a5e9b2bb87695173f632b1987ac43952860aaae5c53f8"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:00:14+08:00",
+        "task_id": "SZ-300760",
+        "generator": "codex",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34369,
+          "line_sha256": "b2a18759c904ed60871044bfc2b78fec8233c41404a3a92e3257116b5b490f77"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:13:47+08:00",
+        "task_id": "SZ-300760",
+        "generator": "codex",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34372,
+          "line_sha256": "819550b25fe78c443ad8fbf29659cf97c0ab107e309d7af018c51cc52197eb9b"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:13:47+08:00",
+        "task_id": "SZ-300760",
+        "generator": "grok",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34373,
+          "line_sha256": "c8e2d11158043c6aef1d1bf6b6f77b1c9513da5474b96a5647ede042fa75fef5"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:15:51+08:00",
+        "task_id": "HK-00700",
+        "generator": "codex",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34374,
+          "line_sha256": "18189216bc081c12ada2b34f947b399fd8a077764aa7f19a04d48ec93d8d920e"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:15:51+08:00",
+        "task_id": "HK-00700",
+        "generator": "grok",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34375,
+          "line_sha256": "1b7db9ae93fda5fc518fc85add4c45777e31b69e7a3caa9d864b20e6383955ca"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:15:58+08:00",
+        "task_id": "HK-02318",
+        "generator": "codex",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34376,
+          "line_sha256": "001b4bd89606f93f32900d305ad3aeeee10fd7d4671b0a630256b9412fb67f56"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:15:58+08:00",
+        "task_id": "HK-02318",
+        "generator": "grok",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34377,
+          "line_sha256": "12a990fab725af30c0090c0648b9eaf3b084e47fc69d4867fb0cfaa71bdbabf6"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:16:02+08:00",
+        "task_id": "SH-600036",
+        "generator": "codex",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34378,
+          "line_sha256": "1215b7067096670d5eb29b6c2170084f4578c734ba3cf327c4bf9b55e0192478"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:16:02+08:00",
+        "task_id": "SH-601985",
+        "generator": "codex",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34379,
+          "line_sha256": "a3961bd12b1ecd28b9ea27264053fe5995d921731459b2f54fa679611384ecf9"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:28:09+08:00",
+        "task_id": "SH-601985",
+        "generator": "codex",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34380,
+          "line_sha256": "106eddf6191a5d390d8d1d2e73e661846d18409d4064684df6110d28cd66ebea"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:28:09+08:00",
+        "task_id": "SH-600036",
+        "generator": "grok",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34381,
+          "line_sha256": "898653a090398c7ecaf799a140773276d98aa1327e37170661d1d2a0e4fe8a64"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:37:19+08:00",
+        "task_id": "SZ-300760",
+        "generator": "grok",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34382,
+          "line_sha256": "6d2569da4568f723944b8528ec81c4fa77024be730b187a668ee1082b227eed6"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:37:19+08:00",
+        "task_id": "SZ-300760",
+        "status": "completed",
+        "event": "stock_sealed",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34383,
+          "line_sha256": "0e4e73e24de2224f625f29777b904764fe019c4ebaa6f158e385a9c3c2e9710e"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:37:19+08:00",
+        "task_id": "SH-601985",
+        "generator": "grok",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34384,
+          "line_sha256": "5776117073b1b10684652f4d6d6472ce4a099d55ed3fb602b2161318f70c4c9a"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:46:33+08:00",
+        "task_id": "HK-00700",
+        "generator": "grok",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34385,
+          "line_sha256": "b10d8366d55c1ad43d5f6467e92ad27a9fe2e175438171de875ecf0e70880846"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:46:33+08:00",
+        "task_id": "HK-00700",
+        "status": "completed",
+        "event": "stock_sealed",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34386,
+          "line_sha256": "42274059c75fd24c6532063d92ce56e4aa0077225b715e2e3aa80233f5825eb8"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:46:36+08:00",
+        "task_id": "SZ-300760",
+        "generator": "dsh",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34387,
+          "line_sha256": "2f7d7ba6c2d5160658e3f43dba3236ca0da0983299984776cbb8fadb8f99c458"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:53:52+08:00",
+        "task_id": "HK-02318",
+        "generator": "grok",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34388,
+          "line_sha256": "f1efb9d69bb94bc1fee6bcf1ad95ba8bf12dd250d55ab24097b9b6c2c9152648"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:53:52+08:00",
+        "task_id": "HK-02318",
+        "status": "completed",
+        "event": "stock_sealed",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34389,
+          "line_sha256": "3d59aaea8db46677fa076ab5859352e429884544ac162f26bf7541a603f60654"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:53:53+08:00",
+        "task_id": "HK-02318",
+        "generator": "dsh",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34390,
+          "line_sha256": "f261f9345a1dd669eaa599eaf5a539e51c194415af29a569b26d310ce86e1fcc"
+        }
+      },
+      {
+        "ts": "2026-12-21T05:57:53+08:00",
+        "task_id": "SZ-300760",
+        "generator": "dsh",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34391,
+          "line_sha256": "dbda37bc0392981e0d9ecd5ffaeb0f11870ca6bcd2fcc53cf2d71e23730865b4"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:06:05+08:00",
+        "task_id": "HK-02318",
+        "generator": "dsh",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34392,
+          "line_sha256": "0ba516c1fc94e652f7ec7e49ac34705a79ed6cec205eb62e65d2e1870f20bc9d"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:09:10+08:00",
+        "task_id": "SH-600036",
+        "generator": "grok",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34393,
+          "line_sha256": "8c7e82dd20c29997f9f9c924da587b834fbc95ac5ee94ffcfb9e320bd3c869ea"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:09:10+08:00",
+        "task_id": "SH-600036",
+        "status": "completed",
+        "event": "stock_sealed",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34394,
+          "line_sha256": "3a01797ba5efe33f6f1e41ded187261034acdb511a1255311c902c6e38cc1f9e"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:09:11+08:00",
+        "task_id": "SH-600036",
+        "generator": "dsh",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34395,
+          "line_sha256": "10a19c008a17bc74bf384c6b51c64eaa6e48d51583d991a0dee14f8af59fe0f9"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:12:15+08:00",
+        "task_id": "SH-601985",
+        "generator": "grok",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34396,
+          "line_sha256": "78583e2905df5eebf1421988593910f4f7da7754d94899992308a9a99ba60b9b"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:12:15+08:00",
+        "task_id": "SH-601985",
+        "status": "completed",
+        "event": "stock_sealed",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34397,
+          "line_sha256": "c8c90c1f0322a616e605f0b6bdfcf211a037032065501a0c5b9c4960fb8cb526"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:12:15+08:00",
+        "task_id": "SH-601985",
+        "generator": "dsh",
+        "event": "provider_dispatch",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34398,
+          "line_sha256": "a5019cb96b64bedee3823f8b4a9de46192811c629263553818fdd7b1c251cbc8"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:24:58+08:00",
+        "task_id": "SH-600036",
+        "generator": "dsh",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34399,
+          "line_sha256": "319f9ef2e02701928d3442dfcbf4889f030c59ad656c912c76a19cc45269b945"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:26:12+08:00",
+        "task_id": "SH-601985",
+        "generator": "dsh",
+        "status": "completed",
+        "event": "provider_finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34400,
+          "line_sha256": "6dc3cc571a8b9506f858b7666d19b322a68fe118ae7b41cbd9a9ae459388dd22"
+        }
+      },
+      {
+        "ts": "2026-12-21T06:26:15+08:00",
+        "event": "finished",
+        "evidence": {
+          "path": "../ai_investment/logs/research_loop/events.jsonl",
+          "line": 34401,
+          "line_sha256": "82acb485c1560bc73cee2afe21fc0fd7c437d0eb5fed5a9ec8c387928b9bf317"
+        }
+      }
+    ],
+    "exclusions": {
+      "cooldown_prepared_unlaunched": [
+        "SH-601318",
+        "SH-601717",
+        "SH-601899",
+        "SZ-300750"
+      ],
+      "other_versions": 0,
+      "manual_and_recovery": "按运行 ID、实际派发批次和证券排除实验与历史补跑，未占本批样本。"
+    }
+  },
+  "snapshot": {
+    "manifest": {
+      "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/manifest.json",
+      "sha256": "18a93fe5d4651a8aadda9312c09ce7ec706a19723a1aaed4c39f533a030c5195"
+    },
+    "handoff": {
+      "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/maintenance/research/investment/weekly/2026-12-20/investment-2026-12-20-handoff-r5.json",
+      "sha256": "92898597940f233896270a3b0a5f1c17dd4c2ff8974309430a829806e4422993"
+    },
+    "id": "investment-2026-12-20-handoff-r5",
+    "method": "stock-strategy-split-v5-common-v13-dcf-v4-ai-v1-pipeline-v1",
+    "release_verification": {
+      "path": "output/stock-method-release-20261220/verification.json",
+      "sha256": "30e395551f2256470c969820ed8b61b64840b6a2d62490532d3837ea672c6c99"
+    },
+    "methods": {
+      "investment_framework.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/investment_framework.md",
+        "sha256": "2d62e497c051c0bd6031d61eb5c3ecb0baf495cf00df5474156777803847efb0",
+        "method_sha256": "323d179d325d09755d8000a4189652349549bbb00e4ba5a7bf385ba863aca4b0"
+      },
+      "investment_framework_compact.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/investment_framework_compact.md",
+        "sha256": "0c0cd08428822b9f3ff9f7f50d02990a6e9b4db783d683cfb5a87f3ffbd5f362",
+        "method_sha256": "c768fc676bf4798482ae11d6d46a7704a2b14ba06c2b1bb8efbc882ca0ff61ff"
+      },
+      "stock_research_common.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/stock_research_common.md",
+        "sha256": "6d4229b8357867096eeba6d60a4ee7331f22881ec860bb67a444f84ba850c2f0",
+        "method_sha256": "6d4229b8357867096eeba6d60a4ee7331f22881ec860bb67a444f84ba850c2f0"
+      },
+      "dividend_framework.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/dividend_framework.md",
+        "sha256": "a40d88dab3c8dbce1a8f754bc7f3b35da3639bc2d1d2cec7770e17097311ff45",
+        "method_sha256": "a40d88dab3c8dbce1a8f754bc7f3b35da3639bc2d1d2cec7770e17097311ff45"
+      },
+      "dividend_framework_compact.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/dividend_framework_compact.md",
+        "sha256": "bee37897ee0d9230b47b1ce49082108e97dac6d3826cea60ebd7543331531866",
+        "method_sha256": "bee37897ee0d9230b47b1ce49082108e97dac6d3826cea60ebd7543331531866"
+      },
+      "dividend_report_template.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/dividend_report_template.md",
+        "sha256": "15059b24333612db95c254f911ebe831cff793bb57f20d2c4209a53672972b85",
+        "method_sha256": "15059b24333612db95c254f911ebe831cff793bb57f20d2c4209a53672972b85"
+      },
+      "ai_business_supplement.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/ai_business_supplement.md",
+        "sha256": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+        "method_sha256": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0"
+      },
+      "drug_pipeline_supplement.md": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/framework-snapshot/drug_pipeline_supplement.md",
+        "sha256": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca",
+        "method_sha256": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+      }
+    },
+    "request": {
+      "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/request.json",
+      "sha256": "3df5bc2b9343acd1931893e9bcf87e362ef30b2eb496d01941d99c7658925838"
+    },
+    "original_request": {
+      "path": "../ai_investment/investment_rawdata/data_packs/research_exchange/requests/be4eb09735954569babef14e91349fc3/request.json",
+      "sha256": "3df5bc2b9343acd1931893e9bcf87e362ef30b2eb496d01941d99c7658925838"
+    },
+    "prepared_seats": 27,
+    "verified_flags": [
+      "t1_selection",
+      "t1_direction",
+      "t1_cash",
+      "delivery_preflight"
+    ]
+  },
+  "formulas": {
+    "spread_pct": "100 × (高值 / 低值 − 1)，价格主表按原报价，附未舍入 V50 口径",
+    "discount": "综合折扣为 1 减五项保留率之积。带 pct 为百分数，带 pp 为百分点，其余折扣和利率为小数。",
+    "p1": "未舍入 V50 乘保留率，按币种精度核价。贡献按 Grok 减 Codex，两种次序取平均。",
+    "t1": "原始 T1 用于路由，可采纳 T1 要求独立回执 holding_return。按同一笔股票成对比较。",
+    "money": "每股本币，A 股为人民币，港股为港元。",
+    "route": "按原始报价 P1 严格超过15% 或 T1 严格超过20% 等实际路由。两项均触发只计一只。",
+    "eligibility": "路由按冻结原始 P1 中点和 T1；双端通过仅用于可比口径。当前五只两端均为 holding_return。",
+    "counterfactual": "只令两端折扣保留率相同，则未舍入 P1 比值等于未舍入基准 V50 比值。用于解释差异来源，未改变任何报价或触发条件。"
+  },
+  "baseline_sources": [
+    {
+      "path": "research/investment/maintenance/2026-12-20/investment-2026-12-20-v11-review-codex.md",
+      "sha256": "9cee7a6ae36fb4beb507106f4fe350a743e5dbf7c51d291735299081b843e512"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-20/investment-2026-12-20-v11-review-codex.json",
+      "sha256": "ae1bb2aafecd55266f612971ec34c081fd6d643d696058df93784695a3dc5603"
+    }
+  ],
+  "current": [
+    {
+      "task_id": "SZ-300760",
+      "name": "迈瑞医疗",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "pack_sha256": "795d4e0c82baaf1238fb3d897bb809c7375709056aa262ced7f313405333f3b5",
+      "seal": {
+        "path": "output/research_queue/sealed/be4eb09735954569babef14e91349fc3-SZ-300760.json",
+        "sha256": "5a58d1aa89967d0d1b499bb7d67f076b87b78e0531a505b043baf39423121a87"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/dsh-review-route.json",
+        "sha256": "187824d417cfbda4bb433141bf7289177745f3081bfee89e945f4d98ff881c37"
+      },
+      "preflight": {
+        "actual_model": "grok-4.7",
+        "event_log": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/events.jsonl",
+          "sha256": "776ab5c1c8305f0bf27c821cd61c8d2eabf4fa924ca7784d65cdae06aa07c074"
+        },
+        "script": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/stock-workspace/research_grok_preflight.py",
+          "sha256": "e354af1a313379a4aa8936452493d19682feecf44b161fd546d05b6e7659210a"
+        },
+        "workspace_ledger": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/runner/workspace-inputs.json",
+          "sha256": "db5c6256c915cf105e6734da18b1479dca3e4a99df82613df24a2d3f8d9d296e"
+        },
+        "calls": [
+          {
+            "command_line": 110,
+            "return_line": 111,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "b3828179be0341ec5083a06d438e1554a2f774c25ab56c9985ba28b81f38ead3",
+            "return_event_sha256": "935870b4fe27f80d6ad704b8e0634880b8a4e0d3bd2e8a258d196995dccc358a",
+            "shell_exit": 1,
+            "draft_sha256": "ad05dbe0570612c4a3899a04e197c9ac4982be79f136d87c69716a8d25228969",
+            "status": "failed",
+            "errors": [
+              "r14: R14 pass/N/A contradicts active R14 evidence gap"
+            ]
+          },
+          {
+            "command_line": 120,
+            "return_line": 121,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "4865ed8a509d3af54666f2c3b1de2314d004908c4403fc4e7d848a319d911d26",
+            "return_event_sha256": "261b0bc6b2905a04e687c89894c304c19a5117bbcac53b8ea2481d277e62eb1f",
+            "shell_exit": 0,
+            "draft_sha256": "0e56ed528a282d90517779f2b4444e611eaee65194d55911bc248ec2d53f624e",
+            "status": "passed",
+            "errors": []
+          }
+        ],
+        "edit": {
+          "line": 118,
+          "before": "\"reason\": \"2026年前三季度归母净利润同比下降5.10%，收入只增长4.89%。归母净利率尚未形成连续改善，三季报也未经审计。Precheck对此记为警惕。本约束只取消追加，不扩大到首笔，也不使用油价或R14字样。\",",
+          "after": "\"reason\": \"2026年前三季度归母净利润同比下降5.10%，收入只增长4.89%。归母净利率尚未形成连续改善，三季报也未经审计。Precheck对此记为警惕。本约束只取消追加，不扩大到首笔，也不把油价压力写成追加阻断。\",",
+          "only_change_verified_via_reverse_hash": true
+        },
+        "first_detected_errors_fixed_in_one_round": true,
+        "ready_line": 125,
+        "receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/cli-receipt.json",
+          "sha256": "dc01ca1686d972f4bec5b88d711e97378986e21222aaece82b288f3668a0b944"
+        },
+        "final_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/runner/grok-draft.json",
+          "sha256": "0e56ed528a282d90517779f2b4444e611eaee65194d55911bc248ec2d53f624e"
+        },
+        "workspace_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/stock-workspace/agent/grok-draft.json",
+          "sha256": "0e56ed528a282d90517779f2b4444e611eaee65194d55911bc248ec2d53f624e"
+        },
+        "hash_chain_matched": true
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-codex.md",
+          "sha256": "fa5fce7c6a03ba253e4c4e7ab6267045dcd81ce2f9c26c671b9de7923477cb11"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-codex.json",
+          "sha256": "25e22ad26659631dc5ccc73bccb885982982041ced2ccfda9ddd4151ef4e0f21"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/codex/queue-result.json",
+          "sha256": "9f2d69966fcc3abb11a9820acba39d63f06d96f87b888be3e022d58ad373e98f"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/codex/accepted.json",
+          "sha256": "22371546e5807d472b5c43b89a52f96c7ba939d4c491300f425e2c1045f2907b"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/codex/process.json",
+          "sha256": "0c4320fd5c38b359509681997bf200b5828e736090a9b1130b9275021f6c3985"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/codex/runner/research-validation.json",
+          "sha256": "1cc2891fabc9477293ad6c77d65f7e4a9ec3bb3ea937ca4f50eeb0840c78981b"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/codex/runner/framework-compatibility.json",
+          "sha256": "cbd9e37a76adf638d03411b289957fc2c7b2e6ffeee946cca7b0729a46239097"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/codex/runner/t1-review.json",
+          "sha256": "7e0551dd16a063d424ebb394cd48b030c12ae67b29bc1108c97501ba5ec5f8e3"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:13:47.080821+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥153.44元/股是存量A股持有人开始评估减仓或退出的条件。从该价续持一年，按7.2622%的回报要求，四笔预测分配0.31、1.25、1.33、1.30元均由母公司逐期可派现金覆盖，历史已除息款未计入。独立预计除息末值160.82745元已扣足4.19元分配。按半年报IVD毛利61.06%扣除费用等31.54个百分点，证据支持的终值EBIT率为29.52%，对应除息末值160.28368元。153.44元要求末值160.29248元、EBIT率29.52486%，是首次超过支持界限的分位。较低价151.20元仅需28.19931%，等到上沿186.48元则已需49.07675%。固定分配时，边界随支持末值同向变化。若仅将五月年度末次分配从0.31元增至0.56元，期末留存同步少0.25元，提前收现使连续边界净增0.00945342元，与正文一致。",
+        "model": "dcf_fcff",
+        "base_case": "从345.46亿元滚动销售起算，耗材与诊断较快、设备低增，产品毛利扣除服务、销售、管理和研发；周转与投入随销量变化。六年末转2%名义有机增长。近一个月无新一期财报，海外增长与设备中标仍待回款。",
+        "mode": "frozen",
+        "currency": "CNY",
+        "control_count": 0,
+        "v50": 154.73,
+        "v50_range": {
+          "low": 128.02,
+          "base": 154.73,
+          "high": 186.48
+        },
+        "v50_unrounded": 154.73220825594132,
+        "d_base_pct": 7.5,
+        "composite_pct": 7.5,
+        "discounts": {
+          "d_base": 0.075,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "pricing-and-cost-net",
+              "cash-conversion-and-plant",
+              "systematic-discount-rate"
+            ],
+            "residual": "以审计归类与测量误差为限，对同一业务路径中历史汇费、减值、其他收益何者经常的识别风险，检验只持续一年至永久的差值。",
+            "loss": [
+              0,
+              12.6013
+            ],
+            "sizing": "从TTM分摊经营代理99.22亿元（集团核心98.83）减已正常化1.87亿元，再与法定损益桥88.99亿元比较，四部再扣2.42个百分点，重算基准首年/永久差0.55/12.60元。三情景永久差/各自V50为8.51%/8.14%/7.79%，向下取共同0.5个百分点粒度上沿7.5%。若全部当前归类正确为0。从基准移除只提高P1 11.60元。",
+            "counter": "境外现金与交易规模、软件税收优惠、现金折算已入账支持部分差额不会永久发生，永久替换仅为界。完整分部EBIT、币种归属和税费披露后重新缩界。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "low",
+              "scenario": "low",
+              "key": "d_base",
+              "v50": 128.02434303987164,
+              "p1": 118.42251731188126,
+              "loss": [
+                0.0,
+                12.6013
+              ],
+              "final_rate": 0.075,
+              "business_rate": 0.075,
+              "declared_basis": null,
+              "priced": null,
+              "comparison": "basis_unknown",
+              "v50_reference": 9.601825727990372,
+              "business_impact": 9.601825727990372,
+              "removed_fixed": 9.601825727990372,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            },
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 154.73220825594132,
+              "p1": 143.12729263674572,
+              "loss": [
+                0.0,
+                12.6013
+              ],
+              "final_rate": 0.075,
+              "business_rate": 0.075,
+              "declared_basis": null,
+              "priced": null,
+              "comparison": "basis_unknown",
+              "v50_reference": 11.604915619195598,
+              "business_impact": 11.604915619195598,
+              "removed_fixed": 11.604915619195598,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            },
+            {
+              "quote": "high",
+              "scenario": "high",
+              "key": "d_base",
+              "v50": 186.47631701515982,
+              "p1": 172.49059323902284,
+              "loss": [
+                0.0,
+                12.6013
+              ],
+              "final_rate": 0.075,
+              "business_rate": 0.075,
+              "declared_basis": null,
+              "priced": null,
+              "comparison": "basis_unknown",
+              "v50_reference": 13.985723776136986,
+              "business_impact": 13.985723776136986,
+              "removed_fixed": 13.985723776136986,
+              "reference_flag": "above",
+              "impact_flag": "above",
+              "review": "explain_excess"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "low",
+              "base_v50": 154.73220825594132,
+              "scenario": "low",
+              "selected_v50": 128.02434303987164,
+              "scenario_reduction": 0.17260701903699593,
+              "retained": 0.925,
+              "explicit_discount": 0.075,
+              "effective_reduction": 0.23466149260922123,
+              "unrounded_p1": 118.42251731188126,
+              "quoted_p1": 118.42
+            },
+            {
+              "quote": "base",
+              "base_v50": 154.73220825594132,
+              "scenario": "base",
+              "selected_v50": 154.73220825594132,
+              "scenario_reduction": 0.0,
+              "retained": 0.925,
+              "explicit_discount": 0.075,
+              "effective_reduction": 0.075,
+              "unrounded_p1": 143.12729263674572,
+              "quoted_p1": 143.13
+            },
+            {
+              "quote": "high",
+              "base_v50": 154.73220825594132,
+              "scenario": "high",
+              "selected_v50": 186.47631701515982,
+              "scenario_reduction": -0.2051551458938066,
+              "retained": 0.925,
+              "explicit_discount": 0.075,
+              "effective_reduction": -0.11476850995177111,
+              "unrounded_p1": 172.49059323902284,
+              "quoted_p1": 172.49
+            }
+          ]
+        },
+        "p1": 143.13,
+        "p1_unrounded": 143.12729263674572,
+        "t1_raw": 153.44,
+        "t1_eligible": 153.44,
+        "holding": {
+          "years": 1.0,
+          "rate": 0.072622,
+          "payouts": [
+            [
+              0.4328767123287671,
+              0.31
+            ],
+            [
+              0.4328767123287671,
+              1.25
+            ],
+            [
+              0.7150684931506849,
+              1.33
+            ],
+            [
+              0.8849315068493151,
+              1.3
+            ]
+          ],
+          "support_basis": "2026-08-29 H1产品表披露IVD毛利61.06%，同比+1.32个百分点。经营费用等分摊31.00点、常态汇差和减值净额等0.54点后，可支持终值EBIT率29.52%。按本期同一FCFF，期末每一个百分点改变归属于本股的除息价值1.812583488557元。S=独立预计末值160.827450622256+(29.52-29.82)×1.812583488557=160.283675575688元。",
+          "counter": "只看IVD成本变化：若试剂招采降价侵蚀毛利且费用分摊不变，较低终值经营率经13%现金税转成较低FCFF和S，固定分配、H、h、税汇，边界随S下降。反之试剂复购改善且费用受控，使可证实经营率上升，FCFF和S上升，边界同向。单独每股S±1，ΔB=±1/1.072622，取整可同格、不能反向。另行加派是独立情景：其他经营量不动，仅年度末次0.31→0.56元，母公司储备可付；S减0.25，早付使B净增0.00945342元。年度派现方案及下一份产品毛利率、费用与回款披露分别核实。",
+          "upper": 186.48,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 153.43178939454668,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "FY26_FINAL",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2026年度末次",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-05-15至2027-06-15",
+                "window": "首年",
+                "cash": 0.31,
+                "cumulative": 0.31,
+                "available": 3.883
+              },
+              {
+                "id": "FY27_INT1",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2027年第一次中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-05-15至2027-06-15",
+                "window": "首年",
+                "cash": 1.25,
+                "cumulative": 1.56,
+                "available": 3.883
+              },
+              {
+                "id": "FY27_INT2",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2027年第二次中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-09-01至2027-09-25",
+                "window": "首年",
+                "cash": 1.33,
+                "cumulative": 2.89,
+                "available": 4.545
+              },
+              {
+                "id": "FY27_INT3",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2027年第三次中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-11-01至2027-11-25",
+                "window": "首年",
+                "cash": 1.3,
+                "cumulative": 4.19,
+                "available": 4.916
+              }
+            ],
+            "total": 4.19,
+            "first_year_min": 4.19,
+            "first_year_max": 4.19,
+            "first_year_count": 4,
+            "continuous": 153.43178939454668,
+            "branches": [
+              {
+                "condition": "仅年度末次回到2024年度实付的0.56元，其他经营量和时点固定",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 153.44124281189247,
+                    "delta": 0.0094534173457581,
+                    "grid_change": 0.01
+                  }
+                ]
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 157.8898091717309,
+            "previous_required_exit": 160.2817562317309,
+            "required_exit": 160.2924824517309,
+            "upper_required_exit": 195.7319133317309,
+            "support_exit": 160.28367557568836,
+            "supported_pv": 153.43178939454668,
+            "direction": {
+              "base": {
+                "support_exit": 160.28367557568836,
+                "continuous": 153.43178939454668,
+                "first_grid": 153.44
+              },
+              "lower": {
+                "support_exit": 159.28367557568836,
+                "continuous": 152.49949451340495,
+                "first_grid": 152.5
+              },
+              "higher": {
+                "support_exit": 161.28367557568836,
+                "continuous": 154.3640842756884,
+                "first_grid": 154.37
+              },
+              "per_unit": 0.9322948811417257
+            }
+          }
+        },
+        "base_range_pct": [
+          0,
+          7.5
+        ],
+        "cash_assumptions": "十二个月A股续持。按境内无限售股个人在期末已持股超过一年的研究口径，现金红利免补缴，人民币兑报价币1，市值标记不发生交易，两边手续费为零。分母1,211,799,431股。2026年中期三笔均已锁定，新增权益只列未来四笔预测，年末与第一期可同日分别归属。主模型中归母可取FCFF进入现金，实派金额逐笔扣减留存，经营EV继续承担再投资。"
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-grok.md",
+          "sha256": "593a7c3063340626eda7770b7926c649d39a2d8e666563fbb88edad1f0e1e743"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-grok.json",
+          "sha256": "dfdce9017b1a9358ab3b9d0fae40964dc034d5166ce7f852f8624ec601cc9e04"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/queue-result.json",
+          "sha256": "ca16933ca8e27d7da8ef7db157816117510f8741f37bb89a40faed927c8d94e8"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/accepted.json",
+          "sha256": "fb5eef6a7eb32380c56279246855a6dc32efad2e289ba5aee248645496a7f8d8"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/process.json",
+          "sha256": "2f320c067387e0645e14f838370c32036e9b07a3b7734d835086440f8c244bfb"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/runner/research-validation.json",
+          "sha256": "99c33b9562f1c839456ee68c0e51e7aeb88bfe3fc278bae2c8676d75894bd465"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/runner/framework-compatibility.json",
+          "sha256": "d28b49712995ea00e491e94cf3f14951c50f4942e2c4cf44e5328b0937af23c4"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/grok/runner/t1-review.json",
+          "sha256": "2c675a20d7ae59b2dc98f670efd60236e1d797bd0552d1382852a31c66d3512c"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:37:19.414969+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥171.30元/股（CNY）是现有持有人开始评估减仓或退出的条件。从171.30元继续持有四年，要达到7.8%年回报，除四笔预测分配外还需期末除息价值204.076356元。收入增长5%、归母净利率25%的经营路径支持204.064416元，可覆盖171.29元，首次不能覆盖的分位是171.30元。150元仅需净利率21.48%，237.15元则需35.90%，超过正文所据的前三季度26.51%和上年度约24.44%。首年仅一笔预测分配5.646978元，已除息股利未计入。四笔累计需求分别低于同期7、14、21、28元的可派代理额，该代理来自经营现金流扣资本开支，母公司法定可派余额未单列。25%留存支持末值增长，已派现金未加回。反证方向一致：净利率降至23%、四笔分配固定时，边界下降12.088773元；第一年另派1元且第四年除息末值减少1元时，边界回升0.187144元。两项同时发生，边界净降11.901629元。",
+        "model": "profit_pe",
+        "base_case": "2027年收入按2026年估计增长5%，归母净利率25%，Gordon PE约22.73倍。5%增长拆成国际约8%和国内约1.5%。25%净利率低于前三季度26.51%，高于2025年度24.45%。",
+        "mode": "buy_candidate",
+        "currency": "CNY",
+        "control_count": 0,
+        "v50": 171.12,
+        "v50_range": {
+          "low": 77.27,
+          "base": 171.12,
+          "high": 237.15
+        },
+        "v50_unrounded": 171.12053091727918,
+        "d_base_pct": 0.35,
+        "composite_pct": 0.35,
+        "discounts": {
+          "d_base": 0.0035,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "domestic_price_volume",
+              "fx_and_component_cost",
+              "fade_growth"
+            ],
+            "residual": "2026年第四季度至2027年，未经审计的费用归集和利润率噪声。期间独立于已经写入低情景的国内价格、汇率、芯片成本和增长回落。",
+            "loss": [
+              0.3011721344144114,
+              0.6023442688288227
+            ],
+            "sizing": "先按2027年基准收入的1%和2%计算每股金额，得到0.301172元到0.602344元。3.5%乘未舍入基准价值为0.598922元，位于区间内部。不是先选定折扣再反推损失。",
+            "counter": "若2026年年度报告显示第四季度归母净利率仍接近前三季度，这项误差会缩小。若再次出现2025年第四季度那种利润塌陷，低情景已经覆盖，不应在折扣上再收一次。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 171.12053091727918,
+              "p1": 170.5216090590687,
+              "loss": [
+                0.3011721344144114,
+                0.6023442688288227
+              ],
+              "final_rate": 0.0035,
+              "business_rate": 0.0035,
+              "declared_basis": 171.12053091727918,
+              "priced": 0.5989218582104772,
+              "comparison": "within",
+              "v50_reference": 0.5989218582104772,
+              "business_impact": 0.5989218582104772,
+              "removed_fixed": 0.5989218582104772,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 171.12053091727918,
+              "scenario": "base",
+              "selected_v50": 171.12053091727918,
+              "scenario_reduction": 0.0,
+              "retained": 0.9965,
+              "explicit_discount": 0.0035,
+              "effective_reduction": 0.0035,
+              "unrounded_p1": 170.5216090590687,
+              "quoted_p1": 170.52
+            }
+          ]
+        },
+        "p1": 170.52,
+        "p1_unrounded": 170.5216090590687,
+        "t1_raw": 171.3,
+        "t1_eligible": 171.3,
+        "holding": {
+          "years": 4.0,
+          "rate": 0.078,
+          "payouts": [
+            [
+              0.8849315068493151,
+              5.646977520270213
+            ],
+            [
+              1.8876712328767122,
+              5.901091508682373
+            ],
+            [
+              2.8876712328767122,
+              6.16664062657308
+            ],
+            [
+              3.8876712328767122,
+              6.444139454768868
+            ]
+          ],
+          "support_basis": "2026-10-30三季报收入270.97306672亿元，其中国内127.33亿元、国际143.64亿元。2027年收入按2026年全年估计再增长5%。5%靠近0.53×8%加0.47×1.5%的混合0.049450，国内权重用127.33/270.97306672。净利率取0.25。未舍入基准每股价值171.120531元，四年后S=204.064416元。独立预计的exit与这条证据界限相同，不是两个口径。",
+          "counter": "只改变支持的除息末值S，期限、回报、四笔分配、税费和汇率都固定时，连续边界同向变动，变动量是S的变化除以(1+h)^H。取整后T1可以停在原格，不能走到相反方向。自检只验证方向：S每股减少1元时连续边界减少约0.740500元，S每股增加1元时连续边界增加约0.740500元。经营变差单独计算：2027年归母净利率由0.25降到0.23，收入、基准倍数和四笔分配保持不变，S按0.92倍降到187.739263元，连续边界降到159.202385元，报价格下移。这组不把利润下降直接写成T1方向，先改S再折现。另行派息单独计算，不与上一组共用方向：2027-12-21把1.00元留存改成现金分配，同时把除息末值减少1.00元，期限和回报不变。这是同一元现金的时点挪移，连续边界升到171.478303元，因为第1年的1元比第4年末的1元更早收到。两项若同时发生，现金路径会一起变，必须重算净影响；本轮报价不采用该联动。",
+          "upper": 237.15,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 171.29115854659636,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "FY2027-CASH",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2027年度现金分配，按当年归母利润的75%一次支付",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-11-09",
+                "window": "首年",
+                "cash": 5.646977520270213,
+                "cumulative": 5.646977520270213,
+                "available": 7.0
+              },
+              {
+                "id": "FY2028-CASH",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2028年度现金分配，按当年归母利润的75%一次支付",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2028-11-09",
+                "window": "以后",
+                "cash": 5.901091508682373,
+                "cumulative": 11.548069028952586,
+                "available": 14.0
+              },
+              {
+                "id": "FY2029-CASH",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2029年度现金分配，按当年归母利润的75%一次支付",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2029-11-09",
+                "window": "以后",
+                "cash": 6.16664062657308,
+                "cumulative": 17.714709655525667,
+                "available": 21.0
+              },
+              {
+                "id": "FY2030-CASH",
+                "payer": "深圳迈瑞生物医疗电子股份有限公司",
+                "period": "2030年度现金分配，按当年归母利润的75%一次支付",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2030-11-09",
+                "window": "以后",
+                "cash": 6.444139454768868,
+                "cumulative": 24.158849110294533,
+                "available": 28.0
+              }
+            ],
+            "total": 24.158849110294533,
+            "first_year_min": 5.646977520270213,
+            "first_year_max": 5.646977520270213,
+            "first_year_count": 1,
+            "continuous": 171.2911585465964,
+            "branches": [
+              {
+                "condition": "2027年归母净利率降到23%，收入、倍数和四笔分配不变",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 159.20238549654297,
+                    "delta": -12.08877305005343,
+                    "grid_change": -12.09
+                  }
+                ]
+              },
+              {
+                "condition": "2027-12-21把1元留存改作现金，期末除息价值同时减少1元",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 171.47830251256335,
+                    "delta": 0.1871439659669304,
+                    "grid_change": 0.18
+                  }
+                ]
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 175.31200046205305,
+            "previous_required_exit": 204.0628515209153,
+            "required_exit": 204.07635591314585,
+            "upper_required_exit": 293.00277875138346,
+            "support_exit": 204.0644160676808,
+            "supported_pv": 171.2911585465964,
+            "direction": {
+              "base": {
+                "support_exit": 204.0644160676808,
+                "continuous": 171.2911585465964,
+                "first_grid": 171.3
+              },
+              "lower": {
+                "support_exit": 203.0644160676808,
+                "continuous": 170.5506587277767,
+                "first_grid": 170.56
+              },
+              "higher": {
+                "support_exit": 205.0644160676808,
+                "continuous": 172.03165836541612,
+                "first_grid": 172.04
+              },
+              "per_unit": 0.7404998188197115
+            }
+          }
+        },
+        "base_range_pct": [
+          0.18,
+          0.35
+        ],
+        "cash_assumptions": "估值日2026-12-21之后继续持有才有权获得的现金。2026-05-28、第二次中期和2026-11-09已除息的股利只作历史依据。金额按公司含税每股现金，不做股东个人所得税，也不做外币换算；报价和报表都是人民币。股本用2026-08-07注销完成后的1,211,799,431股。母公司法定未分配利润在三季报合并附注里没有单列，9月末33,823,893,546元是合并留存，不能直接当可上划金额。所以用经营现金流减资本开支的代理，再把每年可派下限收到7.00元。"
+      },
+      "comparison": {
+        "v50_spread_pct": 10.592645253021391,
+        "v50_unrounded_spread_pct": 10.591410053574673,
+        "p1_spread_pct": 19.13644938168099,
+        "t1_raw_spread_pct": 11.639728884254431,
+        "t1_eligible_spread_pct": 11.639728884254431,
+        "d_base_delta_pp": -7.15,
+        "composite_delta_pp": -7.15,
+        "v50_contribution": 15.745080996880358,
+        "discount_contribution": 11.649235425442633
+      },
+      "dsh": {
+        "policy": "base-divergence/v3",
+        "reasons": [
+          "p1_gap_gt_15pct"
+        ],
+        "route_status": "triggered",
+        "status": "completed",
+        "dispatched": 1,
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/dsh/queue-result.json",
+          "sha256": "590106b29d5c8b36a93da0579db8b6be0dc0ef1c39ef66cdaad5ffb504f28e76"
+        },
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-dsh.md",
+          "sha256": "16d045731cfe4e8310c98a38e0a4d06ef4971fd2695320743e6576935e1e3035"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-dsh.json",
+          "sha256": "95ef5ae0934f40ece1e6e2844fe726ee46de137b89b59e4532e1c3e09b46cb27"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SZ-300760/dsh-review-comparison.json",
+          "sha256": "85621302b7cdc269361cbca44e2454ebc849e269f45f5f7232c3e5508ed3bd61"
+        }
+      },
+      "assessment": "估值模型、恢复路径和持有期不同。预检拦下否定句中的 R14 字样，修订未改变报价。折扣说明存在十倍比例笔误，实际复算使用 0.35%。"
+    },
+    {
+      "task_id": "SH-600036",
+      "name": "招商银行",
+      "strategy": "dividend",
+      "market_date": "20261218",
+      "pack_sha256": "f15cd78de62b504a72e88caf72a1a3fc59b9ade19e217137c73e46e3697d0915",
+      "seal": {
+        "path": "output/research_queue/sealed/be4eb09735954569babef14e91349fc3-SH-600036.json",
+        "sha256": "7b08294a2f767a8eb0d02866a8b5171aaa80507a321dddd8ae4395baafa458d3"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/dsh-review-route.json",
+        "sha256": "8808a387670929f865912ad24d20ae11a2b50cfce210e7ad11b87c3b02ad2ba5"
+      },
+      "preflight": {
+        "actual_model": "grok-4.7",
+        "event_log": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/events.jsonl",
+          "sha256": "65e1a8e250f98afaf1a64f78b32b18ca17906cccdc7a5082422463e75e3437f8"
+        },
+        "script": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/stock-workspace/research_grok_preflight.py",
+          "sha256": "e354af1a313379a4aa8936452493d19682feecf44b161fd546d05b6e7659210a"
+        },
+        "workspace_ledger": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/runner/workspace-inputs.json",
+          "sha256": "a7d188fe52b2bf3e6485fc2dabc88740144c6d15d3aca48104cadb099b35909d"
+        },
+        "calls": [
+          {
+            "command_line": 120,
+            "return_line": 121,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "1814e7c0074e154194e4d22ccd68b24406ec1b3d3a30276fc4a61d56675cfff6",
+            "return_event_sha256": "63a9da9fd9a1206854b853b98e9ca7f0190808f61a3314a5701679475967c899",
+            "shell_exit": 0,
+            "draft_sha256": "46aa6b9ba9196e91f7093da8cfe56b07531a898081be0a06e224fd0ca8c24b89",
+            "status": "passed",
+            "errors": []
+          }
+        ],
+        "edit": null,
+        "first_detected_errors_fixed_in_one_round": null,
+        "ready_line": 125,
+        "receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/cli-receipt.json",
+          "sha256": "0c6c327aebc4f3259aee3ce69282489b0765f42f2879cec51c1bad8fbedebc4c"
+        },
+        "final_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/runner/grok-draft.json",
+          "sha256": "46aa6b9ba9196e91f7093da8cfe56b07531a898081be0a06e224fd0ca8c24b89"
+        },
+        "workspace_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/stock-workspace/agent/grok-draft.json",
+          "sha256": "46aa6b9ba9196e91f7093da8cfe56b07531a898081be0a06e224fd0ca8c24b89"
+        },
+        "hash_chain_matched": true
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-codex.md",
+          "sha256": "2e793ecec0ce7ffd8307984d8d0a6856851fe0616d047277842225e2b74e7e6f"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-codex.json",
+          "sha256": "4850813869ae58fd82a90bc3779d0edfbee2e71975854d8f97daadfac630a587"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/codex/queue-result.json",
+          "sha256": "366a6df280ff0fb00aa11dba37ae6a059b331e8ea9402eb2d660a82df704912f"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/codex/accepted.json",
+          "sha256": "fc5442f571fdef9f746664d535e9cef68c7e31ad3fea10c1211cb7072c299c4d"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/codex/process.json",
+          "sha256": "33234daa80a637d4e3ffc58765838aedd697c2c2b51335500bf4a255a3d7183f"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/codex/runner/research-validation.json",
+          "sha256": "4a3cb5ccdc853bf6a72b11d322b4694f925631e3b3cbca59ba20a7149b07efa0"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/codex/runner/framework-compatibility.json",
+          "sha256": "d7cb14be7a02aa2e07b65299e533bfd8a7a447f4139de42709e39985cdf53583"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/codex/runner/t1-review.json",
+          "sha256": "94b65e6a36b3a9000c266f36a8d855a59de0c079a4a7ab16ff79c6bd8e24e861"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:16:02.042469+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "“股价≥51.06元/股”是招商银行A股存量持有人开始评估减仓或退出的人民币报价。自该价续持一年至2027年12月21日，若持有至各登记日，可计入已核定的中期款1.043元和预测末期款1.002678元。母行利润、现金及两级资本约束支持首笔支付，扣除首笔后仍可派1.262948元，足以覆盖末期款。两笔现金现值合计1.987764元。按10.5%税前回报要求，T1所需除息末值为54.224820元，略高于用2028年起股息及余值独立折得的54.220331元。息差收窄、信用成本上升，使2032年起持续赚取超额回报需要新证据。45.97元和前一格51.05元所需成熟ROE均低于10.5%，51.06元首次越界，需10.500793%，上沿65.84元则需13.325472%。固定现金时，成熟回报降至9.5%或升至11.5%，末值与边界均同向变动。派息率降至30%且留存再投资时，末值现值增量抵过末期款减少，边界净升0.039817元；仅推迟中期款26天时，末值不变，边界净降0.007362元。",
+        "model": "other",
+        "base_case": "以前三季、上年末季及已决议的中期分红为锚。2027–31年普通资本回报渐降，2032–36年分配逐步进入成熟状态；单列尚未现金支付的中期权利。",
+        "mode": "frozen",
+        "currency": "CNY",
+        "control_count": 31,
+        "v50": 51.06,
+        "v50_range": {
+          "low": 38.41,
+          "base": 51.06,
+          "high": 65.84
+        },
+        "v50_unrounded": 51.055937307549684,
+        "d_base_pct": 5.65301214839775,
+        "composite_pct": 15.804748041230152,
+        "discounts": {
+          "d_base": 0.0565301214839775,
+          "r_chip": 0.03,
+          "r_v5": 0.08,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "ongoing-bank-intermediation-margin"
+            ],
+            "residual": "集团净资本与母行可用普通资本之间的可用期误差；显性期暂不可用、2036年末名义本金收回。",
+            "loss": [
+              0,
+              2.8861983384741228
+            ],
+            "sizing": "按9月末普通权益差1046.35亿元做有界替代。资本不获回报并在十年后回收的价值差2.886198元，取该公司压力上界，除未舍入基准价。",
+            "counter": "已并表子公司持续盈利，利润可以分回，实际受限部分可能很小；监管调整超过本情景则重新取证。"
+          },
+          "r_chip": {
+            "absorbed": [],
+            "residual": "仅限短期受迫退出的成交时点折让，与银行利润及权益归属无关。",
+            "loss": [
+              0,
+              1.55
+            ],
+            "sizing": "独立日线11/3最高43.28最低41.73，范围1.55元。历史2%–4%中的3%对应在其他折扣后约1.33元，在历史极端波动以内；并非可识别的纯冲击成本。",
+            "counter": "日均约41亿元且收盘反弹，分批成交可能规避大部分折让。"
+          },
+          "r_v5": {
+            "absorbed": [
+              "ongoing-bank-intermediation-margin"
+            ],
+            "residual": "常态拨备之外的母行直贷尾损，永久损失，不含可回收的上划时滞或集团系统性折现。",
+            "loss": [
+              0,
+              6.055851992926748
+            ],
+            "sizing": "用母行9月底普通权益扣长期股权投资后的资本，按上期15%永久减记作极端，再与正常DDM对照。取8%的原风险预算，单项约3.74元，低于独立尾损诊断。见§7的精算。",
+            "counter": "期末存量不良的拨备较厚。若新增信用损失均由经常收益与既有拨备吸收，本桶实现损失为零。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 51.055937307549684,
+              "p1": 42.98667505600303,
+              "loss": [
+                0.0,
+                2.8861983384741228
+              ],
+              "final_rate": 0.0565301214839775,
+              "business_rate": 0.0565301214839775,
+              "declared_basis": 51.055937307549684,
+              "priced": 2.8861983384741228,
+              "comparison": "within",
+              "v50_reference": 2.8861983384741228,
+              "business_impact": 2.575643397254307,
+              "removed_fixed": 2.575643397254307,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            },
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "r_chip",
+              "v50": 51.055937307549684,
+              "p1": 42.98667505600303,
+              "loss": [
+                0.0,
+                1.55
+              ],
+              "final_rate": 0.03,
+              "business_rate": 0.03,
+              "declared_basis": 44.316159851549514,
+              "priced": 1.3294847955464855,
+              "comparison": "within",
+              "v50_reference": 1.5316781192264906,
+              "business_impact": 1.3294847955464855,
+              "removed_fixed": 1.3294847955464855,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            },
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "r_v5",
+              "v50": 51.055937307549684,
+              "p1": 42.98667505600303,
+              "loss": [
+                0.0,
+                6.055851992926748
+              ],
+              "final_rate": 0.08,
+              "business_rate": 0.08,
+              "declared_basis": 46.72464680000329,
+              "priced": 3.7379717440002636,
+              "comparison": "within",
+              "v50_reference": 4.0844749846039745,
+              "business_impact": 3.7379717440002636,
+              "removed_fixed": 3.7379717440002636,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 51.055937307549684,
+              "scenario": "base",
+              "selected_v50": 51.055937307549684,
+              "scenario_reduction": 0.0,
+              "retained": 0.8419525195876985,
+              "explicit_discount": 0.15804748041230152,
+              "effective_reduction": 0.15804748041230152,
+              "unrounded_p1": 42.98667505600303,
+              "quoted_p1": 42.99
+            }
+          ]
+        },
+        "p1": 42.99,
+        "p1_unrounded": 42.98667505600303,
+        "t1_raw": 51.06,
+        "t1_eligible": 51.06,
+        "holding": {
+          "years": 1.0,
+          "rate": 0.105,
+          "payouts": [
+            [
+              0.0410958904109589,
+              1.043
+            ],
+            [
+              0.5506849315068493,
+              1.0026775687953984
+            ]
+          ],
+          "support_basis": "近五年在用普通资本回报12.5%逐年降0.25个百分点到11.5%。FY23/24/25加权普通ROE 16.22/14.49/13.44%，2026年前三季年化13.49%同比降0.47个百分点、净息差1.82%同比降5bp、信用成本0.72%同比升5bp。选成熟资本刚能赚取10.5%成本为需新证据的经营拐点。按§5从2032年向2%长期增长过渡，单独把2028–36年各期股息和2036年末余值折至2027-12-21得54.2203311162。独立预计与界限采用同一组经营输入。",
+          "counter": "信用损失持续侵蚀成熟收益而令成熟在用ROE仅9.5%，且其余持有期输入不变，S降至48.60170604、B降至45.97120873。若存款成本优势在扩表后仍兑现并可维持11.5%成熟回报，S升至59.92371382、B升至56.21736962。单变S每元使B同向变0.90497738，向上至分取整可持平。另算改变现金的两种独立分支：常态派息率35%改30%且新增留存按原经营回报再投资，S升至54.56997775、B升至51.09575449；仅把首款收到时点推至1月末且已划出现金不挣普通股回报，S仍54.22033112、B降至51.04857579。",
+          "upper": 65.84,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 51.05593730754968,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "FY26_INTERIM_A",
+                "payer": "招商银行股份有限公司",
+                "period": "2026年度中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-01-04至2027-01-08",
+                "window": "首年",
+                "cash": 1.043,
+                "cumulative": 1.043,
+                "available": 1.043
+              },
+              {
+                "id": "FY26_FINAL_A",
+                "payer": "招商银行股份有限公司",
+                "period": "2026年度末期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-07-07至2027-07-15",
+                "window": "首年",
+                "cash": 1.0026775687953984,
+                "cumulative": 2.0456775687953983,
+                "available": 2.3059475263478046
+              }
+            ],
+            "total": 2.0456775687953983,
+            "first_year_min": 2.0456775687953983,
+            "first_year_max": 2.0456775687953983,
+            "first_year_count": 2,
+            "continuous": 51.05593730754968,
+            "branches": [
+              {
+                "condition": "常态分配率改30%，首笔按获批金额，留存在同一经营路径运用",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 51.09575449433906,
+                    "delta": 0.039817186789383896,
+                    "grid_change": 0.04
+                  }
+                ]
+              },
+              {
+                "condition": "中期款改1月底收，已隔离现金在等待期不赚普通资本回报",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 51.04857579487286,
+                    "delta": -0.007361512676817787,
+                    "grid_change": -0.01
+                  }
+                ]
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 48.6003703913274,
+            "previous_required_exit": 54.2137703913274,
+            "required_exit": 54.224820391327405,
+            "upper_required_exit": 70.5567203913274,
+            "support_exit": 54.220331116169795,
+            "supported_pv": 51.05593730754968,
+            "direction": {
+              "base": {
+                "support_exit": 54.220331116169795,
+                "continuous": 51.05593730754968,
+                "first_grid": 51.06
+              },
+              "lower": {
+                "support_exit": 53.220331116169795,
+                "continuous": 50.15095993198406,
+                "first_grid": 50.16
+              },
+              "higher": {
+                "support_exit": 55.220331116169795,
+                "continuous": 51.960914683115284,
+                "first_grid": 51.97
+              },
+              "per_unit": 0.9049773755656109
+            }
+          }
+        },
+        "base_range_pct": [
+          0,
+          5.65301214839775
+        ],
+        "cash_assumptions": "支付主体为招商银行股份有限公司，按A/H普通股合计252.19845601亿股分摊、A股人民币税前现金、汇率1、交易成本未含，两种回报同口径。现金额和结算资格分开核对，中期金额已公告而A股除息日尚未公告，故在本表按条件预测权利。2025年度两笔已付；H股12月17日已除净。"
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-grok.md",
+          "sha256": "3425a498e3f2698979df6230e165698bd9ea8fb6c82367c02b7d2556eabe41d2"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-grok.json",
+          "sha256": "09b7950c884738447bfb9c0910b28f055370fb9ba50ae359de4513bf991e7a63"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/queue-result.json",
+          "sha256": "f250f479dd462f475ae891d7fe30e277c5ca98562493b54abed014e0b1980c08"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/accepted.json",
+          "sha256": "ca5e0dbc0c28a48cb1ba89fc8a68113dde777694295195142494dce17aeb0594"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/process.json",
+          "sha256": "4340396b91393c8b9964e5256dff9c49360e164dc503bc58e7ada315c2bfdfb6"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/runner/research-validation.json",
+          "sha256": "0619ad6beb01316c40606028d71b53c573bc9bfbb22bbc1ce057e9e45976e568"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/runner/framework-compatibility.json",
+          "sha256": "cef47de58101e67cff975de42e24b6ceaef2443253f85612418efe4b10251946"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/grok/runner/t1-review.json",
+          "sha256": "a3cba2eaad561571593af275e87ccc7113408ae0d806e8f15c721d1c33eb3b3c"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T06:09:10.897338+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥51.04元/股（CNY）是A股存量持有人开始评估减仓或退出的首个价格档。按三年10%的续持回报要求，六笔股利现值为5.73073元。首年两笔分别为已公告、登记日待定的中期1.043元和预测末期1.113元。全期合计6.468元，母公司扣除已公告中期后的每股留存25.4541元足以覆盖后续五笔。以普通股每股收益6.16元持平、派息率35%推得出售日账面60.30323元，已扣除单列股利，保留尚未除息的2029年中期权利。51.03元所需末值60.29333元仍获支持，51.04元所需60.30664元首次超出。按固定六笔股利反解，48元、51.04元和55.59元分别要求每股收益约4.38元、6.1615元和8.83元。固定股利时末值下调会压低边界；收益降至5.50元时，后四笔股利和期末账面同步减少，边界合计下移约1.51645元。单称派息率偏离35%未指定升降方向。",
+        "model": "other",
+        "base_case": "基准情景：2026年普通股利润以第四季度等于第三季度为起点，其后四年每年增长2.5%，现金股利为普通股净利润的35%，权益成本10%，2030-12-31除息账面的市净率为1。未舍入每股价值53.0522962408697044227019117681595163元。",
+        "mode": "frozen",
+        "currency": "CNY",
+        "control_count": 31,
+        "v50": 53.05,
+        "v50_range": {
+          "low": 45.02,
+          "base": 53.05,
+          "high": 55.59
+        },
+        "v50_unrounded": 53.0522962408697,
+        "d_base_pct": 6.0,
+        "composite_pct": 6.0,
+        "discounts": {
+          "d_base": 0.06,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "roe_fade_credit"
+            ],
+            "residual": "剩余的是第四季度、增长率、派息率和终值市净率的估计误差，期限覆盖2026年四季度和2027至2030年的显式折现。",
+            "loss": [
+              1.1040024479784922,
+              4.391186065788772
+            ],
+            "sizing": "下界取增长降到0的每股差额，上界取终值市净率降到0.90的每股差额。两项都是固定其他基准输入后的重算。6%折扣约每股3.18元，位于区间内部，区间不是用折扣乘价值倒推的。",
+            "counter": "若年报确认第四季度利润且派息决议仍接近35%，估计区间可以收窄，但本轮不能提前收窄。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 53.0522962408697,
+              "p1": 49.869158466417524,
+              "loss": [
+                1.1040024479784922,
+                4.391186065788772
+              ],
+              "final_rate": 0.06,
+              "business_rate": 0.06,
+              "declared_basis": 53.0522962408697,
+              "priced": 3.1831377744521823,
+              "comparison": "within",
+              "v50_reference": 3.1831377744521823,
+              "business_impact": 3.1831377744521823,
+              "removed_fixed": 3.1831377744521823,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 53.0522962408697,
+              "scenario": "base",
+              "selected_v50": 53.0522962408697,
+              "scenario_reduction": 0.0,
+              "retained": 0.94,
+              "explicit_discount": 0.06,
+              "effective_reduction": 0.06,
+              "unrounded_p1": 49.869158466417524,
+              "quoted_p1": 49.87
+            }
+          ]
+        },
+        "p1": 49.87,
+        "p1_unrounded": 49.869158466417524,
+        "t1_raw": 51.04,
+        "t1_eligible": 51.04,
+        "holding": {
+          "years": 3.0,
+          "rate": 0.1,
+          "payouts": [
+            [
+              0.04106776180698152,
+              1.043
+            ],
+            [
+              0.5503080082135524,
+              1.113
+            ],
+            [
+              1.0403832991101984,
+              1.042831523082646
+            ],
+            [
+              1.5523613963039014,
+              1.113168476917354
+            ],
+            [
+              2.0424366872005475,
+              1.042831523082646
+            ],
+            [
+              2.5516769336071183,
+              1.113168476917354
+            ]
+          ],
+          "support_basis": "S由经营量正推，不由51.04元倒算。股本25219845601股。2026-09-30账面1182054163318.87元。全年普通股利润若第四季度等于第三季度为155354248902.16元，每股6.16元。已公告中期现金26304298961.843元。2026-12-31模型账面为期初加第四季度利润再减中期，每股47.417元。2026年末期每股1.1130元。其后两年各分配35%，2029年只累计355/365且不扣除当年中期。S=60.3032328767123287671232876712328767。持有中央exit与S相同。四年期基准V50使用2.5%增长和2030-12-31终值，不代入本式。",
+          "counter": "单独降低除息末值时，连续边界同向下降。取整可以让复评起点持平，但不能在除息末值下降时把复评起点上移。信用成本若把2027至2029年平坦普通股每股收益从6.16元降到5.50元，后续两期35%股利同时减少，留存也减少，这是联动。该联动的净影响经重算为连续边界下移，不改本轮51.04元报价。派息率偏离35%且利润不变时，分配与留存联动，净影响不确定，本轮不另报价格。每股除息末值一单位的连续边界变化只作方向自检，不是新的盈利预测。",
+          "upper": 55.59,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 51.037441365392475,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "d2026h1",
+                "payer": "招商银行",
+                "period": "2026年中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-01-05",
+                "window": "首年",
+                "cash": 1.043,
+                "cumulative": 1.043,
+                "available": 25.454109085136622
+              },
+              {
+                "id": "d2026h2",
+                "payer": "招商银行",
+                "period": "2026年末期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-07-10",
+                "window": "首年",
+                "cash": 1.113,
+                "cumulative": 2.156,
+                "available": 25.454109085136622
+              },
+              {
+                "id": "d2027h1",
+                "payer": "招商银行",
+                "period": "2027年中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2028-01-05",
+                "window": "以后",
+                "cash": 1.042831523082646,
+                "cumulative": 3.198831523082646,
+                "available": 25.454109085136622
+              },
+              {
+                "id": "d2027h2",
+                "payer": "招商银行",
+                "period": "2027年末期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2028-07-10",
+                "window": "以后",
+                "cash": 1.113168476917354,
+                "cumulative": 4.312,
+                "available": 25.454109085136622
+              },
+              {
+                "id": "d2028h1",
+                "payer": "招商银行",
+                "period": "2028年中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2029-01-05",
+                "window": "以后",
+                "cash": 1.042831523082646,
+                "cumulative": 5.354831523082646,
+                "available": 25.454109085136622
+              },
+              {
+                "id": "d2028h2",
+                "payer": "招商银行",
+                "period": "2028年末期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2029-07-10",
+                "window": "以后",
+                "cash": 1.113168476917354,
+                "cumulative": 6.468,
+                "available": 25.454109085136622
+              }
+            ],
+            "total": 6.468,
+            "first_year_min": 2.156,
+            "first_year_max": 2.156,
+            "first_year_count": 2,
+            "continuous": 51.03744136539249,
+            "branches": [
+              {
+                "condition": "信用成本使2027至2029年平坦普通股每股收益降至5.50元",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 49.52099412053222,
+                    "delta": -1.5164472448602635,
+                    "grid_change": -1.51
+                  }
+                ]
+              },
+              {
+                "condition": "派息率偏离35%且利润不变",
+                "direction": "unknown",
+                "paths": []
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 56.26039841937493,
+            "previous_required_exit": 60.29332841937493,
+            "required_exit": 60.30663841937493,
+            "upper_required_exit": 66.36268841937493,
+            "support_exit": 60.30323287671233,
+            "supported_pv": 51.03744136539249,
+            "direction": {
+              "base": {
+                "support_exit": 60.30323287671233,
+                "continuous": 51.03744136539249,
+                "first_grid": 51.04
+              },
+              "lower": {
+                "support_exit": 59.30323287671233,
+                "continuous": 50.28612656449091,
+                "first_grid": 50.29
+              },
+              "higher": {
+                "support_exit": 61.30323287671233,
+                "continuous": 51.788756166294064,
+                "first_grid": 51.79
+              },
+              "per_unit": 0.7513148009015778
+            }
+          }
+        },
+        "base_range_pct": [
+          3.0,
+          10.0
+        ],
+        "cash_assumptions": "续持权利按A股。2026年中期每股1.043元已经董事会决定，但A股股权登记日尚未公告，除息日为空，状态为预测；发放日取公司所述2027年1月5日前后的点估计。H股除净日是2026-12-17，2026-12-21买入H股不再取得该期股息，本路径不混用H股2027-02-02的派发日。以后各期沿用1月5日与7月10日的历史节奏，均为预测。金额为含税人民币，自然人实际税额取决于持有期，登记日未定，不预扣差别税率。股本用2026-11-30已发行A股20,628,944,429股加H股4,590,901,172股，库存股为零。"
+      },
+      "comparison": {
+        "v50_spread_pct": 3.897375636506071,
+        "v50_unrounded_spread_pct": 3.91014059989614,
+        "p1_spread_pct": 16.003721795766456,
+        "t1_raw_spread_pct": 0.03918495297805643,
+        "t1_eligible_spread_pct": 0.03918495297805643,
+        "d_base_delta_pp": 0.34698785160225,
+        "composite_delta_pp": -9.804748041230152,
+        "v50_contribution": 1.7787084156155102,
+        "discount_contribution": 5.1037749947989814
+      },
+      "dsh": {
+        "policy": "base-divergence/v3",
+        "reasons": [
+          "p1_gap_gt_15pct"
+        ],
+        "route_status": "triggered",
+        "status": "completed",
+        "dispatched": 1,
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/dsh/queue-result.json",
+          "sha256": "f6a5fd3a0aa339e56efbff8e295ecbe89f92b064d3e97ef4cafd76eefacaa9a3"
+        },
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-dsh.md",
+          "sha256": "dcee8eb1d9439a4946fd64917d817bfbecf3b7e3fb83ffa3b563fbbc3ce6f3ec"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-dsh.json",
+          "sha256": "18e970b55c9b166fc641b61c3cfe83143c7f27db4928a7c49ed2b2689d186226"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-600036/dsh-review-comparison.json",
+          "sha256": "4fcf8fa184e392f0849c380d1894c72abac9655e401114e10d96e409a6576748"
+        }
+      },
+      "assessment": "两端 T1 几乎相同，但期限与分配假设不同。P1 的主要差距来自 Codex 另列的筹码与尾部风险。派息率变动未给方向，未知可保留。"
+    },
+    {
+      "task_id": "HK-00700",
+      "name": "腾讯控股",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-18",
+      "pack_sha256": "a572285b962a5782fb4154bf173f872b52fdc359bde562eb0a86aa07f10a9754",
+      "seal": {
+        "path": "output/research_queue/sealed/be4eb09735954569babef14e91349fc3-HK-00700.json",
+        "sha256": "b8973484340b98412e13e6e7b3a0df463d637fc2b6e3ee4caf90135eb395179c"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/dsh-review-route.json",
+        "sha256": "9d1c6dc00f70849cac02ed99d6ebf737da6d0301d8c1aa4a45ec591b706519f8"
+      },
+      "preflight": {
+        "actual_model": "grok-4.7",
+        "event_log": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/events.jsonl",
+          "sha256": "9337818a138f27415ecc8813caa0d565b075b88ff652a1115ebf6d93a954f96e"
+        },
+        "script": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/stock-workspace/research_grok_preflight.py",
+          "sha256": "e354af1a313379a4aa8936452493d19682feecf44b161fd546d05b6e7659210a"
+        },
+        "workspace_ledger": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/runner/workspace-inputs.json",
+          "sha256": "ebb2afede482e17be5d5f842a2a106ab38b1cf83fc13571ecf5fbb4288a6b790"
+        },
+        "calls": [
+          {
+            "command_line": 146,
+            "return_line": 147,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "76f55a12f661ac2b7c4d1a36c7384de9f4f54db975c1c7c0b6456c1b6e9534ea",
+            "return_event_sha256": "312536ae5a8eaff23f5d06200395293bc29ae8ea6ad436b2ce715ca9e6149d6c",
+            "shell_exit": 0,
+            "draft_sha256": "fa48c7053a673a7c124070f0b3349ab5b7071194e73300c141c48c4f819934f5",
+            "status": "passed",
+            "errors": []
+          }
+        ],
+        "edit": null,
+        "first_detected_errors_fixed_in_one_round": null,
+        "ready_line": 151,
+        "receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/cli-receipt.json",
+          "sha256": "89cc1623f34d0f395ed6b30b1b4f49e916a0245ffbb5baf681f754ad1a8df049"
+        },
+        "final_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/runner/grok-draft.json",
+          "sha256": "fa48c7053a673a7c124070f0b3349ab5b7071194e73300c141c48c4f819934f5"
+        },
+        "workspace_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/stock-workspace/agent/grok-draft.json",
+          "sha256": "fa48c7053a673a7c124070f0b3349ab5b7071194e73300c141c48c4f819934f5"
+        },
+        "hash_chain_matched": true
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-research-codex.md",
+          "sha256": "91a302cbc012834ea9ad5b4086486c52cad333855d4b7d775ab0274eef85eb69"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-price-map-codex.json",
+          "sha256": "c7cfea1b779558564a71c8c034ece3e134d40612d8fed1376b63fe6c3f3e959b"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/codex/queue-result.json",
+          "sha256": "72029a5ecc0a4f06f9777c24983b7946b259f17fed6f4d4e0123867feb0986d1"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/codex/accepted.json",
+          "sha256": "c4e5b831b8a543f660147a764df8eaa08c0de107fcc3cb1687eb9004a617cf77"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/codex/process.json",
+          "sha256": "04431dfbfb6c3e7bf3c25b0289d9871c3f4afe29a22a70cc6055c15024c94f7d"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/codex/runner/research-validation.json",
+          "sha256": "dcec95d3addd3612e00d463baa68c9c7c10e5d77421ce9ceaaf0edc86383db7e"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/codex/runner/framework-compatibility.json",
+          "sha256": "a08bd3eb87fc95ab7de2292c2e792b1e4d75f7d5b340473fb29becb79f69b5d8"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/codex/runner/t1-review.json",
+          "sha256": "ce2c00f13ba343932b1e6368108e7c745020fb6825d9a3ba14b72821acd7171a"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:15:51.359661+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥459.010港元/股是存量持有人开始评估减仓或退出的价格。续持至2027年3月17日共86天，历史末期息5.30港元已支付，下一次末期息届时才审议，预计窗内新增除息和收款均为0笔。按年化9.96%，从T1续持需期末权益469.394209港元/股。独立估算的中性末值为477.565634港元，但达标所需增值服务稳态EBIT率为36.8842627%，首次超过季度毛利扣除集团费用率所得的36.8841108%证据界限。前一格459.009仍在界限内，较低观察价仅需33.5551%，等到上沿则需77.1844%。固定分配等条件，利润率界限每升降1个百分点，连续复评边界同向变动4.400775港元。另作特别分配并改变融资的分支缺金额、时点及融资成本，净方向未定有据。",
+        "model": "dcf_fcff",
+        "base_case": "截至12月21日未出现取代9月财务锚的完整季度业绩。沿用三业务近期需求及投入路径，六期各从估值次日起向前滚十二个月，年末支付。分部尚未披露EBIT、独立AI回款或独立预算，按合并经营核对。首年税后经营现金不足以支付扩产，二至五年有条件抵用原预付，未确认进度不视作增量盈利。",
+        "mode": "frozen",
+        "currency": "HKD",
+        "control_count": 13,
+        "v50": 469.657,
+        "v50_range": {
+          "low": 281.44,
+          "base": 469.657,
+          "high": 636.362
+        },
+        "v50_unrounded": 469.65652716180716,
+        "d_base_pct": 5.38646595,
+        "composite_pct": 5.38646595,
+        "discounts": {
+          "d_base": 0.0538646595,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "recurring-training-and-inference-earnings",
+              "net-productive-investment-and-recovery"
+            ],
+            "residual": "三分部同税、同贴现率和终端增速下，等额内部费用转移的损失为零。只收费合并必要销售、管理、研发和激励费用中超出基准已预算金额的预测误差。",
+            "loss": [
+              0.7789914684,
+              25.2978889364
+            ],
+            "sizing": "Q3外报销售与管理费用56,221／收入207,336百万元；对各期合并预算仅取超额部分，扣18%边际税后以9.4%折现、终值2.5%，固定收入、资本、融资、股本和汇率。首年额外81.163亿元的现值合0.778991港元；持续至稳态的现值25.297889港元。Precheck取公司可复算区间上沿5.38646595%；去此项P1增加25.298港元。",
+            "counter": "集团九个月销售及管理费率约25.0%，低于Q3，且临时集中投放可很快消退。若年度合计或可核的增量费用回落，缩短持续期或将差额作为已吸收处理。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 469.65652716180716,
+              "p1": 444.35863824428395,
+              "loss": [
+                0.7789914684,
+                25.2978889364
+              ],
+              "final_rate": 0.0538646595,
+              "business_rate": 0.0538646595,
+              "declared_basis": 469.65652716180716,
+              "priced": 25.297888917523245,
+              "comparison": "within",
+              "v50_reference": 25.297888917523245,
+              "business_impact": 25.297888917523245,
+              "removed_fixed": 25.297888917523245,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 469.65652716180716,
+              "scenario": "base",
+              "selected_v50": 469.65652716180716,
+              "scenario_reduction": 0.0,
+              "retained": 0.9461353405,
+              "explicit_discount": 0.0538646595,
+              "effective_reduction": 0.0538646595,
+              "unrounded_p1": 444.35863824428395,
+              "quoted_p1": 444.359
+            }
+          ]
+        },
+        "p1": 444.359,
+        "p1_unrounded": 444.35863824428395,
+        "t1_raw": 459.01,
+        "t1_eligible": 459.01,
+        "holding": {
+          "years": 0.2356164383561644,
+          "rate": 0.0996,
+          "payouts": [],
+          "support_basis": "11/18三季报Q3增值服务毛利64%，销管费用56,221/207,336=27.115889%。成熟业务若分得与集团相同的收入费用负担，未经效率改善举证的持续经营率为0.368841108153。保持六年显式期不变，仅令VAS终值毛利扣费用后的EBIT率=m。季度支持的余值=基准末值477.565634025950+(m−0.387)×450.033411953262=469.393525970732港元。基准余值按三部未收现金流逐项折至3/17再加净权益桥。",
+          "counter": "若年度费用和毛利证实增值服务的净经营率界限比本次低1个百分点，固定H、h、税汇、其他FCFF及期间分配，S减少4.500334港元、连续边界减少4.400775港元。若付费和可归属成本证实增值服务的净经营率界限比本次高1个百分点，在同一条件下S及连续边界等量反向上移。若单独使S增减1港元，连续边界同向变动0.977877423港元，按0.001向上取格可能持平。若在审议FY2026末期股息前另作特别分配并改变融资安排，分红须扣留存，融资代价另计，待正式除权/付款日、额度、付款主体自由现金和融资成本后重算，净方向未定。",
+          "upper": 636.362,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 459.009331705277,
+          "cash_review": {
+            "payments": [],
+            "total": 0.0,
+            "first_year_min": 0.0,
+            "first_year_max": 0.0,
+            "first_year_count": 0,
+            "continuous": 459.00933170527696,
+            "branches": [
+              {
+                "condition": "若年度费用和毛利证实增值服务的净经营率界限比本次低1个百分点",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 454.6085565723325,
+                    "delta": -4.400775132944496,
+                    "grid_change": -4.401
+                  }
+                ]
+              },
+              {
+                "condition": "若付费和可归属成本证实增值服务的净经营率界限比本次高1个百分点",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 463.41010683822145,
+                    "delta": 4.400775132944486,
+                    "grid_change": 4.401
+                  }
+                ]
+              },
+              {
+                "condition": "若在审议FY2026末期股息前另作特别分配并改变融资安排",
+                "direction": "unknown",
+                "paths": []
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 454.41175897651254,
+            "previous_required_exit": 469.3931867612675,
+            "required_exit": 469.3942093843245,
+            "upper_required_exit": 650.7584537858162,
+            "support_exit": 469.39352597073184,
+            "supported_pv": 459.00933170527696,
+            "direction": {
+              "base": {
+                "support_exit": 469.39352597073184,
+                "continuous": 459.00933170527696,
+                "first_grid": 459.01
+              },
+              "lower": {
+                "support_exit": 468.39352597073184,
+                "continuous": 458.0314542819443,
+                "first_grid": 458.032
+              },
+              "higher": {
+                "support_exit": 470.39352597073184,
+                "continuous": 459.9872091286096,
+                "first_grid": 459.988
+              },
+              "per_unit": 0.9778774233326295
+            }
+          }
+        },
+        "base_range_pct": [
+          0.16586408,
+          5.38646595
+        ],
+        "cash_assumptions": "估值日至2027-03-17年度业绩董事会共86天。FY2025普通末期息5.30港元已在本轮持有人买入前除权及支付。季度公告确认9M2026/2025均无中期股息；12/18安排3/17尚须审议FY2026末期息，历史年度息须股东会批准后登记与支付。本窗预测新增除权/收款0笔，审议后可能的股息及其对应留存价值只留在期末普通股；回购不是续持者收款。港元不计假设出售、个人税费及增减仓，人民币0.85591/港元、经济股数9,124,152,269股固定。"
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-research-grok.md",
+          "sha256": "3754cbd28290088f1416b07dc757aee09a72aa532fc8977e604388e4a2aaaf44"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-price-map-grok.json",
+          "sha256": "683d08040f89be41760b843021329ce9f64b19fd2b1cc3098133dd0490b97a53"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/queue-result.json",
+          "sha256": "7a919d04a03174325a768ed8859e4aa6d59b82cbdd5db6615cc19f7b702eb9a4"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/accepted.json",
+          "sha256": "d1da9c8668def4a9ecfcbecd6d121b9a8b3404b4fd19813c8cd08a604c0d3f70"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/process.json",
+          "sha256": "ddbf3bf6e7d8517056117db01bf73278faaedb6f05a66886c4551f1d16c050b4"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/runner/research-validation.json",
+          "sha256": "3fd8026e560a4a9ef8409881dbd8cd527dc4ebcf838a7c9a3ca37c283c7a325d"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/runner/framework-compatibility.json",
+          "sha256": "5182b12ae7493153922b39023d263d32a1cf99e9d79e62df9a6e989989d5b46b"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-00700/grok/runner/t1-review.json",
+          "sha256": "cd8406ea76e2ca51eb30ef5792d3f65696afbb50feb850b95d22e0297415ba1a"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:46:33.475647+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥434.247港元/股是存量持有人开始评估减仓或退出的价格条件。按1.25年、年化要求回报8%和零分配，从434.247港元继续持有所需末值为478.097553港元，对应经营性归母年化利润2028.5296亿元，首次超过第三季证据支持的2028.5258亿元。前一格434.246港元及400港元均有证据覆盖，上沿620.282港元则需3166.85亿元。独立估算的中央末值541.3612港元依赖利润增长，不能用来推迟复评。历史末期股息5.30港元已付，新股息待议，结合负自由现金流及母公司可分配储备未披露，中央路径首年及全期均计零笔。反证复算一致：同倍数、同权益桥下，年化利润增减100亿元使连续边界同向变动约16.343港元；若第1年或然派5.30港元并从期末价值等额扣除，净现值增加5.30/1.08−5.30/1.08^1.25≈0.09352港元。",
+        "model": "profit_pe",
+        "base_case": "基准是证据约束下的中性路径：TTM收入8029.5亿元增长6%至8511.27亿元，净利率0.26，利润2212.9302亿元，14倍，权益桥8799.92亿元。它不是低高情景的平均数，也不是把第三季AI差额永久年化。",
+        "mode": "observation",
+        "currency": "HKD",
+        "control_count": 13,
+        "v50": 511.277,
+        "v50_range": {
+          "low": 356.906,
+          "base": 511.277,
+          "high": 620.282
+        },
+        "v50_unrounded": 511.27719561816076,
+        "d_base_pct": 2.4,
+        "composite_pct": 2.4,
+        "discounts": {
+          "d_base": 0.024,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "revenue_growth",
+              "ai_opex_margin",
+              "reinvestment_multiple",
+              "unlisted_carrying_value"
+            ],
+            "residual": "未来十二个月至持有期末。机制是报表人民币换成港元、经营与线下项目的分税、以及非上市账面缺少流动性折价。",
+            "loss": [
+              5.104939395743367,
+              23.11872950093212
+            ],
+            "sizing": "下限取三项里最小的一项，即非上市10%的每股5.10493939574336718541941663280747871港元。上限是三项相加。汇率1%为5.11277195618160759019553894962444396港元，分税年化差额乘14倍为12.9010181490071438131224807799237121港元。0.024对应约12.2706526948358582164692934790986655港元，靠近分税这一项，而不是按折扣反推损失。",
+            "counter": "若港元汇率不动、税款能够按项目核对、并且非上市后续有交易对价，这三项会缩小。低情景里的25%非上市折扣不能再叠加到这0.024上。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 511.27719561816076,
+              "p1": 499.0065429233249,
+              "loss": [
+                5.104939395743367,
+                23.11872950093212
+              ],
+              "final_rate": 0.024,
+              "business_rate": 0.024,
+              "declared_basis": 511.27719561816076,
+              "priced": 12.270652694835858,
+              "comparison": "within",
+              "v50_reference": 12.270652694835858,
+              "business_impact": 12.270652694835858,
+              "removed_fixed": 12.270652694835858,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 511.27719561816076,
+              "scenario": "base",
+              "selected_v50": 511.27719561816076,
+              "scenario_reduction": 0.0,
+              "retained": 0.976,
+              "explicit_discount": 0.024,
+              "effective_reduction": 0.024,
+              "unrounded_p1": 499.0065429233249,
+              "quoted_p1": 499.007
+            }
+          ]
+        },
+        "p1": 499.007,
+        "p1_unrounded": 499.0065429233249,
+        "t1_raw": 434.247,
+        "t1_eligible": 434.247,
+        "holding": {
+          "years": 1.25,
+          "rate": 0.08,
+          "payouts": [],
+          "support_basis": "2026-11-18业绩公告：第三季经营利润59147百万元，线下项目净额15044百万元，所得税9052，税前74191，期内利润65139，归母63612。经营性归母=63612-15044×(1-9052/74191)×(63612/65139)=50713.1453141216589613295413190279144百万元。乘4再换成亿元，四舍五入到0.0001，得2028.5258亿元。S=(2028.5258×14+8799.92)×1e8×fx/9090558139=478.096868306182港元。中央exit更高，因为它增长基准利润；S不假设比第三季更好。",
+          "counter": "单独改变支持末值时，连续边界同向移动，取整后的报价可以停住，不能反向。支持末值S下降，则T1下移。支持末值S上升，则T1上移。经营变差单独成支：第三季经营性归母年化减少100亿元，支持末值降到460.103627737097港元，连续边界变动-16.342921405044636079448322599387621港元。支持末值S下降，则T1下移。经营变好单独成支：年化增加100亿元，支持末值升到496.090108875268港元，连续边界变动16.342921405045544360607699979586805港元。支持末值S上升，则T1上移。自检只移动1港元支持末值，连续边界同向约0.908281港元。该扰动不产生新报价。或然派息另立一支，不和经营变差共用方向。变前期限1.25年、回报0.08、分配为空、支持末值为478.096868306182。变后期限和回报不变，第1年分配5.30港元，支持末值改为472.796868306182。因为现金提前、期末同步扣减，连续边界变动0.093517262707292351730323496073979港元，方向向上。本轮中央路径不采用这笔分配。",
+          "upper": 620.282,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 434.2463778398336,
+          "cash_review": {
+            "payments": [],
+            "total": 0.0,
+            "first_year_min": 0.0,
+            "first_year_max": 0.0,
+            "first_year_count": 0,
+            "continuous": 434.24637783983366,
+            "branches": [
+              {
+                "condition": "第三季经营性归母年化减少100亿元",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 417.903456434789,
+                    "delta": -16.342921405044635,
+                    "grid_change": -16.343
+                  }
+                ]
+              },
+              {
+                "condition": "第1年或然分配每股5.30港元",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 434.33989510254094,
+                    "delta": 0.09351726270729235,
+                    "grid_change": 0.093
+                  }
+                ]
+              },
+              {
+                "condition": "第三季经营性归母年化增加100亿元",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 450.5892992448792,
+                    "delta": 16.342921405045544,
+                    "grid_change": 16.343
+                  }
+                ]
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 440.39226826437414,
+            "previous_required_exit": 478.09645231182856,
+            "required_exit": 478.0975532924992,
+            "upper_required_exit": 682.9184923589063,
+            "support_exit": 478.096868306182,
+            "supported_pv": 434.24637783983366,
+            "direction": {
+              "base": {
+                "support_exit": 478.096868306182,
+                "continuous": 434.24637783983366,
+                "first_grid": 434.247
+              },
+              "lower": {
+                "support_exit": 477.096868306182,
+                "continuous": 433.33809668045626,
+                "first_grid": 433.339
+              },
+              "higher": {
+                "support_exit": 479.096868306182,
+                "continuous": 435.15465899921105,
+                "first_grid": 435.155
+              },
+              "per_unit": 0.9082811593773802
+            }
+          }
+        },
+        "base_range_pct": [
+          1.0,
+          4.6
+        ],
+        "cash_assumptions": "中央路径下，继续持有到期末不会新增已宣告的现金分配。税与汇差留在0.024剩余折扣，不在分配里再扣。股本使用11月30日已发行股数。留存留在终值的资本化利润和权益桥里。零分配同时依靠净债务、负自由现金流和缺失的母公司储备，不只依靠尚未公告。"
+      },
+      "comparison": {
+        "v50_spread_pct": 8.861786367497983,
+        "v50_unrounded_spread_pct": 8.861937618087083,
+        "p1_spread_pct": 12.298164322090923,
+        "t1_raw_spread_pct": 5.702514928139975,
+        "t1_eligible_spread_pct": 5.702514928139975,
+        "d_base_delta_pp": -2.98646595,
+        "composite_delta_pp": -2.98646595,
+        "v50_contribution": 40.00027886759539,
+        "discount_contribution": 14.647625811445568
+      },
+      "dsh": {
+        "policy": "base-divergence/v3",
+        "reasons": [],
+        "route_status": "skipped",
+        "status": "skipped",
+        "dispatched": 0
+      },
+      "assessment": "DCF 与利润倍数、不同期限均可解释分歧。零增量分配有依据，或然现金同时扣减末值，未触发补研。"
+    },
+    {
+      "task_id": "SH-601985",
+      "name": "中国核电",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "pack_sha256": "93f533d3766c37b5800cbc6865d5703fc7e6ad9c38619d2f69cd2ea2e4a246da",
+      "seal": {
+        "path": "output/research_queue/sealed/be4eb09735954569babef14e91349fc3-SH-601985.json",
+        "sha256": "01ee844e2e29ed3c6ac91c330fa5325aad521752d8b22ef57143616d6a517e84"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/dsh-review-route.json",
+        "sha256": "f54f555e02ffa96b6805fc5a9253dbf071945896e4ef6ee5f73d7a6c55f1f322"
+      },
+      "preflight": {
+        "actual_model": "grok-4.7",
+        "event_log": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/events.jsonl",
+          "sha256": "7795786b66283e40a20d708293a3b5652f829925d1a6d5a107513dd3ef0a35ec"
+        },
+        "script": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/stock-workspace/research_grok_preflight.py",
+          "sha256": "e354af1a313379a4aa8936452493d19682feecf44b161fd546d05b6e7659210a"
+        },
+        "workspace_ledger": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/runner/workspace-inputs.json",
+          "sha256": "b58dafe21e161ed41d5ea58bda9b517c3e9edc208e78109ec07263a4e0c631f8"
+        },
+        "calls": [
+          {
+            "command_line": 96,
+            "return_line": 97,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "6a505c5388f2625af2c557f594575ab3f78b94f22a59bf8cdcf40dd93a08b14b",
+            "return_event_sha256": "591bb8db111c5e9289ec587a4d9cf70a966897ed97180151f4d6d125a4effa21",
+            "shell_exit": 0,
+            "draft_sha256": "b9728a51e300e6a25a511b02ec240b1f79641412b2551b4bf95aa6fe6bb04a78",
+            "status": "passed",
+            "errors": []
+          },
+          {
+            "command_line": 102,
+            "return_line": 103,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "cf7db4a3ca6e0293e09134ec593c1fea31f68adaeb0bddca9e0a96b8394c8d0a",
+            "return_event_sha256": "ac296d6d02b88b70ee80635e6708f620339d205e76f36a8f41cd907289a57821",
+            "shell_exit": 0,
+            "draft_sha256": "122581bc8b3ae24e2d9ccdf0efb1807719e3a01efffd5fa8e2fa9a6eca9d2c23",
+            "status": "passed",
+            "errors": []
+          }
+        ],
+        "edit": {
+          "line": 102,
+          "before": "上半年核电收入307.8985683271元亿元级口径为307.8985683271元，成本188.1884602875元，毛利率38.879722%。",
+          "after": "上半年核电收入30,789,856,832.71元，即307.8985683271亿元，成本18,818,846,028.75元，即188.1884602875亿元，毛利率38.879722%。",
+          "only_change_verified_via_reverse_hash": true
+        },
+        "first_detected_errors_fixed_in_one_round": null,
+        "ready_line": 107,
+        "receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/cli-receipt.json",
+          "sha256": "02140e4f2a7f90dd5ca93a6522d6a357cde0a8807fa85917505b7dc6fadfaf66"
+        },
+        "final_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/runner/grok-draft.json",
+          "sha256": "122581bc8b3ae24e2d9ccdf0efb1807719e3a01efffd5fa8e2fa9a6eca9d2c23"
+        },
+        "workspace_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/stock-workspace/agent/grok-draft.json",
+          "sha256": "122581bc8b3ae24e2d9ccdf0efb1807719e3a01efffd5fa8e2fa9a6eca9d2c23"
+        },
+        "hash_chain_matched": true
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-codex.md",
+          "sha256": "e62c26c499d57fe43f60cde9c01fb14a9d6dbfd2a4d3f08429041fd7257193e8"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-codex.json",
+          "sha256": "78f423937273dad89f8bdcf01a94ac312e14b1c3dc633353c5516156f3ea14c1"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/queue-result.json",
+          "sha256": "c3d843ede1c31ca6d9cbdea49f8cf00095ed1e10c07eed8497135615d685f9a8"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/accepted.json",
+          "sha256": "5d3697da2182eee4bed0db5db6f9aa2f678717a5d483c41f79dfcfd1dbf4c178"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/process.json",
+          "sha256": "bf17f182fb348cac3d9bb270d3b3a943292ee4e127ba41b72a1ef5ad0a59e269"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/research-validation.json",
+          "sha256": "a3da8ba5c88ae95613df1e1bb9e158d92a3cd728a429146c05b28dd6e4c57df6"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/framework-compatibility.json",
+          "sha256": "e371f1071f0676eef89ad34e75f80ac1f80b1fb17ec9050467f393e0f83df23a"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/t1-review.json",
+          "sha256": "a073212c63cfaf3283a0b739af4839f4b7d15baab81c5a8058b3cd0f2466dcce"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:28:09.330610+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥6.15元/股是存量普通股持有人开始评估减仓的条件。从6.15元续持一年，按人民币税前8%回报计算，首年仅计2027年7月预测末期股息0.12元和10月预测中期股息0.02元。母公司扣除必要支出并预留周转资金后，两期累计可派上限分别为0.135元和0.145元，覆盖累计所需0.12元和0.14元。两笔股息的期末等值为0.144294元，故达标需除息末值6.497706元。按17倍估值反推，需核电上网2,002.62亿度，首次超过现有28台机组按已实现效率支持的2,002.47亿度。连续边界为6.149514元，前一格6.14元仍有支持。5.75元所需1,879.06亿度接近历史实绩，等到上沿10.35元所需的3,300.03亿度才复评则过晚。独立投产及新能源止亏情景的除息末值为8.583892元，从T1续持的情景回报约41.92%，但兑现依赖新增经营证据。固定分配时，支持末值与复评边界同向变动。上划和项目融资同时受阻时，减派后留存能补足多少建设资金、延期如何影响末值均未量化，净方向可保留未知。",
+        "model": "profit_pe",
+        "base_case": "2027核/新能源上网2170/470亿度，含税价0.38/0.33元，加服务储能等29亿元，核电正常税后归母贡献0.0423元/度、新能源等亏2.5亿元。普通股经常利润89.088亿元按17倍资本化。",
+        "mode": "frozen",
+        "currency": "CNY",
+        "control_count": 22,
+        "v50": 7.36,
+        "v50_range": {
+          "low": 4.62,
+          "base": 7.36,
+          "high": 10.35
+        },
+        "v50_unrounded": 7.363359817599754,
+        "d_base_pct": 16.966,
+        "composite_pct": 21.1177,
+        "discounts": {
+          "d_base": 0.16966,
+          "r_chip": 0.0,
+          "r_v5": 0.05,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "continuing_equity.required_yield"
+            ],
+            "residual": "单票准入绝对回报高于基本估值回报的差额，仅在本次拟买的现金流支付时点约束，不代表经营损失或另收机会成本。",
+            "loss": [
+              0,
+              1.25
+            ],
+            "sizing": "历史自身权益回报边界的8%–9%，保持七期分配路径，用9%重新求得每股6.11409，对7.36336差1.24927；取9%端作为单票入场要求，比例16.966%。单独撤除约增加1.1868元。",
+            "counter": "正常资金成本8%时溢价为零；若投资者没有单票附加回报要求，这项余量不适用。"
+          },
+          "r_v5": {
+            "absorbed": [
+              "2027.dispatch_volume",
+              "2027.unit_ordinary_earnings",
+              "continuing_equity.required_yield"
+            ],
+            "residual": "2027计划内产销和融资已入模型。若2028开始集团项目资金实质中断，新增等待期间只保留2027既有盈利/每期40%分配，后续成长与成熟分配释放后移半至一年，余款留作经营与复工；这里度量常态工期以外的项目群断资。",
+            "loss": [
+              0.1963,
+              0.3853
+            ],
+            "sizing": "以分阶段17.006722819倍作时序校验。延期z年把2028以后原股东分配折现值除以1.08的z次方，等待期补入稳定的2027分配0.4/1.08×(1−1.08^(−z))/0.08，保留首期0.4/1.08。半年/一年分别为16.55347/16.11734倍，损失约2.67%–5.23%；据董事会年度资金安排、前三季经营减购建已缺165.58亿，压力取一整年端，保留历史5%，决非断资发生概率。单独撤除P1约加0.3057元。",
+            "counter": "低价的正常债务和年度金融服务额度支持可资金接续，此时断资损失为零；若成功应急融资但变贵，单算一年边际价差，不同时假定停工。若长期不能复工或核安全失效，重估全项目及持仓，给出的半至一年条件损失并非上界。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 7.363359817599754,
+              "p1": 5.808387581398491,
+              "loss": [
+                0.0,
+                1.25
+              ],
+              "final_rate": 0.16966,
+              "business_rate": 0.16966,
+              "declared_basis": 7.363359817599754,
+              "priced": 1.2492676266539742,
+              "comparison": "within",
+              "v50_reference": 1.2492676266539742,
+              "business_impact": 1.1868042453212755,
+              "removed_fixed": 1.1868042453212755,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            },
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "r_v5",
+              "v50": 7.363359817599754,
+              "p1": 5.808387581398491,
+              "loss": [
+                0.1963,
+                0.3853
+              ],
+              "final_rate": 0.05,
+              "business_rate": 0.05,
+              "declared_basis": 7.363359817599754,
+              "priced": 0.3681679908799877,
+              "comparison": "within",
+              "v50_reference": 0.3681679908799877,
+              "business_impact": 0.305704609547289,
+              "removed_fixed": 0.305704609547289,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 7.363359817599754,
+              "scenario": "base",
+              "selected_v50": 7.363359817599754,
+              "scenario_reduction": 0.0,
+              "retained": 0.788823,
+              "explicit_discount": 0.211177,
+              "effective_reduction": 0.211177,
+              "unrounded_p1": 5.808387581398491,
+              "quoted_p1": 5.81
+            }
+          ]
+        },
+        "p1": 5.81,
+        "p1_unrounded": 5.808387581398491,
+        "t1_raw": 6.15,
+        "t1_eligible": 6.15,
+        "holding": {
+          "years": 1.0,
+          "rate": 0.08,
+          "payouts": [
+            [
+              0.5698630136986301,
+              0.12
+            ],
+            [
+              0.8356164383561644,
+              0.02
+            ]
+          ],
+          "support_basis": "截至12/1已具备商运条件的27.477GW，按10/10公告9M平均5848小时年化、上网/发电1432.62/1532.78折为2002.472677亿度。乘0.0423元/度，并暂按10/29会议9M新能源归母-4.42亿的年化水平，扣永续0.203亿，按17倍与205.68002074亿股得S。独立预计末值计入在建项目逐季投运增加上网量及新能源止亏；复评从需要其中的新经营证据时开始。",
+          "counter": "只改单台出力使可支持上网量增减，保持度电贡献与固定资本配置，S随之变动，ΔB=ΔS/1.08，同向或报价取整后持平。单独测试S±1元只验算方向。若上划短少且同时剥夺项目资金及股息，期末产能、再融资和可分配金额均需新证据，净方向未知。",
+          "upper": 10.35,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 6.149513996593678,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "FY26_FINAL",
+                "payer": "中国核能电力股份有限公司母公司",
+                "period": "2026年度末期一期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-07-01至2027-07-31",
+                "window": "首年",
+                "cash": 0.12,
+                "cumulative": 0.12,
+                "available": 0.135
+              },
+              {
+                "id": "H127_INTERIM",
+                "payer": "中国核能电力股份有限公司母公司",
+                "period": "2027年半年度中期一期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-10-01至2027-10-31",
+                "window": "首年",
+                "cash": 0.02,
+                "cumulative": 0.14,
+                "available": 0.145
+              }
+            ],
+            "total": 0.14,
+            "first_year_min": 0.14,
+            "first_year_max": 0.14,
+            "first_year_count": 2,
+            "continuous": 6.149513996593678,
+            "branches": [
+              {
+                "condition": "上划与项目融资同时受阻，影响当期股息和后续装机",
+                "direction": "unknown",
+                "paths": []
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 6.065706432038173,
+            "previous_required_exit": 6.486906432038173,
+            "required_exit": 6.497706432038173,
+            "upper_required_exit": 11.033706432038173,
+            "support_exit": 6.497181548359345,
+            "supported_pv": 6.149513996593678,
+            "direction": {
+              "base": {
+                "support_exit": 6.497181548359345,
+                "continuous": 6.149513996593678,
+                "first_grid": 6.15
+              },
+              "lower": {
+                "support_exit": 5.497181548359345,
+                "continuous": 5.223588070667752,
+                "first_grid": 5.23
+              },
+              "higher": {
+                "support_exit": 7.497181548359345,
+                "continuous": 7.075439922519604,
+                "first_grid": 7.08
+              },
+              "per_unit": 0.9259259259259259
+            }
+          }
+        },
+        "base_range_pct": [
+          0,
+          16.966
+        ],
+        "cash_assumptions": "自2026-12-21继续持有的普通股，人民币税前，FX=1。使用全登记股数保守估算现金需求，库存股在专户期间不享息，实际登记日重核。上一年度末期0.16与今年中期0.02只证实时序；本期仅预测下一年度内新增权利。采用经营持续、付息和配套资金到位的路径。"
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-grok.md",
+          "sha256": "3a7bc177d07bb6602e7cfba2ebeb8063ffa96cccd4f56fc7a202f4563e041671"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-grok.json",
+          "sha256": "5bb21c403a957940d8f26cc961f28ba4a279037ae91498c521b4c89f9998fa49"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/queue-result.json",
+          "sha256": "5d93dd5b31c2f9709d3712ec276eb06e5cac46c3da4bd49e0a87df2cad84fd5b"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/accepted.json",
+          "sha256": "50042e3c2b3738d01e99b12f5f5329027feb2cd5bf0d08f7309ac1104e644748"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/process.json",
+          "sha256": "ee37737270223a3872cea1fe2dc53a0e31ae105d56af8d8426fca613ea744c1b"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/runner/research-validation.json",
+          "sha256": "c9cd64fa4eb4de025c8397be9ad363039ad26fc0e16a58087fb262878acecaf0"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/runner/framework-compatibility.json",
+          "sha256": "176dbdea0c561cc59ab4e3abf93c659ebbbdfa61071fc9d3db49e102c4790043"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/grok/runner/t1-review.json",
+          "sha256": "4ad45ee24443f7d0af6131129e1a9acc8910bef9f25725a18334b3ffef01e99e"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T06:12:15.499121+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥5.35元/股（CNY）是存量持有人开始评估减仓或退出的首个价格档。三年内三笔现金均为预测，以母公司历史普通股股利占归母净利润的比例估算。首年扣除已付中期股利0.02元后余0.122458元，后两笔各0.142458元，全期合计0.407374元/股。正文将三笔历史股利合计写为约4.10亿元，与逐笔金额不符，但预测采用年报列示的普通股股利计算比例，该笔误不改变选点。滚动普通股盈利73.4152亿元按16.8335倍PE独立支持除息末值6.00853109元。按年回报6.4554%折现，连续边界为5.34897349元。5.34元所需盈利73.2829亿元仍有覆盖，5.35元所需73.4303亿元首次超过支持值，7.59元上沿所需106.4497亿元则更高。反证方向也与复算一致：第四季盈利追平第三季时，按同一PE和派息比例重算，边界上移0.82104元；派息降至30%且少派额不进入末值时，边界下移0.09632元；第三年末多付0.02元并等额扣减末值，现值净变动为零。电价下行情景缺少归母分摊依据，方向保留未知。",
+        "model": "profit_pe",
+        "base_case": "基准盈利是2025年归母净利润与滚动十二个月归母净利润的算术中点，再减0.263亿元永续债利息。它不是已披露的2027年指引。低档只用滚动值，高档只用2025年。三档收入都暂按2026年前三季加第三季214.5051537874亿元，利润率吸收盈利差异。",
+        "mode": "frozen",
+        "currency": "CNY",
+        "control_count": 22,
+        "v50": 6.8,
+        "v50_range": {
+          "low": 6.01,
+          "base": 6.8,
+          "high": 7.59
+        },
+        "v50_unrounded": 6.8009341139273225,
+        "d_base_pct": 0.0,
+        "composite_pct": 0.0,
+        "discounts": {
+          "d_base": 0.0,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {},
+        "discount_diagnostics": {
+          "status": "no_charge",
+          "rows": [],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 6.8009341139273225,
+              "scenario": "base",
+              "selected_v50": 6.8009341139273225,
+              "scenario_reduction": 0.0,
+              "retained": 1.0,
+              "explicit_discount": 0.0,
+              "effective_reduction": 0.0,
+              "unrounded_p1": 6.8009341139273225,
+              "quoted_p1": 6.8
+            }
+          ]
+        },
+        "p1": 6.8,
+        "p1_unrounded": 6.8009341139273225,
+        "t1_raw": 5.35,
+        "t1_eligible": 5.35,
+        "holding": {
+          "years": 3.0,
+          "rate": 0.064554,
+          "payouts": [
+            [
+              0.5698630137,
+              0.122458
+            ],
+            [
+              1.5726027397,
+              0.142458
+            ],
+            [
+              2.5726027397,
+              0.142458
+            ]
+          ],
+          "support_basis": "2025年归母净利润9,304,211,536.74元，减去三季报重述后的上年同期8,002,441,338.46元，加回2026年前三季6,066,047,618.50元，得滚动归母7,367,817,816.78元。再减永续债利息26,300,000元。该普通股盈利乘PE后除以20,568,002,074股。模型收入口径把第四季收入暂按第三季，利润率取到小数12位，每股差异小于一元的一亿分之一，支持末值用这条模型低情景的未舍入每股价值，以便和V50低档同源。末值不另加(1+2%)^3。",
+          "counter": "结算电价若低于2026-10-30说明会所称约0.38元/千瓦时，归母分摊未按机组披露，本轮不改S。若2026年第四季归母净利润达到已披露的第三季2,424,893,883.62元，除息末值上升，复评起点上升或因取整持平。若新增现金分红只降到归母净利润扣除永续债利息后的30%且少派金额不计入除息末值，除息末值持平，复评起点下降或因取整持平。若仅在第3年末把0.02元留存改作等额现金，除息末值下降，复评起点持平。自检只改除息末值、不改期限回报分配税费和汇率时，除息末值上升则连续边界上升，复评起点上升或因取整持平。上述反证都不改本轮5.35元复评起点，也不加价格档。",
+          "upper": 7.59,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 5.348973487105924,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "fy2026_final",
+                "payer": "中国核能电力股份有限公司",
+                "period": "2026年度剩余末期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-07-17",
+                "window": "首年",
+                "cash": 0.122458,
+                "cumulative": 0.122458,
+                "available": 0.122458
+              },
+              {
+                "id": "fy2027_cash",
+                "payer": "中国核能电力股份有限公司",
+                "period": "2027年度",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2028-07-17",
+                "window": "以后",
+                "cash": 0.142458,
+                "cumulative": 0.264916,
+                "available": 0.264916
+              },
+              {
+                "id": "fy2028_cash",
+                "payer": "中国核能电力股份有限公司",
+                "period": "2028年度",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2029-07-17",
+                "window": "以后",
+                "cash": 0.142458,
+                "cumulative": 0.407374,
+                "available": 0.407374
+              }
+            ],
+            "total": 0.407374,
+            "first_year_min": 0.122458,
+            "first_year_max": 0.122458,
+            "first_year_count": 1,
+            "continuous": 5.348973487105924,
+            "branches": [
+              {
+                "condition": "第四季归母净利润达到第三季",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 6.170013479087625,
+                    "delta": 0.8210399919817005,
+                    "grid_change": 0.83
+                  }
+                ]
+              },
+              {
+                "condition": "现金分红降到归母净利润扣除永续债利息后的30%且少派不计入末值",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 5.252656452965721,
+                    "delta": -0.09631703414020282,
+                    "grid_change": -0.09
+                  }
+                ]
+              },
+              {
+                "condition": "第3年末把0.02元留存改为等额现金",
+                "direction": "flat",
+                "paths": [
+                  {
+                    "continuous": 5.348973487105924,
+                    "delta": 0.0,
+                    "grid_change": 0.0
+                  }
+                ]
+              },
+              {
+                "condition": "核电结算电价低于约0.38元每千瓦时",
+                "direction": "unknown",
+                "paths": []
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 5.99770518201494,
+            "previous_required_exit": 5.99770518201494,
+            "required_exit": 6.009769508688919,
+            "upper_required_exit": 8.712178683660222,
+            "support_exit": 6.00853109,
+            "supported_pv": 5.348973487105924,
+            "direction": {
+              "base": {
+                "support_exit": 6.00853109,
+                "continuous": 5.348973487105924,
+                "first_grid": 5.35
+              },
+              "lower": {
+                "support_exit": 5.00853109,
+                "continuous": 4.520083465289081,
+                "first_grid": 4.53
+              },
+              "higher": {
+                "support_exit": 7.00853109,
+                "continuous": 6.1778635089227665,
+                "first_grid": 6.18
+              },
+              "per_unit": 0.8288900218168428
+            }
+          }
+        },
+        "base_range_pct": [
+          0,
+          0
+        ],
+        "cash_assumptions": "继续持有才有的新增现金，按母公司为付款主体、公告含税、人民币、不代任何账户扣税。股本沿用2026-09-30实收资本20,568,002,074股，回购库存不注销、也不提前扣股。每年只预测一笔现金，避免把未公告的中期再拆出来；这使2027年和2028年的现金晚于可能的中期，连续价格偏保守。2027-07-17是星期六，年分数仍锚在该日，交易所顺延一天仍落在日期容差内。"
+      },
+      "comparison": {
+        "v50_spread_pct": 8.235294117647058,
+        "v50_unrounded_spread_pct": 8.26983020642217,
+        "p1_spread_pct": 17.03958691910499,
+        "t1_raw_spread_pct": 14.953271028037383,
+        "t1_eligible_spread_pct": 14.953271028037383,
+        "d_base_delta_pp": -16.966,
+        "composite_delta_pp": -21.1177,
+        "v50_contribution": -0.5030400172602151,
+        "discount_contribution": 1.4955865497890466
+      },
+      "dsh": {
+        "policy": "base-divergence/v3",
+        "reasons": [
+          "p1_gap_gt_15pct"
+        ],
+        "route_status": "triggered",
+        "status": "completed",
+        "dispatched": 1,
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/dsh/queue-result.json",
+          "sha256": "271b1122c11e014aba382b3fccfd3bdb5e24d9f903ee4c9eea7f7ee94444f642"
+        },
+        "report": {
+          "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-dsh.md",
+          "sha256": "35cc899ad766a46100abe9570cefa6041b7e3cbda106e9d8c119a3ef253073e7"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-dsh.json",
+          "sha256": "7e7680c5b740484f81b926403ba20c9d6379082ab077d148b09a42fa4be65960"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/dsh-review-comparison.json",
+          "sha256": "a8eb42f104e34741fc6fb5a8d5bc96735011646f88a5065cd90387a6f82b6336"
+        }
+      },
+      "assessment": "Grok 的基准估值偏低，零显式折扣让 P1 反高。历史分红合计误写，审核指出，未进入新增现金。Codex 的回报门槛与折现率是否重复需单独解释。"
+    },
+    {
+      "task_id": "HK-02318",
+      "name": "中国平安",
+      "strategy": "dividend",
+      "market_date": "2026-12-18",
+      "pack_sha256": "0216ed9037154bc9f21c19b01d09b44258b7818e382517f66a94b8b8a719bc39",
+      "seal": {
+        "path": "output/research_queue/sealed/be4eb09735954569babef14e91349fc3-HK-02318.json",
+        "sha256": "9864ed3996d40f6c1d564e53c1d67c645cfc5fff1776634ceef53e09dc127bbf"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/dsh-review-route.json",
+        "sha256": "77d3935d1c742891118868dc69974f909f8eaf35cbd6c6faa6dec5600a98c4f9"
+      },
+      "preflight": {
+        "actual_model": "grok-4.7",
+        "event_log": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/events.jsonl",
+          "sha256": "ea7a428da1cf364bb3f3cb595d0fa7de8383b2589465e6df70ca385e94500014"
+        },
+        "script": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/stock-workspace/research_grok_preflight.py",
+          "sha256": "e354af1a313379a4aa8936452493d19682feecf44b161fd546d05b6e7659210a"
+        },
+        "workspace_ledger": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/runner/workspace-inputs.json",
+          "sha256": "4bbfa0dba63e1ab861bb50978266b6330eb458ab9513ad3fb32b6851c6d4c893"
+        },
+        "calls": [
+          {
+            "command_line": 191,
+            "return_line": 192,
+            "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+            "command_event_sha256": "4906baca902605b5f01baea75815f51155957861ad006f954c03e2596931fbad",
+            "return_event_sha256": "323934830a074fb12149e23b6a744dbd19c1f85234e04c3d81dd62db73a7d59a",
+            "shell_exit": 0,
+            "draft_sha256": "440caf9e5fdc1822a8078afd34982668253bdc0af7dee1a8e6ac410f8bdae8cf",
+            "status": "passed",
+            "errors": []
+          }
+        ],
+        "edit": null,
+        "first_detected_errors_fixed_in_one_round": null,
+        "ready_line": 196,
+        "receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/cli-receipt.json",
+          "sha256": "f4a9de59c811be0dfe6c423ef6dfb94131e89efaa9fc747ee42387660fd16c49"
+        },
+        "final_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/runner/grok-draft.json",
+          "sha256": "440caf9e5fdc1822a8078afd34982668253bdc0af7dee1a8e6ac410f8bdae8cf"
+        },
+        "workspace_draft": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/stock-workspace/agent/grok-draft.json",
+          "sha256": "440caf9e5fdc1822a8078afd34982668253bdc0af7dee1a8e6ac410f8bdae8cf"
+        },
+        "hash_chain_matched": true
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-codex.md",
+          "sha256": "b148779aa4ed054648eb524d26e1efb7766b5775e267ab7495c049f10ca3f6a8"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-codex.json",
+          "sha256": "f1fd7c4bc786c442ac0065c05f55bf1c0212ef00a809e18f293bdee760a27ce2"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/codex/queue-result.json",
+          "sha256": "f36813fd8d860225419c30a469741f36e3e77701221cfb9fa9a7d762b43c44bd"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/codex/accepted.json",
+          "sha256": "d0fddec73df67ccc07f097ba39b7eb6d6d828a7ba20cb2376bb61b8c3b265787"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/codex/process.json",
+          "sha256": "9230829bc185aa75da78b77f537ea6a6aeb1659d02e8118803e236a8b64e4533"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/codex/runner/research-validation.json",
+          "sha256": "e15a96bceb09a352016136adac8b786762b22b42b014f87ef51a6380a68fe00e"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/codex/runner/framework-compatibility.json",
+          "sha256": "a5941637a0388da7e5b7b4c3989817ffa8789581936431ac53b9511c80d4bff5"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/codex/runner/t1-review.json",
+          "sha256": "b5e7998b7a2b783a1556d9867ade663f7bf14b73e4fb0e9777f5883fe63937ea"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:15:58.314914+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥47.089港元/股是存量持有人开始评估减仓或退出的价格。从该价续持一年，7月和10月两笔未宣派的预测股息分别为每股2.0446和1.1450港元，已除息旧款未计入。按母公司上缴及预留资金假设，两次付款时累计可派2.6386和3.2414港元，分别覆盖累计所需2.0446和3.1896港元。剔除两笔分配后，中性年末余值为43.523474港元，续持回报约−0.82%。要达到税前10%，年末余值须为48.501732港元，对应第五年后股息年增3.000172%。44港元仅需增长2.347128%，53.121港元则需3.999975%。以近期派息记录支持的3%为经营界限，连续边界47.088111港元向上取整即为原报价。长期增速单降至2%或单升至4%时，边界分别下移4.524801或上移6.033067港元。年末增派1港元且同期余值等额减少时，两项现值抵消。资本调用同时改变付款和融资的分支缺少金额与时点，净方向未定。",
+        "model": "other",
+        "base_case": "首年2.73元股息由归母正常化盈利、持续子公司上缴与可用资本检验。显式3%、期后2%，股本和税前归属不变。",
+        "mode": "frozen",
+        "currency": "HKD",
+        "control_count": 8,
+        "v50": 42.563,
+        "v50_range": {
+          "low": 36.229,
+          "base": 42.563,
+          "high": 53.121
+        },
+        "v50_unrounded": 42.563310739497226,
+        "d_base_pct": 20.0,
+        "composite_pct": 20.0,
+        "discounts": {
+          "d_base": 0.2,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "CN_NEW_POLICIES_OR_CREDIT_EARNINGS",
+              "CURRENT_ASSETS_INSURANCE_ALM_AND_CREDIT",
+              "FUTURE_UPSTREAM_REGULATORY_RETENTION",
+              "CURRENT_COMMON_AND_EXTERNAL_CLAIMS"
+            ],
+            "residual": "在相同集团盈利、监管和融资路径下，各法人利润分布未知，导致对上收转换系数的持续估计误差。这里仅为持续性误差的购买缓冲，不是已发生的资本损失。",
+            "loss": [
+              5.572402955180738,
+              9.756780833101164
+            ],
+            "sizing": "FY21–25上收/集团归母营运利润约34.31%–53.25%。最低相对五期中位、后四期均值的偏差13.09%至22.92%；相对五期均值19.22%。把分配能力同比例缩放，独立估计误差区间5.572至9.757港元。维持历史15%–20%区间内20%，单项影响8.513。",
+            "counter": "母公司保有缓冲，上收有跨期波动且账期与集团当期利润并不对应。如果只有首年错配，影响仅为首年分配现值乘偏差；长期组合稳定时应缩小误差，需完整年度分法人上收核实。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 42.563310739497226,
+              "p1": 34.05064859159778,
+              "loss": [
+                5.572402955180738,
+                9.756780833101164
+              ],
+              "final_rate": 0.2,
+              "business_rate": 0.2,
+              "declared_basis": 42.563310739497226,
+              "priced": 8.512662147899444,
+              "comparison": "within",
+              "v50_reference": 8.512662147899444,
+              "business_impact": 8.512662147899444,
+              "removed_fixed": 8.512662147899444,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 42.563310739497226,
+              "scenario": "base",
+              "selected_v50": 42.563310739497226,
+              "scenario_reduction": 0.0,
+              "retained": 0.8,
+              "explicit_discount": 0.2,
+              "effective_reduction": 0.2,
+              "unrounded_p1": 34.05064859159778,
+              "quoted_p1": 34.051
+            }
+          ]
+        },
+        "p1": 34.051,
+        "p1_unrounded": 34.05064859159778,
+        "t1_raw": 47.089,
+        "t1_eligible": 47.089,
+        "holding": {
+          "years": 1.0,
+          "rate": 0.1,
+          "payouts": [
+            [
+              0.5643835616438356,
+              2.0446074937785514
+            ],
+            [
+              0.8191780821917808,
+              1.144980196515989
+            ]
+          ],
+          "support_basis": "2021–25年DPS 2.38至2.70，复合3.20%；2026中期增3.16%，9M新业务价值降13.3%。以既有显式3%作为持续能力的待验证界限，期后留存所需边际回报5.34%。S为第2至5年分配在第1年末的价值加第5年后3%股息终值的第1年末现值，exit仅将长期增长取2%。",
+          "counter": "五年后的新增保单与可上收盈利只能支持2%长期增长时，仅S下降；强于FY21–25记录且资本上收可支持4%时，仅S上升。其它条件固定，连续界限变化为ΔS/1.10，报价格可能持平。若一元港币可动用现金改在持有期末支付，剩余权益同时扣一元，同期净变动为零。若新增资本调用使首笔或两笔被推迟，并同时改变再融资成本，尚缺缴款时点、金额、补发及期末净负债，方向未知。",
+          "upper": 53.121,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 47.08811131032876,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "FY26_FINAL",
+                "payer": "中国平安保险（集团）股份有限公司母公司",
+                "period": "FY2026末期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-07-01至2027-07-30",
+                "window": "首年",
+                "cash": 2.0446074937785514,
+                "cumulative": 2.0446074937785514,
+                "available": 2.638646808059232
+              },
+              {
+                "id": "FY27_INTERIM",
+                "payer": "中国平安保险（集团）股份有限公司母公司",
+                "period": "FY2027中期",
+                "status": "forecast",
+                "ex_date": null,
+                "pay_date": "2027-10-01至2027-10-29",
+                "window": "首年",
+                "cash": 1.144980196515989,
+                "cumulative": 3.1895876902945406,
+                "available": 3.2413670237076904
+              }
+            ],
+            "total": 3.1895876902945406,
+            "first_year_min": 3.1895876902945406,
+            "first_year_max": 3.1895876902945406,
+            "first_year_count": 2,
+            "continuous": 47.08811131032877,
+            "branches": [
+              {
+                "condition": "长期可派增速降至2%，当年派息不动",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 42.563310739497226,
+                    "delta": -4.524800570831541,
+                    "grid_change": -4.525
+                  }
+                ]
+              },
+              {
+                "condition": "长期可派增速提高到4%，当年派息不动",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 53.121178738104156,
+                    "delta": 6.033067427775391,
+                    "grid_change": 6.033
+                  }
+                ]
+              },
+              {
+                "condition": "期末等额改派1港元",
+                "direction": "flat",
+                "paths": [
+                  {
+                    "continuous": 47.08811131032877,
+                    "delta": 0.0,
+                    "grid_change": 0.0
+                  }
+                ]
+              },
+              {
+                "condition": "新增资本调用改变当期支付和再融资",
+                "direction": "unknown",
+                "paths": []
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 45.103832208276984,
+            "previous_required_exit": 48.50063220827698,
+            "required_exit": 48.501732208276984,
+            "upper_required_exit": 55.13693220827699,
+            "support_exit": 48.50075464963863,
+            "supported_pv": 47.08811131032877,
+            "direction": {
+              "base": {
+                "support_exit": 48.50075464963863,
+                "continuous": 47.08811131032877,
+                "first_grid": 47.089
+              },
+              "lower": {
+                "support_exit": 47.50075464963863,
+                "continuous": 46.17902040123786,
+                "first_grid": 46.18
+              },
+              "higher": {
+                "support_exit": 49.50075464963863,
+                "continuous": 47.99720221941968,
+                "first_grid": 47.998
+              },
+              "per_unit": 0.9090909090909091
+            }
+          }
+        },
+        "base_range_pct": [
+          15.0,
+          20.0
+        ],
+        "cash_assumptions": "持续持有02318.HK至一年后，两笔均为新增未来税前权利，固定每港元0.85591元人民币，不计个人费用。与基准同股数、同现金和经营口径；未宣派，排除2026年已除息的历史款。"
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-grok.md",
+          "sha256": "3ef07e0c088131532326251216fb446002cc322dd9de6afa09fcc6793c8376aa"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-grok.json",
+          "sha256": "ad05d1b37954dce4dd48a42bcda7977641e8b8c099987038d8749f720f8187ac"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/queue-result.json",
+          "sha256": "65606b9f8f75c889a50beaba2911beee8f5ccd6c32c47a616ba7e6a0295a6831"
+        },
+        "accepted": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/accepted.json",
+          "sha256": "79427df0a6856d1557d40f394497d8ecaf3d6412df0f0820f493775817976b5a"
+        },
+        "process": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/process.json",
+          "sha256": "0918d2d7b1b31370023f5002f4c748ae469496b94a8770fbb4c4af9227296df2"
+        },
+        "validation": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/runner/research-validation.json",
+          "sha256": "aee3f05fa440dd56d9c3b450b5578ec234190bd83996922c7744e3a88c2116bb"
+        },
+        "compatibility": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/runner/framework-compatibility.json",
+          "sha256": "eb4d34ce1003d178d18fdcccad63b4d861ff24b69c9072dd4746cc30a5e39a94"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/grok/runner/t1-review.json",
+          "sha256": "94b40c48948ddb7217941437fc55ae12fb719f63bd2d58db07cdb4d933f0f416"
+        },
+        "first_attempt": 1,
+        "accepted_at": "2026-12-21T05:53:52.882079+08:00",
+        "technical": "passed",
+        "t1_status": "holding_return",
+        "t1_reason": "股价≥35.736港元/股时，存量股东开始评估是否减仓或退出。按四年、税前9%复算，35.735港元要求期末以后每年派息2.699961元人民币，35.736港元要求2.700067元，首次超过最近已审计的2.70元。按2.70元独立折现，除息末值为35.733489港元。窗口内八笔均为预测，首年两笔合计3.122847港元，已除息的两笔历史派息未计入。按每年7月上收历史最低年度分红的假设，母公司在各付款日均可覆盖累计派息。较低价32.735港元只需年息约2.38元，上沿58.762港元则需约5.156元。仅调低期末后股息，连续边界下移；若2027年7月多付0.115661港元并从末值扣除同额，折现后边界净升0.028237港元，与正文一致。",
+        "model": "other",
+        "base_case": "基准只用普通现金股息。2026财年包是0.98加1.76等于2.74元；买入者未来十二个月也是2.74元，但构成是1.76加下一次0.98。2.70乘1.015等于2.7405，减去已派0.98得1.7605，按分四舍五入为1.76。总额约49614.939百万元，占2025年经审计归母净利润1,347.78亿元的36.81%，落在20%至50%规划内。",
+        "mode": "frozen",
+        "currency": "HKD",
+        "control_count": 8,
+        "v50": 38.641,
+        "v50_range": {
+          "low": 26.171,
+          "base": 38.641,
+          "high": 58.762
+        },
+        "v50_unrounded": 38.64089026614718,
+        "d_base_pct": 5.0,
+        "composite_pct": 7.85,
+        "discounts": {
+          "d_base": 0.05,
+          "r_chip": 0.0,
+          "r_v5": 0.03,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "residual": {
+          "d_base": {
+            "absorbed": [
+              "nbv_fyp_decline",
+              "short_term_investment_variance",
+              "convertible_put_2027_2028"
+            ],
+            "residual": "独立于股利路径的估计误差，发生在折现完成之后：汇率停在2026-09-10而不是估值日，支付年分数按历史派付月日推算。",
+            "loss": [
+              0.2438838493034596,
+              1.0674758115772947
+            ],
+            "sizing": "下界是同一人民币价值改用2025年末期已披露汇率1.14931的差额0.243884港元。上界再加整笔价值推迟0.25年、只改折现时点的0.823592港元，合计1.067476港元。5%收费比这段已测误差更宽，因为估值日即期汇率缺失，不能把收费倒推成损失。0.90台阶相对1.00已在模型内，敏感度约2.843港元，不进入本项残余。",
+            "counter": "若估值日即期汇率被同一来源披露且与1.15661相同，汇率差额消失，但支付年分数仍是预测。"
+          },
+          "r_v5": {
+            "absorbed": [
+              "nbv_fyp_decline",
+              "short_term_investment_variance",
+              "convertible_put_2027_2028"
+            ],
+            "residual": "偿付能力仍高于已披露的50%与100%底线。残余只覆盖低于模型里10%下台阶的减派尾部，不覆盖下台阶本身。",
+            "loss": [
+              0.115661,
+              1.9893692
+            ],
+            "sizing": "下界是在已建模10%台阶之外再压缩0.10元人民币的末期股息，按1.15661折0.115661港元。寿险下季核心充足率预测132.16%，仍远高于50%。上界是少派一笔尚未宣布的1.72元末期、不折现，合1.9893692港元。3%收费落在这段里。不把另一套偿付情景再乘进这3%。",
+            "counter": "若下一季寿险核心充足率预测回到137%以上且末期股息仍按已审计2.70元的节奏宣布，尾部幅度收窄，但本轮不因此把3%改成0。"
+          }
+        },
+        "discount_diagnostics": {
+          "status": "observed",
+          "rows": [
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "d_base",
+              "v50": 38.64089026614718,
+              "p1": 35.607580380254625,
+              "loss": [
+                0.2438838493034596,
+                1.0674758115772947
+              ],
+              "final_rate": 0.05,
+              "business_rate": 0.05,
+              "declared_basis": 38.64089026614718,
+              "priced": 1.932044513307359,
+              "comparison": "above",
+              "v50_reference": 1.932044513307359,
+              "business_impact": 1.8740831779081382,
+              "removed_fixed": 1.8740831779081382,
+              "reference_flag": "above",
+              "impact_flag": "above",
+              "review": "explain_excess"
+            },
+            {
+              "quote": "base",
+              "scenario": "base",
+              "key": "r_v5",
+              "v50": 38.64089026614718,
+              "p1": 35.607580380254625,
+              "loss": [
+                0.115661,
+                1.9893692
+              ],
+              "final_rate": 0.03,
+              "business_rate": 0.03,
+              "declared_basis": 38.64089026614718,
+              "priced": 1.1592267079844154,
+              "comparison": "within",
+              "v50_reference": 1.1592267079844154,
+              "business_impact": 1.1012653725851946,
+              "removed_fixed": 1.1012653725851946,
+              "reference_flag": "within",
+              "impact_flag": "within"
+            }
+          ],
+          "pricing": [
+            {
+              "quote": "base",
+              "base_v50": 38.64089026614718,
+              "scenario": "base",
+              "selected_v50": 38.64089026614718,
+              "scenario_reduction": 0.0,
+              "retained": 0.9215,
+              "explicit_discount": 0.0785,
+              "effective_reduction": 0.0785,
+              "unrounded_p1": 35.607580380254625,
+              "quoted_p1": 35.608
+            }
+          ]
+        },
+        "p1": 35.608,
+        "p1_unrounded": 35.607580380254625,
+        "t1_raw": 35.736,
+        "t1_eligible": 35.736,
+        "holding": {
+          "years": 4.0,
+          "rate": 0.09,
+          "payouts": [
+            [
+              0.5639972621492129,
+              1.9893692
+            ],
+            [
+              0.8186173853524983,
+              1.1334778
+            ],
+            [
+              1.566050650239562,
+              1.9893692
+            ],
+            [
+              1.8206707734428473,
+              1.1334778
+            ],
+            [
+              2.565366187542779,
+              1.9893692
+            ],
+            [
+              2.8199863107460645,
+              1.1334778
+            ],
+            [
+              3.564681724845996,
+              1.9893692
+            ],
+            [
+              3.8193018480492813,
+              1.1334778
+            ]
+          ],
+          "support_basis": "2026中期报告分红表载明2025年普通股息每股2.70元。其中2026年中期0.98元已于2026-09-02除息。没有新证据时，2026年末期只保留1.72元，其后各年维持1.72加0.98。S按2031至2130年的7月15日与10月16日实际天数折现。exit与S相同，因为支持界限就是这条不增长路径，而V50另用1.5%增长。",
+          "counter": "若只有期末支持价值下降，连续边界同向下移，取整后复评起点可以持平。这里的下降只来自期末以后的普通股息从2.70元改到已披露序列低端2.38元，窗口内派息、期限、回报、税费和汇率都不变。另行多派是联动而不是同一方向：2026年末期增加0.10元人民币并从支持末值扣除等额港元后，现金提前，连续边界上升，净影响已重算，不改本轮报价。仅上移支持末值时连续边界同向上移，取整后复评起点可以持平。利润变化不能直接决定复评起点。",
+          "upper": 58.762,
+          "upper_quoted_match": true,
+          "continuous_recomputed": 35.73536798671938,
+          "cash_review": {
+            "payments": [
+              {
+                "id": "fy2026-final",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2026年末期普通股息",
+                "status": "forecast",
+                "ex_date": "2027-06-02",
+                "pay_date": "2027-07-15",
+                "window": "首年",
+                "cash": 1.9893692,
+                "cumulative": 1.9893692,
+                "available": 5.301051125878807
+              },
+              {
+                "id": "fy2027-interim",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2027年中期普通股息",
+                "status": "forecast",
+                "ex_date": "2027-09-02",
+                "pay_date": "2027-10-16",
+                "window": "首年",
+                "cash": 1.1334778,
+                "cumulative": 3.122847,
+                "available": 5.301051125878807
+              },
+              {
+                "id": "fy2027-final",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2027年末期普通股息",
+                "status": "forecast",
+                "ex_date": "2028-06-02",
+                "pay_date": "2028-07-15",
+                "window": "以后",
+                "cash": 1.9893692,
+                "cumulative": 5.1122162,
+                "available": 8.53825624768241
+              },
+              {
+                "id": "fy2028-interim",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2028年中期普通股息",
+                "status": "forecast",
+                "ex_date": "2028-09-02",
+                "pay_date": "2028-10-16",
+                "window": "以后",
+                "cash": 1.1334778,
+                "cumulative": 6.245694,
+                "available": 8.53825624768241
+              },
+              {
+                "id": "fy2028-final",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2028年末期普通股息",
+                "status": "forecast",
+                "ex_date": "2029-06-02",
+                "pay_date": "2029-07-15",
+                "window": "以后",
+                "cash": 1.9893692,
+                "cumulative": 8.2350632,
+                "available": 11.775461369486012
+              },
+              {
+                "id": "fy2029-interim",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2029年中期普通股息",
+                "status": "forecast",
+                "ex_date": "2029-09-02",
+                "pay_date": "2029-10-16",
+                "window": "以后",
+                "cash": 1.1334778,
+                "cumulative": 9.368541,
+                "available": 11.775461369486012
+              },
+              {
+                "id": "fy2029-final",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2029年末期普通股息",
+                "status": "forecast",
+                "ex_date": "2030-06-02",
+                "pay_date": "2030-07-15",
+                "window": "以后",
+                "cash": 1.9893692,
+                "cumulative": 11.3579102,
+                "available": 15.012666491289615
+              },
+              {
+                "id": "fy2030-interim",
+                "payer": "中国平安保险（集团）股份有限公司",
+                "period": "2030年中期普通股息",
+                "status": "forecast",
+                "ex_date": "2030-09-02",
+                "pay_date": "2030-10-16",
+                "window": "以后",
+                "cash": 1.1334778,
+                "cumulative": 12.491388,
+                "available": 15.012666491289615
+              }
+            ],
+            "total": 12.491388,
+            "first_year_min": 3.122847,
+            "first_year_max": 3.122847,
+            "first_year_count": 2,
+            "continuous": 35.73536798671938,
+            "branches": [
+              {
+                "condition": "期末以后普通股息由2.70元改为已披露序列低端2.38元，窗口内派息不变",
+                "direction": "down",
+                "paths": [
+                  {
+                    "continuous": 32.73513039917276,
+                    "delta": -3.0002375875466254,
+                    "grid_change": -3.0
+                  }
+                ]
+              },
+              {
+                "condition": "2026年末期增加0.10元人民币，并从支持末值扣除等额港元",
+                "direction": "up",
+                "paths": [
+                  {
+                    "continuous": 35.76360466190987,
+                    "delta": 0.028236675190490022,
+                    "grid_change": 0.028
+                  }
+                ]
+              },
+              {
+                "condition": "2026年下半年子公司上收金额仍未披露",
+                "direction": "unknown",
+                "paths": []
+              }
+            ]
+          },
+          "checked": {
+            "lower_required_exit": 31.49822494974941,
+            "previous_required_exit": 35.73296977974941,
+            "required_exit": 35.73438136135941,
+            "upper_required_exit": 68.2374595132194,
+            "support_exit": 35.73348922303522,
+            "supported_pv": 35.73536798671938,
+            "direction": {
+              "base": {
+                "support_exit": 35.73348922303522,
+                "continuous": 35.73536798671938,
+                "first_grid": 35.736
+              },
+              "lower": {
+                "support_exit": 34.73348922303522,
+                "continuous": 35.02694277565419,
+                "first_grid": 35.027
+              },
+              "higher": {
+                "support_exit": 36.73348922303522,
+                "continuous": 36.44379319778458,
+                "first_grid": 36.444
+              },
+              "per_unit": 0.7084252110651966
+            }
+          }
+        },
+        "base_range_pct": [
+          3.0,
+          8.0
+        ],
+        "cash_assumptions": "续持股东从2026-12-21起没有2025年末期和2026年中期的新增权利，这两笔都已除息。未来八笔按历史月份预测，税前，汇率用1.15661，股本用2026-11-30的18,107,641,995股。零派息没有依据。留存不在八笔之外再付给股东。与V50的差别是持有路径不使用1.5%增长。"
+      },
+      "comparison": {
+        "v50_spread_pct": 10.149840842628297,
+        "v50_unrounded_spread_pct": 10.15095782300449,
+        "p1_spread_pct": 4.572552935302928,
+        "t1_raw_spread_pct": 31.769084396686814,
+        "t1_eligible_spread_pct": 31.769084396686814,
+        "d_base_delta_pp": -15.0,
+        "composite_delta_pp": -12.15,
+        "v50_contribution": -3.3762234224360532,
+        "discount_contribution": 4.933155211092898
+      },
+      "dsh": {
+        "policy": "base-divergence/v3",
+        "reasons": [
+          "t1_gap_gt_20pct"
+        ],
+        "route_status": "triggered",
+        "status": "completed",
+        "dispatched": 1,
+        "manifest": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/dsh/queue-result.json",
+          "sha256": "38938176d634411f9098257ee265ef116b6f21173bb6dd2d100696d25833795c"
+        },
+        "report": {
+          "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-dsh.md",
+          "sha256": "c888ca96f5e98d63e82fbc2fb96369f83a466088040c5af774f1cd83987af147"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-dsh.json",
+          "sha256": "7c831a9c3f9fa8bcb8222a9a655931b88fc4d69193bc3fe98b51127df20e5974"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/HK-02318/dsh-review-comparison.json",
+          "sha256": "2a9d4bc258a5a2d12202b60017842187d6726184de401b14df18d09733cfa841"
+        }
+      },
+      "assessment": "T1 由派息持续能力与年限分歧触发。显式基础折扣超出已量化损失，诊断提示不作退回依据。"
+    }
+  ],
+  "differences": {
+    "v50": {
+      "v11": {
+        "n": 5,
+        "median_abs": 9.308807134894092,
+        "mean_abs": 25.48061199336971,
+        "grok_higher": 0,
+        "grok_lower": 5,
+        "unit": "pct"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 8.861786367497983,
+        "mean_abs": 8.34738844346016,
+        "grok_higher": 3,
+        "grok_lower": 2,
+        "unit": "pct"
+      },
+      "median_change_pp": -0.4470207673961095
+    },
+    "v50_unrounded": {
+      "v11": {
+        "n": 5,
+        "median_abs": 9.311244683940137,
+        "mean_abs": 25.47888891745454,
+        "grok_higher": 0,
+        "grok_lower": 5,
+        "unit": "pct"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 8.861937618087083,
+        "mean_abs": 8.35685526019691,
+        "grok_higher": 3,
+        "grok_lower": 2,
+        "unit": "pct"
+      },
+      "median_change_pp": -0.4493070658530538
+    },
+    "d_base_pct": {
+      "v11": {
+        "n": 5,
+        "median_abs": 3.7281873842974695,
+        "mean_abs": 5.462189302900545,
+        "grok_higher": 5,
+        "grok_lower": 0,
+        "unit": "pp"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 7.15,
+        "mean_abs": 8.489890760320451,
+        "grok_higher": 1,
+        "grok_lower": 4,
+        "unit": "pp"
+      },
+      "median_change_pp": 3.421812615702531
+    },
+    "composite_pct": {
+      "v11": {
+        "n": 5,
+        "median_abs": 8.362942997287822,
+        "mean_abs": 7.643331702900545,
+        "grok_higher": 4,
+        "grok_lower": 1,
+        "unit": "pp"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 9.804748041230152,
+        "mean_abs": 10.64178279824603,
+        "grok_higher": 0,
+        "grok_lower": 5,
+        "unit": "pp"
+      },
+      "median_change_pp": 1.4418050439423293
+    },
+    "p1": {
+      "v11": {
+        "n": 5,
+        "median_abs": 22.029624960605105,
+        "mean_abs": 34.71388113924578,
+        "grok_higher": 0,
+        "grok_lower": 5,
+        "unit": "pct"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 16.003721795766456,
+        "mean_abs": 13.810095070789258,
+        "grok_higher": 5,
+        "grok_lower": 0,
+        "unit": "pct"
+      },
+      "median_change_pp": -6.025903164838649
+    },
+    "t1_raw": {
+      "v11": {
+        "n": 5,
+        "median_abs": 27.136708341873334,
+        "mean_abs": 59.607090173017646,
+        "grok_higher": 0,
+        "grok_lower": 5,
+        "unit": "pct"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 11.639728884254431,
+        "mean_abs": 12.820756838019332,
+        "grok_higher": 1,
+        "grok_lower": 4,
+        "unit": "pct"
+      },
+      "median_change_pp": -15.496979457618902
+    },
+    "t1_eligible": {
+      "v11": {
+        "n": 2,
+        "median_abs": 43.71838093115866,
+        "mean_abs": 43.71838093115866,
+        "grok_higher": 0,
+        "grok_lower": 2,
+        "unit": "pct"
+      },
+      "v13": {
+        "n": 5,
+        "median_abs": 11.639728884254431,
+        "mean_abs": 12.820756838019332,
+        "grok_higher": 1,
+        "grok_lower": 4,
+        "unit": "pct"
+      },
+      "median_change_pp": -32.07865204690423
+    }
+  },
+  "baseline_cohort": [
+    {
+      "task_id": "HK-01357",
+      "name": "美图公司",
+      "strategy": "non_dividend",
+      "grok_t1": "unresolved",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ]
+    },
+    {
+      "task_id": "SZ-002415",
+      "name": "海康威视",
+      "strategy": "dividend",
+      "grok_t1": "unresolved",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ]
+    },
+    {
+      "task_id": "HK-00992",
+      "name": "联想集团",
+      "strategy": "non_dividend",
+      "grok_t1": "holding_return",
+      "reasons": [
+        "p1_gap_gt_15pct"
+      ]
+    },
+    {
+      "task_id": "SZ-000977",
+      "name": "浪潮信息",
+      "strategy": "non_dividend",
+      "grok_t1": "unresolved",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ]
+    },
+    {
+      "task_id": "SH-601058",
+      "name": "赛轮轮胎",
+      "strategy": "non_dividend",
+      "grok_t1": "holding_return",
+      "reasons": [
+        "t1_gap_gt_20pct"
+      ]
+    }
+  ],
+  "grok_funnel": {
+    "dispatches": 5,
+    "preflight_before_submit": {
+      "numerator": 5,
+      "denominator": 5,
+      "pct": 100.0
+    },
+    "complete_calls": 7,
+    "first_preflight_pass": {
+      "numerator": 4,
+      "denominator": 5,
+      "pct": 80.0
+    },
+    "one_round_fix_if_first_failed": {
+      "numerator": 1,
+      "denominator": 1,
+      "pct": 100.0
+    },
+    "preflight_recheck_after_pass": 1,
+    "preflight_hash_matching": {
+      "numerator": 5,
+      "denominator": 5,
+      "pct": 100.0
+    },
+    "formal_submissions": 5,
+    "first_official_pass": {
+      "numerator": 5,
+      "denominator": 5,
+      "pct": 100.0
+    },
+    "first_t1_pass": {
+      "numerator": 5,
+      "denominator": 5,
+      "pct": 100.0
+    },
+    "first_both": {
+      "numerator": 5,
+      "denominator": 5,
+      "pct": 100.0
+    },
+    "first_dispatch_no_delivery": 0,
+    "unresolved": 0,
+    "not_reviewed": 0,
+    "no_quote": 0,
+    "insufficient_execution_evidence": 0,
+    "other_purpose": 0,
+    "review_failed": 0,
+    "formal_retries": 0,
+    "post_retry_pass": 0,
+    "final_accepted": 5,
+    "final_holding_return": 5,
+    "prior_first_official_pass": {
+      "numerator": 5,
+      "denominator": 5,
+      "pct": 100.0
+    },
+    "prior_first_t1_pass": {
+      "numerator": 2,
+      "denominator": 5,
+      "pct": 40.0
+    }
+  },
+  "routing": {
+    "decidable": 5,
+    "triggered": {
+      "numerator": 4,
+      "denominator": 5,
+      "pct": 80.0
+    },
+    "p1_only": 3,
+    "t1_only": 1,
+    "both": 0,
+    "other": 0,
+    "skipped": 1,
+    "dispatched": 4,
+    "completed": 4,
+    "failed": 0,
+    "quota_fallback": 0,
+    "unpaired": 0,
+    "prior": {
+      "decidable": 5,
+      "triggered": 5,
+      "triggered_pct": 100,
+      "completed": 4,
+      "failed": 1,
+      "quota_fallback": 0,
+      "withheld_vs_quoted": 0,
+      "missing": 0
+    }
+  },
+  "cash_checks": {
+    "codex": {
+      "direction_counts": {
+        "up": 4,
+        "down": 3,
+        "unknown": 3,
+        "flat": 1
+      },
+      "count": 11,
+      "paths": 8,
+      "payments": 10,
+      "first_year": 10
+    },
+    "grok": {
+      "direction_counts": {
+        "down": 5,
+        "up": 5,
+        "unknown": 3,
+        "flat": 1
+      },
+      "count": 14,
+      "paths": 11,
+      "payments": 21,
+      "first_year": 6
+    }
+  },
+  "discount_parallel_only": {
+    "charges": {
+      "basis_unknown": 3,
+      "within": 11,
+      "above": 1
+    },
+    "explain_excess": 2,
+    "pricing_rows": 12,
+    "nonblocking": true
+  },
+  "nuclear_dividends": {
+    "bundle": {
+      "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/bundle.json",
+      "sha256": "e7574807cc29b85295b1f875c9e9be1060ce4c387743804d454bd7a332fb131f"
+    },
+    "components": [
+      {
+        "period": "2025H1",
+        "base_shares": 20526546917,
+        "per_share_cny": "0.02",
+        "amount_cny": "410530938.34",
+        "document": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025H1.pdf",
+          "sha256": "4f7634d6683c34b5f8ccd525393f551324b6901614dda44fab1a2bdde3f58369"
+        },
+        "archived_text": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025H1.txt",
+          "sha256": "198260dfc8b3f07f8bb61ddfc44fc154d1dd9f9a4a4699e378bc0fd36d116e3d"
+        },
+        "lines": [
+          36,
+          37
+        ]
+      },
+      {
+        "period": "2025FY",
+        "base_shares": 20513989817,
+        "per_share_cny": "0.16",
+        "amount_cny": "3282238370.72",
+        "document": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025FY.pdf",
+          "sha256": "2ec527667441b41de8fd7def65cf9abca214e5bed04a28131e5c64041e899489"
+        },
+        "archived_text": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025FY.txt",
+          "sha256": "25211ae334eaa3f89d7082072ae64c797e2b36d2b3a23c156ce904e4dc2cb1d6"
+        },
+        "lines": [
+          36,
+          37
+        ]
+      },
+      {
+        "period": "2026H1",
+        "base_shares": 20513989817,
+        "per_share_cny": "0.02",
+        "amount_cny": "410279796.34",
+        "document": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2026H1.pdf",
+          "sha256": "8f39770d2840907fa5d4ef33245ce017337d5f777e8f7ea07fb8baa5ccbcead1"
+        },
+        "archived_text": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2026H1.txt",
+          "sha256": "9da8e697b1355032119087c6b9a03fa8045f759e96b8c4ed7826e31bd99ed093"
+        },
+        "lines": [
+          49,
+          50
+        ]
+      }
+    ],
+    "gross_cny": "4103049105.40",
+    "grok_report_line": 71,
+    "review_flagged": true
+  },
+  "exceptions": [
+    {
+      "task_id": "SZ-300760",
+      "generator": "grok",
+      "lines": [
+        79,
+        238,
+        438,
+        450,
+        729,
+        778
+      ],
+      "finding": "复算表与风险说明部分文字写3.5%，审计值及实际P1采用0.35%。按原数所扣每股0.598922元。R14提示由否定句触发，修订只涉及一处文字。"
+    },
+    {
+      "task_id": "SH-601985",
+      "generator": "grok",
+      "lines": [
+        65,
+        71
+      ],
+      "finding": "收入成本单位由原端自行改正后再检。已实施三次股利合计写为约4.10亿元，冻结公告合计约41.03亿元。T1审核已提示该错误，预测未使用此合计。"
+    },
+    {
+      "task_id": "HK-02318",
+      "generator": "grok",
+      "lines": [
+        217,
+        219
+      ],
+      "finding": "按已声明基数，5%基础折扣超过已量化汇率与时点误差的上限。原端解释了缺口，超额未定量支持。"
+    },
+    {
+      "task_id": "SZ-300760",
+      "generator": "codex",
+      "finding": "低中高三档未声明折扣诊断基数。高档按参考基数测得金额超过共用损失上限，待核对分档口径。"
+    }
+  ],
+  "verification": {
+    "read_only": true,
+    "method_match": 8,
+    "original_dispatches": 14,
+    "paired_seals": 5,
+    "rechecked_primary_reports": 10,
+    "accepted_first_grok": 5,
+    "purpose_receipts_checked": 10,
+    "route_decisions_replayed": 5,
+    "third_reports_with_price_map": 4,
+    "control_inputs_matched": true,
+    "p1_recomputed": true,
+    "t1_adjacent_and_upper_checked": true,
+    "preflight_reverse_hash_verified": 2,
+    "raw_evidence_not_republished": true,
+    "cross_checks": {
+      "sha256_refs": 160,
+      "schedule_lines": 43,
+      "links": 98,
+      "preflight_event_lines": 14,
+      "medians_recomputed": 7
+    }
+  }
+}
