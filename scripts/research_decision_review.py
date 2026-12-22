@@ -31,6 +31,8 @@ DISPOSITIONS = dict(normal='继续持有', review_required='复核持仓', unkno
                     invalidated='持有逻辑失效，评估减仓或退出', exit_required='要求退出')
 DISPOSITION_FIELDS = {'status', 'reason', 'thesis', 'evidence', 'reduce_if', 'exit_if', 'next_review', 'counterevidence'}
 PREFLIGHT_MARKER = b'<!-- stock-delivery-preflight: v1 -->'
+NUMERIC_MARKER = b'<!-- stock-numeric-review: v1 -->'
+CLAIMS_MARKER = b'<!-- stock-t1-claims: v1 -->'
 FENCE = '```stock-review-v1'
 START, END = '<stock_control_inputs>', '</stock_control_inputs>'
 
@@ -136,7 +138,10 @@ def verify_launch(methods, prior, task, valuation_day):
 
 
 def holding_method(canonical):
-    if b'stock-holding-disposition:' not in canonical and b'-common-v14-' not in canonical:
+    # Both historical v14 variants exist. A numeric-only snapshot did not
+    # capture holding proofs and must never query the live ledger on replay.
+    legacy = b'-common-v14-' in canonical and b'stock-numeric-review:' not in canonical
+    if not legacy and b'stock-holding-disposition:' not in canonical and b'-holding-v1' not in canonical:
         return False
     require(canonical.splitlines().count(HOLDING_MARKER) == canonical.count(b'stock-holding-disposition:') == 1,
             'missing, duplicated or unsupported holding disposition marker')
@@ -174,7 +179,17 @@ def bind_method(canonical, prior):
     disposition = holding_method(canonical)
     if disposition:
         prior = dict(prior, holding_disposition='v1')
-    preflight = disposition or b'stock-delivery-preflight:' in canonical or b'-common-v13-' in canonical
+    claims = b'stock-t1-claims:' in canonical or b'-common-v15-' in canonical
+    if claims:
+        require(lines.count(CLAIMS_MARKER) == canonical.count(b'stock-t1-claims:') == 1,
+                'missing, duplicated or unsupported T1 claims marker')
+        prior = dict(prior, t1_claims='v1')
+    numeric = claims or b'stock-numeric-review:' in canonical
+    if numeric:
+        require(lines.count(NUMERIC_MARKER) == canonical.count(b'stock-numeric-review:') == 1,
+                'missing, duplicated or unsupported numeric review marker')
+        prior = dict(prior, numeric_review='v1')
+    preflight = numeric or disposition or b'stock-delivery-preflight:' in canonical or b'-common-v13-' in canonical
     if preflight:
         require(lines.count(PREFLIGHT_MARKER) == canonical.count(b'stock-delivery-preflight:') == 1,
                 'missing, duplicated or unsupported delivery preflight marker')
@@ -182,7 +197,8 @@ def bind_method(canonical, prior):
     if preflight or b'stock-t1-cash:' in canonical or b'-common-v12-' in canonical:
         require(lines.count(research_t1_cash.MARKER) == canonical.count(b'stock-t1-cash:') == 1,
                 'missing, duplicated or unsupported T1 cash marker')
-        version = b'-common-v14-' if disposition else b'-common-v13-' if preflight else b'-common-v12-'
+        version = (b'-common-v15-' if claims else b'-common-v14-' if numeric or disposition else
+                   b'-common-v13-' if preflight else b'-common-v12-')
         require(not any(b'investment-method-version:' in line and version not in line for line in lines),
                 'T1 cash and method version disagree')
         require(lines.count(selection.DIRECTION_MARKER) == 1, 'T1 cash requires direction')
@@ -198,7 +214,9 @@ def bind_method(canonical, prior):
 
 
 def for_task(canonical, task, snapshot=None, valuation_day=None):
-    if (not holding_method(canonical) and b'stock-delivery-preflight:' not in canonical and b'-common-v13-' not in canonical and
+    if (not holding_method(canonical) and b'stock-t1-claims:' not in canonical and b'-common-v15-' not in canonical and
+            b'stock-numeric-review:' not in canonical and b'-common-v14-' not in canonical and
+            b'stock-delivery-preflight:' not in canonical and b'-common-v13-' not in canonical and
             b'stock-t1-cash:' not in canonical and b'-common-v12-' not in canonical and
             not set(canonical.splitlines()).intersection({MARKER, selection.MARKER, selection.DIRECTION_MARKER})):
         return None
@@ -230,12 +248,18 @@ def common_inputs(prior):
     require(prior.get('delivery_preflight') is None or
             (prior.get('delivery_preflight') == 'v1' and prior.get('t1_cash') == 'v1'),
             'unknown delivery preflight or missing T1 cash')
+    require(prior.get('numeric_review') is None or
+            (prior.get('numeric_review') == 'v1' and prior.get('delivery_preflight') == 'v1'),
+            'unknown numeric review or missing delivery preflight')
+    require(prior.get('t1_claims') is None or
+            (prior.get('t1_claims') == 'v1' and prior.get('numeric_review') == 'v1'),
+            'unknown T1 claims version or missing numeric review')
     if 'holding_disposition' in prior or 'holding_proof' in prior:
         require(prior.get('holding_disposition') == 'v1' and prior.get('delivery_preflight') == 'v1',
                 'holding disposition requires delivery preflight')
     return {k: v for k, v in prior.items()
             if k not in ('t1_selection', 't1_direction', 't1_cash', 'delivery_preflight',
-                         'holding_disposition', 'holding_proof')}
+                         'numeric_review', 't1_claims', 'holding_disposition', 'holding_proof')}
 
 
 def without_opinions(meta):
@@ -575,7 +599,24 @@ def verify_visible_cash(report, holding_result):
     require('\n'.join(table) in visible, 'T1 cash: generated table must be visible in section 7')
 
 
-def validate(report, audit, document, prior, *, values=None):
+def _claims():
+    if __package__:
+        from . import research_t1_claims
+    else:
+        import research_t1_claims
+    return research_t1_claims
+
+
+def _numbers():
+    # Older stock-only workspaces intentionally have no numeric module.
+    if __package__:
+        from . import research_numeric_review
+    else:
+        import research_numeric_review
+    return research_numeric_review
+
+
+def validate(report, audit, document, prior, *, values=None, prose=None):
     common_inputs(prior)  # Validate the version pair even on manual or maintenance checks.
     errors = control_errors(prior, audit['constraints'])
     if errors:
@@ -620,6 +661,10 @@ def validate(report, audit, document, prior, *, values=None):
     if 'r22' in sheet:
         projection = check('r22', _r22, sheet['r22'], audit, pm, tick,
                            allow_export=prior.get('delivery_preflight') == 'v1')
+    numeric = None
+    if prior.get('numeric_review'):
+        numeric = check('numeric_review', _numbers().check, report if prose is None else prose,
+                        audit, values, sheet)
     if 'holding' not in sheet:
         raise ValueError(' | '.join(errors))
     holding = sheet['holding']
@@ -630,7 +675,11 @@ def validate(report, audit, document, prior, *, values=None):
     if cash_enabled:
         view = None
         if holding is not None:
-            view = check('cash_review', research_t1_cash.check, holding, document['meta']['valuation_date'], tick)
+            trace = [] if prior.get('t1_claims') else None
+            view = check('cash_review', research_t1_cash.check, holding, document['meta']['valuation_date'],
+                         tick, **({} if trace is None else dict(trace=trace)))
+            if trace is not None and view is not None:
+                check('t1_claims', _claims().check, report, holding, trace)
             if result is not None:
                 result['cash_review'] = view
         if holding is None or view is not None:
@@ -648,6 +697,8 @@ def validate(report, audit, document, prior, *, values=None):
             d = number(audit['discounts'][key]['value'], key)
             impacts[key] = float(number(base, 'P1') * d / (1 - d))
     checked = dict(control_rows=len(prior['constraints']), holding=result, p1_single_removal=impacts)
+    if numeric is not None:
+        checked['numeric_review'] = numeric
     if disposition is not None:
         checked['holding_disposition'] = disposition
     if projection:
@@ -716,14 +767,19 @@ def instructions(prior):
         '并重算upper_required_exit及相应经营条件。估值计算仍用未舍入输入。'
         '折扣观察分列基准、选用情景、显式折扣及相对基准的总变动，零收费也列，不作为改价或退回依据。'
         '可选discount_basis示例 {"base":{"d_base":"v50","r_gov":"net"}}，基数由本端独立说明。\n'
-        if prior.get('delivery_preflight') else '') + _holding_instructions(prior)
+        if prior.get('delivery_preflight') else '') + (_numbers().instructions() if prior.get('numeric_review') else '') + (
+        _claims().instructions() if prior.get('t1_claims') else '') + _holding_instructions(prior)
 
 
 
 if __name__ == '__main__':
     import sys
     template = dict(company='手工研究，另核原始控制', constraints=[])
-    if '--delivery-preflight' in sys.argv:
+    if '--t1-claims' in sys.argv:
+        template['t1_claims'] = 'v1'
+    if '--numeric-review' in sys.argv or 't1_claims' in template:
+        template['numeric_review'] = 'v1'
+    if '--delivery-preflight' in sys.argv or 'numeric_review' in template:
         template['delivery_preflight'] = 'v1'
     if '--t1-cash' in sys.argv or 'delivery_preflight' in template:
         template['t1_cash'] = 'v1'

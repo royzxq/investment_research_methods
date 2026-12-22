@@ -197,7 +197,11 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
                     review_option += ' --t1-cash'
                     if frozen['decision_review'].get('delivery_preflight'):
                         render_option = ' --delivery-preflight'
+                        if frozen['decision_review'].get('numeric_review'):
+                            render_option += ' --numeric-review'
                         review_option += render_option
+                        if frozen['decision_review'].get('t1_claims'):
+                            review_option += ' --t1-claims'
                         render = 'python3 scripts/research_consistency.py render' + d5_option
                         guide = guide.replace(render + ' ', render + render_option + ' ')
         if 'holding_proof' in frozen['decision_review']:

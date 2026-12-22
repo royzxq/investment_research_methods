@@ -575,6 +575,10 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
                 flag += ' --t1-cash'
                 if decision_review.get('delivery_preflight'):
                     prefix += '本批 research_consistency.py render 和 check 均另加 --delivery-preflight，保留审计原数。\n'
+                    if decision_review.get('numeric_review'):
+                        prefix += '本批 render 和 check 再加 --numeric-review。必须对完整报告执行 check。\n'
+                    if decision_review.get('t1_claims'):
+                        prefix += '仅完整报告 check 追加 --t1-claims，核对本端留存去向和反证取整。\n'
                 currency = 'HKD' if task['code'].endswith('.HK') else 'CNY'
                 prefix += (f"有T1报价时将本端复算表JSON用 python3 scripts/research_t1_cash.py 表.json "
                            f"--as-of {request['valuation_date']} --currency {currency} --table 生成的整段原样放在价格节复算表前。\n")
@@ -2077,6 +2081,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         review_extra['holding'] = sheet['holding']
                         if frozen['decision_review'].get('t1_cash'):
                             review_extra['cash_review'] = audit_result['decision_review']['holding']['cash_review']
+                        if frozen['decision_review'].get('t1_claims'):
+                            review_extra['t1_claims'] = True
                         if frozen['decision_review'].get('t1_direction'):
                             review_extra['direction'] = audit_result['decision_review']['holding']['selection']['direction']
                     purpose = research_quote_review.review_t1_purpose(

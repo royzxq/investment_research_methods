@@ -818,7 +818,8 @@ def validate_report(report, document, *, root=None, expected_baseline=None, requ
         import research_acceptance
     # Explicit new blocks are never ignored by a legacy/default check.
     if require_acceptance or research_acceptance.START in report or research_acceptance.END in report:
-        result['acceptance'] = research_acceptance.validate(report, audit, root=root)
+        result['acceptance'] = research_acceptance.validate(
+            report, audit, root=root, numeric_review=bool((decision_review or {}).get('numeric_review')))
     if decision_review is not None:
         try:
             from . import research_decision_review
@@ -912,6 +913,8 @@ def main(argv=None):
     parser.add_argument('--require-lifecycle', action='store_true', help='new controls semantics; legacy check remains readable')
     parser.add_argument('--require-acceptance', action='store_true', help='new evidence/all-of gate; preserve legacy checks')
     parser.add_argument('--d5-instances', action='store_true', help='apply D5 stages to named plans for d5-instance-stage v1')
+    parser.add_argument('--t1-claims', action='store_true', help='check T1 retained cash and counterfactual quotes in the report')
+    parser.add_argument('--numeric-review', action='store_true', help='check explicit numeric claims and R14 context')
     parser.add_argument('--delivery-preflight', action='store_true', help='use exact decimal audit rendering and report the P1 scenario bridge')
     parser.add_argument('--t1-cash', action='store_true', help='verify distribution ledger and joint T1 branches')
     parser.add_argument('--t1-direction', action='store_true', help='also verify the holding counter direction')
@@ -930,6 +933,11 @@ def main(argv=None):
             return
         require(args.price_map is not None, 'check/render requires --price-map')
         document = load_json(args.price_map)
+        if args.t1_claims:
+            require(args.command == 'check', '--t1-claims requires a complete report, use check')
+            args.numeric_review = True
+        if args.numeric_review:
+            args.delivery_preflight = True
         if args.command == 'check':
             require(args.report is not None, 'check requires --report')
             prior = None
@@ -972,6 +980,10 @@ def main(argv=None):
                     else:
                         prior.update(holding_disposition='v1', holding_proof=research_decision_review.live_proof(
                             args.root, meta['code'], meta['valuation_date']))
+                if args.numeric_review:
+                    prior['numeric_review'] = 'v1'
+                if args.t1_claims:
+                    prior['t1_claims'] = 'v1'
                 if args.delivery_preflight:
                     prior['delivery_preflight'] = 'v1'
                 if args.t1_cash:
@@ -987,14 +999,22 @@ def main(argv=None):
         else:
             require(args.audit is not None, 'render requires --audit')
             audit = load_json(args.audit)
+            values = {}
             rendered = render_report_block(audit, document, root=args.root, d5_instances=args.d5_instances,
-                                           exact=args.delivery_preflight)
+                                           exact=args.delivery_preflight, values_out=values)
+            if args.numeric_review:
+                if __package__:
+                    from . import research_numeric_review
+                else:
+                    import research_numeric_review
+                research_numeric_review.check(rendered, audit, values)
             if args.acceptance is not None:
                 try:
                     from . import research_acceptance
                 except ImportError:
                     import research_acceptance
-                rendered += '\n\n' + research_acceptance.render_block(load_json(args.acceptance), audit, root=args.root)
+                rendered += '\n\n' + research_acceptance.render_block(
+                    load_json(args.acceptance), audit, root=args.root, numeric_review=args.numeric_review)
             print(rendered)
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, 'Research consistency failed: ' + str(exc) + '\n')

@@ -87,6 +87,34 @@ def report_for(document, audit, gate, *, prose='', untrusted=False, root=None):
 
 
 class ResearchAcceptanceTests(unittest.TestCase):
+    def test_numeric_method_distinguishes_r14_reference_from_evidence(self):
+        doc, audit, gate = fixture()
+        rule = add_rule(doc, audit, gate, 'MARGIN', ['add'],
+                        reason='只取消追加，也不使用油价或R14字样。')
+        with self.assertRaisesRegex(ValueError, 'contradicts active R14'):
+            acceptance.render_block(gate, audit)
+        block = acceptance.render_block(gate, audit, numeric_review=True)
+        acceptance.validate(block, audit, numeric_review=True)
+        gate['r14'].update(applicability='unknown', stress_test='unknown', constraint_ids=['MARGIN'])
+        with self.assertRaisesRegex(ValueError, 'own R14 claim'):
+            acceptance.validate_claims(gate, audit, numeric_review=True)
+        rule['reason'] = '与R14无关。另一项R14缺关键证据。'
+        acceptance.validate_claims(gate, audit, numeric_review=True)
+        gate['r14'].update(applicability='not_applicable', stress_test='not_applicable', constraint_ids=[])
+        for text in ('与R14无关。另一项R14缺关键证据。', 'R14不通过', '不排除R14压力',
+                     '没有R14数据', 'R14尚不能判定', 'R14不适用的说法缺证', 'r14 资料未到'):
+            rule['reason'] = text
+            with self.assertRaisesRegex(ValueError, 'contradicts active R14'):
+                acceptance.render_block(gate, audit, numeric_review=True)
+        for text in ('本项与R14无关。', 'R14不适用，另有限制。', '不涉及R14。', '编号R140'):
+            rule['reason'] = text
+            acceptance.render_block(gate, audit, numeric_review=True)
+
+        doc, audit, gate = fixture()
+        add_rule(doc, audit, gate, 'OIL_R14_GAP', ['add'], reason='与R14无关。')
+        with self.assertRaisesRegex(ValueError, 'contradicts active R14'):
+            acceptance.render_block(gate, audit, numeric_review=True)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

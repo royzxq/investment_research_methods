@@ -71,6 +71,10 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
     helpers.extend('research_' + k for k in ('t1_selection', 't1_cash') if prior.get(k))
     if prior.get('delivery_preflight'):
         helpers.extend(research_grok_preflight.MODULES)
+        if prior.get('numeric_review'):
+            helpers.append('research_numeric_review')
+        if prior.get('t1_claims'):
+            helpers.append('research_t1_claims')
     if retry:
         ledger = _strict_json(regular_bytes(folder.parent, 'runner/workspace-inputs.json'), 'original workspace inputs')
     for module in helpers:
@@ -376,6 +380,7 @@ def render_cash_section(section, as_of, currency):
 def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations):
     draft = _strict_json(raw, 'Grok draft')
     preflight = (frozen.get('decision_review') or {}).get('delivery_preflight')
+    numeric = bool((frozen.get('decision_review') or {}).get('numeric_review'))
     stock_price_map.fields(draft, set(DRAFT_KEYS), 'Grok draft')
     if preflight:
         # Keep the strict UTF-8, duplicate and nonfinite checks above. Only the
@@ -486,11 +491,13 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
         except FIELD_ERRORS as exc:
             failures.append(f'cash: {exc}')
         try:
-            research_decision_review.validate(sections[7], audit, document, frozen['decision_review'], values=values)
+            research_decision_review.validate(
+                sections[7], audit, document, frozen['decision_review'], values=values,
+                prose='\n'.join(sections) if numeric else None)
         except FIELD_ERRORS as exc:
             failures.append(f'stock-review-v1: {exc}')
     try:
-        sections[7] += '\n\n' + research_acceptance.render_block(acceptance, audit, root=root)
+        sections[7] += '\n\n' + research_acceptance.render_block(acceptance, audit, root=root, numeric_review=numeric)
     except FIELD_ERRORS + (OSError,) as exc:
         failures.append(f'r14: {exc}')
     if failures:

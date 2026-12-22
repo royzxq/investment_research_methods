@@ -133,7 +133,7 @@ def grid(value, tick, cross):
     return step
 
 
-def joint(branches, case, tick, rows, cross):
+def joint(branches, case, tick, rows, cross, *, trace=None):
     years, rate = number(case['years']), number(case['rate'])
     support = number(case['selection']['support_exit'])
     original = boundary(years, rate, rows, support)
@@ -167,8 +167,14 @@ def joint(branches, case, tick, rows, cross):
             new = boundary(y,h,flow,after)
             delta = new-original
             signs.add('flat' if abs(delta)<=EPS else 'up' if delta>0 else 'down')
+            rounded = grid(new, tick, cross)
+            if trace is not None:
+                # Keep exact cash changes and quotes local to this validation.
+                trace.append(dict(branch=i, path=j, condition=name, start=start,
+                                  continuous=new, quote=rounded, delta=delta,
+                                  support_change=after-support, before=rows, after=flow))
             checks.append(dict(continuous=finite(new), delta=finite(delta),
-                               grid_change=finite(grid(new,tick,cross)-start)))
+                               grid_change=finite(rounded-start)))
         direction = next(iter(signs)) if len(signs)==1 else 'unknown'
         if direction == 'unknown':
             text(branch.get('gap'), loc+'.gap')
@@ -178,7 +184,7 @@ def joint(branches, case, tick, rows, cross):
     return finite(original), results
 
 
-def check(case, as_of, tick):
+def check(case, as_of, tick, *, trace=None):
     try:
         with localcontext() as ctx:
             ctx.prec = 36
@@ -194,7 +200,7 @@ def check(case, as_of, tick):
                 latest = payment[-1] if isinstance(payment, list) else payment
                 require((iso(latest) - iso(as_of)).days <= number(case['years'])*number(data['day_basis'])+1,
                         f'events[{i}] payment window extends past holding period: split paths or document gap')
-            result['continuous'], result['branches'] = joint(data['branches'],case,tick,rows,data['equality']=='cross')
+            result['continuous'], result['branches'] = joint(data['branches'],case,tick,rows,data['equality']=='cross',trace=trace)
             return result
     except (DecimalException, OverflowError, KeyError, TypeError) as exc:
         raise ValueError('T1 cash: invalid path or arithmetic') from exc

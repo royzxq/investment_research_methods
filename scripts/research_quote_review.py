@@ -47,7 +47,7 @@ def eligible_t1(value, review):
     return value if review is None or review['status'] == 'holding_return' else None
 
 
-def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None, holding=None, direction=None, cash_review=None):
+def review_t1_purpose(generator, value, condition, report, cli, timeout, cancelled, model_options, currency=None, *, usage_log=None, holding=None, direction=None, cash_review=None, t1_claims=False):
     if value is None:
         return dict(value=None, status='no_quote', reason='本轮没有数字T1', citation=None)
     try:
@@ -79,6 +79,13 @@ def review_t1_purpose(generator, value, condition, report, cli, timeout, cancell
                 '核已给定联动仍声称无法判断、重复计入、分支混列或方向错误。定量冲突须指出哪笔、哪个条件及其影响。'
                 '缺关键假设的假想分支可保留未知，不要求给所有未来情形编数。连续边界同向时取整可持平。'
                 '旧材料只核可见内容，不因缺新版格式或字段否定。P1折扣分歧不单独影响T1用途。\n')
+        if t1_claims:
+            prompt += (
+                '按本端反证的前提分别检查正文和表。少派现金仍在期末、已计入经营价值、实际损失或用途未明要分开。'
+                '同一现金不得既加又减或重复计入，不能把经营下修误作少派。逐路径按未舍入边界、原最小单位及'
+                '等号约定核对反证报价。区分连续变化、跨档与基准报价不改。保留有据的不同假设和确实未决的分支。'
+                '区分前瞻盈利所属年度与期末估值时点，核对期限和折现期数。若文字有误但选点可复现，在理由中说明。'
+                '指出影响选点的具体冲突，不因措辞或模型不同拒绝。\n')
         verdict = collect_review(facts, {generator: report},
                                  cli, timeout, cancelled, model_options, prompt=prompt,
                                  **({'usage_log': usage_log} if usage_log else {}))

@@ -93,7 +93,7 @@ class DispositionTests(TestCase):
 
     def test_old_contract_stays_unchanged(self):
         canonical = (runner.ROOT/'framework/investment_framework.md').read_bytes()
-        old = canonical.replace(review.HOLDING_MARKER, b'').replace(b'-common-v14-', b'-common-v13-')
+        old = canonical.replace(review.HOLDING_MARKER, b'').replace(b'-holding-v1', b'')
         prior = review.bind_method(old, dict(constraints=[]))
         self.assertNotIn('holding_disposition', review.instructions(prior))
         for bad in (canonical.replace(review.HOLDING_MARKER, b''), canonical + b'\n' + review.HOLDING_MARKER,

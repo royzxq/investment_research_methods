@@ -122,6 +122,10 @@ DCF审计不增加价格档，不改五项折扣，不将现金流、资本桥�
 
 冻结普通正文含 `stock-delivery-preflight: v1` 时，字段说明、`render` 和最终 `check` 均再加 `--delivery-preflight`，按共享 §6.1 复用十进制输入，比较上沿取报价地图已舍入值并更新所需末值与经营反解。Grok 在本股工作目录提交前用 `python3 -B research_grok_preflight.py agent/grok-draft.json` 试组装，重试路径加 `retry-1/`。按 errors 一并核对并复检。只核当前草稿哈希，不替代正式验收。并行观察见 `decision_review.discount_diagnostics.pricing`，情景降幅与显式折扣按乘法合成，零收费也列，诊断异常不退回。
 
+冻结普通正文含 `stock-t1-claims: v1` 时，字段说明和完整报告 `check` 追加 `--t1-claims`，`render` 保持原参数。Grok 用本股的完整预检核对 §7 和各路径 bridge。按共享 §6.4 对照同笔少派现金的归属与期末价值方向，再按本端原约定逐条核反证取整和是否跨档。基准 T1 与变后档位分列，未决不猜。冲突由原端修订并复检，不替代独立用途审核。
+
+冻结普通正文含 `stock-numeric-review: v1` 时，字段说明、`render` 和 `check` 再加 `--numeric-review`。render 只核提供的审计，必须对完整报告执行 check。Grok 仍运行同一预检命令。按共享 §6.1 对照本端费率及每股金额、元与亿元、各期实际派发额。历史合计同句列公告总额或逐笔列每股额×当期参与股数，缺证不拼合计。按实际语义保留 R14 未解项。折扣金额相对损失区间超界仅作诊断，原端修正数字矛盾后重检。旧冻结不追加。
+
 在原 stock-review-v1 内扩展 holding，数字 T1 逐笔对应 payouts，零笔给依据。可选顶层 discount_basis 按报价键和折扣键记录 v50、net（其余保留率后）或自选基数及来源。诊断结果见 decision_review.discount_diagnostics。数值比较不判定同一经济损失，不得因提示重试或撤回。原有定价、控制和验收不变。
 
 ## 风险唯一归属
