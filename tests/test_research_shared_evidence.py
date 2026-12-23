@@ -422,16 +422,18 @@ class SharedEvidenceTests(unittest.TestCase):
 
 
 
-    def test_default_four_slots_preserve_same_stock_order(self):
-        self.use_four_stocks()
-        with patch.dict(os.environ,{'MOCK_PARALLEL_BARRIER':'4'}):
+    def test_default_five_slots_preserve_same_stock_order(self):
+        self.request['tasks'] = self.tasks
+        parallel.add_listing(self.request_path, self.request, '600887', '伊利股份')
+        self.request_path.write_bytes(runner.encode(self.request))
+        with patch.dict(os.environ,{'MOCK_PARALLEL_BARRIER':'5'}):
             result = scheduler.tick(self.exchange,self.methods,execute=True,
                 clis={'codex':str(self.fake),'dsh':str(self.dsh_cli)},timeout=10,runtime_config=self.config)
         self.assertEqual(result['failures'],[])
         trace = json.loads(self.trace.read_text())
-        self.assertEqual(trace['maximum'],4)
+        self.assertEqual(trace['maximum'],5)
         self.assertEqual(trace['active'],[])
-        self.assertEqual(len(self.seals()),4)
+        self.assertEqual(len(self.seals()),5)
         for task in self.request['tasks']:
             events = [e for e in trace['events'] if e['task_id']==task['task_id']]
             codex_end = next(e['at'] for e in events if e['generator']=='codex' and e['event']=='end')

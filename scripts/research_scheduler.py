@@ -44,7 +44,8 @@ except ImportError:
     from research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 
 DAILY_LIMIT = 5
-MAX_CONCURRENCY = 4
+MAX_CONCURRENCY = 5
+CANDIDATE_PACK_CONCURRENCY = 4
 RESEARCH_INTERVAL = timedelta(days=7)
 LISTING = r'(?:SH|SZ)-\d{6}|HK-\d{5}'
 ZONE = ZoneInfo('Asia/Shanghai')
@@ -464,7 +465,7 @@ def collect_candidate_packs(methods, exchange, now, state, held, records, cancel
         journal(event_log, 'candidate_pack_ready', run_id=run_id, task_id=task_id)
         return None
 
-    with ThreadPoolExecutor(max_workers=min(MAX_CONCURRENCY, len(jobs))) as pool:
+    with ThreadPoolExecutor(max_workers=min(CANDIDATE_PACK_CONCURRENCY, len(jobs))) as pool:
         return True, [failure for failure in pool.map(fetch, jobs) if failure is not None]
 
 
@@ -1207,7 +1208,7 @@ def main(argv=None):
                         help='Explicit nonsecret runtime profile configuration for newly prepared batches')
     parser.add_argument('--timeout-seconds', type=float, default=3600)
     parser.add_argument('--max-concurrency',type=int,choices=range(1,MAX_CONCURRENCY+1),default=MAX_CONCURRENCY,
-                        help='Maximum live research CLI processes across all generators (default: 4)')
+                        help='Maximum live research CLI processes across all generators (default: %(default)s)')
     parser.add_argument('--scheduled',action='store_true',help='Consume the daily check even when no input exists; no later admission today')
     args = parser.parse_args(argv)
     if args.timeout_seconds <= 0:
