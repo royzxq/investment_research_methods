@@ -41,7 +41,7 @@ try:
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
     from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
-    from . import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
+    from . import research_harness, research_runtime, research_brief, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
     from dividend_data import validate_route
     from investment_maintenance import check_adoption_lifecycle, method_fingerprint, select_adopted, validate_handoff
@@ -55,7 +55,7 @@ except ImportError:
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
     import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
-    import research_harness, research_runtime, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
+    import research_harness, research_runtime, research_brief, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_INPUT_BYTES = 10_000_000  # Below Claude Code's documented 10MB stdin limit.
@@ -1043,6 +1043,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                                          evidence_workflow=snapshot.get('evidence_workflow'),
                                                          grok_first=research_runtime.grok_first(runtime_plan),
                                                          synthesis=research_runtime.synthesis_enabled(runtime_plan),
+                                                         briefs=research_runtime.brief_enabled(runtime_plan),
                                                          ai_watchlist=ai_watchlist,
                                                          execution_profile=research_runtime.profile_for_plan(runtime_plan, generator),
                                                          execution_plan_sha256=(snapshot.get('execution_plan') or {}).get('sha256'))
@@ -1311,14 +1312,19 @@ def default_cli(generator, profile=None):
     return shutil.which(research_harness.get_adapter(profile['harness']).executable)
 
 
-def command(cli, generator, folder, root, profile=None, *, workdir=None):
+def command(cli, generator, folder, root, profile=None, *, workdir=None, brief=False):
     profile = research_runtime.default_profile(generator) if profile is None else profile
     adapter = research_harness.get_adapter(profile['harness'])
     adapter.validate_profile(profile)
     delivery = None
     if research_grok_draft.enabled(profile):
         target = research_grok_draft.scoped_folders(folder)[1] if research_grok_draft.scoped(profile) else folder
-        delivery = research_grok_draft.submission_rules(target, scoped=adapter.uses_stock_allow_rules(profile))
+        delivery = research_grok_draft.submission_rules(target, scoped=adapter.uses_stock_allow_rules(profile),
+                                                       brief=brief)
+    elif brief and generator == 'dsh':
+        delivery = ('只写 agent/note.json 和必要证据。最终只回单个 JSON，回显输入的全部回执身份字段，'
+                    'status 为 completed，summary 仅填该文件的64位小写 SHA256，'
+                    'reason、report_path、price_map_path 均为 null。')
     elif adapter.requires_delivery_instruction:
         targets = _strict_json((folder / 'targets.json').read_bytes(), 'targets')
         first = folder.parent if folder.name == 'retry-1' else folder
@@ -1341,7 +1347,8 @@ def command(cli, generator, folder, root, profile=None, *, workdir=None):
                     f' --execution-folder {shlex.quote(str(folder))}；'
                     'build核对证券/日期/生成端/路径后从冻结任务填充name，check和最终验收严格核对name。')
     context = research_harness.LaunchContext(folder, root, generator,
-                                            research_jev.registration(folder), delivery)
+                                            research_jev.registration(folder), delivery,
+                                            workspace=workdir if brief and generator == 'dsh' else None)
     args = adapter.command(cli, context, profile)
     if workdir is not None and research_grok_draft.scoped(profile):
         workspace, attempt = research_grok_draft.scoped_folders(folder)
@@ -1359,6 +1366,9 @@ def command(cli, generator, folder, root, profile=None, *, workdir=None):
             # The only variable portion is the runner-owned retry prefix.
             relative = draft.relative_to(workspace).as_posix()
             args.extend(['--allow', f'Edit({relative})', '--allow', f'Bash(shasum -a 256 {relative})'])
+            if brief:
+                for source in research_brief.SOURCE_FILES:
+                    args.extend(['--allow', f'Edit({source})', '--allow', f'Bash(shasum -a 256 {source})'])
     if research_grok_draft.enabled(profile):
         if folder.name == 'retry-1':
             session = research_grok_draft.previous_session(folder.parent)
@@ -1368,11 +1378,11 @@ def command(cli, generator, folder, root, profile=None, *, workdir=None):
     return args
 
 
-def provider_receipt(folder, generator, profile=None):
+def provider_receipt(folder, generator, profile=None, *, brief=False):
     profile = research_runtime.default_profile(generator) if profile is None else profile
     adapter = research_harness.get_adapter(profile['harness'])
     if research_grok_draft.enabled(profile):
-        return research_grok_draft.draft_receipt(folder, write_new, encode)
+        return research_grok_draft.draft_receipt(folder, write_new, encode, brief=brief)
     return adapter.receipt(folder, _strict_json, write_new, encode)
 
 
@@ -1705,7 +1715,7 @@ def _synthesis_trigger(run, request, task_id, root):
 
 
 def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
-                 cancelled, launch_date=None, attempt=1, jev_mode=None, reviewer_cli=None):
+                 cancelled, launch_date=None, attempt=1, jev_mode=None, reviewer_cli=None, *, formal_only=False):
     """Claim an endpoint attempt once; no shared batch manifest is written here."""
     if cancelled.is_set():
         raise ValueError('research runner cancelled before launch')
@@ -1751,19 +1761,21 @@ def run_provider(run, request, request_raw, task, generator, cli, root, timeout,
     write_new(claim, encode(dict(claimed_at=stamp(), request_sha256=sha(request_raw))))
     return execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         cancelled, launch_date=launch_date, attempt=attempt, jev_mode=jev_mode,
-                        expected_runtime=(profile, plan_hash), reviewer_cli=reviewer_cli)
+                        expected_runtime=(profile, plan_hash), reviewer_cli=reviewer_cli, formal_only=formal_only)
 
 
 def manifest(request, request_raw, entries):
     schema = (SUPPLEMENT_RESULT_SCHEMA if entries and all(e['generator'] == 'grok' for e in entries)
               else result_schema(request))
+    if len(entries) == 1 and 'brief' in entries[0]:
+        schema = research_brief.SCHEMA
     return dict(schema_version=schema, batch_id=request['batch_id'],
                 request_sha256=sha(request_raw), created_at=stamp(), results=entries)
 
 
 def execute_task(run, request, request_raw, task, generator, cli, root, timeout, cancelled,
                  launch_date=None, attempt=1, jev_mode=None, expected_runtime=None, reviewer_cli=None,
-                 grok_recovery=False):
+                 grok_recovery=False, formal_only=False):
     folder = execution_folder(run, task, generator, attempt)
     if grok_recovery:
         if generator != 'grok' or attempt != 1:
@@ -1925,6 +1937,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     process['shared_evidence_dependency_sha256'] = sha(encode(dependency))
                     payload += research_shared_evidence.consumer_instructions(bundle_path, dependency['bundle']).encode()
 
+            fallback, route = None, None
             if generator == 'dsh' and frozen['grok_first']:
                 fallback = research_grok_review.seals.dsh_fallback(
                     run, task['task_id'], root, frozen['execution_plan_sha256'])
@@ -1947,6 +1960,9 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     process['dsh_route_seal_sha256'] = route['seal_sha256']
                     questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
                     payload += ('\n独立核查问题\n' + '\n'.join(questions)).encode()
+            brief = not formal_only and research_brief.eligible(frozen, generator, attempt, fallback, grok_recovery)
+            upgrading = (attempt == 2 and frozen.get('briefs') and generator in research_brief.FILES
+                         and _strict_json((folder.parent/'process.json').read_bytes(), 'first attempt').get('brief_mode'))
             if research_grok_draft.enabled(profile):
                 (folder / 'agent').mkdir(exist_ok=True)
                 resumed = attempt == 2 and research_grok_draft.previous_session(folder.parent) is not None
@@ -1974,9 +1990,10 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         input_hashes['previous-draft.json'] = sha(draft)
                         process['correction_of'] = sha(draft)
                     write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
-                payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
-                    dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,
-                    resumed=resumed, limit=MAX_INPUT_BYTES - 16384, questions=questions)
+                if not brief:
+                    payload = research_grok_draft.prompt(prompt_run, prompt_folder, request, task, frozen, prompt_bundle,
+                        dependency['bundle']['sha256'], error=prior['reason'] if attempt == 2 else None,
+                        resumed=resumed and not upgrading, limit=MAX_INPUT_BYTES - 16384, questions=questions)
                 if grok_recovery:
                     payload = (('本次为已授权的同股定向补跑。先读取 previous-draft.json，这是你同一批次上次的未验收草稿。'
                                 '沿用冻结证据、九节正文及有依据的判断，核实原稿并修正错误，勿无故改动报价或放松限制。'
@@ -1986,6 +2003,17 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     payload += research_jev.instructions(folder).encode()
                 process['grok_context_resumed'] = bool(resumed)
                 process['grok_session_id'] = research_grok_draft.session_id(folder.parent if attempt == 2 else folder)
+            if brief:
+                if generator == 'dsh':
+                    workdir, _, input_hashes = research_grok_draft.stock_workspace(
+                        run, folder, root, task, frozen, bundle_path, dependency['bundle']['sha256'], write_new,
+                        request=request, focused=True)
+                    write_new(folder/'runner/workspace-inputs.json', encode(input_hashes))
+                (workdir/'agent/evidence').mkdir()
+                process['brief_mode'] = research_brief.assignment(generator, route)['mode']
+                payload = research_brief.prompt(request, task, generator, dependency['bundle']['sha256'], route)
+            elif upgrading:
+                payload += '\n上轮补充意见未验收，本轮升级完整独立研究，重新核查风险与来源，履行全部报告和报价要求。'.encode()
             if len(payload) > MAX_INPUT_BYTES:
                 raise ValueError('complete research input plus Jev routing exceeds CLI stdin limit')
             write_new(folder / 'jev-runtime-prompt.txt', payload)
@@ -2000,7 +2028,9 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             env['PYTHONDONTWRITEBYTECODE'] = '1'
             env = adapter.launch_environment(env, profile, research_harness.LaunchContext(
                 folder, root, generator, research_jev.registration(folder), None))
-            if scoped_grok:
+            if brief:
+                args = command(cli, generator, folder, root, profile, workdir=workdir, brief=True)
+            elif scoped_grok:
                 args = command(cli, generator, folder, root, profile, workdir=workdir)
             else:
                 args = command(cli, generator, folder, root, profile)
@@ -2056,14 +2086,15 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 raise ValueError(f'research CLI exit {proc.returncode}; inspect local events/stderr')
             if dsh_runtime is not None and (folder/'dsh-runtime.json').read_bytes() != dsh_runtime:
                 raise ValueError('DSH frozen runtime changed during research')
-            if scoped_grok:
+            if scoped_grok or brief:
                 research_grok_draft.check_workspace(workdir, input_hashes)
+            if scoped_grok:
                 if not (prompt_folder/research_grok_draft.DRAFT).is_file():
                     raise ValueError('Grok ended without a submitted draft; inspect terminal event and stderr')
                 write_new(folder/research_grok_draft.DRAFT,
                           research_shared_evidence.regular_bytes(prompt_folder, research_grok_draft.DRAFT))
-            receipt = provider_receipt(folder, generator, profile)
-            if research_grok_draft.enabled(profile) and receipt.get('status') == 'completed':
+            receipt = provider_receipt(folder, generator, profile, brief=brief)
+            if not brief and research_grok_draft.enabled(profile) and receipt.get('status') == 'completed':
                 assembled_at = time.monotonic()
                 process['grok_draft_sha256'] = sha(research_shared_evidence.regular_bytes(folder, research_grok_draft.SUBMITTED))
                 report, price = research_grok_draft.assemble(folder, root, request, task, frozen,
@@ -2072,11 +2103,22 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 write_new(owned_path(staged, targets['price_map_path']), price)
                 process['grok_assembly_seconds'] = round(time.monotonic() - assembled_at, 3)
             completed = stamp()
-            entry = accepted_entry(receipt, request, task, generator, started, completed, staged, frozen['frameworks'], targets, frozen['ai_watchlist'])
             check_path = folder / 'candidate-result.json'
-            save(check_path, manifest(request, request_raw, [entry]))
-            load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
-            if entry['status'] == 'completed':
+            if brief:
+                entry = research_brief.accepted(folder, root, request, task, generator, receipt, bundle_path,
+                    dependency['bundle']['sha256'], route, started, completed)
+                if generator == 'dsh' and profile.get('tools', {}).get('evidence_context'):
+                    note = _strict_json(_artifact(entry['brief'], root, 'note')[1], 'note')
+                    audit = adapter.evidence_citation_audit(folder, research_brief.narrative(note).encode())
+                    write_new(folder/'runner/evidence-citations.json', encode(audit))
+                    if audit['status'] == 'failed':
+                        raise ValueError('DSH evidence citations failed for research note')
+            else:
+                entry = accepted_entry(receipt, request, task, generator, started, completed, staged,
+                                       frozen['frameworks'], targets, frozen['ai_watchlist'])
+                save(check_path, manifest(request, request_raw, [entry]))
+                load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
+            if not brief and entry['status'] == 'completed':
                 _, price_raw = _artifact(entry['price_map'], staged, 'price map')
                 document = _strict_json(price_raw, 'price map')
                 if document['meta']['schema_version'] != frozen['delivery']['price_schema']:
@@ -2116,12 +2158,13 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
                         visible, reviewer_cli or (cli if generator == 'codex' else 'codex'), min(timeout, 300),
                         cancelled, profile['t1_reviewer'], currency=document['meta']['currency'], **review_extra,
-                        **({'usage_log': folder/'runner/t1-events.jsonl'} if process.get('sol_facts_pilot') else {}))
+                        usage_log=folder/'runner/t1-events.jsonl')
                     if cancelled.is_set():
                         raise RuntimeError('T1 purpose review cancelled')
                     entry['t1_review'] = purpose
                     write_new(folder/'runner/t1-review.json', encode(purpose))
                     save(check_path, manifest(request, request_raw, [entry]))
+            if entry['status'] == 'completed':
                 retryable = False  # Publication must never be retried over possibly visible files.
                 # Recheck actual snapshot bytes and request/pack/prompt bindings
                 # after research, before anything can reach company discovery.
@@ -2160,12 +2203,12 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 process['framework_changed_during_run'] = compatibility['current_sha256'] != frozen['frameworks']
                 process['framework_compatibility'] = compatibility['classification']
                 process['needs_review'] = compatibility['needs_review']
-                if compatibility['needs_review']:
+                if not brief and compatibility['needs_review']:
                     entry, staged = isolate_pair(entry, staged, root, request, task, generator, compatibility,
                                                  exact=bool((frozen.get('decision_review') or {}).get('delivery_preflight')))
                     save(check_path, manifest(request, request_raw, [entry]))
                     load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
-                if frozen['research_validation']:
+                if not brief and frozen['research_validation']:
                     _, report_raw = _artifact(entry['report'], staged, 'report')
                     _, price_raw = _artifact(entry['price_map'], staged, 'price map')
                     document = _strict_json(price_raw, 'price map')
@@ -2173,7 +2216,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     audit_result = validate_research_report(report_raw.decode('utf-8'), document, frozen, request, root)
                     audit_result.update(report_sha256=sha(report_raw), price_map_sha256=sha(price_raw))
                     write_new(folder / 'runner/research-validation.json', encode(audit_result))
-                if generator == 'dsh' and profile.get('tools', {}).get('evidence_context'):
+                if not brief and generator == 'dsh' and profile.get('tools', {}).get('evidence_context'):
                     _, evidence_report = _artifact(entry['report'], staged, 'report')
                     citation_audit = adapter.evidence_citation_audit(folder, evidence_report)
                     write_new(folder / 'runner/evidence-citations.json', encode(citation_audit))
@@ -2182,13 +2225,15 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                         raise ValueError('DSH evidence citations failed: ' + ', '.join(codes))
                 write_new(folder / 'runner/framework-compatibility.json', encode(compatibility))
                 save(folder / 'process.json', process)
-                publish_pair(entry, staged, root)
+                if not brief:
+                    publish_pair(entry, staged, root)
             completed = stamp()
             entry['completed_at'] = completed
             save(check_path, manifest(request, request_raw, [entry]))
-            load_results(check_path, run / 'request.json', root, grok_supplement=generator == 'grok')
+            if not brief:
+                load_results(check_path, run / 'request.json', root, grok_supplement=generator == 'grok')
             check_path.rename(folder / 'accepted.json')
-            if (generator == 'grok' and entry['status'] == 'completed'
+            if (not brief and generator == 'grok' and entry['status'] == 'completed'
                     and entry['price_map']['path'].endswith('-grok.json')):
                 # Keep the per-generator research index independent of formal price publication.
                 code, market = task['code'].split('.')
@@ -2294,7 +2339,7 @@ def _run_batch(request_path, root=ROOT, *, generator, cli=None, workers=1, timeo
     with (nullcontext(cancelled) if cancelled is not None else cancellation_scope()) as cancelled:
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(run_provider, run, request, request_raw, task, generator, cli,
-                                   root, timeout, cancelled, launch_date, jev_mode=chosen_jev_mode)
+                                   root, timeout, cancelled, launch_date, jev_mode=chosen_jev_mode, formal_only=True)
                        for task in tasks]
             entries = []
             for task, future in zip(tasks, futures):

@@ -206,6 +206,7 @@ def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=
         if usage_log is not None:
             try:
                 # Persist telemetry during the call, including interruptions before a verdict.
+                usage_log.parent.mkdir(parents=True, exist_ok=True)
                 usage_log.touch(exist_ok=False)
                 events_path.symlink_to(usage_log.resolve())
             except OSError:

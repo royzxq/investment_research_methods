@@ -345,7 +345,7 @@ def latest_synthesis(market, code, as_of, root=ROOT, *, exchange=None):
     candidates = []
     for path in (root/'output/research_queue/sealed').glob(f'*-{task}.json'):
         header = synthesis.seals.read(path)
-        if header.get('schema_version') == synthesis.SCHEMA and iso_date(header['valuation_date']) <= cutoff:
+        if header.get('schema_version') in synthesis.SCHEMAS and iso_date(header['valuation_date']) <= cutoff:
             candidates.append((header['valuation_date'], path))
     if not candidates:
         return None

@@ -29,18 +29,18 @@ try:
                                   check_codex_cli, observed_model, cancellation_scope, stop_group, wait_for_process,
                                   prepare_request, execution_folder, retryable_failure,
                                   execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
-    from .research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
+    from .research_exchange import _strict_json, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from .research_loop_log import record
-    from . import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
+    from . import research_runtime, research_brief, research_grok_review, research_grok_draft, research_sol_pilot
     from .research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 except ImportError:
     from research_runner import (ROOT, read_request, run_provider, manifest, group_alive,
                                  check_codex_cli, observed_model, cancellation_scope, stop_group, wait_for_process,
                                  prepare_request, execution_folder, retryable_failure,
                                  execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
-    from research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
+    from research_exchange import _strict_json, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from research_loop_log import record
-    import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
+    import research_runtime, research_brief, research_grok_review, research_grok_draft, research_sol_pilot
     from research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 
 DAILY_LIMIT = 5
@@ -214,7 +214,7 @@ def sync_started(state, methods):
                     started = datetime.now(ZONE)  # Unfinished legacy evidence has no safe exact start.
             elif (folder/'entry.json').exists():
                 result = _strict_json((folder/'entry.json').read_bytes(), 'research entry')
-                if (not isinstance(result, dict) or set(result) not in (ENTRY_KEYS, ENTRY_KEYS | {'t1_review'})
+                if (not isinstance(result, dict) or set(result) not in (ENTRY_KEYS, ENTRY_KEYS | {'t1_review'}, ENTRY_KEYS | {'brief'})
                         or result['task_id'] != task or result['generator'] != generator
                         or result['status'] not in {'completed','failed'}):
                     raise ValueError('invalid research history entry')
@@ -754,7 +754,7 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                                             completed_at=stamp, report=None, price_map=None))
         result = _strict_json(saved.read_bytes(), 'entry')
         process = require_stopped_process(folder)
-        if result['status'] == 'completed' and 't1_reviewer' in profile:
+        if result['status'] == 'completed' and 'brief' not in result and 't1_reviewer' in profile:
             reviewed = _strict_json((folder/'runner/t1-review.json').read_bytes(), 'T1 purpose receipt')
             if 't1_review' not in result or reviewed != result['t1_review']:
                 raise ValueError('completed result differs from required T1 purpose review')
@@ -768,7 +768,7 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
         result_manifest = folder / 'queue-result.json'
         if not result_manifest.exists():
             atomic_json(result_manifest, manifest(request, raw, [result]))
-        checked = load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
+        checked = research_brief.load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
         if checked['results'] != [result]:
             raise ValueError('queue manifest differs from terminal result')
         if retry:
@@ -1253,6 +1253,18 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         atomic_json(state_root / 'refresh-needed.json', pending)
         supplement_failures.extend(review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                                                           held, event_log, run_id, grok_quota))
+        for run in {run for _, _, _, run in contexts.values()}:
+            try:
+                if __package__:
+                    from . import research_token_usage
+                else:
+                    import research_token_usage
+                audit = methods/'output/audits/investment'/run.parent.name/'token-usage'/(run.name+'.json')
+                atomic_json(audit, research_token_usage.summarize(run))
+            except Exception as exc:
+                # Metering failures must not change the stock's acceptance or consume a new slot.
+                journal(event_log, 'usage_unavailable', run_id=run_id, batch_id=run.name,
+                        details={'error':type(exc).__name__})
         journal(event_log,'finished',run_id=run_id,details=dict(deferred=len(pending), failures=failures,
                                                                supplement_failures=supplement_failures,
                                                                partial_successes=partial_successes))

@@ -5,19 +5,21 @@ import re
 if __package__:
     from . import research_base_seal as seals, research_grok_review as routing, research_runtime
     from . import research_synthesis_review as panel, research_synthesis_report as report
-    from . import research_acceptance
+    from . import research_acceptance, research_brief
     from .research_shared_evidence import regular_bytes
     from .research_exchange import _artifact, _strict_json
     from .stock_price_map import fields, require
 else:
     import research_base_seal as seals, research_grok_review as routing, research_runtime
     import research_synthesis_review as panel, research_synthesis_report as report
-    import research_acceptance
+    import research_acceptance, research_brief
     from research_shared_evidence import regular_bytes
     from research_exchange import _artifact, _strict_json
     from stock_price_map import fields, require
 
 SCHEMA = 'research-sealed-synthesis/v1'
+BRIEF_SCHEMA = 'research-sealed-synthesis/v2'
+SCHEMAS = (SCHEMA, BRIEF_SCHEMA)
 IDENTITY = ('task_id', 'batch_id', 'event_key', 'request', 'request_sha256', 'budget_date',
             'execution_plan_sha256')
 
@@ -35,12 +37,14 @@ def _base(path, methods, exchange):
     seal = ctx['seal']
     request = ctx['request']
     run = methods/'output/runs/investment'/request['valuation_date']/request['batch_id']
-    require(seal['schema_version'] == seals.ORDERED_SEAL and len(ctx['documents']) == 2,
+    require(seal['schema_version'] == seals.ORDERED_SEAL and 'codex' in ctx['documents']
+            and len(ctx['entries']) == 2 and all(e['status'] == 'completed' for e in ctx['entries'].values()),
             'synthesis requires two accepted producers')
     # load_original_base already verified the plan via ordered_binding.
     _, raw = _artifact(dict(path='execution-plan.json', sha256=seal['execution_plan_sha256']),
                        run/'framework-snapshot', 'synthesis plan')
     plan = _strict_json(raw, 'synthesis plan')
+    ctx['policy'] = plan.get('synthesis')
     require(research_runtime.synthesis_enabled(plan), 'synthesis missing from frozen plan')
     for provider in seal['results']:
         process = seals.read((methods/provider['manifest']).with_name('process.json'))
@@ -52,6 +56,13 @@ def _base(path, methods, exchange):
 def _inputs(entries, methods):
     reports, opinions = {}, {}
     for seat, entry in entries.items():
+        if 'brief' in entry:
+            _, raw = _artifact(entry['brief'], methods, 'panel note')
+            note = _strict_json(raw, 'panel note')
+            reports[seat] = research_brief.narrative(note) + '\n' + panel._json(
+                dict(valuation=note['valuation'], evidence=note['evidence'], checks=note['checks']))
+            opinions[seat] = dict(role='brief', mode=note['mode'], valuation=note['valuation'])
+            continue
         require('t1_review' in entry, 'synthesis requires an audited T1 disposition')
         _, raw = _artifact(entry['price_map'], methods, 'panel price map')
         doc = _strict_json(raw, 'panel price map')
@@ -77,13 +88,15 @@ def _route(ctx, run, methods, *, reviewer=None):
         review = record['review']
     else:
         require(reviewer is not None and not path.exists(), 'missing synthesis review')
-        review = panel.review(reports, opinions, seed, *reviewer)
+        review = panel.review(reports, opinions, seed, *reviewer, usage_dir=receipt.parent)
         routing.record(receipt, dict(aliases=labels, review=review))
     panel.validate(review, reports, opinions, seed)
     triggered = review['mode'] != 'none'
     require(not triggered or 'dsh' not in opinions, 'fallback DSH cannot also act as a third seat')
     signals = routing.decision(ctx)
-    decision = dict(signals, policy=research_runtime.SYNTHESIS, price_signal=signals['status'],
+    if any('brief' in e for e in ctx['entries'].values()):
+        signals.update(status='not_applicable', reasons=[], gaps=[], opinions=opinions)
+    decision = dict(signals, policy=ctx['policy'], price_signal=signals['status'],
                     status='triggered' if triggered else 'skipped', review=review,
                     triage=_descriptor(receipt, methods), seal_path=str(ctx['path']))
     if saved is None:
@@ -110,13 +123,30 @@ def verify_trigger(run, request, task_id, methods):
     return decision
 
 
-def _r14_files(methods, task, cutoff, reports, aliases):
+def _r14_files(methods, task, cutoff, reports, aliases, entries=None):
     """Carry over cited text, never arbitrary files or another security's workspace."""
     scope = re.compile(
         rf'output/(?:runs/investment/[^/]+/[^/]+/execution/{re.escape(task)}/'
         rf'|stock-research-{re.escape(task)}-[^/]+/)')
     files, index = {}, []
     for label, seat in aliases.items():
+        entry = (entries or {}).get(seat, {})
+        if 'brief' in entry:
+            path, raw = _artifact(entry['brief'], methods, 'brief attachments')
+            workspace = path.parents[1]
+            if seat == 'grok':
+                workspace /= 'stock-workspace'
+            for source in _strict_json(raw, 'note')['evidence']:
+                if isinstance(source, str):
+                    continue  # Already included in the shared bundle.
+                digest = source['sha256']
+                dest = 'evidence/r14/' + digest + '.txt'
+                body = regular_bytes(workspace, source['path'])
+                require(seals.sha(body) == digest, 'note evidence changed before synthesis')
+                files[dest] = body
+                index.append(dict(side=label, field='supplement', as_of=source['as_of'],
+                                  quote=panel._blind(source['quote']), sha256=digest, path=dest))
+            continue
         inputs = research_acceptance.extract(reports[seat])['r14']['inputs']
         for field, item in sorted(inputs.items()):
             for source in item['sources']:
@@ -161,7 +191,7 @@ def _materials(ctx, run, methods, supplement):
     seed = ctx['base_sha256']
     prompt = panel.final_prompt(reports, opinions, seed, route['review'])
     aliases = panel.aliases(reports, seed)
-    files = _r14_files(methods, task, ctx['request']['valuation_date'], reports, aliases)
+    files = _r14_files(methods, task, ctx['request']['valuation_date'], reports, aliases, entries)
     return prompt, third, aliases, files
 
 
@@ -169,7 +199,11 @@ def _wrapper(ctx, run, methods, supplement, final):
     task = ctx['task']['task_id']
     prompt, third, aliases, files = _materials(ctx, run, methods, supplement)
     report.verify(run, methods, ctx['request'], task, final, prompt=prompt, attachments=files)
-    return dict(schema_version=SCHEMA, valuation_date=ctx['request']['valuation_date'],
+    extra = {}
+    if ctx['policy'] == research_runtime.BRIEF:
+        seats = dict(ctx['entries'], **({'dsh':third} if third else {}))
+        extra['briefs'] = {k:e['brief'] for k,e in seats.items() if 'brief' in e}
+    return dict(schema_version=BRIEF_SCHEMA if extra else SCHEMA, **extra, valuation_date=ctx['request']['valuation_date'],
                 **{key: ctx['seal'][key] for key in IDENTITY},
                 base_seal=_descriptor(ctx['path'], methods),
                 route=_descriptor(routing.route_file(run, task, 'dsh'), methods),
@@ -185,7 +219,7 @@ def load_synthesis(path, methods, exchange):
     require(path.parent in (methods/'output/research_queue/sealed', methods/'output/research_queue/candidate-sealed'),
             'invalid synthesis publication location')
     wrapper = seals.read(path)
-    require(isinstance(wrapper, dict) and wrapper.get('schema_version') == SCHEMA, 'invalid synthesis seal')
+    require(isinstance(wrapper, dict) and wrapper.get('schema_version') in SCHEMAS, 'invalid synthesis seal')
     parent, _ = _artifact(wrapper['base_seal'], methods, 'synthesis base')
     require(parent.name == path.name and parent.parent.name == path.parent.name,
             'synthesis identity or queue mismatch')

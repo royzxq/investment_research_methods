@@ -66,14 +66,14 @@ class SynthesisTests(unittest.TestCase):
         original = synthesis.report.generate
         with patch.object(panel.research_quote_review, 'collect_review', side_effect=self.stub_review), \
              patch.object(synthesis.report, 'generate', side_effect=generate):
-            f.assembled_round(diverge=diverge)
+            f.assembled_round(diverge=diverge, note_fixture=getattr(self,'note_fixture',None))
         self.assertEqual(self.triage, 1)
         self.assertEqual(list(f.seal.parent.glob('*.json')), [f.seal])
         with patch.object(panel, 'review', side_effect=AssertionError), \
              patch.object(synthesis.report, 'generate', side_effect=AssertionError):
             parent, wrapper = synthesis.load_synthesis(f.seal, f.methods, f.exchange)
         self.assertEqual(wrapper, f.read(f.seal))
-        self.assertEqual(wrapper['schema_version'], synthesis.SCHEMA)
+        self.assertEqual(wrapper['schema_version'], synthesis.BRIEF_SCHEMA if runtime.brief_enabled(f.config) else synthesis.SCHEMA)
         self.assertEqual(parent.parent.parent, (f.execution/'synthesis').resolve())
         self.assertIn('/synthesis/', wrapper['final']['report']['path'])
         self.assertNotEqual(wrapper['final']['report'], f.read(f.execution/'codex/entry.json')['report'])
@@ -82,6 +82,103 @@ class SynthesisTests(unittest.TestCase):
         self.assertIsNone(research_paths.latest_synthesis('SH', '600066', '2001-01-01',
                                                          f.methods, exchange=f.exchange))
         return parent, wrapper
+
+    def enable_briefs(self):
+        self.f.config['synthesis'] = runtime.BRIEF
+        emit = r"""
+import hashlib
+body, meta = prompt.splitlines()[-2:]
+note = json.loads(body)
+assert '独立补充研究' in prompt and 'research_control_links.py' not in prompt
+source = b'Additional source for independent review.'
+evidence = Path('agent/evidence/1.txt')
+evidence.write_bytes(source)
+for key in ('conclusion','assumptions','alternative','counterevidence','impact','uncertainty'):
+    note[key] = '独立核查经营现金与收入的匹配程度 ' + key + ' F1'
+note['evidence'] = ['F1',dict(path=str(evidence),sha256=hashlib.sha256(source).hexdigest(),
+                        quote=source.decode(),as_of='2000-01-01',url='https://issuer.example/file',locator='p.3')]
+if note['valuation'] is not None:
+    note['valuation'].update(low=15,base=22,high=25,calculation='中性每股盈利2元乘11倍')
+path.write_text(json.dumps(note))
+checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+"""
+        self.note_fixture = emit + """
+print(json.dumps(dict(type='system', subtype='init', session_id=session, model='offline')))
+print(json.dumps(dict(type='result',subtype='success',is_error=False,session_id=session,
+                      result='GROK_DRAFT_READY ' + checksum)))
+sys.exit()
+"""
+        cli = self.f.dsh_cli
+        script = cli.read_text()
+        start = script.index('capture=io.StringIO()')
+        end = script.index('session=', start)
+        script = script[:start] + """
+prompt=sys.stdin.read()
+path=Path('agent/note.json')
+""" + emit + """
+identity = json.loads(meta.split(' ',1)[1])
+receipt = dict(identity, status='completed',summary=checksum,reason=None,report_path=None,price_map_path=None)
+result=dict(structured_output=receipt)
+success=True
+""" + script[end:]
+        cli.write_text(script)
+
+    def test_notes_are_private_bound_evidence_without_quotes(self):
+        from scripts import research_synthesis as synthesis
+        self.enable_briefs()
+        self.mode = 'counter'
+        f = self.f
+        parent, wrapper = self.scheduled_round()
+        self.assertEqual(set(wrapper['briefs']), {'grok','dsh'})
+        self.assertEqual(f.read(f.methods/wrapper['route']['path'])['price_signal'], 'not_applicable')
+        for name, ref in wrapper['briefs'].items():
+            entry = f.read(f.execution/name/'entry.json')
+            self.assertEqual(entry['brief'], ref)
+            self.assertIsNone(entry['price_map'])
+            self.assertNotIn('t1_review', entry)
+        index = next((f.execution/'synthesis/decision').glob('attempt-*/stock-workspace/evidence/r14/index.json'))
+        self.assertEqual(len([r for r in f.read(index) if r['field']=='supplement']), 2)
+        original = f.methods/wrapper['briefs']['grok']['path']
+        original.write_bytes(original.read_bytes() + b' ')
+        with self.assertRaises(ValueError):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+
+    def test_material_risk_note_upgrades_to_full_grok_report(self):
+        from textwrap import indent
+        self.enable_briefs()
+        before, ack = self.note_fixture.split("print(json.dumps(dict(type='system'",1)
+        self.note_fixture = """
+if retry:
+    assert '升级完整独立研究' in prompt and 'agent/grok-draft.json' in prompt
+    assert '九节补充投研' in prompt and '升级完整研究' in prompt
+    fixture = Path(__file__).parent/'draft-fixture.json'
+    path.write_bytes(fixture.read_bytes())
+    checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+else:
+""" + indent(before.replace("path.write_text(json.dumps(note))", """note['checks']['entry']='escalate'
+path.write_text(json.dumps(note))"""),'    ') + "print(json.dumps(dict(type='system'" + ack
+        f = self.f
+        _, wrapper = self.scheduled_round()
+        self.assertEqual(wrapper['briefs'], {})
+        original = f.read(f.execution/'grok/entry.json')
+        self.assertIn('升级完整研究', original['reason'])
+        final = f.read(f.execution/'grok/retry-1/entry.json')
+        self.assertIsNotNone(final['price_map'])
+        self.assertIn('t1_review', final)
+        usage = f.read(f.methods/'output/audits/investment'/f.day/'token-usage'/(f.run.name+'.json'))
+        self.assertEqual(usage['by_stage']['independent']['attempts'], 2)
+
+    def test_no_dsh_or_auxiliary_t1_on_sufficient_notes(self):
+        self.enable_briefs()
+        f = self.f
+        _, wrapper = self.scheduled_round()
+        self.assertEqual(set(wrapper['briefs']), {'grok'})
+        telemetry = f.read(f.methods/'output/audits/investment'/f.day/'token-usage'/(f.run.name+'.json'))
+        self.assertNotIn('supplement', telemetry['by_stage'])
+        self.assertNotIn('independent_t1', telemetry['by_stage'])
+        self.assertIn('primary_t1', telemetry['by_stage'])
+        self.assertIn('triage', telemetry['by_stage'])
+        self.assertIsNone(telemetry['total'])
 
     def test_gpt_can_resolve_a_numeric_gap_and_replay_fails_closed(self):
         from scripts import research_synthesis as synthesis
@@ -197,7 +294,16 @@ class SynthesisTests(unittest.TestCase):
         self.assertFalse(f.seal.exists())
         self.assertEqual(res['used'], 1)
 
+    def test_brief_quota_substitution_still_requires_a_full_dsh_report(self):
+        self.f.config['synthesis'] = runtime.BRIEF
+        self.check_quota_substitution()
+        self.assertIn('t1_review', self.f.read(self.f.execution/'dsh/entry.json'))
+        self.assertEqual(self.f.read(self.f.seal)['briefs'], {})
+
     def test_grok_quota_substitution_restart_reuses_initial_review(self):
+        self.check_quota_substitution()
+
+    def check_quota_substitution(self):
         from scripts import research_synthesis as synthesis
         from test_research_synthesis_report import draft_fixture
         f = self.f
@@ -214,7 +320,7 @@ class SynthesisTests(unittest.TestCase):
             with patch.object(synthesis.report, 'generate', side_effect=RuntimeError('interrupted')):
                 self.assertTrue(f.tick()['failures'])
             self.assertFalse(f.seal.exists())
-            f.config.pop('synthesis')  # A restart uses the original immutable v4 plan.
+            f.config.pop('synthesis')  # A restart uses the original immutable plan.
             with patch.object(synthesis.report, '_run_cli', side_effect=final_draft):
                 result = f.tick()
         self.assertEqual(result['failures'], [])

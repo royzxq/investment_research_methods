@@ -69,6 +69,10 @@ def _material(reports, opinions, seed):
     for label, name in labels.items():
         # Keep the nine visible sections. Drop duplicated generated verification
         # tables and raw fenced/hidden audit files, never truncate a long thesis.
+        if opinions[name].get('role') == 'brief':
+            bodies[label] = _blind(reports[name])
+            positions[label] = _blind(opinions[name])
+            continue
         text = _GENERATED_VIEWS.sub('', reports[name])
         sections = _report_sections(text.encode())
         bodies[label] = _blind('\n'.join(f'§{k}\n{v}' for k, v in sections.items()))
@@ -78,6 +82,8 @@ def _material(reports, opinions, seed):
 
 def _signals(positions):
     """The previous pricing rule is diagnostic only. T1 eligibility remains separate."""
+    if any(side.get('role') == 'brief' for side in positions.values()):
+        return dict(quote_comparison='not_applicable')
     def gaps(values):
         result = routing.decide(values, seats=tuple(values))
         return {k: v for k, v in result.items() if k != 'status'}
@@ -128,6 +134,13 @@ _UNSAFE_QUESTION = re.compile(
     re.I)
 
 
+def _note_rules(positions):
+    if not any(p.get('role') == 'brief' for p in positions.values()):
+        return ''
+    return ('补充意见不报 P1/T1，缺少报价不构成拒报或分歧。对照独立区间、假设、反证和来源逐项核验，'
+            '重大缺口未解时从严处理。未发现新增限制不能解除既有控制。需专项复核时聚焦一至三个决定性争点。')
+
+
 def _binding(reports, opinions, seed):
     return hashlib.sha256(_json([SCHEMA, seed, reports, opinions]).encode()).hexdigest()
 
@@ -168,20 +181,26 @@ def validate(review, reports, opinions, seed):
     return _validate(review, reports, opinions, seed, bodies)
 
 
-def review(reports, opinions, seed, cli, timeout, cancelled, model_options):
+def review(reports, opinions, seed, cli, timeout, cancelled, model_options, *, usage_dir=None):
     if set(reports) not in (_PAIR, _FALLBACK):
         raise ValueError('synthesis triage requires exactly two accepted seats')
     bodies, positions = _material(reports, opinions, seed)
     fields = dict(opinions=positions, signals=_signals(positions))
-    prompt = _SAFETY + _TRIAGE
+    prompt = _SAFETY + _TRIAGE + _note_rules(positions)
     if set(reports) == _FALLBACK:
         prompt += '本轮已无额外独立研究席位，mode 只能为 none，question 留空，reason 中说明未解决的风险。'
     for attempt in range(2):
         if cancelled and cancelled.is_set():
             raise RuntimeError('synthesis review cancelled')
         try:
+            meter = {}
+            if usage_dir:
+                index = 1
+                while (usage_dir/f'triage-{index}-events.jsonl').exists():
+                    index += 1
+                meter['usage_log'] = usage_dir/f'triage-{index}-events.jsonl'
             result = research_quote_review.collect_review(
-                fields, bodies, cli, timeout, cancelled, model_options, prompt=prompt + '\n')
+                fields, bodies, cli, timeout, cancelled, model_options, prompt=prompt + '\n', **meter)
             if cancelled and cancelled.is_set():
                 raise RuntimeError('synthesis review cancelled')
             if not isinstance(result, dict) or set(result) != {'mode', 'question', 'reason', 'citations'}:
@@ -206,7 +225,7 @@ def final_prompt(reports, opinions, seed, review):
         raise ValueError('final synthesis must use exactly the requested reports')
     bodies, positions = _material(reports, opinions, seed)
     checks = dict(mode=review['mode'], question=review['question'], opinions=positions)
-    return (_SAFETY + '独立完成最终综合裁决。逐方列明采纳、否决或待核的观点，引用匿名原文说明理由。'
+    return (_SAFETY + _note_rules(positions) + '独立完成最终综合裁决。逐方列明采纳、否决或待核的观点，引用匿名原文说明理由。'
             '优先以截止日前的原始披露和可复算口径裁决事实冲突，不把重复转述当多源证明。'
             '对最强反证说明影响及可证伪条件。反向测试只用于质疑关键假设，极端情景不能直接当作中性预测。'
             '明确最终经营假设、与各方差异、风险归属、剩余缺口及对估值和持有逻辑的影响。'

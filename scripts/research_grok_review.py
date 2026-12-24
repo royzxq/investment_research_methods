@@ -213,7 +213,7 @@ def decision(context, policy=POLICY):
                 batch_id=context['request']['batch_id'], valuation_date=context['request']['valuation_date'],
                 seal_sha256=context['base_sha256'], request_sha256=context['seal']['request_sha256'],
                 pack_sha256=context['task']['data_pack']['sha256'], price_map_sha256={
-                    g:e['price_map']['sha256'] for g,e in context['entries'].items() if e['status']=='completed'},
+                    g:e['price_map']['sha256'] for g,e in context['entries'].items() if e['status']=='completed' and 'brief' not in e},
                 **result)
 
 
@@ -404,9 +404,9 @@ def verified_supplement(run, methods, route, request_path, descriptor, third):
     if manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
         raise ValueError('supplemental pricing manifest outside this attempt')
     accepted = manifest.with_name('accepted.json')
-    entries = load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
+    entries = seals.load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
     if (accepted.is_symlink() or len(entries) != 1
-            or load_results(accepted, request_path, methods, grok_supplement=third == 'grok')['results'] != entries
+            or seals.load_results(accepted, request_path, methods, grok_supplement=third == 'grok')['results'] != entries
             or entries[0]['task_id'] != task_id or entries[0]['generator'] != third
             or entries[0]['status'] != 'completed'):
         raise ValueError('supplemental pricing requires a matching accepted terminal delivery')

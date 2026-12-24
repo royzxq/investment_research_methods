@@ -40,6 +40,7 @@ class LaunchContext:
     producer: str
     mcp_servers: dict
     delivery_instruction: str | None = None
+    workspace: Path | None = None
 
 
 def check_codex_cli(cli, root):

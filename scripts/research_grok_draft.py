@@ -44,7 +44,7 @@ def scoped_folders(folder):
     return workspace, workspace/'retry-1' if retry else workspace
 
 
-def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, *, request=None, synthesis=False):
+def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, *, request=None, synthesis=False, focused=False):
     """Expose only this stock's facts, price inputs, method, and own history."""
     workspace, attempt = scoped_folders(folder)
     retry = folder.name == 'retry-1'
@@ -66,8 +66,8 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
         hashes[dest] = sha
         return body
 
-    prior = frozen.get('decision_review') or {}
-    helpers = ['research_control_links']
+    prior = {} if focused else frozen.get('decision_review') or {}
+    helpers = [] if focused else ['research_control_links']
     helpers.extend('research_' + k for k in ('t1_selection', 't1_cash') if prior.get(k))
     if prior.get('delivery_preflight'):
         helpers.extend(research_grok_preflight.MODULES)
@@ -116,9 +116,9 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
         for desc in [maintenance['handoff'], *maintenance['sources']]:
             copy(snap, desc['path'], desc['sha256'], 'framework-snapshot/'+desc['path'])
     baseline = frozen['research_baseline']
-    if baseline:
+    if baseline and not focused:
         copy(root, baseline['report_path'], baseline['sha256'], baseline['report_path'])
-    if frozen['earnings_input'] is not None:
+    if not focused and frozen['earnings_input'] is not None:
         rel = 'earnings-forecasts/'+task['task_id']+('-codex.json' if synthesis else '-grok.json')
         desc = _strict_json(regular_bytes(snap, 'manifest.json'), 'snapshot')['earnings_inputs'][rel]
         copy(snap, rel, desc['sha256'], 'framework-snapshot/'+rel)
@@ -184,7 +184,7 @@ def quota_exhausted(folder, exit_code):
     return failed and quota_message(log_tail(folder/'stderr.log'))
 
 
-def draft_receipt(folder, write_new, encode):
+def draft_receipt(folder, write_new, encode, *, brief=False):
     """Bind the provider's terminal acknowledgment to fresh bytes in this attempt."""
     result = None
     observed_session = None
@@ -217,18 +217,21 @@ def draft_receipt(folder, write_new, encode):
     identity = {k: schema['properties'][k]['enum'][0] for k in
                 ('batch_id', 'task_id', 'code', 'generator', 'valuation_date', 'input_pack_sha256')}
     targets = _strict_json(regular_bytes(folder, 'targets.json'), 'frozen targets')
+    if brief:
+        targets = dict(report_path=None, price_map_path=None)
     receipt = dict(identity, **targets, status='completed', reason=None, summary='Grok draft SHA256 ' + marks[0])
     write_new(folder / 'cli-receipt.json', encode(receipt))
     return receipt
 
 
-def submission_rules(folder, *, scoped=False):
+def submission_rules(folder, *, scoped=False, brief=False):
     # Keep the checksum command identical to the scoped CLI rule.
     relative = 'retry-1/' + DRAFT if folder.name == 'retry-1' else DRAFT
     destination = relative if scoped else folder / DRAFT
     checksum = (f'在工作目录运行 shasum -a 256 {relative}' if scoped else '用 sha256sum 或 shasum -a 256')
+    acceptance = '只交独立补充意见。' if brief else '本地运行器装配并验收报告与价格地图。'
     return (f'现在执行研究。用工具读取冻结证据、计算、并将研究草稿写入 {destination}。'
-            f'本地运行器装配并验收报告与价格地图。完成后{checksum} 计算草稿指纹。'
+            f'{acceptance}完成后{checksum} 计算草稿指纹。'
             '末行仅写 GROK_DRAFT_READY 空格及64位小写 SHA256。不可在尚未写入时返回完成。')
 
 
