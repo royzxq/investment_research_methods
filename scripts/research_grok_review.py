@@ -388,9 +388,8 @@ def _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
             and parent.name == f"{request['batch_id']}-{task['task_id']}.json")
 
 
-def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False,
-                   directed_exchange=None):
-    """Build the same publication proof on dispatch and consumption."""
+def verified_supplement(run, methods, route, request_path, descriptor, third):
+    """Check the third opinion before either numeric aggregation or GPT review."""
     if __package__:
         from .research_runner import execution_profile, snapshot_hashes
         from .research_shared_evidence import regular_bytes
@@ -398,22 +397,7 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
         from research_runner import execution_profile, snapshot_hashes
         from research_shared_evidence import regular_bytes
     request = seals.read(request_path)
-    profile = execution_profile(run, request, request_path.read_bytes(), 'grok')
-    pricing = profile.get('tools', {}).get('pricing')
-    if replay:
-        # Only the explicit, separately stored historical overlay calls this path.
-        pricing = research_quote_review.POLICY
-    if pricing not in (PRICING, research_quote_review.POLICY):
-        return None
-    parent = Path(route['seal_path'])
-    if not _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
-        return None
-    seal = seals.read(parent)
     task_id = route['task_id']
-    third = third_provider(route)
-    if third == 'dsh' and (replay or (seal['schema_version'] != seals.ORDERED_SEAL and not _corrected_pair(seal))
-                           or seal['quota_fallback']):
-        raise ValueError('DSH review requires a Codex/Grok base')
     delivery_profile = execution_profile(run, request, request_path.read_bytes(), third)
     folder = run/'execution'/task_id/third
     manifest, _ = _artifact(descriptor, methods, 'supplemental pricing manifest')
@@ -458,6 +442,37 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
             or original[0]['status'] != 'completed' or original[0]['price_map']['sha256'] != route['price_map_sha256']['codex']):
         raise ValueError('supplemental facts do not match the accepted base Codex delivery')
     entry = entries[0]
+    return entry, manifest, accepted, plan, dependency, process
+
+
+def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False,
+                   directed_exchange=None):
+    """Build the same publication proof on dispatch and consumption."""
+    if __package__:
+        from .research_runner import execution_profile
+    else:
+        from research_runner import execution_profile
+    request = seals.read(request_path)
+    profile = execution_profile(run, request, request_path.read_bytes(), 'grok')
+    pricing = profile.get('tools', {}).get('pricing')
+    if replay:
+        # Only the explicit, separately stored historical overlay calls this path.
+        pricing = research_quote_review.POLICY
+    if pricing not in (PRICING, research_quote_review.POLICY):
+        return None
+    parent = Path(route['seal_path'])
+    if not _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
+        return None
+    seal = seals.read(parent)
+    task_id = route['task_id']
+    third = third_provider(route)
+    if third == 'dsh' and (replay or (seal['schema_version'] != seals.ORDERED_SEAL and not _corrected_pair(seal))
+                           or seal['quota_fallback']):
+        raise ValueError('DSH review requires a Codex/Grok base')
+    verified = verified_supplement(run, methods, route, request_path, descriptor, third)
+    if verified is None:
+        return None
+    entry, manifest, accepted, plan, dependency, _ = verified
     _, raw = _artifact(entry['price_map'], methods, 'accepted supplemental prices')
     supplement = opinion(_strict_json(raw, 'accepted supplemental prices'), entry)
     if replay and any(price(side[f]) is None for side in (*route['opinions'].values(), supplement)

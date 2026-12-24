@@ -332,6 +332,33 @@ def render_index(as_of, root=ROOT, *, local=False):
     return "\n".join(lines).rstrip() + "\n"
 
 
+def latest_synthesis(market, code, as_of, root=ROOT, *, exchange=None):
+    """Find the latest verified decision, without changing any producer's historical baseline."""
+    if __package__:
+        from . import research_synthesis as synthesis
+    else:
+        import research_synthesis as synthesis
+    root = Path(root).resolve()
+    cutoff = iso_date(as_of)
+    task = company_dir(market, code, cutoff, root).name
+    exchange = exchange or root.parent/'ai_investment/investment_rawdata/data_packs/research_exchange'
+    candidates = []
+    for path in (root/'output/research_queue/sealed').glob(f'*-{task}.json'):
+        header = synthesis.seals.read(path)
+        if header.get('schema_version') == synthesis.SCHEMA and iso_date(header['valuation_date']) <= cutoff:
+            candidates.append((header['valuation_date'], path))
+    if not candidates:
+        return None
+    day = max(candidates)[0]
+    paths = [path for stamp, path in candidates if stamp == day]
+    if len(paths) != 1:
+        raise ValueError('multiple official syntheses for one valuation date')
+    _, verified = synthesis.load_synthesis(paths[0], root, exchange)
+    if verified['task_id'] != task or verified['valuation_date'] != day:
+        raise ValueError('synthesis identity changed during discovery')
+    return root/verified['final']['price_map']['path']
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -351,6 +378,11 @@ def main():
                    help="Select only this producer; default is old unattributed files, never mixed")
     p.add_argument("--include-legacy", action="store_true",
                    help="Include v1 reports for historical research only; default selects v3/v2")
+    p = sub.add_parser("latest-synthesis")
+    p.add_argument("--market", required=True)
+    p.add_argument("--code", required=True)
+    p.add_argument("--as-of", required=True)
+    p.add_argument("--exchange", type=Path)
     p = sub.add_parser("company-path")
     p.add_argument("--market", required=True)
     p.add_argument("--code", required=True)
@@ -367,6 +399,15 @@ def main():
     args = parser.parse_args()
     if args.command == "path":
         print(artifact_path(args.track, args.kind, args.as_of).relative_to(ROOT))
+    elif args.command == "latest-synthesis":
+        try:
+            path = latest_synthesis(args.market, args.code, args.as_of, exchange=args.exchange)
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            parser.error(f"综合裁决未通过回验，{exc}")
+        if path is None:
+            print("未找到截止日内的正式综合裁决。", file=sys.stderr)
+            return 1
+        print(path.relative_to(ROOT))
     elif args.command == "company-path":
         print(company_path(args.market, args.code, args.as_of, args.kind,
                            revision=args.revision, generator=args.generator).relative_to(ROOT))

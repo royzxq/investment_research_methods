@@ -1,5 +1,6 @@
 """Field-level adjudication after the three independent research reports are sealed."""
 import json
+import os
 import subprocess
 import tempfile
 from decimal import Decimal
@@ -14,6 +15,12 @@ except ImportError:
     from research_exchange import _strict_json
 
 POLICY = 'reviewed-quotes/v2'
+
+
+def review_environment():
+    """Keep notification and unrelated workflow credentials out of review sessions."""
+    return {key: value for key, value in os.environ.items()
+            if not key.startswith(('FEISHU_', 'CANDIDATE_REVIEW_', 'STOCK_SCREEN_', 'COZE_', 'LARK_'))}
 
 
 PURPOSE_PROMPT = (
@@ -207,7 +214,7 @@ def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=
               (Path(tmp)/'stderr.log').open('wb') as stderr):
             stdin.write(payload.encode())
             stdin.seek(0)
-            proc = subprocess.Popen(args, stdin=stdin, cwd=tmp, start_new_session=True,
+            proc = subprocess.Popen(args, stdin=stdin, cwd=tmp, env=review_environment(), start_new_session=True,
                                     stdout=events, stderr=stderr)
             try:
                 wait_for_process(proc, timeout, cancelled or Event())

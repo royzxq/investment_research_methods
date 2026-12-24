@@ -233,6 +233,12 @@ def load_original_base(path, methods, exchange):
         require(seal['task_id'] in {t['task_id'] for t in request['tasks']}, 'invalid ordered task')
         binding = ordered_binding(run, request, request_path.read_bytes(), seal['task_id'], methods)
         require(all(seal[k] == v for k,v in binding.items()), 'ordered seal plan or fallback mismatch')
+        plan = read(run/'framework-snapshot/execution-plan.json')
+        if 'synthesis' in plan:
+            private = run/'execution'/seal['task_id']/'synthesis'
+            require(path.resolve(strict=True).parent in (private/'sealed', private/'candidate-sealed')
+                    and path.name == f"{run.name}-{seal['task_id']}.json",
+                    'synthesis base is private and cannot be published as a pair')
         generators = ['codex', 'dsh' if binding['quota_fallback'] else 'grok']
     else:
         require(seal['schema_version'] == seal_schema(request, methods), 'base seal/request version mismatch')

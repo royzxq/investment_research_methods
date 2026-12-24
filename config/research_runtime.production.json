@@ -1,6 +1,7 @@
 {
   "schema_version": "research-runtime-config/v1",
   "research_order": "grok_first",
+  "synthesis": "gpt-synthesis/v1",
   "profiles": [
     {
       "profile_id": "grok-build-reviewed-pricing-v2",

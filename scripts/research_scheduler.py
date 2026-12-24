@@ -821,12 +821,48 @@ def seal_entry(entry, state_root, request, results, event_log=None, run_id=None,
             status=entry['status'],details={'seal':str(path)})
 
 
+def run_synthesis(entry, request, raw, run, methods, clis, timeout, cancelled, event_log,
+                  run_id, results, binding, state_root):
+    if __package__:
+        from . import research_synthesis
+    else:
+        import research_synthesis
+    task_id = entry['task_id']
+    # No public v3 seal, even briefly. An interrupted worker can reopen the same
+    # immutable private pair without claiming another listing or provider.
+    private = dict(entry)
+    seal_entry(private, research_synthesis.directory(run, task_id), request, results, binding=binding)
+    base = Path(private['sealed'])
+    target = state_root/base.parent.name/base.name
+    def dispatch():
+        # GPT synthesis owns pricing. Never call the legacy median publisher.
+        return run_provider_entry(entry, 'dsh', request, raw, run, methods, clis, timeout,
+                                  cancelled, event_log, run_id, supplement=False)
+    cli = (clis or {}).get('codex') or default_cli('codex', execution_profile(run, request, raw, 'codex'))
+    wrapper = research_synthesis.execute(base, target, methods, Path(entry['request']).parent,
+                                         cli, timeout, cancelled, dispatch)
+    route = methods/wrapper['route']['path']
+    update = dict(status='completed', sealed=str(target), synthesis=wrapper['final']['report'],
+                  dsh_route=str(route), review_mode=research_grok_review.seals.read(route)['review']['mode'])
+    if not binding['quota_fallback']:
+        third = wrapper['supplement']
+        update['dsh_supplement'] = dict(status='completed', **third) if third else dict(status='skipped')
+    return update
+
+
 def reject_live_previous_attempts(state, methods):
     """An orphaned old CLI must not sit outside the new concurrency budget."""
     for entry in state['entries'].values():
         if entry['status'] not in {'reserved','running','interrupted'}:
             continue
         execution = methods/'output/runs/investment'/entry['valuation_date']/entry['batch_id']/'execution'/entry['task_id']
+        decision = execution/'synthesis/decision'
+        if decision.is_dir():
+            if __package__:
+                from . import research_synthesis_report
+            else:
+                import research_synthesis_report
+            research_synthesis_report.require_stopped(decision)
         for claim in [*execution.glob('*/launched.json'), *execution.glob('*/retry-1/launched.json')]:
             require_stopped_process(claim.parent)
 
@@ -996,6 +1032,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
             atomic_json(state_root/'initialized.json', dict(created_at=now.isoformat()))
         contexts, jobs, outcomes, errors = {}, deque(), {}, {}
         consumers, sealed, bindings, thirds = {}, {}, {}, {}
+        syntheses = set()
         supplement_failures = []
         partial_successes = []
         def persist_entry(entry, error=None):
@@ -1007,7 +1044,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                 entry.pop('error', None)
                 state['completed_events'][entry['event_key']] = entry['sealed']
             elif entry['status']=='failed':
-                failures.append(dict(task_id=entry['task_id'], reason='all providers failed'))
+                failures.append(dict(task_id=entry['task_id'], reason=entry.get('error', 'all providers failed')))
             started_rounds = sync_started(state, methods)
             identity = (entry['task_id'], entry['batch_id'], entry['request_sha256'])
             if identity not in started_rounds:
@@ -1042,6 +1079,9 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                     binding = research_grok_review.seals.ordered_binding(run, request, raw, task_id, methods)
                     bindings[task_id] = binding
                     entry['research_order'] = research_runtime.GROK_FIRST
+                    plan = research_runtime.load_plan(run, request, raw, snapshot_hashes(run)[1])
+                    if research_runtime.synthesis_enabled(plan):
+                        syntheses.add(task_id)
                     if binding['quota_fallback']:
                         chain = ('dsh',)
                 consumers[task_id] = chain
@@ -1076,9 +1116,15 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                         if not queue:
                             queue = supplements
                         entry, generator, request, raw, run = queue.popleft()
-                        future = pool.submit(run_provider_entry, entry, generator, request, raw, run,
-                                             methods, clis, timeout, cancelled, event_log, run_id,
-                                             grok_quota=grok_quota, supplement=generator == thirds[entry['task_id']])
+                        if generator == 'synthesis':
+                            task_id = entry['task_id']
+                            future = pool.submit(run_synthesis, dict(entry), request, raw, run, methods, clis,
+                                                 timeout, cancelled, event_log, run_id, outcomes[task_id],
+                                                 bindings[task_id], state_root)
+                        else:
+                            future = pool.submit(run_provider_entry, entry, generator, request, raw, run,
+                                                 methods, clis, timeout, cancelled, event_log, run_id,
+                                                 grok_quota=grok_quota, supplement=generator == thirds[entry['task_id']])
                         active[future] = (entry, generator)
                     if not active:
                         break
@@ -1087,6 +1133,24 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                         entry, generator = active.pop(future)
                         task_id = entry['task_id']
                         third = thirds[task_id]
+                        if generator == 'synthesis':
+                            try:
+                                entry.update(future.result())
+                            except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                                if isinstance(exc, RuntimeError):
+                                    cancelled.set()
+                                if cancelled.is_set():
+                                    errors[task_id] = str(exc)
+                                    continue
+                                entry.update(status='failed', error=f'synthesis failed: {exc}')
+                                journal(event_log, 'stock_failed', run_id=run_id, task_id=task_id,
+                                        details={'reason':entry['error']})
+                            else:
+                                journal(event_log, 'stock_sealed', run_id=run_id, task_id=task_id,
+                                        batch_id=entry['batch_id'], status='completed',
+                                        details=dict(seal=entry['sealed'], review_mode=entry['review_mode']))
+                            persist_entry(entry)
+                            continue
                         try:
                             outcomes[task_id][generator] = future.result()
                         except (ValueError, OSError, RuntimeError) as exc:
@@ -1141,6 +1205,9 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                                     supplement_failures.append(dict(task_id=task_id, **entry[key]))
                             base = ('codex', chain[0]) if chain else request['generators']
                             if task_id not in sealed and all(g in results for g in base):
+                                if task_id in syntheses:
+                                    supplements.append((entry, 'synthesis', request, raw, run))
+                                    continue
                                 # Publish the pair before any conditional review.
                                 seal_entry(entry, state_root, request, results, event_log, run_id, binding)
                                 missing = [g for g in base if results[g][0] != 'completed']

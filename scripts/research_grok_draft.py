@@ -44,7 +44,7 @@ def scoped_folders(folder):
     return workspace, workspace/'retry-1' if retry else workspace
 
 
-def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, *, request=None):
+def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, *, request=None, synthesis=False):
     """Expose only this stock's facts, price inputs, method, and own history."""
     workspace, attempt = scoped_folders(folder)
     retry = folder.name == 'retry-1'
@@ -92,6 +92,9 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
     if prior.get('delivery_preflight'):
         name = research_grok_preflight.CONTEXT
         raw = research_grok_preflight.inputs(request, task, frozen, digest)
+        if synthesis:
+            # Only the runner selects this role. The model's draft never chooses its identity.
+            raw = json.dumps(dict(json.loads(raw), synthesis=True), ensure_ascii=False, sort_keys=True).encode()
         hashes[name] = hashlib.sha256(raw).hexdigest()
         if retry:
             if ledger.get(name) != hashes[name] or regular_bytes(workspace, name) != raw:
@@ -116,7 +119,7 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
     if baseline:
         copy(root, baseline['report_path'], baseline['sha256'], baseline['report_path'])
     if frozen['earnings_input'] is not None:
-        rel = 'earnings-forecasts/'+task['task_id']+'-grok.json'
+        rel = 'earnings-forecasts/'+task['task_id']+('-codex.json' if synthesis else '-grok.json')
         desc = _strict_json(regular_bytes(snap, 'manifest.json'), 'snapshot')['earnings_inputs'][rel]
         copy(snap, rel, desc['sha256'], 'framework-snapshot/'+rel)
     if retry:
@@ -325,10 +328,10 @@ def assemble(folder, root, request, task, frozen, bundle_path, digest):
     return assemble_bytes(raw, folder, root, request, task, frozen, bundle_path, digest)
 
 
-def assemble_bytes(raw, folder, root, request, task, frozen, bundle_path, digest, *, observations=None):
+def assemble_bytes(raw, folder, root, request, task, frozen, bundle_path, digest, *, observations=None, synthesis=False):
     failures = []
     try:
-        result = _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations)
+        result = _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations, synthesis)
     except (KeyError, IndexError, TypeError, AttributeError, ArithmeticError) as exc:
         failures.append(f'invalid Grok draft field or numeric value: {exc}')
     except ValueError as exc:
@@ -377,7 +380,7 @@ def render_cash_section(section, as_of, currency):
     return section.replace(fence, research_t1_cash.render(view) + '\n\n' + fence, 1)
 
 
-def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations):
+def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations, synthesis):
     draft = _strict_json(raw, 'Grok draft')
     preflight = (frozen.get('decision_review') or {}).get('delivery_preflight')
     numeric = bool((frozen.get('decision_review') or {}).get('numeric_review'))
@@ -396,7 +399,8 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
     quote = draft['quote']
     stock_price_map.fields(quote, {'mode', 'reason', 'p1', 't1', 'statuses', 'monitoring'}, 'Grok quote', optional={'fx_source'})
     currency = 'HKD' if task['code'].endswith('.HK') else 'CNY'
-    identity = dict(generator='grok', code=task['code'], valuation_date=request['valuation_date'], currency=currency)
+    generator = 'codex' if synthesis else 'grok'
+    identity = dict(generator=generator, code=task['code'], valuation_date=request['valuation_date'], currency=currency)
     audit = draft['audit']
     stock_price_map.fields(audit, {'valuation', 'valuation_review', 'discounts', 'risks', 'constraints', 'p1_basis', 'baseline'}, 'Grok audit')
     failures.extend(_check_draft_fields(draft, currency))
@@ -451,7 +455,7 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
                 path = (bundle_path.parent / src['text']['path']).relative_to(root)
                 row['sources'][i] = dict(path=path.as_posix(), sha256=src['text']['sha256'],
                                          quote=fact['quote'], as_of=src['published_at'])
-            elif scoped(frozen.get('execution_profile', {})):
+            elif scoped(frozen.get('execution_profile', {})) or (synthesis and root != folder):
                 workspace, _ = scoped_folders(folder)
                 try:
                     research_acceptance._source(ref, root=workspace, cutoff=request['valuation_date'])
@@ -471,7 +475,7 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
     try:
         earnings = draft['earnings']
         stock_price_map.fields(earnings, {'forecasts', 'forecast_gap', 'reviews'}, 'Grok earnings')
-        card = dict(earnings, schema=earnings_scorecard.SCHEMA, code=task['code'], generator='grok',
+        card = dict(earnings, schema=earnings_scorecard.SCHEMA, code=task['code'], generator=generator,
                     batch_id=request['batch_id'], valuation_date=request['valuation_date'])
         sections[5] += '\n\n' + earnings_scorecard.render(
             card, frozen['earnings_input'], request['batch_id'], unavailable=quote['mode'] == 'unavailable')
@@ -505,7 +509,8 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
             # Diagnostics on an unaccepted draft are never inputs to delivery.
             observations['discount_diagnostics'] = research_grok_preflight.observe(sections[7], audit, values, quote)
         return None
-    report = f"# {task['name']}（{task['code']}）Grok Build 补充研究 · {request['valuation_date']}\n\n"
+    title = 'Codex 综合裁决' if synthesis else 'Grok Build 补充研究'
+    report = f"# {task['name']}（{task['code']}）{title} · {request['valuation_date']}\n\n"
     report += '\n\n'.join(f'## {i}. {title}\n\n{sections[i].strip()}' for i, title in enumerate(TITLES)) + '\n'
     _report_sections(report.encode())
     price = json.dumps(document, ensure_ascii=False, indent=2, default=stock_price_map.json_number, allow_nan=False) + '\n'

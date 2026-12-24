@@ -30,6 +30,8 @@ CONFIG_SCHEMA = 'research-runtime-config/v1'
 PLAN_SCHEMA = 'research-execution-plan/v1'
 SUPPLEMENT_PLAN_SCHEMA = 'research-execution-plan/v2'
 ORDERED_PLAN_SCHEMA = 'research-execution-plan/v3'
+SYNTHESIS_PLAN_SCHEMA = 'research-execution-plan/v4'
+SYNTHESIS = 'gpt-synthesis/v1'
 GROK_FIRST = 'grok_first'
 DSH_FIRST = 'dsh_first'
 PLAN_FILENAME = 'execution-plan.json'
@@ -64,6 +66,7 @@ class Profile(TypedDict):
 
 class OrderOption(TypedDict, total=False):
     research_order: str
+    synthesis: str
 
 
 class RuntimeConfig(OrderOption):
@@ -174,7 +177,8 @@ def default_profile(producer: str) -> Profile:
 def validate_config(value: Any) -> RuntimeConfig:
     """Validate and copy a configuration; no arbitrary CLI/environment options."""
     ordered = isinstance(value, dict) and 'research_order' in value
-    _fields(value, CONFIG_KEYS | ({'research_order'} if ordered else set()), 'runtime config')
+    extra = {'research_order', 'synthesis'}.intersection(value) if isinstance(value, dict) else set()
+    _fields(value, CONFIG_KEYS | extra, 'runtime config')
     order = value.get('research_order', DSH_FIRST)
     _require(order in (DSH_FIRST, GROK_FIRST), 'runtime config: unknown research_order')
     _require(value['schema_version'] == CONFIG_SCHEMA, 'runtime config: unsupported schema')
@@ -194,8 +198,23 @@ def validate_config(value: Any) -> RuntimeConfig:
     if order == GROK_FIRST:
         _require({'codex', 'dsh', 'grok'} <= active.keys(), 'grok_first requires all three active profiles')
         _check_ordered_profile(by_id[active['grok']])
+    if 'synthesis' in extra:
+        _require(order == GROK_FIRST and value['synthesis'] == SYNTHESIS,
+                 'GPT synthesis requires grok_first and a supported contract')
+        _check_synthesis_profiles({k: by_id[v] for k, v in active.items()})
     return dict(schema_version=CONFIG_SCHEMA, profiles=profiles, active=deepcopy(active),
+                **({'synthesis': SYNTHESIS} if 'synthesis' in extra else {}),
                 **({'research_order': order} if ordered else {}))
+
+
+def _check_synthesis_profiles(profiles):
+    _require(all(profiles[seat].get('t1_reviewer') for seat in ('codex', 'grok', 'dsh'))
+             and all(profiles['codex']['models']['main'].values()),
+             'GPT synthesis requires frozen main model, effort and T1 reviewers')
+
+
+def synthesis_enabled(plan):
+    return bool(plan and plan.get('synthesis') == SYNTHESIS)
 
 
 def _check_ordered_profile(profile):
@@ -281,7 +300,10 @@ def build_plan(request: dict, request_raw: bytes,
         selected['grok'] = deepcopy(by_id[current['active']['grok']])
         schema = SUPPLEMENT_PLAN_SCHEMA
     ordered = schema == SUPPLEMENT_PLAN_SCHEMA and grok_first(current)
-    return validate_plan(dict(schema_version=ORDERED_PLAN_SCHEMA if ordered else schema,
+    if ordered:
+        schema = SYNTHESIS_PLAN_SCHEMA if synthesis_enabled(current) else ORDERED_PLAN_SCHEMA
+    return validate_plan(dict(schema_version=schema,
+                              **({'synthesis': SYNTHESIS} if schema == SYNTHESIS_PLAN_SCHEMA else {}),
                               **({'research_order': GROK_FIRST} if ordered else {}), batch_id=batch_id,
                               request_sha256=request_hash, profiles=selected), request, request_raw)
 
@@ -289,8 +311,10 @@ def build_plan(request: dict, request_raw: bytes,
 def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan:
     """Verify a frozen plan without consulting today's runtime configuration."""
     batch_id, generators, request_hash = _request_binding(request, request_raw)
-    ordered = isinstance(plan, dict) and plan.get('schema_version') == ORDERED_PLAN_SCHEMA
-    _fields(plan, PLAN_KEYS | ({'research_order'} if ordered else set()), 'execution plan')
+    synthesis = isinstance(plan, dict) and plan.get('schema_version') == SYNTHESIS_PLAN_SCHEMA
+    ordered = synthesis or isinstance(plan, dict) and plan.get('schema_version') == ORDERED_PLAN_SCHEMA
+    _fields(plan, PLAN_KEYS | ({'research_order'} if ordered else set())
+            | ({'synthesis'} if synthesis else set()), 'execution plan')
     schema = plan['schema_version']
     if ordered:
         _require(grok_first(plan), 'execution plan: invalid frozen research_order')
@@ -315,7 +339,11 @@ def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan
              'execution plan.profiles: duplicate profile identifier')
     if ordered:
         _check_ordered_profile(profiles['grok'])
+    if synthesis:
+        _require(synthesis_enabled(plan), 'invalid frozen synthesis policy')
+        _check_synthesis_profiles(profiles)
     return dict(schema_version=schema, batch_id=batch_id,
+                **({'synthesis': SYNTHESIS} if synthesis else {}),
                 **({'research_order': GROK_FIRST} if ordered else {}),
                 request_sha256=request_hash, profiles=profiles)
 
