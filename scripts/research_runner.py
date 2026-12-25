@@ -1346,6 +1346,9 @@ def command(cli, generator, folder, root, profile=None, *, workdir=None, brief=F
                     f'自检使用 stock_price_map.py check {shlex.quote(str(price))}'
                     f' --execution-folder {shlex.quote(str(folder))}；'
                     'build核对证券/日期/生成端/路径后从冻结任务填充name，check和最终验收严格核对name。')
+        if generator == 'dsh':
+            delivery += ('\n完成回执的两个字段使用以下不同的最终相对路径，逐字核对扩展名。'
+                         + json.dumps(targets, ensure_ascii=False))
     context = research_harness.LaunchContext(folder, root, generator,
                                             research_jev.registration(folder), delivery,
                                             workspace=workdir if brief and generator == 'dsh' else None)
@@ -1386,7 +1389,57 @@ def provider_receipt(folder, generator, profile=None, *, brief=False):
     return adapter.receipt(folder, _strict_json, write_new, encode)
 
 
-def accepted_entry(receipt, request, task, generator, started, completed, root, frameworks, targets, ai_watchlist=None):
+def validate_staged_report(entry, staged, frozen, request, root):
+    audit_result = None
+    _, price_raw = _artifact(entry['price_map'], staged, 'price map')
+    document = _strict_json(price_raw, 'price map')
+    if document['meta']['schema_version'] != frozen['delivery']['price_schema']:
+        raise ValueError(f"new delivery requires {frozen['delivery']['price_schema']}; preserve report quotes")
+    validate_price_references(document)
+    t1 = validate_t1_delivery(document)
+    validate_delivery_monitoring(document, frozen['delivery'])
+    if frozen['research_validation']:
+        _, report_raw = _artifact(entry['report'], staged, 'report')
+        audit_result = validate_research_report(report_raw.decode('utf-8'), document, frozen, request, root)
+    return document, t1, audit_result
+
+
+def review_staged_t1(generator, t1, document, visible, report_raw, frozen, audit_result,
+                     reviewer_cli, timeout, cancelled, usage_log):
+    review_extra = {}
+    if frozen.get('decision_review') is not None and t1 is not None:
+        sheet = research_decision_review.extract(report_raw.decode('utf-8'))
+        review_extra['holding'] = sheet['holding']
+        if frozen['decision_review'].get('t1_cash'):
+            review_extra['cash_review'] = audit_result['decision_review']['holding']['cash_review']
+        if frozen['decision_review'].get('t1_claims'):
+            review_extra['t1_claims'] = True
+        if frozen['decision_review'].get('t1_direction'):
+            review_extra['direction'] = audit_result['decision_review']['holding']['selection']['direction']
+    return research_quote_review.review_t1_purpose(
+        generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
+        visible, reviewer_cli, min(timeout, 300),
+        cancelled, frozen['execution_profile']['t1_reviewer'], currency=document['meta']['currency'], **review_extra,
+        usage_log=usage_log)
+
+
+def correct_dsh_receipt(receipt, targets):
+    """Repair one unambiguous copy error. No lookup, quote edits or relaxed file validation."""
+    if (isinstance(receipt, dict) and receipt.get('generator') == 'dsh'
+            and receipt.get('status') == 'completed' and receipt.get('reason') is None
+            and receipt.get('report_path') == receipt.get('price_map_path') == targets['report_path']
+            and targets['report_path'].endswith('.md') and targets['price_map_path'].endswith('.json')):
+        return dict(receipt, price_map_path=targets['price_map_path'])
+    return receipt
+
+
+def receipt_correction(original, corrected, entry):
+    return dict(schema_version='research-dsh-path-correction/v1',
+                receipt_sha256=sha(encode(original)), corrected=corrected,
+                report=entry['report'], price_map=entry['price_map'])
+
+
+def validate_receipt_fields(receipt, request, task, generator, targets):
     schema = receipt_schema(request, task, generator, targets)
     if not isinstance(receipt, dict) or set(receipt) != set(schema['required']):
         raise ValueError('research receipt fields mismatch')
@@ -1395,6 +1448,68 @@ def accepted_entry(receipt, request, task, generator, started, completed, root, 
             raise ValueError(f'research receipt {key} mismatch')
     if not isinstance(receipt['summary'], str):
         raise ValueError('research receipt summary must be text')
+
+
+def verify_dsh_correction(folder, request_path, entry, root, process, *, recovered=False):
+    """Bind the audit to the unmodified CLI receipt and the accepted pair on replay."""
+    audit = 'runner/receipt-path-correction.json'
+    if not recovered and 'receipt_correction_sha256' not in process and not (folder/audit).exists():
+        return
+    if 'brief' in entry:
+        raise ValueError('DSH path correction requires a full report')
+    raw = Path(request_path).read_bytes()
+    request = _strict_json(raw, 'request')
+    task = next(t for t in request['tasks'] if t['task_id'] == entry['task_id'])
+    source = folder.parent if recovered else folder
+    read = research_shared_evidence.regular_bytes
+
+    def load(name):
+        return _strict_json(read(source, name), name)
+
+    targets = load('targets.json')
+    validate_targets(targets, root, request, task, 'dsh')
+    inputs = load('input.json')
+    if (inputs.get('request_sha256') != sha(raw) or inputs.get('targets') != targets
+            or (source.name == 'retry-1' and targets != _strict_json(
+                read(source.parent, 'targets.json'), 'frozen DSH targets'))):
+        raise ValueError('DSH correction does not match frozen inputs')
+    receipt = load('cli-receipt.json')
+    corrected = correct_dsh_receipt(receipt, targets)
+    validate_receipt_fields(corrected, request, task, 'dsh', targets)
+    correction = encode(receipt_correction(receipt, corrected, entry))
+    if (corrected == receipt or any(entry[k]['path'] != targets[k + '_path'] for k in ('report', 'price_map'))
+            or read(source, 'cli-receipt.json') != encode(receipt)
+            or read(folder, audit) != correction
+            or ('t1_reviewer' in process['execution_profile'] and entry.get('t1_review') != load('runner/t1-review.json'))
+            or process.get('receipt_correction_sha256') != sha(correction)):
+        raise ValueError('DSH receipt correction mismatch')
+    if not recovered:
+        return
+
+    # Historical terminal failures keep their original process, entry and queue
+    # result. Only a separate reacceptance of that same retry is admissible.
+    original = load('process.json')
+    failure = dict(task_id=task['task_id'], generator='dsh', status='failed',
+                   reason='research receipt price_map_path mismatch',
+                   started_at=entry['started_at'], completed_at=original['completed_at'])
+    failed = dict(failure, report=None, price_map=None)
+    prior_path = source/'queue-result.json'
+    if prior_path.is_symlink() or not prior_path.is_file():
+        raise ValueError('DSH recovery requires the original failed manifest')
+    prior = load_results(prior_path, request_path, root)
+    expected = dict(original, status='completed', reason=None, completed_at=entry['completed_at'],
+                    framework_changed_during_run=False, framework_compatibility='exact', needs_review=False,
+                    receipt_correction_sha256=sha(correction),
+                    original_process_sha256=sha(read(source, 'process.json')))
+    if (process != expected or original.get('exit_code') != 0
+            or original.get('attempt') != 2 or original.get('retryable') is not False
+            or any(original.get(k) != v for k, v in failure.items())
+            or load('entry.json') != failed or prior['results'] != [failed]):
+        raise ValueError('DSH recovery does not match original execution')
+
+
+def accepted_entry(receipt, request, task, generator, started, completed, root, frameworks, targets, ai_watchlist=None):
+    validate_receipt_fields(receipt, request, task, generator, targets)
     entry = dict(task_id=task['task_id'], generator=generator, status=receipt['status'],
                  reason=receipt['reason'], started_at=started, completed_at=completed,
                  report=None, price_map=None)
@@ -2114,21 +2229,17 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     if audit['status'] == 'failed':
                         raise ValueError('DSH evidence citations failed for research note')
             else:
-                entry = accepted_entry(receipt, request, task, generator, started, completed, staged,
+                corrected = correct_dsh_receipt(receipt, targets) if generator == 'dsh' else receipt
+                entry = accepted_entry(corrected, request, task, generator, started, completed, staged,
                                        frozen['frameworks'], targets, frozen['ai_watchlist'])
                 save(check_path, manifest(request, request_raw, [entry]))
                 load_results(check_path, run / 'request.json', staged, grok_supplement=generator == 'grok')
             if not brief and entry['status'] == 'completed':
-                _, price_raw = _artifact(entry['price_map'], staged, 'price map')
-                document = _strict_json(price_raw, 'price map')
-                if document['meta']['schema_version'] != frozen['delivery']['price_schema']:
-                    raise ValueError(f"new delivery requires {frozen['delivery']['price_schema']}; preserve report quotes")
-                validate_price_references(document)
-                t1 = validate_t1_delivery(document)
-                validate_delivery_monitoring(document, frozen['delivery'])
-                if frozen['research_validation']:
-                    _, report_raw = _artifact(entry['report'], staged, 'report')
-                    audit_result = validate_research_report(report_raw.decode('utf-8'), document, frozen, request, root)
+                document, t1, audit_result = validate_staged_report(entry, staged, frozen, request, root)
+                if corrected != receipt:
+                    correction = encode(receipt_correction(receipt, corrected, entry))
+                    write_new(folder/'runner/receipt-path-correction.json', correction)
+                    process['receipt_correction_sha256'] = sha(correction)
                 if frozen['evidence_workflow'] is not None:
                     if generator == 'codex':
                         process['shared_evidence'] = research_shared_evidence.freeze(folder, request, task)
@@ -2144,21 +2255,9 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     visible = '\n'.join(_report_sections(report_raw).values())
                     if process.get('sol_facts_pilot'):
                         process['sol_pilot_t1_requested'] = t1 is not None
-                    review_extra = {}
-                    if frozen.get('decision_review') is not None and t1 is not None:
-                        sheet = research_decision_review.extract(report_raw.decode('utf-8'))
-                        review_extra['holding'] = sheet['holding']
-                        if frozen['decision_review'].get('t1_cash'):
-                            review_extra['cash_review'] = audit_result['decision_review']['holding']['cash_review']
-                        if frozen['decision_review'].get('t1_claims'):
-                            review_extra['t1_claims'] = True
-                        if frozen['decision_review'].get('t1_direction'):
-                            review_extra['direction'] = audit_result['decision_review']['holding']['selection']['direction']
-                    purpose = research_quote_review.review_t1_purpose(
-                        generator, float(t1) if t1 is not None else None, document['price_map']['t1']['price_condition'],
-                        visible, reviewer_cli or (cli if generator == 'codex' else 'codex'), min(timeout, 300),
-                        cancelled, profile['t1_reviewer'], currency=document['meta']['currency'], **review_extra,
-                        usage_log=folder/'runner/t1-events.jsonl')
+                    purpose = review_staged_t1(generator, t1, document, visible, report_raw, frozen, audit_result,
+                        reviewer_cli or (cli if generator == 'codex' else 'codex'), timeout, cancelled,
+                        folder/'runner/t1-events.jsonl')
                     if cancelled.is_set():
                         raise RuntimeError('T1 purpose review cancelled')
                     entry['t1_review'] = purpose

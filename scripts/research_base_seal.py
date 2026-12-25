@@ -202,6 +202,12 @@ def verify_ordered_receipts(run, seal, entries, methods, request_path, *, correc
                 'ordered delivery differs from accepted result')
         if generator == 'codex':
             continue
+        if generator == 'dsh':
+            if __package__:
+                from .research_runner import verify_dsh_correction
+            else:
+                from research_runner import verify_dsh_correction
+            verify_dsh_correction(attempt, request_path, entry, methods, process)
         require(process.get('quota_fallback') == seal['quota_fallback']
                 and not process.get(generator + '_route_seal_sha256'),
                 'cannot reuse a third opinion as a base delivery')

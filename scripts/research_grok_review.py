@@ -10,12 +10,12 @@ from pathlib import Path
 import re
 
 try:
-    from . import research_quote_review
+    from . import research_quote_review, research_runtime
     from . import research_base_seal as seals
     from .research_exchange import _artifact, _contained_path, _strict_json, _report_sections, load_results
     from .stock_price_map import validate_t1_delivery
 except ImportError:
-    import research_quote_review
+    import research_quote_review, research_runtime
     import research_base_seal as seals
     from research_exchange import _artifact, _contained_path, _strict_json, _report_sections, load_results
     from stock_price_map import validate_t1_delivery
@@ -391,17 +391,19 @@ def _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
 def verified_supplement(run, methods, route, request_path, descriptor, third):
     """Check the third opinion before either numeric aggregation or GPT review."""
     if __package__:
-        from .research_runner import execution_profile, snapshot_hashes
+        from .research_runner import execution_profile, snapshot_hashes, verify_dsh_correction
         from .research_shared_evidence import regular_bytes
     else:
-        from research_runner import execution_profile, snapshot_hashes
+        from research_runner import execution_profile, snapshot_hashes, verify_dsh_correction
         from research_shared_evidence import regular_bytes
     request = seals.read(request_path)
     task_id = route['task_id']
     delivery_profile = execution_profile(run, request, request_path.read_bytes(), third)
     folder = run/'execution'/task_id/third
     manifest, _ = _artifact(descriptor, methods, 'supplemental pricing manifest')
-    if manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
+    recovered = (third == 'dsh' and route.get('policy') == research_runtime.BRIEF
+                 and manifest == folder/'retry-1/receipt-recovery/queue-result.json')
+    if not recovered and manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
         raise ValueError('supplemental pricing manifest outside this attempt')
     accepted = manifest.with_name('accepted.json')
     entries = seals.load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
@@ -422,6 +424,8 @@ def verified_supplement(run, methods, route, request_path, descriptor, third):
             or process.get('shared_evidence_dependency_sha256') != seals.sha(dependency_raw)
             or dependency.get('task_id') != task_id or dependency.get('consumer_request_sha256') != route['request_sha256']):
         raise ValueError('third opinion not bound to the pricing plan, base seal and evidence')
+    if third == 'dsh':
+        verify_dsh_correction(manifest.parent, request_path, entries[0], methods, process, recovered=recovered)
     compatibility = _strict_json(regular_bytes(manifest.parent, 'runner/framework-compatibility.json'),
                                  'supplemental framework compatibility')
     if (not isinstance(compatibility, dict) or compatibility.get('schema_version') != 'stock-framework-compatibility/v1'

@@ -168,6 +168,115 @@ path.write_text(json.dumps(note))"""),'    ') + "print(json.dumps(dict(type='sys
         usage = f.read(f.methods/'output/audits/investment'/f.day/'token-usage'/(f.run.name+'.json'))
         self.assertEqual(usage['by_stage']['independent']['attempts'], 2)
 
+    def escalated_dsh_round(self):
+        from textwrap import indent
+        f = self.f
+        cli = f.dsh_cli
+        full = cli.read_text()
+        self.enable_briefs()
+        self.mode = 'independent'
+        note = cli.read_text().replace("path.write_text(json.dumps(note))",
+            "note['checks']['entry']='escalate'\npath.write_text(json.dumps(note))")
+        prefix, rest = note.split('prompt=sys.stdin.read()', 1)
+        body, suffix = rest.split("session='session-offline-dsh'", 1)
+        retry = full[full.index('capture=io.StringIO()'):full.index("session='session-offline-dsh'")]
+        retry += """
+assert '完成回执的两个字段' in delivery
+out = result['structured_output']
+out['price_map_path'] = out['report_path']
+"""
+        cli.write_text(prefix + "if folder.name == 'retry-1':\n" + indent(retry, '    ') +
+                       "else:\n" + indent('prompt=sys.stdin.read()' + body, '    ') +
+                       "session='session-offline-dsh'" + suffix)
+        return self.scheduled_round()[1]
+
+    def test_dsh_escalation_duplicate_report_path_uses_only_frozen_price_file(self):
+        from scripts import research_synthesis as synthesis
+        f = self.f
+        wrapper = self.escalated_dsh_round()
+        attempt = f.execution/'dsh/retry-1'
+        original = f.read(attempt/'cli-receipt.json')
+        targets = f.read(attempt/'targets.json')
+        self.assertEqual(original['price_map_path'], targets['report_path'])
+        audit = attempt/'runner/receipt-path-correction.json'
+        self.assertEqual(f.read(attempt/'process.json')['receipt_correction_sha256'],
+                         hashlib.sha256(audit.read_bytes()).hexdigest())
+        self.assertEqual(f.read(audit)['corrected'], dict(original, price_map_path=targets['price_map_path']))
+        entry = wrapper['third_entry']
+        self.assertEqual(entry['price_map']['path'], targets['price_map_path'])
+        self.assertEqual(entry['t1_review'], f.read(attempt/'runner/t1-review.json'))
+        self.assertEqual(set(wrapper['briefs']), {'grok'})
+        inputs = attempt/'input.json'
+        raw = inputs.read_bytes()
+        inputs.write_text(json.dumps(dict(f.read(inputs), targets={})))
+        with self.assertRaisesRegex(ValueError, 'DSH correction does not match frozen inputs'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+        inputs.write_bytes(raw)
+        audit.write_bytes(audit.read_bytes() + b' ')
+        with self.assertRaisesRegex(ValueError, 'DSH receipt correction mismatch'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+
+    def test_recovered_dsh_manifest_requires_the_original_path_only_failure(self):
+        from scripts import research_runner as runner, research_synthesis as synthesis
+        f = self.f
+        wrapper = self.escalated_dsh_round()
+        attempt = f.execution/'dsh/retry-1'
+        recovery = attempt/'receipt-recovery'
+        (recovery/'runner').mkdir(parents=True)
+        for path in ('accepted.json', 'entry.json', 'queue-result.json', 'runner/receipt-path-correction.json',
+                     'runner/framework-compatibility.json'):
+            (attempt/path).rename(recovery/path)
+        # Simulate the old runner, which saved a terminal failure before T1.
+        process = f.read(attempt/'process.json')
+        failure = dict(process, status='failed', reason='research receipt price_map_path mismatch')
+        for key in ('receipt_correction_sha256', 'framework_changed_during_run', 'framework_compatibility', 'needs_review'):
+            failure.pop(key)
+        failed = dict(wrapper['third_entry'], status='failed', reason=failure['reason'], report=None, price_map=None)
+        failed.pop('t1_review')
+        (attempt/'entry.json').write_bytes(runner.encode(failed))
+        (attempt/'queue-result.json').write_bytes(runner.encode(dict(f.read(recovery/'queue-result.json'), results=[failed])))
+        (attempt/'process.json').write_bytes(runner.encode(failure))
+        process['original_process_sha256'] = runner.sha(runner.encode(failure))
+        (recovery/'process.json').write_bytes(runner.encode(process))
+        wrapper['supplement']['manifest'] = str((recovery/'queue-result.json').relative_to(f.methods))
+        f.seal.write_bytes(runner.encode(wrapper))
+        self.assertEqual(synthesis.load_synthesis(f.seal, f.methods, f.exchange)[1], wrapper)
+        prior = attempt/'queue-result.json'
+        raw = prior.read_bytes()
+        prior.write_bytes(runner.encode(dict(f.read(prior), request_sha256='0'*64)))
+        with self.assertRaisesRegex(ValueError, 'request bytes mismatch'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+        prior.write_bytes(raw)
+        (attempt/'process.json').write_bytes(runner.encode(dict(failure, exit_code=1)))
+        with self.assertRaisesRegex(ValueError, 'DSH recovery does not match'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+
+    def test_dsh_path_repair_never_substitutes_another_file_or_identity(self):
+        from scripts import research_runner as runner
+        f = self.f
+        task = f.request['tasks'][0]
+        targets = runner.targets_for_revision(f.methods, f.request, task, 'dsh')
+        schema = runner.receipt_schema(f.request, task, 'dsh', targets)
+        identity = {k: spec['enum'][0] for k, spec in schema['properties'].items() if 'enum' in spec}
+        bad = dict(identity, reason=None, summary='done', price_map_path=targets['report_path'])
+        for change in (dict(status='failed'), dict(generator='grok'), dict(generator='codex'),
+                       dict(reason='failed'), dict(price_map_path=None), dict(price_map_path='other.json'),
+                       dict(report_path='other.md', price_map_path='other.md')):
+            receipt = dict(bad, **change)
+            self.assertIs(runner.correct_dsh_receipt(receipt, targets), receipt)
+        def accept(receipt):
+            corrected = runner.correct_dsh_receipt(receipt, targets)
+            return runner.accepted_entry(corrected, f.request, task, 'dsh', '', '', f.methods, {}, targets)
+        with self.assertRaisesRegex(ValueError, 'code mismatch'):
+            accept(dict(bad, code='000001.SZ'))
+        report = f.methods/targets['report_path']
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text('report')
+        (report.parent/'other.json').write_text('{}')
+        with self.assertRaises((ValueError, FileNotFoundError)):
+            accept(bad)
+        self.assertEqual(bad['price_map_path'], targets['report_path'])
+
     def test_no_dsh_or_auxiliary_t1_on_sufficient_notes(self):
         self.enable_briefs()
         f = self.f
@@ -302,6 +411,20 @@ path.write_text(json.dumps(note))"""),'    ') + "print(json.dumps(dict(type='sys
 
     def test_grok_quota_substitution_restart_reuses_initial_review(self):
         self.check_quota_substitution()
+
+    def test_dsh_quota_fallback_replays_the_path_correction(self):
+        from scripts import research_synthesis as synthesis
+        f = self.f
+        f.config['synthesis'] = runtime.BRIEF
+        cli = f.dsh_cli
+        cli.write_text(cli.read_text().replace("success=result.get",
+            "out = result['structured_output']\nout['price_map_path'] = out['report_path']\nsuccess=result.get"))
+        self.check_quota_substitution()
+        audit = f.execution/'dsh/runner/receipt-path-correction.json'
+        self.assertTrue(audit.is_file())
+        audit.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'DSH receipt correction mismatch'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
 
     def check_quota_substitution(self):
         from scripts import research_synthesis as synthesis
