@@ -840,7 +840,7 @@ def run_synthesis(entry, request, raw, run, methods, clis, timeout, cancelled, e
                                   cancelled, event_log, run_id, supplement=False)
     cli = (clis or {}).get('codex') or default_cli('codex', execution_profile(run, request, raw, 'codex'))
     wrapper = research_synthesis.execute(base, target, methods, Path(entry['request']).parent,
-                                         cli, timeout, cancelled, dispatch)
+                                         cli, timeout, cancelled, dispatch, state_root=state_root)
     route = methods/wrapper['route']['path']
     update = dict(status='completed', sealed=str(target), synthesis=wrapper['final']['report'],
                   dsh_route=str(route), review_mode=research_grok_review.seals.read(route)['review']['mode'])

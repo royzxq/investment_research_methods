@@ -212,11 +212,17 @@ def _wrapper(ctx, run, methods, supplement, final):
 
 def load_synthesis(path, methods, exchange):
     """Read-only consumer entry. Rebuild the entire seal without invoking a model."""
+    return _load_synthesis(path, methods, exchange, state_root=None)
+
+
+def _load_synthesis(path, methods, exchange, *, state_root):
     methods, exchange = Path(methods).resolve(), Path(exchange).resolve()
+    # Only the scheduler can supply an alternate root. Never infer it from the seal.
+    queue = methods/'output/research_queue' if state_root is None else Path(state_root).resolve(strict=True)
     path = Path(path)
     require(not path.is_symlink(), 'invalid synthesis publication link')
     path = path.resolve(strict=True)
-    require(path.parent in (methods/'output/research_queue/sealed', methods/'output/research_queue/candidate-sealed'),
+    require(path.parent in (queue/'sealed', queue/'candidate-sealed'),
             'invalid synthesis publication location')
     wrapper = seals.read(path)
     require(isinstance(wrapper, dict) and wrapper.get('schema_version') in SCHEMAS, 'invalid synthesis seal')
@@ -230,10 +236,10 @@ def load_synthesis(path, methods, exchange):
     return parent, expected
 
 
-def execute(base, target, methods, exchange, cli, timeout, cancelled, dispatch):
+def execute(base, target, methods, exchange, cli, timeout, cancelled, dispatch, *, state_root=None):
     """Run in one scheduler slot, including the optional DSH call and final review."""
     if target.exists() or target.is_symlink():
-        parent, result = load_synthesis(target, methods, exchange)
+        parent, result = _load_synthesis(target, methods, exchange, state_root=state_root)
         require(parent == base, 'existing synthesis belongs to a different round')
         return result
     ctx, run, model = _base(base, methods, exchange)

@@ -289,6 +289,56 @@ out['price_map_path'] = out['report_path']
         self.assertIn('triage', telemetry['by_stage'])
         self.assertIsNone(telemetry['total'])
 
+    def test_custom_queue_restarts_after_publication_before_state_update(self):
+        from scripts import research_scheduler as scheduler, research_synthesis as synthesis
+        from test_research_synthesis_report import draft_fixture
+        self.enable_briefs()
+        f = self.f
+        queue = f.root/'isolated-queue'
+        f.seal = queue/'sealed'/f.seal.name
+        state = queue/'state.json'
+        self.collect = panel.research_quote_review.collect_review
+        before = []
+
+        def tick():
+            return scheduler.tick(f.exchange, f.methods, state_root=queue, execute=True,
+                                  clis=f.clis, timeout=15, runtime_config=f.config, max_concurrency=2)
+
+        def draft(folder, *args):
+            before.append(state.read_bytes())
+            prompt = (folder/'stock-workspace/case.txt').read_text()
+            return draft_fixture(f.methods.resolve(), f.run.resolve(), f.task_id, prompt)
+
+        with patch.object(f, 'tick', tick), \
+             patch.object(panel.research_quote_review, 'collect_review', side_effect=self.stub_review), \
+             patch.object(synthesis.report, '_run_cli', side_effect=draft):
+            f.assembled_round(note_fixture=self.note_fixture)
+        sealed = f.seal.read_bytes()
+        # Recreate the last durable queue state if the worker stops just after publication.
+        state.write_bytes(before[0])
+        self.assertEqual(f.read(state)['entries'][f.task_id]['status'], 'running')
+        with patch.object(scheduler, 'run_provider', side_effect=AssertionError), \
+             patch.object(synthesis.report, 'generate', side_effect=AssertionError), \
+             patch.object(panel, 'review', side_effect=AssertionError):
+            self.assertEqual(tick()['failures'], [])
+        restored = f.read(state)['entries'][f.task_id]
+        self.assertEqual(restored['status'], 'completed')
+        self.assertEqual(restored['sealed'], str(f.seal))
+        self.assertEqual(f.seal.read_bytes(), sealed)
+        with self.assertRaisesRegex(ValueError, 'invalid synthesis publication location'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+        with self.assertRaisesRegex(ValueError, 'invalid synthesis publication location'):
+            synthesis._load_synthesis(f.seal, f.methods, f.exchange, state_root=f.root)
+        candidate = queue/'candidate-sealed'/f.seal.name
+        candidate.parent.mkdir(exist_ok=True)
+        candidate.write_bytes(sealed)
+        with self.assertRaisesRegex(ValueError, 'synthesis identity or queue mismatch'):
+            synthesis._load_synthesis(candidate, f.methods, f.exchange, state_root=queue)
+        link = queue/'sealed'/'linked.json'
+        link.symlink_to(f.seal)
+        with self.assertRaisesRegex(ValueError, 'invalid synthesis publication link'):
+            synthesis._load_synthesis(link, f.methods, f.exchange, state_root=queue)
+
     def test_gpt_can_resolve_a_numeric_gap_and_replay_fails_closed(self):
         from scripts import research_synthesis as synthesis
         f = self.f
