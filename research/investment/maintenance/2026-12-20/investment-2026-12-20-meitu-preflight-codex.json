@@ -1,0 +1,1420 @@
+{
+  "generator": "codex",
+  "code": "01357.HK",
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "kind": "isolated_live_preflight",
+  "inputs": {
+    "request": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/request.json",
+      "sha256": "1dfb2139081b9db33e24ff7807f4ea503fa448e807739405fa3fcdbe78938bc8"
+    },
+    "previous": {
+      "path": "output/stock-cash-live-20261220/methods/output/runs/investment/2026-12-20/62eb4c33ceb049f28a155aaeb492c2a0/request.json",
+      "sha256": "b99558798ca93ae79538fb8f7ec8566b9d17c8b4a84701fbbab39116ca41f52d"
+    },
+    "base_report": {
+      "path": "research/investment/maintenance/2026-12-20/investment-2026-12-20-cash-live-codex.json",
+      "sha256": "009e388309d8b7356ef2dec5ba81ea3019d816066f025e0837b3763e7810162f"
+    },
+    "replay": {
+      "path": "output/worktrees/stock-cash-review-20261220/research/investment/maintenance/2026-12-20/investment-2026-12-20-delivery-replay.json",
+      "sha256": "3986645658298bdf8aee00a16215b9a052977c287a72101ffa5c90271e5982ce"
+    },
+    "pack": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/packs/HK-01357.md",
+      "sha256": "d27aa57a6b8160ac82266f5e4d7d0908c8dc98bff57214397cecf2105d5c977c"
+    },
+    "cutoff": "2026-12-20T05:00:21.689484+08:00",
+    "macro": {
+      "path": "output/stock-delivery-live-20261220/methods/output/archived-disclosures/HK-01357/macro.txt",
+      "sha256": "088f2d6db2f34ba3f8f53a115aecddc3ac6eca9d1f65ce78046f761b83baddfb"
+    },
+    "macro_status": "research_only",
+    "method": {
+      "scripts/research_grok_preflight.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_grok_preflight.py",
+        "sha256": "e354af1a313379a4aa8936452493d19682feecf44b161fd546d05b6e7659210a"
+      },
+      "scripts/research_grok_draft.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_grok_draft.py",
+        "sha256": "5428a0ec212382761c406111e208eb4ad20828c62cbd21c0cae75c9f02fb7b95"
+      },
+      "scripts/research_decision_review.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_decision_review.py",
+        "sha256": "75afb127bed25ba8c6edf58faaa1663124a6f22a633e647abe3a3cc125983e17"
+      },
+      "scripts/research_discount_diagnostics.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_discount_diagnostics.py",
+        "sha256": "bdfc1d4ef5df9e87acfb9d1404ed22653a61a67cd109960d3b93aca8e2400cf0"
+      },
+      "scripts/research_valuation.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_valuation.py",
+        "sha256": "6dcbb77af17b729d3a05a07eadb15ff7bd3fd29255bdda3b6adf54b0586b9305"
+      },
+      "scripts/research_neutral.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_neutral.py",
+        "sha256": "fe1c3ae9edbeb383ad0116ff11426c03e08c83874d31d783c65b34d39e17cffc"
+      },
+      "scripts/research_acceptance.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_acceptance.py",
+        "sha256": "5b93af60fcd0a2553a3a03a80b729f2740f5b9d513740aa1a08974aee3b59221"
+      },
+      "scripts/research_consistency.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_consistency.py",
+        "sha256": "7dad9540e71942b8396d012ef87cfe292f6aace3c31fbf2d568d3ac0761bb950"
+      },
+      "scripts/research_exchange.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_exchange.py",
+        "sha256": "89d6458b80758eb8c0d2a185ed30a1d5e404cb01251b33bed5de16cdc67e3fcd"
+      },
+      "scripts/research_paths.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_paths.py",
+        "sha256": "69a7d6461d96090a50c4a63b9449b38d87619110f8dbfcd32da96d85fffcc463"
+      },
+      "scripts/research_quota.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_quota.py",
+        "sha256": "bf0428b9be71e21094b209882f7f8f5d31891d316102de52ae2c6117eb5fe043"
+      },
+      "scripts/research_shared_evidence.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_shared_evidence.py",
+        "sha256": "c694fa9695f3d437eaa8353b651e707391c07fa556e4c16c9a11c20c3d1049b8"
+      },
+      "scripts/stock_price_map.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/stock_price_map.py",
+        "sha256": "62e79fbce6492d425f388cd3908db2eb6612eb9d4c8f64403036d3c89a23616f"
+      },
+      "scripts/dividend_data.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/dividend_data.py",
+        "sha256": "396f0d3025e777d95a79f974ca324977c2ca04466bffbe83ed7e19f97e49281f"
+      },
+      "scripts/stock_ai_watchlist.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/stock_ai_watchlist.py",
+        "sha256": "af8656b4675cd5311b98edd4cff70204e99d26b3c59cdc9748f0b48c56965c30"
+      },
+      "scripts/earnings_scorecard.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/earnings_scorecard.py",
+        "sha256": "a25520168502fae91d7262deca1d05395848ca08c67ccadaf1a84cdcf4d0e47e"
+      },
+      "scripts/research_runner.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_runner.py",
+        "sha256": "99f69a5474d13ac2b30881afdda526d59218e087e63b8cbe8b66a551075a6c7c"
+      },
+      "scripts/research_t1_cash.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_t1_cash.py",
+        "sha256": "9b714e1a7bf853e4d86d399c371e9c4fc7e822c5ba9aba58f09ac0b322b2d865"
+      },
+      "scripts/research_t1_selection.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_t1_selection.py",
+        "sha256": "6b100f10c4b376778b14d6f82bee0c90aac4aafbf10e397e15b6148f1a0cf3cb"
+      },
+      "scripts/research_control_links.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_control_links.py",
+        "sha256": "c746e130436f2a9655861acf4f2c6c1bd7943fe2a118dba91d6f5651b0489243"
+      },
+      "scripts/research_grok_review.py": {
+        "path": "output/stock-delivery-live-20261220/methods/scripts/research_grok_review.py",
+        "sha256": "52b33d2fa3668c5408e1d9b23c677f33b106a6c397e969e775819791aefaf4e1"
+      },
+      "investment_framework.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/investment_framework.md",
+        "sha256": "ecf885ebc501798c0d46a2baa4985ac70ff5e8dfe0133e1e4b9f7ce63bf49c3f"
+      },
+      "investment_framework_compact.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/investment_framework_compact.md",
+        "sha256": "bc91dc5d10f3dd034583e9637af64edcfb49aec2f6c0e8c552195f7834c3f6da"
+      },
+      "stock_research_common.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/stock_research_common.md",
+        "sha256": "6d4229b8357867096eeba6d60a4ee7331f22881ec860bb67a444f84ba850c2f0"
+      },
+      "dividend_framework.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/dividend_framework.md",
+        "sha256": "a40d88dab3c8dbce1a8f754bc7f3b35da3639bc2d1d2cec7770e17097311ff45"
+      },
+      "dividend_framework_compact.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/dividend_framework_compact.md",
+        "sha256": "bee37897ee0d9230b47b1ce49082108e97dac6d3826cea60ebd7543331531866"
+      },
+      "dividend_report_template.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/dividend_report_template.md",
+        "sha256": "15059b24333612db95c254f911ebe831cff793bb57f20d2c4209a53672972b85"
+      },
+      "ai_business_supplement.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/ai_business_supplement.md",
+        "sha256": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0"
+      },
+      "drug_pipeline_supplement.md": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/framework-snapshot/drug_pipeline_supplement.md",
+        "sha256": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+      }
+    },
+    "settings": {
+      "codex": {
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1",
+        "controls": 0,
+        "strategy": "non_dividend",
+        "prior": false
+      },
+      "grok": {
+        "profile": "grok-build-reviewed-pricing-v2",
+        "controls": 0,
+        "strategy": "non_dividend",
+        "prior": false
+      }
+    },
+    "matched_fields": [
+      "execution_profile",
+      "review_checklist",
+      "earnings_input",
+      "maintenance",
+      "ai_watchlist",
+      "research_baseline",
+      "delivery"
+    ]
+  },
+  "read_only_replay_of_prior": [
+    {
+      "attempt": 1,
+      "source": {
+        "path": "output/stock-cash-live-20261220/methods/output/runs/investment/2026-12-20/62eb4c33ceb049f28a155aaeb492c2a0/execution/HK-01357/grok/runner/grok-draft.json",
+        "sha256": "a53b5b1074fe321d96b4340fb1ae5afd626fca3f5ee8768ad70f3b71db328ac3"
+      },
+      "failure": "stock-review-v1: residual: missing ['d_base']; unexpected []",
+      "replay": [
+        "stock-review-v1: residual: missing ['d_base']; unexpected []",
+        "holding: holding.upper.price: upper must use V50.high = 7.766 (quoted), got 7.765574544622668; recompute selection.upper_required_exit = 10.075231960 and its business requirement"
+      ]
+    },
+    {
+      "attempt": 2,
+      "source": {
+        "path": "output/stock-cash-live-20261220/methods/output/runs/investment/2026-12-20/62eb4c33ceb049f28a155aaeb492c2a0/execution/HK-01357/grok/retry-1/runner/grok-draft.json",
+        "sha256": "3233735348bb0ebd4413c500a7e380f704927dde4914c5c80a636e97aa9a2698"
+      },
+      "failure": "stock-review-v1: upper must use V50.high",
+      "replay": [
+        "stock-review-v1: holding: holding.upper.price: upper must use V50.high = 7.766 (quoted), got 7.765574544622668; recompute selection.upper_required_exit = 10.075231960 and its business requirement"
+      ]
+    }
+  ],
+  "evidence": {
+    "previous": {
+      "original_files": 37,
+      "sources": 37,
+      "facts": 95,
+      "bundle": {
+        "path": "output/stock-cash-live-20261220/methods/output/runs/investment/2026-12-20/62eb4c33ceb049f28a155aaeb492c2a0/execution/HK-01357/codex/runner/shared-evidence/bundle.json",
+        "sha256": "f2153981e1cc119f3c56462dcfe367672fad31db2a6caa0eb7a09b2aa7793a18"
+      },
+      "index": {
+        "path": "output/stock-cash-live-20261220/methods/output/runs/investment/2026-12-20/62eb4c33ceb049f28a155aaeb492c2a0/execution/HK-01357/codex/runner/stock-announcements.json",
+        "sha256": "f78485978b87434ef232afb066fe21c28d6095e2b86c7e327707eb07dc8a5221"
+      },
+      "filings": 13,
+      "status": "indexed"
+    },
+    "current": {
+      "original_files": 23,
+      "sources": 23,
+      "facts": 71,
+      "bundle": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/runner/shared-evidence/bundle.json",
+        "sha256": "a68b5188a72be2561d710e572461bc945f679b38afc9aa6b98f36a418e2974a1"
+      },
+      "index": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/runner/stock-announcements.json",
+        "sha256": "f3f79cab6feb4ad28e02bfb17e902a869bb06a48c37f5ab6b1bf57eef39ba247"
+      },
+      "filings": 13,
+      "status": "indexed"
+    },
+    "shared_originals": 21,
+    "filings_match": true
+  },
+  "grok_dependency": {
+    "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/runner/evidence-dependency.json",
+    "sha256": "b0aa6111ab8ac86e8063b738c058ef0df57589206f9157945615089d3eec340b"
+  },
+  "codex": {
+    "attempt": 1,
+    "entry": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/entry.json",
+      "sha256": "c2ce497897c74e85e2fe601df7f7f1695d617bb4ffb8d7fbcdee3a82fbba5176"
+    },
+    "process": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/process.json",
+      "sha256": "3b1e7cda46539b091bbf1fecb87c8ab469b920525641044979be87f75d210b81"
+    },
+    "status": "completed",
+    "started": "2026-12-20T11:17:20.555246+08:00",
+    "ended": "2026-12-20T11:34:05.129336+08:00",
+    "reason": null,
+    "accepted": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/accepted.json",
+      "sha256": "4b8a2c9bc133372f1992210562678501289ac572f9de060c2d2d3b130fbf7ce3"
+    },
+    "delivery": {
+      "report": {
+        "path": "output/stock-delivery-live-20261220/methods/research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-codex.md",
+        "sha256": "07d33712f23b0dfc772307946f833d9f5f8abe3d8265f9b46954628bee03652e"
+      },
+      "price_map": {
+        "path": "output/stock-delivery-live-20261220/methods/research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-codex.json",
+        "sha256": "3200a3ae5133041bf907d29c61d60d3f4fc0697906f3f8af03994fcf8097889e"
+      },
+      "receipt": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/runner/t1-review.json",
+        "sha256": "a6098e21885500a887ca26d0bf50689a9b864ec9730db130ae2ecaa97b3946b2"
+      },
+      "validation": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/runner/research-validation.json",
+        "sha256": "31a8b23f2cfacc760a3387b62c27350b89b95048e705f4bf21adaf6d55700b32"
+      },
+      "provider_model": null,
+      "method": "dcf_fcff",
+      "currency": "HKD",
+      "v50": 6.294,
+      "v50_raw": 6.2937835159608895,
+      "v50_range": {
+        "low": 3.382,
+        "base": 6.294,
+        "high": 8.546
+      },
+      "p1": 3.382,
+      "p1_base": "low",
+      "p1_raw": 3.3822413164739156,
+      "t1_raw": 5.934,
+      "t1_eligible": 5.934,
+      "discounts": {
+        "d_base": 0.0,
+        "r_chip": 0.0,
+        "r_v5": 0.0,
+        "r_gov": 0.0,
+        "r_terminal": 0.0
+      },
+      "d_base_pct": 0.0,
+      "composite_pct": 0.0,
+      "capital": {
+        "basis": "bounded_proxy",
+        "funding": "2026-06-30人民币银行贷款利率1.75%（中报第22页）；同期美元可转债票息1%另带转换权。2026-12-18人民币十年国债1.5054%，用于同币种底线。",
+        "risk": "权益资本成本中心10.95%，相对国债约9.45个百分点，为港股上市人民币现金流对宏观增长与久期的市场风险假设。2025年CGU税前15.18%为较小范围上侧参照。",
+        "weights": "研究以长期90%股权/10%债权近似；税后债务成本1.75%×(1−15%)≈1.49%，加权约10%，两组业务面对同一集团融资结构。",
+        "rates": [
+          0.1,
+          0.1
+        ],
+        "reinvestment": "显式期按收入购建、期初经营资产折旧并加销售增量营运资金；终值固定末期生产资本×各自长期增长率，云、研发与员工报酬费用化。",
+        "multiple": null
+      },
+      "residual": {},
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "股价≥5.934港元/股时，现有普通股东开始重估续持回报，判断是否减仓或退出。至2027年3月31日的101天内预计新增分配为0笔、0港元。此前6月和9月的股息权利已确定，次年6月和9月两笔预测分配均在窗外，相关现金已留在3月底末值中。从5.934港元起算，达到年化8.31%需末值6.06653572港元，对应产品稳态EBIT率23.078980%，略高于用2025全年及2026上半年收入加权估出的23.078435%。因此5.934是首次需要更强经营证据的报价格。较低价5.736仅需21.3828%，2025全年代理值已能支持；上沿8.546则需45.4780%。固定其他条件，分别代入全年较低利润率和半年较高利润率，支持末值降至5.86432496和升至6.40367777港元，复评边界分别下移和上移，与正文一致。",
+        "citation": "独立中性经营路径 m=26% 支持期末值6.41476995港元；历史界限 m* 支持期末值 S=6.06647078港元。均为101天后留存已计一次的每股价值。无短窗分配，N(p)=p×1.0831^(101/365)=p×1.0223349707。用S正推连续边界5.933936487，按本批研究报价精度0.001港元向上取首格5.934；达到此价即复评。",
+        "value": 5.934
+      },
+      "holding": {
+        "start": 5.934,
+        "years": 0.27671232876712326,
+        "rate": 0.0831,
+        "payouts": [],
+        "exit": 6.4147699498137,
+        "exit_basis": "从五年经营现金流和终值独立滚动至2027-03-31，采用基准产品稳态EBIT率26%、两分部人民币WACC各10%。资本桥维持同口径，转股完整计算。现有股东港元持有参照8.31%来自12月15日香港91日票据3.24%及2026年7月中国市场风险溢价5.07%。",
+        "required_exit": 6.06653571603039,
+        "driver": "2032年及其后影像、视频和设计产品经常营业利润率（EBIT/该业务收入），固定其他输入与广告/其他经营利润率22%。",
+        "required": "起点所需产品稳态EBIT率23.078980%；已披露2025全年与2026上半年销售加权代理23.078435%，尚待全年重复兑现。",
+        "lower": {
+          "price": 5.736,
+          "requirement": "需要21.382839%，与2025全年实际集团费用分配所支持的21.384490%相当。"
+        },
+        "upper": {
+          "price": 8.546,
+          "requirement": "需要45.478022%，明显高于半年代理25.906958%；固定基准现金流条件下须证明数年单位成本结构改变。"
+        },
+        "why": "最近半年推理和渠道分成提高，Q3只核付费人数与收入。超过18个月历史资源消耗所支持的利润率后，回报必须依赖更高利润率跨周期延续，先启动复评。",
+        "next": "读取2026年度业绩、完整费用、现金税、资本支出与归母经营现金；把Q4订阅收入同获客支出、推理支出与续费证据对上。",
+        "selection": {
+          "support_exit": 6.0664707843308445,
+          "support_basis": "按2025年年报pp14–15及2026年中报损益/收入表，经常营业利润8.30740、5.55943亿元。沿主模型把广告及其他的营业利润率固定22%，产品界限m=(13.86683−13.48433×22%)/47.23144=23.0784354659%，介于整年与最近半年的代理。基准成熟期假设26%并未全部在完整业务周期重复。固定五年收入、税和再投资，模型逐年现金与终值折至2027-03-31，转股和现金债权随各自支付口径重算，得S=6.0664707843，区别于26%的独立预计末值6.4147699498。",
+          "cash_bridge": "影像及广告EBIT减经营现金税，加折旧、减维持/扩张购建与营运资本后才是FCFF。显式现金流按年度支付，至3月31日尚未抵达首个年末；留存在首年现金流内，不再加一次季度现金。固定非经营资产、税和股东请求权；未来6月/9月正常分配对应现金仍属于3月底余值。持股人未在短窗新增现金权益。",
+          "counter": "产品推理费用或渠道分成持续挤压经常EBIT、两年间改善未能重现：只将稳态产品率改为2025代理21.38449%，S降至5.86432496，连续边界下降。若新财报证实半年盈利结构可跨完整年度保持，只将稳态率提高至最近半年代理25.90696%，S升至6.40367777，连续边界上升。两者各自保持H、h、税汇、分配和其他现金不变，ΔB=ΔS/(1+h)^H，报价格可因向上取整持平。",
+          "lower_required_exit": 5.86411339183524,
+          "upper_required_exit": 8.736874659453271
+        },
+        "cash_review": {
+          "basis": "美图开曼母公司。2025/26年度资料显示普通末期股息于财年结束后3月提出、6月记录/支付；中期于8月提出、9月记录/支付。2025年2月特息源于出售加密货币。12月20日至3月31日跨年报核验窗，正常支付与新增除息权均预计在其后，不把已登记的2026年6/9月现金再算。按直接持有普通股的派息前港币口径，4,505,688,728股，独立转股情景加335,513,916股；不含个人税或账户佣金，比较各价位口径一致。",
+          "day_basis": 365,
+          "events": [],
+          "branches": [],
+          "equality": "at"
+        }
+      },
+      "diagnostics": {
+        "status": "no_charge",
+        "rows": [],
+        "pricing": [
+          {
+            "quote": "base",
+            "base_v50": 6.2937835159608895,
+            "scenario": "low",
+            "selected_v50": 3.3822413164739156,
+            "scenario_reduction": 0.46260602896546577,
+            "retained": 1.0,
+            "explicit_discount": 0.0,
+            "effective_reduction": 0.46260602896546577,
+            "unrounded_p1": 3.3822413164739156,
+            "quoted_p1": 3.382
+          }
+        ]
+      },
+      "cash": {
+        "payments": [],
+        "total": 0.0,
+        "first_year_min": 0.0,
+        "first_year_max": 0.0,
+        "first_year_count": 0,
+        "continuous": 5.933936486864474,
+        "branches": []
+      }
+    },
+    "compatibility": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/codex/runner/framework-compatibility.json",
+      "sha256": "c9afb9350dcc56b442ebc8fcd208d3b1a4fb1d09223a1cda702e5f8bf1fc8b1d"
+    },
+    "configured_reviewer": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh"
+    }
+  },
+  "grok": {
+    "attempt": 1,
+    "entry": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/entry.json",
+      "sha256": "4f44aff0971329640a663c089aa7a6cf3f66a4e8497f84d9e2fe3c875c0423bb"
+    },
+    "process": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/process.json",
+      "sha256": "51057f42d70b693beba55402673516e844b66ef10910c29dc86ca82c45002b31"
+    },
+    "status": "completed",
+    "started": "2026-12-20T11:34:05.294094+08:00",
+    "ended": "2026-12-20T12:17:43.310053+08:00",
+    "reason": null,
+    "helpers_pinned": true,
+    "inputs": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/runner/workspace-inputs.json",
+      "sha256": "61ee1c7ddfe7796564781d64d61d6f0e123239457809b25196a7ff03fda50128"
+    },
+    "events": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/events.jsonl",
+      "sha256": "8086acc6fb305afbfff681c9858fcd2769c187ea39586294ae5fb73e1396498f"
+    },
+    "prompt": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/jev-runtime-prompt.txt",
+      "sha256": "1188526d5286b1994574db744a0bcbd801b788c6b37efaee5a293b1b405f65c0"
+    },
+    "prompt_command": true,
+    "calls": [
+      {
+        "call": 152,
+        "tool": "run_terminal_command",
+        "checks": [
+          "control_links",
+          "t1_cash",
+          "t1_selection"
+        ],
+        "targets_draft": true,
+        "command_sha256": "1883846dd04fa1ffcd00e27805ec8edb2b5db5a0103d1e3380ea2c571d79bccc",
+        "result": 153,
+        "exit_code": 0,
+        "tool_error": false,
+        "visible_checks": [],
+        "referenced_digests": [],
+        "observed_status": [],
+        "output_bytes": 4476
+      },
+      {
+        "call": 154,
+        "tool": "run_terminal_command",
+        "checks": [
+          "grok_preflight"
+        ],
+        "targets_draft": true,
+        "command_sha256": "8f09c357c4db5e07b87a0dce2b4bb3a2ea9fa8b6aea5ba3eb1a490265a845221",
+        "result": 155,
+        "exit_code": 0,
+        "tool_error": false,
+        "visible_checks": [
+          {
+            "draft_sha256": "5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9",
+            "status": "passed",
+            "errors": [],
+            "discount_diagnostics": {
+              "status": "observed",
+              "rows": [
+                {
+                  "quote": "base",
+                  "scenario": "base",
+                  "key": "d_base",
+                  "v50": 5.367570037373444,
+                  "p1": 5.287056486812842,
+                  "loss": [
+                    0.056769842855821324,
+                    0.08348672211880408
+                  ],
+                  "final_rate": 0.015,
+                  "business_rate": 0.015,
+                  "declared_basis": 5.367570037373444,
+                  "priced": 0.08051355056060167,
+                  "comparison": "within",
+                  "v50_reference": 0.08051355056060167,
+                  "business_impact": 0.08051355056060167,
+                  "removed_fixed": 0.08051355056060167,
+                  "reference_flag": "within",
+                  "impact_flag": "within"
+                }
+              ],
+              "pricing": [
+                {
+                  "quote": "base",
+                  "base_v50": 5.367570037373444,
+                  "scenario": "base",
+                  "selected_v50": 5.367570037373444,
+                  "scenario_reduction": 0.0,
+                  "retained": 0.985,
+                  "explicit_discount": 0.015,
+                  "effective_reduction": 0.015,
+                  "unrounded_p1": 5.287056486812842,
+                  "quoted_p1": 5.287
+                }
+              ]
+            }
+          }
+        ],
+        "referenced_digests": [
+          "5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9"
+        ],
+        "observed_status": [
+          "passed"
+        ],
+        "output_bytes": 1224
+      }
+    ],
+    "command_context": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/stock-workspace/preflight-inputs.json",
+      "sha256": "551c5d7a466832aae3d69b5a258e82f25be26f77099b4894ecfe80e68ef3aa00"
+    },
+    "submission": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/runner/grok-draft.json",
+      "sha256": "5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9"
+    },
+    "receipt": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/cli-receipt.json",
+      "sha256": "b72c8d0d91449ec112817695f30dcf8c4a2650d069763e0a2a80e194c576695b"
+    },
+    "draft": {
+      "model": "profit_pe",
+      "charges": {
+        "d_base": 0.015
+      },
+      "missing_residual": [],
+      "residual_keys": [
+        "d_base"
+      ],
+      "p1": {
+        "base": 5.287
+      },
+      "discount_basis": {
+        "base": {
+          "d_base": "v50"
+        }
+      },
+      "composite": 0.015,
+      "t1": 6.382,
+      "upper": 6.486,
+      "required": 7.523941850744202,
+      "upper_implied": 7.523941850744202,
+      "holding_sha256": "62a6022faf8e520d3296b3a3963e7fda8389d5d88e937d3448460cabaccdf27a",
+      "payouts": [
+        [
+          0.5123287671232877,
+          0.05
+        ],
+        [
+          0.7589041095890411,
+          0.067
+        ],
+        [
+          1.5178082191780822,
+          0.05
+        ],
+        [
+          1.7589041095890412,
+          0.067
+        ]
+      ]
+    },
+    "confirmed_preflight": true,
+    "accepted": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/accepted.json",
+      "sha256": "df07e98c54a365a7dc7ae86ec5b1f3212444a8aba5ab0e0b964df0bcb71b6844"
+    },
+    "byte_identical_reassembly": true,
+    "same_worksheet": true,
+    "delivery": {
+      "report": {
+        "path": "output/stock-delivery-live-20261220/methods/research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-grok.md",
+        "sha256": "c82c6fde1c55dca191eca733a018c74937526695015ac829a00140a3b338b356"
+      },
+      "price_map": {
+        "path": "output/stock-delivery-live-20261220/methods/research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-grok.json",
+        "sha256": "033a62285e407042e2ec5e3037f313511c6caaaff55a512ead35f0cc599e2d16"
+      },
+      "receipt": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/runner/t1-review.json",
+        "sha256": "5b8316f12bca6f7dd2bf44e0a8afff3a4bb335282059fca0c53689c70771578c"
+      },
+      "validation": {
+        "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/runner/research-validation.json",
+        "sha256": "9e5ce67c3ad4574e1cd091af5912b8986af02e6c73d5e7f495bcbd1c421f5346"
+      },
+      "provider_model": "grok-4.7",
+      "method": "profit_pe",
+      "currency": "HKD",
+      "v50": 5.368,
+      "v50_raw": 5.367570037373444,
+      "v50_range": {
+        "low": 3.471,
+        "base": 5.368,
+        "high": 6.486
+      },
+      "p1": 5.287,
+      "p1_base": "base",
+      "p1_raw": 5.287056486812842,
+      "t1_raw": 6.382,
+      "t1_eligible": 6.382,
+      "discounts": {
+        "d_base": 0.015,
+        "r_chip": 0.0,
+        "r_v5": 0.0,
+        "r_gov": 0.0,
+        "r_terminal": 0.0
+      },
+      "d_base_pct": 1.5,
+      "composite_pct": 1.5,
+      "capital": {
+        "basis": "company",
+        "funding": "2026-06-30财务资源人民币48.18882亿元，银行借款0.60亿元、年利率1.75%、无抵押且短于12个月。阿里转债本金2.50亿美元、票息1%、2028-12-31到期，账面负债14.22169亿元。基准情景把转债当索取权扣除，不把它的1%票息当成股权成本。",
+        "risk": "影像订阅的需求、分成和推理成本是经营风险，资本成本用单一股权要求，不把净现金或低票息转债做成降低贴现率的权重。",
+        "weights": "基准不设目标负债权重。净现金和转债进入权益桥，不进入贴现率。高情景只有在每股价值越过6港元时才把转债转为股本。",
+        "rates": [
+          0.095
+        ],
+        "reinvestment": "Gordon再投资比例为增长0.04除以再投资回报0.30，即约13.3%的盈利留下换增长。2026年上半年资本开支1626.4万元，远小于盈利，可见再投资主要在已计入利润率的产品和推理费用里，而不是固定资产。",
+        "multiple": {
+          "basis": "gordon",
+          "years": "倍数按永续Gordon。持有复评另取2年，到2028-12-20，与转债到期2028-12-31相邻。",
+          "return": "基准股权要求9.5%。压力只把要求改到11%，增长、再投资回报和调整项不动。",
+          "distribution": "稳态派息比例为1减增长除以再投资回报。持有路径另按最近一次末期0.05港元和中期0.067港元列出现金，不把Gordon比例直接当成港元股息。",
+          "bridge": "基准PE等于派息比例除以（要求减增长），调整项为0。低情景11倍、高情景18倍是陈述边界，不是另一套Gordon。",
+          "gordon": {
+            "growth": 0.04,
+            "reinvest_return": 0.3,
+            "adjustment": 0,
+            "stress_rate": 0.11,
+            "stress_v50": 4.445545877703758
+          }
+        }
+      },
+      "residual": {
+        "d_base": {
+          "absorbed": [
+            "photo_volume",
+            "gross_margin_mix",
+            "enflame_lockup",
+            "multiple_fade"
+          ],
+          "residual": "已计入情景的是收入、利润率、燧原折价和倍数。尚未计入股价的是未归属奖励可能的新股，以及三季度未经审计收入对全部情景的共同误差。",
+          "loss": [
+            0.056769842855821324,
+            0.08348672211880408
+          ],
+          "sizing": "下界取2026-06-30未归属52949108份的90%，除以4505688728，再乘基准未舍入每股价值。上界把该未归属加上10月1日700万和1120609份都暂按新股，并加0.2个百分点覆盖三季度「约10亿元」的共同修订，再乘同一每股价值。1.5%取未归属加10月明确可发行的450万和1120609份，约1.30%，再加0.20个百分点的共同修订。不是用折扣倒除损失。",
+          "counter": "若奖励改为信托在市场买入，或2026年12月确定的发行比例低于上界，每股损失会靠向未归属比例本身。386061166份的计划授权是上限，没有当作预期发行。"
+        }
+      },
+      "t1_review": {
+        "status": "holding_return",
+        "reason": "股价≥6.382港元/股是开始评估减仓或退出的首个价格。自该价续持两年，美图公司首年两笔预测股息合计0.117港元，全期四笔合计0.234港元，低于派息后每股股份溢价约1.486港元。按9.5%折现，股息现值约0.210950港元。以已披露的影像增速28.2%和税后经营利润率22.272%外推，转股摊薄后的支持除息末值为7.398619港元。前一格6.381港元所需末值仍低于它，6.382港元所需末值7.399243港元已略高于它，中央路径末值仅6.5976港元。4.000港元与上沿6.486港元分别要求盈利8.5129亿和16.2766亿元，支持路径为15.9470亿元。反证方向一致：单降末值使边界下移，减少转股稀释使其上移；2028年6月26日多派0.02港元并等额扣减期末价值，因提前收款，连续边界净上移0.000746港元。",
+        "citation": "中央路径期末6.5976港元低于支持末值。在复评价上，中央路径赚不到9.5%，支持路径刚刚够到。买入上限看P1，复评看支持路径是否已被价格用完。情景价值、现价和买入上限都不能单独证明这个复评价。",
+        "value": 6.382
+      },
+      "holding": {
+        "start": 6.382,
+        "years": 2,
+        "rate": 0.095,
+        "payouts": [
+          [
+            0.5123287671232877,
+            0.05
+          ],
+          [
+            0.7589041095890411,
+            0.067
+          ],
+          [
+            1.5178082191780822,
+            0.05
+          ],
+          [
+            1.7589041095890412,
+            0.067
+          ]
+        ],
+        "exit": 6.597575572080326,
+        "exit_basis": "中央路径把基准2026年收入按每年15%增长两年，净利率保持0.220，HBN现金股息0.2666亿元，倍数用基准Gordon PE，权益桥与基准相同。未摊薄期末价值高于6港元，故按年报到期最多335513916股转换、负债转回后，得到现有股东的除息末值。这是2028年末的价格，不是把股息再折回今天。回报参照与股权成本同为9.5%。",
+        "required_exit": 7.399243250744202,
+        "driver": "2028年影像与设计收入是否还能守住2026年三季度已披露的28.2%同比。2026-10-23自愿更新写明该增速，并写明数字可能修订。",
+        "required": "支持路径要求2028年归母正常化盈利约15.9470亿元。它等于影像按28.2%连乘两年、广告按2026年上半年同比比率连乘两年、其他保持0.62110亿元，利润率不超过2026年上半年税后经营利润率0.222720，再加上HBN现金股息0.2666亿元。",
+        "lower": {
+          "price": 4,
+          "requirement": "4.000港元对应的所需除息末值为4.543166港元，低于6港元，转债不转换。反解2028年归母正常化盈利为8.5129亿元。这是更低正价上的同一盈利变量，不是低情景估值。"
+        },
+        "upper": {
+          "price": 6.486,
+          "requirement": "V50上沿6.486港元对应所需除息末值7.523942港元，高于6港元，按到期最多股数转换。反解2028年归母正常化盈利为16.2766亿元，高于28.2%和上半年利润率所能支持的15.9470亿元。上沿不是承销情景。"
+        },
+        "why": "再高一个影像增速就超过2026年三季度已披露的28.2%，再高一个利润率就超过2026年上半年已实现的税后经营利润率。这两处都没有更新的原件。",
+        "next": "下一硬证据是2026年年报里的四季度影像收入、毛利率和转债是否已转换。上一年业绩由2026-03-27董事会批准，2027年的会议日期尚未公告。",
+        "coverage": {
+          "available": 1.4859659430961027,
+          "needed": 0.234,
+          "basis": "可派数是公司预计的派息后股份溢价66.953亿港元除以当前股数。所需数是持有期内四笔预测股息之和。溢价账是法定来源，合并现金不直接等于可派额。"
+        },
+        "selection": {
+          "support_exit": 7.398618767139983,
+          "support_basis": "2026年基准影像3797.421998百万元乘1.282的平方，广告805.876781百万元乘上半年同比比率的平方，其他62.110百万元，2028年收入7040.435075百万元。利润率上限0.22271977来自2026年上半年毛利减销售、行政、研发、金融减值2,008千元再减管理层剔除投资公允价值后的所得税6,310万元，除以收入2,212,839千元。盈利15.947041亿元乘基准PE，加基准净金融资产、HBN账面和70%燧原市值。未摊薄每股7.580778港元高于6，故加上转债负债14.22169亿元后除以现有股数加335513916。中央路径期末6.597576港元低于该上限，因为中央路径只用15%收入增长和0.220利润率。",
+          "cash_bridge": "持有期内0.05与0.067港元的重复，来自期间盈利，进入payouts。期末倍数只资本化2028年盈利所对应的此后分配，不把已列入payouts的股息再留在期末现金里。六月盈余现金是超额金融资产。模型没有把2026年下半年至2028年的留存盈利加回现金，所以基础路径不再从盈余现金扣一遍股息。只有额外派息才等额扣减期末价值。未公告的零分配不能单独成立，所以这里沿用最近一次已付末期和已宣派中期。",
+          "counter": "单独改变支持的除息末值时，期限、回报、分配、税费和汇率保持不动。支持的除息末值下降，复评起点下移。影像同比低于28.2%或毛利率低于2026年上半年税后经营利润率时，先落到这条。支持的除息末值上升，复评起点上移。若期末改用2026年6月30日已披露的327370375股而不是到期最多335513916股，稀释更少，就落到这条。另行把0.02港元从留存改为2027年末期股息时，支持末值等额下降，现金提前，连续边界需按新路径重算。该路径的复评起点上移或持平。每股支持末值上升1港元，连续边界约上移0.834011港元。取整可以持平，不能反向。探针只核方向，不改本轮报价。",
+          "lower_required_exit": 4.5431657007442015,
+          "upper_required_exit": 7.523941850744202
+        },
+        "cash_review": {
+          "basis": "买家自2026-12-20起才取得新的派息权。2026-06-26已付的0.05港元和约2026-09-23已付的0.067港元不是这笔持有的现金流。预测沿用公司「维持稳定的年股息」表述，末期保持最近一次0.05港元，中期保持最近一次0.067港元。税按2026年中期「毋须预扣税」。汇率不进入这几笔港元股息。股本用当前4505688728股。转债在期末价值里处理，不改变这几笔的每股金额。",
+          "day_basis": 365,
+          "events": [
+            {
+              "id": "fy2026_final",
+              "period": "2026年末期",
+              "payer": "美图公司",
+              "status": "forecast",
+              "ex_date": null,
+              "pay_date": "2027-06-25",
+              "available": 1.4859659430961027,
+              "basis": "付款主体是上市公司，来源是章程细则第136条下的股份溢价账，不是合并现金。2026中期报告预计派完中期股息后溢价账约人民币57.797亿元，公司折合约66.953亿港元。本项可派每股用66.953亿港元除以2026-11-30非库存股4505688728。2026年上半年中期股息原文写明毋须预扣税，预测沿用该口径，除息日尚未公告故为空。至本笔累计预测股息0.050港元，低于该每股溢价。"
+            },
+            {
+              "id": "fy2027_interim",
+              "period": "2027年中期",
+              "payer": "美图公司",
+              "status": "forecast",
+              "ex_date": null,
+              "pay_date": "2027-09-23",
+              "available": 1.4859659430961027,
+              "basis": "付款主体是上市公司，来源是章程细则第136条下的股份溢价账，不是合并现金。2026中期报告预计派完中期股息后溢价账约人民币57.797亿元，公司折合约66.953亿港元。本项可派每股用66.953亿港元除以2026-11-30非库存股4505688728。2026年上半年中期股息原文写明毋须预扣税，预测沿用该口径，除息日尚未公告故为空。至本笔累计预测股息0.117港元，低于该每股溢价。"
+            },
+            {
+              "id": "fy2027_final",
+              "period": "2027年末期",
+              "payer": "美图公司",
+              "status": "forecast",
+              "ex_date": null,
+              "pay_date": "2028-06-26",
+              "available": 1.4859659430961027,
+              "basis": "付款主体是上市公司，来源是章程细则第136条下的股份溢价账，不是合并现金。2026中期报告预计派完中期股息后溢价账约人民币57.797亿元，公司折合约66.953亿港元。本项可派每股用66.953亿港元除以2026-11-30非库存股4505688728。2026年上半年中期股息原文写明毋须预扣税，预测沿用该口径，除息日尚未公告故为空。至本笔累计预测股息0.167港元，低于该每股溢价。"
+            },
+            {
+              "id": "fy2028_interim",
+              "period": "2028年中期",
+              "payer": "美图公司",
+              "status": "forecast",
+              "ex_date": null,
+              "pay_date": "2028-09-22",
+              "available": 1.4859659430961027,
+              "basis": "付款主体是上市公司，来源是章程细则第136条下的股份溢价账，不是合并现金。2026中期报告预计派完中期股息后溢价账约人民币57.797亿元，公司折合约66.953亿港元。本项可派每股用66.953亿港元除以2026-11-30非库存股4505688728。2026年上半年中期股息原文写明毋须预扣税，预测沿用该口径，除息日尚未公告故为空。至本笔累计预测股息0.234港元，低于该每股溢价。"
+            }
+          ],
+          "branches": [
+            {
+              "condition": "影像增速或毛利率低于已披露界限，支持末值乘以0.85",
+              "direction": "down",
+              "paths": [
+                {
+                  "bridge": "收入或利润率变差只减少2028年盈利和期末价值，股息、期限和回报不变。",
+                  "support_exit": 6.2888259520689855
+                }
+              ]
+            },
+            {
+              "condition": "期末按2026-06-30已披露转换股数而不是到期最多股数",
+              "direction": "up",
+              "paths": [
+                {
+                  "bridge": "转换股数从335513916改为327370375，负债同样转回，现有股东分到的期末价值上升。股息和期限不变。",
+                  "support_exit": 7.411085189335435
+                }
+              ]
+            },
+            {
+              "condition": "2027年末期额外派息0.02港元并从期末价值等额扣减",
+              "direction": "up",
+              "paths": [
+                {
+                  "bridge": "额外0.02港元在2028-06-26支付，期末价值减少0.02港元。期限和回报不变。现金提前使连续边界上升。",
+                  "payouts": [
+                    [
+                      0.5123287671232877,
+                      0.05
+                    ],
+                    [
+                      0.7589041095890411,
+                      0.067
+                    ],
+                    [
+                      1.5178082191780822,
+                      0.07
+                    ],
+                    [
+                      1.7589041095890412,
+                      0.067
+                    ]
+                  ],
+                  "support_exit": 7.378618767139982,
+                  "cash_only": true
+                }
+              ]
+            }
+          ],
+          "equality": "at"
+        }
+      },
+      "diagnostics": {
+        "status": "observed",
+        "rows": [
+          {
+            "quote": "base",
+            "scenario": "base",
+            "key": "d_base",
+            "v50": 5.367570037373444,
+            "p1": 5.287056486812842,
+            "loss": [
+              0.056769842855821324,
+              0.08348672211880408
+            ],
+            "final_rate": 0.015,
+            "business_rate": 0.015,
+            "declared_basis": 5.367570037373444,
+            "priced": 0.08051355056060167,
+            "comparison": "within",
+            "v50_reference": 0.08051355056060167,
+            "business_impact": 0.08051355056060167,
+            "removed_fixed": 0.08051355056060167,
+            "reference_flag": "within",
+            "impact_flag": "within"
+          }
+        ],
+        "pricing": [
+          {
+            "quote": "base",
+            "base_v50": 5.367570037373444,
+            "scenario": "base",
+            "selected_v50": 5.367570037373444,
+            "scenario_reduction": 0.0,
+            "retained": 0.985,
+            "explicit_discount": 0.015,
+            "effective_reduction": 0.015,
+            "unrounded_p1": 5.287056486812842,
+            "quoted_p1": 5.287
+          }
+        ]
+      },
+      "cash": {
+        "payments": [
+          {
+            "id": "fy2026_final",
+            "payer": "美图公司",
+            "period": "2026年末期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2027-06-25",
+            "window": "首年",
+            "cash": 0.05,
+            "cumulative": 0.05,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2027_interim",
+            "payer": "美图公司",
+            "period": "2027年中期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2027-09-23",
+            "window": "首年",
+            "cash": 0.067,
+            "cumulative": 0.117,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2027_final",
+            "payer": "美图公司",
+            "period": "2027年末期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2028-06-26",
+            "window": "以后",
+            "cash": 0.05,
+            "cumulative": 0.167,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2028_interim",
+            "payer": "美图公司",
+            "period": "2028年中期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2028-09-22",
+            "window": "以后",
+            "cash": 0.067,
+            "cumulative": 0.234,
+            "available": 1.4859659430961027
+          }
+        ],
+        "total": 0.234,
+        "first_year_min": 0.117,
+        "first_year_max": 0.117,
+        "first_year_count": 2,
+        "continuous": 6.381479173825217,
+        "branches": [
+          {
+            "condition": "影像增速或毛利率低于已披露界限，支持末值乘以0.85",
+            "direction": "down",
+            "paths": [
+              {
+                "continuous": 5.455899794687169,
+                "delta": -0.9255793791380474,
+                "grid_change": -0.926
+              }
+            ]
+          },
+          {
+            "condition": "期末按2026-06-30已披露转换股数而不是到期最多股数",
+            "direction": "up",
+            "paths": [
+              {
+                "continuous": 6.391876306658522,
+                "delta": 0.010397132833304307,
+                "grid_change": 0.01
+              }
+            ]
+          },
+          {
+            "condition": "2027年末期额外派息0.02港元并从期末价值等额扣减",
+            "direction": "up",
+            "paths": [
+              {
+                "continuous": 6.382225324111491,
+                "delta": 0.0007461502862738719,
+                "grid_change": 0.001
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "compatibility": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/grok/runner/framework-compatibility.json",
+      "sha256": "82d6192f168c992f23a337badb95faef139fff611ca36aac3d490a8a5223b0be"
+    },
+    "configured_reviewer": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh"
+    }
+  },
+  "official_draft_observations": [
+    {
+      "code": "01357",
+      "attempt": 1,
+      "at": "2026-12-20T12:15:50.510+08:00",
+      "mtime": 1797740150.452762,
+      "sha256": "95f04c221116a9ece047c3cfd276ee0032762f6423dfcd0e0b1f95750bebe675",
+      "bytes": 68948,
+      "source": {
+        "path": "output/stock-delivery-live-20261220/observed/01357-1-95f04c221116a9ece047c3cfd276ee0032762f6423dfcd0e0b1f95750bebe675.json",
+        "sha256": "95f04c221116a9ece047c3cfd276ee0032762f6423dfcd0e0b1f95750bebe675"
+      },
+      "holding_sha256": "b2557be28ec8026a9d726914fb71e628c0f1c006fb3c839b89073d4ef1bb1a7d",
+      "start": 6.382,
+      "preview": {
+        "payments": [
+          {
+            "id": "fy2026_final",
+            "payer": "美图公司",
+            "period": "2026年末期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2027-06-25",
+            "window": "首年",
+            "cash": 0.05,
+            "cumulative": 0.05,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2027_interim",
+            "payer": "美图公司",
+            "period": "2027年中期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2027-09-23",
+            "window": "首年",
+            "cash": 0.067,
+            "cumulative": 0.117,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2027_final",
+            "payer": "美图公司",
+            "period": "2027年末期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2028-06-26",
+            "window": "以后",
+            "cash": 0.05,
+            "cumulative": 0.167,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2028_interim",
+            "payer": "美图公司",
+            "period": "2028年中期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2028-09-22",
+            "window": "以后",
+            "cash": 0.067,
+            "cumulative": 0.234,
+            "available": 1.4859659430961027
+          }
+        ],
+        "total": 0.234,
+        "first_year_min": 0.117,
+        "first_year_max": 0.117,
+        "first_year_count": 2,
+        "continuous": 6.381479173825217,
+        "branches": [
+          {
+            "condition": "影像增速或毛利率低于已披露界限，支持末值乘以0.85",
+            "direction": "down",
+            "paths": [
+              {
+                "continuous": 5.455899794687169,
+                "delta": -0.9255793791380474,
+                "grid_change": -0.926
+              }
+            ]
+          },
+          {
+            "condition": "期末按2026-06-30已披露转换股数而不是到期最多股数",
+            "direction": "up",
+            "paths": [
+              {
+                "continuous": 6.391876306658522,
+                "delta": 0.010397132833304307,
+                "grid_change": 0.01
+              }
+            ]
+          },
+          {
+            "condition": "2027年末期额外派息0.02港元并从期末价值等额扣减",
+            "direction": "up",
+            "paths": [
+              {
+                "continuous": 6.382225324111491,
+                "delta": 0.0007461502862738719,
+                "grid_change": 0.001
+              }
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "model": "profit_pe",
+        "charges": {
+          "d_base": 0.015
+        },
+        "missing_residual": [],
+        "residual_keys": [
+          "d_base"
+        ],
+        "p1": {
+          "base": 5.287
+        },
+        "discount_basis": {
+          "base": {
+            "d_base": "v50"
+          }
+        },
+        "composite": 0.015,
+        "t1": 6.382,
+        "upper": 6.486,
+        "required": 7.523941850744202,
+        "upper_implied": 7.523941850744202,
+        "holding_sha256": "62a6022faf8e520d3296b3a3963e7fda8389d5d88e937d3448460cabaccdf27a",
+        "payouts": [
+          [
+            0.5123287671232877,
+            0.05
+          ],
+          [
+            0.7589041095890411,
+            0.067
+          ],
+          [
+            1.5178082191780822,
+            0.05
+          ],
+          [
+            1.7589041095890412,
+            0.067
+          ]
+        ]
+      },
+      "replay_status": "passed",
+      "replay_diagnostics": {
+        "status": "observed",
+        "rows": [
+          {
+            "quote": "base",
+            "scenario": "base",
+            "key": "d_base",
+            "v50": 5.367570037373444,
+            "p1": 5.287056486812842,
+            "loss": [
+              0.056769842855821324,
+              0.08348672211880408
+            ],
+            "final_rate": 0.015,
+            "business_rate": 0.015,
+            "declared_basis": 5.367570037373444,
+            "priced": 0.08051355056060167,
+            "comparison": "within",
+            "v50_reference": 0.08051355056060167,
+            "business_impact": 0.08051355056060167,
+            "removed_fixed": 0.08051355056060167,
+            "reference_flag": "within",
+            "impact_flag": "within"
+          }
+        ],
+        "pricing": [
+          {
+            "quote": "base",
+            "base_v50": 5.367570037373444,
+            "scenario": "base",
+            "selected_v50": 5.367570037373444,
+            "scenario_reduction": 0.0,
+            "retained": 0.985,
+            "explicit_discount": 0.015,
+            "effective_reduction": 0.015,
+            "unrounded_p1": 5.287056486812842,
+            "quoted_p1": 5.287
+          }
+        ]
+      }
+    },
+    {
+      "code": "01357",
+      "attempt": 1,
+      "at": "2026-12-20T12:16:32.305+08:00",
+      "mtime": 1797740192.1808946,
+      "sha256": "5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9",
+      "bytes": 69003,
+      "source": {
+        "path": "output/stock-delivery-live-20261220/observed/01357-1-5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9.json",
+        "sha256": "5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9"
+      },
+      "holding_sha256": "b2557be28ec8026a9d726914fb71e628c0f1c006fb3c839b89073d4ef1bb1a7d",
+      "start": 6.382,
+      "preview": {
+        "payments": [
+          {
+            "id": "fy2026_final",
+            "payer": "美图公司",
+            "period": "2026年末期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2027-06-25",
+            "window": "首年",
+            "cash": 0.05,
+            "cumulative": 0.05,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2027_interim",
+            "payer": "美图公司",
+            "period": "2027年中期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2027-09-23",
+            "window": "首年",
+            "cash": 0.067,
+            "cumulative": 0.117,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2027_final",
+            "payer": "美图公司",
+            "period": "2027年末期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2028-06-26",
+            "window": "以后",
+            "cash": 0.05,
+            "cumulative": 0.167,
+            "available": 1.4859659430961027
+          },
+          {
+            "id": "fy2028_interim",
+            "payer": "美图公司",
+            "period": "2028年中期",
+            "status": "forecast",
+            "ex_date": null,
+            "pay_date": "2028-09-22",
+            "window": "以后",
+            "cash": 0.067,
+            "cumulative": 0.234,
+            "available": 1.4859659430961027
+          }
+        ],
+        "total": 0.234,
+        "first_year_min": 0.117,
+        "first_year_max": 0.117,
+        "first_year_count": 2,
+        "continuous": 6.381479173825217,
+        "branches": [
+          {
+            "condition": "影像增速或毛利率低于已披露界限，支持末值乘以0.85",
+            "direction": "down",
+            "paths": [
+              {
+                "continuous": 5.455899794687169,
+                "delta": -0.9255793791380474,
+                "grid_change": -0.926
+              }
+            ]
+          },
+          {
+            "condition": "期末按2026-06-30已披露转换股数而不是到期最多股数",
+            "direction": "up",
+            "paths": [
+              {
+                "continuous": 6.391876306658522,
+                "delta": 0.010397132833304307,
+                "grid_change": 0.01
+              }
+            ]
+          },
+          {
+            "condition": "2027年末期额外派息0.02港元并从期末价值等额扣减",
+            "direction": "up",
+            "paths": [
+              {
+                "continuous": 6.382225324111491,
+                "delta": 0.0007461502862738719,
+                "grid_change": 0.001
+              }
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "model": "profit_pe",
+        "charges": {
+          "d_base": 0.015
+        },
+        "missing_residual": [],
+        "residual_keys": [
+          "d_base"
+        ],
+        "p1": {
+          "base": 5.287
+        },
+        "discount_basis": {
+          "base": {
+            "d_base": "v50"
+          }
+        },
+        "composite": 0.015,
+        "t1": 6.382,
+        "upper": 6.486,
+        "required": 7.523941850744202,
+        "upper_implied": 7.523941850744202,
+        "holding_sha256": "62a6022faf8e520d3296b3a3963e7fda8389d5d88e937d3448460cabaccdf27a",
+        "payouts": [
+          [
+            0.5123287671232877,
+            0.05
+          ],
+          [
+            0.7589041095890411,
+            0.067
+          ],
+          [
+            1.5178082191780822,
+            0.05
+          ],
+          [
+            1.7589041095890412,
+            0.067
+          ]
+        ]
+      },
+      "replay_status": "passed",
+      "replay_diagnostics": {
+        "status": "observed",
+        "rows": [
+          {
+            "quote": "base",
+            "scenario": "base",
+            "key": "d_base",
+            "v50": 5.367570037373444,
+            "p1": 5.287056486812842,
+            "loss": [
+              0.056769842855821324,
+              0.08348672211880408
+            ],
+            "final_rate": 0.015,
+            "business_rate": 0.015,
+            "declared_basis": 5.367570037373444,
+            "priced": 0.08051355056060167,
+            "comparison": "within",
+            "v50_reference": 0.08051355056060167,
+            "business_impact": 0.08051355056060167,
+            "removed_fixed": 0.08051355056060167,
+            "reference_flag": "within",
+            "impact_flag": "within"
+          }
+        ],
+        "pricing": [
+          {
+            "quote": "base",
+            "base_v50": 5.367570037373444,
+            "scenario": "base",
+            "selected_v50": 5.367570037373444,
+            "scenario_reduction": 0.0,
+            "retained": 0.985,
+            "explicit_discount": 0.015,
+            "effective_reduction": 0.015,
+            "unrounded_p1": 5.287056486812842,
+            "quoted_p1": 5.287
+          }
+        ]
+      }
+    }
+  ],
+  "verified": {
+    "command": "python3 -B research_grok_preflight.py agent/grok-draft.json",
+    "call_line": 154,
+    "result_line": 155,
+    "checksum_line": 156,
+    "submission_line": 159,
+    "hash_match": true,
+    "sha256": "5410c39115f0255f224da309a83da86836308fb778451258d06f815fe7a85da9",
+    "first_submission": true,
+    "observed_change": {
+      "section": 7,
+      "before": "，与支持路径盈利15.9470亿元一致。",
+      "after": "。向上取整使所需末值略高于S，所以反解盈利略高于支持路径的15.9470亿元。",
+      "all_other_fields_unchanged": true
+    },
+    "math": {
+      "unrounded_high": 6.485622001166855,
+      "quoted_high": 6.486,
+      "upper_required_exit": 7.523941850744202,
+      "years": 2,
+      "rate": 0.095,
+      "pv": 0.21094997957156703,
+      "continuous": 6.381479173825217,
+      "previous": 6.381,
+      "previous_required_exit": 7.398044225744202,
+      "support": 7.398618767139983,
+      "start": 6.382,
+      "required_exit": 7.399243250744202,
+      "shortfall": 0.0006244836042193498,
+      "joint_advance": 0.0007461502862738719,
+      "alternative": 6.383
+    }
+  },
+  "comparison": {
+    "v50": 17.250372578241432,
+    "v50_raw": 17.255731590615206,
+    "p1": 56.32761679479598,
+    "t1_raw": 7.549713515335355,
+    "t1_eligible": 7.549713515335355,
+    "d_base_pct": 1.5,
+    "composite_pct": 1.5
+  },
+  "route": {
+    "status": "triggered",
+    "reasons": [
+      "p1_gap_gt_15pct"
+    ],
+    "gaps": [],
+    "p1_spread_pct": 56.32761679479598,
+    "t1_spread_pct": 7.549713515335355,
+    "policy": "base-divergence/v3",
+    "thresholds": {
+      "p1": 15,
+      "t1": 20
+    },
+    "receipt": {
+      "path": "output/stock-delivery-live-20261220/methods/output/runs/investment/2026-12-20/03345fc9eb214639aa5d329496489778/execution/HK-01357/dsh-review-route.json",
+      "sha256": "170ec848cc364f7a6057dc9945923652b0d807d3bf46b4d997fbdfb82f3ff523"
+    },
+    "seal": {
+      "path": "output/stock-delivery-live-20261220/isolated/candidate-sealed/03345fc9eb214639aa5d329496489778-HK-01357.json",
+      "sha256": "9739f128e98c2a13cf6f8aa9712598ed97e02283eccf6783e166bd20d680580a"
+    },
+    "dsh_launched": false
+  },
+  "tools": [
+    {
+      "path": "output/stock-delivery-live-20261220/prepare.py",
+      "sha256": "a1db37c3d2e1990b88b1ae9245f01bc4bd67cbecf149c7e7c8f636d141ff3f40"
+    },
+    {
+      "path": "output/stock-delivery-live-20261220/restore_state.py",
+      "sha256": "3b21d451666d97b4fedaa1d7fb262156d586d525a26628498d945b389978c0dc"
+    },
+    {
+      "path": "output/stock-delivery-live-20261220/observe.py",
+      "sha256": "e364fc342aebac5e2f72bd84e5b439f0178887cc8358168172204cc0c6f485f9"
+    },
+    {
+      "path": "output/stock-delivery-live-20261220/live.py",
+      "sha256": "eb78006d0c461a5de435de8792ee54f1a8ccbfe6f7d4fc1230dba320867f6bb9"
+    },
+    {
+      "path": "output/stock-delivery-live-20261220/events_check.py",
+      "sha256": "fdade1c5b56b954474638eb75a4b1ffca83eed1eb4a9c0744af85c90dc1e7989"
+    },
+    {
+      "path": "output/stock-delivery-live-20261220/verify.py",
+      "sha256": "fb5ea21f392c0ce923075dcaf44bb015158160edadf8cde6e9759d28615437ac"
+    },
+    {
+      "path": "output/stock-delivery-live-20261220/observed.log",
+      "sha256": "a5cf6aee0a66aa54a59b59dfbc38b325c8dbe322a69ec025428fba0f9cbaadf1"
+    }
+  ],
+  "limits": "Two complete snapshots captured at the designated draft path. No knowledge of edits before the first snapshot. No production adoption, publication, trade or third model."
+}

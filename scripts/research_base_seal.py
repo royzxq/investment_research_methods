@@ -3,11 +3,13 @@ from hashlib import sha256
 from pathlib import Path
 try:
     from .research_exchange import (_artifact, _contained_path, _strict_json, _report_sections,
-                                    ORDERED_SEAL, load_request, load_results, seal_schema)
+                                    ORDERED_SEAL, load_request, seal_schema)
+    from .research_brief import load_results
     from .stock_price_map import fields, require
 except ImportError:
     from research_exchange import (_artifact, _contained_path, _strict_json, _report_sections,
-                                   ORDERED_SEAL, load_request, load_results, seal_schema)
+                                   ORDERED_SEAL, load_request, seal_schema)
+    from research_brief import load_results
     from stock_price_map import fields, require
 
 ORDERED_KEYS = {'execution_plan_sha256', 'quota_fallback'}
@@ -200,6 +202,12 @@ def verify_ordered_receipts(run, seal, entries, methods, request_path, *, correc
                 'ordered delivery differs from accepted result')
         if generator == 'codex':
             continue
+        if generator == 'dsh':
+            if __package__:
+                from .research_runner import verify_dsh_correction
+            else:
+                from research_runner import verify_dsh_correction
+            verify_dsh_correction(attempt, request_path, entry, methods, process)
         require(process.get('quota_fallback') == seal['quota_fallback']
                 and not process.get(generator + '_route_seal_sha256'),
                 'cannot reuse a third opinion as a base delivery')
@@ -233,6 +241,12 @@ def load_original_base(path, methods, exchange):
         require(seal['task_id'] in {t['task_id'] for t in request['tasks']}, 'invalid ordered task')
         binding = ordered_binding(run, request, request_path.read_bytes(), seal['task_id'], methods)
         require(all(seal[k] == v for k,v in binding.items()), 'ordered seal plan or fallback mismatch')
+        plan = read(run/'framework-snapshot/execution-plan.json')
+        if 'synthesis' in plan:
+            private = run/'execution'/seal['task_id']/'synthesis'
+            require(path.resolve(strict=True).parent in (private/'sealed', private/'candidate-sealed')
+                    and path.name == f"{run.name}-{seal['task_id']}.json",
+                    'synthesis base is private and cannot be published as a pair')
         generators = ['codex', 'dsh' if binding['quota_fallback'] else 'grok']
     else:
         require(seal['schema_version'] == seal_schema(request, methods), 'base seal/request version mismatch')
@@ -262,7 +276,10 @@ def _load_receipts(seal, request, request_path, task, methods):
         require(len(entries) == 1, 'provider entry missing or duplicated')
         entry = entries[0]
         provider_entries[item['generator']] = entry
-        if entry['status'] == 'completed':
+        if 'brief' in entry:
+            require(seal['schema_version'] == ORDERED_SEAL and item['generator'] == 'grok',
+                    'only an ordered Grok opinion may supplement the base report')
+        elif entry['status'] == 'completed':
             _, report = _artifact(entry['report'], methods, 'report')
             zero = _report_sections(report)[0]
             require(request['batch_id'] in zero and task['data_pack']['sha256'] in zero,

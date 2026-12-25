@@ -818,13 +818,16 @@ def validate_report(report, document, *, root=None, expected_baseline=None, requ
         import research_acceptance
     # Explicit new blocks are never ignored by a legacy/default check.
     if require_acceptance or research_acceptance.START in report or research_acceptance.END in report:
-        result['acceptance'] = research_acceptance.validate(report, audit, root=root)
+        result['acceptance'] = research_acceptance.validate(
+            report, audit, root=root, numeric_review=bool((decision_review or {}).get('numeric_review')))
     if decision_review is not None:
         try:
             from . import research_decision_review
         except ImportError:
             import research_decision_review
         result['decision_review'] = research_decision_review.validate(report, audit, document, decision_review, values=values)
+        if decision_review.get('holding_disposition'):
+            research_decision_review.verify_visible_disposition(report, result['decision_review'].get('holding_disposition'))
         if decision_review.get('t1_cash'):
             research_decision_review.verify_visible_cash(report, result['decision_review']['holding'])
     return result
@@ -910,12 +913,15 @@ def main(argv=None):
     parser.add_argument('--require-lifecycle', action='store_true', help='new controls semantics; legacy check remains readable')
     parser.add_argument('--require-acceptance', action='store_true', help='new evidence/all-of gate; preserve legacy checks')
     parser.add_argument('--d5-instances', action='store_true', help='apply D5 stages to named plans for d5-instance-stage v1')
+    parser.add_argument('--t1-claims', action='store_true', help='check T1 retained cash and counterfactual quotes in the report')
+    parser.add_argument('--numeric-review', action='store_true', help='check explicit numeric claims and R14 context')
     parser.add_argument('--delivery-preflight', action='store_true', help='use exact decimal audit rendering and report the P1 scenario bridge')
     parser.add_argument('--t1-cash', action='store_true', help='verify distribution ledger and joint T1 branches')
     parser.add_argument('--t1-direction', action='store_true', help='also verify the holding counter direction')
     parser.add_argument('--t1-selection', action='store_true', help='validate the evidence-based T1 boundary')
     parser.add_argument('--decision-review', action='store_true', help='validate the stock-review-v1 worksheet')
     parser.add_argument('--dividend', action='store_true', help='check dividend coverage for a manual review')
+    parser.add_argument('--holding-check', action='store_true', help='check held unpriced disposition, using the frozen run when supplied')
     parser.add_argument('--decision-request', type=Path, help='also enforce prior scoped controls in this frozen request')
     parser.add_argument('--expected-schema', choices=sorted(SUPPORTED_SCHEMAS), help='enforce frozen audit version')
     args = parser.parse_args(argv)
@@ -927,25 +933,57 @@ def main(argv=None):
             return
         require(args.price_map is not None, 'check/render requires --price-map')
         document = load_json(args.price_map)
+        if args.t1_claims:
+            require(args.command == 'check', '--t1-claims requires a complete report, use check')
+            args.numeric_review = True
+        if args.numeric_review:
+            args.delivery_preflight = True
         if args.command == 'check':
             require(args.report is not None, 'check requires --report')
             prior = None
+            report = args.report.read_text()
+            if __package__:
+                from . import research_decision_review, research_exchange
+            else:
+                import research_decision_review, research_exchange
+            if not args.holding_check and document['meta'].get('schema_version') == 'stock-research/v4':
+                canonical = (args.decision_request.parent/'framework-snapshot/investment_framework.md'
+                             if args.decision_request else None)
+                if canonical is not None and canonical.is_file():
+                    args.holding_check = research_decision_review.holding_method(canonical.read_bytes())
+                else:
+                    args.holding_check = research_decision_review.manual_holding_method(args.root, report, document['meta'])
+            if args.holding_check:
+                args.delivery_preflight = True
             if args.delivery_preflight:
                 args.t1_cash = True
             if args.t1_cash or args.t1_direction or args.t1_selection or args.decision_review or args.decision_request or args.dividend:
                 prior = {'constraints': [], 'strategy': 'dividend' if args.dividend else None}
-                if args.decision_request:
-                    try:
-                        from . import research_decision_review
-                    except ImportError:
-                        import research_decision_review
-                    request = load_json(args.decision_request)
-                    tasks = [t for t in request['tasks'] if t['code'] == document['meta']['code']]
-                    require(len(tasks) == 1 and request['valuation_date'] == document['meta']['valuation_date'],
-                            'wrong review request')
-                    prior = research_decision_review.controls(tasks[0])
-                    if args.dividend:
-                        prior['strategy'] = 'dividend'
+                if args.decision_request or args.holding_check:
+                    meta = document['meta']
+                    if args.decision_request:
+                        # Use the runner's request parser for exact equality with the original task.
+                        request = (research_exchange.load_request(args.decision_request)
+                                   if args.holding_check else load_json(args.decision_request))
+                        tasks = [t for t in request['tasks'] if t['code'] == meta['code']]
+                        require(len(tasks) == 1 and request['valuation_date'] == meta['valuation_date'],
+                                'wrong review request')
+                        if args.holding_check:
+                            prior = research_decision_review.frozen_review(
+                                document, task=tasks[0], methods=args.root, batch_id=request['batch_id'],
+                                generator=meta['generator'])
+                            require('holding_proof' in prior, 'holding check not enabled for this batch')
+                        else:
+                            prior = research_decision_review.controls(tasks[0])
+                            if args.dividend:
+                                prior['strategy'] = 'dividend'
+                    else:
+                        prior.update(holding_disposition='v1', holding_proof=research_decision_review.live_proof(
+                            args.root, meta['code'], meta['valuation_date']))
+                if args.numeric_review:
+                    prior['numeric_review'] = 'v1'
+                if args.t1_claims:
+                    prior['t1_claims'] = 'v1'
                 if args.delivery_preflight:
                     prior['delivery_preflight'] = 'v1'
                 if args.t1_cash:
@@ -954,21 +992,29 @@ def main(argv=None):
                     prior['t1_direction'] = 'v1'
                 if args.t1_selection or args.t1_direction or args.t1_cash:
                     prior['t1_selection'] = 'v1'
-            print(json.dumps(validate_report(args.report.read_text(), document, root=args.root, decision_review=prior,
+            print(json.dumps(validate_report(report, document, root=args.root, decision_review=prior,
                                             d5_instances=args.d5_instances,
                                             require_lifecycle=args.require_lifecycle,
                                             require_acceptance=args.require_acceptance, expected_schema=args.expected_schema), ensure_ascii=False))
         else:
             require(args.audit is not None, 'render requires --audit')
             audit = load_json(args.audit)
+            values = {}
             rendered = render_report_block(audit, document, root=args.root, d5_instances=args.d5_instances,
-                                           exact=args.delivery_preflight)
+                                           exact=args.delivery_preflight, values_out=values)
+            if args.numeric_review:
+                if __package__:
+                    from . import research_numeric_review
+                else:
+                    import research_numeric_review
+                research_numeric_review.check(rendered, audit, values)
             if args.acceptance is not None:
                 try:
                     from . import research_acceptance
                 except ImportError:
                     import research_acceptance
-                rendered += '\n\n' + research_acceptance.render_block(load_json(args.acceptance), audit, root=args.root)
+                rendered += '\n\n' + research_acceptance.render_block(
+                    load_json(args.acceptance), audit, root=args.root, numeric_review=args.numeric_review)
             print(rendered)
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, 'Research consistency failed: ' + str(exc) + '\n')

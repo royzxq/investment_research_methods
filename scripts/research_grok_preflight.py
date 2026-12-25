@@ -27,6 +27,50 @@ MODULES = (
 CONTEXT = 'preflight-inputs.json'
 
 
+SYNTHESIS_NOTES = ('最强反证', '未决缺口', '控制变化', '估值重算')
+SYNTHESIS_MARKER = '\n@@SYNTHESIS-INPUT@@\n'
+
+
+def validate_synthesis(section, reports):
+    """Report every invalid visible §0 decision before a draft is submitted."""
+    seen, errors = set(), []
+    for line in section.splitlines():
+        key, sep, text = line.strip().partition('｜')
+        if not sep or not (key in SYNTHESIS_NOTES or key.startswith('裁决 ')):
+            continue
+        if key in seen:
+            errors.append('duplicate synthesis decision: ' + key)
+        seen.add(key)
+        if key.startswith('裁决 '):
+            side = key.removeprefix('裁决 ')
+            fields = text.split('｜')
+            if side not in reports or len(fields) != 3 or fields[0] not in ('采纳', '部分采纳', '不采纳', '待核'):
+                errors.append('invalid anonymous synthesis decision: ' + key)
+                continue
+            _, quote, text = fields
+            if not (8 <= len(quote.strip()) <= 300 and '〔已隐去〕' not in quote and quote in reports[side]):
+                errors.append('synthesis quotation not in the cited report or outside 8–300 characters: ' + key)
+        if len(text.strip()) < 8:
+            errors.append('missing synthesis explanation: ' + key)
+    required = set(SYNTHESIS_NOTES) | {'裁决 ' + side for side in reports}
+    if required - seen:
+        errors.append('missing visible synthesis decisions: ' + ', '.join(sorted(required - seen)))
+    if errors:
+        raise ValueError(' | '.join(errors))
+
+
+def final_reports(prompt):
+    """Read exactly the anonymous prose presented to the final author for citation checks."""
+    _, marker, payload = prompt.partition(SYNTHESIS_MARKER)
+    if not marker:
+        raise ValueError('missing synthesis report material')
+    bodies = _strict_json(payload.encode(), 'synthesis visible reports')
+    if (not isinstance(bodies, dict) or set(bodies) not in ({'A', 'B'}, {'A', 'B', 'C'})
+            or not all(isinstance(s, str) and s.strip() for s in bodies.values())):
+        raise ValueError('invalid synthesis report material')
+    return bodies
+
+
 def inputs(request, task, frozen, digest):
     """Project only existing stock-local facts, own baseline and method bindings."""
     market = task['data_pack_meta'].get('market_data') or {}
@@ -85,8 +129,11 @@ def preview(workspace, draft):
     try:
         # The workspace is also the evidence root. Do not resolve runner-relative
         # paths or publish a temporary report, receipt or route.
-        grok.assemble_bytes(raw, workspace, workspace, bundle_path=workspace/'evidence/bundle.json',
-                            **config, observations=result)
+        report, _ = grok.assemble_bytes(raw, workspace, workspace, bundle_path=workspace/'evidence/bundle.json',
+                                        **config, observations=result)
+        if config.get('synthesis'):
+            reports = final_reports(regular_bytes(workspace, 'case.txt').decode())
+            validate_synthesis(_report_sections(report)[0], reports)
     except (ValueError, OSError) as exc:
         result['errors'] = str(exc).split(' | ')
     else:

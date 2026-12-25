@@ -9,7 +9,7 @@ try:
 except ImportError:
     from futures_strategy import TREND_PRODUCTS, REVERSION_PRODUCTS, _contract
 
-VERSION = "v1.18.4"
+VERSION = "v1.18.5"
 VENUES = {"MA": "CZCE", "SR": "CZCE", "CF": "CZCE", "RB": "SHFE", "M": "DCE"}
 SUFFIX = {"CZCE": "ZCE", "DCE": "DCE", "SHFE": "SHF"}
 ZONE = ZoneInfo("Asia/Shanghai")

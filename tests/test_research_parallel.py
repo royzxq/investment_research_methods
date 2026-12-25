@@ -64,6 +64,20 @@ FAKE_CLI = _fixture.FAKE_CLI.replace(
 )
 
 
+def add_listing(request_path, request, code, name):
+    task = json.loads(json.dumps(request['tasks'][-1]))
+    task.update(task_id=f'SH-{code}', code=f'{code}.SH', name=name)
+    relative = f'packs/SH-{code}.md'
+    pack = request_path.parent/relative
+    pack.write_text(f'# {code}.SH 量价与基本面数据包\n- 最新收盘: 25.30\n- 最新成交量(手): 12345\n完整原始资料\n')
+    task['data_pack'] = dict(path=relative, sha256=hashlib.sha256(pack.read_bytes()).hexdigest())
+    evidence = {'review': code}
+    identity = dict(market='A', code=code, sources=task['sources'], evidence=evidence)
+    event_key = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False,
+                                          allow_nan=False).encode()).hexdigest()
+    task['data_pack_meta']['research_trigger'].update(event_key=event_key, evidence=evidence)
+    request['tasks'].append(task)
+
 class ParallelResearchTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -145,32 +159,21 @@ class ParallelResearchTests(unittest.TestCase):
         return subprocess.Popen([sys.executable, '-c', code], stdout=log, stderr=log,
                                 env=dict(os.environ, **environment), start_new_session=True)
 
-    def test_default_four_worker_limit_with_legacy_pair(self):
+    def test_explicit_four_worker_limit_with_legacy_pair(self):
         with patch.dict(os.environ, {'MOCK_PARALLEL_BARRIER':'4'}):
             result = tick(self.exchange,self.methods,execute=True,
-                clis={'codex':str(self.fake),'claude':str(self.fake)},timeout=10)
+                clis={'codex':str(self.fake),'claude':str(self.fake)},timeout=10,max_concurrency=4)
         self.assertEqual(result['failures'],[])
         self.assertEqual(self.observation()['maximum'],4)
         self.assertEqual(self.observation()['active'],[])
         self.assertEqual(len(self.seals()),4)
 
-    def test_six_listings_start_five_pairs_with_four_worker_peak(self):
+    def test_six_listings_start_five_pairs_with_default_five_worker_peak(self):
         request = json.loads(self.request_path.read_text())
         for code, name in (('600887', '伊利股份'), ('600036', '招商银行')):
-            task = json.loads(json.dumps(self.tasks[-1]))
-            task.update(task_id=f'SH-{code}', code=f'{code}.SH', name=name)
-            relative = f'packs/SH-{code}.md'
-            pack = self.request_path.parent/relative
-            pack.write_text(f'# {code}.SH 量价与基本面数据包\n- 最新收盘: 25.30\n- 最新成交量(手): 12345\n完整原始资料\n')
-            task['data_pack'] = dict(path=relative, sha256=hashlib.sha256(pack.read_bytes()).hexdigest())
-            evidence = {'review': code}
-            identity = dict(market='A', code=code, sources=task['sources'], evidence=evidence)
-            event_key = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False,
-                                                  allow_nan=False).encode()).hexdigest()
-            task['data_pack_meta']['research_trigger'].update(event_key=event_key, evidence=evidence)
-            request['tasks'].append(task)
+            add_listing(self.request_path, request, code, name)
         self.request_path.write_text(json.dumps(request, ensure_ascii=False))
-        with patch.dict(os.environ, {'MOCK_PARALLEL_BARRIER': '4'}):
+        with patch.dict(os.environ, {'MOCK_PARALLEL_BARRIER': '5'}):
             result = tick(self.exchange, self.methods, execute=True,
                           clis={'codex': str(self.fake), 'claude': str(self.fake)}, timeout=10)
         self.assertEqual(result['failures'], [])
@@ -178,7 +181,7 @@ class ParallelResearchTests(unittest.TestCase):
         self.assertEqual(result['deferred'], 1)
         self.assertEqual(len(self.seals()), 5)
         observed = self.observation()
-        self.assertEqual(observed['maximum'], 4)
+        self.assertEqual(observed['maximum'], 5)
         self.assertEqual(observed['active'], [])
         self.assertEqual(sum(e['event'] == 'start' for e in observed['events']), 10)
         before = self.trace.read_bytes()
@@ -228,7 +231,7 @@ class ParallelResearchTests(unittest.TestCase):
         self.assertEqual(len(self.seals()), 4)
 
     def test_invalid_concurrency_does_not_create_budget_or_launch(self):
-        for invalid in (0, 5, True, 1.5):
+        for invalid in (0, 6, True, 1.5):
             with self.subTest(value=invalid), self.assertRaises(ValueError):
                 self.run_tick(max_concurrency=invalid)
         self.assertFalse(self.trace.exists())

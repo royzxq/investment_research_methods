@@ -451,7 +451,7 @@ class LayoutTests(unittest.TestCase):
         tree = ast.parse((paths.ROOT / f'scripts/{name}.py').read_text())
         module = ast.Module(body=[node for node in tree.body if isinstance(node, ast.FunctionDef)
                                   and node.name in {'main', '_valid_date'}], type_ignores=[])
-        namespace = dict(argparse=argparse, datetime=datetime, sys=sys, json=json,
+        namespace = dict(argparse=argparse, datetime=datetime, sys=sys, json=json, Path=Path, re=re,
                          AS_OF='20261001', CUTOFF='20261001', SCRIPT_VERSION='test', ROOT=self.root,
                          LADDER_ROWS={}, LADDER_SIDECAR=self.root/'output/indexes/etf/etf-ladder-latest.json',
                          artifact_path=lambda t,k,d: paths.artifact_path(t,k,d,self.root),
@@ -483,6 +483,22 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual(calls[0][1], {'include_legacy_v2': False} if track == 'futures' else {})
             self.assertFalse((self.root/'research').exists())
             self.assertFalse(ns['LADDER_SIDECAR'].exists())
+
+    def test_observations_cli_refuses_occupied_and_mixed_outputs_before_fetch(self):
+        target = self.root / 'existing.json'
+        target.write_text('original')
+        ns = self.script_main('futures', lambda *a, **kw: self.fail('unexpected full run'))
+        for args in (['--observations-only', str(target)],
+                     ['--observations-only', str(self.root / 'new.json'), '--overwrite'],
+                     ['--observations-only', str(self.root / 'new.json'), '--plans', 'plans.json'],
+                     ['--as-of', '2026121']):
+            with self.subTest(args=args), patch.object(sys, 'argv', ['data.py', *args]), \
+                    patch.object(sys, 'stderr', io.StringIO()), self.assertRaises(SystemExit) as error:
+                ns['main']()
+            self.assertEqual(error.exception.code, 2)
+        self.assertEqual(target.read_text(), 'original')
+        self.assertFalse((self.root / 'new.json').exists())
+        self.assertFalse((self.root / 'research').exists())
 
     def test_futures_legacy_flag_routes_explicitly_without_bypassing_snapshot_protection(self):
         calls=[]

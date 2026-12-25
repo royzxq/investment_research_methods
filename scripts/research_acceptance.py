@@ -95,7 +95,24 @@ def _source(source, *, root, cutoff):
     require(source['quote'] in text, 'R14 evidence quote absent from bound source')
 
 
-def validate_claims(acceptance, audit, *, root=None):
+# Only remove a complete mention-only clause. A second occurrence, including
+# "R14不通过" or "缺少R14证据", remains an active reference. Never strip a
+# negation in front of the entire reason or infer clearance from prose.
+_REFERENCE_ONLY = re.compile(
+    r'(?:^|[。；，,;、\n：:])\s*(?:本项|本条|此项|此限制|该限制|本约束)?(?:也|并|仅)?'
+    r'(?:不(?:使用|引用|提及)(?:[\u4e00-\u9fff]{1,8}(?:或|和))?[「“‘]?R14[」”’]?(?:字样|一词|编号|标签)'
+    r'|与R14(?:无关|无关联)|不涉及R14|非R14(?:约束|限制|阻断)|R14(?:不适用|与本项无关))'
+    r'(?=\s*(?:[。；，,;、\n]|$))')
+
+
+def _mentions_r14(reason, numeric_review):
+    if not numeric_review:
+        return 'R14' in reason
+    return bool(re.search(r'(?<![A-Za-z0-9])R14(?![A-Za-z0-9])',
+                          _REFERENCE_ONLY.sub('', reason), re.I))
+
+
+def validate_claims(acceptance, audit, *, root=None, numeric_review=False):
     fields(acceptance, {'schema_version', 'r14', 'recovery'}, 'research acceptance')
     require(acceptance['schema_version'] == SCHEMA, 'acceptance schema mismatch')
     require(audit['schema_version'] in {'stock-research-audit/v2', 'stock-research-audit/v3', 'stock-research-audit/v4', 'stock-research-audit/v5', 'stock-research-audit/v6', 'stock-research-audit/v7'}, 'acceptance requires scoped audit')
@@ -144,7 +161,7 @@ def validate_claims(acceptance, audit, *, root=None):
             require('add' in row['scope'] and row.get('lifecycle') == 'persistent'
                     and row['status'] in ('blocking', 'unknown'),
                     'R14 failed/unknown requires active persistent add constraint')
-            require('R14' in row['reason'], 'R14 gap must bind its own R14 claim, not an unrelated blocker')
+            require(_mentions_r14(row['reason'], numeric_review), 'R14 gap must bind its own R14 claim, not an unrelated blocker')
             if r14['stress_test'] == 'failed':
                 require(row['status'] == 'blocking', 'R14 failed must retain confirmed add restriction')
     elif ids:
@@ -153,8 +170,10 @@ def validate_claims(acceptance, audit, *, root=None):
                 'R14 passed constraint references require explicit evidenced clearance')
     # A declared pass/N/A cannot conceal a simultaneously unresolved R14 claim.
     if r14['stress_test'] in ('passed', 'not_applicable'):
-        require(not any(row['status'] in ('blocking', 'unknown') and 'R14' in row['reason']
-                        and 'add' in row['scope'] for row in rules.values()),
+        require(not any(row['status'] in ('blocking', 'unknown') and 'add' in row['scope']
+                        and (_mentions_r14(row['reason'], numeric_review)
+                             or (numeric_review and _mentions_r14(row['id'], True)))
+                        for row in rules.values()),
                 'R14 pass/N/A contradicts active R14 evidence gap')
     recovery = acceptance['recovery']
     fields(recovery, {'operator', 'scopes'}, 'acceptance recovery')
@@ -185,8 +204,8 @@ def render_view(acceptance, audit):
     return '\n'.join(lines)
 
 
-def render_block(acceptance, audit, *, root=None):
-    validate_claims(acceptance, audit, root=root)
+def render_block(acceptance, audit, *, root=None, numeric_review=False):
+    validate_claims(acceptance, audit, root=root, numeric_review=numeric_review)
     return (render_view(acceptance, audit) + '\n\n' + START + '\n```json\n'
             + json.dumps(acceptance, ensure_ascii=False, indent=2, allow_nan=False, default=json_number)
             + '\n```\n' + END)
@@ -246,9 +265,9 @@ def validate_recovery_prose(report):
                     'recovery prose permits subset/majority clearance; ALL active independent constraints required')
 
 
-def validate(report, audit, *, root=None):
+def validate(report, audit, *, root=None, numeric_review=False):
     acceptance = extract(report)
-    validate_claims(acceptance, audit, root=root)
+    validate_claims(acceptance, audit, root=root, numeric_review=numeric_review)
     require(report.count(VIEW_START) == report.count(VIEW_END) == 1,
             'acceptance requires exactly one visible acceptance view')
     require(render_view(acceptance, audit) in report, 'acceptance visible recovery view mismatch')

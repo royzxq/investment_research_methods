@@ -29,22 +29,23 @@ try:
                                   check_codex_cli, observed_model, cancellation_scope, stop_group, wait_for_process,
                                   prepare_request, execution_folder, retryable_failure,
                                   execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
-    from .research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
+    from .research_exchange import _strict_json, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from .research_loop_log import record
-    from . import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
+    from . import research_runtime, research_brief, research_grok_review, research_grok_draft, research_sol_pilot
     from .research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 except ImportError:
     from research_runner import (ROOT, read_request, run_provider, manifest, group_alive,
                                  check_codex_cli, observed_model, cancellation_scope, stop_group, wait_for_process,
                                  prepare_request, execution_folder, retryable_failure,
                                  execution_profile, preflight_profile, default_cli, snapshot_hashes, planned_generators)
-    from research_exchange import _strict_json, load_results, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
+    from research_exchange import _strict_json, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from research_loop_log import record
-    import research_runtime, research_grok_review, research_grok_draft, research_sol_pilot
+    import research_runtime, research_brief, research_grok_review, research_grok_draft, research_sol_pilot
     from research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 
 DAILY_LIMIT = 5
-MAX_CONCURRENCY = 4
+MAX_CONCURRENCY = 5
+CANDIDATE_PACK_CONCURRENCY = 4
 RESEARCH_INTERVAL = timedelta(days=7)
 LISTING = r'(?:SH|SZ)-\d{6}|HK-\d{5}'
 ZONE = ZoneInfo('Asia/Shanghai')
@@ -213,7 +214,7 @@ def sync_started(state, methods):
                     started = datetime.now(ZONE)  # Unfinished legacy evidence has no safe exact start.
             elif (folder/'entry.json').exists():
                 result = _strict_json((folder/'entry.json').read_bytes(), 'research entry')
-                if (not isinstance(result, dict) or set(result) not in (ENTRY_KEYS, ENTRY_KEYS | {'t1_review'})
+                if (not isinstance(result, dict) or set(result) not in (ENTRY_KEYS, ENTRY_KEYS | {'t1_review'}, ENTRY_KEYS | {'brief'})
                         or result['task_id'] != task or result['generator'] != generator
                         or result['status'] not in {'completed','failed'}):
                     raise ValueError('invalid research history entry')
@@ -464,7 +465,7 @@ def collect_candidate_packs(methods, exchange, now, state, held, records, cancel
         journal(event_log, 'candidate_pack_ready', run_id=run_id, task_id=task_id)
         return None
 
-    with ThreadPoolExecutor(max_workers=min(MAX_CONCURRENCY, len(jobs))) as pool:
+    with ThreadPoolExecutor(max_workers=min(CANDIDATE_PACK_CONCURRENCY, len(jobs))) as pool:
         return True, [failure for failure in pool.map(fetch, jobs) if failure is not None]
 
 
@@ -753,7 +754,7 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
                                             completed_at=stamp, report=None, price_map=None))
         result = _strict_json(saved.read_bytes(), 'entry')
         process = require_stopped_process(folder)
-        if result['status'] == 'completed' and 't1_reviewer' in profile:
+        if result['status'] == 'completed' and 'brief' not in result and 't1_reviewer' in profile:
             reviewed = _strict_json((folder/'runner/t1-review.json').read_bytes(), 'T1 purpose receipt')
             if 't1_review' not in result or reviewed != result['t1_review']:
                 raise ValueError('completed result differs from required T1 purpose review')
@@ -767,7 +768,7 @@ def run_provider_entry(entry, generator, request, raw, run, methods, clis, timeo
         result_manifest = folder / 'queue-result.json'
         if not result_manifest.exists():
             atomic_json(result_manifest, manifest(request, raw, [result]))
-        checked = load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
+        checked = research_brief.load_results(result_manifest, Path(entry['request']), methods, grok_supplement=generator == 'grok')
         if checked['results'] != [result]:
             raise ValueError('queue manifest differs from terminal result')
         if retry:
@@ -820,12 +821,48 @@ def seal_entry(entry, state_root, request, results, event_log=None, run_id=None,
             status=entry['status'],details={'seal':str(path)})
 
 
+def run_synthesis(entry, request, raw, run, methods, clis, timeout, cancelled, event_log,
+                  run_id, results, binding, state_root):
+    if __package__:
+        from . import research_synthesis
+    else:
+        import research_synthesis
+    task_id = entry['task_id']
+    # No public v3 seal, even briefly. An interrupted worker can reopen the same
+    # immutable private pair without claiming another listing or provider.
+    private = dict(entry)
+    seal_entry(private, research_synthesis.directory(run, task_id), request, results, binding=binding)
+    base = Path(private['sealed'])
+    target = state_root/base.parent.name/base.name
+    def dispatch():
+        # GPT synthesis owns pricing. Never call the legacy median publisher.
+        return run_provider_entry(entry, 'dsh', request, raw, run, methods, clis, timeout,
+                                  cancelled, event_log, run_id, supplement=False)
+    cli = (clis or {}).get('codex') or default_cli('codex', execution_profile(run, request, raw, 'codex'))
+    wrapper = research_synthesis.execute(base, target, methods, Path(entry['request']).parent,
+                                         cli, timeout, cancelled, dispatch, state_root=state_root)
+    route = methods/wrapper['route']['path']
+    update = dict(status='completed', sealed=str(target), synthesis=wrapper['final']['report'],
+                  dsh_route=str(route), review_mode=research_grok_review.seals.read(route)['review']['mode'])
+    if not binding['quota_fallback']:
+        third = wrapper['supplement']
+        update['dsh_supplement'] = dict(status='completed', **third) if third else dict(status='skipped')
+    return update
+
+
 def reject_live_previous_attempts(state, methods):
     """An orphaned old CLI must not sit outside the new concurrency budget."""
     for entry in state['entries'].values():
         if entry['status'] not in {'reserved','running','interrupted'}:
             continue
         execution = methods/'output/runs/investment'/entry['valuation_date']/entry['batch_id']/'execution'/entry['task_id']
+        decision = execution/'synthesis/decision'
+        if decision.is_dir():
+            if __package__:
+                from . import research_synthesis_report
+            else:
+                import research_synthesis_report
+            research_synthesis_report.require_stopped(decision)
         for claim in [*execution.glob('*/launched.json'), *execution.glob('*/retry-1/launched.json')]:
             require_stopped_process(claim.parent)
 
@@ -995,6 +1032,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
             atomic_json(state_root/'initialized.json', dict(created_at=now.isoformat()))
         contexts, jobs, outcomes, errors = {}, deque(), {}, {}
         consumers, sealed, bindings, thirds = {}, {}, {}, {}
+        syntheses = set()
         supplement_failures = []
         partial_successes = []
         def persist_entry(entry, error=None):
@@ -1006,7 +1044,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                 entry.pop('error', None)
                 state['completed_events'][entry['event_key']] = entry['sealed']
             elif entry['status']=='failed':
-                failures.append(dict(task_id=entry['task_id'], reason='all providers failed'))
+                failures.append(dict(task_id=entry['task_id'], reason=entry.get('error', 'all providers failed')))
             started_rounds = sync_started(state, methods)
             identity = (entry['task_id'], entry['batch_id'], entry['request_sha256'])
             if identity not in started_rounds:
@@ -1041,6 +1079,9 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                     binding = research_grok_review.seals.ordered_binding(run, request, raw, task_id, methods)
                     bindings[task_id] = binding
                     entry['research_order'] = research_runtime.GROK_FIRST
+                    plan = research_runtime.load_plan(run, request, raw, snapshot_hashes(run)[1])
+                    if research_runtime.synthesis_enabled(plan):
+                        syntheses.add(task_id)
                     if binding['quota_fallback']:
                         chain = ('dsh',)
                 consumers[task_id] = chain
@@ -1075,9 +1116,15 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                         if not queue:
                             queue = supplements
                         entry, generator, request, raw, run = queue.popleft()
-                        future = pool.submit(run_provider_entry, entry, generator, request, raw, run,
-                                             methods, clis, timeout, cancelled, event_log, run_id,
-                                             grok_quota=grok_quota, supplement=generator == thirds[entry['task_id']])
+                        if generator == 'synthesis':
+                            task_id = entry['task_id']
+                            future = pool.submit(run_synthesis, dict(entry), request, raw, run, methods, clis,
+                                                 timeout, cancelled, event_log, run_id, outcomes[task_id],
+                                                 bindings[task_id], state_root)
+                        else:
+                            future = pool.submit(run_provider_entry, entry, generator, request, raw, run,
+                                                 methods, clis, timeout, cancelled, event_log, run_id,
+                                                 grok_quota=grok_quota, supplement=generator == thirds[entry['task_id']])
                         active[future] = (entry, generator)
                     if not active:
                         break
@@ -1086,6 +1133,24 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                         entry, generator = active.pop(future)
                         task_id = entry['task_id']
                         third = thirds[task_id]
+                        if generator == 'synthesis':
+                            try:
+                                entry.update(future.result())
+                            except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                                if isinstance(exc, RuntimeError):
+                                    cancelled.set()
+                                if cancelled.is_set():
+                                    errors[task_id] = str(exc)
+                                    continue
+                                entry.update(status='failed', error=f'synthesis failed: {exc}')
+                                journal(event_log, 'stock_failed', run_id=run_id, task_id=task_id,
+                                        details={'reason':entry['error']})
+                            else:
+                                journal(event_log, 'stock_sealed', run_id=run_id, task_id=task_id,
+                                        batch_id=entry['batch_id'], status='completed',
+                                        details=dict(seal=entry['sealed'], review_mode=entry['review_mode']))
+                            persist_entry(entry)
+                            continue
                         try:
                             outcomes[task_id][generator] = future.result()
                         except (ValueError, OSError, RuntimeError) as exc:
@@ -1140,6 +1205,9 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                                     supplement_failures.append(dict(task_id=task_id, **entry[key]))
                             base = ('codex', chain[0]) if chain else request['generators']
                             if task_id not in sealed and all(g in results for g in base):
+                                if task_id in syntheses:
+                                    supplements.append((entry, 'synthesis', request, raw, run))
+                                    continue
                                 # Publish the pair before any conditional review.
                                 seal_entry(entry, state_root, request, results, event_log, run_id, binding)
                                 missing = [g for g in base if results[g][0] != 'completed']
@@ -1185,6 +1253,18 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         atomic_json(state_root / 'refresh-needed.json', pending)
         supplement_failures.extend(review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                                                           held, event_log, run_id, grok_quota))
+        for run in {run for _, _, _, run in contexts.values()}:
+            try:
+                if __package__:
+                    from . import research_token_usage
+                else:
+                    import research_token_usage
+                audit = methods/'output/audits/investment'/run.parent.name/'token-usage'/(run.name+'.json')
+                atomic_json(audit, research_token_usage.summarize(run))
+            except Exception as exc:
+                # Metering failures must not change the stock's acceptance or consume a new slot.
+                journal(event_log, 'usage_unavailable', run_id=run_id, batch_id=run.name,
+                        details={'error':type(exc).__name__})
         journal(event_log,'finished',run_id=run_id,details=dict(deferred=len(pending), failures=failures,
                                                                supplement_failures=supplement_failures,
                                                                partial_successes=partial_successes))
@@ -1207,7 +1287,7 @@ def main(argv=None):
                         help='Explicit nonsecret runtime profile configuration for newly prepared batches')
     parser.add_argument('--timeout-seconds', type=float, default=3600)
     parser.add_argument('--max-concurrency',type=int,choices=range(1,MAX_CONCURRENCY+1),default=MAX_CONCURRENCY,
-                        help='Maximum live research CLI processes across all generators (default: 4)')
+                        help='Maximum live research CLI processes across all generators (default: %(default)s)')
     parser.add_argument('--scheduled',action='store_true',help='Consume the daily check even when no input exists; no later admission today')
     args = parser.parse_args(argv)
     if args.timeout_seconds <= 0:

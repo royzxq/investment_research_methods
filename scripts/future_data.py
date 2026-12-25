@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-v3.0 框架数据脚本 — Tushare Pro 版 (v1.18.4)
+v3.0 框架数据脚本 — Tushare Pro 版 (v1.18.5)
 ====================================================================
+v1.18.5（2026-12-21）：独立观察区按行情日核 AU、SC 和后腿，分期观察十年国债、沪铝及甲醇优先级。
 v1.18.4（2026-12-19）：豆粕逐场复核参数归属，盘中和结算证据独立。
 v1.18.3（2026-12-19）：按交易所日期合并映射、配置、旧案及 V 两腿，保留原时钟。
 v1.18.2（2026-11-23）：增加最近完整交易周的真实月份合约公开风控参数与逐日来源。
@@ -130,7 +131,7 @@ import numpy as np
 import pandas as pd
 
 try:
-    from . import futures_public_risk, futures_coverage
+    from . import futures_public_risk, futures_coverage, futures_observations
     from .dividend_data import request_rows
     from .futures_risk import precheck_2atr
     from .futures_strategy import trend_inputs
@@ -139,7 +140,7 @@ try:
     from .price_evidence import weekly_anchor_days, d8_weekly_rank, settle_shadow_plan, parse_shadow_plan
     from .validate_futures_audit import load_audit
 except ImportError:  # direct script invocation
-    import futures_public_risk, futures_coverage
+    import futures_public_risk, futures_coverage, futures_observations
     from dividend_data import request_rows
     from futures_risk import precheck_2atr
     from futures_strategy import trend_inputs
@@ -158,7 +159,7 @@ except ImportError:
 # 环境变量优先; 也可直接在此粘贴:  TOKEN = "你的tushare_token"
 TOKEN = os.getenv("TUSHARE_TOKEN", "")
 # 复盘基准日 (框架 AS_OF_DATE): 默认=运行当天, 可用 --as-of YYYYMMDD 覆盖
-AS_OF = datetime.now().strftime("%Y%m%d")
+AS_OF = datetime.now(futures_coverage.ZONE).strftime("%Y%m%d")
 YEARS = 3               # 价差同期分位回看年数
 WIN = 20                # 同期对齐窗口: 历史各年同日历日 ±20 个交易日
 OUTDIR = ROOT / "output/cache/futures"
@@ -228,7 +229,7 @@ POSITIONS = [
 #         "信号"=信号席(不建仓; 不打触发标签、不受#2; 分位作①back方向/护栏口径输入)
 #         ("结构监控"黑色价差分支随 JM 退出停用; 复活时从 git 取回)
 #   候选A/候选代理/存档/H-roll/国债期货价差 五种已随 PS·LH·CU·IM/IC·TL/T 退出删除(git v1.7 可取回)
-SPREAD_PAIRS = [   # v2.21维持4组研究序列，计划需独立校验
+SPREAD_PAIRS = [   # 仅含执行池。原油主力和近端对独立按交易日取样。
     ("MA",   "MA2701", "MA2705", "A"),
     #   ★v1.15 2026-09-16 触发线到期(MA2610 实测 19td<20)按框架0)阶梯整对下滚; MA2705 9/16 实测 20 日均 18,667 过#2;
     #   下次触发=MA2701 #1线 2026-12-17 或主力换月 → MA2705-MA2709(届时核#2);
@@ -240,10 +241,6 @@ SPREAD_PAIRS = [   # v2.21维持4组研究序列，计划需独立校验
     ("SR",   "SR2701", "SR2705", "A"),      # ★2026-09-06 用户裁决: SR 回归常驻备选, A 远月月差加回;
     #   SR2705 9/4 实测 20 日均 30,222 过#2; 触发线 2026-12-17(或主力换月)→ SR2705-SR2709
     #   黑色 JM-RB 价差(原 J2701-RB2701→JM2701-RB2701)随 JM 退出停采, 复活前提=JM 回池
-    # ---- 信号席 (框架 v2.20: 不建仓, 只作①back方向与护栏口径输入) ----
-    ("SC近端", "SC2611", "SC2612", "信号"),   # ★v1.15 9/16 SC2610 剩 9td 且 fut_mapping 主力已为 SC2611 → 整对下滚
-    #   SC维持信号席，用户许可未扩展；不由研究分位自动开放建仓路径。
-    #   分位仍照算(①门要件之一=SC 近端 back 方向); 下次主力换到 SC2612 时→SC2612-SC2701(信号腿不受#1#2)
 ]
 
 # 已有路线的下一对提前取样，不替换当前对、不自动换月或授予交易许可。
@@ -255,7 +252,7 @@ PREPARATION_PAIRS = [
 ]
 
 
-def research_pairs():
+def research_pairs(signal_pair=None):
     seen = set()
     for stage, pairs in (("current", SPREAD_PAIRS), ("roll_preparation", PREPARATION_PAIRS)):
         for label, near, far, kind in pairs:
@@ -263,15 +260,17 @@ def research_pairs():
                 seen.add((near, far))
                 yield stage, label, near, far, kind
 
-# 指标计算合约 (§2; ★v1.8 按框架 v2.20 执行池: 核心 2 + 备选 3 + 信号 2 = 8 腿; 2026-09-06 用户裁决后)
+    if signal_pair:  # legacy-v2 only
+        yield "current", "SC近端", *signal_pair, "信号"
+
+
+# 五品种的配置月份与实际主力分别取样。AU/SC 不参与执行池枚举。
 INDICATOR_CONTRACTS = [
     "MA2701",   # 方向性执行候选兼#30护栏判定腿与A近腿(★v1.15 9/16下滚)；真实策略止损及账户预算另核
     "RB2701",   # v3双向顺势候选；旧v2单边禁令不再从本注释继承
     "M2701",    # 独立备选；12/18或主力换月→M2705
     "SR2701",   # 常驻备选；12/17或主力换月→SR2705
     "CF2701",   # 常驻备选；12/17或主力换月→CF2705并核#2
-    "AU2612",   # 信号席：fed_state/D13价格锚；不建仓
-    "SC2611",   # 信号席：MA原油周涨护栏口径腿及①输入；★v1.15 9/16 随主力换月自SC2610滚入
 ]
 
 # ---- v1.9 2ATR情景预检配置；真实#31计划裁决由futures_risk及完整规则负责 ----
@@ -281,8 +280,6 @@ RISK_BUDGET = ACCOUNT_EQUITY * 0.035  # 2ATR情景预检的基础预算，不推
 CONTRACT_SPEC = {"MA": (10, 10), "RB": (10, 10), "M": (10, 10), "SR": (10, 10), "CF": (5, 25),
                  "AU": (1000, 20), "SC": (1000, 100)}
 #   启动时 spec_check() 会用 fut_basic.per_unit 交叉核对 multiplier, 不一致直接退出(宁抛错不猜)
-# 信号席单腿(框架 v2.20 0)注c: 不建仓, 不受 #1/#2; §0/§2b 只打提示不打否决)
-SIGNAL_LEGS = {"AU2612", "SC2611"}
 # ---- §2d D8 周涨分位(★v1.14, 口径见 canonical 3.4) / §5 影子账本 ----
 # 属性决定 D8 档位: (扣分档前X%, 否决档前X%); 品种取自 INDICATOR_CONTRACTS, 复活品种先补属性
 PRODUCT_ATTR = {"MA": "商品", "RB": "商品", "M": "商品", "SR": "商品", "CF": "商品", "SC": "商品", "AU": "金融"}
@@ -592,7 +589,7 @@ def contract_freshness_check():
             days = _busdays(AS_OF, dl)
             if days <= 0:
                 warns.append(f"  ⚠ {s} 已到期(最后交易日 {dl}) —— 陈旧合约码, 需滚月")
-            elif days < 20 and (s in SIGNAL_LEGS or _signal_pair_leg(s)):
+            elif days < 20 and _prod(s) in ("AU", "SC"):
                 # ★v1.8 信号腿(框架 0)注c): 不建仓故不受#1, 只提示随主力换月滚
                 warns.append(
                     f"  ℹ {s} 信号腿(不建仓, 不受否决#1): 距最后交易日 {days} 交易日 —— 随主力换月整对下滚"
@@ -621,11 +618,6 @@ def contract_freshness_check():
 
 def _prod(sym):
     return re.match(r"[A-Za-z]+", sym).group().upper()
-
-
-def _signal_pair_leg(sym):
-    """sym 是否属于 kind=\"信号\" 的价差对(两腿均按信号腿处理, 不受#1/#2)。"""
-    return any(sym in (n, f) for _l, n, f, k in SPREAD_PAIRS if k == "信号")
 
 
 def spec_check():
@@ -1008,7 +1000,7 @@ def indicators(sym):
         dte = None
 
     veto = []
-    signal = sym in SIGNAL_LEGS          # ★v1.8 信号席: 不建仓, 不受#1/#2(框架 0)注c)
+    signal = sym[:-4] in ("AU", "SC")          # ★v1.8 信号席: 不建仓, 不受#1/#2(框架 0)注c)
     if dte is None:
         veto.append("#1数据缺失·到期解析失败⚠")
     elif dte < 20:
@@ -1118,9 +1110,9 @@ COLS_PRICE_EVIDENCE = ["合约", "数据截至", "px", "price_basis", "周涨锚
                       "日结算涨跌%", "近5日结算涨跌%", "#30近3日≥5%", "结算证据缺项", "价格证据错误"]
 
 
-def collect_spread_research():
+def collect_spread_research(signal_pair=None):
     results = []
-    for stage, label, near, far, kind in research_pairs():
+    for stage, label, near, far, kind in research_pairs(signal_pair):
         print(f"\n研究阶段={stage}；当前对与换月准备分别验收，均不代表交易许可")
         try:
             result = spread_percentile(label, near, far, kind)
@@ -1174,7 +1166,7 @@ def contract_details(coverage, days):
 def collect_v3_research(extra=None):
     """v3 raw inputs; no anchors, account values or current trade permission inferred."""
     cutoff = min(AS_OF, completed_day_cutoff())
-    configured = [c for c in INDICATOR_CONTRACTS if c not in SIGNAL_LEGS]
+    configured = list(INDICATOR_CONTRACTS)
     pairs = [[stage, n, f] for stage, _, n, f, k in research_pairs() if k != "信号"]
     coverage, days = futures_coverage.collect(_query, cutoff, configured, pairs,
                                              extra or futures_coverage.requested())
@@ -1233,7 +1225,11 @@ def collect_v3_research(extra=None):
     print("合约覆盖", json.dumps(coverage["roles"], ensure_ascii=False))
     print("coverage_sha256=" + futures_coverage.digest(coverage))
     print(futures_public_risk.render(public_risk))
-    output = dict(rule_version="v3.0", script_version="v1.18.4", coverage=coverage, public_risk=public_risk, scope="v3_research_inputs_only",
+    observations = futures_observations.collect(_query, AS_OF, cutoff)
+    print("observations_sha256=" + futures_coverage.digest(observations))
+    print("\n".join(futures_observations.render(observations["summary"])))
+    output = dict(rule_version="v3.0", script_version=futures_coverage.VERSION, coverage=coverage,
+                  public_risk=public_risk, observations=observations, scope="v3_research_inputs_only",
                   as_of_date=AS_OF, trend=trends, economic_reversion=spreads,
                   execution_permission="not_evaluated")
     os.makedirs(OUTDIR, exist_ok=True)
@@ -1362,11 +1358,11 @@ def _d8_tier(rank, cutoffs):
     return "—"
 
 
-def print_d8_ranks():
+def print_d8_ranks(contracts):
     print("\n---- 2d) D8 周涨分位 (canonical 3.4: fut_mapping主力·同合约两端结算·终点前7自然日·"
           f"近{YEARS}年周样本; A结构豁免) ----")
     rows = []
-    for prod in dict.fromkeys(_prod(sym) for sym in INDICATOR_CONTRACTS):
+    for prod in dict.fromkeys(_prod(sym) for sym in contracts):
         try:
             r = d8_weekly_research(prod)
         except Exception as e:
@@ -1492,6 +1488,8 @@ def shadow_ledger():
 
 def _valid_date(s):
     try:
+        if not re.fullmatch(r"[0-9]{8}", s):
+            raise ValueError
         datetime.strptime(s, "%Y%m%d")
     except ValueError:
         raise argparse.ArgumentTypeError(f"日期需为 YYYYMMDD 格式: {s!r}")
@@ -1501,10 +1499,12 @@ def _valid_date(s):
 def main():
     global AS_OF
     parser = argparse.ArgumentParser(
-        description="v3.0 框架数据脚本 (Tushare Pro, v1.18.4)")
+        description="v3.0 框架数据脚本 (Tushare Pro, v1.18.5)")
     parser.add_argument(
         "--as-of", type=_valid_date, default=AS_OF, metavar="YYYYMMDD",
         help="复盘基准日 (缺省=运行当天, 当前默认 %(default)s)")
+    parser.add_argument("--observations-only", type=Path, metavar="FILE",
+                        help="仅补取核验只读观察，写入新 JSON，不写快照、缓存或候选")
     parser.add_argument("--no-snapshot", action="store_true",
                         help="只打印，不写 research/futures/snapshots/<AS_OF>-data-snapshot.txt(框架0D行情快照)")
     parser.add_argument("--overwrite", action="store_true", help="显式覆盖同日快照；失败保留旧正式文件")
@@ -1514,6 +1514,22 @@ def main():
     parser.add_argument("--continuity", help="一并核对有冲突或待重评的旧案合约")
     args = parser.parse_args()
     AS_OF = args.as_of
+    if args.observations_only:
+        if any((args.plans, args.anchors, args.continuity, args.overwrite, args.legacy_v2, args.no_snapshot)):
+            parser.error("--observations-only 仅与 --as-of 同用")
+        if args.observations_only.exists() or args.observations_only.suffix != ".json":
+            parser.error("观察资料须使用未占用的 .json 路径")
+        if AS_OF > datetime.now(futures_coverage.ZONE).strftime("%Y%m%d"):
+            parser.error("不接受未来研究日")
+        cutoff = min(AS_OF, completed_day_cutoff())
+        doc = futures_observations.collect(_query, AS_OF, cutoff)
+        summary = futures_observations.verify(doc, AS_OF, cutoff, datetime.now(futures_coverage.ZONE))
+        write_json(args.observations_only, doc)
+        print("\n".join(futures_observations.render(summary)))
+        print("observations_sha256=" + futures_coverage.digest(doc))
+        if summary["issues"]:
+            parser.exit(2, "观察资料存在缺口，详见输出文件\n")
+        return
     options = dict(include_legacy_v2=args.legacy_v2)
     if args.plans or args.anchors or args.continuity:
         try:
@@ -1533,12 +1549,12 @@ def main():
 
 
 def print_completion():
-    print(f"== 快照完成 | AS_OF={AS_OF} | 脚本 v1.18.4 | 本行存在即输出完整 ==")
+    print(f"== 快照完成 | AS_OF={AS_OF} | 脚本 v1.18.5 | 本行存在即输出完整 ==")
 
 
 def run(snapshot, include_legacy_v2=False, *, extra=None):
 
-    print(f"== v3.0 框架数据脚本 v1.18.4 | AS_OF={AS_OF} | scope=v3_research_inputs_only | "
+    print(f"== v3.0 框架数据脚本 v1.18.5 | AS_OF={AS_OF} | scope=v3_research_inputs_only | "
           f"legacy_v2={include_legacy_v2} | 事件日期线索{len(EVENTS)}项(用户维护) ==")
     print(f"日线上界={min(AS_OF, completed_day_cutoff())}（北京时间18:00前保守排除当天；"
           "实际最新行情日逐腿显示；本时刻规则不宣称数据源已发布最终结算）")
@@ -1574,11 +1590,17 @@ def run(snapshot, include_legacy_v2=False, *, extra=None):
     _EARLY_PRODS.update(print_fixed_risk_windows())
 
     print("\n---- 1) 价差同期分位 (输入B: MA/RB/SR研究候选·计划未完成 / SC近端信号) ----")
-    collect_spread_research()
+    summary = package["observations"]["summary"]
+    spread = summary["sc_spread"]
+    pair = ([spread[k].split(".")[0] for k in ("near", "far")] if spread["status"] == "ok" else None)
+    collect_spread_research(pair)
 
     print("\n---- 2) 单合约指标 (输入A: D12全品种·双向 / ATR分层与极差 / D11位置 / "
           "Entry参考 / 否决#1#2) ----")
-    rows = [collect_contract_data(sym) for sym in INDICATOR_CONTRACTS]
+    signals = [row["ts_code"].split(".")[0] for p, row in summary["products"].items()
+               if p in ("AU", "SC") and row["status"] == "ok"]
+    legacy_contracts = INDICATOR_CONTRACTS + signals
+    rows = [collect_contract_data(sym) for sym in legacy_contracts]
     tab = pd.DataFrame(rows)
     os.makedirs(OUTDIR, exist_ok=True)
     tab.to_csv(f"{OUTDIR}/indicators_{AS_OF}.csv",
@@ -1594,7 +1616,7 @@ def run(snapshot, include_legacy_v2=False, *, extra=None):
 
     atr_recheck()
 
-    print_d8_ranks()
+    print_d8_ranks(legacy_contracts)
 
     print("\n---- 3)/4) 股指年化贴水 / 国债30Y-10Y利差: ★v1.8 已随 IM/IC、TL/T 退出执行池删除"
           "(框架 v2.20 周度扫描; 复活时从 git v1.7 取回 §3/§4 代码与配置) ----")

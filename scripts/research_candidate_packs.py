@@ -54,7 +54,8 @@ def collect(ai_root, exchange, candidate):
     pack = dict(market=market, code=ticker, name=target.name, sources=target.sources,
                 markdown=markdown,
                 meta={**meta, 'research_trigger': research_trigger(target)})
-    return publish_request(exchange, [pack], day)
+    from src.analysis.holding_disposition import bind_holding_proofs
+    return publish_request(exchange, bind_holding_proofs([pack], day), day)
 
 
 if __name__ == '__main__':

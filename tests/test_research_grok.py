@@ -880,7 +880,7 @@ sys.exit(1)
         with self.assertRaises(ValueError):
             review.seals.load_base(wrapper, self.methods, self.exchange)
 
-    def assembled_round(self, diverge=False, legacy_failure=False):
+    def assembled_round(self, diverge=False, legacy_failure=False, note_fixture=None):
         production = runtime.load_config(Path(__file__).resolve().parents[1]/'config/research_runtime.production.json')
         profile_id = production['active']['grok']
         self.config['profiles'][-1] = next(p for p in production['profiles'] if p['profile_id'] == profile_id)
@@ -970,6 +970,9 @@ print(json.dumps(dict(type='system', subtype='init', session_id=session, model='
 print(json.dumps(dict(type='result', subtype='success', is_error=False, session_id=session,
                       result='GROK_DRAFT_READY ' + hashlib.sha256(path.read_bytes()).hexdigest())))
 """)
+        if note_fixture:
+            self.grok_cli.write_text(self.grok_cli.read_text().replace(
+                'assert sys.argv.count', note_fixture + '\nassert sys.argv.count'))
         if legacy_failure:
             (self.root/'legacy-failure').touch()
         with ThreadPoolExecutor(1) as pool:
@@ -1003,6 +1006,11 @@ print(json.dumps(dict(type='result', subtype='success', is_error=False, session_
             result = future.result()
         self.assertEqual(result['supplement_failures'], [])
         first = self.execution/'grok'
+        if note_fixture:
+            self.assertEqual(result['failures'], [])
+            final = first/'retry-1' if (first/'retry-1/entry.json').exists() else first
+            self.assertEqual(self.read(final/'entry.json')['status'], 'completed')
+            return
         retry = first/'retry-1'
         before, after = self.read(first/'process.json'), self.read(retry/'process.json')
         for ident in ('scope_test', 'missing_credit', 'missing_loss'):

@@ -37,10 +37,14 @@ class AuthoringTests(unittest.TestCase):
             root = Path(tmp)
             task = dict(code='09988.HK', name='Test', data_pack_meta={})
             for generator in ('codex', 'dsh'):
-                for marked in (False, True):
+                for marked in (False, True, 'numeric', 'claims'):
                     prior = dict(t1_cash='v1', t1_direction='v1', t1_selection='v1')
                     if marked:
                         prior.update(delivery_preflight='v1')
+                    if marked in ('numeric', 'claims'):
+                        prior.update(numeric_review='v1')
+                    if marked == 'claims':
+                        prior.update(t1_claims='v1')
                     frozen = dict(targets=dict(report_path='report.md', price_map_path='price.json'),
                                   frameworks={}, research_baseline=None, d5_instances=True, decision_review=prior)
                     folder = root/str(marked)/generator
@@ -50,7 +54,9 @@ class AuthoringTests(unittest.TestCase):
                         guide = (attempt/'runner/authoring/format.md').read_text()
                         for output in (note, guide):
                             self.assertEqual(output.count(' --delivery-preflight'), 2 if marked else 0)
-                            self.assertEqual('render --d5-instances --delivery-preflight' in output, marked)
+                            self.assertEqual('render --d5-instances --delivery-preflight' in output, bool(marked))
+                            self.assertEqual(output.count(' --numeric-review'), 2 if marked in ('numeric', 'claims') else 0)
+                            self.assertEqual(output.count(' --t1-claims'), int(marked == 'claims'))
 
     def test_section_addresses_partition_original_sed_lines(self):
         text = ('# 历史报告\r\n## 0. 范围\n保留\u2028同一行\n'

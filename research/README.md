@@ -118,7 +118,23 @@ python3 scripts/research_exchange.py check-results /path/to/result.json --reques
 
 成功回执只接受日期优先目录内同生成端、同修订后缀的正式 v4/v3/v2 报告/JSON 配对，验证证券身份、名称、估值日、真实 `meta.generator`、`meta.report_path`、九节可见且非空的报告及时间顺序；HTML 注释和代码块内的标题不计章节。冻结/否决/不可估仍可以是成功研究交付，结构验收不增加执行许可。`-rN` 可作为本轮精确交付读取，不因此提升 latest。失败回执必须有理由且产物为 null；任务/端重复、错批次、错请求哈希或跨端配对均拒绝。
 
+### GPT 综合裁决
+
+自动队列在 `research-execution-plan/v5` 和 `gpt-synthesis/v2` 下由 Codex 完成完整主研。Grok 按同一截止日独立核对原文、遗漏、替代解释和反证，推导每股价值低、中、高区间。GPT 另开匿名初审会话，只在有决定性争点时请 DSH 独立补证或作反方检验。最终 GPT 在新会话逐方引用并重算假设、控制与报价。
+
+补充意见经 `stock-opinion-result/v1` 验收，保存在单股执行目录的 `grok/runner/grok-draft.json` 或 `dsh/stock-workspace/agent/note.json`。公开的 `research-sealed-synthesis/v2` 用 `briefs` 绑定相应指纹。补充意见不生成交易报价、预测评分、独立控制或 latest。存量持续限制、到期财报复核、未核历史预测、Grok 缺额改由 DSH 替补等情形仍用完整报告。出现新增或待核硬限制、证据或区间不合格时，使用原有第二次尝试完成全量研究。无法形成必需交付时暂停发布。
+
+当执行计划冻结为 `research-execution-plan/v4` 和 `synthesis=gpt-synthesis/v1` 时，Codex 主研与 Grok 独立研究各自保存原稿。GPT 另开只读会话审阅去除明显身份信息并打乱顺序的材料，判断已有证据是否充分。需要补证时，DSH 独立分析一个关键问题或构建反方情景，并保留完整独立报告。Grok 缺额由 DSH 替补时，GPT 审阅 Codex 和 DSH 两稿，不再重复派发 DSH。
+
+最终 GPT 在新会话中审阅所有合格底稿。第 0 节逐方列明采纳、部分采纳、不采纳或待核的观点、原文及理由，交代最强反证、未决缺口、控制变化与估值重算。只以综合稿重新推导的 P1 和通过持有回报用途审核的 T1 作为本轮报价来源。未通过审核的 T1 保留在研报和回执中，不能直接消费原始数值。各端硬性限制与旧控制继续由下游逐项合并。正式价格对仍须通过完整性、顺序、时点和发布检查。配套写回支持单独保留已核验的 P1 作为观察价，缺少可用 T1 时只提醒复评，禁止用历史 T1 补齐或据此建仓、加仓。
+
+综合稿独立保存于 `research/investment/companies/<日期>/<市场>-<代码>/synthesis/<批次>/`，作者标记 `codex`。原端 latest、历史基线、财报预测评分与周度分歧样本继续按独立研报接续，综合稿不重复计为一次 Codex 预测。查询最近经核验的正式综合价格地图用 `python3 scripts/research_paths.py latest-synthesis --market SH --code 600036 --as-of YYYY-MM-DD`，按返回 JSON 的 `meta.report_path` 打开综合研报。查询只读正式封口，排除候选批次。是否已写回和哪些价格可用，以综合封口的 `final.fields`、用途审核及下游写回回执为准。
+
+双端底稿的私有封口位于执行目录 `synthesis/sealed/` 或 `synthesis/candidate-sealed/`。公开队列只接收一次综合封口（执行计划 v4 对应 v1，v5 对应 v2），绑定初审、必要的补证、最终报告和用途审核。初审要求的第三份交付失败或综合稿未通过验收时不发布原两端报价。启用与恢复说明见[部署说明](../deploy/README.md#启用-gpt-综合裁决)。
+
 ### Grok Build 自动补充报告
+
+以下双端先发、按差价复核及数值汇总仅适用于未冻结 GPT 综合裁决的旧协议。独立研究、Grok 草稿装配、失败替补和事实包的要求在两种协议下均适用。
 
 按 [生产配置顺序](../deploy/README.md#切换个股研究顺序) 冻结三个生成端。Grok 和 DSH 分别基于同股 Codex 验收事实包独立补证和估值。`grok_first` 对应 `research-execution-plan/v3` 和 `research-sealed/v3`，双端封口登记 Codex、Grok 两份回执及执行计划指纹。遇明确额度耗尽或同股 Grok 两次实际执行均失败时，封口登记 Codex、DSH 及逐股替补凭证，保留额度或两次失败的证据，终止本股第三端派发。无替补时，分歧复核的 DSH 交付沿用原 `stock-research-result/v2`，另以 `*-dsh-pricing.json` 绑定第三份报告、原封口和逐项汇总。第三端验收失败时保留双端结果。`dsh_first` 继续使用 v2 执行计划与双端封口，Grok 负责分歧复核。
 

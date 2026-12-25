@@ -10,6 +10,27 @@ from scripts import dividend_data as dd
 
 
 class RouteTests(unittest.TestCase):
+    def test_candidate_requests_use_current_verified_positions(self):
+        from scripts.research_candidate_packs import collect
+        route = {'research_route': dict(status='ready')}
+        strategy = types.ModuleType('src.analysis.research_strategy')
+        strategy.build_routed_pack = Mock(return_value=('base markdown', route))
+        strategy.save_daily_pack, strategy.ClassificationPending = Mock(), ValueError
+        exchange = types.ModuleType('src.analysis.research_exchange')
+        exchange.publish_request = Mock()
+        holdings = types.ModuleType('src.analysis.holding_disposition')
+        holdings.bind_holding_proofs = Mock(return_value=[dict(meta={'holding_proof': 'verified'})])
+        targets = types.ModuleType('src.decision.reeval_targets')
+        targets.ReevalTarget = targets.research_trigger = Mock()
+        modules = {m.__name__:m for m in (strategy, exchange, holdings, targets)}
+        day = '2026-11-16'
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, modules), patch.object(sys, 'path', sys.path.copy()):
+            collect(Path(tmp), Path(tmp)/'exchange', dict(code='00941.HK',name='中国移动',order=0,research_on=day))
+            holdings.bind_holding_proofs.assert_called_once()
+            packs, as_of = holdings.bind_holding_proofs.call_args.args
+            self.assertEqual((packs[0]['market'], packs[0]['code'], as_of), ('HK', '00941', day))
+            exchange.publish_request.assert_called_once_with(Path(tmp)/'exchange', holdings.bind_holding_proofs.return_value, day)
+
     def test_methods_candidate_cannot_publish_before_classification(self):
         from scripts.research_candidate_packs import collect
         routing = types.ModuleType('src.analysis.research_strategy')

@@ -38,9 +38,36 @@ class InvestmentGovernanceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "T1 cash marker"):
                     check(self.root)
             path.write_text(original)
-        self.replace("stock_research_common.md", "stock-common-v13", "stock-common-v12")
+        self.replace("stock_research_common.md", "stock-common-v15", "stock-common-v14")
         sync(self.root)
         with self.assertRaisesRegex(ValueError, "matching ordinary"):
+            check(self.root)
+
+    def test_claims_require_both_editions(self):
+        marker = "<!-- stock-t1-claims: v1 -->"
+        for name in FILES:
+            path = self.root / "framework" / name
+            original = path.read_text()
+            for wrong in ("", marker + "\n" + marker, marker.replace("v1", "v2")):
+                path.write_text(original.replace(marker, wrong))
+                with self.assertRaisesRegex(ValueError, "T1 claims marker"):
+                    check(self.root)
+            path.write_text(original)
+
+    def test_numeric_review_must_match_both_editions(self):
+        marker = "<!-- stock-numeric-review: v1 -->"
+        for name in FILES:
+            path = self.root / "framework" / name
+            original = path.read_text()
+            for wrong in ("", marker + "\n" + marker, marker.replace("v1", "v2")):
+                path.write_text(original.replace(marker, wrong))
+                with self.assertRaisesRegex(ValueError, "numeric review marker"):
+                    check(self.root)
+            path.write_text(original)
+
+    def test_holding_delivery_requires_the_same_marker_in_both_editions(self):
+        self.replace(FILES[1], '<!-- stock-holding-disposition: v1 -->', '')
+        with self.assertRaisesRegex(ValueError, 'holding disposition'):
             check(self.root)
 
     def test_both_editions_must_bind_the_same_preflight(self):

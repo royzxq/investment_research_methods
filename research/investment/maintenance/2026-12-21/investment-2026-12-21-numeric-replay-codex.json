@@ -1,0 +1,1096 @@
+{
+  "generator": "codex",
+  "date": "2026-12-21",
+  "created_at": "2026-12-21T08:45:33+08:00",
+  "source": {
+    "path": "research/investment/maintenance/2026-12-21/investment-2026-12-21-v13-review-codex.json",
+    "sha256": "19d8d5e6ee76aa23938814a510401651ab464b9c5ba3902a982167fed8f3721c"
+  },
+  "run_id": "research-030b57fd995445c4bd1293fbe2c3683b",
+  "batch": "be4eb09735954569babef14e91349fc3",
+  "scope": "固定原快照和原端输入，在副本切换新版校验。修正版只用于离线试验，未调用模型，未重审T1，不是新交付。",
+  "report_checks": [
+    {
+      "ticker": "SZ-300760",
+      "company": "迈瑞医疗",
+      "strategy": "non_dividend",
+      "seat": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-codex.md",
+        "sha256": "fa5fce7c6a03ba253e4c4e7ab6267045dcd81ce2f9c26c671b9de7923477cb11"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-codex.json",
+        "sha256": "25e22ad26659631dc5ccc73bccb885982982041ced2ccfda9ddd4151ef4e0f21"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "SZ-300760",
+      "company": "迈瑞医疗",
+      "strategy": "non_dividend",
+      "seat": "grok",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-grok.md",
+        "sha256": "593a7c3063340626eda7770b7926c649d39a2d8e666563fbb88edad1f0e1e743"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-grok.json",
+        "sha256": "dfdce9017b1a9358ab3b9d0fae40964dc034d5166ce7f852f8624ec601cc9e04"
+      },
+      "v13": "passed",
+      "v14_errors": [
+        "numeric_review: residual.d_base.sizing 百分比乘基准价值应为 5.9892185821047715041423666135元，核对 3.5%乘未舍入基准价值为0.598922元",
+        "risk_pricing.q4_accrual_audit d_base 声明 3.5% 与审计 0.3500% 不一致"
+      ],
+      "pass_except_new_checks": true,
+      "after_text_correction": "3f23607dd6a45e79f6a4bac856fe3537b1455ade23014e3757f5d8728f93235f"
+    },
+    {
+      "ticker": "SZ-300760",
+      "company": "迈瑞医疗",
+      "strategy": "non_dividend",
+      "seat": "dsh",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-dsh.md",
+        "sha256": "16d045731cfe4e8310c98a38e0a4d06ef4971fd2695320743e6576935e1e3035"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-dsh.json",
+        "sha256": "95ef5ae0934f40ece1e6e2844fe726ee46de137b89b59e4532e1c3e09b46cb27"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "SH-600036",
+      "company": "招商银行",
+      "strategy": "dividend",
+      "seat": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-codex.md",
+        "sha256": "2e793ecec0ce7ffd8307984d8d0a6856851fe0616d047277842225e2b74e7e6f"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-codex.json",
+        "sha256": "4850813869ae58fd82a90bc3779d0edfbee2e71975854d8f97daadfac630a587"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "SH-600036",
+      "company": "招商银行",
+      "strategy": "dividend",
+      "seat": "grok",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-grok.md",
+        "sha256": "3425a498e3f2698979df6230e165698bd9ea8fb6c82367c02b7d2556eabe41d2"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-grok.json",
+        "sha256": "09b7950c884738447bfb9c0910b28f055370fb9ba50ae359de4513bf991e7a63"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "SH-600036",
+      "company": "招商银行",
+      "strategy": "dividend",
+      "seat": "dsh",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-dsh.md",
+        "sha256": "dcee8eb1d9439a4946fd64917d817bfbecf3b7e3fb83ffa3b563fbbc3ce6f3ec"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-dsh.json",
+        "sha256": "18e970b55c9b166fc641b61c3cfe83143c7f27db4928a7c49ed2b2689d186226"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "HK-00700",
+      "company": "腾讯控股",
+      "strategy": "non_dividend",
+      "seat": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-research-codex.md",
+        "sha256": "91a302cbc012834ea9ad5b4086486c52cad333855d4b7d775ab0274eef85eb69"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-price-map-codex.json",
+        "sha256": "c7cfea1b779558564a71c8c034ece3e134d40612d8fed1376b63fe6c3f3e959b"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "HK-00700",
+      "company": "腾讯控股",
+      "strategy": "non_dividend",
+      "seat": "grok",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-research-grok.md",
+        "sha256": "3754cbd28290088f1416b07dc757aee09a72aa532fc8977e604388e4a2aaaf44"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-price-map-grok.json",
+        "sha256": "683d08040f89be41760b843021329ce9f64b19fd2b1cc3098133dd0490b97a53"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "SH-601985",
+      "company": "中国核电",
+      "strategy": "non_dividend",
+      "seat": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-codex.md",
+        "sha256": "e62c26c499d57fe43f60cde9c01fb14a9d6dbfd2a4d3f08429041fd7257193e8"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-codex.json",
+        "sha256": "78f423937273dad89f8bdcf01a94ac312e14b1c3dc633353c5516156f3ea14c1"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "SH-601985",
+      "company": "中国核电",
+      "strategy": "non_dividend",
+      "seat": "grok",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-grok.md",
+        "sha256": "3a7bc177d07bb6602e7cfba2ebeb8063ffa96cccd4f56fc7a202f4563e041671"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-grok.json",
+        "sha256": "5bb21c403a957940d8f26cc961f28ba4a279037ae91498c521b4c89f9998fa49"
+      },
+      "v13": "passed",
+      "v14_errors": [
+        "numeric_review: L71 历史分红“合计约4.10亿元”缺同口径逐笔依据。列各期每股额×当期参与股数或各期公告总额，不能用最新股本代替。只核每股时明示合计每股"
+      ],
+      "pass_except_new_checks": true,
+      "after_text_correction": "bd5976cf3a259c60f6237f5c4a1ddd67de9485438013f5b4c6c1655305301aac"
+    },
+    {
+      "ticker": "SH-601985",
+      "company": "中国核电",
+      "strategy": "non_dividend",
+      "seat": "dsh",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-dsh.md",
+        "sha256": "35cc899ad766a46100abe9570cefa6041b7e3cbda106e9d8c119a3ef253073e7"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-dsh.json",
+        "sha256": "7e7680c5b740484f81b926403ba20c9d6379082ab077d148b09a42fa4be65960"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "HK-02318",
+      "company": "中国平安",
+      "strategy": "dividend",
+      "seat": "codex",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-codex.md",
+        "sha256": "b148779aa4ed054648eb524d26e1efb7766b5775e267ab7495c049f10ca3f6a8"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-codex.json",
+        "sha256": "f1fd7c4bc786c442ac0065c05f55bf1c0212ef00a809e18f293bdee760a27ce2"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "HK-02318",
+      "company": "中国平安",
+      "strategy": "dividend",
+      "seat": "grok",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-grok.md",
+        "sha256": "3ef07e0c088131532326251216fb446002cc322dd9de6afa09fcc6793c8376aa"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-grok.json",
+        "sha256": "ad05d1b37954dce4dd48a42bcda7977641e8b8c099987038d8749f720f8187ac"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    },
+    {
+      "ticker": "HK-02318",
+      "company": "中国平安",
+      "strategy": "dividend",
+      "seat": "dsh",
+      "report": {
+        "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-dsh.md",
+        "sha256": "c888ca96f5e98d63e82fbc2fb96369f83a466088040c5af774f1cd83987af147"
+      },
+      "price_map": {
+        "path": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-dsh.json",
+        "sha256": "7c831a9c3f9fa8bcb8222a9a655931b88fc4d69193bc3fe98b51127df20e5974"
+      },
+      "v13": "passed",
+      "v14_errors": [],
+      "pass_except_new_checks": true
+    }
+  ],
+  "drafts": [
+    {
+      "ticker": "SZ-300760",
+      "kind": "first_preflight_reconstructed",
+      "sha256": "ad05dbe0570612c4a3899a04e197c9ac4982be79f136d87c69716a8d25228969",
+      "v14_preflight": [
+        "stock-review-v1: numeric_review: residual.d_base.sizing 百分比乘基准价值应为 5.9892185821047715041423666135元，核对 3.5%乘未舍入基准价值为0.598922元",
+        "risk_pricing.q4_accrual_audit d_base 声明 3.5% 与审计 0.3500% 不一致"
+      ],
+      "v13_errors": [
+        "r14: R14 pass/N/A contradicts active R14 evidence gap"
+      ],
+      "v14_errors": [
+        "stock-review-v1: numeric_review: residual.d_base.sizing 百分比乘基准价值应为 5.9892185821047715041423666135元，核对 3.5%乘未舍入基准价值为0.598922元",
+        "risk_pricing.q4_accrual_audit d_base 声明 3.5% 与审计 0.3500% 不一致"
+      ]
+    },
+    {
+      "ticker": "SZ-300760",
+      "kind": "submitted",
+      "sha256": "0e56ed528a282d90517779f2b4444e611eaee65194d55911bc248ec2d53f624e",
+      "v14_preflight": [
+        "stock-review-v1: numeric_review: residual.d_base.sizing 百分比乘基准价值应为 5.9892185821047715041423666135元，核对 3.5%乘未舍入基准价值为0.598922元",
+        "risk_pricing.q4_accrual_audit d_base 声明 3.5% 与审计 0.3500% 不一致"
+      ],
+      "v13_errors": [],
+      "v14_errors": [
+        "stock-review-v1: numeric_review: residual.d_base.sizing 百分比乘基准价值应为 5.9892185821047715041423666135元，核对 3.5%乘未舍入基准价值为0.598922元",
+        "risk_pricing.q4_accrual_audit d_base 声明 3.5% 与审计 0.3500% 不一致"
+      ]
+    },
+    {
+      "ticker": "SZ-300760",
+      "kind": "synthetic_text_correction",
+      "sha256": "72c7ae953b3d0ad206fb496401dd4822422b34d4cd7ce6dbb8b10c39555453b9",
+      "v14_preflight": [],
+      "v13_errors": [],
+      "v14_errors": [],
+      "same_price_map_and_controls": true,
+      "v14_report_hash": "3f23607dd6a45e79f6a4bac856fe3537b1455ade23014e3757f5d8728f93235f"
+    },
+    {
+      "ticker": "SH-600036",
+      "kind": "submitted",
+      "sha256": "46aa6b9ba9196e91f7093da8cfe56b07531a898081be0a06e224fd0ca8c24b89",
+      "v14_preflight": [],
+      "v13_errors": [],
+      "v14_errors": [],
+      "same_price_map_and_controls": true,
+      "v14_report_hash": "3425a498e3f2698979df6230e165698bd9ea8fb6c82367c02b7d2556eabe41d2"
+    },
+    {
+      "ticker": "HK-00700",
+      "kind": "submitted",
+      "sha256": "fa48c7053a673a7c124070f0b3349ab5b7071194e73300c141c48c4f819934f5",
+      "v14_preflight": [],
+      "v13_errors": [],
+      "v14_errors": [],
+      "same_price_map_and_controls": true,
+      "v14_report_hash": "3754cbd28290088f1416b07dc757aee09a72aa532fc8977e604388e4a2aaaf44"
+    },
+    {
+      "ticker": "SH-601985",
+      "kind": "first_preflight_reconstructed",
+      "sha256": "b9728a51e300e6a25a511b02ec240b1f79641412b2551b4bf95aa6fe6bb04a78",
+      "v14_preflight": [
+        "stock-review-v1: numeric_review: L54 金额单位重复或混写，按同一币种核对元、万元和亿元",
+        "L60 历史分红“合计约4.10亿元”缺同口径逐笔依据。列各期每股额×当期参与股数或各期公告总额，不能用最新股本代替。只核每股时明示合计每股"
+      ],
+      "v13_errors": [],
+      "v14_errors": [
+        "stock-review-v1: numeric_review: L54 金额单位重复或混写，按同一币种核对元、万元和亿元",
+        "L60 历史分红“合计约4.10亿元”缺同口径逐笔依据。列各期每股额×当期参与股数或各期公告总额，不能用最新股本代替。只核每股时明示合计每股"
+      ]
+    },
+    {
+      "ticker": "SH-601985",
+      "kind": "submitted",
+      "sha256": "122581bc8b3ae24e2d9ccdf0efb1807719e3a01efffd5fa8e2fa9a6eca9d2c23",
+      "v14_preflight": [
+        "stock-review-v1: numeric_review: L60 历史分红“合计约4.10亿元”缺同口径逐笔依据。列各期每股额×当期参与股数或各期公告总额，不能用最新股本代替。只核每股时明示合计每股"
+      ],
+      "v13_errors": [],
+      "v14_errors": [
+        "stock-review-v1: numeric_review: L60 历史分红“合计约4.10亿元”缺同口径逐笔依据。列各期每股额×当期参与股数或各期公告总额，不能用最新股本代替。只核每股时明示合计每股"
+      ]
+    },
+    {
+      "ticker": "SH-601985",
+      "kind": "synthetic_bases_old_total",
+      "sha256": "9b6a4863bbcc19044a93dee4d42e43337565f578324676d8831fd64b52c318fe",
+      "v14_preflight": [
+        "stock-review-v1: numeric_review: L60 历史分红逐笔加总为 41.030491054亿元，核对 合计约4.10亿元"
+      ],
+      "v13_errors": [],
+      "v14_errors": [
+        "stock-review-v1: numeric_review: L60 历史分红逐笔加总为 41.030491054亿元，核对 合计约4.10亿元"
+      ]
+    },
+    {
+      "ticker": "SH-601985",
+      "kind": "synthetic_text_correction",
+      "sha256": "8a4141ecb218611e63315e0f56613e8fa1193d3bfaed3bd85729f1c4705fd20b",
+      "v14_preflight": [],
+      "v13_errors": [],
+      "v14_errors": [],
+      "same_price_map_and_controls": true,
+      "v14_report_hash": "bd5976cf3a259c60f6237f5c4a1ddd67de9485438013f5b4c6c1655305301aac"
+    },
+    {
+      "ticker": "HK-02318",
+      "kind": "submitted",
+      "sha256": "440caf9e5fdc1822a8078afd34982668253bdc0af7dee1a8e6ac410f8bdae8cf",
+      "v14_preflight": [],
+      "v13_errors": [],
+      "v14_errors": [],
+      "same_price_map_and_controls": true,
+      "v14_report_hash": "3ef07e0c088131532326251216fb446002cc322dd9de6afa09fcc6793c8376aa"
+    }
+  ],
+  "source_dividends": {
+    "bundle": {
+      "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/bundle.json",
+      "sha256": "e7574807cc29b85295b1f875c9e9be1060ce4c387743804d454bd7a332fb131f"
+    },
+    "components": [
+      {
+        "period": "2025H1",
+        "base_shares": 20526546917,
+        "per_share_cny": "0.02",
+        "amount_cny": "410530938.34",
+        "document": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025H1.pdf",
+          "sha256": "4f7634d6683c34b5f8ccd525393f551324b6901614dda44fab1a2bdde3f58369"
+        },
+        "archived_text": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025H1.txt",
+          "sha256": "198260dfc8b3f07f8bb61ddfc44fc154d1dd9f9a4a4699e378bc0fd36d116e3d"
+        },
+        "lines": [
+          36,
+          37
+        ]
+      },
+      {
+        "period": "2025FY",
+        "base_shares": 20513989817,
+        "per_share_cny": "0.16",
+        "amount_cny": "3282238370.72",
+        "document": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025FY.pdf",
+          "sha256": "2ec527667441b41de8fd7def65cf9abca214e5bed04a28131e5c64041e899489"
+        },
+        "archived_text": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2025FY.txt",
+          "sha256": "25211ae334eaa3f89d7082072ae64c797e2b36d2b3a23c156ce904e4dc2cb1d6"
+        },
+        "lines": [
+          36,
+          37
+        ]
+      },
+      {
+        "period": "2026H1",
+        "base_shares": 20513989817,
+        "per_share_cny": "0.02",
+        "amount_cny": "410279796.34",
+        "document": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2026H1.pdf",
+          "sha256": "8f39770d2840907fa5d4ef33245ce017337d5f777e8f7ea07fb8baa5ccbcead1"
+        },
+        "archived_text": {
+          "path": "output/runs/investment/2026-12-21/be4eb09735954569babef14e91349fc3/execution/SH-601985/codex/runner/shared-evidence/sources/DIV_S2026H1.txt",
+          "sha256": "9da8e697b1355032119087c6b9a03fa8045f759e96b8c4ed7826e31bd99ed093"
+        },
+        "lines": [
+          49,
+          50
+        ]
+      }
+    ],
+    "gross_cny": "4103049105.40",
+    "grok_report_line": 71,
+    "review_flagged": true
+  },
+  "timezone": "Asia/Shanghai",
+  "status": "proposed",
+  "method_base": "stock-strategy-split-v5-common-v13-dcf-v4-ai-v1-pipeline-v1",
+  "method_candidate": "stock-strategy-split-v5-common-v14-dcf-v4-ai-v1-pipeline-v1",
+  "parent_commit": "9a3d2f0f519b2b395d26642f509ecf7edbf04258",
+  "source_handoff": {
+    "id": "investment-2026-12-20-handoff-r5",
+    "path": "research/investment/weekly/2026-12-20/investment-2026-12-20-handoff-r5.json",
+    "sha256": "92898597940f233896270a3b0a5f1c17dd4c2ff8974309430a829806e4422993"
+  },
+  "candidate_file_hashes": {
+    ".agents/skills/dividend-research/references/valuation-and-output.md": "5f5700988cd65714b7873339bb0abd8a3df71f49a346e8c43bad580b65b115dc",
+    ".agents/skills/stock-research/references/research-consistency.md": "da45c5004257443b14951b4502902f33d9540f904ca010aaa23358e73ab0b336",
+    ".agents/skills/stock-research/references/valuation-and-output.md": "6473de734161ef6e503b7a12008ba1ae227d0e3fa60484dce36b842b0b9a2a07",
+    "framework/dividend_framework.md": "8cf079d3a4b688508c3335ee3a324bcf11435f181d04d09ca109dca5942dc2a0",
+    "framework/dividend_framework_compact.md": "30f05bce19ef560f0079d99deb5517b34de7366e8498eb635d9c5b0866a75699",
+    "framework/dividend_report_template.md": "515d4dd922de667d3d006d97da18ed19bc0d5cf8cbdedfae0e424c3f0ba809d5",
+    "framework/investment_framework.md": "f4c907775fa412b7a06c40645f88c950304fc90783afb65903fe8e2c63c07fe4",
+    "framework/investment_framework_compact.md": "20c8561434d2ca0a02bc77a7e1005991a30b0cf39725b9dd7bb97480d75c79b3",
+    "framework/stock_research_common.md": "719b4a2c87cd53cae8f5b6b21d768ae3f723c2a4b4932f061f694b9bab1865a7",
+    "projects/investment_change_analysis/INSTRUCTIONS.md": "bee47c199b9456bc18fa7c5453b8c7f3234ddc9ede32e075accb952333e71a57",
+    "projects/meta_investment_analysis/INSTRUCTIONS.md": "7d70b33de2a30374077bc3630d917d5119c30315964066cd60ef79516de7b1d9",
+    "scripts/investment_framework_governance.py": "bdb6b294af77c1069e61700452b64d5679015283bb43f4e3bb4ae3db9aadeeb8",
+    "scripts/research_acceptance.py": "d58e7350d92bbe9dda22e206ba17d0511bf795d834a033f4d45dd9ebac7bf466",
+    "scripts/research_authoring.py": "009fc6e0797d3764eb0f131ff920dd54c0386529ee5de796bb5a2989b7ef9e7d",
+    "scripts/research_consistency.py": "fd90a1cb77dbe95b84e09b9d55b00fe66873173a04cfd71891e22c2fbb2383a7",
+    "scripts/research_decision_review.py": "e88b4892550882151dd35bf745890439bd40a85899948cd728b86d513b989289",
+    "scripts/research_grok_draft.py": "b5832f95e02c7e0c061703bcc6693a0cbc93764bed4e0a6693d6cdeebc301372",
+    "scripts/research_runner.py": "c3f74d621f1dcaa7f9d3b952b33cc5e31e8610e94bfc7bc56a64d17d5a7c20b8",
+    "tests/test_investment_framework_governance.py": "74f60b48bee179130bba60dfa3113a4fed627ee03d0a0c23485a4bff48b8f945",
+    "tests/test_research_acceptance.py": "c57e1c50be1af467c9fcd3c81aed42e8b130649609127b7cdd64b8476c7ce4ea",
+    "tests/test_research_authoring.py": "e9f8c32fbda29e67b106db35784f48719e89328a7c4a6f3f683b1c755920a312",
+    "scripts/research_numeric_review.py": "1cc15a2b059abead458dfa5ece145d981920a93a9f7157578145a6e6840cf6fd",
+    "tests/test_research_numeric_review.py": "fbec3f2dbd687e35886291939644a9eeec3b0722e682b52622cc46516b4cdefc"
+  },
+  "numeric_only": [
+    {
+      "report": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-codex.md",
+      "sha256": "42d4ec0f420e3df566aee792014d2a436bb277c7349317a8bc8d41ff8be27967",
+      "price_map": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-price-map-codex.json",
+      "price_map_sha256": "217a18522e11c104f9956d83ab1e3daa319b0fe414b0d8322f0287a86ea97dfb",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-dsh.md",
+      "sha256": "1b2360dc36f2ee340ecf20e218961f2823fb6c6d3c64ed97659bd00500d850d4",
+      "price_map": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-price-map-dsh.json",
+      "price_map_sha256": "8c8586f0e25905519a3e218f2b8a67095a818aa845c939f28422c2f91ebc7479",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-grok.md",
+      "sha256": "9e90d3256af29a53b63adc73042a5b1e881ca4b098ffe310d8639a3850948854",
+      "price_map": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-price-map-grok.json",
+      "price_map_sha256": "0162ca4078d62f3994a4c1171e59fc548bb749c1534c3c5ba9c08590cfca986e",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-codex.md",
+      "sha256": "80dcf105390a47176411db2571a08a85ad0642c1445dded4d961448f7a33bf78",
+      "price_map": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-price-map-codex.json",
+      "price_map_sha256": "d62a8ce0fbc6c1e16a4439e7046e0f580f01f6494d2852760a80051af139ed92",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-dsh.md",
+      "sha256": "c85638f8342917f9e908ca5c068a88e72b20be2e0495576ec934eb42ac93c024",
+      "price_map": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-price-map-dsh.json",
+      "price_map_sha256": "ad5ec4daa0aa0f2b8a99a848abd629a7d737109a1c739ef722d017271030c303",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-grok.md",
+      "sha256": "bb7c7dc3f64632f8848c33e38edb266e67a59d96789c294696a6c40a75f1dbc8",
+      "price_map": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-price-map-grok.json",
+      "price_map_sha256": "d7cf3d128b56c1d4da383c3c7fe2c7d3d8aa3489d7319864937293d6ac282ac4",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-codex.md",
+      "sha256": "291a30275fb76ac74730a96dfaa57668c57de1222d64ba8d381b5d1025b51c58",
+      "price_map": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-price-map-codex.json",
+      "price_map_sha256": "7ccfe1eb8a0e529bb0821e969c6be36de1b526095e34c2f5fc70c5964df2e51b",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-dsh.md",
+      "sha256": "0724e0912819937691547b77f6000d51995701cda9ebe4b394d1264f878cdb0d",
+      "price_map": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-price-map-dsh.json",
+      "price_map_sha256": "d47ea0e0c19607b61ef932486066b4636e471db5d790b893e7be631db7269b12",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-grok.md",
+      "sha256": "384759f7e425eaaa8a07c5a044ac2e6fe06709bd5624f484f74311dfb29aae02",
+      "price_map": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-price-map-grok.json",
+      "price_map_sha256": "5500015300b13e3fc9228c208c6145edbf9ec172b6dc98d07ad7d465892d8d5e",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-codex.md",
+      "sha256": "e403bbb1458b1292e8bdc7877bf521679f5d1fae9b5a13e3ef5ed973f1eea844",
+      "price_map": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-price-map-codex.json",
+      "price_map_sha256": "d4a6532984f5e34c82eb9e06d65c6beb27bf029ff83186890e19e2330458e852",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-dsh.md",
+      "sha256": "849f7c1f35c8d4a256986737923d0a31d1d667478926cfbb3160f147d62b729a",
+      "price_map": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-price-map-dsh.json",
+      "price_map_sha256": "ea5b85c6a589e0ee5ac8d93186dca46bda15cece4286517efd5238034a8c0bb2",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-grok.md",
+      "sha256": "3273c57ba3be4484a14f0796d7c18bd784b5b893f6eb742a597627aa58850a55",
+      "price_map": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-price-map-grok.json",
+      "price_map_sha256": "b3051cf475474de1fbf7e32c353b76cb7fd51243563308528f03de3117c0caa2",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-codex.md",
+      "sha256": "bee6ed2820f6f5c18fe5cbbb1d698c9e7c9194f81ae7544d22a16f21ebccab44",
+      "price_map": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-codex.json",
+      "price_map_sha256": "420dd8fb3ade1f93d211590a8bd9e74e0886cc64fe815950f0e99a48cecfd3a7",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-dsh.md",
+      "sha256": "8b6811702d2cd5ac15fb7e456d93bea5319c9ecc3332e5954e0efd86351b2b89",
+      "price_map": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-dsh.json",
+      "price_map_sha256": "7215f78dcf6e251e3edac38e48f1d26d7a1c0cc40ae73f110f27f99c2e86e63e",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-grok.md",
+      "sha256": "07e320332dfb1a03026c29740e2e161dbe77ec2d6b2550ec51ed8dcec106a2da",
+      "price_map": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-grok.json",
+      "price_map_sha256": "afbdf6cd88ba347dcc2543af98676491fbbaa632bedd760b37cda0c0960bb54a",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-research-codex.md",
+      "sha256": "0e9647cd9ce81c51f0af76e5a3a235e07759615d20fdbe0703a20f9ca0798ed1",
+      "price_map": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-price-map-codex.json",
+      "price_map_sha256": "6d5af1dd9ea2dc0c4584e610cb554fe9e9da62f779cc35514b0c6fa2538ae172",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-research-dsh.md",
+      "sha256": "85ee23704850352f4fee43de227b1c661966d8b977b15a8e9b23f2ee967301c0",
+      "price_map": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-price-map-dsh.json",
+      "price_map_sha256": "5b89b85c3b538176bcbc4e138718553051aecc3bbd2ef5477fceb0cbc07933e4",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-research-grok.md",
+      "sha256": "d33299c717d57e4e40319005e3357db208cfe6c6e7919b9127392c78672dc10a",
+      "price_map": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-price-map-grok.json",
+      "price_map_sha256": "8f08e38235ced697824a093a13851b48d87448c4a1ee7abcfa63ed2df48b4c9b",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-codex.md",
+      "sha256": "a5cd32dadddeccfd9d71365cba83aeae67686a519bf5316d8d87dcb07ffb9dcd",
+      "price_map": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-codex.json",
+      "price_map_sha256": "daa558464833d8aa6a53882d7fa05e4033721e87e94c785abc1cb8741137365a",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-dsh.md",
+      "sha256": "010b44fc59a68758a891a7225e4565eb902bb7c19874082a815e2023b9f6a8a4",
+      "price_map": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-dsh.json",
+      "price_map_sha256": "f271aba6056037c5f41f18f8ff0c6945b0485a55a0ff7c81c22cb7774c12642f",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-grok.md",
+      "sha256": "6c93f8b9b4a0d99c0341eb9bfefb1f502be74211a3bacc440e792b26adcd1a1f",
+      "price_map": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-grok.json",
+      "price_map_sha256": "15d9a47f4d4d4feefda60fcb8ca0cbae092fb2bf86003b2409daf5f010c573e4",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-research-codex.md",
+      "sha256": "870104bd9d1e7a8666a360aff428532e3f326652e0fbfb2a771347910b046649",
+      "price_map": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-price-map-codex.json",
+      "price_map_sha256": "57f164790f024d56e49826149cb5b1aa4200d046718511bf1aabe3b9439a624a",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-research-grok.md",
+      "sha256": "7f3b34cd89899df6f88d42aff8000acc7ed0a09fe8a62d8f67ac08a5ffe190b7",
+      "price_map": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-price-map-grok.json",
+      "price_map_sha256": "b6c4778053778d50498fc75313889b3b317948a879eeffb056b65ef9aa09defe",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-research-codex.md",
+      "sha256": "fa02fa2d674af1d9e4524f3fe1fa36b9dd04c90c0dde2d7b374f4400dc608570",
+      "price_map": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-price-map-codex.json",
+      "price_map_sha256": "7df8e504de0525e1745045b550b4c1df0f849c6f13810a84118f53786b3face0",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-research-dsh.md",
+      "sha256": "59bd245d3024bbc242083d26af0a8513febd67037a6a9ee1f7e137520f0fca87",
+      "price_map": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-price-map-dsh.json",
+      "price_map_sha256": "6d36f98ac1d8dfa25363dcb7e97fe996020cb5bb2cef27c190f446e6e8b29f14",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-research-grok.md",
+      "sha256": "071e9768f0b9935a094fbac7694d9d6c9c08e36c2ff24b097461d14029bcacab",
+      "price_map": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-price-map-grok.json",
+      "price_map_sha256": "9fee256b3a0cb0a870cc6a4731474715483cd18051aec1999b89e5eed05f27ab",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-research-codex.md",
+      "sha256": "994f34087f7e28a38672619831a43d66e713ba4f8bbef2c96c975706fa2489d5",
+      "price_map": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-price-map-codex.json",
+      "price_map_sha256": "857cf7b25b6fab4599d106fbee13053c21638f67ea1d74e07e8c5d24fd230464",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-research-dsh.md",
+      "sha256": "e813123ad18ef0af31e00eb167ec89de133e8a8aa9d25fd750177494ce9caeb6",
+      "price_map": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-price-map-dsh.json",
+      "price_map_sha256": "d812b0310634b2fd91d603573b57d930235dfbc656e7fd1c2f90caa2d2b9e2c6",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-research-grok.md",
+      "sha256": "973d9361e489902f3d1b75d0fd6fb8871643db753623e17087518f3c92493b30",
+      "price_map": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-price-map-grok.json",
+      "price_map_sha256": "971f49bce1b2de6b2e0bd46bb5050c7ade8001546aeb657c12c35dbed0375875",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-research-codex.md",
+      "sha256": "91a302cbc012834ea9ad5b4086486c52cad333855d4b7d775ab0274eef85eb69",
+      "price_map": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-price-map-codex.json",
+      "price_map_sha256": "c7cfea1b779558564a71c8c034ece3e134d40612d8fed1376b63fe6c3f3e959b",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-research-grok.md",
+      "sha256": "3754cbd28290088f1416b07dc757aee09a72aa532fc8977e604388e4a2aaaf44",
+      "price_map": "research/investment/companies/2026-12-21/HK-00700/investment-00700-2026-12-21-price-map-grok.json",
+      "price_map_sha256": "683d08040f89be41760b843021329ce9f64b19fd2b1cc3098133dd0490b97a53",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-codex.md",
+      "sha256": "b148779aa4ed054648eb524d26e1efb7766b5775e267ab7495c049f10ca3f6a8",
+      "price_map": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-codex.json",
+      "price_map_sha256": "f1fd7c4bc786c442ac0065c05f55bf1c0212ef00a809e18f293bdee760a27ce2",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-dsh.md",
+      "sha256": "c888ca96f5e98d63e82fbc2fb96369f83a466088040c5af774f1cd83987af147",
+      "price_map": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-dsh.json",
+      "price_map_sha256": "7c831a9c3f9fa8bcb8222a9a655931b88fc4d69193bc3fe98b51127df20e5974",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-research-grok.md",
+      "sha256": "3ef07e0c088131532326251216fb446002cc322dd9de6afa09fcc6793c8376aa",
+      "price_map": "research/investment/companies/2026-12-21/HK-02318/investment-02318-2026-12-21-price-map-grok.json",
+      "price_map_sha256": "ad05d1b37954dce4dd48a42bcda7977641e8b8c099987038d8749f720f8187ac",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-codex.md",
+      "sha256": "2e793ecec0ce7ffd8307984d8d0a6856851fe0616d047277842225e2b74e7e6f",
+      "price_map": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-codex.json",
+      "price_map_sha256": "4850813869ae58fd82a90bc3779d0edfbee2e71975854d8f97daadfac630a587",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-dsh.md",
+      "sha256": "dcee8eb1d9439a4946fd64917d817bfbecf3b7e3fb83ffa3b563fbbc3ce6f3ec",
+      "price_map": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-dsh.json",
+      "price_map_sha256": "18e970b55c9b166fc641b61c3cfe83143c7f27db4928a7c49ed2b2689d186226",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-research-grok.md",
+      "sha256": "3425a498e3f2698979df6230e165698bd9ea8fb6c82367c02b7d2556eabe41d2",
+      "price_map": "research/investment/companies/2026-12-21/SH-600036/investment-600036-2026-12-21-price-map-grok.json",
+      "price_map_sha256": "09b7950c884738447bfb9c0910b28f055370fb9ba50ae359de4513bf991e7a63",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-codex.md",
+      "sha256": "e62c26c499d57fe43f60cde9c01fb14a9d6dbfd2a4d3f08429041fd7257193e8",
+      "price_map": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-codex.json",
+      "price_map_sha256": "78f423937273dad89f8bdcf01a94ac312e14b1c3dc633353c5516156f3ea14c1",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-dsh.md",
+      "sha256": "35cc899ad766a46100abe9570cefa6041b7e3cbda106e9d8c119a3ef253073e7",
+      "price_map": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-dsh.json",
+      "price_map_sha256": "7e7680c5b740484f81b926403ba20c9d6379082ab077d148b09a42fa4be65960",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-research-grok.md",
+      "sha256": "3a7bc177d07bb6602e7cfba2ebeb8063ffa96cccd4f56fc7a202f4563e041671",
+      "price_map": "research/investment/companies/2026-12-21/SH-601985/investment-601985-2026-12-21-price-map-grok.json",
+      "price_map_sha256": "5bb21c403a957940d8f26cc961f28ba4a279037ae91498c521b4c89f9998fa49",
+      "numeric_review": "numeric_review: L71 历史分红“合计约4.10亿元”缺同口径逐笔依据。列各期每股额×当期参与股数或各期公告总额，不能用最新股本代替。只核每股时明示合计每股"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-codex.md",
+      "sha256": "fa5fce7c6a03ba253e4c4e7ab6267045dcd81ce2f9c26c671b9de7923477cb11",
+      "price_map": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-codex.json",
+      "price_map_sha256": "25e22ad26659631dc5ccc73bccb885982982041ced2ccfda9ddd4151ef4e0f21",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-dsh.md",
+      "sha256": "16d045731cfe4e8310c98a38e0a4d06ef4971fd2695320743e6576935e1e3035",
+      "price_map": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-dsh.json",
+      "price_map_sha256": "95ef5ae0934f40ece1e6e2844fe726ee46de137b89b59e4532e1c3e09b46cb27",
+      "numeric_review": "clear"
+    },
+    {
+      "report": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-research-grok.md",
+      "sha256": "593a7c3063340626eda7770b7926c649d39a2d8e666563fbb88edad1f0e1e743",
+      "price_map": "research/investment/companies/2026-12-21/SZ-300760/investment-300760-2026-12-21-price-map-grok.json",
+      "price_map_sha256": "dfdce9017b1a9358ab3b9d0fae40964dc034d5166ce7f852f8624ec601cc9e04",
+      "numeric_review": "numeric_review: residual.d_base.sizing 百分比乘基准价值应为 5.9892185821047715041423666135元，核对 3.5%乘未舍入基准价值为0.598922元 | risk_pricing.q4_accrual_audit d_base 声明 3.5% 与审计 0.3500% 不一致"
+    }
+  ],
+  "preparation_only": {
+    "batch": "830101b9d3fc458898f3e254b6c8071b",
+    "frameworks": {
+      "investment_framework.md": "f4c907775fa412b7a06c40645f88c950304fc90783afb65903fe8e2c63c07fe4",
+      "investment_framework_compact.md": "20c8561434d2ca0a02bc77a7e1005991a30b0cf39725b9dd7bb97480d75c79b3",
+      "stock_research_common.md": "719b4a2c87cd53cae8f5b6b21d768ae3f723c2a4b4932f061f694b9bab1865a7",
+      "dividend_framework.md": "8cf079d3a4b688508c3335ee3a324bcf11435f181d04d09ca109dca5942dc2a0",
+      "dividend_framework_compact.md": "30f05bce19ef560f0079d99deb5517b34de7366e8498eb635d9c5b0866a75699",
+      "dividend_report_template.md": "515d4dd922de667d3d006d97da18ed19bc0d5cf8cbdedfae0e424c3f0ba809d5",
+      "ai_business_supplement.md": "7506667cf95dbd0a0d7d1dbd88761cd13eee9293d7ce3d4aa7805441dfedcbe0",
+      "drug_pipeline_supplement.md": "e98bcae26d48a6baf2871d574bd2273b95cc57201b54240235f4cd46f44849ca"
+    },
+    "seats": [
+      {
+        "seat": "codex",
+        "tid": "SZ-300750",
+        "strategy": "dividend",
+        "controls": 12,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SZ-300750",
+        "strategy": "dividend",
+        "controls": 12,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SZ-300750",
+        "strategy": "dividend",
+        "controls": 12,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "SZ-300760",
+        "strategy": "non_dividend",
+        "controls": 0,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SZ-300760",
+        "strategy": "non_dividend",
+        "controls": 0,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SZ-300760",
+        "strategy": "non_dividend",
+        "controls": 0,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "SH-600036",
+        "strategy": "dividend",
+        "controls": 31,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SH-600036",
+        "strategy": "dividend",
+        "controls": 31,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SH-600036",
+        "strategy": "dividend",
+        "controls": 31,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "SH-601318",
+        "strategy": "dividend",
+        "controls": 17,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SH-601318",
+        "strategy": "dividend",
+        "controls": 17,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SH-601318",
+        "strategy": "dividend",
+        "controls": 17,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "SH-601717",
+        "strategy": "dividend",
+        "controls": 19,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SH-601717",
+        "strategy": "dividend",
+        "controls": 19,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SH-601717",
+        "strategy": "dividend",
+        "controls": 19,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "SH-601899",
+        "strategy": "non_dividend",
+        "controls": 15,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SH-601899",
+        "strategy": "non_dividend",
+        "controls": 15,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SH-601899",
+        "strategy": "non_dividend",
+        "controls": 15,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "SH-601985",
+        "strategy": "non_dividend",
+        "controls": 22,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "SH-601985",
+        "strategy": "non_dividend",
+        "controls": 22,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "SH-601985",
+        "strategy": "non_dividend",
+        "controls": 22,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "HK-00700",
+        "strategy": "non_dividend",
+        "controls": 13,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "HK-00700",
+        "strategy": "non_dividend",
+        "controls": 13,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "HK-00700",
+        "strategy": "non_dividend",
+        "controls": 13,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      },
+      {
+        "seat": "codex",
+        "tid": "HK-02318",
+        "strategy": "dividend",
+        "controls": 8,
+        "handoff": null,
+        "profile": "codex-6-2-astra-xhigh-disclosures-v1"
+      },
+      {
+        "seat": "grok",
+        "tid": "HK-02318",
+        "strategy": "dividend",
+        "controls": 8,
+        "handoff": null,
+        "profile": "grok-build-reviewed-pricing-v2"
+      },
+      {
+        "seat": "dsh",
+        "tid": "HK-02318",
+        "strategy": "dividend",
+        "controls": 8,
+        "handoff": null,
+        "profile": "dsh-deepseek-flash-high-tushare-v1"
+      }
+    ],
+    "runtime_config_sha256": "b6a14ae741fe779cf70d417853c9db45a9f4277552312a1b01d0566ba3483d8c",
+    "policy": "base-divergence/v3",
+    "threshold_boundary": "passed",
+    "older": [
+      {
+        "batch": "2026-12-19/3eae39507c70494abee363ec63e6db4e",
+        "seats": 30,
+        "numeric_review": false
+      },
+      {
+        "batch": "2026-12-20/71af36b76cef4c069185fe6f88252e41",
+        "seats": 18,
+        "numeric_review": false
+      },
+      {
+        "batch": "2026-12-21/be4eb09735954569babef14e91349fc3",
+        "seats": 27,
+        "numeric_review": false
+      }
+    ]
+  },
+  "offline_tests": {
+    "disjoint_groups": [
+      438,
+      438,
+      439,
+      438
+    ],
+    "separate_sandbox_reruns": {
+      "experiment_proxy": 52,
+      "document_recovery": 7,
+      "runner_sigterm": 2
+    },
+    "total": 1814,
+    "first_sandbox_errors": 46,
+    "passed_after_split": true
+  },
+  "limitations": [
+    "离线回放不代表原作者已改正或通过新一轮独立审核。",
+    "历史补充样本只复核新增数字检查。",
+    "无新方法采纳、外部研究调用或原报告改写。"
+  ],
+  "source_quotes": {
+    "SZ-300760": {
+      "currency": "CNY",
+      "v50": 171.12,
+      "p1": 170.52,
+      "t1_raw": 171.3,
+      "d_base_pct": 0.35,
+      "composite_pct": 0.35
+    },
+    "SH-600036": {
+      "currency": "CNY",
+      "v50": 53.05,
+      "p1": 49.87,
+      "t1_raw": 51.04,
+      "d_base_pct": 6.0,
+      "composite_pct": 6.0
+    },
+    "HK-00700": {
+      "currency": "HKD",
+      "v50": 511.277,
+      "p1": 499.007,
+      "t1_raw": 434.247,
+      "d_base_pct": 2.4,
+      "composite_pct": 2.4
+    },
+    "SH-601985": {
+      "currency": "CNY",
+      "v50": 6.8,
+      "p1": 6.8,
+      "t1_raw": 5.35,
+      "d_base_pct": 0.0,
+      "composite_pct": 0.0
+    },
+    "HK-02318": {
+      "currency": "HKD",
+      "v50": 38.641,
+      "p1": 35.608,
+      "t1_raw": 35.736,
+      "d_base_pct": 5.0,
+      "composite_pct": 7.85
+    }
+  }
+}

@@ -1,0 +1,4545 @@
+{
+  "generator": "codex",
+  "review_date": "2026-12-20",
+  "checked_at": "2026-12-20T06:58:07+08:00",
+  "timezone": "Asia/Shanghai",
+  "scope": "定时批次离线复盘，未生成新估值或写回投研",
+  "run_id": "research-f9210903295648cfa3d66217d0b2305a",
+  "schedule": {
+    "events": "../ai_investment/logs/research_loop/events.jsonl",
+    "daily_check": {
+      "checked_on": "2026-12-20",
+      "checked_at": "2026-12-20T05:00:03.118846+08:00"
+    },
+    "state_file": "output/research_queue/state.json",
+    "check_started": {
+      "schema_version": "research-loop-event/v1",
+      "ts": "2026-12-20T05:00:03+08:00",
+      "repository": "investment_research_methods",
+      "stage": "research",
+      "event": "check_started",
+      "run_id": "research-f9210903295648cfa3d66217d0b2305a",
+      "line": 33533
+    },
+    "quota_reserved": {
+      "schema_version": "research-loop-event/v1",
+      "ts": "2026-12-20T05:00:26+08:00",
+      "repository": "investment_research_methods",
+      "stage": "research",
+      "event": "quota_reserved",
+      "run_id": "research-f9210903295648cfa3d66217d0b2305a",
+      "details": {
+        "used": 5,
+        "selected": [
+          {
+            "task_id": "HK-01357",
+            "priority": 3
+          },
+          {
+            "task_id": "SZ-002415",
+            "priority": 3
+          },
+          {
+            "task_id": "HK-00992",
+            "priority": 3
+          },
+          {
+            "task_id": "SZ-000977",
+            "priority": 3
+          },
+          {
+            "task_id": "SH-601058",
+            "priority": 1
+          }
+        ]
+      },
+      "line": 33543
+    },
+    "finished": {
+      "schema_version": "research-loop-event/v1",
+      "ts": "2026-12-20T06:33:40+08:00",
+      "repository": "investment_research_methods",
+      "stage": "research",
+      "event": "finished",
+      "run_id": "research-f9210903295648cfa3d66217d0b2305a",
+      "details": {
+        "deferred": 12,
+        "failures": [],
+        "supplement_failures": [
+          {
+            "task_id": "SH-601058",
+            "status": "failed",
+            "generator": "dsh",
+            "manifest": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh/retry-1/queue-result.json",
+            "manifest_sha256": "844efaf19f23f3f6b555d2cb28758ce63b3fb3fddade1c54977e2e97bc81c873",
+            "actual_model": "deepseek-flash"
+          }
+        ],
+        "partial_successes": []
+      },
+      "line": 33583
+    },
+    "by_stock_event_keys": {
+      "HK-01357": "590905a0ae7e45429bd4bef92baf743a3854a67a68fcd1608fd13ee5c9b18bec",
+      "SZ-002415": "a2f1e96c61edb7c374dde9ab84e111dec6b240a916bb706ec65d88568fadc667",
+      "HK-00992": "7101fa9b2507764bfc98fe54663969e7a3e16f018202484365bf03f487329fc1",
+      "SZ-000977": "fabb7e9cb06754ac62eac03530a1402e94a910684f0b7268d3903312d361b499",
+      "SH-601058": "0a5552912ffc650188dad8e4b5ae77ed691a5db4338835590d2f906bcf6b45cd"
+    },
+    "event_lines": [
+      [
+        33533,
+        "2026-12-20T05:00:03+08:00",
+        "check_started",
+        null,
+        null
+      ],
+      [
+        33534,
+        "2026-12-20T05:00:18+08:00",
+        "candidate_pack_ready",
+        "SZ-000977",
+        null
+      ],
+      [
+        33535,
+        "2026-12-20T05:00:19+08:00",
+        "candidate_pack_ready",
+        "SZ-002415",
+        null
+      ],
+      [
+        33536,
+        "2026-12-20T05:00:21+08:00",
+        "candidate_pack_ready",
+        "HK-00992",
+        null
+      ],
+      [
+        33537,
+        "2026-12-20T05:00:21+08:00",
+        "candidate_pack_ready",
+        "HK-01357",
+        null
+      ],
+      [
+        33538,
+        "2026-12-20T05:00:24+08:00",
+        "admission_deferred",
+        "HK-00700",
+        null
+      ],
+      [
+        33539,
+        "2026-12-20T05:00:24+08:00",
+        "cooldown_skipped",
+        "SH-601318",
+        null
+      ],
+      [
+        33540,
+        "2026-12-20T05:00:24+08:00",
+        "cooldown_skipped",
+        "SH-601717",
+        null
+      ],
+      [
+        33541,
+        "2026-12-20T05:00:24+08:00",
+        "cooldown_skipped",
+        "SZ-300750",
+        null
+      ],
+      [
+        33542,
+        "2026-12-20T05:00:24+08:00",
+        "queue_checked",
+        null,
+        null
+      ],
+      [
+        33543,
+        "2026-12-20T05:00:26+08:00",
+        "quota_reserved",
+        null,
+        null
+      ],
+      [
+        33544,
+        "2026-12-20T05:00:31+08:00",
+        "parallel_dispatch_started",
+        null,
+        null
+      ],
+      [
+        33545,
+        "2026-12-20T05:00:32+08:00",
+        "provider_dispatch",
+        "SZ-000977",
+        "codex"
+      ],
+      [
+        33546,
+        "2026-12-20T05:00:32+08:00",
+        "provider_dispatch",
+        "HK-00992",
+        "codex"
+      ],
+      [
+        33547,
+        "2026-12-20T05:00:32+08:00",
+        "provider_dispatch",
+        "HK-01357",
+        "codex"
+      ],
+      [
+        33548,
+        "2026-12-20T05:00:32+08:00",
+        "provider_dispatch",
+        "SZ-002415",
+        "codex"
+      ],
+      [
+        33549,
+        "2026-12-20T05:14:57+08:00",
+        "provider_finished",
+        "SZ-000977",
+        "codex"
+      ],
+      [
+        33550,
+        "2026-12-20T05:14:57+08:00",
+        "provider_dispatch",
+        "SZ-000977",
+        "grok"
+      ],
+      [
+        33551,
+        "2026-12-20T05:15:43+08:00",
+        "provider_finished",
+        "SZ-002415",
+        "codex"
+      ],
+      [
+        33552,
+        "2026-12-20T05:15:43+08:00",
+        "provider_dispatch",
+        "SZ-002415",
+        "grok"
+      ],
+      [
+        33553,
+        "2026-12-20T05:17:25+08:00",
+        "provider_finished",
+        "HK-01357",
+        "codex"
+      ],
+      [
+        33554,
+        "2026-12-20T05:17:25+08:00",
+        "provider_dispatch",
+        "HK-01357",
+        "grok"
+      ],
+      [
+        33555,
+        "2026-12-20T05:17:40+08:00",
+        "provider_finished",
+        "HK-00992",
+        "codex"
+      ],
+      [
+        33556,
+        "2026-12-20T05:17:40+08:00",
+        "provider_dispatch",
+        "SH-601058",
+        "codex"
+      ],
+      [
+        33557,
+        "2026-12-20T05:30:26+08:00",
+        "provider_finished",
+        "SH-601058",
+        "codex"
+      ],
+      [
+        33558,
+        "2026-12-20T05:30:26+08:00",
+        "provider_dispatch",
+        "HK-00992",
+        "grok"
+      ],
+      [
+        33559,
+        "2026-12-20T05:45:23+08:00",
+        "provider_finished",
+        "SZ-000977",
+        "grok"
+      ],
+      [
+        33560,
+        "2026-12-20T05:45:23+08:00",
+        "stock_sealed",
+        "SZ-000977",
+        null
+      ],
+      [
+        33561,
+        "2026-12-20T05:45:24+08:00",
+        "provider_dispatch",
+        "SH-601058",
+        "grok"
+      ],
+      [
+        33562,
+        "2026-12-20T05:46:02+08:00",
+        "provider_finished",
+        "SZ-002415",
+        "grok"
+      ],
+      [
+        33563,
+        "2026-12-20T05:46:02+08:00",
+        "stock_sealed",
+        "SZ-002415",
+        null
+      ],
+      [
+        33564,
+        "2026-12-20T05:46:02+08:00",
+        "provider_dispatch",
+        "SZ-000977",
+        "dsh"
+      ],
+      [
+        33565,
+        "2026-12-20T05:54:07+08:00",
+        "provider_finished",
+        "HK-01357",
+        "grok"
+      ],
+      [
+        33566,
+        "2026-12-20T05:54:07+08:00",
+        "stock_sealed",
+        "HK-01357",
+        null
+      ],
+      [
+        33567,
+        "2026-12-20T05:54:08+08:00",
+        "provider_dispatch",
+        "SZ-002415",
+        "dsh"
+      ],
+      [
+        33568,
+        "2026-12-20T05:54:34+08:00",
+        "provider_finished",
+        "HK-00992",
+        "grok"
+      ],
+      [
+        33569,
+        "2026-12-20T05:54:34+08:00",
+        "stock_sealed",
+        "HK-00992",
+        null
+      ],
+      [
+        33570,
+        "2026-12-20T05:54:34+08:00",
+        "provider_dispatch",
+        "HK-01357",
+        "dsh"
+      ],
+      [
+        33571,
+        "2026-12-20T05:58:34+08:00",
+        "provider_finished",
+        "SZ-000977",
+        "dsh"
+      ],
+      [
+        33572,
+        "2026-12-20T05:58:38+08:00",
+        "provider_dispatch",
+        "HK-00992",
+        "dsh"
+      ],
+      [
+        33573,
+        "2026-12-20T06:04:59+08:00",
+        "provider_finished",
+        "SZ-002415",
+        "dsh"
+      ],
+      [
+        33574,
+        "2026-12-20T06:07:55+08:00",
+        "provider_finished",
+        "HK-01357",
+        "dsh"
+      ],
+      [
+        33575,
+        "2026-12-20T06:10:42+08:00",
+        "provider_finished",
+        "HK-00992",
+        "dsh"
+      ],
+      [
+        33576,
+        "2026-12-20T06:15:31+08:00",
+        "provider_finished",
+        "SH-601058",
+        "grok"
+      ],
+      [
+        33577,
+        "2026-12-20T06:15:31+08:00",
+        "stock_sealed",
+        "SH-601058",
+        null
+      ],
+      [
+        33578,
+        "2026-12-20T06:15:32+08:00",
+        "provider_dispatch",
+        "SH-601058",
+        "dsh"
+      ],
+      [
+        33579,
+        "2026-12-20T06:27:18+08:00",
+        "provider_finished",
+        "SH-601058",
+        "dsh"
+      ],
+      [
+        33580,
+        "2026-12-20T06:27:18+08:00",
+        "provider_retry_scheduled",
+        "SH-601058",
+        "dsh"
+      ],
+      [
+        33581,
+        "2026-12-20T06:27:18+08:00",
+        "provider_dispatch",
+        "SH-601058",
+        "dsh"
+      ],
+      [
+        33582,
+        "2026-12-20T06:33:38+08:00",
+        "provider_finished",
+        "SH-601058",
+        "dsh"
+      ],
+      [
+        33583,
+        "2026-12-20T06:33:40+08:00",
+        "finished",
+        null,
+        null
+      ]
+    ],
+    "selected": 5,
+    "sealed": 5,
+    "formal_v11_pairs": 5,
+    "skipped_selected": 0,
+    "fallback": 0,
+    "unpaired": 0,
+    "other_versions": 0,
+    "prepared_but_unselected": 5
+  },
+  "formulas": {
+    "spread_pct": "100 × (高值 / 低值 − 1)，价格主表按原报价，附未舍入 V50 口径",
+    "discount": "综合折扣为 1 减五项保留率之积。带 pct 为百分数，带 pp 为百分点，其余折扣和利率为小数。",
+    "p1": "未舍入 V50 乘保留率，按币种精度核价。贡献按 Grok 减 Codex，两种次序取平均。",
+    "t1": "原始 T1 用于路由，可采纳 T1 要求独立回执 holding_return。按同一笔股票成对比较。",
+    "money": "每股本币，A 股为人民币，港股为港元。",
+    "route": "按原始报价 P1 严格超过15% 或 T1 严格超过20% 等实际路由。两项均触发只计一只。"
+  },
+  "grok_t1": {
+    "expected": 5,
+    "submitted": 5,
+    "formal_verdict_count": 5,
+    "approved": 2,
+    "approval_pct": 40,
+    "approval_among_verdicts_pct": 40,
+    "first_formal_pass": 2,
+    "first_formal_attempts": 5,
+    "revised": 0,
+    "passed_after_revision": 0,
+    "unresolved": 3,
+    "other_purpose": 0,
+    "no_quote": 0,
+    "self_check_blocked": 0,
+    "not_submitted": 0,
+    "review_failed": 0
+  },
+  "routing": {
+    "decidable": 5,
+    "triggered": 5,
+    "triggered_pct": 100,
+    "completed": 4,
+    "failed": 1,
+    "quota_fallback": 0,
+    "withheld_vs_quoted": 0,
+    "missing": 0
+  },
+  "evidence": [
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-codex-grok-eight-review.md",
+      "sha256": "bd27c857273c510153a1bed46335921cbcd12364320ee0fa4f4298b670709de6"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-codex-grok-eight-review.json",
+      "sha256": "2512b73c7c854e47286c6fae771af0aa736832b1cd6479beeb315df758471969"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-codex-grok-two-live.md",
+      "sha256": "30b5db1d91c36ac0492b23a77c3b13cb226dda3366715871707bea72d495a096"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-codex-grok-two-live.json",
+      "sha256": "b244c83f88189e1b850efb291e05bd842cf300c60029ce7b2646c0b8b720c388"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-t1-selection-live.md",
+      "sha256": "fd1c3c57a7783d753190ba0c5b45c71298889b7fcbd0f86c7133bbbd27ec2b49"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-t1-selection-live.json",
+      "sha256": "b6cb8034a05686a282708c06ed14b73e4cfefe252672bf6169ddc806245153f4"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-t1-direction-replay.md",
+      "sha256": "8769c75d988a36230d6e20b01256fa18617801bbb11a72ed9fa6439f42b7cc2b"
+    },
+    {
+      "path": "research/investment/maintenance/2026-12-19/investment-2026-12-19-t1-direction-replay.json",
+      "sha256": "8bd26df739b1273c387dcc074863f03799d0fb486526fed2c1587803d4bc8cbf"
+    }
+  ],
+  "cohort_overlap": [],
+  "summaries": {
+    "v8": {
+      "all": {
+        "n": 8,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 8,
+            "median_abs": 32.363118461453205,
+            "mean_abs": 35.2959445975685,
+            "median_signed": -23.69334158109787,
+            "grok_higher": 1,
+            "grok_lower": 7
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 8,
+            "median_abs": 32.365181287554506,
+            "mean_abs": 35.29621405378933,
+            "median_signed": -23.695306569226858,
+            "grok_higher": 1,
+            "grok_lower": 7
+          },
+          "d_base_delta_pp": {
+            "n": 8,
+            "median_abs": 13.5,
+            "mean_abs": 14.0605,
+            "median_signed": -13.5,
+            "grok_higher": 0,
+            "grok_lower": 8
+          },
+          "composite_delta_pp": {
+            "n": 8,
+            "median_abs": 15.6139884,
+            "mean_abs": 15.13769465,
+            "median_signed": -15.6139884,
+            "grok_higher": 0,
+            "grok_lower": 8
+          },
+          "p1_spread_pct": {
+            "n": 8,
+            "median_abs": 27.89957552903252,
+            "mean_abs": 35.63118909417862,
+            "median_signed": -11.378535221053646,
+            "grok_higher": 2,
+            "grok_lower": 6
+          },
+          "t1_raw_spread_pct": {
+            "n": 8,
+            "median_abs": 32.44404658042307,
+            "mean_abs": 51.69240687738423,
+            "median_signed": -24.483989721893693,
+            "grok_higher": 1,
+            "grok_lower": 7
+          },
+          "t1_eligible_spread_pct": {
+            "n": 4,
+            "median_abs": 30.847380802191353,
+            "mean_abs": 38.210655808329435,
+            "median_signed": -12.507889006931808,
+            "grok_higher": 1,
+            "grok_lower": 3
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 8
+          },
+          "grok": {
+            "unresolved": 3,
+            "holding_return": 4,
+            "other_purpose": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 26.966875,
+          "grok": 11.82918035
+        },
+        "baseline_available": {
+          "codex": 8,
+          "grok": 1
+        },
+        "strategy": {
+          "non_dividend": 7,
+          "dividend": 1
+        },
+        "intersect_base_ranges": 0,
+        "intersect_v50_ranges": 8,
+        "triggered": 8,
+        "p1_only": 1,
+        "t1_only": 2,
+        "both": 5,
+        "sensitivity_count_eligible_only": 6,
+        "reinforce": 1,
+        "p1_main_driver": {
+          "valuation": 6,
+          "discount": 2
+        },
+        "model_counts": {
+          "codex": {
+            "dcf_fcff": 4,
+            "profit_pe": 3,
+            "other": 1
+          },
+          "grok": {
+            "profit_pe": 6,
+            "dcf_fcff": 1,
+            "other": 1
+          }
+        }
+      },
+      "non_dividend": {
+        "n": 7,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 7,
+            "median_abs": 25.361600951060037,
+            "mean_abs": 32.59649765854518,
+            "median_signed": -22.0250822111357,
+            "grok_higher": 1,
+            "grok_lower": 6
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 7,
+            "median_abs": 25.365807182097008,
+            "mean_abs": 32.59465649145057,
+            "median_signed": -22.024805956356705,
+            "grok_higher": 1,
+            "grok_lower": 6
+          },
+          "d_base_delta_pp": {
+            "n": 7,
+            "median_abs": 15.0,
+            "mean_abs": 14.354857142857142,
+            "median_signed": -15.0,
+            "grok_higher": 0,
+            "grok_lower": 7
+          },
+          "composite_delta_pp": {
+            "n": 7,
+            "median_abs": 19.4,
+            "mean_abs": 16.78871097142857,
+            "median_signed": -19.4,
+            "grok_higher": 0,
+            "grok_lower": 7
+          },
+          "p1_spread_pct": {
+            "n": 7,
+            "median_abs": 20.04674977738201,
+            "mean_abs": 34.00115609072654,
+            "median_signed": -6.868792053828901,
+            "grok_higher": 2,
+            "grok_lower": 5
+          },
+          "t1_raw_spread_pct": {
+            "n": 7,
+            "median_abs": 38.80743766072073,
+            "mean_abs": 55.80741872505884,
+            "median_signed": -26.080655500125413,
+            "grok_higher": 1,
+            "grok_lower": 6
+          },
+          "t1_eligible_spread_pct": {
+            "n": 3,
+            "median_abs": 38.80743766072073,
+            "mean_abs": 43.31843309655193,
+            "median_signed": -2.1284540702016432,
+            "grok_higher": 1,
+            "grok_lower": 2
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 7
+          },
+          "grok": {
+            "unresolved": 3,
+            "holding_return": 3,
+            "other_purpose": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 27.065,
+          "grok": 10.276289028571428
+        },
+        "baseline_available": {
+          "codex": 7,
+          "grok": 1
+        },
+        "strategy": {
+          "non_dividend": 7
+        },
+        "intersect_base_ranges": 0,
+        "intersect_v50_ranges": 7,
+        "triggered": 7,
+        "p1_only": 1,
+        "t1_only": 2,
+        "both": 4,
+        "sensitivity_count_eligible_only": 5,
+        "reinforce": 1,
+        "p1_main_driver": {
+          "valuation": 5,
+          "discount": 2
+        },
+        "model_counts": {
+          "codex": {
+            "dcf_fcff": 4,
+            "profit_pe": 3
+          },
+          "grok": {
+            "profit_pe": 6,
+            "dcf_fcff": 1
+          }
+        }
+      },
+      "dividend": {
+        "n": 1,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 1,
+            "median_abs": 54.19207317073171,
+            "mean_abs": 54.19207317073171,
+            "median_signed": -54.19207317073171,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 1,
+            "median_abs": 54.207116990160586,
+            "mean_abs": 54.207116990160586,
+            "median_signed": -54.207116990160586,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "d_base_delta_pp": {
+            "n": 1,
+            "median_abs": 12.0,
+            "mean_abs": 12.0,
+            "median_signed": -12.0,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "composite_delta_pp": {
+            "n": 1,
+            "median_abs": 3.5805804,
+            "mean_abs": 3.5805804,
+            "median_signed": -3.5805804,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "p1_spread_pct": {
+            "n": 1,
+            "median_abs": 47.0414201183432,
+            "mean_abs": 47.0414201183432,
+            "median_signed": -47.0414201183432,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "t1_raw_spread_pct": {
+            "n": 1,
+            "median_abs": 22.887323943661972,
+            "mean_abs": 22.887323943661972,
+            "median_signed": -22.887323943661972,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "t1_eligible_spread_pct": {
+            "n": 1,
+            "median_abs": 22.887323943661972,
+            "mean_abs": 22.887323943661972,
+            "median_signed": -22.887323943661972,
+            "grok_higher": 0,
+            "grok_lower": 1
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 1
+          },
+          "grok": {
+            "holding_return": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 26.28,
+          "grok": 22.6994196
+        },
+        "baseline_available": {
+          "codex": 1,
+          "grok": 0
+        },
+        "strategy": {
+          "dividend": 1
+        },
+        "intersect_base_ranges": 0,
+        "intersect_v50_ranges": 1,
+        "triggered": 1,
+        "p1_only": 0,
+        "t1_only": 0,
+        "both": 1,
+        "sensitivity_count_eligible_only": 1,
+        "reinforce": 0,
+        "p1_main_driver": {
+          "valuation": 1
+        },
+        "model_counts": {
+          "codex": {
+            "other": 1
+          },
+          "grok": {
+            "other": 1
+          }
+        }
+      },
+      "hk": {
+        "n": 3,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 3,
+            "median_abs": 22.0250822111357,
+            "mean_abs": 22.84510004309828,
+            "median_signed": -7.145581946312768,
+            "grok_higher": 1,
+            "grok_lower": 2
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 3,
+            "median_abs": 22.024805956356705,
+            "mean_abs": 22.844982873639033,
+            "median_signed": -7.145587271548399,
+            "grok_higher": 1,
+            "grok_lower": 2
+          },
+          "d_base_delta_pp": {
+            "n": 3,
+            "median_abs": 10.484,
+            "mean_abs": 13.161333333333333,
+            "median_signed": -10.484,
+            "grok_higher": 0,
+            "grok_lower": 3
+          },
+          "composite_delta_pp": {
+            "n": 3,
+            "median_abs": 11.8279768,
+            "mean_abs": 14.620792266666667,
+            "median_signed": -11.8279768,
+            "grok_higher": 0,
+            "grok_lower": 3
+          },
+          "p1_spread_pct": {
+            "n": 3,
+            "median_abs": 6.868792053828901,
+            "mean_abs": 41.7384666769492,
+            "median_signed": -5.939076391404922,
+            "grok_higher": 1,
+            "grok_lower": 2
+          },
+          "t1_raw_spread_pct": {
+            "n": 3,
+            "median_abs": 38.80743766072073,
+            "mean_abs": 51.92440889241284,
+            "median_signed": -26.080655500125413,
+            "grok_higher": 1,
+            "grok_lower": 2
+          },
+          "t1_eligible_spread_pct": {
+            "n": 1,
+            "median_abs": 38.80743766072073,
+            "mean_abs": 38.80743766072073,
+            "median_signed": 38.80743766072073,
+            "grok_higher": 1,
+            "grok_lower": 0
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 3
+          },
+          "grok": {
+            "unresolved": 2,
+            "holding_return": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 28.783333333333335,
+          "grok": 14.162541066666666
+        },
+        "baseline_available": {
+          "codex": 3,
+          "grok": 1
+        },
+        "strategy": {
+          "non_dividend": 3
+        },
+        "intersect_base_ranges": 0,
+        "intersect_v50_ranges": 3,
+        "triggered": 3,
+        "p1_only": 0,
+        "t1_only": 2,
+        "both": 1,
+        "sensitivity_count_eligible_only": 1,
+        "reinforce": 1,
+        "p1_main_driver": {
+          "valuation": 2,
+          "discount": 1
+        },
+        "model_counts": {
+          "codex": {
+            "dcf_fcff": 2,
+            "profit_pe": 1
+          },
+          "grok": {
+            "profit_pe": 2,
+            "dcf_fcff": 1
+          }
+        }
+      },
+      "a": {
+        "n": 5,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 5,
+            "median_abs": 54.19207317073171,
+            "mean_abs": 42.766451330250625,
+            "median_signed": -54.19207317073171,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 5,
+            "median_abs": 54.207116990160586,
+            "mean_abs": 42.7669527618795,
+            "median_signed": -54.207116990160586,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "d_base_delta_pp": {
+            "n": 5,
+            "median_abs": 15.0,
+            "mean_abs": 14.6,
+            "median_signed": -15.0,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "composite_delta_pp": {
+            "n": 5,
+            "median_abs": 19.4,
+            "mean_abs": 15.44783608,
+            "median_signed": -19.4,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "p1_spread_pct": {
+            "n": 5,
+            "median_abs": 35.75240128068303,
+            "mean_abs": 31.966822544516273,
+            "median_signed": -20.04674977738201,
+            "grok_higher": 1,
+            "grok_lower": 4
+          },
+          "t1_raw_spread_pct": {
+            "n": 5,
+            "median_abs": 22.887323943661972,
+            "mean_abs": 51.55320566836706,
+            "median_signed": -22.887323943661972,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "t1_eligible_spread_pct": {
+            "n": 3,
+            "median_abs": 22.887323943661972,
+            "mean_abs": 38.01172852419901,
+            "median_signed": -22.887323943661972,
+            "grok_higher": 0,
+            "grok_lower": 3
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 5
+          },
+          "grok": {
+            "holding_return": 3,
+            "other_purpose": 1,
+            "unresolved": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 25.877,
+          "grok": 10.42916392
+        },
+        "baseline_available": {
+          "codex": 5,
+          "grok": 0
+        },
+        "strategy": {
+          "non_dividend": 4,
+          "dividend": 1
+        },
+        "intersect_base_ranges": 0,
+        "intersect_v50_ranges": 5,
+        "triggered": 5,
+        "p1_only": 1,
+        "t1_only": 0,
+        "both": 4,
+        "sensitivity_count_eligible_only": 5,
+        "reinforce": 0,
+        "p1_main_driver": {
+          "valuation": 4,
+          "discount": 1
+        },
+        "model_counts": {
+          "codex": {
+            "profit_pe": 2,
+            "dcf_fcff": 2,
+            "other": 1
+          },
+          "grok": {
+            "profit_pe": 4,
+            "other": 1
+          }
+        }
+      }
+    },
+    "v11": {
+      "all": {
+        "n": 5,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 5,
+            "median_abs": 9.308807134894092,
+            "mean_abs": 25.48061199336971,
+            "median_signed": -9.308807134894092,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 5,
+            "median_abs": 9.31124468394014,
+            "mean_abs": 25.478888917454533,
+            "median_signed": -9.31124468394014,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "d_base_delta_pp": {
+            "n": 5,
+            "median_abs": 3.7281873842974695,
+            "mean_abs": 5.462189302900545,
+            "median_signed": 3.7281873842974695,
+            "grok_higher": 5,
+            "grok_lower": 0
+          },
+          "composite_delta_pp": {
+            "n": 5,
+            "median_abs": 8.362942997287822,
+            "mean_abs": 7.643331702900546,
+            "median_signed": 8.362942997287822,
+            "grok_higher": 4,
+            "grok_lower": 1
+          },
+          "p1_spread_pct": {
+            "n": 5,
+            "median_abs": 22.029624960605105,
+            "mean_abs": 34.71388113924578,
+            "median_signed": -22.029624960605105,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "t1_raw_spread_pct": {
+            "n": 5,
+            "median_abs": 27.136708341873334,
+            "mean_abs": 59.607090173017646,
+            "median_signed": -27.136708341873334,
+            "grok_higher": 0,
+            "grok_lower": 5
+          },
+          "t1_eligible_spread_pct": {
+            "n": 2,
+            "median_abs": 43.71838093115866,
+            "mean_abs": 43.71838093115866,
+            "median_signed": -43.71838093115866,
+            "grok_higher": 0,
+            "grok_lower": 2
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 5
+          },
+          "grok": {
+            "unresolved": 3,
+            "holding_return": 2
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 2.879953097099455,
+          "grok": 9.503
+        },
+        "baseline_available": {
+          "codex": 1,
+          "grok": 0
+        },
+        "strategy": {
+          "non_dividend": 4,
+          "dividend": 1
+        },
+        "intersect_base_ranges": 2,
+        "intersect_v50_ranges": 5,
+        "triggered": 5,
+        "p1_only": 1,
+        "t1_only": 1,
+        "both": 3,
+        "sensitivity_count_eligible_only": 5,
+        "reinforce": 4,
+        "p1_main_driver": {
+          "valuation": 3,
+          "discount": 2
+        },
+        "model_counts": {
+          "codex": {
+            "dcf_fcff": 3,
+            "other": 1,
+            "profit_pe": 1
+          },
+          "grok": {
+            "profit_pe": 4,
+            "other": 1
+          }
+        }
+      },
+      "non_dividend": {
+        "n": 4,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 4,
+            "median_abs": 9.29726071030419,
+            "mean_abs": 13.352037256343179,
+            "median_signed": -9.29726071030419,
+            "grok_higher": 0,
+            "grok_lower": 4
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 4,
+            "median_abs": 9.271999819113656,
+            "mean_abs": 13.340896396671955,
+            "median_signed": -9.271999819113656,
+            "grok_higher": 0,
+            "grok_lower": 4
+          },
+          "d_base_delta_pp": {
+            "n": 4,
+            "median_abs": 3.164093692148735,
+            "mean_abs": 4.737000879303726,
+            "median_signed": 3.164093692148735,
+            "grok_higher": 4,
+            "grok_lower": 0
+          },
+          "composite_delta_pp": {
+            "n": 4,
+            "median_abs": 6.4169496921487355,
+            "mean_abs": 7.463428879303726,
+            "median_signed": 5.523775597595998,
+            "grok_higher": 3,
+            "grok_lower": 1
+          },
+          "p1_spread_pct": {
+            "n": 4,
+            "median_abs": 20.914508239952674,
+            "mean_abs": 20.910437122443426,
+            "median_signed": -20.914508239952674,
+            "grok_higher": 0,
+            "grok_lower": 4
+          },
+          "t1_raw_spread_pct": {
+            "n": 4,
+            "median_abs": 25.332185223881343,
+            "mean_abs": 34.52528307752,
+            "median_signed": -25.332185223881343,
+            "grok_higher": 0,
+            "grok_lower": 4
+          },
+          "t1_eligible_spread_pct": {
+            "n": 2,
+            "median_abs": 43.71838093115866,
+            "mean_abs": 43.71838093115866,
+            "median_signed": -43.71838093115866,
+            "grok_higher": 0,
+            "grok_lower": 2
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 4
+          },
+          "grok": {
+            "unresolved": 2,
+            "holding_return": 2
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 3.5506771206962746,
+          "grok": 9.73875
+        },
+        "baseline_available": {
+          "codex": 1,
+          "grok": 0
+        },
+        "strategy": {
+          "non_dividend": 4
+        },
+        "intersect_base_ranges": 2,
+        "intersect_v50_ranges": 4,
+        "triggered": 4,
+        "p1_only": 1,
+        "t1_only": 1,
+        "both": 2,
+        "sensitivity_count_eligible_only": 4,
+        "reinforce": 3,
+        "p1_main_driver": {
+          "valuation": 2,
+          "discount": 2
+        },
+        "model_counts": {
+          "codex": {
+            "dcf_fcff": 3,
+            "profit_pe": 1
+          },
+          "grok": {
+            "profit_pe": 4
+          }
+        }
+      },
+      "dividend": {
+        "n": 1,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 1,
+            "median_abs": 73.99491094147582,
+            "mean_abs": 73.99491094147582,
+            "median_signed": -73.99491094147582,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 1,
+            "median_abs": 74.03085900058485,
+            "mean_abs": 74.03085900058485,
+            "median_signed": -74.03085900058485,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "d_base_delta_pp": {
+            "n": 1,
+            "median_abs": 8.362942997287822,
+            "mean_abs": 8.362942997287822,
+            "median_signed": 8.362942997287822,
+            "grok_higher": 1,
+            "grok_lower": 0
+          },
+          "composite_delta_pp": {
+            "n": 1,
+            "median_abs": 8.362942997287822,
+            "mean_abs": 8.362942997287822,
+            "median_signed": 8.362942997287822,
+            "grok_higher": 1,
+            "grok_lower": 0
+          },
+          "p1_spread_pct": {
+            "n": 1,
+            "median_abs": 89.92765720645521,
+            "mean_abs": 89.92765720645521,
+            "median_signed": -89.92765720645521,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "t1_raw_spread_pct": {
+            "n": 1,
+            "median_abs": 159.93431855500822,
+            "mean_abs": 159.93431855500822,
+            "median_signed": -159.93431855500822,
+            "grok_higher": 0,
+            "grok_lower": 1
+          },
+          "t1_eligible_spread_pct": {
+            "n": 0,
+            "median_abs": null,
+            "mean_abs": null,
+            "median_signed": null,
+            "grok_higher": 0,
+            "grok_lower": 0
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 1
+          },
+          "grok": {
+            "unresolved": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 0.19705700271217755,
+          "grok": 8.56
+        },
+        "baseline_available": {
+          "codex": 0,
+          "grok": 0
+        },
+        "strategy": {
+          "dividend": 1
+        },
+        "intersect_base_ranges": 0,
+        "intersect_v50_ranges": 1,
+        "triggered": 1,
+        "p1_only": 0,
+        "t1_only": 0,
+        "both": 1,
+        "sensitivity_count_eligible_only": 1,
+        "reinforce": 1,
+        "p1_main_driver": {
+          "valuation": 1
+        },
+        "model_counts": {
+          "codex": {
+            "other": 1
+          },
+          "grok": {
+            "other": 1
+          }
+        }
+      },
+      "hk": {
+        "n": 2,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 2,
+            "median_abs": 17.40681380238217,
+            "mean_abs": 17.40681380238217,
+            "median_signed": -17.40681380238217,
+            "grok_higher": 0,
+            "grok_lower": 2
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 2,
+            "median_abs": 17.409792974230253,
+            "mean_abs": 17.409792974230253,
+            "median_signed": -17.409792974230253,
+            "grok_higher": 0,
+            "grok_lower": 2
+          },
+          "d_base_delta_pp": {
+            "n": 2,
+            "median_abs": 6.309908066458717,
+            "mean_abs": 6.309908066458717,
+            "median_signed": 6.309908066458717,
+            "grok_higher": 2,
+            "grok_lower": 0
+          },
+          "composite_delta_pp": {
+            "n": 2,
+            "median_abs": 8.509908066458717,
+            "mean_abs": 8.509908066458717,
+            "median_signed": 8.509908066458717,
+            "grok_higher": 2,
+            "grok_lower": 0
+          },
+          "p1_spread_pct": {
+            "n": 2,
+            "median_abs": 27.70479594179949,
+            "mean_abs": 27.70479594179949,
+            "median_signed": -27.70479594179949,
+            "grok_higher": 0,
+            "grok_lower": 2
+          },
+          "t1_raw_spread_pct": {
+            "n": 2,
+            "median_abs": 17.74128055664079,
+            "mean_abs": 17.74128055664079,
+            "median_signed": -17.74128055664079,
+            "grok_higher": 0,
+            "grok_lower": 2
+          },
+          "t1_eligible_spread_pct": {
+            "n": 1,
+            "median_abs": 8.34585277140824,
+            "mean_abs": 8.34585277140824,
+            "median_signed": -8.34585277140824,
+            "grok_higher": 0,
+            "grok_lower": 1
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 2
+          },
+          "grok": {
+            "unresolved": 1,
+            "holding_return": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 2.1900919335412836,
+          "grok": 10.7
+        },
+        "baseline_available": {
+          "codex": 0,
+          "grok": 0
+        },
+        "strategy": {
+          "non_dividend": 2
+        },
+        "intersect_base_ranges": 1,
+        "intersect_v50_ranges": 2,
+        "triggered": 2,
+        "p1_only": 1,
+        "t1_only": 0,
+        "both": 1,
+        "sensitivity_count_eligible_only": 2,
+        "reinforce": 2,
+        "p1_main_driver": {
+          "valuation": 1,
+          "discount": 1
+        },
+        "model_counts": {
+          "codex": {
+            "dcf_fcff": 2
+          },
+          "grok": {
+            "profit_pe": 2
+          }
+        }
+      },
+      "a": {
+        "n": 3,
+        "stats": {
+          "v50_spread_pct": {
+            "n": 3,
+            "median_abs": 9.308807134894092,
+            "mean_abs": 30.863144120694734,
+            "median_signed": -9.308807134894092,
+            "grok_higher": 0,
+            "grok_lower": 3
+          },
+          "v50_unrounded_spread_pct": {
+            "n": 3,
+            "median_abs": 9.31124468394014,
+            "mean_abs": 30.85828621293739,
+            "median_signed": -9.31124468394014,
+            "grok_higher": 0,
+            "grok_lower": 3
+          },
+          "d_base_delta_pp": {
+            "n": 3,
+            "median_abs": 3.7281873842974695,
+            "mean_abs": 4.8970434605284305,
+            "median_signed": 3.7281873842974695,
+            "grok_higher": 3,
+            "grok_lower": 0
+          },
+          "composite_delta_pp": {
+            "n": 3,
+            "median_abs": 8.362942997287822,
+            "mean_abs": 7.065614127195097,
+            "median_signed": 8.362942997287822,
+            "grok_higher": 2,
+            "grok_lower": 1
+          },
+          "p1_spread_pct": {
+            "n": 3,
+            "median_abs": 22.029624960605105,
+            "mean_abs": 39.38660460420998,
+            "median_signed": -22.029624960605105,
+            "grok_higher": 0,
+            "grok_lower": 3
+          },
+          "t1_raw_spread_pct": {
+            "n": 3,
+            "median_abs": 79.0909090909091,
+            "mean_abs": 87.51762991726889,
+            "median_signed": -79.0909090909091,
+            "grok_higher": 0,
+            "grok_lower": 3
+          },
+          "t1_eligible_spread_pct": {
+            "n": 1,
+            "median_abs": 79.0909090909091,
+            "mean_abs": 79.0909090909091,
+            "median_signed": -79.0909090909091,
+            "grok_higher": 0,
+            "grok_lower": 1
+          }
+        },
+        "paired_t1_status": {
+          "codex": {
+            "holding_return": 3
+          },
+          "grok": {
+            "unresolved": 2,
+            "holding_return": 1
+          }
+        },
+        "mean_composite_pct": {
+          "codex": 3.3398605394715695,
+          "grok": 8.705
+        },
+        "baseline_available": {
+          "codex": 1,
+          "grok": 0
+        },
+        "strategy": {
+          "dividend": 1,
+          "non_dividend": 2
+        },
+        "intersect_base_ranges": 1,
+        "intersect_v50_ranges": 3,
+        "triggered": 3,
+        "p1_only": 0,
+        "t1_only": 1,
+        "both": 2,
+        "sensitivity_count_eligible_only": 3,
+        "reinforce": 2,
+        "p1_main_driver": {
+          "valuation": 2,
+          "discount": 1
+        },
+        "model_counts": {
+          "codex": {
+            "other": 1,
+            "dcf_fcff": 1,
+            "profit_pe": 1
+          },
+          "grok": {
+            "other": 1,
+            "profit_pe": 2
+          }
+        }
+      }
+    }
+  },
+  "current": [
+    {
+      "name": "美图公司",
+      "task_id": "HK-01357",
+      "batch_id": "1c84e4daabc64f0f81d91f086bb17e9a",
+      "method": "stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-18",
+      "valuation_date": "2026-12-20",
+      "currency": "HKD",
+      "request": {
+        "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/request.json",
+        "sha256": "b513f919d9cfb86b93a7395f1c1ab1a703205aabe579c6e0f64c92a90f7ff735"
+      },
+      "pack_sha256": "d27aa57a6b8160ac82266f5e4d7d0908c8dc98bff57214397cecf2105d5c977c",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/framework-snapshot/manifest.json",
+        "sha256": "e1550dc1913724374c7e9ea87c64576745d8d54eb7fc96a0bfbf376dbf5d8642"
+      },
+      "base_seal": {
+        "path": "output/research_queue/candidate-sealed/1c84e4daabc64f0f81d91f086bb17e9a-HK-01357.json",
+        "sha256": "5af302b7d19fab50945c103d8eca165d6077ed95132e695e899c5e56fd11dcff"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/dsh-review-route.json",
+        "sha256": "23b59a0c7a53a4be3dce7f8e43bc0f0d53f2060abc5c2d82939268aee8940d18"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "handoff": "investment-2026-12-19-handoff-r2",
+      "candidate_only": true,
+      "attempts": {
+        "codex": 1,
+        "grok": 1,
+        "dsh": 1
+      },
+      "dsh": {
+        "status": "completed",
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/dsh/queue-result.json",
+          "sha256": "a16bf664454164e402f1f125d13aa84cfc99aa9e0eef18ed5f624d4f1f3744e5"
+        },
+        "model": "deepseek-flash",
+        "reason": null,
+        "report": {
+          "path": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-dsh.md",
+          "sha256": "010b44fc59a68758a891a7225e4565eb902bb7c19874082a815e2023b9f6a8a4"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-dsh.json",
+          "sha256": "f271aba6056037c5f41f18f8ff0c6945b0485a55a0ff7c81c22cb7774c12642f"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/dsh-review-comparison.json",
+          "sha256": "b17714d59c34ad89c7d390f472c19867bec17a481ec033ceaed51a3a1f6aed82"
+        }
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-codex.md",
+          "sha256": "a5cd32dadddeccfd9d71365cba83aeae67686a519bf5316d8d87dcb07ffb9dcd"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-codex.json",
+          "sha256": "daa558464833d8aa6a53882d7fa05e4033721e87e94c785abc1cb8741137365a"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/codex/queue-result.json",
+          "sha256": "eb19458a35c8f4b06c159b14e9c7517a4fc699050f82c468e1dd9edfe615fed9"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/codex/runner/t1-review.json",
+          "sha256": "fb84511639197cba23698d2ad8509c5ce4cc35e949d9bd142ab73c2e493fe60a"
+        },
+        "model": "dcf_fcff",
+        "baseline": false,
+        "v50": 6.22,
+        "v50_unrounded": 6.219726710869529,
+        "v50_range": [
+          3.62,
+          8.98
+        ],
+        "discounts": {
+          "d_base": 0.04235636189105474,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.024888927437664243,
+          0.04235636189105474
+        ],
+        "d_base_pct": 4.235636189105474,
+        "composite_pct": 4.235636189105474,
+        "p1": 5.956,
+        "p1_unrounded": 5.956281715440479,
+        "t1_raw": 6.203,
+        "t1_eligible": 6.203,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "unknown",
+          "add": "unknown",
+          "holding": "normal"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "FY27合并收入52亿元，核心EBIT率24.5%，六年放慢，终值EBIT率21.5%、g=2%、WACC=8%。经营EV 194.088亿元，加基准权益桥45.773亿元。",
+        "capital": [
+          0.08
+        ],
+        "r22": {
+          "before": 0.04235636189105474,
+          "gap": "已查159202基金持仓与历史相对表现，同期限前瞻总回报和额外主动回报要求缺少可比依据，不再收紧。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0.1548023267889338,
+              0.2634449954290492
+            ],
+            "reason": "首年港元股东必要回报与基准除息余值的独立现金缺口，由9%–11%区间反算；个股风险取已证beta端。",
+            "p1_effect_if_removed": 0.26344499542904937,
+            "sizing": "6.219727与9%及11%港元股东回报能够支持的成本之差。按五年个股beta对应11%端，单独降低入场上限0.263445港元。"
+          }
+        },
+        "t1_purpose_reason": "股价≥6.203港元/股时，报告开始评估存量持仓应减持还是保留。模型中，首年FCFF扣息后余9.98845亿元人民币，足以支付两笔合计4.5121亿元的分配，留存只计入期末现金一次。从6.203港元起持有一年，要取得11%税费前港元回报，所需除息末值为6.764348港元，高于独立估得的中性末值6.490491港元。达标所需成熟EBIT率为23.0799%，刚超过已披露滚动年度的23.07619%，后者支持的末值为6.763713港元。前一格6.202港元所需末值6.763238仍获支持，故6.203是首个复评价格。较低价3.445仅需5.6324%的经营率，等到上沿8.980则已需41.0202%。固定分配等条件时，连续复评边界随支持末值同向变动，变动额为ΔS/1.11。增加分配时，正文另计股息增加和留存减少对除息末值的净影响。",
+        "holding": {
+          "years": 1.0,
+          "hurdle": 0.11,
+          "payouts": [
+            [
+              0.52,
+              0.05
+            ],
+            [
+              0.8,
+              0.067
+            ]
+          ],
+          "boundary": 6.2024278813033025,
+          "support_basis": "按两期已披露财报，(830.740+555.943−403.940)/(3858.738+2212.839−1812.888)≈23.076186%（百万元，分子按表内完整数复算）；将此率替换持续经营终值EBIT率同时保留融资权利计算，得S=6.763713395，中性21.5%得exit=6.490491151。",
+          "counter": "固定期限一年、11%回报、分配、税费、汇率与显性收入。若年报证实长期核心率上界提高，FCFF经权益和转股选择权重算后S上升，则连续持有边界上移；若渠道费或推理费压低可持续率，重算后的S下降则边界下降。固定其它输入时Δ边界=ΔS/1.11，同样向上取格可使T1持平，不能反向。分配增加另成一支，同时从留存现金和除息末值扣除资金，再算末值与分配的净影响；税费、支付时点或资本请求权改变都可能影响方向。",
+          "technical_check": {
+            "lower_required_exit": 3.702968446440732,
+            "previous_required_exit": 6.763238446440733,
+            "required_exit": 6.764348446440732,
+            "upper_required_exit": 9.846818446440732,
+            "support_exit": 6.763713394687398,
+            "supported_pv": 6.2024278813033025,
+            "direction": {
+              "base": {
+                "support_exit": 6.763713394687398,
+                "continuous": 6.2024278813033025,
+                "first_grid": 6.203
+              },
+              "lower": {
+                "support_exit": 5.763713394687398,
+                "continuous": 5.301526980402402,
+                "first_grid": 5.302
+              },
+              "higher": {
+                "support_exit": 7.763713394687398,
+                "continuous": 7.103328782204203,
+                "first_grid": 7.104
+              },
+              "per_unit": 0.9009009009009009
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            219
+          ],
+          "scenario": [
+            262
+          ],
+          "discount": [
+            389
+          ],
+          "counter": [
+            265
+          ]
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-research-grok.md",
+          "sha256": "6c93f8b9b4a0d99c0341eb9bfefb1f502be74211a3bacc440e792b26adcd1a1f"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/HK-01357/investment-01357-2026-12-20-price-map-grok.json",
+          "sha256": "15d9a47f4d4d4feefda60fcb8ca0cbae092fb2bf86003b2409daf5f010c573e4"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/grok/queue-result.json",
+          "sha256": "e4e1a1ad85556eb1aa964b5ad1f68293c3dce5d33bc6d91c0dc6951cf6387a68"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/1c84e4daabc64f0f81d91f086bb17e9a/execution/HK-01357/grok/runner/t1-review.json",
+          "sha256": "c67dbc39d94f8328c5bf70c47a5219d169696f1e90d0d76e268ffe3fca495cf7"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 4.624,
+        "v50_unrounded": 4.623606435541894,
+        "v50_range": [
+          2.449,
+          5.896
+        ],
+        "discounts": {
+          "d_base": 0.05,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.03,
+          0.09
+        ],
+        "d_base_pct": 5.0,
+        "composite_pct": 5.0,
+        "p1": 4.392,
+        "p1_unrounded": 4.392426113764799,
+        "t1_raw": 4.879,
+        "t1_eligible": null,
+        "t1_status": "unresolved",
+        "controls": {
+          "entry": "eligible",
+          "add": "eligible",
+          "holding": "normal"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "2027年收入57.694亿元，净利率20.4%，利润11.770亿元，11.5倍，加42.957亿元净财务与投资。第四季度与2027年影像增速用已披露的28.2%，广告在下半年继续-4.4%后持平。",
+        "capital": [
+          0.095
+        ],
+        "r22": {
+          "before": 0.05,
+          "gap": "没有与3.0006844627年持有期匹配的港元权益ETF前瞻收益率。机会成本未量化，d_base保持测量误差对应的0.05，不因缺口上调。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0.030416,
+              0.184795
+            ],
+            "reason": "每股剩余测量误差上沿约0.185港元，0.05乘基准价值可以盖住。区间0.03至0.09。不是高估值成长的上沿规则。",
+            "p1_effect_if_removed": 0.2311803217770947,
+            "sizing": "第三季度10亿元约数按0.5亿元收入误差、20.4%净利率和11.5倍资本化，约0.030港元。永久税率偏离3个百分点并资本化，约0.124港元。9月公司汇率0.863411与12月0.85591的桥差约0.010港元。期后回购现金按不超过0.80亿元的存量误差约0.021港元。上沿把四项相加为0.185港元。d_base取0.05，因为0.05乘未舍入基准价值约0.23港元，盖住上沿；区间0.03至0.09。幅度不由折扣反推。"
+          }
+        },
+        "t1_purpose_reason": "正文将股价≥4.879港元/股设为持有回报复评起点。每股经营现金约0.326港元可覆盖年分配0.117港元。按9.5%回报要求，4.878港元所需末值低于支持末值6.008118港元，4.879港元所需末值6.008500港元首次超过它，对应影像增速28.21%，已用尽28.2%的证据。较低价3.000港元和上沿5.896港元的反解也支持这一选点。关键冲突出在额外派息分支：若三个年末各增派0.02港元，累计分配由0.351增至0.411港元，除息末值等额降至5.948118港元。前两笔提前收到，末笔与期末扣款同日，按9.5%折现后连续复评边界净上移约0.0045港元。复算表称净影响不确定，与给定现金路径不符。",
+        "holding": {
+          "years": 3.0006844627,
+          "hurdle": 0.095,
+          "payouts": [
+            [
+              0.514715948,
+              0.05
+            ],
+            [
+              0.758384668,
+              0.067
+            ],
+            [
+              1.5167693361,
+              0.05
+            ],
+            [
+              1.7604380561,
+              0.067
+            ],
+            [
+              2.5160848734,
+              0.05
+            ],
+            [
+              2.7597535934,
+              0.067
+            ]
+          ],
+          "boundary": 4.878708773244545,
+          "support_basis": "S由2026-10-23的28.2%出发：第四季度同样28.2%，2027年28.2%，2028至2030年14%、7%、3%，广告持平，净利率0.204，2030年利润×11.5，加6月30日桥和三年利润、减开支票息与六笔股息。exit与S相同。1个百分点的增速变化约改变S 0.036港元。",
+          "counter": "单独令支持的除息末值S下降，则T1下移，取整后可以持平。单独令S上升，则T1上移，取整后可以持平。2027年影像增速低于28.2%时，支持的除息末值S下降，则T1下移，取整后可以持平。该增速高于28.2%时，支持的除息末值S上升，则T1上移，取整后可以持平。毛利率下滑并降低2030年正常化利润时，支持的除息末值S下降，则T1下移，取整后可以持平。渠道与算力成本回落使正常化利润高于基准时，支持的除息末值S上升，则T1上移，取整后可以持平。2028年至2030年不衰减而维持28.2%时，支持的除息末值S上升，则T1上移，取整后可以持平。另行派息与期末现金联动：变前六笔合计每股0.351港元且已从期末现金扣除；若三年末各再派0.02港元，分配增加0.06港元，期末现金按0.85591同时减少等额人民币，净影响不确定，本轮不改报价。",
+          "technical_check": {
+            "lower_required_exit": 3.5413471177520877,
+            "previous_required_exit": 6.0071872862464755,
+            "required_exit": 6.008500300180711,
+            "upper_required_exit": 7.343835471298279,
+            "support_exit": 6.008117915392775,
+            "supported_pv": 4.878708773244544,
+            "direction": {
+              "base": {
+                "support_exit": 6.008117915392775,
+                "continuous": 4.878708773244544,
+                "first_grid": 4.879
+              },
+              "lower": {
+                "support_exit": 5.008117915392775,
+                "continuous": 4.117102232806571,
+                "first_grid": 4.118
+              },
+              "higher": {
+                "support_exit": 7.008117915392775,
+                "continuous": 5.6403153136825175,
+                "first_grid": 5.641
+              },
+              "per_unit": 0.7616065404379735
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            215
+          ],
+          "scenario": [
+            314
+          ],
+          "discount": [
+            382
+          ],
+          "counter": [
+            317
+          ]
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": 0.764363810894526,
+        "d_base_range_overlap": true,
+        "composite_delta_pp": 0.764363810894526,
+        "v50_spread_pct": 34.515570934256054,
+        "v50_unrounded_spread_pct": 34.52111025406874,
+        "p1_spread_pct": 35.61020036429873,
+        "t1_raw_spread_pct": 27.136708341873334,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -1.5224143444427303,
+        "discount_contribution": -0.041441257232949835,
+        "dominant": "valuation",
+        "reinforce": true
+      },
+      "diagnosis": {
+        "extra_cash_pv_net": 0.004481744128546052,
+        "issue": "提前增派与期末现金等额减少的净方向可以计算。利润率和倍数上可能重复反映渠道成本。",
+        "grok_lines": [
+          84,
+          92,
+          112,
+          231,
+          255,
+          317,
+          375
+        ]
+      }
+    },
+    {
+      "name": "海康威视",
+      "task_id": "SZ-002415",
+      "batch_id": "7870eb33f3c24df7963831c8e7bd9a1f",
+      "method": "stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-20",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/request.json",
+        "sha256": "73f7a70eeba83d8303c6536846cc1feff11b9cce077ef0917152e453ff674f3a"
+      },
+      "pack_sha256": "a4ec2f4f80951582cc0033be67c198685dfdbb3db1178c38a4b26ce7d763732c",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/framework-snapshot/manifest.json",
+        "sha256": "df3269f6da9e00e4b24890ff039e176ffd686c25ba8692dc7a61c70b8b9adeeb"
+      },
+      "base_seal": {
+        "path": "output/research_queue/candidate-sealed/7870eb33f3c24df7963831c8e7bd9a1f-SZ-002415.json",
+        "sha256": "29fe08f57c0f50c5c9153cb3cc4e81fd91d4d61433e8b333a9440d485305e189"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/dsh-review-route.json",
+        "sha256": "2ba69d7146c5f2d657792a6dc511873e880dd52e90ce26d73485d1a1e4f679de"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "handoff": "investment-2026-12-19-handoff-r2",
+      "candidate_only": true,
+      "attempts": {
+        "codex": 1,
+        "grok": 1,
+        "dsh": 1
+      },
+      "dsh": {
+        "status": "completed",
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/dsh/queue-result.json",
+          "sha256": "62258cf18ea7f39d19b03b30764f8a5a0e72a3edee7e250f55de66474956c4bc"
+        },
+        "model": "deepseek-flash",
+        "reason": null,
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-research-dsh.md",
+          "sha256": "e813123ad18ef0af31e00eb167ec89de133e8a8aa9d25fd750177494ce9caeb6"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-price-map-dsh.json",
+          "sha256": "d812b0310634b2fd91d603573b57d930235dfbc656e7fd1c2f90caa2d2b9e2c6"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/dsh-review-comparison.json",
+          "sha256": "9a04e5c006e87c70adf034fce52c65ff41bac901ee47a82babac4116d54945f6"
+        }
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-research-codex.md",
+          "sha256": "994f34087f7e28a38672619831a43d66e713ba4f8bbef2c96c975706fa2489d5"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-price-map-codex.json",
+          "sha256": "857cf7b25b6fab4599d106fbee13053c21638f67ea1d74e07e8c5d24fd230464"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/codex/queue-result.json",
+          "sha256": "b9073477cd593546df1202f7692180dc0961cbfb29e8554287f23ccf523d9e84"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/codex/runner/t1-review.json",
+          "sha256": "e47d612345beeac9364ae7f7a099d4b59de274064775392a91e227985cc1e89d"
+        },
+        "model": "other",
+        "baseline": false,
+        "v50": 34.19,
+        "v50_unrounded": 34.19454256473254,
+        "v50_range": [
+          26.36,
+          42.33
+        ],
+        "discounts": {
+          "d_base": 0.0019705700271217754,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0,
+          0.0019705700271217754
+        ],
+        "d_base_pct": 0.19705700271217755,
+        "composite_pct": 0.19705700271217755,
+        "p1": 34.13,
+        "p1_unrounded": 34.12715982406334,
+        "t1_raw": 31.66,
+        "t1_eligible": 31.66,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "unknown",
+          "add": "unknown",
+          "holding": "normal"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "归母利润修复且备货减慢回款，预计未来三个日历年新股东依次取得1.35、1.40、1.45元，稳态扩张2%。",
+        "capital": [
+          0.0619
+        ],
+        "r22": {
+          "before": 0.0019705700271217754,
+          "gap": "指数与可投资ETF风险不同，缺同期限前瞻现金及除息末值、净税费和主动要求，未量化。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0,
+              0.06738274066920169
+            ],
+            "reason": "以三次中期款延迟0.75年的纯时点误差上界计入。",
+            "p1_effect_if_removed": 0.0673827406692017,
+            "sizing": "章程原则年度、可选中期，以三笔0.55/0.56/0.58元各延后0.75年的现值差为误差上限。现金质量警惕取上限，每股约0.06738元。"
+          }
+        },
+        "t1_purpose_reason": "股价≥31.66元/股（CNY）是开始评估是否减仓或退出的条件。母公司在较弱回款情景下可逐笔支付0.75元和0.40元，累计可用1.26254元/股。由后续股息独立折现的一年末除息价值为34.920982元；按近十二个月实派、盈利及母公司现金支持的年股息1.30元折算，可支持的除息值为32.426626元。从31.66元继续持有一年要取得6.19%税前回报，需除息值32.434449元，对应年股息1.300314元，首次超过已验证规模。前一报价31.65元仅需1.299888元，较低价26.36元需1.074681元，上沿42.33元需1.754558元。反证方向一致：固定首年分配时，可持续股息下调或落实上调，除息值和连续边界随之同向变化；若第0.66年多派0.10元并按同一收益率扣减期末留存，两端现值恰好抵消。",
+        "holding": {
+          "years": 1.0,
+          "hurdle": 0.0619,
+          "payouts": [
+            [
+              0.41,
+              0.75
+            ],
+            [
+              0.66,
+              0.4
+            ]
+          ],
+          "boundary": 31.65263287709826,
+          "support_basis": "以实际TTM普通支付1.30元为可举证边界，由TTM归母盈利×最近完整年度派息率约1.441元及母公司滚动CFO减购建约1.706元复核。后续曲线固定比例，系数=基准一年后除息值/1.40，S=系数×1.30。",
+          "counter": "若正式报告显示库存继续占款且不能调价，下一年度可维持的普通股息降低，固定后续增长时S下降，连续边界随之下降。若现金回款和可派利润同步改善并落实更高年度普通股息，S上升，连续边界随之上升。仅变S时每元影响1/1.0619，同向取整可以持平。若仅在0.66年多派0.10，按同一收益率扣减期末留存0.10×1.0619^0.34，毛额净影响为零；如改动影响再投资项目或个人税，需重核两端现金，方向待证。",
+          "technical_check": {
+            "lower_required_exit": 26.806378979494873,
+            "previous_required_exit": 32.423829979494876,
+            "required_exit": 32.434448979494874,
+            "upper_required_exit": 43.76492197949487,
+            "support_exit": 32.42662583168552,
+            "supported_pv": 31.652632877098263,
+            "direction": {
+              "base": {
+                "support_exit": 32.42662583168552,
+                "continuous": 31.652632877098263,
+                "first_grid": 31.66
+              },
+              "lower": {
+                "support_exit": 31.42662583168552,
+                "continuous": 30.710924618316835,
+                "first_grid": 30.72
+              },
+              "higher": {
+                "support_exit": 33.42662583168552,
+                "continuous": 32.594341135879695,
+                "first_grid": 32.6
+              },
+              "per_unit": 0.9417082587814295
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            173
+          ],
+          "scenario": [
+            240
+          ],
+          "discount": [
+            303
+          ],
+          "counter": [
+            243
+          ]
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-research-grok.md",
+          "sha256": "973d9361e489902f3d1b75d0fd6fb8871643db753623e17087518f3c92493b30"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SZ-002415/investment-002415-2026-12-20-price-map-grok.json",
+          "sha256": "971f49bce1b2de6b2e0bd46bb5050c7ade8001546aeb657c12c35dbed0375875"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/grok/queue-result.json",
+          "sha256": "361465fa9bee7e502f1d5bd82f4710068a12e14d5bc7f74f117c1b5a772f4f9a"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/7870eb33f3c24df7963831c8e7bd9a1f/execution/SZ-002415/grok/runner/t1-review.json",
+          "sha256": "4d77c537627c26661d180917ff5315d74b0e2892950cd5ab398ef823774a4c32"
+        },
+        "model": "other",
+        "baseline": false,
+        "v50": 19.65,
+        "v50_unrounded": 19.648551274815937,
+        "v50_range": [
+          8.9,
+          38.19
+        ],
+        "discounts": {
+          "d_base": 0.0856,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.05,
+          0.17
+        ],
+        "d_base_pct": 8.56,
+        "composite_pct": 8.56,
+        "p1": 17.97,
+        "p1_unrounded": 17.966635285691694,
+        "t1_raw": 12.18,
+        "t1_eligible": null,
+        "t1_status": "unresolved",
+        "controls": {
+          "entry": "eligible",
+          "add": "blocked",
+          "holding": "normal"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "2026年归母净利润取前三季度实际加2025年第四季度持平，共17,787,633,411.81元。普通派息率60%，2026年中期0.55元已支付，买入者只收末期。其后全年股息增长2%，中期45%、末期55%。权益成本8.2%。",
+        "capital": [
+          0.082
+        ],
+        "r22": {
+          "before": 0.0856,
+          "gap": "冻结材料没有与两年持有期、人民币、红利风险可比的ETF前瞻期望收益。近5、20、60日涨跌和TTM股息率都不是前瞻回报，不能用来收紧d_base。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              1.681762490405192,
+              3.363524980810384
+            ],
+            "reason": "独立测算60%对55%的每股现值损失约1.6818元，对准未舍入基准价值的8.56%。上下界覆盖约5至10个百分点的派息误差，不覆盖已经放进低情景的增长、利润和折现率。",
+            "p1_effect_if_removed": 1.6819159891242441,
+            "sizing": "先在同一利润、同一8.2%折现率和同一2%增长下，把派息率从60%改到55%和50%，每股价值分别下降1.681762490405192075207596405364339326452913548673元和3.363524980810384150415192810728678652905827097350元。d_base取0.0856，因为0.0856乘未舍入基准价值约1.6819159891242441942565925812191646277861090472261元，对准5个百分点那一端，而不是先定P1再倒推损失。区间0.05到0.17对应约1至3.3元的每股剩余损失。"
+          }
+        },
+        "t1_purpose_reason": "正文明确将人民币股价≥12.18元/股用于启动减仓或退出评估，但持有首年的股息口径冲突。按四笔股息复算，母公司半年末现金扣除已付中期股息后为2.3529元/股，可覆盖两年所需的1.8275元/股。50%派息、零增长支持的除息末值为12.2877元，高于10.00元和12.17元所需末值，略低于12.18元所需的12.2902元，也低于38.19元所需的42.7408元。基准路径的独立除息末值为20.4685元，单独改变支持末值时的反证方向也一致。但正文称未来12个月只收2026年末期股息，复算却还计入第0.6653年、即2027-08-20的0.436691元/股。该笔现值约0.4144元/股，足以改变最早复评档位。",
+        "holding": {
+          "years": 2.0,
+          "hurdle": 0.082,
+          "payouts": [
+            [
+              0.4079397672826831,
+              0.42042458886453243
+            ],
+            [
+              0.6652977412731006,
+              0.4366910649890396
+            ],
+            [
+              1.4099931553730323,
+              0.5337335238754928
+            ],
+            [
+              1.6673511293634498,
+              0.4366910649890396
+            ]
+          ],
+          "boundary": 12.177840673483654,
+          "support_basis": "支持路径固定2026-10-17已披露的前三季度归母净利润12,911,386,245.87元，加2025年第四季度归母净利润4,876,247,165.94元且不再上修，得到滚动归母净利润17,787,633,411.81元。普通派息率取50%，靠近2024年已实施0.70元除以2024年归母净利润所得53.56%，并高于2026年10月章程30%现金分红下限。全年每股普通股息=0.50×17,787,633,411.81/9,164,871,550=0.97042458886453242217017215042146444485629479444259元。已于2026-08-20支付的中期0.55元不计入2026-12-20买入者。2026年末期=0.42042458886453242217017215042146444485629479444259元，其后年度在零增长下按45%中期、55%末期拆分，支付日沿用2026-05-14与2026-08-12实施公告的5月18日、8月20日窗口，此为时点假设。H=2、h=0.082。2028-12-20之后的首笔是2029-05-18的末期0.53373352387549283219359468273180544467096213694342元和2029-08-20的中期0.43669106498903958997657746768965900018533265749917元，零增长两笔永续S=12.287703908259364526022981142082188311310623172543元。独立预计除息末值exit=20.468506070195147135711898943079246266760063325341元，用的是基准60%派息、2%股息增长、同一折现率在同一日的剩余股息现值，高于S。差额来自派息率和增长率，不来自把现价或P1倒推进S。",
+          "counter": "年末分红预案低于支持路径时，应单独重算支持末值。支持的除息末值S下降，则T1下移。年报确认派息与增长好于支持路径时，应单独重算支持末值。支持的除息末值S上升，则T1上移。同一取整规则下连续边界同向，报价可以持平。利润变化不能直接断定复评起点。若另行提高派息同时减少留存，期末除息价值与各期分配需按新现金路径重算，净方向本轮未改报价。存储涨价先进入毛利率和可分配现金，再决定S，不能由利润变化直接改写报价。反证不改本轮报价，不增加价格档位。",
+          "technical_check": {
+            "lower_required_exit": 9.738053563635884,
+            "previous_required_exit": 12.278524643635885,
+            "required_exit": 12.290231883635885,
+            "upper_required_exit": 42.74076312363589,
+            "support_exit": 12.287703908259365,
+            "supported_pv": 12.177840673483656,
+            "direction": {
+              "base": {
+                "support_exit": 12.287703908259365,
+                "continuous": 12.177840673483656,
+                "first_grid": 12.18
+              },
+              "lower": {
+                "support_exit": 11.287703908259365,
+                "continuous": 11.32366838351608,
+                "first_grid": 11.33
+              },
+              "higher": {
+                "support_exit": 13.287703908259365,
+                "continuous": 13.032012963451232,
+                "first_grid": 13.04
+              },
+              "per_unit": 0.8541722899675757
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            211
+          ],
+          "scenario": [
+            287
+          ],
+          "discount": [
+            345
+          ],
+          "counter": [
+            290
+          ]
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": 8.362942997287822,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": 8.362942997287822,
+        "v50_spread_pct": 73.99491094147582,
+        "v50_unrounded_spread_pct": 74.03085900058485,
+        "p1_spread_pct": 89.92765720645521,
+        "t1_raw_spread_pct": 159.93431855500822,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -13.90909091548283,
+        "discount_contribution": -2.251433622888815,
+        "dominant": "valuation",
+        "reinforce": true
+      },
+      "diagnosis": {
+        "ddm": {
+          "codex_at_619bp": 34.19454256473253,
+          "codex_at_820bp": 23.303780183394117,
+          "grok_at_619bp": 28.82788644099835,
+          "grok_at_820bp": 19.648551274815933,
+          "v50_delta_c_minus_g": 14.545991289916596,
+          "ke_contribution": 10.035048773760414,
+          "ke_share_pct": 68.98841456557722,
+          "dividend_path_contribution": 4.510942516156183,
+          "source_lines": {
+            "codex": [
+              116,
+              118,
+              123,
+              127
+            ],
+            "grok": [
+              92,
+              94,
+              96,
+              98,
+              100
+            ]
+          },
+          "method": "两条分配路径均按原年度和支付时点重算，仅替换资本成本，再平均两种替换顺序。"
+        },
+        "first_year_disputed_pv": 0.41438400808142895,
+        "issue": "持有路径的首年收息笔数冲突",
+        "grok_lines": [
+          38,
+          191,
+          254
+        ]
+      }
+    },
+    {
+      "name": "联想集团",
+      "task_id": "HK-00992",
+      "batch_id": "b695ac0da33f4a10bf46ce39426b6449",
+      "method": "stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-18",
+      "valuation_date": "2026-12-20",
+      "currency": "HKD",
+      "request": {
+        "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/request.json",
+        "sha256": "6c0261d64282056e9d19a44a0255b8f6b20874cc62a4c1e548b76cf6e3768e51"
+      },
+      "pack_sha256": "79a1e4c2d0256d5c69dd7ad4fedbc301f69699e7e4d7093da667c4b7040af0d7",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/framework-snapshot/manifest.json",
+        "sha256": "421d6b67e0c08f530b362e63d411aa304308694f7a8d810e2946e5e20dee3252"
+      },
+      "base_seal": {
+        "path": "output/research_queue/candidate-sealed/b695ac0da33f4a10bf46ce39426b6449-HK-00992.json",
+        "sha256": "49ae76a26e579946756f0ddde229c5eda0681fe9adaab2231c5c4acedb2af111"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/dsh-review-route.json",
+        "sha256": "04be01f9cbdb8a5ee73aa1aa602957705991c4ca2b91ad1a7dc4bc40cf1af24e"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct"
+      ],
+      "route_status": "triggered",
+      "handoff": "investment-2026-12-19-handoff-r2",
+      "candidate_only": true,
+      "attempts": {
+        "codex": 1,
+        "grok": 1,
+        "dsh": 1
+      },
+      "dsh": {
+        "status": "completed",
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/dsh/queue-result.json",
+          "sha256": "426bd03da829ef40ed9fa0e78508490852d385221069e3e2853f3221b98b19cf"
+        },
+        "model": "deepseek-flash",
+        "reason": null,
+        "report": {
+          "path": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-research-dsh.md",
+          "sha256": "85ee23704850352f4fee43de227b1c661966d8b977b15a8e9b23f2ee967301c0"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-price-map-dsh.json",
+          "sha256": "5b89b85c3b538176bcbc4e138718553051aecc3bbd2ef5477fceb0cbc07933e4"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/dsh-review-comparison.json",
+          "sha256": "b87d5befba40da7c94b74f751796f12b167b67c5f28886f8e4fb209b111cf534"
+        }
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-research-codex.md",
+          "sha256": "0e9647cd9ce81c51f0af76e5a3a235e07759615d20fdbe0703a20f9ca0798ed1"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-price-map-codex.json",
+          "sha256": "6d5af1dd9ea2dc0c4584e610cb554fe9e9da62f779cc35514b0c6fa2538ae172"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/codex/queue-result.json",
+          "sha256": "54493ec0183e365c61a475836b6f4958d76e1f25f8f0b2e916011240ef5e9998"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/codex/runner/t1-review.json",
+          "sha256": "46fb1d4736e8561ecef7c78595cdb4096f7b38093b414f8ed9968a45edfe0555"
+        },
+        "model": "dcf_fcff",
+        "baseline": false,
+        "v50": 25.238,
+        "v50_unrounded": 25.237666195017425,
+        "v50_range": [
+          18.326,
+          34.12
+        ],
+        "discounts": {
+          "d_base": 0.0014454767797709332,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0,
+          0.0014454767797709332
+        ],
+        "d_base_pct": 0.1445476779770933,
+        "composite_pct": 0.1445476779770933,
+        "p1": 25.201,
+        "p1_unrounded": 25.201185734556915,
+        "t1_raw": 27.405,
+        "t1_eligible": 27.405,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "PC保持规模，服务增长约一成后趋缓，ISG从本期约9.4%分部利润率回归7.5%；按内部交易抵销、总部费用和资本实际投入归到三个业务。",
+        "capital": [
+          0.10833838700000001,
+          0.115288387,
+          0.118276684
+        ],
+        "r22": {
+          "before": 0.0014454767797709332,
+          "gap": "恒生科技持仓包含本股和平台，缺同风险同期限成分现金流及预期回报，机会成本未量化。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0,
+              0.03648046046050753
+            ],
+            "reason": "只计9月至估值日投资组合重估残余，按年报5%价格压力和中报归母重估比例映射取上界。",
+            "p1_effect_if_removed": 0.03648046046050753,
+            "sizing": "年报5%股价冲击×中报两类投资23.78032亿美元×归母比例0.062494/0.124431×每亿美元换算，选择单项上端0.03648046港元。"
+          }
+        },
+        "t1_purpose_reason": "股价≥27.405港元/股是开始评估继续持有、减仓或退出的价格条件。按一年持有期，每股可用现金2.537港元覆盖两笔合计0.427港元的预计分配。扣除分配、计入留存并重估权证和转债后，基准除息末值为27.48437港元。要从T1取得11.672609%的回报，除息末值须达30.163602港元，对应ISG长期经营率9.13007%，刚超过6月已实现、9月再次达到的9.12962%。长期超过该水平仍需跨代订单和回款证据。较低价25.238港元仅需7.65766%，等到上沿34.120港元则已需13.70248%。按报告的0.001港元步长，27.405是所需末值首次超过证据支持末值30.162868港元的一格。固定其他条件时，支持末值升降与连续边界同向；若改变派息，净方向取决于重算后的分配、留存及期权索偿。",
+        "holding": {
+          "years": 1.0,
+          "hurdle": 0.11672609152769316,
+          "payouts": [
+            [
+              0.65,
+              0.337
+            ],
+            [
+              1,
+              0.09
+            ]
+          ],
+          "boundary": 27.40434250193461,
+          "support_basis": "6月季ISG利润/收入=(1.867958−1.091020)/(19.854887−11.344809)=9.12962255%；终值分部收入与税后利润贴到一年后，替代基准7.5%，并重估同一组权利。",
+          "counter": "订单转交付且服务回款持续改善，能支持更高的长期ISG经营率时，S上升，连续起点上移。若降价侵蚀经营率，固定其他量，S下降，连续起点下移。ΔB=ΔS/(1+h)，每股S变动1港元对应边界同向0.895475港元，向上取格可以持平。额外派息需同时扣除留存现金并重算索偿，净变化未定。",
+          "technical_check": {
+            "lower_required_exit": 27.743656411288693,
+            "previous_required_exit": 30.162485125537675,
+            "required_exit": 30.163601851629203,
+            "upper_required_exit": 37.66241755623766,
+            "support_exit": 30.162867606384452,
+            "supported_pv": 27.404342501934607,
+            "direction": {
+              "base": {
+                "support_exit": 30.162867606384452,
+                "continuous": 27.404342501934607,
+                "first_grid": 27.405
+              },
+              "lower": {
+                "support_exit": 29.162867606384452,
+                "continuous": 26.508867767721146,
+                "first_grid": 26.509
+              },
+              "higher": {
+                "support_exit": 31.162867606384452,
+                "continuous": 28.29981723614807,
+                "first_grid": 28.3
+              },
+              "per_unit": 0.8954747342134627
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            238
+          ],
+          "scenario": [
+            299
+          ],
+          "discount": [
+            472
+          ],
+          "counter": [
+            302
+          ]
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-research-grok.md",
+          "sha256": "d33299c717d57e4e40319005e3357db208cfe6c6e7919b9127392c78672dc10a"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/HK-00992/investment-00992-2026-12-20-price-map-grok.json",
+          "sha256": "8f08e38235ced697824a093a13851b48d87448c4a1ee7abcfa63ed2df48b4c9b"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/grok/queue-result.json",
+          "sha256": "ffe3fe4fe7a3069ad9ed8ce08c86b5616624d1f01a9233cb6f8c36db009dc842"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/b695ac0da33f4a10bf46ce39426b6449/execution/HK-00992/grok/runner/t1-review.json",
+          "sha256": "290222f97ecc764bb24c5afc16511e449fd3cc5628d74658da62df4237758811"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 25.163,
+        "v50_unrounded": 25.16256206317261,
+        "v50_range": [
+          14.75,
+          32.893
+        ],
+        "discounts": {
+          "d_base": 0.12,
+          "r_chip": 0.0,
+          "r_v5": 0.05,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.08,
+          0.16
+        ],
+        "d_base_pct": 12.0,
+        "composite_pct": 16.4,
+        "p1": 21.036,
+        "p1_unrounded": 21.0359018848123,
+        "t1_raw": 25.294,
+        "t1_eligible": 25.294,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "normal"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "基准收入1,100亿美元低于上半年年化1,143.61亿美元，净利率3.9%低于上半年权证调整前4.105%，倍数10来自11%要求、3%增长和15%再投资回报。",
+        "capital": [
+          0.11
+        ],
+        "r22": {
+          "before": 0.12,
+          "gap": "没有读到与一年持有期匹配、以港元计价的个人电脑或服务器 ETF 前瞻回报，不能把 d_base 再收紧到量化上限。0.12 保持为下半年预测误差的初始折扣。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0.11867254145435076,
+              4.85628776183925
+            ],
+            "reason": "下半年没有报表。基准已经比上半年年化淡出，12%再覆盖剩余的预测误差。低情景是单独的压力，不替代这项基准路径折扣。",
+            "p1_effect_if_removed": 2.8685320752016774,
+            "sizing": "下沿是下半年利润再少 10% 的一年现金，约 0.119 港元/股。上沿是下半年回到 FY2025/26 调整后下半年 1,147.650 百万美元的缺口 794.943 百万美元，按基准 10 倍资本化后约 4.856 港元/股。区间不由 12% 折扣倒算。"
+          },
+          "r_v5": {
+            "loss_bounds": [
+              0.2709454287148257,
+              0.5418908574296514
+            ],
+            "reason": "存货六个月增加88.704亿美元，逾期应收上升。5%只覆盖尚未计入利润的变现尾部。油价情景不适用，不把这项当成油价折扣。",
+            "p1_effect_if_removed": 1.1071527307795948,
+            "sizing": "存货增加 8870.404 百万美元的 5% 与 10%，折合 0.271 至 0.542 港元/股。逾期应收增加约 769.585 百万美元，每股大约落在该区间内。利润表已确认 175 百万美元准备，这里只衡量尚未落账的尾部，不把 5% 折扣换算成损失。"
+          }
+        },
+        "t1_purpose_reason": "股价≥25.294港元/股时，开始评估是否减仓或退出。从该价续持一年，两笔预期股息合计0.427港元/股，上半年经营现金1.216港元/股可覆盖。要取得11%回报，除息末值须达27.635572港元，高于中央估计25.948787港元。按10倍市盈率和同一权益桥，达标需全年权证调整前归母利润4694.816百万美元，首次略超已披露半年利润年化的4694.814百万美元。较低价24.294港元所需利润仍在证据范围内，V50上沿32.893港元则需6075.553百万美元。固定分配时，复评边界随支持末值同向变动；若少派息，留存和除息末值也须重算，净方向未定。",
+        "holding": {
+          "years": 1.0,
+          "hurdle": 0.11,
+          "payouts": [
+            [
+              0.6242299794661191,
+              0.337
+            ],
+            [
+              0.9691991786447639,
+              0.09
+            ]
+          ],
+          "boundary": 25.29399007712657,
+          "support_basis": "2026-04-01 至 2026-09-30 法定归母亏损 1,248.458 百万美元加回权证亏损 3,595.865 百万美元，得 2,347.407 百万美元。年化 4,694.814 百万美元，即 46.94814 个亿元单位。乘 PE 10 再加权益调整 -17.105080，除以 12,826,044,682 股并乘 7.8354，得 S=27.635561 港元。中央末值 25.948787 港元使用淡出后的 44.187 亿美元，低于该界限。收入或利润再高一点就超出已披露上半年，需要三季报或签约台账。S 不是由 25.294 港元倒算。",
+          "counter": "经营变差时，下半年权证调整前利润低于已披露上半年所支持的年化。可支持的除息末值S下降，则T1下移。经营出现新的正式报表并证明年化利润高于该已实现水平时，可支持的除息末值S上升，则T1上移。报价最小单位可以令T1在相邻格保持不动。每股把S变动1港元只检验方向，连续边界同向变动1/1.11港元，不形成新报价。库存损失先改支持利润，再改S，不能由利润涨跌直接指定T1。派息若低于0.337港元和0.09港元，留存会变化，必须同时重算末值，净影响本轮不确定，不改报价。",
+          "technical_check": {
+            "lower_required_exit": 26.525572115255628,
+            "previous_required_exit": 27.63446211525563,
+            "required_exit": 27.63557211525563,
+            "upper_required_exit": 36.07046211525563,
+            "support_exit": 27.635561100866123,
+            "supported_pv": 25.293990077126573,
+            "direction": {
+              "base": {
+                "support_exit": 27.635561100866123,
+                "continuous": 25.293990077126573,
+                "first_grid": 25.294
+              },
+              "lower": {
+                "support_exit": 26.635561100866123,
+                "continuous": 24.39308917622567,
+                "first_grid": 24.394
+              },
+              "higher": {
+                "support_exit": 28.635561100866123,
+                "continuous": 26.194890978027473,
+                "first_grid": 26.195
+              },
+              "per_unit": 0.9009009009009009
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            185
+          ],
+          "scenario": [
+            277
+          ],
+          "discount": [
+            343
+          ],
+          "counter": [
+            280
+          ]
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": 11.855452322022908,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": 16.255452322022908,
+        "v50_spread_pct": 0.298056670508286,
+        "v50_unrounded_spread_pct": 0.29847569439176674,
+        "p1_spread_pct": 19.799391519300247,
+        "t1_raw_spread_pct": 8.34585277140824,
+        "t1_eligible_spread_pct": 8.34585277140824,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -0.06889131239421573,
+        "discount_contribution": -4.096392537350399,
+        "dominant": "discount",
+        "reinforce": true
+      },
+      "diagnosis": {
+        "grok_lines": [
+          74,
+          94,
+          234,
+          345
+        ],
+        "issue": "存货尾部5%与已量化损失之间缺少推导。单独移除此项只作敏感性测试。",
+        "p1_without_r_v5": 22.143054615591897,
+        "spread_without_r_v5_pct": 13.81023348236463,
+        "p1_if_stated_loss_ceiling_subtracted": 21.601163758162244
+      }
+    },
+    {
+      "name": "浪潮信息",
+      "task_id": "SZ-000977",
+      "batch_id": "1ba448cfa2aa4fe48de55418425416b2",
+      "method": "stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-20",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/request.json",
+        "sha256": "bf21ff045e1b7d9fe0b05f6515099f2f2c1345e1ddb3151c10d0b29e609d3ab5"
+      },
+      "pack_sha256": "942516845919d8c22a44eb8386dc26252564010a45e8d4aeb109f56c24d89d26",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/framework-snapshot/manifest.json",
+        "sha256": "a8f5fb2eb1bfd3af2e3e35fc536fc17dfcc50b27adb6503718253629e8f76ce9"
+      },
+      "base_seal": {
+        "path": "output/research_queue/candidate-sealed/1ba448cfa2aa4fe48de55418425416b2-SZ-000977.json",
+        "sha256": "777d7a016b98f6a77b3dac315394388d772ac2d803e2f840e4d7d7faf8385303"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/dsh-review-route.json",
+        "sha256": "fdc39c024a71b0465ae85ba578cf6d2269d495758cb783879b77937c7e4fd234"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "handoff": "investment-2026-12-19-handoff-r2",
+      "candidate_only": true,
+      "attempts": {
+        "codex": 1,
+        "grok": 1,
+        "dsh": 1
+      },
+      "dsh": {
+        "status": "completed",
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/dsh/queue-result.json",
+          "sha256": "896037f9a551c5512e0e37759a07b6349ae61519eccdeed21fde0f437b7d20a7"
+        },
+        "model": "deepseek-flash",
+        "reason": null,
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-research-dsh.md",
+          "sha256": "59bd245d3024bbc242083d26af0a8513febd67037a6a9ee1f7e137520f0fca87"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-price-map-dsh.json",
+          "sha256": "6d36f98ac1d8dfa25363dcb7e97fe996020cb5bb2cef27c190f446e6e8b29f14"
+        },
+        "comparison": {
+          "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/dsh-review-comparison.json",
+          "sha256": "f2e224b01b09bc2db30e05447779864fec48534dd50efa3dcf9c519921c90dea"
+        }
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-research-codex.md",
+          "sha256": "fa02fa2d674af1d9e4524f3fe1fa36b9dd04c90c0dde2d7b374f4400dc608570"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-price-map-codex.json",
+          "sha256": "7df8e504de0525e1745045b550b4c1df0f849c6f13810a84118f53786b3face0"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/codex/queue-result.json",
+          "sha256": "3957cd1ca4cd7f2b332ed6844609bc789d97c3ff1a3dd71db57307278a60066f"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/codex/runner/t1-review.json",
+          "sha256": "033223fe8c8d2ea1e5744959450f23e3cdc2db3e79366c06220f38db7f81e41d"
+        },
+        "model": "dcf_fcff",
+        "baseline": false,
+        "v50": 39.22,
+        "v50_unrounded": 39.220642177782125,
+        "v50_range": [
+          22.46,
+          54.55
+        ],
+        "discounts": {
+          "d_base": 0.012718126157025306,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0,
+          0.012718126157025306
+        ],
+        "d_base_pct": 1.2718126157025307,
+        "composite_pct": 1.2718126157025307,
+        "p1": 38.72,
+        "p1_unrounded": 38.72182910260555,
+        "t1_raw": 41.53,
+        "t1_eligible": 41.53,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "保留上半年服务器毛利改善的一部分。按交付恢复、一年内资金占用正常化一部分、研发及设备持续投入推算。Q4释放资金，2027年起随收入再次占用。",
+        "capital": [
+          0.0933750161398114
+        ],
+        "r22": {
+          "before": 0.012718126157025306,
+          "gap": "512720的风险可比前瞻分配、除息估值和额外主动回报要求无同期限依据，保留原价。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0,
+              0.4988130751765808
+            ],
+            "reason": "正反馈与Precheck警惕共同取原料存量误差的上沿，其他资格信号不累计。",
+            "p1_effect_if_removed": 0.4988130751765808,
+            "sizing": "H1原料账面余额454.966亿；同品类计提率4.70%降至3.09%。若旧批次尚存并补提1.61个百分点只冲一次7.325亿，税收回收未取。每股0.4988元；预收和供应商资金不可逐批抵减，警惕取上沿。"
+          }
+        },
+        "t1_purpose_reason": "人民币股价≥41.53元/股时，开始评估是否减仓或退出。半年后预计每股派息0.04元，有上次实派记录，约占基准2027年FCFF的1.9%，仍取决于回款和母公司支付能力。按1.030137年和11.265026%的年化回报要求，从41.53元续持需除息末值46.314927元，高于独立估得的基准末值43.060816元。达标所需稳态EBIT率为3.186105%，首次在分位报价上超过前三季实绩3.185430%，继续持有须有新交付、毛利及回款证据。38.61元仅需2.949616%，等到54.55元则已需4.240587%。固定其余条件，毛利改善或成本转嫁失败分别使支持末值与复评边界同升或同降。若取消派息，期末留存增加本金及利息，但留存利率低于持有人要求回报，计及时点后连续边界略降。",
+        "holding": {
+          "years": 1.0301369863013699,
+          "hurdle": 0.11265026388261777,
+          "payouts": [
+            [
+              0.5,
+              0.04
+            ]
+          ],
+          "boundary": 41.52166716660794,
+          "support_basis": "固定2027年末权益桥及剩余FCFF，2032年收入2326.75亿，按9M经营率3.185429881%与15%税算末期净经营利润，扣IC×g，再用原WACC资本化及折现；基准exit用2.95%。",
+          "counter": "若存量交付正常且新采购毛利可验证，经营界限可上修，S上升；反之成本转嫁失败导致同一投入下的可持续利润率降低，S下降。单变S、固定期限、回报、分配、汇率及费用，每1元使连续边界同向变动0.895868元，向上取格可持平。另行派息须同步扣减期末现金并重算时点差，不能套用经营反证的方向。",
+          "technical_check": {
+            "lower_required_exit": 43.055519403560766,
+            "previous_required_exit": 46.30376437660872,
+            "required_exit": 46.31492673046799,
+            "upper_required_exit": 60.848311455239255,
+            "support_exit": 46.305625326970734,
+            "supported_pv": 41.52166716660793,
+            "direction": {
+              "base": {
+                "support_exit": 46.305625326970734,
+                "continuous": 41.52166716660793,
+                "first_grid": 41.53
+              },
+              "lower": {
+                "support_exit": 45.305625326970734,
+                "continuous": 40.625798774862396,
+                "first_grid": 40.63
+              },
+              "higher": {
+                "support_exit": 47.305625326970734,
+                "continuous": 42.41753555835347,
+                "first_grid": 42.42
+              },
+              "per_unit": 0.8958683917455377
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            167
+          ],
+          "scenario": [
+            224
+          ],
+          "discount": [
+            349
+          ],
+          "counter": [
+            227
+          ]
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-research-grok.md",
+          "sha256": "071e9768f0b9935a094fbac7694d9d6c9c08e36c2ff24b097461d14029bcacab"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SZ-000977/investment-000977-2026-12-20-price-map-grok.json",
+          "sha256": "9fee256b3a0cb0a870cc6a4731474715483cd18051aec1999b89e5eed05f27ab"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/grok/queue-result.json",
+          "sha256": "526fded8fd5ea165bb2d279c5d5ca532657c38a403861327a29489057e382c8c"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/1ba448cfa2aa4fe48de55418425416b2/execution/SZ-000977/grok/runner/t1-review.json",
+          "sha256": "2a5afca303ed16d26a3ddad92d0bee04f4ef624b11e57bb72bcb0e6e883697f0"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 35.88,
+        "v50_unrounded": 35.87978738251836,
+        "v50_range": [
+          32.14,
+          37.31
+        ],
+        "discounts": {
+          "d_base": 0.05,
+          "r_chip": 0.0,
+          "r_v5": 0.02,
+          "r_gov": 0.0,
+          "r_terminal": 0.05
+        },
+        "d_base_range": [
+          0.03,
+          0.08
+        ],
+        "d_base_pct": 5.0,
+        "composite_pct": 11.555,
+        "p1": 31.73,
+        "p1_unrounded": 31.733877950468365,
+        "t1_raw": 33.62,
+        "t1_eligible": null,
+        "t1_status": "unresolved",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "基准把2026年第四季度扣非净利率固定在第三季度单季2.2734%，收入增速固定在前三季度原表计算的7.1766%。2027年利润等于该2026年扣非利润再乘同一增速。PE用Gordon 10.7143，权益另加8.3532亿元交易性金融资产。",
+        "capital": [
+          0.1
+        ],
+        "r22": {
+          "before": 0.05,
+          "gap": "国泰中证计算机主题ETF 512720在2026-09-30持有浪潮信息264,842股、公允价值17,461,033.06元，只是持仓截面。冻结材料没有与一年持有期匹配的ETF前瞻预期回报，不能比较，也不新收紧d_base。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0.613798739619732,
+              3.06899369809866
+            ],
+            "reason": "第四季度回款相对2025年同期一半规模的概率加权误差。合同负债和2025年全年正现金流说明不能把前三季度全部现金缺口再扣一遍。",
+            "p1_effect_if_removed": 1.6702041026562295,
+            "sizing": "2025年第四季度经营现金流净额18,026,982,400元。取其一半9,013,491,200元作为错过季节性回款的规模。10%概率对应每股0.6138元，50%概率对应每股3.0690元。5%折扣约等于30%概率的这一半额，不把前三季度利润与现金流的全部差额再扣一次。"
+          },
+          "r_v5": {
+            "loss_bounds": [
+              0.7077764431915926,
+              2.1233293295747777
+            ],
+            "reason": "存货在现有跌价准备之外再出现1%左右税后计提的一年期尾部。油价份额未知，不把这一档写成油价情景已经通过。",
+            "p1_effect_if_removed": 0.6476301622544564,
+            "sizing": "2026-09-30存货118,703,978,725.05元。有效税率560,432,987.49/4,504,513,196.40。额外1%税后每股0.7078元，额外3%税后每股2.1233元。中央取1%附近，故r_v5=0.02，区间0.01至0.04覆盖到更高计提。"
+          },
+          "r_terminal": {
+            "loss_bounds": [
+              1.7870650394444565,
+              4.467662598611142
+            ],
+            "reason": "永久回到2025年扣非净利率的每股缺口只取约一成进入终局折扣，避免与低情景和Gordon增长重复收费。",
+            "p1_effect_if_removed": 1.6702041026562295,
+            "sizing": "永久落差约每股17.8707元。取10%为每股1.7871元，取25%为每股4.4677元。r_terminal=0.05对应靠近10%的那一档。"
+          }
+        },
+        "t1_purpose_reason": "正文明确将“股价≥33.62元/股”设为持有复评条件。按一年内另收每股0.04元测算，第三季度扣非净利率2.2734%支持的除息末值为36.939116元，略低于33.62元达到10%回报所需的36.939690元。较低价、上沿及固定分配时的末值方向检验均与此相符。关键矛盾在于，复算表把已于2026年5月20日支付的股利列为持有期内收款，覆盖说明却把同额款项列为下一笔预测分配。合并现金余额也不能单独证实母公司的可支付金额。这笔分配及对应的留存扣减未能对上，因此无法核定33.62元是最早复评价。",
+        "holding": {
+          "years": 1.0,
+          "hurdle": 0.1,
+          "payouts": [
+            [
+              0.410958904109589,
+              0.04
+            ]
+          ],
+          "boundary": 33.6194781306986,
+          "support_basis": "2026-10-29三季报给出第三季度扣非净利润与收入。第四季度收入按2025年第四季度乘以前三季度收入增速。2027年利润再乘该增速。末值=(2027年基准扣非净利润×1.03×PE+835,316,452.52)/1,468,476,655。该末值与exit相同，因为经营界限就是基准路径；前三季度累计净利率更高，但第三季度已经低于累计，继续上修缺少新的签收证据。",
+          "counter": "第四季度扣非净利率落到2025年全年1.2628%且期限、年回报、每股0.04元分配、税费和汇率保持不变时，支持的除息末值下降，T1下移。第四季度扣非净利率升至2026年前三季度2.6604%且上述输入保持不变时，支持的除息末值上升，T1上升。向上取整可以使T1在支持末值小幅变化时持平。单独把支持的除息末值提高1元、固定期限回报分配税费和汇率时，连续边界上升1/1.1元，T1上升或持平。单独把支持的除息末值降低1元时，连续边界下降1/1.1元，T1下降或持平。另行派息单独重算：每股现金股利高于0.04元时，期间分配增加，留存同步减少，除息末值因此下降，净影响等于新增分配折现减去留存下降折现。该派息分支没有新的股东会预案，本轮不改报价。",
+          "technical_check": {
+            "lower_required_exit": 33.10069010145319,
+            "previous_required_exit": 36.92869010145319,
+            "required_exit": 36.93969010145319,
+            "upper_required_exit": 40.99869010145319,
+            "support_exit": 36.93911604522165,
+            "supported_pv": 33.6194781306986,
+            "direction": {
+              "base": {
+                "support_exit": 36.93911604522165,
+                "continuous": 33.6194781306986,
+                "first_grid": 33.62
+              },
+              "lower": {
+                "support_exit": 35.93911604522165,
+                "continuous": 32.7103872216077,
+                "first_grid": 32.72
+              },
+              "higher": {
+                "support_exit": 37.93911604522165,
+                "continuous": 34.52856903978951,
+                "first_grid": 34.53
+              },
+              "per_unit": 0.9090909090909091
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            175
+          ],
+          "scenario": [
+            176
+          ],
+          "discount": [
+            234
+          ],
+          "counter": [
+            176
+          ]
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": 3.7281873842974695,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": 10.28318738429747,
+        "v50_spread_pct": 9.308807134894092,
+        "v50_unrounded_spread_pct": 9.31124468394014,
+        "p1_spread_pct": 22.029624960605105,
+        "t1_raw_spread_pct": 23.527662105889352,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -3.126592203088168,
+        "discount_contribution": -3.8613589490490137,
+        "dominant": "discount",
+        "reinforce": true
+      },
+      "diagnosis": {
+        "disputed_distribution_pv": 0.038463544133463076,
+        "issue": "已实施股利与下一笔预测混用，付款主体覆盖未闭合。",
+        "grok_lines": [
+          7,
+          34,
+          167,
+          176
+        ]
+      }
+    },
+    {
+      "name": "赛轮轮胎",
+      "task_id": "SH-601058",
+      "batch_id": "71af36b76cef4c069185fe6f88252e41",
+      "method": "stock-strategy-split-v5-common-v11-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-20",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/request.json",
+        "sha256": "e204b286333b5652db0b6aa35567f5ce0e3738cfca66e84dc3a0aeb9c4ec97fd"
+      },
+      "pack_sha256": "f199c8eee86f3a61b4d2dadcf715dc65b94e59d68b9a9b194640e129ef13175c",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/framework-snapshot/manifest.json",
+        "sha256": "312723f80491b4a4ec09c965bf6fd3ae3847c412a531fda0a27aea75be77dbfe"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/71af36b76cef4c069185fe6f88252e41-SH-601058.json",
+        "sha256": "eb821d18d89b9b4ea00a73c07cecdc320dfd7428b5cae288fe647d52b659151e"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh-review-route.json",
+        "sha256": "3893a4821c646345b26ff0e87d25881b759c251cc175b59a3a34cb7dd7357abd"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "handoff": "investment-2026-12-19-handoff-r2",
+      "candidate_only": false,
+      "attempts": {
+        "codex": 1,
+        "grok": 1,
+        "dsh": 2
+      },
+      "dsh": {
+        "status": "failed",
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh/retry-1/queue-result.json",
+          "sha256": "844efaf19f23f3f6b555d2cb28758ce63b3fb3fddade1c54977e2e97bc81c873"
+        },
+        "model": "deepseek-flash",
+        "reason": "research CLI exit 1; inspect local events/stderr",
+        "attempt_logs": [
+          {
+            "process": {
+              "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh/process.json",
+              "sha256": "8bd36f67daf348d7550f22c465fa5b2cc21ca3fc6abe822b5b5d628ae1a5bc3c"
+            },
+            "events": {
+              "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh/events.jsonl",
+              "sha256": "624cca6b921bfc574c296603e7e31813e09c13eafd96db8aa52af162bfc7f351"
+            },
+            "last_turn_end": "max-tokens"
+          },
+          {
+            "process": {
+              "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh/retry-1/process.json",
+              "sha256": "e9da04354f099d5864c957a8b4cc196716468c1ac095a8027bdde14f9a38d7a8"
+            },
+            "events": {
+              "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/dsh/retry-1/events.jsonl",
+              "sha256": "ec8acbdf6fb2c706f6e9cd49e612eb8c62649885770bceb14b69fd50a00b94cc"
+            },
+            "last_turn_end": "max-tokens"
+          }
+        ]
+      },
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-research-codex.md",
+          "sha256": "870104bd9d1e7a8666a360aff428532e3f326652e0fbfb2a771347910b046649"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-price-map-codex.json",
+          "sha256": "57f164790f024d56e49826149cb5b1aa4200d046718511bf1aabe3b9439a624a"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/codex/queue-result.json",
+          "sha256": "43bccba8a44e8acafa3460863f568ca17d32badba504430adbc331a4e3b5427e"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/codex/runner/t1-review.json",
+          "sha256": "dce0fc1d84f5642ffbfb7347808bc84b4a8d0dff8ad0b0333f0b0b9c3cdff5cf"
+        },
+        "model": "profit_pe",
+        "baseline": true,
+        "v50": 9.18,
+        "v50_unrounded": 9.176201904091139,
+        "v50_range": [
+          3.71,
+          14.91
+        ],
+        "discounts": {
+          "d_base": 0.034,
+          "r_chip": 0.02,
+          "r_v5": 0.034,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0,
+          0.034
+        ],
+        "d_base_pct": 3.4,
+        "composite_pct": 8.550712,
+        "p1": 8.39,
+        "p1_unrounded": 8.39157130673379,
+        "t1_raw": 9.85,
+        "t1_eligible": 9.85,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "2027年自产约9900万条、混合单价约429元，贸易与其他约15亿元，收入440亿；24%毛利减16.5个百分点常态归母负担，再减0.07914亿元埃及增量资金成本。",
+        "capital": [
+          0.1
+        ],
+        "r22": {
+          "before": 0.034,
+          "gap": "159565已识别为同币种市场替代；缺与该持有期可比的指数成份预期净利润、份额变动、费用税负及除息末值，不把过去相对涨幅视作预期回报；U未量化，既有R22无专属收费。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0,
+              0.31748606109862315
+            ],
+            "reason": "11.48亿元现金周转口径差额独立于已计贸易余额；一次性未如期回收的现值上界约0.317元/股，取0–3.4%研究范围上沿。",
+            "p1_effect_if_removed": 0.29535551183120995,
+            "sizing": "26H1存货12.73、经营性应收15.82、应付净减少0.83合计29.37274781亿现金占用；贸易余额增量76.33−58.44=17.89亿，历史桥接差额11.483185997亿，并非已证永久损失。若下一预测年只出现一次且不计回收现值，研究敏感性为0至约0.317486元/股，相当于基准3.46%，按十个基点向内取3.4%。"
+          },
+          "r_chip": {
+            "loss_bounds": [
+              0,
+              0.1839109218889482
+            ],
+            "reason": "解锁股占单日交易量约69%，12/18市场日内区间和非线性成交压力代理约2%，取0–2%上沿，只针对股东短时卖压。",
+            "p1_effect_if_removed": 0.1712565572802814,
+            "sizing": "单日12.65–12.96价差/12.82≈2.42%；潜在供给1797万股/2619.93万股成交约69%，以成交占比平方根作一次冲击压力代理≈2.0%，仅此项损失约0.18元/股。"
+          },
+          "r_v5": {
+            "loss_bounds": [
+              0,
+              0.31565425633743904
+            ],
+            "reason": "99.92亿元短借及一年到期项目减49.78亿元现金等价物的压力缺口50.14亿；假设另行发行价为公平基准八折，连同融资所得每股影响约3.44%，取0–3.4%上沿。",
+            "p1_effect_if_removed": 0.29535551183120995,
+            "sizing": "2026-09-30一年到期及短借99.92减现金49.78=50.14亿元；发行基准与公平值相同的独立例，参照公开定向发行20日均价八折量级，折价发行所得同额入账，原股东每股减少3.44%左右，折扣按3.4%。"
+          }
+        },
+        "t1_purpose_reason": "股价≥9.85元/股时，报告开始评估是否应减仓或退出。以人民币9.85元起算，预计可用现金5.720856亿元覆盖年末每股0.15元分配所需的4.93215亿元。按后续经营现金独立估算、计入每股剩余现金一次，中性除息末值为9.943822元，一年持有回报约2.48%。要达到10%，除息末值须为10.685元，对应2028年资金调整前经常归母率8.05908%，首次超过最近完整四季实绩8.057283%。9.17元和前一格9.84元分别只需7.49485%和8.05079%，等到14.91元则已需12.25761%。按完整四季实绩支持的末值10.682613元折现，连续边界为9.847830元，向上取分即9.85元。其余条件固定时，支持末值升降使连续边界同向变动；若年末从剩余现金多派0.02元，除息末值等额减少，边界持平。提前派付或新增借款须另算净影响。",
+        "holding": {
+          "years": 1.0,
+          "hurdle": 0.1,
+          "payouts": [
+            [
+              1,
+              0.15
+            ]
+          ],
+          "boundary": 9.847830203656905,
+          "support_basis": "2025年报、2025/26三季报首表按全年加本年9M减上年9M算完整轮胎季节周期的扣非归母/收入=8.0572830%。2028收入457.6亿元、融资增量0.07914375亿、余下现金标定的PE 9.525875516倍、股数32.88100259亿和除息剩余现金0.023986673元固定，S=(457.6×此利润率−0.07914375)×PE/股数+剩余现金。中央末值改用7.5%。",
+          "counter": "固定H=1、h=10%、每股分配0.15、税费0及人民币汇率1。若正式披露证明提价滞后延长、持续归母率边界低于实测TTM，固定倍数的除息末值S下降，连续边界下降，向上取分后的T1可持平或下移。若同规格涨价和回款共同证实可持续率高于TTM，S上升，连续边界上升，T1可持平或上移。每股S单变±1元仅用于验方向，连续边界同向变±0.909091元。另一分支，若年末多派0.02元完全从剩余现金支付，D由0.15升至0.17，S由10.682613减至10.662613，两者同期等额抵销，连续边界仍为9.847830；超出现金余额、提前派或需新增借款时须核融资及期末现金，净方向未决。",
+          "technical_check": {
+            "lower_required_exit": 9.937,
+            "previous_required_exit": 10.674,
+            "required_exit": 10.685,
+            "upper_required_exit": 16.251,
+            "support_exit": 10.682613224022596,
+            "supported_pv": 9.847830203656905,
+            "direction": {
+              "base": {
+                "support_exit": 10.682613224022596,
+                "continuous": 9.847830203656905,
+                "first_grid": 9.85
+              },
+              "lower": {
+                "support_exit": 9.682613224022596,
+                "continuous": 8.938739294565996,
+                "first_grid": 8.94
+              },
+              "higher": {
+                "support_exit": 11.682613224022596,
+                "continuous": 10.756921112747815,
+                "first_grid": 10.76
+              },
+              "per_unit": 0.9090909090909091
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            266
+          ],
+          "scenario": [
+            354
+          ],
+          "discount": [
+            457
+          ],
+          "counter": [
+            357
+          ]
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-research-grok.md",
+          "sha256": "7f3b34cd89899df6f88d42aff8000acc7ed0a09fe8a62d8f67ac08a5ffe190b7"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-20/SH-601058/investment-601058-2026-12-20-price-map-grok.json",
+          "sha256": "b6c4778053778d50498fc75313889b3b317948a879eeffb056b65ef9aa09defe"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/grok/queue-result.json",
+          "sha256": "821dd8698b9bdef89e42d6e10001e7fe2f13246c0d218ee967dc9fedf83ade3d"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-20/71af36b76cef4c069185fe6f88252e41/execution/SH-601058/grok/runner/t1-review.json",
+          "sha256": "4a0ba6ffa9aabc57602fdd7c75fbc3098ab55cac645adf275003726a3c503f31"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 8.4,
+        "v50_unrounded": 8.40059550629414,
+        "v50_range": [
+          6.32,
+          11.58
+        ],
+        "discounts": {
+          "d_base": 0.06,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.0278,
+          0.1071
+        ],
+        "d_base_pct": 6.0,
+        "composite_pct": 6.0,
+        "p1": 7.9,
+        "p1_unrounded": 7.896559775916492,
+        "t1_raw": 5.5,
+        "t1_eligible": 5.5,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        },
+        "control_count": 0,
+        "technical": "passed",
+        "v50_basis": "2027年收入为2026E的1.03倍，归母净利率0.0656，是从第三季度5.086%向累计8.781%回补四成并四舍五入。PE=10。",
+        "capital": [
+          0.1
+        ],
+        "r22": {
+          "before": 0.06,
+          "gap": "159565在2026-09-30的持仓和中证汽车零部件主题指数2026-11-30的2.91%权重都不是与2年持有期匹配的ETF前瞻收益。沪深300与申万汽车的价格涨跌也不能充当全收益预测。缺少同期限前瞻时不收紧d_base，before保持0.06。"
+        },
+        "charges": {
+          "d_base": {
+            "loss_bounds": [
+              0.23335,
+              0.900064
+            ],
+            "reason": "新项目稳态ROE若为7%至9%，无特许权10倍会高估。点估计6%靠近8% ROE对应的6.25%缺口。已入账的剪刀差不在这里重复扣。",
+            "p1_effect_if_removed": 0.5040357303776485,
+            "sizing": "ROE=9%时Gordon倍数相对10倍的缺口为0.0278，ROE=7%时为0.1071。每股损失=缺口×基准未舍入每股价值，得到[0.2334, 0.9001]元。点估计0.06靠近ROE=8%的0.0625，并取整到百分位，避免把未知的项目IRR写成精确到基点。"
+          }
+        },
+        "t1_purpose_reason": "人民币股价≥5.50元/股是开始评估是否减仓或退出的持有复评条件。从5.50元起算，按两年复利10%、第0.75年和第1.75年各派0.15元，所需除息末值为6.3324元。两次分配均为假设，每股年度归母利润0.6323元可覆盖单次股利，母公司未来可分配现金仍待核实。独立中枢除息末值为8.5686元，但按已披露的第三季度净利率5.086%和平量收入，支持末值S仅为6.3234元。5.49元所需末值6.3203元仍有支持，5.50元首次越过该界限，所需净利率升至5.093%。同口径下，5.00元只需4.607%，等到上沿11.58元则已需11.011%。固定现金路径时，S每变动1元，连续边界同向变动0.826446元，向上取整后可持平。另行增派股利须合并计算新增分配现值与除息末值降幅，正文未预设净方向。",
+        "holding": {
+          "years": 2.0,
+          "hurdle": 0.1,
+          "payouts": [
+            [
+              0.75,
+              0.15
+            ],
+            [
+              1.75,
+              0.15
+            ]
+          ],
+          "boundary": 5.492580056732448,
+          "support_basis": "S=2026E收入40,880,298,750.89元×第三季度归母净利率0.05086083/0.10/3288100259=6.323426元。中枢exit用基准利润增长2%后资本化，为8.5686元，高于S。",
+          "counter": "价差继续扩大时支持末值S下降。单独改变S，期限、回报、分配、税费与汇率不变，连续边界同向下移，T1可以持平，不能上移。净利率回到前三季度累计或销量高于平量时S上升，连续边界同向上移，T1不能下移。另行派息必须分开重算：分配增加会同时降低除息末值并改变现金流折现，净影响以抵消后的结果为准。支持末值每变动1元，连续价格同向变动0.826446元，只验证方向。反证不改本轮报价。",
+          "technical_check": {
+            "lower_required_exit": 5.7274041879384,
+            "previous_required_exit": 6.3203041879384,
+            "required_exit": 6.332404187938399,
+            "upper_required_exit": 13.6892041879384,
+            "support_exit": 6.323426056584664,
+            "supported_pv": 5.49258005673245,
+            "direction": {
+              "base": {
+                "support_exit": 6.323426056584664,
+                "continuous": 5.49258005673245,
+                "first_grid": 5.5
+              },
+              "lower": {
+                "support_exit": 5.323426056584664,
+                "continuous": 4.666133775740714,
+                "first_grid": 4.67
+              },
+              "higher": {
+                "support_exit": 7.323426056584664,
+                "continuous": 6.3190263377241855,
+                "first_grid": 6.32
+              },
+              "per_unit": 0.8264462809917356
+            }
+          }
+        },
+        "lines": {
+          "sheet": [
+            203
+          ],
+          "scenario": [
+            284
+          ],
+          "discount": [
+            347
+          ],
+          "counter": [
+            287
+          ]
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": 2.6,
+        "d_base_range_overlap": true,
+        "composite_delta_pp": -2.550712,
+        "v50_spread_pct": 9.285714285714286,
+        "v50_unrounded_spread_pct": 9.232754954287172,
+        "p1_spread_pct": 6.2025316455696204,
+        "t1_raw_spread_pct": 79.0909090909091,
+        "t1_eligible_spread_pct": 79.0909090909091,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -0.7191782711984901,
+        "discount_contribution": 0.22416674038119327,
+        "dominant": "valuation",
+        "reinforce": false
+      },
+      "diagnosis": {
+        "issue": "两端持有期限和可支持利润率不同，均通过目的审核。DSH 两次失败，未取得第三份正式结果。"
+      }
+    }
+  ],
+  "historical": [
+    {
+      "name": "安踏体育",
+      "task_id": "HK-02020",
+      "batch_id": "9006c7402d224553b7974988096237a4",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-17",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "request": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/request.json",
+        "sha256": "a07a00c5986881d5095c5dc7e6417405e11936a02785887a454242e8fe04c2e1"
+      },
+      "pack_sha256": "738995c1a7bf42ef307763847e08173a9dfd4da5fda2f2f740a6ac4e799fc5c5",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot/manifest.json",
+        "sha256": "150411a03bfbc4634f3a2c5101d796f4d5849e66179e7ebd166d0acd8c38552c"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/9006c7402d224553b7974988096237a4-HK-02020.json",
+        "sha256": "64dbbbb79e7544aaf7776fc66b725763621970da8b5ae13abd00c71597356912"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/dsh-review-route.json",
+        "sha256": "425d97f517a47b878bb858f581bc7f8cc66aea755bf0ee99c93193519ce28afd"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-18/HK-02020/investment-02020-2026-12-18-research-codex.md",
+          "sha256": "df161a153e739943a481463e505ab9342211ba18f99201a323a65cc27ed6227e"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-18/HK-02020/investment-02020-2026-12-18-price-map-codex.json",
+          "sha256": "454ae7a2328313fe37f67e92c7bdd1a4644b99f0721ad538f02b18654bcb34e3"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/codex/queue-result.json",
+          "sha256": "d639c7a1ce5080b304d5037b54a75351602cc39dfe2506d8864d38370fbf831d"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/codex/runner/t1-review.json",
+          "sha256": "34a4c37b96f40c405b4572319e42dd8821959f91c7c1a8fa6b3b924eced280b9"
+        },
+        "model": "dcf_fcff",
+        "baseline": true,
+        "v50": 97.592,
+        "v50_unrounded": 97.5918876615271,
+        "v50_range": [
+          70.015,
+          137.126
+        ],
+        "discounts": {
+          "d_base": 0.18,
+          "r_chip": 0.0,
+          "r_v5": 0.05,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.12,
+          0.18
+        ],
+        "d_base_pct": 18.0,
+        "composite_pct": 22.1,
+        "p1": 76.024,
+        "p1_unrounded": 76.0240804883296,
+        "t1_raw": 90.478,
+        "t1_eligible": 90.478,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-18/HK-02020/investment-02020-2026-12-18-research-grok.md",
+          "sha256": "27756fe8ff6dc8aa3140ccd4929aa290c13f255895453acf389126df8454753f"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-18/HK-02020/investment-02020-2026-12-18-price-map-grok.json",
+          "sha256": "339718338014a3fe36b79b8ddbd2dd7f025428e9ec32b4f1fe0f6247204aaf3f"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/grok/queue-result.json",
+          "sha256": "00a635fcb19ca98218c4542097e206e5ce21d15cb1ee491aa8a8db9db27aaf92"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-02020/grok/runner/t1-review.json",
+          "sha256": "9661d398d15f6d77013f6ec9e6cecadcba2cbc1961ce16d3016702f722af792f"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 79.977,
+        "v50_unrounded": 79.97708899978232,
+        "v50_range": [
+          55.101,
+          104.289
+        ],
+        "discounts": {
+          "d_base": 0.07516,
+          "r_chip": 0.0,
+          "r_v5": 0.01,
+          "r_gov": 0.0,
+          "r_terminal": 0.02
+        },
+        "d_base_range": [
+          0.05,
+          0.11
+        ],
+        "d_base_pct": 7.516,
+        "composite_pct": 10.2720232,
+        "p1": 71.762,
+        "p1_unrounded": 71.76182386304004,
+        "t1_raw": 71.762,
+        "t1_eligible": null,
+        "t1_status": "unresolved",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -10.484,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -11.8279768,
+        "v50_spread_pct": 22.0250822111357,
+        "v50_unrounded_spread_pct": 22.024805956356705,
+        "p1_spread_pct": 5.939076391404922,
+        "t1_raw_spread_pct": 26.080655500125413,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": false,
+        "v50_contribution": -14.763665307038108,
+        "discount_contribution": 10.501408681748547,
+        "dominant": "valuation",
+        "reinforce": false
+      }
+    },
+    {
+      "name": "携程集团",
+      "task_id": "HK-09961",
+      "batch_id": "9006c7402d224553b7974988096237a4",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-17",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "request": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/request.json",
+        "sha256": "a07a00c5986881d5095c5dc7e6417405e11936a02785887a454242e8fe04c2e1"
+      },
+      "pack_sha256": "a5c4ac966c810fded8ea81022573ee3e2677ddef0c199e4ac2ed5317377dd34c",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot/manifest.json",
+        "sha256": "150411a03bfbc4634f3a2c5101d796f4d5849e66179e7ebd166d0acd8c38552c"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/9006c7402d224553b7974988096237a4-HK-09961.json",
+        "sha256": "f98ca4cdfecbda190b8678d0f43ce582fe3608829c5dd469e733393d589a4cc3"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/dsh-review-route.json",
+        "sha256": "32ed0726e98ff99bf9142439bc5f8e5db487e6effc9c8bc78c324922914b7051"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-research-codex.md",
+          "sha256": "9beb4db8141202d4efb6acfeb5773aa34a3a6218d8106191a60f241b560bbc0b"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-price-map-codex.json",
+          "sha256": "854a704f7a3ea485f6cb80600c820966c938051b021f43332d48e8041919ca73"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/codex/queue-result.json",
+          "sha256": "3e6fa85739fea3c3828621c1ccc3c9b9fca3aabf14b587f624881afd4a17bafc"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/codex/runner/t1-review.json",
+          "sha256": "782b27e104abb41bdfb8ee67ee7615ae4ac9648f2e3e03b05880860841b824ae"
+        },
+        "model": "profit_pe",
+        "baseline": true,
+        "v50": 309.303,
+        "v50_unrounded": 309.30348941041365,
+        "v50_range": [
+          218.18,
+          448.754
+        ],
+        "discounts": {
+          "d_base": 0.25,
+          "r_chip": 0.0,
+          "r_v5": 0.1,
+          "r_gov": 0.1,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.18,
+          0.25
+        ],
+        "d_base_pct": 25.0,
+        "composite_pct": 39.25,
+        "p1": 187.902,
+        "p1_unrounded": 187.9018698168263,
+        "t1_raw": 343.764,
+        "t1_eligible": 343.764,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-research-grok.md",
+          "sha256": "f80bc2c9ed70b95d8e94381aaf6298b7d8ea3fde0438431c30fb755844a51a6e"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-18/HK-09961/investment-09961-2026-12-18-price-map-grok.json",
+          "sha256": "0a6583065bd8e7e139e6c2a9665b5954c3027183ac2b0f4d630d4a0d90a7ec30"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/grok/queue-result.json",
+          "sha256": "57a1cb47577baf54018f276b23964f8dad25d78e06a975a86289baf44eef3145"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09961/grok/runner/t1-review.json",
+          "sha256": "eca440000ad33d04de8719885538f74719bb177a637675ea9cecfcd0eebe15bb"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 431.059,
+        "v50_unrounded": 431.0594328318949,
+        "v50_range": [
+          358.065,
+          477.17
+        ],
+        "discounts": {
+          "d_base": 0.06,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.015,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.04,
+          0.09
+        ],
+        "d_base_pct": 6.0,
+        "composite_pct": 7.41,
+        "p1": 399.118,
+        "p1_unrounded": 399.1179288590515,
+        "t1_raw": 477.17,
+        "t1_eligible": 477.17,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "eligible",
+          "add": "blocked",
+          "holding": "normal"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -19.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -31.84,
+        "v50_spread_pct": 39.364635971846376,
+        "v50_unrounded_spread_pct": 39.364555393012,
+        "p1_spread_pct": 112.40753158561378,
+        "t1_raw_spread_pct": 38.80743766072073,
+        "t1_eligible_spread_pct": 38.80743766072073,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": 93.35028182124968,
+        "discount_contribution": 117.86577722097552,
+        "dominant": "discount",
+        "reinforce": true
+      }
+    },
+    {
+      "name": "阿里巴巴-W",
+      "task_id": "HK-09988",
+      "batch_id": "9006c7402d224553b7974988096237a4",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "2026-12-17",
+      "valuation_date": "2026-12-18",
+      "currency": "HKD",
+      "request": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/request.json",
+        "sha256": "a07a00c5986881d5095c5dc7e6417405e11936a02785887a454242e8fe04c2e1"
+      },
+      "pack_sha256": "607610179e1a1e787cf186ce619f13d9a10c0164adcb0967916dccc32d3baa9e",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/framework-snapshot/manifest.json",
+        "sha256": "150411a03bfbc4634f3a2c5101d796f4d5849e66179e7ebd166d0acd8c38552c"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/9006c7402d224553b7974988096237a4-HK-09988.json",
+        "sha256": "a3f52d5a8f33e1c5d4b86a4d7c656725bce9fe822edc7b70c271a42f24bbcb65"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/dsh-review-route.json",
+        "sha256": "1ae34349e912442893a866b375a1abfa065dc1e7c80bb8fd34b3234dbb9407ad"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-codex.md",
+          "sha256": "62d536d7b2b7998669157455bb5ced18a4389b73f0848fedbdd28aaa8f9b4310"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-price-map-codex.json",
+          "sha256": "a6abbe742b67e7d5d58b18dd6fc7da6e3084be765014831c4312b3080adff9ed"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/codex/queue-result.json",
+          "sha256": "89142f6ebbbcd0153c1b8c9b3aba8b6d79cecef98806e7ff073d011a0ba54a6b"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/codex/runner/t1-review.json",
+          "sha256": "7290bad440d9ea2bd4feb3d9239050f92b6addeb68fbb3f581ad3d3f1016e8f7"
+        },
+        "model": "dcf_fcff",
+        "baseline": true,
+        "v50": 106.732,
+        "v50_unrounded": 106.73242830473916,
+        "v50_range": [
+          47.859,
+          181.96
+        ],
+        "discounts": {
+          "d_base": 0.25,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.2,
+          0.25
+        ],
+        "d_base_pct": 25.0,
+        "composite_pct": 25.0,
+        "p1": 80.049,
+        "p1_unrounded": 80.04932122855436,
+        "t1_raw": 103.58,
+        "t1_eligible": 103.58,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-research-grok.md",
+          "sha256": "9a347d0d3d9a995c3fafaa3c64aca0d18c676cf2e312da60f230d7d234b73019"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-18/HK-09988/investment-09988-2026-12-18-price-map-grok.json",
+          "sha256": "1a76e01bfc90d4d7bb0d8b0443050a093bc530a57e1bfd47c390baddc20d79ab"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/grok/queue-result.json",
+          "sha256": "d46e9924a2101351c4885db97dbefc16d655f0ab3c214a8ec2f384e26034dc93"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-18/9006c7402d224553b7974988096237a4/execution/HK-09988/grok/runner/t1-review.json",
+          "sha256": "3f41b5bf6e6e51d191b0489aec9683f5fcbb9f92c5a58013b4932a1faa54f324"
+        },
+        "model": "dcf_fcff",
+        "baseline": true,
+        "v50": 99.614,
+        "v50_unrounded": 99.61439478999529,
+        "v50_range": [
+          54.263,
+          125.58
+        ],
+        "discounts": {
+          "d_base": 0.15,
+          "r_chip": 0.0,
+          "r_v5": 0.04,
+          "r_gov": 0.03,
+          "r_terminal": 0.05
+        },
+        "d_base_range": [
+          0.08,
+          0.15
+        ],
+        "d_base_pct": 15.0,
+        "composite_pct": 24.8056,
+        "p1": 74.904,
+        "p1_unrounded": 74.90444647596821,
+        "t1_raw": 54.263,
+        "t1_eligible": null,
+        "t1_status": "unresolved",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "normal"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -10.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -0.1944,
+        "v50_spread_pct": 7.145581946312768,
+        "v50_unrounded_spread_pct": 7.145587271548399,
+        "p1_spread_pct": 6.868792053828901,
+        "t1_raw_spread_pct": 90.88513351639239,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": false,
+        "v50_contribution": -5.345443864634237,
+        "discount_contribution": 0.20056911204808187,
+        "dominant": "valuation",
+        "reinforce": false
+      }
+    },
+    {
+      "name": "恒瑞医药-A",
+      "task_id": "SH-600276",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/request.json",
+        "sha256": "0ed3922ea2371144d17c82eba8239978bec609e62702e465665f6f1ece49ccb1"
+      },
+      "pack_sha256": "61c205293c542c0a2e619f4a5c5130cc08ec9eb01bbd2d3f38bb6098cbbe1b89",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/manifest.json",
+        "sha256": "aa1edb129f9524caf082c301c05008ff55b7964d18555d58201d07701abf9f6f"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-600276.json",
+        "sha256": "79fd0ba1349e5ba0c7f4c96de2c3a4108e196fc414299b1efd24090560df8201"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/dsh-review-route.json",
+        "sha256": "412b737c0b959c96e12a3eeb255c7ebefc97c3e25465e49905f3bc3862451988"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-codex.md",
+          "sha256": "42d4ec0f420e3df566aee792014d2a436bb277c7349317a8bc8d41ff8be27967"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-price-map-codex.json",
+          "sha256": "217a18522e11c104f9956d83ab1e3daa319b0fe414b0d8322f0287a86ea97dfb"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/codex/queue-result.json",
+          "sha256": "fc35048e67354f94a14cc3ca0e405e1f1f2249361990afe10bc66996ca8bf4e5"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/codex/runner/t1-review.json",
+          "sha256": "415e25535846bdc6520cdce1cbb7f649eda21d610140d9a6530b8b1ce71c2af2"
+        },
+        "model": "profit_pe",
+        "baseline": true,
+        "v50": 34.55,
+        "v50_unrounded": 34.554707872636534,
+        "v50_range": [
+          24.42,
+          50.68
+        ],
+        "discounts": {
+          "d_base": 0.2,
+          "r_chip": 0.03,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.12,
+          0.2
+        ],
+        "d_base_pct": 20.0,
+        "composite_pct": 22.4,
+        "p1": 26.81,
+        "p1_unrounded": 26.81445330916595,
+        "t1_raw": 37.01,
+        "t1_eligible": 37.01,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-research-grok.md",
+          "sha256": "9e90d3256af29a53b63adc73042a5b1e881ca4b098ffe310d8639a3850948854"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-600276/investment-600276-2026-12-19-price-map-grok.json",
+          "sha256": "0162ca4078d62f3994a4c1171e59fc548bb749c1534c3c5ba9c08590cfca986e"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/grok/retry-1/queue-result.json",
+          "sha256": "c1f45fe11df4ee674641cbcdcdf81cebfad42d60d2f872fad98e9fd7237c03fb"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-600276/grok/retry-1/runner/t1-review.json",
+          "sha256": "fc02502f6c4321484565b985a65d2527d0f17f7a7a06b041b065a95ac9fc38a3"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 19.58,
+        "v50_unrounded": 19.583971984046414,
+        "v50_range": [
+          11.72,
+          27.96
+        ],
+        "discounts": {
+          "d_base": 0.03,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.02,
+          0.05
+        ],
+        "d_base_pct": 3.0,
+        "composite_pct": 3.0,
+        "p1": 19.0,
+        "p1_unrounded": 18.996452824525022,
+        "t1_raw": 19.58,
+        "t1_eligible": 19.58,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "normal"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -17.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -19.4,
+        "v50_spread_pct": 76.45556690500511,
+        "v50_unrounded_spread_pct": 76.44381793839192,
+        "p1_spread_pct": 41.10526315789474,
+        "t1_raw_spread_pct": 89.0194075587334,
+        "t1_eligible_spread_pct": 89.0194075587334,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -13.069452430739174,
+        "discount_contribution": 5.251451946098245,
+        "dominant": "valuation",
+        "reinforce": false
+      }
+    },
+    {
+      "name": "紫金矿业",
+      "task_id": "SH-601899",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/request.json",
+        "sha256": "0ed3922ea2371144d17c82eba8239978bec609e62702e465665f6f1ece49ccb1"
+      },
+      "pack_sha256": "3ae42c7abf2522dc578707f370c774f704b818fa6b9451b68052dcc7d18af644",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/manifest.json",
+        "sha256": "aa1edb129f9524caf082c301c05008ff55b7964d18555d58201d07701abf9f6f"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-601899.json",
+        "sha256": "58a5604fb760999e40ae33b1554c793ff2009a6dd7035591c850691ae71fc59a"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/dsh-review-route.json",
+        "sha256": "a2e657b7e1b9e2b3f5174abc9ebadc89e1e5c02af05695c8aa019a709255974a"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-codex.md",
+          "sha256": "80dcf105390a47176411db2571a08a85ad0642c1445dded4d961448f7a33bf78"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-price-map-codex.json",
+          "sha256": "d62a8ce0fbc6c1e16a4439e7046e0f580f01f6494d2852760a80051af139ed92"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/codex/queue-result.json",
+          "sha256": "b3c5fadaec95dc39c0f9b6c81220bcb4375c9f984ea3972046bd40aa198a6f6f"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/codex/runner/t1-review.json",
+          "sha256": "95afed1ba1a5abb383e1d61c23bf47f6ef30360c6eacc00e94d0dda6e2cd1f83"
+        },
+        "model": "profit_pe",
+        "baseline": true,
+        "v50": 27.56,
+        "v50_unrounded": 27.562340478162994,
+        "v50_range": [
+          17.33,
+          41.38
+        ],
+        "discounts": {
+          "d_base": 0.2,
+          "r_chip": 0.0,
+          "r_v5": 0.15,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.15,
+          0.2
+        ],
+        "d_base_pct": 20.0,
+        "composite_pct": 32.0,
+        "p1": 18.74,
+        "p1_unrounded": 18.742391525150836,
+        "t1_raw": 27.35,
+        "t1_eligible": 27.35,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-research-grok.md",
+          "sha256": "bb7c7dc3f64632f8848c33e38edb266e67a59d96789c294696a6c40a75f1dbc8"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-601899/investment-601899-2026-12-19-price-map-grok.json",
+          "sha256": "d7cf3d128b56c1d4da383c3c7fe2c7d3d8aa3489d7319864937293d6ac282ac4"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/grok/queue-result.json",
+          "sha256": "dace5c225d8a089bc0d45791b0dfc79cd7e0b13a1bccf6ba26c3266a583c7bcd"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-601899/grok/runner/t1-review.json",
+          "sha256": "1f6b6f732414c5b108d452368df4ab0e037bd464514dd7fd1e1e1b1eea3b8fc2"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 26.78,
+        "v50_unrounded": 26.783017273337773,
+        "v50_range": [
+          22.56,
+          27.59
+        ],
+        "discounts": {
+          "d_base": 0.05,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.03,
+          0.08
+        ],
+        "d_base_pct": 5.0,
+        "composite_pct": 5.0,
+        "p1": 25.44,
+        "p1_unrounded": 25.443866409670882,
+        "t1_raw": 26.78,
+        "t1_eligible": 26.78,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -15.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -27.0,
+        "v50_spread_pct": 2.912621359223301,
+        "v50_unrounded_spread_pct": 2.9097662779056312,
+        "p1_spread_pct": 35.75240128068303,
+        "t1_raw_spread_pct": 2.1284540702016432,
+        "t1_eligible_spread_pct": 2.1284540702016432,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -0.6351484119325566,
+        "discount_contribution": 7.336623296452603,
+        "dominant": "discount",
+        "reinforce": false
+      }
+    },
+    {
+      "name": "金山办公",
+      "task_id": "SH-688111",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/request.json",
+        "sha256": "0ed3922ea2371144d17c82eba8239978bec609e62702e465665f6f1ece49ccb1"
+      },
+      "pack_sha256": "d04766f5ba6239b3ac18a1324fde168584a1a6e0f1d4b5480ba27c1ab15ac971",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/manifest.json",
+        "sha256": "aa1edb129f9524caf082c301c05008ff55b7964d18555d58201d07701abf9f6f"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-688111.json",
+        "sha256": "940e7b5725865d68a5931c3f74ea8aa272c0e16d20fbd4baab3e513dca080139"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/dsh-review-route.json",
+        "sha256": "94a49d1888c952a868699a3a71c3c5f08317862f314a4f4cc0bdbb6a4ec6bf63"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-codex.md",
+          "sha256": "291a30275fb76ac74730a96dfaa57668c57de1222d64ba8d381b5d1025b51c58"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-price-map-codex.json",
+          "sha256": "7ccfe1eb8a0e529bb0821e969c6be36de1b526095e34c2f5fc70c5964df2e51b"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/codex/queue-result.json",
+          "sha256": "94c42d0d6f6dbe089a8350de323030027ac9a8e6bba57e41844bbfc7b1793311"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/codex/runner/t1-review.json",
+          "sha256": "a5de9881c2812285331278a2e0c699c55741e952856ce0010cbfe89d484e9f53"
+        },
+        "model": "dcf_fcff",
+        "baseline": true,
+        "v50": 151.27,
+        "v50_unrounded": 151.26855503286157,
+        "v50_range": [
+          100.35,
+          205.25
+        ],
+        "discounts": {
+          "d_base": 0.25,
+          "r_chip": 0.03,
+          "r_v5": 0.0,
+          "r_gov": 0.02,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.2,
+          0.25
+        ],
+        "d_base_pct": 25.0,
+        "composite_pct": 28.705,
+        "p1": 107.85,
+        "p1_unrounded": 107.84691631067865,
+        "t1_raw": 197.82,
+        "t1_eligible": 197.82,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-research-grok.md",
+          "sha256": "384759f7e425eaaa8a07c5a044ac2e6fe06709bd5624f484f74311dfb29aae02"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-688111/investment-688111-2026-12-19-price-map-grok.json",
+          "sha256": "5500015300b13e3fc9228c208c6145edbf9ec172b6dc98d07ad7d465892d8d5e"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/grok/queue-result.json",
+          "sha256": "c720261dab71cf6f0eb0f3499cb344a74888ec15765ab75e67ef9282372d6ae8"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688111/grok/runner/t1-review.json",
+          "sha256": "ff8694b4511a5ced3e6fab15049c5c646bea3abc8ec6a84a40c2b2b1c7201e8f"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 97.65,
+        "v50_unrounded": 97.650415481026,
+        "v50_range": [
+          74.52,
+          121.32
+        ],
+        "discounts": {
+          "d_base": 0.08,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.05,
+          0.12
+        ],
+        "d_base_pct": 8.0,
+        "composite_pct": 8.0,
+        "p1": 89.84,
+        "p1_unrounded": 89.83838224254393,
+        "t1_raw": 88.88,
+        "t1_eligible": null,
+        "t1_status": "other_purpose",
+        "controls": {
+          "entry": "eligible",
+          "add": "eligible",
+          "holding": "normal"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -17.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -20.705,
+        "v50_spread_pct": 54.91039426523297,
+        "v50_unrounded_spread_pct": 54.908255420842366,
+        "p1_spread_pct": 20.04674977738201,
+        "t1_raw_spread_pct": 122.56975697569757,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -43.77787049058494,
+        "discount_contribution": 25.76933642245021,
+        "dominant": "valuation",
+        "reinforce": false
+      }
+    },
+    {
+      "name": "道通科技",
+      "task_id": "SH-688208",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/request.json",
+        "sha256": "0ed3922ea2371144d17c82eba8239978bec609e62702e465665f6f1ece49ccb1"
+      },
+      "pack_sha256": "3c5efdae6bba397dd06fbb92ac1b1f40e793278b259273a530dfc8bc3fa607b7",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/manifest.json",
+        "sha256": "aa1edb129f9524caf082c301c05008ff55b7964d18555d58201d07701abf9f6f"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SH-688208.json",
+        "sha256": "bab76ff2ebcaecc62e5e5b87a66ae5574f572d6535d47870c758320721262e35"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/dsh-review-route.json",
+        "sha256": "73e2190ebe56ca8b952646ab4e7f04d45048bfd2e1093a915a5eee986c52bfcd"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-codex.md",
+          "sha256": "e403bbb1458b1292e8bdc7877bf521679f5d1fae9b5a13e3ef5ed973f1eea844"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-price-map-codex.json",
+          "sha256": "d4a6532984f5e34c82eb9e06d65c6beb27bf029ff83186890e19e2330458e852"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/codex/queue-result.json",
+          "sha256": "26038999aaebb9c3b097dc0411fab72a0736f3215ded80f1c18161997749e693"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/codex/runner/t1-review.json",
+          "sha256": "e9782ab15ba196495a0646bb3ce7f1b9d032e92b6ef7e5656ddb9e8e76196a32"
+        },
+        "model": "other",
+        "baseline": true,
+        "v50": 20.23,
+        "v50_unrounded": 20.22857219271957,
+        "v50_range": [
+          12.86,
+          27.26
+        ],
+        "discounts": {
+          "d_base": 0.2,
+          "r_chip": 0.03,
+          "r_v5": 0.0,
+          "r_gov": 0.05,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.15,
+          0.2
+        ],
+        "d_base_pct": 20.0,
+        "composite_pct": 26.28,
+        "p1": 14.91,
+        "p1_unrounded": 14.912503420472866,
+        "t1_raw": 20.94,
+        "t1_eligible": 20.94,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-research-grok.md",
+          "sha256": "3273c57ba3be4484a14f0796d7c18bd784b5b893f6eb742a597627aa58850a55"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SH-688208/investment-688208-2026-12-19-price-map-grok.json",
+          "sha256": "b3051cf475474de1fbf7e32c353b76cb7fd51243563308528f03de3117c0caa2"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/grok/retry-1/queue-result.json",
+          "sha256": "bdd037c80a824e537c8ba2ca1e55a912512deb6617b48715c1288aae3b3682d6"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SH-688208/grok/retry-1/runner/t1-review.json",
+          "sha256": "7524a1af6cea12a2463360710518811dbccc423adddb42d37bbb104f34704b94"
+        },
+        "model": "other",
+        "baseline": false,
+        "v50": 13.12,
+        "v50_unrounded": 13.117794163813,
+        "v50_range": [
+          5.61,
+          17.04
+        ],
+        "discounts": {
+          "d_base": 0.08,
+          "r_chip": 0.03,
+          "r_v5": 0.06,
+          "r_gov": 0.03,
+          "r_terminal": 0.05
+        },
+        "d_base_range": [
+          0.05,
+          0.12
+        ],
+        "d_base_pct": 8.0,
+        "composite_pct": 22.6994196,
+        "p1": 10.14,
+        "p1_unrounded": 10.140131024304775,
+        "t1_raw": 17.04,
+        "t1_eligible": 17.04,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -12.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -3.5805804,
+        "v50_spread_pct": 54.19207317073171,
+        "v50_unrounded_spread_pct": 54.207116990160586,
+        "p1_spread_pct": 47.0414201183432,
+        "t1_raw_spread_pct": 22.887323943661972,
+        "t1_eligible_spread_pct": 22.887323943661972,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -5.369369125105191,
+        "discount_contribution": 0.5969967289370997,
+        "dominant": "valuation",
+        "reinforce": false
+      }
+    },
+    {
+      "name": "比亚迪-A",
+      "task_id": "SZ-002594",
+      "batch_id": "3eae39507c70494abee363ec63e6db4e",
+      "method": "stock-strategy-split-v5-common-v8-dcf-v4-ai-v1-pipeline-v1",
+      "strategy": "non_dividend",
+      "market_date": "20261218",
+      "valuation_date": "2026-12-19",
+      "currency": "CNY",
+      "request": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/request.json",
+        "sha256": "0ed3922ea2371144d17c82eba8239978bec609e62702e465665f6f1ece49ccb1"
+      },
+      "pack_sha256": "b93471bab3a201a69baf6ffa6c5bce55c08197f0355eabe1da5e1d5c067b64f9",
+      "snapshot": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/framework-snapshot/manifest.json",
+        "sha256": "aa1edb129f9524caf082c301c05008ff55b7964d18555d58201d07701abf9f6f"
+      },
+      "base_seal": {
+        "path": "output/research_queue/sealed/3eae39507c70494abee363ec63e6db4e-SZ-002594.json",
+        "sha256": "9b3b4aa2d9c0ccdb42495dec9f013c7288f5e0a07b9e20686fcfd7b3159b729a"
+      },
+      "route": {
+        "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/dsh-review-route.json",
+        "sha256": "9abeb28d87cb6d7033629dd52add5ade0b57f309d144e3784b301c6603ee1111"
+      },
+      "policy": "base-divergence/v3",
+      "reasons": [
+        "p1_gap_gt_15pct",
+        "t1_gap_gt_20pct"
+      ],
+      "route_status": "triggered",
+      "codex": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-codex.md",
+          "sha256": "bee6ed2820f6f5c18fe5cbbb1d698c9e7c9194f81ae7544d22a16f21ebccab44"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-codex.json",
+          "sha256": "420dd8fb3ade1f93d211590a8bd9e74e0886cc64fe815950f0e99a48cecfd3a7"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/codex/queue-result.json",
+          "sha256": "1dfebc28dcb416fb10f981d20d5143d41d402de550885f9bc287baafe104f3c5"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/codex/runner/t1-review.json",
+          "sha256": "f60c7362965a166e60064e7e08d015e2fc02a886883f582ea41ebad42fd7f8b2"
+        },
+        "model": "dcf_fcff",
+        "baseline": true,
+        "v50": 63.27,
+        "v50_unrounded": 63.270109663085485,
+        "v50_range": [
+          30.03,
+          105.48
+        ],
+        "discounts": {
+          "d_base": 0.2,
+          "r_chip": 0.0,
+          "r_v5": 0.0,
+          "r_gov": 0.0,
+          "r_terminal": 0.0
+        },
+        "d_base_range": [
+          0.15,
+          0.2
+        ],
+        "d_base_pct": 20.0,
+        "composite_pct": 20.0,
+        "p1": 50.62,
+        "p1_unrounded": 50.61608773046839,
+        "t1_raw": 61.15,
+        "t1_eligible": 61.15,
+        "t1_status": "holding_return",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "grok": {
+        "report": {
+          "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-research-grok.md",
+          "sha256": "07e320332dfb1a03026c29740e2e161dbe77ec2d6b2550ec51ed8dcec106a2da"
+        },
+        "price_map": {
+          "path": "research/investment/companies/2026-12-19/SZ-002594/investment-002594-2026-12-19-price-map-grok.json",
+          "sha256": "afbdf6cd88ba347dcc2543af98676491fbbaa632bedd760b37cda0c0960bb54a"
+        },
+        "manifest": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/grok/queue-result.json",
+          "sha256": "0f888642e92df5b652416feddd49b8a4ad3e1063c602d84175ce6bc2953b9391"
+        },
+        "t1_receipt": {
+          "path": "output/runs/investment/2026-12-19/3eae39507c70494abee363ec63e6db4e/execution/SZ-002594/grok/runner/t1-review.json",
+          "sha256": "0c86c557b060d542a1c796bde631114f09b4ed86c40924c65bb3333e27c91a52"
+        },
+        "model": "profit_pe",
+        "baseline": false,
+        "v50": 50.47,
+        "v50_unrounded": 50.46839412215808,
+        "v50_range": [
+          28.47,
+          76.52
+        ],
+        "discounts": {
+          "d_base": 0.08,
+          "r_chip": 0.0,
+          "r_v5": 0.04,
+          "r_gov": 0.0,
+          "r_terminal": 0.02
+        },
+        "d_base_range": [
+          0.05,
+          0.12
+        ],
+        "d_base_pct": 8.0,
+        "composite_pct": 13.4464,
+        "p1": 43.68,
+        "p1_unrounded": 43.68221197491622,
+        "t1_raw": 50.47,
+        "t1_eligible": null,
+        "t1_status": "unresolved",
+        "controls": {
+          "entry": "blocked",
+          "add": "blocked",
+          "holding": "review_required"
+        }
+      },
+      "comparison": {
+        "d_base_delta_pp": -12.0,
+        "d_base_range_overlap": false,
+        "composite_delta_pp": -6.5536,
+        "v50_spread_pct": 25.361600951060037,
+        "v50_unrounded_spread_pct": 25.365807182097008,
+        "p1_spread_pct": 15.888278388278389,
+        "t1_raw_spread_pct": 21.161085793540718,
+        "t1_eligible_spread_pct": null,
+        "only_eligible_quotes_still_trigger": true,
+        "v50_contribution": -10.66085904758703,
+        "discount_contribution": 3.7269832920348613,
+        "dominant": "valuation",
+        "reinforce": false
+      }
+    }
+  ],
+  "verification": {
+    "cited_file_hashes": 185,
+    "report_links": 40,
+    "medians_recomputed": 12,
+    "frozen_inputs_validated": true,
+    "technical_acceptance_replayed": 10,
+    "routing_replayed": 13,
+    "read_only_research": true
+  }
+}

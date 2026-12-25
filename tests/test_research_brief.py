@@ -1,0 +1,90 @@
+"""Quality gates for supplementary opinions without independent trading quotes."""
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts import research_brief as brief, research_runtime as runtime
+
+
+class BriefTests(unittest.TestCase):
+    def setUp(self):
+        self.task = dict(name='示例公司', task_id='SH-600000', code='600000.SH', data_pack_meta={},
+                         data_pack=dict(path='pack.txt',sha256='b'*64))
+        self.request = dict(batch_id='a'*32, valuation_date='2026-12-24')
+        self.bundle = dict(facts=[dict(id='F1')])
+        self.digest = 'c'*64
+        self.route = dict(review=dict(mode='counter',question='如何验证产能释放？'))
+
+    def example(self, name):
+        prompt = brief.prompt(self.request,self.task,name,self.digest,self.route)
+        note = json.loads(prompt.decode().splitlines()[-2])
+        for key in brief.TEXT:
+            note[key] = '按已核公告 F1 的披露检验该项假设 ' + key
+        note.update(evidence=['F1'])
+        if name == 'grok':
+            note['valuation'].update(low=15,base=20,high=25,calculation='每股收益2元乘以10倍')
+        return note
+
+    def check(self, note, name='grok'):
+        brief.validate(note,Path('.'),self.task,self.bundle,self.digest,self.route,self.request['valuation_date'],name)
+
+    def test_full_when_due_active_controls_or_replacing_grok(self):
+        def check(prior=None, controls=None, role='grok', attempt=1, fallback=None):
+            return brief.eligible(dict(briefs=True,d5_instances=True,earnings_input=prior,
+                                       decision_review=dict(constraints=controls)),role,attempt,fallback,False)
+        self.assertTrue(check())
+        self.assertTrue(check(role='dsh'))
+        self.assertFalse(check(role='codex'))
+        for key in ('due','earnings_trigger','unverified_reports'):
+            self.assertFalse(check({key:True}))
+        self.assertFalse(check(controls=[{'status':'blocking'}]))
+        self.assertFalse(check(role='dsh',fallback={'cause':'quota'}))
+        self.assertFalse(check(attempt=2))
+        self.assertFalse(runtime.brief_enabled(dict(synthesis=runtime.SYNTHESIS)))
+
+    def test_unbound_evidence_new_blocks_or_infeasible_range_force_full(self):
+        note = self.example('grok')
+        self.check(note)
+        for edit in (dict(valuation=None),dict(valuation=dict(note['valuation'],low=30)),
+                     dict(valuation=dict(note['valuation'],currency='HKD')),dict(bundle_sha256='wrong'),
+                     dict(evidence=[]), dict(evidence=['unbound']),dict(escalate=True),
+                     dict(checks=dict(note['checks'],entry='escalate')),dict(counterevidence='无'),
+                     dict(p1=12),dict(evidence=[dict(path='../x.txt',sha256='c'*64,url='https://test/a',
+                          locator='page 1',as_of='2026-12-24',quote='test')])):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                self.check(dict(note,**edit))
+
+    def test_local_excerpt_requires_a_permitted_filename_and_frozen_contents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            evidence = folder/'stock-workspace/agent/evidence'
+            evidence.mkdir(parents=True)
+            raw = b'issuer disclosure'
+            source = dict(path='agent/evidence/1.txt', sha256=hashlib.sha256(raw).hexdigest(),
+                          url='https://issuer.example/report', locator='p1', quote=raw.decode(),
+                          as_of='2026-12-23')
+            note = dict(self.example('grok'), evidence=[source])
+            def verify():
+                brief.validate(note, folder, self.task, self.bundle, self.digest, None,
+                               self.request['valuation_date'], 'grok')
+            for name in ('1.txt', '4.txt'):
+                (evidence/name).write_bytes(raw)
+            verify()
+            for key, invalid in [('path', 'agent/evidence/4.txt'), ('as_of', '2026-12-25'),
+                                 ('quote', 'unavailable')]:
+                note['evidence'] = [dict(source, **{key: invalid})]
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    verify()
+            note['evidence'] = [source]
+            (evidence/'1.txt').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+                verify()
+
+    def test_dsh_cannot_change_question_mode_or_insert_valuation(self):
+        note = self.example('dsh')
+        self.check(note,'dsh')
+        for edit in (dict(question='改写问题'),dict(mode='independent'),dict(valuation={'base':2})):
+            with self.assertRaises(ValueError):
+                self.check(dict(note,**edit),'dsh')

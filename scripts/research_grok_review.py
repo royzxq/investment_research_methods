@@ -10,12 +10,12 @@ from pathlib import Path
 import re
 
 try:
-    from . import research_quote_review
+    from . import research_quote_review, research_runtime
     from . import research_base_seal as seals
     from .research_exchange import _artifact, _contained_path, _strict_json, _report_sections, load_results
     from .stock_price_map import validate_t1_delivery
 except ImportError:
-    import research_quote_review
+    import research_quote_review, research_runtime
     import research_base_seal as seals
     from research_exchange import _artifact, _contained_path, _strict_json, _report_sections, load_results
     from stock_price_map import validate_t1_delivery
@@ -213,7 +213,7 @@ def decision(context, policy=POLICY):
                 batch_id=context['request']['batch_id'], valuation_date=context['request']['valuation_date'],
                 seal_sha256=context['base_sha256'], request_sha256=context['seal']['request_sha256'],
                 pack_sha256=context['task']['data_pack']['sha256'], price_map_sha256={
-                    g:e['price_map']['sha256'] for g,e in context['entries'].items() if e['status']=='completed'},
+                    g:e['price_map']['sha256'] for g,e in context['entries'].items() if e['status']=='completed' and 'brief' not in e},
                 **result)
 
 
@@ -388,41 +388,27 @@ def _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
             and parent.name == f"{request['batch_id']}-{task['task_id']}.json")
 
 
-def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False,
-                   directed_exchange=None):
-    """Build the same publication proof on dispatch and consumption."""
+def verified_supplement(run, methods, route, request_path, descriptor, third):
+    """Check the third opinion before either numeric aggregation or GPT review."""
     if __package__:
-        from .research_runner import execution_profile, snapshot_hashes
+        from .research_runner import execution_profile, snapshot_hashes, verify_dsh_correction
         from .research_shared_evidence import regular_bytes
     else:
-        from research_runner import execution_profile, snapshot_hashes
+        from research_runner import execution_profile, snapshot_hashes, verify_dsh_correction
         from research_shared_evidence import regular_bytes
     request = seals.read(request_path)
-    profile = execution_profile(run, request, request_path.read_bytes(), 'grok')
-    pricing = profile.get('tools', {}).get('pricing')
-    if replay:
-        # Only the explicit, separately stored historical overlay calls this path.
-        pricing = research_quote_review.POLICY
-    if pricing not in (PRICING, research_quote_review.POLICY):
-        return None
-    parent = Path(route['seal_path'])
-    if not _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
-        return None
-    seal = seals.read(parent)
     task_id = route['task_id']
-    third = third_provider(route)
-    if third == 'dsh' and (replay or (seal['schema_version'] != seals.ORDERED_SEAL and not _corrected_pair(seal))
-                           or seal['quota_fallback']):
-        raise ValueError('DSH review requires a Codex/Grok base')
     delivery_profile = execution_profile(run, request, request_path.read_bytes(), third)
     folder = run/'execution'/task_id/third
     manifest, _ = _artifact(descriptor, methods, 'supplemental pricing manifest')
-    if manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
+    recovered = (third == 'dsh' and route.get('policy') == research_runtime.BRIEF
+                 and manifest == folder/'retry-1/receipt-recovery/queue-result.json')
+    if not recovered and manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
         raise ValueError('supplemental pricing manifest outside this attempt')
     accepted = manifest.with_name('accepted.json')
-    entries = load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
+    entries = seals.load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
     if (accepted.is_symlink() or len(entries) != 1
-            or load_results(accepted, request_path, methods, grok_supplement=third == 'grok')['results'] != entries
+            or seals.load_results(accepted, request_path, methods, grok_supplement=third == 'grok')['results'] != entries
             or entries[0]['task_id'] != task_id or entries[0]['generator'] != third
             or entries[0]['status'] != 'completed'):
         raise ValueError('supplemental pricing requires a matching accepted terminal delivery')
@@ -438,6 +424,8 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
             or process.get('shared_evidence_dependency_sha256') != seals.sha(dependency_raw)
             or dependency.get('task_id') != task_id or dependency.get('consumer_request_sha256') != route['request_sha256']):
         raise ValueError('third opinion not bound to the pricing plan, base seal and evidence')
+    if third == 'dsh':
+        verify_dsh_correction(manifest.parent, request_path, entries[0], methods, process, recovered=recovered)
     compatibility = _strict_json(regular_bytes(manifest.parent, 'runner/framework-compatibility.json'),
                                  'supplemental framework compatibility')
     if (not isinstance(compatibility, dict) or compatibility.get('schema_version') != 'stock-framework-compatibility/v1'
@@ -458,6 +446,37 @@ def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=No
             or original[0]['status'] != 'completed' or original[0]['price_map']['sha256'] != route['price_map_sha256']['codex']):
         raise ValueError('supplemental facts do not match the accepted base Codex delivery')
     entry = entries[0]
+    return entry, manifest, accepted, plan, dependency, process
+
+
+def pricing_record(run, methods, route, request_path, descriptor, *, reviewer=None, replay=False,
+                   directed_exchange=None):
+    """Build the same publication proof on dispatch and consumption."""
+    if __package__:
+        from .research_runner import execution_profile
+    else:
+        from research_runner import execution_profile
+    request = seals.read(request_path)
+    profile = execution_profile(run, request, request_path.read_bytes(), 'grok')
+    pricing = profile.get('tools', {}).get('pricing')
+    if replay:
+        # Only the explicit, separately stored historical overlay calls this path.
+        pricing = research_quote_review.POLICY
+    if pricing not in (PRICING, research_quote_review.POLICY):
+        return None
+    parent = Path(route['seal_path'])
+    if not _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
+        return None
+    seal = seals.read(parent)
+    task_id = route['task_id']
+    third = third_provider(route)
+    if third == 'dsh' and (replay or (seal['schema_version'] != seals.ORDERED_SEAL and not _corrected_pair(seal))
+                           or seal['quota_fallback']):
+        raise ValueError('DSH review requires a Codex/Grok base')
+    verified = verified_supplement(run, methods, route, request_path, descriptor, third)
+    if verified is None:
+        return None
+    entry, manifest, accepted, plan, dependency, _ = verified
     _, raw = _artifact(entry['price_map'], methods, 'accepted supplemental prices')
     supplement = opinion(_strict_json(raw, 'accepted supplemental prices'), entry)
     if replay and any(price(side[f]) is None for side in (*route['opinions'].values(), supplement)

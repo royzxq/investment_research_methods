@@ -517,7 +517,7 @@ class DSHCLIAdapter(CLIAdapter):
             {'id': 'session-persistence-jsonl', 'config': {'root': str(folder / 'dsh-sessions'), 'compression': 'none'}},
             {'id': 'storage-json', 'config': {'root': str(folder / 'dsh-storage')}},
             {'id': 'system-prompt', 'config': {'personaPrefix': delivery}},
-            {'id': 'sandbox-policy', 'config': {'mode': 'workspace-write', 'workspaceRoot': str(Path(context.root).resolve())}},
+            {'id': 'sandbox-policy', 'config': {'mode': 'workspace-write', 'workspaceRoot': str(Path(context.workspace or context.root).resolve())}},
             {'id': 'approval', 'config': {'policy': 'never'}},
             {'id': 'permission', 'config': {'presets': {'research': {'sandbox': 'workspace-write', 'approval': 'never'}},
                                              'defaultPreset': 'research'}},

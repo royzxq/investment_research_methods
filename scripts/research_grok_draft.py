@@ -44,7 +44,7 @@ def scoped_folders(folder):
     return workspace, workspace/'retry-1' if retry else workspace
 
 
-def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, *, request=None):
+def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, *, request=None, synthesis=False, focused=False):
     """Expose only this stock's facts, price inputs, method, and own history."""
     workspace, attempt = scoped_folders(folder)
     retry = folder.name == 'retry-1'
@@ -66,11 +66,15 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
         hashes[dest] = sha
         return body
 
-    prior = frozen.get('decision_review') or {}
-    helpers = ['research_control_links']
+    prior = {} if focused else frozen.get('decision_review') or {}
+    helpers = [] if focused else ['research_control_links']
     helpers.extend('research_' + k for k in ('t1_selection', 't1_cash') if prior.get(k))
     if prior.get('delivery_preflight'):
         helpers.extend(research_grok_preflight.MODULES)
+        if prior.get('numeric_review'):
+            helpers.append('research_numeric_review')
+        if prior.get('t1_claims'):
+            helpers.append('research_t1_claims')
     if retry:
         ledger = _strict_json(regular_bytes(folder.parent, 'runner/workspace-inputs.json'), 'original workspace inputs')
     for module in helpers:
@@ -88,6 +92,9 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
     if prior.get('delivery_preflight'):
         name = research_grok_preflight.CONTEXT
         raw = research_grok_preflight.inputs(request, task, frozen, digest)
+        if synthesis:
+            # Only the runner selects this role. The model's draft never chooses its identity.
+            raw = json.dumps(dict(json.loads(raw), synthesis=True), ensure_ascii=False, sort_keys=True).encode()
         hashes[name] = hashlib.sha256(raw).hexdigest()
         if retry:
             if ledger.get(name) != hashes[name] or regular_bytes(workspace, name) != raw:
@@ -109,10 +116,10 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
         for desc in [maintenance['handoff'], *maintenance['sources']]:
             copy(snap, desc['path'], desc['sha256'], 'framework-snapshot/'+desc['path'])
     baseline = frozen['research_baseline']
-    if baseline:
+    if baseline and not focused:
         copy(root, baseline['report_path'], baseline['sha256'], baseline['report_path'])
-    if frozen['earnings_input'] is not None:
-        rel = 'earnings-forecasts/'+task['task_id']+'-grok.json'
+    if not focused and frozen['earnings_input'] is not None:
+        rel = 'earnings-forecasts/'+task['task_id']+('-codex.json' if synthesis else '-grok.json')
         desc = _strict_json(regular_bytes(snap, 'manifest.json'), 'snapshot')['earnings_inputs'][rel]
         copy(snap, rel, desc['sha256'], 'framework-snapshot/'+rel)
     if retry:
@@ -177,7 +184,7 @@ def quota_exhausted(folder, exit_code):
     return failed and quota_message(log_tail(folder/'stderr.log'))
 
 
-def draft_receipt(folder, write_new, encode):
+def draft_receipt(folder, write_new, encode, *, brief=False):
     """Bind the provider's terminal acknowledgment to fresh bytes in this attempt."""
     result = None
     observed_session = None
@@ -210,18 +217,21 @@ def draft_receipt(folder, write_new, encode):
     identity = {k: schema['properties'][k]['enum'][0] for k in
                 ('batch_id', 'task_id', 'code', 'generator', 'valuation_date', 'input_pack_sha256')}
     targets = _strict_json(regular_bytes(folder, 'targets.json'), 'frozen targets')
+    if brief:
+        targets = dict(report_path=None, price_map_path=None)
     receipt = dict(identity, **targets, status='completed', reason=None, summary='Grok draft SHA256 ' + marks[0])
     write_new(folder / 'cli-receipt.json', encode(receipt))
     return receipt
 
 
-def submission_rules(folder, *, scoped=False):
+def submission_rules(folder, *, scoped=False, brief=False):
     # Keep the checksum command identical to the scoped CLI rule.
     relative = 'retry-1/' + DRAFT if folder.name == 'retry-1' else DRAFT
     destination = relative if scoped else folder / DRAFT
     checksum = (f'在工作目录运行 shasum -a 256 {relative}' if scoped else '用 sha256sum 或 shasum -a 256')
+    acceptance = '只交独立补充意见。' if brief else '本地运行器装配并验收报告与价格地图。'
     return (f'现在执行研究。用工具读取冻结证据、计算、并将研究草稿写入 {destination}。'
-            f'本地运行器装配并验收报告与价格地图。完成后{checksum} 计算草稿指纹。'
+            f'{acceptance}完成后{checksum} 计算草稿指纹。'
             '末行仅写 GROK_DRAFT_READY 空格及64位小写 SHA256。不可在尚未写入时返回完成。')
 
 
@@ -321,10 +331,10 @@ def assemble(folder, root, request, task, frozen, bundle_path, digest):
     return assemble_bytes(raw, folder, root, request, task, frozen, bundle_path, digest)
 
 
-def assemble_bytes(raw, folder, root, request, task, frozen, bundle_path, digest, *, observations=None):
+def assemble_bytes(raw, folder, root, request, task, frozen, bundle_path, digest, *, observations=None, synthesis=False):
     failures = []
     try:
-        result = _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations)
+        result = _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations, synthesis)
     except (KeyError, IndexError, TypeError, AttributeError, ArithmeticError) as exc:
         failures.append(f'invalid Grok draft field or numeric value: {exc}')
     except ValueError as exc:
@@ -373,9 +383,10 @@ def render_cash_section(section, as_of, currency):
     return section.replace(fence, research_t1_cash.render(view) + '\n\n' + fence, 1)
 
 
-def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations):
+def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, failures, observations, synthesis):
     draft = _strict_json(raw, 'Grok draft')
     preflight = (frozen.get('decision_review') or {}).get('delivery_preflight')
+    numeric = bool((frozen.get('decision_review') or {}).get('numeric_review'))
     stock_price_map.fields(draft, set(DRAFT_KEYS), 'Grok draft')
     if preflight:
         # Keep the strict UTF-8, duplicate and nonfinite checks above. Only the
@@ -391,7 +402,8 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
     quote = draft['quote']
     stock_price_map.fields(quote, {'mode', 'reason', 'p1', 't1', 'statuses', 'monitoring'}, 'Grok quote', optional={'fx_source'})
     currency = 'HKD' if task['code'].endswith('.HK') else 'CNY'
-    identity = dict(generator='grok', code=task['code'], valuation_date=request['valuation_date'], currency=currency)
+    generator = 'codex' if synthesis else 'grok'
+    identity = dict(generator=generator, code=task['code'], valuation_date=request['valuation_date'], currency=currency)
     audit = draft['audit']
     stock_price_map.fields(audit, {'valuation', 'valuation_review', 'discounts', 'risks', 'constraints', 'p1_basis', 'baseline'}, 'Grok audit')
     failures.extend(_check_draft_fields(draft, currency))
@@ -446,7 +458,7 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
                 path = (bundle_path.parent / src['text']['path']).relative_to(root)
                 row['sources'][i] = dict(path=path.as_posix(), sha256=src['text']['sha256'],
                                          quote=fact['quote'], as_of=src['published_at'])
-            elif scoped(frozen.get('execution_profile', {})):
+            elif scoped(frozen.get('execution_profile', {})) or (synthesis and root != folder):
                 workspace, _ = scoped_folders(folder)
                 try:
                     research_acceptance._source(ref, root=workspace, cutoff=request['valuation_date'])
@@ -466,7 +478,7 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
     try:
         earnings = draft['earnings']
         stock_price_map.fields(earnings, {'forecasts', 'forecast_gap', 'reviews'}, 'Grok earnings')
-        card = dict(earnings, schema=earnings_scorecard.SCHEMA, code=task['code'], generator='grok',
+        card = dict(earnings, schema=earnings_scorecard.SCHEMA, code=task['code'], generator=generator,
                     batch_id=request['batch_id'], valuation_date=request['valuation_date'])
         sections[5] += '\n\n' + earnings_scorecard.render(
             card, frozen['earnings_input'], request['batch_id'], unavailable=quote['mode'] == 'unavailable')
@@ -486,11 +498,13 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
         except FIELD_ERRORS as exc:
             failures.append(f'cash: {exc}')
         try:
-            research_decision_review.validate(sections[7], audit, document, frozen['decision_review'], values=values)
+            research_decision_review.validate(
+                sections[7], audit, document, frozen['decision_review'], values=values,
+                prose='\n'.join(sections) if numeric else None)
         except FIELD_ERRORS as exc:
             failures.append(f'stock-review-v1: {exc}')
     try:
-        sections[7] += '\n\n' + research_acceptance.render_block(acceptance, audit, root=root)
+        sections[7] += '\n\n' + research_acceptance.render_block(acceptance, audit, root=root, numeric_review=numeric)
     except FIELD_ERRORS + (OSError,) as exc:
         failures.append(f'r14: {exc}')
     if failures:
@@ -498,7 +512,8 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
             # Diagnostics on an unaccepted draft are never inputs to delivery.
             observations['discount_diagnostics'] = research_grok_preflight.observe(sections[7], audit, values, quote)
         return None
-    report = f"# {task['name']}（{task['code']}）Grok Build 补充研究 · {request['valuation_date']}\n\n"
+    title = 'Codex 综合裁决' if synthesis else 'Grok Build 补充研究'
+    report = f"# {task['name']}（{task['code']}）{title} · {request['valuation_date']}\n\n"
     report += '\n\n'.join(f'## {i}. {title}\n\n{sections[i].strip()}' for i, title in enumerate(TITLES)) + '\n'
     _report_sections(report.encode())
     price = json.dumps(document, ensure_ascii=False, indent=2, default=stock_price_map.json_number, allow_nan=False) + '\n'

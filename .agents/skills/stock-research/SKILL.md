@@ -24,7 +24,9 @@ R9迁出和红利专题分流以冻结正文的 `stock-strategy-scope: non_divid
 ## 入口与边界
 
 - 自然语言“使用进行股票投研：<股票信息>”“使用 stock-research 进行股票投研：<股票信息>”或显式 `$stock-research` 都进入本流程；解析股票信息后直接执行研究并本地保存，不只给操作说明。
-- 生成端按实际宿主固定：Codex 使用 `generator=codex`，Claude Code 使用 `generator=claude`，DeepSeek Harness 使用 `generator=dsh`，Grok Build 使用 `generator=grok`。它表示本次研究的生成端，不是行情来源或引用报告作者；不从旧文件或所读技能目录推断。新报告、JSON、scratch 和 latest 均按生成端隔离，具体命名见输出契约。自动个股按冻结计划执行。新生产配置 `grok_first` 先 Codex 再 Grok，分歧时由 DSH 复核。Grok 明确额度耗尽，或本股 Grok 首轮和重试均实际执行失败时，DSH 替补第二席，结束本股第三端派发。普通失败不影响其他股票。`dsh_first` 先 Codex 再 DSH，分歧时由 Grok 复核。两种顺序的 Grok 与 DSH 分别接续本轮已验收的 Codex 事实包，独立回查原文、补证和估值；§0 记录事实包哈希和增量，完整交付九节报告。正式价格先取双端基础共识。`reviewed-quotes/v2` 按三份已验收结果逐项汇总 P1、T1，三价取中位数，有明确拒报时按原文裁决。冻结 `triggered-quotes/v1` 的计划仅用已验收的 Grok 报价重算触发项，三价取中位数，两价取均值。发布和回退规则见[研究输出契约](../../../research/README.md#grok-build-自动补充报告)。
+- 生成端按实际宿主固定：Codex 使用 `generator=codex`，Claude Code 使用 `generator=claude`，DeepSeek Harness 使用 `generator=dsh`，Grok Build 使用 `generator=grok`。它表示本次研究的生成端，不是行情来源或引用报告作者；不从旧文件或所读技能目录推断。新报告、JSON、scratch 和 latest 均按生成端隔离，具体命名见输出契约。自动个股按冻结计划执行。Grok 与 DSH 只接续已验收的本轮 Codex 客观事实包，关键原文独立回查。提交完整研究时须完成独立九节报告，在 §0 披露事实包哈希和取证增量。Grok 为第二端且确认额度耗尽或两次实际执行失败时，DSH 改任第二端，本股不重复派发。
+- 若自动执行计划 v5 含 `synthesis=gpt-synthesis/v2`，Grok 默认交付独立估值区间和反证，DSH 作为第三方时默认仅回答专项问题，替补 Grok 时完成独立九节报告。补充意见不出价格地图或独立控制，不参加预测评分。未解除的持续限制、到期预测等按完整研究处理，新增硬限制或意见验收失败时升级完整研究。v4 的 `gpt-synthesis/v1` 保留完整独立报告。两版均由 Codex 主研、Grok 独立分析。另一个 GPT 会话匿名初审，按需指派 DSH 独立补证或反方压力测试。反方情景与中性假设分开。最终 GPT 在新会话逐方引用、裁决、重算估值并说明最强反证、未决缺口和控制变化。只发布验收通过的综合结论，保留原始意见和独立的硬性限制。用 `latest-synthesis` 查询正式综合稿，原始 `latest-company` 仅按各自生成端接续。见[GPT 综合裁决](../../../research/README.md#gpt-综合裁决)。
+- 未启用综合裁决的计划继续走[原双端共识及补充报价](../../../research/README.md#grok-build-自动补充报告)。`grok_first` 由 DSH 复核分歧，`dsh_first` 由 Grok 复核。按冻结的 `reviewed-quotes/v2` 逐项汇总或 `triggered-quotes/v1` 只重算触发项，不以现行配置重算历史。
 - 从技能目录向上定位包含 `framework/`、`research/` 的仓库根，主代理先读根 `AGENTS.md`、`docs/context/project-state.md`，按上述策略与冻结版本读取完整适用 compact 和共享规则；同一版本已读内容不重复整篇加载，子代理上下文按研究后端契约裁剪。方法和歧义以 `framework/investment_framework.md` 对应原文裁决。下列仓库路径相对根目录。
 - 非红利按 compact §10、红利按冻结 dividend_report_template.md 输出 0–8 九节报告；最终 JSON 仅含必要标识、P1/T1 价格地图、研究控制摘要和重点监控变量。完整证据、参数论证、Gate 判定及缺口留在 Markdown。
 - 日期采用 `Asia/Shanghai`。估值日默认当天；历史研究按**公开披露日**限制证据，不只比较财报期末日。D1–D8 按已采纳方法结合截止日内最新兼容观测重新判断，旧段落中的“当前”只代表原观测日；按原规则刷新受影响状态不等于修改宏观方法、阈值或权重。缺证保持 unknown，未采纳方法不作生产有效规则；本工作区的已授权影子任务明确绑定候选版本，不冒充已采纳。
@@ -127,6 +129,8 @@ python3 "$HOME/.codex/skills/china-macro-research/scripts/macro.py" query --task
 
 ## 5. 监控、验收与保存
 
+- 普通与红利研究均按[核实持仓后处理缺报价](references/valuation-and-output.md#核实持仓后处理缺报价)执行。新自动任务只读本端提示中核验后的持仓结论。手工任务先查同一证券的已确认持仓。仅有证明且本端缺 P1 基准或 T1 时在 §1 给处置意见，§7 填 `holding_disposition`。未核实不得开展这项额外分析。最终检查启用 `--holding-check`，旧冻结保持原约定。
+
 - monitoring 最多保留 7 个公开可查核心项目，不凑数，可为 0 项：优先最脆弱估值假设、现金流、逻辑失效及有实际影响的公开行业指标，按重要性排序并合并重复观察；完整适用条件与有效阻断全部留报告及审计，不受展示上限截断。控制相关项目的 ID/kind/state 与审计同 ID 相符，普通经营跟踪不强造约束。
 - 入选前用普通搜索实际定位并读取无需内部权限或付费订阅的公开原文；优先公司公告/财报、监管披露及公开行业统计。source 写机构、文档/指标、披露期和章节或 URL，public_search 写实际使用且可复现的检索词。URL、搜索摘要及模型自述不等于核验。内部订单、私有渠道数据、访谈及付费终端指标不进入日常摘要；有报告依据才改用公开替代指标，没有则在完整报告保留局限和未解风险，不造新指标。
 - 每项有当前事实及日期（缺失为 null）、可观测触发判据、具体动作、来源和下次检查事件/日期。每项一两句，保留期间、触发、动作和公开检索路径，不重复研究推导；公开披露路径已确认但窗口未到可 current/as_of=null，缺数据不视为正常。无合格项用 monitoring=[] 并在报告说明。事实基线来自同一底稿；定性判据可用，但不能只有“关注”。区分框架阈值与本次分析阈值；假设与当前事实分开写在报告。
@@ -137,7 +141,7 @@ python3 "$HOME/.codex/skills/china-macro-research/scripts/macro.py" query --task
 - 数据验收：新披露查询的市场/主体/日期范围及分页缺口已交代；关键估值事实能定位原始文件、版本与页码/章节，抽取表格的单位、列头和附注已核对。取得公告目录、下载 PDF、文本提取和读原文核验是不同状态；未完成项写入报告对应缺口，完整取证仍留报告，最终 JSON 只在 monitoring 增加公开检索词 public_search，不复制完整证据。
 - 估值修订后，从最终 JSON 的 V50/P1/T1 回读核对引用和距现价百分比；build 不重写 T1 文本。控制另核报告/audit/摘要一致性，不能报价更新而沿用已经失效的旧 eligible。
 - 新交付运行 `python3 scripts/stock_price_map.py check <JSON> --require-monitoring-quality` 与 `python3 scripts/research_consistency.py check --report <报告> --price-map <JSON> --require-lifecycle --require-acceptance --expected-schema stock-research-audit/v7`；分别验证报价/精度/T1 引用/监控交付/控制结构、证据绑定与按 scope 的全部恢复条件。已验证的旧冻结合同不追加新参数，按其原验收分支运行。它们不证明原文提取语义、来源真实性、经济风险不重叠或估值合理性。
-- 新手工研究按当前工作区的普通正文标记执行两轨[决策复算与 T1 校验](references/valuation-and-output.md)。共享 v11 的最终 `check` 追加 `--decision-review --t1-selection --t1-direction`，共享 v12 另加 `--t1-cash`，共享 v13 的 `render` 和 `check` 均再加 `--delivery-preflight`，手工红利另加 `--dividend`。批次以冻结正文为准，已有快照不从当前工作区补标记。
+- 新手工研究按当前工作区的普通正文标记执行两轨[决策复算与 T1 校验](references/valuation-and-output.md)。共享 v11 的最终 `check` 追加 `--decision-review --t1-selection --t1-direction`，共享 v12 另加 `--t1-cash`，共享 v13 的 `render` 和 `check` 均再加 `--delivery-preflight`。含 `stock-numeric-review: v1` 时两条命令均追加 `--numeric-review`，含 `stock-t1-claims: v1` 时仅完整报告的 `check` 再加 `--t1-claims`。手工红利另加 `--dividend`。批次以冻结正文为准，已有快照不从当前工作区补标记。
 - 本轮冻结 `investment_framework.md` 含独立行 `<!-- d5-instance-stage: v1 -->` 时，`research_consistency.py` 的 `render` 和 `check` 均追加 `--d5-instances`。按[研究一致性](references/research-consistency.md#按作用范围的控制与恢复)逐计划核对 D5 阶段和解除证据。
 - 最终文件：`research/investment/companies/<日期>/<市场>-<代码>/investment-<代码>-<日期>-research-<生成端>.md`、`research/investment/companies/<日期>/<市场>-<代码>/investment-<代码>-<日期>-price-map-<生成端>.json`。生产正式流程验证完成后按输出契约选择同一生成端截止日内最近正式 v4/v3/v2，刷新 `output/indexes/investment/<市场>-<代码>/investment-<代码>-latest-<生成端>.json` 为所选日期 JSON 的完全相同副本；`meta.report_path` 始终指向对应报告，不因格式新旧越过较新估值日。新完成的正式研究按此规则刷新本端 latest；隔离复评仍不自动覆盖正式产物。
 - 同日同一生成端已有产物先核对报告 §0 的输入/框架指纹与证据截止。完全匹配且未要求复评可复用；其它情况自动选择未使用的 `-r2/-r3…` 同后缀报告和 JSON，隔离运行不刷新 latest。只有用户明确授权才覆写原文件或提升隔离版；不能因旧指纹缺失假定输入相同。
