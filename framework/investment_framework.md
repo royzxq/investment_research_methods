@@ -48,9 +48,9 @@
 ```json
 {
   "schema": "investment-state/v1",
-  "as_of": "2026-12-20",
-  "evidence_cutoff": "2026-12-20",
-  "source_report": "research/investment/weekly/2026-12-20/investment-2026-12-20-market-research.md",
+  "as_of": "2026-12-27",
+  "evidence_cutoff": "2026-12-27",
+  "source_report": "research/investment/weekly/2026-12-27/investment-2026-12-27-market-research.md",
   "observations": [
     {
       "id": "us_cpi_yoy",
@@ -94,82 +94,82 @@
     },
     {
       "id": "ust_cmt_10y",
-      "value": 4.98,
+      "value": 5.04,
       "unit": "percent; US Treasury daily CMT",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "ust_cmt_30y",
-      "value": 5.37,
+      "value": 5.43,
       "unit": "percent; US Treasury daily CMT",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "star50_provider_close",
-      "value": 1343.896,
+      "value": 1234.6207,
       "unit": "index_points; Tushare",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/tushare.json",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "shsz_turnover",
-      "value": 13466.0146758223,
+      "value": 12264.546790198501,
       "unit": "100m CNY; SSE and SZSE all share indices",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "a_margin_complete_balance",
-      "value": 22328.93321881,
+      "value": 22137.4402222,
       "unit": "100m CNY; latest complete SSE/SZSE/BSE",
-      "observed_at": "2026-12-17",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "a_margin_complete_daily_change",
-      "value": 28.13852872,
+      "value": -5.33398957,
       "unit": "100m CNY; latest complete day pair",
-      "observed_at": "2026-12-17",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "hsi_close",
-      "value": 22006.64,
+      "value": 22697.41,
       "unit": "points; Tushare price index",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/tushare.json",
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
       "id": "hk_mainboard_turnover",
-      "value": 2134.56564276,
+      "value": null,
       "unit": "100m HKD; HKEX main board and trading only stocks",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
-      "status": "verified"
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/external.json",
+      "status": "unknown"
     },
     {
       "id": "a_margin_complete_balance_latest",
       "value": null,
       "unit": "100m CNY; only SSE returned",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "unknown"
     },
     {
       "id": "star50_official_close",
-      "value": 1343.9,
+      "value": 1234.62,
       "unit": "index_points; CSI daily official",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "verified"
     },
     {
@@ -185,7 +185,7 @@
       "value": null,
       "unit": "USD_per_barrel",
       "observed_at": null,
-      "source": "research/investment/weekly/2026-12-20/investment-2026-12-20-market-research.md",
+      "source": "research/investment/weekly/2026-12-27/investment-2026-12-27-market-research.md",
       "status": "unknown"
     },
     {
@@ -193,7 +193,7 @@
       "value": null,
       "unit": "USD_per_oz",
       "observed_at": null,
-      "source": "research/investment/weekly/2026-12-20/investment-2026-12-20-market-research.md",
+      "source": "research/investment/weekly/2026-12-27/investment-2026-12-27-market-research.md",
       "status": "unknown"
     },
     {
@@ -201,7 +201,7 @@
       "value": null,
       "unit": "index_points",
       "observed_at": null,
-      "source": "research/investment/weekly/2026-12-20/investment-2026-12-20-market-research.md",
+      "source": "research/investment/weekly/2026-12-27/investment-2026-12-27-market-research.md",
       "status": "unknown"
     },
     {
@@ -209,7 +209,7 @@
       "value": null,
       "unit": "not_available",
       "observed_at": null,
-      "source": "research/investment/weekly/2026-12-20/investment-2026-12-20-market-research.md",
+      "source": "research/investment/weekly/2026-12-27/investment-2026-12-27-market-research.md",
       "status": "unknown"
     },
     {
@@ -246,34 +246,34 @@
     },
     {
       "id": "star50_official_rounded_close",
-      "value": 1344,
+      "value": 1235,
       "unit": "integer points; SSE weekly rounded",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/sources.md",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "sse_etf_weekly_turnover",
-      "value": 16907,
+      "value": 17014,
       "unit": "100m CNY; includes money market ETFs",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/sources.md",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "sse_etf_shares",
-      "value": 23843,
+      "value": 23995,
       "unit": "100m units; includes money market ETFs",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/sources.md",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "sse_etf_market_value",
-      "value": 38595,
+      "value": 38293,
       "unit": "100m CNY; includes money market ETFs",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/sources.md",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
@@ -344,17 +344,17 @@
       "id": "a_margin_complete_daily_change_latest",
       "value": null,
       "unit": "100m CNY; only SSE returned",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/market-calculations.json",
       "status": "unknown"
     },
     {
       "id": "hk_mainboard_turnover_latest",
-      "value": 2134.56564276,
+      "value": null,
       "unit": "100m HKD; HKEX main board and trading only stocks",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/market.json",
-      "status": "verified"
+      "observed_at": "2026-12-24",
+      "source": "research/investment/weekly/2026-12-27/evidence/external.json",
+      "status": "unknown"
     },
     {
       "id": "cn_m2_yoy",
@@ -398,42 +398,42 @@
     },
     {
       "id": "cn_treasury_10y",
-      "value": 1.5054,
+      "value": 1.5497,
       "unit": "percent, ChinaBond government curve",
-      "observed_at": "2026-12-18",
-      "source": "research/investment/weekly/2026-12-20/evidence/feedback.json",
+      "observed_at": "2026-12-25",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "cn_lpr_1y",
       "value": 3.0,
       "unit": "percent",
-      "observed_at": "2026-11-20",
-      "source": "research/investment/weekly/2026-11-22/evidence/sources.json",
+      "observed_at": "2026-12-21",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "cn_lpr_5y_plus",
       "value": 3.5,
       "unit": "percent",
-      "observed_at": "2026-11-20",
-      "source": "research/investment/weekly/2026-11-22/evidence/sources.json",
+      "observed_at": "2026-12-21",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "hk_cpi_yoy",
       "value": 2.2,
-      "unit": "percent; October composite CPI",
-      "observed_at": "2026-10-31",
-      "source": "research/investment/weekly/2026-11-22/evidence/sources.json",
+      "unit": "percent; November composite CPI",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
       "id": "hk_underlying_cpi_yoy",
-      "value": 2.0,
-      "unit": "percent; October underlying CPI",
-      "observed_at": "2026-10-31",
-      "source": "research/investment/weekly/2026-11-22/evidence/sources.json",
+      "value": 2.1,
+      "unit": "percent; November underlying CPI",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     },
     {
@@ -538,6 +538,38 @@
       "unit": "billion TWD, monthly revenue",
       "observed_at": "2026-11-30",
       "source": "research/investment/weekly/2026-12-13/evidence/sources.md",
+      "status": "verified"
+    },
+    {
+      "id": "us_pce_yoy",
+      "value": 3.8,
+      "unit": "percent year_on_year",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
+      "status": "verified"
+    },
+    {
+      "id": "us_core_pce_yoy",
+      "value": 3.4,
+      "unit": "percent year_on_year",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
+      "status": "verified"
+    },
+    {
+      "id": "us_real_pce_mom",
+      "value": 0.3,
+      "unit": "percent month_on_month",
+      "observed_at": "2026-11-30",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
+      "status": "verified"
+    },
+    {
+      "id": "us_q3_gdp_saar_third",
+      "value": 4.3,
+      "unit": "percent annualized real growth third_estimate",
+      "observed_at": "2026-09-30",
+      "source": "research/investment/weekly/2026-12-27/evidence/sources.md",
       "status": "verified"
     }
   ]
