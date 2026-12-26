@@ -1,0 +1,2011 @@
+{
+ "as_of": "2026-12-27",
+ "baseline": "0c12c158b24801a5ecfba7ac4e392dd59e985f6d",
+ "adopted": [
+  {
+   "path": "research/futures/weekly/2026-12-20/2026-12-20-execution-audit.md",
+   "sha256": "c941bdc334b3e5fde6030190b9e2c5fa044f12ad7df3616b98bcd112a34487bf"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-20/2026-12-20-market-research.md",
+   "sha256": "a91c6a258d0ece8ae4fb4a9e71d6ef5ebe45b8547ff620a137238580aa18fc91"
+  }
+ ],
+ "handoff": "research/futures/weekly/2026-12-20/2026-12-20-handoff.json",
+ "handoff_sha256": "0a23e22d0e188b0edbd226814d224ed5d69f03386255e706740164a6cfdb2090",
+ "dependencies": {
+  "canonical": "framework/futures_framework.md",
+  "canonical_sha256": "0b6704e40865940e38442fcef0153bf87a708e2257057e037cea30f5393a3beb",
+  "helper": "scripts/futures_strategy.py",
+  "helper_sha256": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444",
+  "refresh_sha256": "e36280dab5e09117b08c4c7b94341763e237f6c02447c11312a4b4a0838dbfb8"
+ },
+ "historical_method": {
+  "path": "framework/futures_framework.md",
+  "version": "v3.0",
+  "fingerprint_schema": "futures-effective-rules/v1",
+  "rule_sections": {
+   "r-v3-scope": "5b81af28271d88744c25d02d644a11a1f11ea503795a2725d2cd8a8f6320f712",
+   "r-v3-pool": "4685daa7ee7da441b33ddd53d74973f9d3135e17e8f5a795f46ead7304fe070d",
+   "r-v3-workflow": "ac406122dda886b8c2569f0173b6b2cdd0f8126dd0e4d14156347f47f82ac897",
+   "r-v3-data": "7f50bbd5f7d46519d6328db564b83f5dbead890b2610ec1f6985cc847d88acf1",
+   "r-v3-calendar": "de876d0c34b7ebc5e04fd339b3774fee2bdf63d9d02ed83c8a0e70ca6af2fb61",
+   "r-v3-economics": "a28ec6fa1cc4cd46cdde6a8c6d1c110820fd6b710eba61c6c4adb04a66428434",
+   "r-v3-quality": "c03221c9598a7f72297ed018286a35de6aa1ad195a189cf24f415cb8bd2329fc",
+   "r-v3-signal-t": "2bba1ec2abad37b6fbf38771d178801908e6aa4f2d649112cd97825029f69ba9",
+   "r-v3-plan-t": "5315eb7516730fbd8e05e54a40deb78ec95065e8548c7f4a03fe1fb4b80a058f",
+   "r-v3-signal-v": "73837a3e9d75da928ab23c19864db2d7a066b08a76d5828ae06a79e3f4d56330",
+   "r-v3-plan-v": "7896ee1e7f62c74943b2dd060bd12b5d8cfa01cedaa3dccd8711e1ae65c665a6",
+   "r-v3-expiry": "4a2574c2b4bdf57788539848ae02734d5642b5005c7f8061c029ce3d8aabae51",
+   "r-v3-liquidity": "86806e831b97ab3c81a67020589a9ef7b0d9f7382d09dbe779490ac5e9f688db",
+   "r-v3-budget": "91d5981c97fc8d079f80fb93659531ad6606b77b836f77438d79ccf7a064fc42",
+   "r-v3-factors": "ae6a7d2d50725136a874e8ac16db70d1fdb7f63d0f3cc55282e9f72da2a0d736",
+   "r-v3-account": "e2913a4f75177eceeab4c856a633d197d4925c5c3b63c8bdcef4113b61c2b97d",
+   "r-v3-margin": "90b57870c9e5a039ec8dc5538ecb3a1f38c760e5b750c568ab50c74bccaf11b6",
+   "r-v3-gap": "57793d9c1dfc9e84874e49bc7dc39ccfc0d843aaa993cab03f6993c4680ded8e",
+   "r-v3-pair": "ef20a22534a928e247ab4c7e6ab44bf91ddcf54ca9254f45d09f7aa0bd2b60ee",
+   "r-v3-event": "e92033b6762bd9a2b60434ed399ea67d6c0b1e7e2abb86d710f970f6bdfa0e02",
+   "r-v3-stop": "30bcc722990fdf8381dbade33c0c5f4e726fd74c62e4a9336bf9e7938acfd719",
+   "r-v3-manage": "e2beb1ceaf330ea2e6dede59209f3d68aeadfacb75c95f3980f49bb1967d6bda",
+   "r-v3-roll": "247f63376cf69c340ba472e880f7e38012b0b2a3966ec25294302bf7d81299f9",
+   "r-v3-status": "4df254ab718d3b7df4aefd8113c59761821d786691e0828ccdc27c3f5bf7066e",
+   "r-v3-audit": "741675242b5e8bd9616d1cc365962b64e04d9556b0b11898c8625ce88d3f1a9d",
+   "r-v3-shadow": "8004a466099a2f4891e61a0ce4f07bc03e7e4ec9a4a91d88d11f51d262731302",
+   "r-v3-validation": "04733e6117c79567975f740b60da79227dec3c3abb14b6e76dadfc9f7252272b",
+   "r-v3-retirement": "e52a13bcc08b45c4197ca08d1438506bca9f3c7e02610b2622a589505227e19a"
+  },
+  "dependencies": {
+   "scripts/futures_strategy.py": "093a6194c435e99d5c4247530ec61171b18b146fe1735c8bd05280fa342b7ac5",
+   "scripts/futures_risk.py": "881d0638174179a0f3517f3dd9f5c143a01e860bd11d15a76cde743a0fd26f19"
+  },
+  "source_dependencies": {
+   "scripts/futures_strategy.py": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444",
+   "scripts/futures_risk.py": "9c10a5aa2f668d15b91b0e2b92bbb2b0c3d1f4ebcae4866034658d66077e99f8",
+   "scripts/future_data.py": "2a0bc54eff69de94b7c96804e74154c42fbb9b3fd58642814e0d16c13bc6a261"
+  },
+  "sha256": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+  "canonical_full_sha256": "8ea29f7b1e3c24fc06d7feb8bddcd2233b0c1b708c1dabe52a8612d783ea0d2e",
+  "revision": "ebeccb3a43a464b21cadadab10f8d499d1d4c268"
+ },
+ "materialized_references_verified": 6296,
+ "entries": [
+  {
+   "entry_id": "2e9af79c24eb5589e8f8ec5d7725f69dbc3bfacf7dfeb2325dc230d39164c162",
+   "day": "2026-10-11",
+   "producer": "manual",
+   "objects": 24,
+   "audit": "2026-10-11-execution-audit-r3.md",
+   "audit_sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "entry_id": "ab35dac451043558e009a854f68c49703a6d19e6452fc85376046cd97d9f4b43",
+   "day": "2026-10-11",
+   "producer": "manual",
+   "objects": 30,
+   "audit": "2026-10-11-execution-audit-r3.md",
+   "audit_sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "entry_id": "d04a14af14f267b722ed121a591886fac4bc6860ca4da2e1a294978a677fd019",
+   "day": "2026-10-11",
+   "producer": "weekly",
+   "objects": 24,
+   "audit": "2026-10-11-execution-audit-r3.md",
+   "audit_sha256": "e4a9003a69c4df91fae39c587906b2549a704a6b80fd2a1775b1eb74eea6e14c",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "entry_id": "d6231250dc45983546f937a437713cf77c0e6bc6d10a763f65881ce1b01677be",
+   "day": "2026-10-12",
+   "producer": "daily",
+   "objects": 39,
+   "audit": "2026-10-12-execution-audit.md",
+   "audit_sha256": "29070c619da9c1cf9d78454613c913176a64bbf498a0c98c0fd2355966eef587",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "entry_id": "adc398e1296df65efa9a0f8740e68f7e9d8ee0b672b9d6e40368dd3debe11ab9",
+   "day": "2026-10-13",
+   "producer": "daily",
+   "objects": 40,
+   "audit": "2026-10-13-execution-audit.md",
+   "audit_sha256": "dd6278975f05d16414805cc608aa289fb66fd5ba163e7f440960b8d5e4681127",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "entry_id": "23f2be40d57b616444166c1b7fe6f0a3a88fb2559d5c149711b5428a3dc1234f",
+   "day": "2026-10-15",
+   "producer": "daily",
+   "objects": 48,
+   "audit": "2026-10-15-execution-audit.md",
+   "audit_sha256": "a6a63b7d3f06009ebee3e47efa43493884b978889da408fe4da2a818158a0e2f",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": null,
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "entry_id": "7cdda2ded414aeeb9763e41466ecf43e8ddc3132a62c3c1b42380e6f6dd5625c",
+   "day": "2026-10-15",
+   "producer": "daily",
+   "objects": 50,
+   "audit": "2026-10-15-execution-audit-r2.md",
+   "audit_sha256": "6eb13f978186a768bcc9f6ba1ba15e8b4996bae0f766051535a4ba9b29316b95",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "entry_id": "20dd9789b974b23468b4e4e061fec003b68e6f1560fb3c4f7fc326a4de1ef631",
+   "day": "2026-10-18",
+   "producer": "weekly",
+   "objects": 133,
+   "audit": "2026-10-18-execution-audit.md",
+   "audit_sha256": "d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "entry_id": "778503a790184b991e90e40eb4f9edeee7757572392b6c0214943271d20820dd",
+   "day": "2026-10-18",
+   "producer": "weekly",
+   "objects": 154,
+   "audit": "2026-10-18-execution-audit.md",
+   "audit_sha256": "d3c5d076008d76e2f56e269f3e5956e942225d6f34ae6440287dec9d7ae47a1c",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "entry_id": "39d1c98497beb40542930563319766a008e9398af71710181ed738ab15a48b05",
+   "day": "2026-10-25",
+   "producer": "weekly",
+   "objects": 243,
+   "audit": "2026-10-25-execution-audit-r2.md",
+   "audit_sha256": "c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "entry_id": "5102529f473cf07340f297905ce8e0c4a8ad0584db55d8380eeeff0fbccdf08d",
+   "day": "2026-10-25",
+   "producer": "weekly",
+   "objects": 243,
+   "audit": "2026-10-25-execution-audit-r2.md",
+   "audit_sha256": "c60c24e584bcb608f1d570451cab02fd6cc2ecab7ce67608ae44be3d6f883484",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "entry_id": "2bff2889f1ae1c9252bda4976464c2eada443b7a0f4778d06c45f042b42a8018",
+   "day": "2026-11-01",
+   "producer": "weekly",
+   "objects": 222,
+   "audit": "2026-11-01-execution-audit-r6.md",
+   "audit_sha256": "068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "entry_id": "fa1e07df6f77e77419b214b45ce3477a2c28451fc36acda27196633fe12e09aa",
+   "day": "2026-11-01",
+   "producer": "weekly",
+   "objects": 293,
+   "audit": "2026-11-01-execution-audit-r6.md",
+   "audit_sha256": "068c08221e88c8ea651017a7bceaf158fb3a31314a9b29b9e329d801d6559aa6",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "entry_id": "c3e8ee5872a93e7c9c88546263a494485325ffa6d62f9fc071f71ec61d1bfa98",
+   "day": "2026-11-08",
+   "producer": "weekly",
+   "objects": 504,
+   "audit": "2026-11-08-execution-audit-r2.md",
+   "audit_sha256": "3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "entry_id": "eff2a66bb4fb4128aef1a34e1abb615c75845a153697ceab1cf3c0fcdb9b2c30",
+   "day": "2026-11-08",
+   "producer": "weekly",
+   "objects": 504,
+   "audit": "2026-11-08-execution-audit-r2.md",
+   "audit_sha256": "3a92eda6afdbdacda621c2045bb50ac9629b79f6209c8708fb54dd8082723310",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "entry_id": "61a1494188e019bc39833426cc524bc353733928c50a44857a2972fe75d3a4b6",
+   "day": "2026-11-15",
+   "producer": "weekly",
+   "objects": 58,
+   "audit": "2026-11-15-execution-audit.md",
+   "audit_sha256": "77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "entry_id": "782952c8dc7d005b8226a46e6fb663c59384302504d11b43c01a22598e758d47",
+   "day": "2026-11-15",
+   "producer": "weekly",
+   "objects": 62,
+   "audit": "2026-11-15-execution-audit.md",
+   "audit_sha256": "77afec171e3c8549ab4ee0080e090b7f9d3eef1531ea7ce36add346a2f049404",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "entry_id": "4784be4d54418653ce3bffae1862787fb0f8110306e85db9253cc6583e45940a",
+   "day": "2026-11-22",
+   "producer": "weekly",
+   "objects": 175,
+   "audit": "2026-11-22-execution-audit-r2.md",
+   "audit_sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "entry_id": "8fbc6d226ac161227fbf7d1ae9737e6d83a5c30a88eafb97b3eb3e1f963e896e",
+   "day": "2026-11-22",
+   "producer": "weekly",
+   "objects": 175,
+   "audit": "2026-11-22-execution-audit-r2.md",
+   "audit_sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "entry_id": "c52b75c31db24e4a5f37c73aaaf58ecf856457aa9c92235c6bb49d66a5b14057",
+   "day": "2026-11-22",
+   "producer": "weekly",
+   "objects": 175,
+   "audit": "2026-11-22-execution-audit-r2.md",
+   "audit_sha256": "39b5c7fbde8001f76508be806debd210fe689fb964c5121923b7af3e70b7ee64",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "entry_id": "b5e8f7f9da62c7ec40b53551b880f6eb3ecacc3552ce9a53df4bbce9f1071fd7",
+   "day": "2026-11-29",
+   "producer": "weekly",
+   "objects": 165,
+   "audit": "2026-11-29-execution-audit-r2.md",
+   "audit_sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "c58ac1158df0cbad256af1d8eecd9c610189eeb945fef748cb14dcec6d195c51",
+   "day": "2026-11-29",
+   "producer": "weekly",
+   "objects": 165,
+   "audit": "2026-11-29-execution-audit-r2.md",
+   "audit_sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+   "day": "2026-11-29",
+   "producer": "weekly",
+   "objects": 164,
+   "audit": "2026-11-29-execution-audit-r2.md",
+   "audit_sha256": "38fbf524e19970a6a13481fe5753ff616e4a85a68386ac691dbeac7293146df6",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "390656ec56e3d01881d9115e86a3fdca82ede86a59405a0aaee7f791acddcdf5",
+   "day": "2026-12-06",
+   "producer": "weekly",
+   "objects": 216,
+   "audit": "2026-12-06-execution-audit.md",
+   "audit_sha256": "d63aa62faf8ad56b21f3197cc473c4f6f8cd604c98b4f0855b6a7828e0dcdecb",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "dafba6dc5bc244d074dcfe5e45ae2c82ba354985892be4acf06e7b2cded24eb3",
+   "day": "2026-12-06",
+   "producer": "weekly",
+   "objects": 216,
+   "audit": "2026-12-06-execution-audit.md",
+   "audit_sha256": "d63aa62faf8ad56b21f3197cc473c4f6f8cd604c98b4f0855b6a7828e0dcdecb",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "1e3ddb6e29be551d365829b233b4312cbfa486af2645a7fc7caa9b4d1dc65408",
+   "day": "2026-12-13",
+   "producer": "weekly",
+   "objects": 277,
+   "audit": "2026-12-13-execution-audit.md",
+   "audit_sha256": "86e1ac7043fa3017ac69029d84b8a9877aad236de7d9a3b50938fdbdd711d048",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "50bc09e16e453cc8d163db939080d449fa8b8e51a7ca79f1806d0206db61a4c1",
+   "day": "2026-12-13",
+   "producer": "weekly",
+   "objects": 276,
+   "audit": "2026-12-13-execution-audit.md",
+   "audit_sha256": "86e1ac7043fa3017ac69029d84b8a9877aad236de7d9a3b50938fdbdd711d048",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "5f2ad428f082387291b1c9f8d3c76bf31fae0dcf3e452ca1eafa302f7ce68e4f",
+   "day": "2026-12-13",
+   "producer": "weekly",
+   "objects": 277,
+   "audit": "2026-12-13-execution-audit.md",
+   "audit_sha256": "86e1ac7043fa3017ac69029d84b8a9877aad236de7d9a3b50938fdbdd711d048",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "1746ec123e4494f2f7180b3c9f13b08d0efdce928b41404003e4454f5c168c9c",
+   "day": "2026-12-20",
+   "producer": "weekly",
+   "objects": 336,
+   "audit": "2026-12-20-execution-audit.md",
+   "audit_sha256": "c941bdc334b3e5fde6030190b9e2c5fa044f12ad7df3616b98bcd112a34487bf",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "63d2d27df963ebe3429960e9f15cfa09ac10034c2b8209fe57a717037733daeb",
+   "day": "2026-12-20",
+   "producer": "weekly",
+   "objects": 336,
+   "audit": "2026-12-20-execution-audit.md",
+   "audit_sha256": "c941bdc334b3e5fde6030190b9e2c5fa044f12ad7df3616b98bcd112a34487bf",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "c032668893dc791ad3bae7911c93a71577cd07e29ca45b872c0fbf71c6f1dfdf",
+   "day": "2026-12-20",
+   "producer": "weekly",
+   "objects": 336,
+   "audit": "2026-12-20-execution-audit.md",
+   "audit_sha256": "c941bdc334b3e5fde6030190b9e2c5fa044f12ad7df3616b98bcd112a34487bf",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "entry_id": "f1c4162cdbc04aac96ab40a7cd76c1d4d7be7b6f3c0ad383ead44583c8ceff54",
+   "day": "2026-12-20",
+   "producer": "weekly",
+   "objects": 336,
+   "audit": "2026-12-20-execution-audit.md",
+   "audit_sha256": "c941bdc334b3e5fde6030190b9e2c5fa044f12ad7df3616b98bcd112a34487bf",
+   "original_clocks": [
+    {
+     "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+     "registered_at": "2026-10-11T18:14:54+08:00",
+     "contracts": [
+      "MA2701"
+     ],
+     "signal_date": "2026-10-09",
+     "valid_until": "2026-10-13"
+    },
+    {
+     "opportunity_id": "20261015-observe-M2701-trend-short-v3",
+     "registered_at": "2026-10-15T19:30:56+08:00",
+     "contracts": [
+      "M2701"
+     ],
+     "signal_date": "2026-10-15",
+     "valid_until": "2026-10-19"
+    },
+    {
+     "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+     "registered_at": "2026-10-25T01:06:50.045735+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-10-23",
+     "valid_until": "2026-10-27"
+    },
+    {
+     "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+     "registered_at": "2026-11-15T01:17:47.773776+08:00",
+     "contracts": [
+      "SR2701"
+     ],
+     "signal_date": "2026-11-13",
+     "valid_until": "2026-11-17"
+    },
+    {
+     "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+     "registered_at": "2026-11-29T01:10:52.509006+08:00",
+     "contracts": [
+      "RB2701"
+     ],
+     "signal_date": "2026-11-27",
+     "valid_until": "2026-12-01"
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "entry_id": "2e9af79c24eb5589e8f8ec5d7725f69dbc3bfacf7dfeb2325dc230d39164c162",
+   "scope": [
+    "采用r2产业研究及r3当前执行审计。r3替代r2市场报告第4/8节、KEY_CONSTRAINTS与PRECHECK_ITEMS中要求框架生效后新信号的约束及MA执行结论，并替代r2执行审计相应版本时间障碍；原MA信号日10/09、登记10/11、原截止10/13不变。未重做其他产业证据，不将r2整份视为r3已核。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "2e9af79c24eb5589e8f8ec5d7725f69dbc3bfacf7dfeb2325dc230d39164c162",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "撤回信号必须晚于版本生效的额外门；当前重评与历史回填不同，价格原始证据未变",
+     "id": "FRAMEWORK",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "ab35dac451043558e009a854f68c49703a6d19e6452fc85376046cd97d9f4b43",
+   "scope": [
+    "采用r2产业研究及r3当前执行审计。r3替代r2市场报告第4/8节、KEY_CONSTRAINTS与PRECHECK_ITEMS中要求框架生效后新信号的约束及MA执行结论，并替代r2执行审计相应版本时间障碍；原MA信号日10/09、登记10/11、原截止10/13不变。未重做其他产业证据，不将r2整份视为r3已核。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "ab35dac451043558e009a854f68c49703a6d19e6452fc85376046cd97d9f4b43",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "撤回信号必须晚于版本生效的额外门；当前重评与历史回填不同，价格原始证据未变",
+     "id": "FRAMEWORK",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "d04a14af14f267b722ed121a591886fac4bc6860ca4da2e1a294978a677fd019",
+   "scope": [
+    "采用r2产业研究及r3当前执行审计。r3替代r2市场报告第4/8节、KEY_CONSTRAINTS与PRECHECK_ITEMS中要求框架生效后新信号的约束及MA执行结论，并替代r2执行审计相应版本时间障碍；原MA信号日10/09、登记10/11、原截止10/13不变。未重做其他产业证据，不将r2整份视为r3已核。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "d04a14af14f267b722ed121a591886fac4bc6860ca4da2e1a294978a677fd019",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "撤回信号必须晚于版本生效的额外门；当前重评与历史回填不同，价格原始证据未变",
+     "id": "FRAMEWORK",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "d6231250dc45983546f937a437713cf77c0e6bc6d10a763f65881ce1b01677be",
+   "scope": [
+    "仅撤回10/11 r3 的 MA2701 当前 G2 产业适用性 pass，待核需求负反馈与专属行情；原 ID、信号日、登记、10/13 截止不变；其他路线仍属10/09历史。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "adc398e1296df65efa9a0f8740e68f7e9d8ee0b672b9d6e40368dd3debe11ab9",
+   "scope": [
+    "仅更新 MA2701 10/13 收盘现况、产业反证和原入场窗口；原 10/09 信号、10/11 登记、10/13 截止、其他路线历史与 10/11 市场研究范围不变"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "23f2be40d57b616444166c1b7fe6f0a3a88fb2559d5c149711b5428a3dc1234f",
+   "scope": [
+    "仅更新 MA2701 10/15 存量价格/期限/产业风险，并新增 M2701 10/15 价格触发与待核审计；原 MA 信号日、登记及 10/13 截止和 10/11 市场研究其他范围不变"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "7cdda2ded414aeeb9763e41466ecf43e8ddc3132a62c3c1b42380e6f6dd5625c",
+   "scope": [
+    "r2 仅补 M2701 研究候选实际登记时间以便后续连续性读取；没有数值计划或许可。MA2701 10/15 存量状态和新 M 价格信号其余事实不变；原 MA 10/13 截止及 10/11 市场研究其他范围不变"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "20dd9789b974b23468b4e4e061fec003b68e6f1560fb3c4f7fc326a4de1ef631",
+   "scope": [
+    "Replace the prior main market/audit current-use conclusions with 10/18 state and retain all historical facts and inherited corrections. M metadata reconciliation and exact local original bytes are in the current audit and frozen source catalog: original ID, 10/15 signal, actual 19:30:56 registration and 10/19 deadline preserved, original entry cancelled after price deviation. MA 10/09 signal/10/11 registration/10/13 deadline preserved; entry expiry is not holding exit. No method change or historical trade reconstruction."
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "778503a790184b991e90e40eb4f9edeee7757572392b6c0214943271d20820dd",
+   "scope": [
+    "Replace the prior main market/audit current-use conclusions with 10/18 state and retain all historical facts and inherited corrections. M metadata reconciliation and exact local original bytes are in the current audit and frozen source catalog: original ID, 10/15 signal, actual 19:30:56 registration and 10/19 deadline preserved, original entry cancelled after price deviation. MA 10/09 signal/10/11 registration/10/13 deadline preserved; entry expiry is not holding exit. No method change or historical trade reconstruction."
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "39d1c98497beb40542930563319766a008e9398af71710181ed738ab15a48b05",
+   "scope": [
+    "Adopt 10/25 market r3, decision r3, audit r2 under actual main v3 unchanged rules. Replace 10/18 current-use state only; preserve all historical facts, IDs, signal/registration/deadlines and inherited withdrawals. M original 10/15 19:30:56 /10/19 remains cancelled and expired; metadata conflict explicitly reconciled without rewriting originals. MA original clock remains, conditional reference SL crossed10/19 and all original-band initial stops by10/20, no assumed fill/exit. Withdraw M full-sample/Mysteel attribution and direct cross-sample comparison109.60 versus109.08; retain transfer own +0.48%. New RB registered10/25, signal10/23, deadline10/27, G4/account unknown; no retrospective session fills or trade permission. Current three V no economic anchors; MA preparation pair38 missing settle dates separate from no_signal. Original drafts retained; no method change."
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "39d1c98497beb40542930563319766a008e9398af71710181ed738ab15a48b05",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "继承10/12已采纳的当前产业pass撤回；本期MTO/低库分歧重评仍unknown，不恢复旧pass。",
+     "id": "WITHDRAWN-MA-G2",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "5102529f473cf07340f297905ce8e0c4a8ad0584db55d8380eeeff0fbccdf08d",
+   "scope": [
+    "Adopt 10/25 market r3, decision r3, audit r2 under actual main v3 unchanged rules. Replace 10/18 current-use state only; preserve all historical facts, IDs, signal/registration/deadlines and inherited withdrawals. M original 10/15 19:30:56 /10/19 remains cancelled and expired; metadata conflict explicitly reconciled without rewriting originals. MA original clock remains, conditional reference SL crossed10/19 and all original-band initial stops by10/20, no assumed fill/exit. Withdraw M full-sample/Mysteel attribution and direct cross-sample comparison109.60 versus109.08; retain transfer own +0.48%. New RB registered10/25, signal10/23, deadline10/27, G4/account unknown; no retrospective session fills or trade permission. Current three V no economic anchors; MA preparation pair38 missing settle dates separate from no_signal. Original drafts retained; no method change."
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "5102529f473cf07340f297905ce8e0c4a8ad0584db55d8380eeeff0fbccdf08d",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "继承10/12已采纳的当前产业pass撤回；本期MTO/低库分歧重评仍unknown，不恢复旧pass。",
+     "id": "WITHDRAWN-MA-G2",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "c3e8ee5872a93e7c9c88546263a494485325ffa6d62f9fc071f71ec61d1bfa98",
+   "scope": [
+    "仅撤回11/01审计r6遗留RB entry_window_state=remaining_window标签，当前纠正expired并重评G3 fail；原ID、10/23信号、10/25真实登记、10/27截止和数值计划不变。更新本期产业/期限及行情认证失败状态；10/30仅实际使用历史原料锚，current_market_*均null，五T unknown，既有M/MA纠错和取消继续，不追认成交或延长原窗。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "c3e8ee5872a93e7c9c88546263a494485325ffa6d62f9fc071f71ec61d1bfa98",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "11/01已采纳审计r6及collect继承remaining_window标签与原10/27截止、正文expired不一致；本期改expired，不重启原时钟",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "eff2a66bb4fb4128aef1a34e1abb615c75845a153697ceab1cf3c0fcdb9b2c30",
+   "scope": [
+    "仅撤回11/01审计r6遗留RB entry_window_state=remaining_window标签，当前纠正expired并重评G3 fail；原ID、10/23信号、10/25真实登记、10/27截止和数值计划不变。更新本期产业/期限及行情认证失败状态；10/30仅实际使用历史原料锚，current_market_*均null，五T unknown，既有M/MA纠错和取消继续，不追认成交或延长原窗。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "eff2a66bb4fb4128aef1a34e1abb615c75845a153697ceab1cf3c0fcdb9b2c30",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "11/01已采纳审计r6及collect继承remaining_window标签与原10/27截止、正文expired不一致；本期改expired，不重启原时钟",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "61a1494188e019bc39833426cc524bc353733928c50a44857a2972fe75d3a4b6",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "原10/13截止；全天H3278低于原带，撤回备选路径；10/12条件最晚10/20触止损，11/06时间界已过。",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "10/27截止；当日3047不可达，重算3034–3044，下场参考3059，保留11/20或11/23条件上限。",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "782952c8dc7d005b8226a46e6fb663c59384302504d11b43c01a22598e758d47",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "原10/13截止；全天H3278低于原带，撤回备选路径；10/12条件最晚10/20触止损，11/06时间界已过。",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "10/27截止；当日3047不可达，重算3034–3044，下场参考3059，保留11/20或11/23条件上限。",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "4784be4d54418653ce3bffae1862787fb0f8110306e85db9253cc6583e45940a",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "8fbc6d226ac161227fbf7d1ae9737e6d83a5c30a88eafb97b3eb3e1f963e896e",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "c52b75c31db24e4a5f37c73aaaf58ecf856457aa9c92235c6bb49d66a5b14057",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "b5e8f7f9da62c7ec40b53551b880f6eb3ecacc3552ce9a53df4bbce9f1071fd7",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "c58ac1158df0cbad256af1d8eecd9c610189eeb945fef748cb14dcec6d195c51",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "ef747433bb196d7c1162203d174aa83aa70b6984d76075f85d7e88d36dc4a34e",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "390656ec56e3d01881d9115e86a3fdca82ede86a59405a0aaee7f791acddcdf5",
+   "scope": [
+    "本周市场及执行审计接续11/29 r2。撤回MA/SR2701元月15日推算依据，郑商所逐合约末日元月14日，20日界12/16；CF701同表同日。五个原登记时钟继续，11/27 RB2701超压且原截止12/01；周内M/CF事后触发均未补登，主力RB05独立复算。只替代相应当前期限和状态，原材料、其他纠错和方法不变。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "390656ec56e3d01881d9115e86a3fdca82ede86a59405a0aaee7f791acddcdf5",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回MA/SR701元月15日的推算依据。12/04郑商所合约参考表与Tushare同为元月14日；CF701同表核定，按原交易日历重算20日边界12/16。旧原计划时钟及真实成交未知继续。",
+     "id": "CZ-END-ESTIMATE",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "dafba6dc5bc244d074dcfe5e45ae2c82ba354985892be4acf06e7b2cded24eb3",
+   "scope": [
+    "本周市场及执行审计接续11/29 r2。撤回MA/SR2701元月15日推算依据，郑商所逐合约末日元月14日，20日界12/16；CF701同表同日。五个原登记时钟继续，11/27 RB2701超压且原截止12/01；周内M/CF事后触发均未补登，主力RB05独立复算。只替代相应当前期限和状态，原材料、其他纠错和方法不变。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "dafba6dc5bc244d074dcfe5e45ae2c82ba354985892be4acf06e7b2cded24eb3",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回MA/SR701元月15日的推算依据。12/04郑商所合约参考表与Tushare同为元月14日；CF701同表核定，按原交易日历重算20日边界12/16。旧原计划时钟及真实成交未知继续。",
+     "id": "CZ-END-ESTIMATE",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "1e3ddb6e29be551d365829b233b4312cbfa486af2645a7fc7caa9b4d1dc65408",
+   "scope": [
+    "采用12/13三份原框架报告，复核12/11行情。仅撤回12/06旧案五行trade_date=11/27作为该期复核行情日的用途，上期按12/04，本期按12/11重核。所有原ID、信号、登记、截止、原数值和历史纠错保留。M沿用10/15 19:30:56补登记、10/16取消和10/19截止。RB01多原压力2.51排除，若按参考路径持有，12/10穿收紧后的3051，不推定实盘。豆粕12/10、11盘中限额留缺。五组月差无事前锚，未更新方法。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "1e3ddb6e29be551d365829b233b4312cbfa486af2645a7fc7caa9b4d1dc65408",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回MA/SR701元月15日的推算依据。12/04郑商所合约参考表与Tushare同为元月14日；CF701同表核定，按原交易日历重算20日边界12/16。旧原计划时钟及真实成交未知继续。",
+     "id": "CZ-END-ESTIMATE",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回11/27作为上期五项存量复核行情日的用途。已逐件比对原登记并以12/04、12/11两端重核G1日历和G3窗口，参考退出另列。",
+     "id": "STALE-DATE",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "50bc09e16e453cc8d163db939080d449fa8b8e51a7ca79f1806d0206db61a4c1",
+   "scope": [
+    "采用12/13三份原框架报告，复核12/11行情。仅撤回12/06旧案五行trade_date=11/27作为该期复核行情日的用途，上期按12/04，本期按12/11重核。所有原ID、信号、登记、截止、原数值和历史纠错保留。M沿用10/15 19:30:56补登记、10/16取消和10/19截止。RB01多原压力2.51排除，若按参考路径持有，12/10穿收紧后的3051，不推定实盘。豆粕12/10、11盘中限额留缺。五组月差无事前锚，未更新方法。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "50bc09e16e453cc8d163db939080d449fa8b8e51a7ca79f1806d0206db61a4c1",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回MA/SR701元月15日的推算依据。12/04郑商所合约参考表与Tushare同为元月14日；CF701同表核定，按原交易日历重算20日边界12/16。旧原计划时钟及真实成交未知继续。",
+     "id": "CZ-END-ESTIMATE",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回11/27作为上期五项存量复核行情日的用途。已逐件比对原登记并以12/04、12/11两端重核G1日历和G3窗口，参考退出另列。",
+     "id": "STALE-DATE",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "5f2ad428f082387291b1c9f8d3c76bf31fae0dcf3e452ca1eafa302f7ce68e4f",
+   "scope": [
+    "采用12/13三份原框架报告，复核12/11行情。仅撤回12/06旧案五行trade_date=11/27作为该期复核行情日的用途，上期按12/04，本期按12/11重核。所有原ID、信号、登记、截止、原数值和历史纠错保留。M沿用10/15 19:30:56补登记、10/16取消和10/19截止。RB01多原压力2.51排除，若按参考路径持有，12/10穿收紧后的3051，不推定实盘。豆粕12/10、11盘中限额留缺。五组月差无事前锚，未更新方法。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "5f2ad428f082387291b1c9f8d3c76bf31fae0dcf3e452ca1eafa302f7ce68e4f",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "Inherited11/15 withdrawal retained; original alternate10/13 not reachable, no widening.",
+     "id": "MA-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/15 withdrawal retained;10/27 3047 unavailable, only3034–3044 conditional prices.",
+     "id": "RB-ALT-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "Inherited11/08 withdrawal retained; original entry deadline10/27 stays expired.",
+     "id": "RB-WINDOW-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回MA/SR701元月15日的推算依据。12/04郑商所合约参考表与Tushare同为元月14日；CF701同表核定，按原交易日历重算20日边界12/16。旧原计划时钟及真实成交未知继续。",
+     "id": "CZ-END-ESTIMATE",
+     "result": "completed"
+    },
+    {
+     "reason": "撤回11/27作为上期五项存量复核行情日的用途。已逐件比对原登记并以12/04、12/11两端重核G1日历和G3窗口，参考退出另列。",
+     "id": "STALE-DATE",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "1746ec123e4494f2f7180b3c9f13b08d0efdce928b41404003e4454f5c168c9c",
+   "scope": [
+    "采用12/20三报告和12/18行情。撤回12/09–11 M01独立日终额度用途，10、11日盘中65325、59647手。旧案内层SSE来源改按各所实历复核。",
+    "五案原钟及既有纠错沿用。M10/15补登19:30:56、10/16取消不变。RB05于12/14突破，未登记，压力淘汰，12/16已到期。六对无锚。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "1746ec123e4494f2f7180b3c9f13b08d0efdce928b41404003e4454f5c168c9c",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "参数当日行已用于盘中，撤回重复日终。12/10、11 补核盘中65325、59647手，G4实际场次仍待核，G6不由公表推算。",
+     "id": "DCE-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "以三所原始交易日历替代旧子行来源标签，独立复算四案日期，原钟未变。",
+     "id": "LABEL-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "63d2d27df963ebe3429960e9f15cfa09ac10034c2b8209fe57a717037733daeb",
+   "scope": [
+    "采用12/20三报告和12/18行情。撤回12/09–11 M01独立日终额度用途，10、11日盘中65325、59647手。旧案内层SSE来源改按各所实历复核。",
+    "五案原钟及既有纠错沿用。M10/15补登19:30:56、10/16取消不变。RB05于12/14突破，未登记，压力淘汰，12/16已到期。六对无锚。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "63d2d27df963ebe3429960e9f15cfa09ac10034c2b8209fe57a717037733daeb",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "参数当日行已用于盘中，撤回重复日终。12/10、11 补核盘中65325、59647手，G4实际场次仍待核，G6不由公表推算。",
+     "id": "DCE-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "以三所原始交易日历替代旧子行来源标签，独立复算四案日期，原钟未变。",
+     "id": "LABEL-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "c032668893dc791ad3bae7911c93a71577cd07e29ca45b872c0fbf71c6f1dfdf",
+   "scope": [
+    "采用12/20三报告和12/18行情。撤回12/09–11 M01独立日终额度用途，10、11日盘中65325、59647手。旧案内层SSE来源改按各所实历复核。",
+    "五案原钟及既有纠错沿用。M10/15补登19:30:56、10/16取消不变。RB05于12/14突破，未登记，压力淘汰，12/16已到期。六对无锚。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "c032668893dc791ad3bae7911c93a71577cd07e29ca45b872c0fbf71c6f1dfdf",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "参数当日行已用于盘中，撤回重复日终。12/10、11 补核盘中65325、59647手，G4实际场次仍待核，G6不由公表推算。",
+     "id": "DCE-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "以三所原始交易日历替代旧子行来源标签，独立复算四案日期，原钟未变。",
+     "id": "LABEL-OLD",
+     "result": "completed"
+    }
+   ]
+  },
+  {
+   "entry_id": "f1c4162cdbc04aac96ab40a7cd76c1d4d7be7b6f3c0ad383ead44583c8ceff54",
+   "scope": [
+    "采用12/20三报告和12/18行情。撤回12/09–11 M01独立日终额度用途，10、11日盘中65325、59647手。旧案内层SSE来源改按各所实历复核。",
+    "五案原钟及既有纠错沿用。M10/15补登19:30:56、10/16取消不变。RB05于12/14突破，未登记，压力淘汰，12/16已到期。六对无锚。"
+   ],
+   "withdrawals": []
+  },
+  {
+   "entry_id": "f1c4162cdbc04aac96ab40a7cd76c1d4d7be7b6f3c0ad383ead44583c8ceff54",
+   "scope": [],
+   "withdrawals": [
+    {
+     "reason": "参数当日行已用于盘中，撤回重复日终。12/10、11 补核盘中65325、59647手，G4实际场次仍待核，G6不由公表推算。",
+     "id": "DCE-OLD",
+     "result": "completed"
+    },
+    {
+     "reason": "以三所原始交易日历替代旧子行来源标签，独立复算四案日期，原钟未变。",
+     "id": "LABEL-OLD",
+     "result": "completed"
+    }
+   ]
+  }
+ ],
+ "requires_method_reassessment": [],
+ "requires_plan_reassessment": [],
+ "conflict": "20261015-observe-M2701-trend-short-v3",
+ "resolution": "原件10/15初稿登记空，同日r2仅补19:30:56+08:00，10/16取消，10/19截止不变。按原件单审，不合并成自动计划。重复来源不作独立证据。",
+ "withdrawals": [],
+ "original_refresh_digest": "d4d911f8973f4d355039b81fe0adf17e6fbda3ab6bf87c70b2d59dff7ee62fec",
+ "input_digests": {
+  "market-inputs": "453f882907e14a9ade46e6b2c7af2da81ac3025ef0901516317cc0c57e19c71c",
+  "data-snapshot": "2072eed3bd1d7748469160019861627e23b838bc818de1ea9ca650ef19f19034",
+  "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+  "registered-plans": "4b77214d4d6cfdc9a9fa6105852cee937413246569ec5344e798f919c82e1989",
+  "continuity": "64617ef5d0036f16f4a4a4bb1a7f39adce5aa295e6e368f8a3c987a557a7f82b"
+ },
+ "privacy": "Only minimal research fields retained. Raw ledgers and account history stay local.",
+ "execution_reuse": false
+}

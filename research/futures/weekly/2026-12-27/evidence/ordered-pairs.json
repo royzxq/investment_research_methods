@@ -1,0 +1,722 @@
+[
+ {
+  "day": "20261221",
+  "stage": "current",
+  "near": "MA2701",
+  "far": "MA2705",
+  "near_settle": 3387.0,
+  "far_settle": 2949.0,
+  "last3": [
+   520.0,
+   458.0,
+   438.0
+  ],
+  "spread_1218": 458.0,
+  "sd_ratio": 0.9541504642341303,
+  "samples": 61,
+  "start": "20260918",
+  "calendar": "CZCE",
+  "volume20": [
+   1633375.45,
+   310643.75
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261221",
+  "stage": "current",
+  "near": "RB2701",
+  "far": "RB2703",
+  "near_settle": 3028.0,
+  "far_settle": 2927.0,
+  "last3": [
+   104.0,
+   104.0,
+   101.0
+  ],
+  "spread_1218": 104.0,
+  "sd_ratio": 1.4688052468081565,
+  "samples": 61,
+  "start": "20260918",
+  "calendar": "SHFE",
+  "volume20": [
+   322723.6,
+   68342.25
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261221",
+  "stage": "current",
+  "near": "SR2701",
+  "far": "SR2705",
+  "near_settle": 5160.0,
+  "far_settle": 5215.0,
+  "last3": [
+   -50.0,
+   -55.0,
+   -55.0
+  ],
+  "spread_1218": -55.0,
+  "sd_ratio": 1.3635461634460913,
+  "samples": 61,
+  "start": "20260918",
+  "calendar": "CZCE",
+  "volume20": [
+   249138.4,
+   226620.3
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261221",
+  "stage": "roll_preparation",
+  "near": "SR2705",
+  "far": "SR2709",
+  "near_settle": 5215.0,
+  "far_settle": 5268.0,
+  "last3": [
+   -48.0,
+   -51.0,
+   -53.0
+  ],
+  "spread_1218": -51.0,
+  "sd_ratio": 1.2155514865747343,
+  "samples": 61,
+  "start": "20260918",
+  "calendar": "CZCE",
+  "volume20": [
+   226620.3,
+   9797.2
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261221",
+  "stage": "roll_preparation",
+  "near": "MA2705",
+  "far": "MA2709",
+  "near_settle": 2949.0,
+  "far_settle": 2701.0,
+  "last3": [
+   225.0,
+   246.0,
+   248.0
+  ],
+  "spread_1218": 246.0,
+  "sd_ratio": 0.8547775099007426,
+  "samples": 61,
+  "start": "20260918",
+  "calendar": "CZCE",
+  "volume20": [
+   310643.75,
+   9424.5
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261221",
+  "stage": "roll_preparation",
+  "near": "RB2703",
+  "far": "RB2705",
+  "near_settle": 2927.0,
+  "far_settle": 2952.0,
+  "last3": [
+   -29.0,
+   -26.0,
+   -25.0
+  ],
+  "spread_1218": -26.0,
+  "sd_ratio": 1.0250722589866494,
+  "samples": 61,
+  "start": "20260918",
+  "calendar": "SHFE",
+  "volume20": [
+   68342.25,
+   632817.45
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261222",
+  "stage": "current",
+  "near": "MA2701",
+  "far": "MA2705",
+  "near_settle": 3383.0,
+  "far_settle": 2953.0,
+  "last3": [
+   458.0,
+   438.0,
+   430.0
+  ],
+  "spread_1218": 458.0,
+  "sd_ratio": 0.9547067400960972,
+  "samples": 61,
+  "start": "20260921",
+  "calendar": "CZCE",
+  "volume20": [
+   1494764.75,
+   312012.7
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261222",
+  "stage": "current",
+  "near": "RB2701",
+  "far": "RB2703",
+  "near_settle": 3034.0,
+  "far_settle": 2913.0,
+  "last3": [
+   104.0,
+   101.0,
+   121.0
+  ],
+  "spread_1218": 104.0,
+  "sd_ratio": 1.4483712547753593,
+  "samples": 61,
+  "start": "20260921",
+  "calendar": "SHFE",
+  "volume20": [
+   280405.2,
+   68467.2
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261222",
+  "stage": "current",
+  "near": "SR2701",
+  "far": "SR2705",
+  "near_settle": 5128.0,
+  "far_settle": 5179.0,
+  "last3": [
+   -55.0,
+   -55.0,
+   -51.0
+  ],
+  "spread_1218": -55.0,
+  "sd_ratio": 1.3634244802235738,
+  "samples": 61,
+  "start": "20260921",
+  "calendar": "CZCE",
+  "volume20": [
+   224946.75,
+   233897.45
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261222",
+  "stage": "roll_preparation",
+  "near": "SR2705",
+  "far": "SR2709",
+  "near_settle": 5179.0,
+  "far_settle": 5236.0,
+  "last3": [
+   -51.0,
+   -53.0,
+   -57.0
+  ],
+  "spread_1218": -51.0,
+  "sd_ratio": 1.2210001480389554,
+  "samples": 61,
+  "start": "20260921",
+  "calendar": "CZCE",
+  "volume20": [
+   233897.45,
+   9879.9
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261222",
+  "stage": "roll_preparation",
+  "near": "MA2705",
+  "far": "MA2709",
+  "near_settle": 2953.0,
+  "far_settle": 2706.0,
+  "last3": [
+   246.0,
+   248.0,
+   247.0
+  ],
+  "spread_1218": 246.0,
+  "sd_ratio": 0.850975249036734,
+  "samples": 61,
+  "start": "20260921",
+  "calendar": "CZCE",
+  "volume20": [
+   312012.7,
+   9249.45
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261222",
+  "stage": "roll_preparation",
+  "near": "RB2703",
+  "far": "RB2705",
+  "near_settle": 2913.0,
+  "far_settle": 2942.0,
+  "last3": [
+   -26.0,
+   -25.0,
+   -29.0
+  ],
+  "spread_1218": -26.0,
+  "sd_ratio": 0.9963006779388379,
+  "samples": 61,
+  "start": "20260921",
+  "calendar": "SHFE",
+  "volume20": [
+   68467.2,
+   646519.05
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261223",
+  "stage": "current",
+  "near": "MA2701",
+  "far": "MA2705",
+  "near_settle": 3428.0,
+  "far_settle": 2998.0,
+  "last3": [
+   438.0,
+   430.0,
+   430.0
+  ],
+  "spread_1218": 458.0,
+  "sd_ratio": 0.9583566860398115,
+  "samples": 61,
+  "start": "20260922",
+  "calendar": "CZCE",
+  "volume20": [
+   1373034.95,
+   316912.55
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261223",
+  "stage": "current",
+  "near": "RB2701",
+  "far": "RB2703",
+  "near_settle": 3050.0,
+  "far_settle": 2940.0,
+  "last3": [
+   101.0,
+   121.0,
+   110.0
+  ],
+  "spread_1218": 104.0,
+  "sd_ratio": 1.465944757906384,
+  "samples": 61,
+  "start": "20260922",
+  "calendar": "SHFE",
+  "volume20": [
+   221094.1,
+   67207.55
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261223",
+  "stage": "current",
+  "near": "SR2701",
+  "far": "SR2705",
+  "near_settle": 5105.0,
+  "far_settle": 5154.0,
+  "last3": [
+   -55.0,
+   -51.0,
+   -49.0
+  ],
+  "spread_1218": -55.0,
+  "sd_ratio": 1.3209478159045145,
+  "samples": 61,
+  "start": "20260922",
+  "calendar": "CZCE",
+  "volume20": [
+   205025.55,
+   242862.65
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261223",
+  "stage": "roll_preparation",
+  "near": "SR2705",
+  "far": "SR2709",
+  "near_settle": 5154.0,
+  "far_settle": 5209.0,
+  "last3": [
+   -53.0,
+   -57.0,
+   -55.0
+  ],
+  "spread_1218": -51.0,
+  "sd_ratio": 0.9635535864432027,
+  "samples": 61,
+  "start": "20260922",
+  "calendar": "CZCE",
+  "volume20": [
+   242862.65,
+   10094.8
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261223",
+  "stage": "roll_preparation",
+  "near": "MA2705",
+  "far": "MA2709",
+  "near_settle": 2998.0,
+  "far_settle": 2750.0,
+  "last3": [
+   248.0,
+   247.0,
+   248.0
+  ],
+  "spread_1218": 246.0,
+  "sd_ratio": 0.8540585095452002,
+  "samples": 61,
+  "start": "20260922",
+  "calendar": "CZCE",
+  "volume20": [
+   316912.55,
+   9358.85
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261223",
+  "stage": "roll_preparation",
+  "near": "RB2703",
+  "far": "RB2705",
+  "near_settle": 2940.0,
+  "far_settle": 2963.0,
+  "last3": [
+   -25.0,
+   -29.0,
+   -23.0
+  ],
+  "spread_1218": -26.0,
+  "sd_ratio": 1.041724661622527,
+  "samples": 61,
+  "start": "20260922",
+  "calendar": "SHFE",
+  "volume20": [
+   67207.55,
+   648321.9
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261224",
+  "stage": "current",
+  "near": "MA2701",
+  "far": "MA2705",
+  "near_settle": 3373.0,
+  "far_settle": 2968.0,
+  "last3": [
+   430.0,
+   430.0,
+   405.0
+  ],
+  "spread_1218": 458.0,
+  "sd_ratio": 0.9361906882142509,
+  "samples": 61,
+  "start": "20260923",
+  "calendar": "CZCE",
+  "volume20": [
+   1229303.75,
+   319155.35
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261224",
+  "stage": "current",
+  "near": "RB2701",
+  "far": "RB2703",
+  "near_settle": 3055.0,
+  "far_settle": 2952.0,
+  "last3": [
+   121.0,
+   110.0,
+   103.0
+  ],
+  "spread_1218": 104.0,
+  "sd_ratio": 1.4684632795707926,
+  "samples": 61,
+  "start": "20260923",
+  "calendar": "SHFE",
+  "volume20": [
+   192331.75,
+   67911.1
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261224",
+  "stage": "current",
+  "near": "SR2701",
+  "far": "SR2705",
+  "near_settle": 5105.0,
+  "far_settle": 5158.0,
+  "last3": [
+   -51.0,
+   -49.0,
+   -53.0
+  ],
+  "spread_1218": -55.0,
+  "sd_ratio": 1.3203549238437062,
+  "samples": 61,
+  "start": "20260923",
+  "calendar": "CZCE",
+  "volume20": [
+   184390.2,
+   250523.45
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261224",
+  "stage": "roll_preparation",
+  "near": "SR2705",
+  "far": "SR2709",
+  "near_settle": 5158.0,
+  "far_settle": 5212.0,
+  "last3": [
+   -57.0,
+   -55.0,
+   -54.0
+  ],
+  "spread_1218": -51.0,
+  "sd_ratio": 0.9659794387971896,
+  "samples": 61,
+  "start": "20260923",
+  "calendar": "CZCE",
+  "volume20": [
+   250523.45,
+   10197.55
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261224",
+  "stage": "roll_preparation",
+  "near": "MA2705",
+  "far": "MA2709",
+  "near_settle": 2968.0,
+  "far_settle": 2719.0,
+  "last3": [
+   247.0,
+   248.0,
+   249.0
+  ],
+  "spread_1218": 246.0,
+  "sd_ratio": 0.8070645895989381,
+  "samples": 61,
+  "start": "20260923",
+  "calendar": "CZCE",
+  "volume20": [
+   319155.35,
+   9253.95
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261224",
+  "stage": "roll_preparation",
+  "near": "RB2703",
+  "far": "RB2705",
+  "near_settle": 2952.0,
+  "far_settle": 2975.0,
+  "last3": [
+   -29.0,
+   -23.0,
+   -23.0
+  ],
+  "spread_1218": -26.0,
+  "sd_ratio": 1.0410690443125088,
+  "samples": 61,
+  "start": "20260923",
+  "calendar": "SHFE",
+  "volume20": [
+   67911.1,
+   678055.3
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261225",
+  "stage": "current",
+  "near": "MA2701",
+  "far": "MA2705",
+  "near_settle": 3385.0,
+  "far_settle": 2981.0,
+  "last3": [
+   430.0,
+   405.0,
+   404.0
+  ],
+  "spread_1218": 458.0,
+  "sd_ratio": 0.923050141214698,
+  "samples": 61,
+  "start": "20260924",
+  "calendar": "CZCE",
+  "volume20": [
+   1129410.15,
+   324974.2
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261225",
+  "stage": "current",
+  "near": "RB2701",
+  "far": "RB2703",
+  "near_settle": 3048.0,
+  "far_settle": 2947.0,
+  "last3": [
+   110.0,
+   103.0,
+   101.0
+  ],
+  "spread_1218": 104.0,
+  "sd_ratio": 1.4530678608195535,
+  "samples": 61,
+  "start": "20260924",
+  "calendar": "SHFE",
+  "volume20": [
+   156025.65,
+   66550.8
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261225",
+  "stage": "current",
+  "near": "SR2701",
+  "far": "SR2705",
+  "near_settle": 5067.0,
+  "far_settle": 5105.0,
+  "last3": [
+   -49.0,
+   -53.0,
+   -38.0
+  ],
+  "spread_1218": -55.0,
+  "sd_ratio": 1.3879825672020343,
+  "samples": 61,
+  "start": "20260924",
+  "calendar": "CZCE",
+  "volume20": [
+   166654.7,
+   260530.2
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261225",
+  "stage": "roll_preparation",
+  "near": "SR2705",
+  "far": "SR2709",
+  "near_settle": 5105.0,
+  "far_settle": 5159.0,
+  "last3": [
+   -55.0,
+   -54.0,
+   -54.0
+  ],
+  "spread_1218": -51.0,
+  "sd_ratio": 0.78437777232853,
+  "samples": 61,
+  "start": "20260924",
+  "calendar": "CZCE",
+  "volume20": [
+   260530.2,
+   10449.45
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261225",
+  "stage": "roll_preparation",
+  "near": "MA2705",
+  "far": "MA2709",
+  "near_settle": 2981.0,
+  "far_settle": 2734.0,
+  "last3": [
+   248.0,
+   249.0,
+   247.0
+  ],
+  "spread_1218": 246.0,
+  "sd_ratio": 0.79283990666255,
+  "samples": 61,
+  "start": "20260924",
+  "calendar": "CZCE",
+  "volume20": [
+   324974.2,
+   9322.7
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ },
+ {
+  "day": "20261225",
+  "stage": "roll_preparation",
+  "near": "RB2703",
+  "far": "RB2705",
+  "near_settle": 2947.0,
+  "far_settle": 2965.0,
+  "last3": [
+   -23.0,
+   -23.0,
+   -18.0
+  ],
+  "spread_1218": -26.0,
+  "sd_ratio": 1.0466831452116323,
+  "samples": 61,
+  "start": "20260924",
+  "calendar": "SHFE",
+  "volume20": [
+   66550.8,
+   681903.8
+  ],
+  "status": "not_evaluated",
+  "reason": "no_prior_economic_anchor"
+ }
+]

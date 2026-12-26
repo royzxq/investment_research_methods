@@ -1,0 +1,2258 @@
+{
+ "M2705": [
+  {
+   "plan_input": {
+    "side": "long",
+    "entry": 2972,
+    "entry_date": "20261222",
+    "latest_exit_date": "20270119",
+    "price_unit": "CNY/tonne",
+    "multiplier": 10,
+    "tick_value": 10,
+    "round_trip_fees": 3,
+    "round_trip_slippage": 20,
+    "targets": null,
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions"
+   },
+   "arithmetic": {
+    "rule_version": "v3.0",
+    "strategy": "trend",
+    "scope": "v3_plan_arithmetic_only",
+    "status": "valid",
+    "signal": "triggered",
+    "side": "long",
+    "missing_fields": [],
+    "issues": [],
+    "execution_permission": "not_evaluated",
+    "methodology_validation": "forward_research_not_performance_validated",
+    "risk_unit": 743.0,
+    "cost_unit": 23.0,
+    "net_reward": null,
+    "reward_risk": null,
+    "targets": null,
+    "stop": 2900.0,
+    "final_lots": null,
+    "pending_checks": [
+     "frozen_prospective_definition_and_evidence",
+     "economic_causality",
+     "contract_life_and_forced_exit_dates",
+     "latest_executable_quotes",
+     "stress_and_events",
+     "account_and_capacity"
+    ],
+    "signal_inputs": {
+     "rule_version": "v3.0",
+     "strategy": "trend",
+     "scope": "v3_market_inputs_only",
+     "status": "valid",
+     "signal": "triggered",
+     "side": "long",
+     "missing_fields": [],
+     "issues": [],
+     "execution_permission": "not_evaluated",
+     "methodology_validation": "forward_research_not_performance_validated",
+     "contract": "M2705",
+     "price_basis": "close",
+     "product": "M",
+     "market_trade_date": "20261221",
+     "as_of_date": "20261221",
+     "signal_close": 2964.0,
+     "prior20_high": 2950.0,
+     "prior20_low": 2804.0,
+     "prior10_low": 2831.0,
+     "prior10_high": 2949.0,
+     "atr20": 35.99278046623219,
+     "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+     "sample_start": "20260918",
+     "targets": null,
+     "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+     "volatility_ratio": 1.2496261196845837,
+     "volatility_status": "available",
+     "high_volatility": false
+    },
+    "entry_expiry": "20261223",
+    "entry_date": "20261222",
+    "latest_exit_date": "20270119",
+    "entry": 2972.0,
+    "signal_date": "2026-12-21",
+    "valid_until": "2026-12-23",
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+    "prior10_channel_stop": 2831.0,
+    "entry_range": [
+     2951,
+     2981
+    ]
+   },
+   "stress_price": 2760.0,
+   "basis": "adverse_limit_same_round_trip_cost",
+   "ticks": [
+    {
+     "entry": 2951,
+     "stop": 2879.0,
+     "risk": 743.0,
+     "stress_loss": 1933.0,
+     "ratio": 2.601615074024226
+    },
+    {
+     "entry": 2952,
+     "stop": 2880.0,
+     "risk": 743.0,
+     "stress_loss": 1943.0,
+     "ratio": 2.6150740242261103
+    },
+    {
+     "entry": 2953,
+     "stop": 2881.0,
+     "risk": 743.0,
+     "stress_loss": 1953.0,
+     "ratio": 2.6285329744279946
+    },
+    {
+     "entry": 2954,
+     "stop": 2882.0,
+     "risk": 743.0,
+     "stress_loss": 1963.0,
+     "ratio": 2.641991924629879
+    },
+    {
+     "entry": 2955,
+     "stop": 2883.0,
+     "risk": 743.0,
+     "stress_loss": 1973.0,
+     "ratio": 2.655450874831763
+    },
+    {
+     "entry": 2956,
+     "stop": 2884.0,
+     "risk": 743.0,
+     "stress_loss": 1983.0,
+     "ratio": 2.6689098250336474
+    },
+    {
+     "entry": 2957,
+     "stop": 2885.0,
+     "risk": 743.0,
+     "stress_loss": 1993.0,
+     "ratio": 2.6823687752355316
+    },
+    {
+     "entry": 2958,
+     "stop": 2886.0,
+     "risk": 743.0,
+     "stress_loss": 2003.0,
+     "ratio": 2.695827725437416
+    },
+    {
+     "entry": 2959,
+     "stop": 2887.0,
+     "risk": 743.0,
+     "stress_loss": 2013.0,
+     "ratio": 2.7092866756393
+    },
+    {
+     "entry": 2960,
+     "stop": 2888.0,
+     "risk": 743.0,
+     "stress_loss": 2023.0,
+     "ratio": 2.7227456258411844
+    },
+    {
+     "entry": 2961,
+     "stop": 2889.0,
+     "risk": 743.0,
+     "stress_loss": 2033.0,
+     "ratio": 2.7362045760430687
+    },
+    {
+     "entry": 2962,
+     "stop": 2890.0,
+     "risk": 743.0,
+     "stress_loss": 2043.0,
+     "ratio": 2.749663526244953
+    },
+    {
+     "entry": 2963,
+     "stop": 2891.0,
+     "risk": 743.0,
+     "stress_loss": 2053.0,
+     "ratio": 2.763122476446837
+    },
+    {
+     "entry": 2964,
+     "stop": 2892.0,
+     "risk": 743.0,
+     "stress_loss": 2063.0,
+     "ratio": 2.7765814266487214
+    },
+    {
+     "entry": 2965,
+     "stop": 2893.0,
+     "risk": 743.0,
+     "stress_loss": 2073.0,
+     "ratio": 2.7900403768506057
+    },
+    {
+     "entry": 2966,
+     "stop": 2894.0,
+     "risk": 743.0,
+     "stress_loss": 2083.0,
+     "ratio": 2.80349932705249
+    },
+    {
+     "entry": 2967,
+     "stop": 2895.0,
+     "risk": 743.0,
+     "stress_loss": 2093.0,
+     "ratio": 2.816958277254374
+    },
+    {
+     "entry": 2968,
+     "stop": 2896.0,
+     "risk": 743.0,
+     "stress_loss": 2103.0,
+     "ratio": 2.8304172274562585
+    },
+    {
+     "entry": 2969,
+     "stop": 2897.0,
+     "risk": 743.0,
+     "stress_loss": 2113.0,
+     "ratio": 2.8438761776581427
+    },
+    {
+     "entry": 2970,
+     "stop": 2898.0,
+     "risk": 743.0,
+     "stress_loss": 2123.0,
+     "ratio": 2.857335127860027
+    },
+    {
+     "entry": 2971,
+     "stop": 2899.0,
+     "risk": 743.0,
+     "stress_loss": 2133.0,
+     "ratio": 2.8707940780619112
+    },
+    {
+     "entry": 2972,
+     "stop": 2900.0,
+     "risk": 743.0,
+     "stress_loss": 2143.0,
+     "ratio": 2.8842530282637955
+    },
+    {
+     "entry": 2973,
+     "stop": 2901.0,
+     "risk": 743.0,
+     "stress_loss": 2153.0,
+     "ratio": 2.8977119784656797
+    },
+    {
+     "entry": 2974,
+     "stop": 2902.0,
+     "risk": 743.0,
+     "stress_loss": 2163.0,
+     "ratio": 2.911170928667564
+    },
+    {
+     "entry": 2975,
+     "stop": 2903.0,
+     "risk": 743.0,
+     "stress_loss": 2173.0,
+     "ratio": 2.9246298788694483
+    },
+    {
+     "entry": 2976,
+     "stop": 2904.0,
+     "risk": 743.0,
+     "stress_loss": 2183.0,
+     "ratio": 2.9380888290713325
+    },
+    {
+     "entry": 2977,
+     "stop": 2905.0,
+     "risk": 743.0,
+     "stress_loss": 2193.0,
+     "ratio": 2.9515477792732168
+    },
+    {
+     "entry": 2978,
+     "stop": 2906.0,
+     "risk": 743.0,
+     "stress_loss": 2203.0,
+     "ratio": 2.965006729475101
+    },
+    {
+     "entry": 2979,
+     "stop": 2907.0,
+     "risk": 743.0,
+     "stress_loss": 2213.0,
+     "ratio": 2.9784656796769853
+    },
+    {
+     "entry": 2980,
+     "stop": 2908.0,
+     "risk": 743.0,
+     "stress_loss": 2223.0,
+     "ratio": 2.9919246298788695
+    },
+    {
+     "entry": 2981,
+     "stop": 2909.0,
+     "risk": 743.0,
+     "stress_loss": 2233.0,
+     "ratio": 3.005383580080754
+    }
+   ]
+  },
+  {
+   "plan_input": {
+    "side": "long",
+    "entry": 2972,
+    "entry_date": "20261223",
+    "latest_exit_date": "20270120",
+    "price_unit": "CNY/tonne",
+    "multiplier": 10,
+    "tick_value": 10,
+    "round_trip_fees": 3,
+    "round_trip_slippage": 20,
+    "targets": null,
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions"
+   },
+   "arithmetic": {
+    "rule_version": "v3.0",
+    "strategy": "trend",
+    "scope": "v3_plan_arithmetic_only",
+    "status": "valid",
+    "signal": "triggered",
+    "side": "long",
+    "missing_fields": [],
+    "issues": [],
+    "execution_permission": "not_evaluated",
+    "methodology_validation": "forward_research_not_performance_validated",
+    "risk_unit": 743.0,
+    "cost_unit": 23.0,
+    "net_reward": null,
+    "reward_risk": null,
+    "targets": null,
+    "stop": 2900.0,
+    "final_lots": null,
+    "pending_checks": [
+     "frozen_prospective_definition_and_evidence",
+     "economic_causality",
+     "contract_life_and_forced_exit_dates",
+     "latest_executable_quotes",
+     "stress_and_events",
+     "account_and_capacity"
+    ],
+    "signal_inputs": {
+     "rule_version": "v3.0",
+     "strategy": "trend",
+     "scope": "v3_market_inputs_only",
+     "status": "valid",
+     "signal": "triggered",
+     "side": "long",
+     "missing_fields": [],
+     "issues": [],
+     "execution_permission": "not_evaluated",
+     "methodology_validation": "forward_research_not_performance_validated",
+     "contract": "M2705",
+     "price_basis": "close",
+     "product": "M",
+     "market_trade_date": "20261221",
+     "as_of_date": "20261221",
+     "signal_close": 2964.0,
+     "prior20_high": 2950.0,
+     "prior20_low": 2804.0,
+     "prior10_low": 2831.0,
+     "prior10_high": 2949.0,
+     "atr20": 35.99278046623219,
+     "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+     "sample_start": "20260918",
+     "targets": null,
+     "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+     "volatility_ratio": 1.2496261196845837,
+     "volatility_status": "available",
+     "high_volatility": false
+    },
+    "entry_expiry": "20261223",
+    "entry_date": "20261223",
+    "latest_exit_date": "20270120",
+    "entry": 2972.0,
+    "signal_date": "2026-12-21",
+    "valid_until": "2026-12-23",
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+    "prior10_channel_stop": 2831.0,
+    "entry_range": [
+     2951,
+     2981
+    ]
+   },
+   "stress_price": 2794.0,
+   "basis": "adverse_limit_same_round_trip_cost",
+   "ticks": [
+    {
+     "entry": 2951,
+     "stop": 2879.0,
+     "risk": 743.0,
+     "stress_loss": 1593.0,
+     "ratio": 2.1440107671601614
+    },
+    {
+     "entry": 2952,
+     "stop": 2880.0,
+     "risk": 743.0,
+     "stress_loss": 1603.0,
+     "ratio": 2.1574697173620456
+    },
+    {
+     "entry": 2953,
+     "stop": 2881.0,
+     "risk": 743.0,
+     "stress_loss": 1613.0,
+     "ratio": 2.17092866756393
+    },
+    {
+     "entry": 2954,
+     "stop": 2882.0,
+     "risk": 743.0,
+     "stress_loss": 1623.0,
+     "ratio": 2.184387617765814
+    },
+    {
+     "entry": 2955,
+     "stop": 2883.0,
+     "risk": 743.0,
+     "stress_loss": 1633.0,
+     "ratio": 2.1978465679676984
+    },
+    {
+     "entry": 2956,
+     "stop": 2884.0,
+     "risk": 743.0,
+     "stress_loss": 1643.0,
+     "ratio": 2.2113055181695827
+    },
+    {
+     "entry": 2957,
+     "stop": 2885.0,
+     "risk": 743.0,
+     "stress_loss": 1653.0,
+     "ratio": 2.224764468371467
+    },
+    {
+     "entry": 2958,
+     "stop": 2886.0,
+     "risk": 743.0,
+     "stress_loss": 1663.0,
+     "ratio": 2.238223418573351
+    },
+    {
+     "entry": 2959,
+     "stop": 2887.0,
+     "risk": 743.0,
+     "stress_loss": 1673.0,
+     "ratio": 2.2516823687752354
+    },
+    {
+     "entry": 2960,
+     "stop": 2888.0,
+     "risk": 743.0,
+     "stress_loss": 1683.0,
+     "ratio": 2.2651413189771197
+    },
+    {
+     "entry": 2961,
+     "stop": 2889.0,
+     "risk": 743.0,
+     "stress_loss": 1693.0,
+     "ratio": 2.278600269179004
+    },
+    {
+     "entry": 2962,
+     "stop": 2890.0,
+     "risk": 743.0,
+     "stress_loss": 1703.0,
+     "ratio": 2.292059219380888
+    },
+    {
+     "entry": 2963,
+     "stop": 2891.0,
+     "risk": 743.0,
+     "stress_loss": 1713.0,
+     "ratio": 2.3055181695827724
+    },
+    {
+     "entry": 2964,
+     "stop": 2892.0,
+     "risk": 743.0,
+     "stress_loss": 1723.0,
+     "ratio": 2.3189771197846567
+    },
+    {
+     "entry": 2965,
+     "stop": 2893.0,
+     "risk": 743.0,
+     "stress_loss": 1733.0,
+     "ratio": 2.332436069986541
+    },
+    {
+     "entry": 2966,
+     "stop": 2894.0,
+     "risk": 743.0,
+     "stress_loss": 1743.0,
+     "ratio": 2.345895020188425
+    },
+    {
+     "entry": 2967,
+     "stop": 2895.0,
+     "risk": 743.0,
+     "stress_loss": 1753.0,
+     "ratio": 2.3593539703903095
+    },
+    {
+     "entry": 2968,
+     "stop": 2896.0,
+     "risk": 743.0,
+     "stress_loss": 1763.0,
+     "ratio": 2.3728129205921937
+    },
+    {
+     "entry": 2969,
+     "stop": 2897.0,
+     "risk": 743.0,
+     "stress_loss": 1773.0,
+     "ratio": 2.386271870794078
+    },
+    {
+     "entry": 2970,
+     "stop": 2898.0,
+     "risk": 743.0,
+     "stress_loss": 1783.0,
+     "ratio": 2.3997308209959622
+    },
+    {
+     "entry": 2971,
+     "stop": 2899.0,
+     "risk": 743.0,
+     "stress_loss": 1793.0,
+     "ratio": 2.4131897711978465
+    },
+    {
+     "entry": 2972,
+     "stop": 2900.0,
+     "risk": 743.0,
+     "stress_loss": 1803.0,
+     "ratio": 2.4266487213997308
+    },
+    {
+     "entry": 2973,
+     "stop": 2901.0,
+     "risk": 743.0,
+     "stress_loss": 1813.0,
+     "ratio": 2.440107671601615
+    },
+    {
+     "entry": 2974,
+     "stop": 2902.0,
+     "risk": 743.0,
+     "stress_loss": 1823.0,
+     "ratio": 2.4535666218034993
+    },
+    {
+     "entry": 2975,
+     "stop": 2903.0,
+     "risk": 743.0,
+     "stress_loss": 1833.0,
+     "ratio": 2.4670255720053835
+    },
+    {
+     "entry": 2976,
+     "stop": 2904.0,
+     "risk": 743.0,
+     "stress_loss": 1843.0,
+     "ratio": 2.480484522207268
+    },
+    {
+     "entry": 2977,
+     "stop": 2905.0,
+     "risk": 743.0,
+     "stress_loss": 1853.0,
+     "ratio": 2.493943472409152
+    },
+    {
+     "entry": 2978,
+     "stop": 2906.0,
+     "risk": 743.0,
+     "stress_loss": 1863.0,
+     "ratio": 2.5074024226110363
+    },
+    {
+     "entry": 2979,
+     "stop": 2907.0,
+     "risk": 743.0,
+     "stress_loss": 1873.0,
+     "ratio": 2.5208613728129206
+    },
+    {
+     "entry": 2980,
+     "stop": 2908.0,
+     "risk": 743.0,
+     "stress_loss": 1883.0,
+     "ratio": 2.534320323014805
+    },
+    {
+     "entry": 2981,
+     "stop": 2909.0,
+     "risk": 743.0,
+     "stress_loss": 1893.0,
+     "ratio": 2.547779273216689
+    }
+   ]
+  }
+ ],
+ "CF2705": [
+  {
+   "plan_input": {
+    "side": "short",
+    "entry": 14555,
+    "entry_date": "20261228",
+    "latest_exit_date": "20270125",
+    "price_unit": "CNY/tonne",
+    "multiplier": 5,
+    "tick_value": 25,
+    "round_trip_fees": 8.6,
+    "round_trip_slippage": 50,
+    "targets": null,
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions"
+   },
+   "arithmetic": {
+    "rule_version": "v3.0",
+    "strategy": "trend",
+    "scope": "v3_plan_arithmetic_only",
+    "status": "valid",
+    "signal": "triggered",
+    "side": "short",
+    "missing_fields": [],
+    "issues": [],
+    "execution_permission": "not_evaluated",
+    "methodology_validation": "forward_research_not_performance_validated",
+    "risk_unit": 2033.6,
+    "cost_unit": 58.6,
+    "net_reward": null,
+    "reward_risk": null,
+    "targets": null,
+    "stop": 14950.0,
+    "final_lots": null,
+    "pending_checks": [
+     "frozen_prospective_definition_and_evidence",
+     "economic_causality",
+     "contract_life_and_forced_exit_dates",
+     "latest_executable_quotes",
+     "stress_and_events",
+     "account_and_capacity"
+    ],
+    "signal_inputs": {
+     "rule_version": "v3.0",
+     "strategy": "trend",
+     "scope": "v3_market_inputs_only",
+     "status": "valid",
+     "signal": "triggered",
+     "side": "short",
+     "missing_fields": [],
+     "issues": [],
+     "execution_permission": "not_evaluated",
+     "methodology_validation": "forward_research_not_performance_validated",
+     "contract": "CF2705",
+     "price_basis": "close",
+     "product": "CF",
+     "market_trade_date": "20261225",
+     "as_of_date": "20261225",
+     "signal_close": 14555.0,
+     "prior20_high": 15505.0,
+     "prior20_low": 14995.0,
+     "prior10_low": 15075.0,
+     "prior10_high": 15505.0,
+     "atr20": 195.20131432286604,
+     "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+     "sample_start": "20260924",
+     "targets": null,
+     "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+     "volatility_ratio": 1.221716698211165,
+     "volatility_status": "available",
+     "high_volatility": false
+    },
+    "entry_expiry": "20261229",
+    "entry_date": "20261228",
+    "latest_exit_date": "20270125",
+    "entry": 14555.0,
+    "signal_date": "2026-12-25",
+    "valid_until": "2026-12-29",
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+    "prior10_channel_stop": 15505.0,
+    "entry_range": [
+     14460,
+     14650
+    ]
+   },
+   "stress_price": 15700.0,
+   "basis": "adverse_limit_same_round_trip_cost",
+   "ticks": [
+    {
+     "entry": 14460,
+     "stop": 14855.0,
+     "risk": 2033.6,
+     "stress_loss": 6258.6,
+     "ratio": 3.077596380802518
+    },
+    {
+     "entry": 14465,
+     "stop": 14860.0,
+     "risk": 2033.6,
+     "stress_loss": 6233.6,
+     "ratio": 3.065302911093627
+    },
+    {
+     "entry": 14470,
+     "stop": 14865.0,
+     "risk": 2033.6,
+     "stress_loss": 6208.6,
+     "ratio": 3.0530094413847366
+    },
+    {
+     "entry": 14475,
+     "stop": 14870.0,
+     "risk": 2033.6,
+     "stress_loss": 6183.6,
+     "ratio": 3.040715971675846
+    },
+    {
+     "entry": 14480,
+     "stop": 14875.0,
+     "risk": 2033.6,
+     "stress_loss": 6158.6,
+     "ratio": 3.0284225019669555
+    },
+    {
+     "entry": 14485,
+     "stop": 14880.0,
+     "risk": 2033.6,
+     "stress_loss": 6133.6,
+     "ratio": 3.016129032258065
+    },
+    {
+     "entry": 14490,
+     "stop": 14885.0,
+     "risk": 2033.6,
+     "stress_loss": 6108.6,
+     "ratio": 3.0038355625491744
+    },
+    {
+     "entry": 14495,
+     "stop": 14890.0,
+     "risk": 2033.6,
+     "stress_loss": 6083.6,
+     "ratio": 2.9915420928402834
+    },
+    {
+     "entry": 14500,
+     "stop": 14895.0,
+     "risk": 2033.6,
+     "stress_loss": 6058.6,
+     "ratio": 2.979248623131393
+    },
+    {
+     "entry": 14505,
+     "stop": 14900.0,
+     "risk": 2033.6,
+     "stress_loss": 6033.6,
+     "ratio": 2.9669551534225023
+    },
+    {
+     "entry": 14510,
+     "stop": 14905.0,
+     "risk": 2033.6,
+     "stress_loss": 6008.6,
+     "ratio": 2.9546616837136117
+    },
+    {
+     "entry": 14515,
+     "stop": 14910.0,
+     "risk": 2033.6,
+     "stress_loss": 5983.6,
+     "ratio": 2.942368214004721
+    },
+    {
+     "entry": 14520,
+     "stop": 14915.0,
+     "risk": 2033.6,
+     "stress_loss": 5958.6,
+     "ratio": 2.93007474429583
+    },
+    {
+     "entry": 14525,
+     "stop": 14920.0,
+     "risk": 2033.6,
+     "stress_loss": 5933.6,
+     "ratio": 2.9177812745869396
+    },
+    {
+     "entry": 14530,
+     "stop": 14925.0,
+     "risk": 2033.6,
+     "stress_loss": 5908.6,
+     "ratio": 2.905487804878049
+    },
+    {
+     "entry": 14535,
+     "stop": 14930.0,
+     "risk": 2033.6,
+     "stress_loss": 5883.6,
+     "ratio": 2.8931943351691585
+    },
+    {
+     "entry": 14540,
+     "stop": 14935.0,
+     "risk": 2033.6,
+     "stress_loss": 5858.6,
+     "ratio": 2.880900865460268
+    },
+    {
+     "entry": 14545,
+     "stop": 14940.0,
+     "risk": 2033.6,
+     "stress_loss": 5833.6,
+     "ratio": 2.8686073957513774
+    },
+    {
+     "entry": 14550,
+     "stop": 14945.0,
+     "risk": 2033.6,
+     "stress_loss": 5808.6,
+     "ratio": 2.8563139260424864
+    },
+    {
+     "entry": 14555,
+     "stop": 14950.0,
+     "risk": 2033.6,
+     "stress_loss": 5783.6,
+     "ratio": 2.844020456333596
+    },
+    {
+     "entry": 14560,
+     "stop": 14955.0,
+     "risk": 2033.6,
+     "stress_loss": 5758.6,
+     "ratio": 2.8317269866247052
+    },
+    {
+     "entry": 14565,
+     "stop": 14960.0,
+     "risk": 2033.6,
+     "stress_loss": 5733.6,
+     "ratio": 2.8194335169158147
+    },
+    {
+     "entry": 14570,
+     "stop": 14965.0,
+     "risk": 2033.6,
+     "stress_loss": 5708.6,
+     "ratio": 2.807140047206924
+    },
+    {
+     "entry": 14575,
+     "stop": 14970.0,
+     "risk": 2033.6,
+     "stress_loss": 5683.6,
+     "ratio": 2.7948465774980336
+    },
+    {
+     "entry": 14580,
+     "stop": 14975.0,
+     "risk": 2033.6,
+     "stress_loss": 5658.6,
+     "ratio": 2.7825531077891426
+    },
+    {
+     "entry": 14585,
+     "stop": 14980.0,
+     "risk": 2033.6,
+     "stress_loss": 5633.6,
+     "ratio": 2.770259638080252
+    },
+    {
+     "entry": 14590,
+     "stop": 14985.0,
+     "risk": 2033.6,
+     "stress_loss": 5608.6,
+     "ratio": 2.7579661683713614
+    },
+    {
+     "entry": 14595,
+     "stop": 14990.0,
+     "risk": 2033.6,
+     "stress_loss": 5583.6,
+     "ratio": 2.745672698662471
+    },
+    {
+     "entry": 14600,
+     "stop": 14995.0,
+     "risk": 2033.6,
+     "stress_loss": 5558.6,
+     "ratio": 2.7333792289535803
+    },
+    {
+     "entry": 14605,
+     "stop": 15000.0,
+     "risk": 2033.6,
+     "stress_loss": 5533.6,
+     "ratio": 2.7210857592446893
+    },
+    {
+     "entry": 14610,
+     "stop": 15005.0,
+     "risk": 2033.6,
+     "stress_loss": 5508.6,
+     "ratio": 2.7087922895357988
+    },
+    {
+     "entry": 14615,
+     "stop": 15010.0,
+     "risk": 2033.6,
+     "stress_loss": 5483.6,
+     "ratio": 2.696498819826908
+    },
+    {
+     "entry": 14620,
+     "stop": 15015.0,
+     "risk": 2033.6,
+     "stress_loss": 5458.6,
+     "ratio": 2.6842053501180176
+    },
+    {
+     "entry": 14625,
+     "stop": 15020.0,
+     "risk": 2033.6,
+     "stress_loss": 5433.6,
+     "ratio": 2.671911880409127
+    },
+    {
+     "entry": 14630,
+     "stop": 15025.0,
+     "risk": 2033.6,
+     "stress_loss": 5408.6,
+     "ratio": 2.6596184107002365
+    },
+    {
+     "entry": 14635,
+     "stop": 15030.0,
+     "risk": 2033.6,
+     "stress_loss": 5383.6,
+     "ratio": 2.6473249409913455
+    },
+    {
+     "entry": 14640,
+     "stop": 15035.0,
+     "risk": 2033.6,
+     "stress_loss": 5358.6,
+     "ratio": 2.635031471282455
+    },
+    {
+     "entry": 14645,
+     "stop": 15040.0,
+     "risk": 2033.6,
+     "stress_loss": 5333.6,
+     "ratio": 2.6227380015735644
+    },
+    {
+     "entry": 14650,
+     "stop": 15045.0,
+     "risk": 2033.6,
+     "stress_loss": 5308.6,
+     "ratio": 2.610444531864674
+    }
+   ]
+  },
+  {
+   "plan_input": {
+    "side": "short",
+    "entry": 14555,
+    "entry_date": "20261229",
+    "latest_exit_date": "20270126",
+    "price_unit": "CNY/tonne",
+    "multiplier": 5,
+    "tick_value": 25,
+    "round_trip_fees": 8.6,
+    "round_trip_slippage": 50,
+    "targets": null,
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions"
+   },
+   "arithmetic": {
+    "rule_version": "v3.0",
+    "strategy": "trend",
+    "scope": "v3_plan_arithmetic_only",
+    "status": "valid",
+    "signal": "triggered",
+    "side": "short",
+    "missing_fields": [],
+    "issues": [],
+    "execution_permission": "not_evaluated",
+    "methodology_validation": "forward_research_not_performance_validated",
+    "risk_unit": 2033.6,
+    "cost_unit": 58.6,
+    "net_reward": null,
+    "reward_risk": null,
+    "targets": null,
+    "stop": 14950.0,
+    "final_lots": null,
+    "pending_checks": [
+     "frozen_prospective_definition_and_evidence",
+     "economic_causality",
+     "contract_life_and_forced_exit_dates",
+     "latest_executable_quotes",
+     "stress_and_events",
+     "account_and_capacity"
+    ],
+    "signal_inputs": {
+     "rule_version": "v3.0",
+     "strategy": "trend",
+     "scope": "v3_market_inputs_only",
+     "status": "valid",
+     "signal": "triggered",
+     "side": "short",
+     "missing_fields": [],
+     "issues": [],
+     "execution_permission": "not_evaluated",
+     "methodology_validation": "forward_research_not_performance_validated",
+     "contract": "CF2705",
+     "price_basis": "close",
+     "product": "CF",
+     "market_trade_date": "20261225",
+     "as_of_date": "20261225",
+     "signal_close": 14555.0,
+     "prior20_high": 15505.0,
+     "prior20_low": 14995.0,
+     "prior10_low": 15075.0,
+     "prior10_high": 15505.0,
+     "atr20": 195.20131432286604,
+     "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+     "sample_start": "20260924",
+     "targets": null,
+     "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+     "volatility_ratio": 1.221716698211165,
+     "volatility_status": "available",
+     "high_volatility": false
+    },
+    "entry_expiry": "20261229",
+    "entry_date": "20261229",
+    "latest_exit_date": "20270126",
+    "entry": 14555.0,
+    "signal_date": "2026-12-25",
+    "valid_until": "2026-12-29",
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+    "prior10_channel_stop": 15505.0,
+    "entry_range": [
+     14460,
+     14650
+    ]
+   },
+   "stress_price": null,
+   "basis": "refresh_after_28_settlement",
+   "ticks": [
+    {
+     "entry": 14460,
+     "stop": 14855.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14465,
+     "stop": 14860.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14470,
+     "stop": 14865.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14475,
+     "stop": 14870.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14480,
+     "stop": 14875.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14485,
+     "stop": 14880.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14490,
+     "stop": 14885.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14495,
+     "stop": 14890.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14500,
+     "stop": 14895.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14505,
+     "stop": 14900.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14510,
+     "stop": 14905.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14515,
+     "stop": 14910.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14520,
+     "stop": 14915.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14525,
+     "stop": 14920.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14530,
+     "stop": 14925.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14535,
+     "stop": 14930.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14540,
+     "stop": 14935.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14545,
+     "stop": 14940.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14550,
+     "stop": 14945.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14555,
+     "stop": 14950.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14560,
+     "stop": 14955.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14565,
+     "stop": 14960.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14570,
+     "stop": 14965.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14575,
+     "stop": 14970.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14580,
+     "stop": 14975.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14585,
+     "stop": 14980.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14590,
+     "stop": 14985.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14595,
+     "stop": 14990.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14600,
+     "stop": 14995.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14605,
+     "stop": 15000.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14610,
+     "stop": 15005.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14615,
+     "stop": 15010.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14620,
+     "stop": 15015.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14625,
+     "stop": 15020.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14630,
+     "stop": 15025.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14635,
+     "stop": 15030.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14640,
+     "stop": 15035.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14645,
+     "stop": 15040.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 14650,
+     "stop": 15045.0,
+     "risk": 2033.6,
+     "stress_loss": null,
+     "ratio": null
+    }
+   ]
+  }
+ ],
+ "SR2705": [
+  {
+   "plan_input": {
+    "side": "short",
+    "entry": 5101,
+    "entry_date": "20261228",
+    "latest_exit_date": "20270125",
+    "price_unit": "CNY/tonne",
+    "multiplier": 10,
+    "tick_value": 10,
+    "round_trip_fees": 4,
+    "round_trip_slippage": 20,
+    "targets": null,
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions"
+   },
+   "arithmetic": {
+    "rule_version": "v3.0",
+    "strategy": "trend",
+    "scope": "v3_plan_arithmetic_only",
+    "status": "valid",
+    "signal": "triggered",
+    "side": "short",
+    "missing_fields": [],
+    "issues": [],
+    "execution_permission": "not_evaluated",
+    "methodology_validation": "forward_research_not_performance_validated",
+    "risk_unit": 1084.0,
+    "cost_unit": 24.0,
+    "net_reward": null,
+    "reward_risk": null,
+    "targets": null,
+    "stop": 5207.0,
+    "final_lots": null,
+    "pending_checks": [
+     "frozen_prospective_definition_and_evidence",
+     "economic_causality",
+     "contract_life_and_forced_exit_dates",
+     "latest_executable_quotes",
+     "stress_and_events",
+     "account_and_capacity"
+    ],
+    "signal_inputs": {
+     "rule_version": "v3.0",
+     "strategy": "trend",
+     "scope": "v3_market_inputs_only",
+     "status": "valid",
+     "signal": "triggered",
+     "side": "short",
+     "missing_fields": [],
+     "issues": [],
+     "execution_permission": "not_evaluated",
+     "methodology_validation": "forward_research_not_performance_validated",
+     "contract": "SR2705",
+     "price_basis": "close",
+     "product": "SR",
+     "market_trade_date": "20261225",
+     "as_of_date": "20261225",
+     "signal_close": 5101.0,
+     "prior20_high": 5278.0,
+     "prior20_low": 5128.0,
+     "prior10_low": 5128.0,
+     "prior10_high": 5235.0,
+     "atr20": 52.77569008606474,
+     "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+     "sample_start": "20260924",
+     "targets": null,
+     "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+     "volatility_ratio": 0.886786649245897,
+     "volatility_status": "available",
+     "high_volatility": false
+    },
+    "entry_expiry": "20261229",
+    "entry_date": "20261228",
+    "latest_exit_date": "20270125",
+    "entry": 5101.0,
+    "signal_date": "2026-12-25",
+    "valid_until": "2026-12-29",
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+    "prior10_channel_stop": 5235.0,
+    "entry_range": [
+     5075,
+     5127
+    ]
+   },
+   "stress_price": 5361.0,
+   "basis": "adverse_limit_same_round_trip_cost",
+   "ticks": [
+    {
+     "entry": 5075,
+     "stop": 5181.0,
+     "risk": 1084.0,
+     "stress_loss": 2884.0,
+     "ratio": 2.660516605166052
+    },
+    {
+     "entry": 5076,
+     "stop": 5182.0,
+     "risk": 1084.0,
+     "stress_loss": 2874.0,
+     "ratio": 2.651291512915129
+    },
+    {
+     "entry": 5077,
+     "stop": 5183.0,
+     "risk": 1084.0,
+     "stress_loss": 2864.0,
+     "ratio": 2.642066420664207
+    },
+    {
+     "entry": 5078,
+     "stop": 5184.0,
+     "risk": 1084.0,
+     "stress_loss": 2854.0,
+     "ratio": 2.632841328413284
+    },
+    {
+     "entry": 5079,
+     "stop": 5185.0,
+     "risk": 1084.0,
+     "stress_loss": 2844.0,
+     "ratio": 2.623616236162362
+    },
+    {
+     "entry": 5080,
+     "stop": 5186.0,
+     "risk": 1084.0,
+     "stress_loss": 2834.0,
+     "ratio": 2.614391143911439
+    },
+    {
+     "entry": 5081,
+     "stop": 5187.0,
+     "risk": 1084.0,
+     "stress_loss": 2824.0,
+     "ratio": 2.6051660516605164
+    },
+    {
+     "entry": 5082,
+     "stop": 5188.0,
+     "risk": 1084.0,
+     "stress_loss": 2814.0,
+     "ratio": 2.595940959409594
+    },
+    {
+     "entry": 5083,
+     "stop": 5189.0,
+     "risk": 1084.0,
+     "stress_loss": 2804.0,
+     "ratio": 2.5867158671586714
+    },
+    {
+     "entry": 5084,
+     "stop": 5190.0,
+     "risk": 1084.0,
+     "stress_loss": 2794.0,
+     "ratio": 2.577490774907749
+    },
+    {
+     "entry": 5085,
+     "stop": 5191.0,
+     "risk": 1084.0,
+     "stress_loss": 2784.0,
+     "ratio": 2.5682656826568264
+    },
+    {
+     "entry": 5086,
+     "stop": 5192.0,
+     "risk": 1084.0,
+     "stress_loss": 2774.0,
+     "ratio": 2.559040590405904
+    },
+    {
+     "entry": 5087,
+     "stop": 5193.0,
+     "risk": 1084.0,
+     "stress_loss": 2764.0,
+     "ratio": 2.5498154981549814
+    },
+    {
+     "entry": 5088,
+     "stop": 5194.0,
+     "risk": 1084.0,
+     "stress_loss": 2754.0,
+     "ratio": 2.540590405904059
+    },
+    {
+     "entry": 5089,
+     "stop": 5195.0,
+     "risk": 1084.0,
+     "stress_loss": 2744.0,
+     "ratio": 2.5313653136531364
+    },
+    {
+     "entry": 5090,
+     "stop": 5196.0,
+     "risk": 1084.0,
+     "stress_loss": 2734.0,
+     "ratio": 2.522140221402214
+    },
+    {
+     "entry": 5091,
+     "stop": 5197.0,
+     "risk": 1084.0,
+     "stress_loss": 2724.0,
+     "ratio": 2.5129151291512914
+    },
+    {
+     "entry": 5092,
+     "stop": 5198.0,
+     "risk": 1084.0,
+     "stress_loss": 2714.0,
+     "ratio": 2.503690036900369
+    },
+    {
+     "entry": 5093,
+     "stop": 5199.0,
+     "risk": 1084.0,
+     "stress_loss": 2704.0,
+     "ratio": 2.4944649446494465
+    },
+    {
+     "entry": 5094,
+     "stop": 5200.0,
+     "risk": 1084.0,
+     "stress_loss": 2694.0,
+     "ratio": 2.485239852398524
+    },
+    {
+     "entry": 5095,
+     "stop": 5201.0,
+     "risk": 1084.0,
+     "stress_loss": 2684.0,
+     "ratio": 2.4760147601476015
+    },
+    {
+     "entry": 5096,
+     "stop": 5202.0,
+     "risk": 1084.0,
+     "stress_loss": 2674.0,
+     "ratio": 2.4667896678966788
+    },
+    {
+     "entry": 5097,
+     "stop": 5203.0,
+     "risk": 1084.0,
+     "stress_loss": 2664.0,
+     "ratio": 2.4575645756457565
+    },
+    {
+     "entry": 5098,
+     "stop": 5204.0,
+     "risk": 1084.0,
+     "stress_loss": 2654.0,
+     "ratio": 2.4483394833948338
+    },
+    {
+     "entry": 5099,
+     "stop": 5205.0,
+     "risk": 1084.0,
+     "stress_loss": 2644.0,
+     "ratio": 2.4391143911439115
+    },
+    {
+     "entry": 5100,
+     "stop": 5206.0,
+     "risk": 1084.0,
+     "stress_loss": 2634.0,
+     "ratio": 2.4298892988929888
+    },
+    {
+     "entry": 5101,
+     "stop": 5207.0,
+     "risk": 1084.0,
+     "stress_loss": 2624.0,
+     "ratio": 2.4206642066420665
+    },
+    {
+     "entry": 5102,
+     "stop": 5208.0,
+     "risk": 1084.0,
+     "stress_loss": 2614.0,
+     "ratio": 2.411439114391144
+    },
+    {
+     "entry": 5103,
+     "stop": 5209.0,
+     "risk": 1084.0,
+     "stress_loss": 2604.0,
+     "ratio": 2.4022140221402215
+    },
+    {
+     "entry": 5104,
+     "stop": 5210.0,
+     "risk": 1084.0,
+     "stress_loss": 2594.0,
+     "ratio": 2.392988929889299
+    },
+    {
+     "entry": 5105,
+     "stop": 5211.0,
+     "risk": 1084.0,
+     "stress_loss": 2584.0,
+     "ratio": 2.3837638376383765
+    },
+    {
+     "entry": 5106,
+     "stop": 5212.0,
+     "risk": 1084.0,
+     "stress_loss": 2574.0,
+     "ratio": 2.374538745387454
+    },
+    {
+     "entry": 5107,
+     "stop": 5213.0,
+     "risk": 1084.0,
+     "stress_loss": 2564.0,
+     "ratio": 2.3653136531365315
+    },
+    {
+     "entry": 5108,
+     "stop": 5214.0,
+     "risk": 1084.0,
+     "stress_loss": 2554.0,
+     "ratio": 2.356088560885609
+    },
+    {
+     "entry": 5109,
+     "stop": 5215.0,
+     "risk": 1084.0,
+     "stress_loss": 2544.0,
+     "ratio": 2.3468634686346865
+    },
+    {
+     "entry": 5110,
+     "stop": 5216.0,
+     "risk": 1084.0,
+     "stress_loss": 2534.0,
+     "ratio": 2.337638376383764
+    },
+    {
+     "entry": 5111,
+     "stop": 5217.0,
+     "risk": 1084.0,
+     "stress_loss": 2524.0,
+     "ratio": 2.3284132841328415
+    },
+    {
+     "entry": 5112,
+     "stop": 5218.0,
+     "risk": 1084.0,
+     "stress_loss": 2514.0,
+     "ratio": 2.319188191881919
+    },
+    {
+     "entry": 5113,
+     "stop": 5219.0,
+     "risk": 1084.0,
+     "stress_loss": 2504.0,
+     "ratio": 2.309963099630996
+    },
+    {
+     "entry": 5114,
+     "stop": 5220.0,
+     "risk": 1084.0,
+     "stress_loss": 2494.0,
+     "ratio": 2.300738007380074
+    },
+    {
+     "entry": 5115,
+     "stop": 5221.0,
+     "risk": 1084.0,
+     "stress_loss": 2484.0,
+     "ratio": 2.291512915129151
+    },
+    {
+     "entry": 5116,
+     "stop": 5222.0,
+     "risk": 1084.0,
+     "stress_loss": 2474.0,
+     "ratio": 2.282287822878229
+    },
+    {
+     "entry": 5117,
+     "stop": 5223.0,
+     "risk": 1084.0,
+     "stress_loss": 2464.0,
+     "ratio": 2.273062730627306
+    },
+    {
+     "entry": 5118,
+     "stop": 5224.0,
+     "risk": 1084.0,
+     "stress_loss": 2454.0,
+     "ratio": 2.263837638376384
+    },
+    {
+     "entry": 5119,
+     "stop": 5225.0,
+     "risk": 1084.0,
+     "stress_loss": 2444.0,
+     "ratio": 2.254612546125461
+    },
+    {
+     "entry": 5120,
+     "stop": 5226.0,
+     "risk": 1084.0,
+     "stress_loss": 2434.0,
+     "ratio": 2.245387453874539
+    },
+    {
+     "entry": 5121,
+     "stop": 5227.0,
+     "risk": 1084.0,
+     "stress_loss": 2424.0,
+     "ratio": 2.236162361623616
+    },
+    {
+     "entry": 5122,
+     "stop": 5228.0,
+     "risk": 1084.0,
+     "stress_loss": 2414.0,
+     "ratio": 2.226937269372694
+    },
+    {
+     "entry": 5123,
+     "stop": 5229.0,
+     "risk": 1084.0,
+     "stress_loss": 2404.0,
+     "ratio": 2.217712177121771
+    },
+    {
+     "entry": 5124,
+     "stop": 5230.0,
+     "risk": 1084.0,
+     "stress_loss": 2394.0,
+     "ratio": 2.208487084870849
+    },
+    {
+     "entry": 5125,
+     "stop": 5231.0,
+     "risk": 1084.0,
+     "stress_loss": 2384.0,
+     "ratio": 2.199261992619926
+    },
+    {
+     "entry": 5126,
+     "stop": 5232.0,
+     "risk": 1084.0,
+     "stress_loss": 2374.0,
+     "ratio": 2.190036900369004
+    },
+    {
+     "entry": 5127,
+     "stop": 5233.0,
+     "risk": 1084.0,
+     "stress_loss": 2364.0,
+     "ratio": 2.180811808118081
+    }
+   ]
+  },
+  {
+   "plan_input": {
+    "side": "short",
+    "entry": 5101,
+    "entry_date": "20261229",
+    "latest_exit_date": "20270126",
+    "price_unit": "CNY/tonne",
+    "multiplier": 10,
+    "tick_value": 10,
+    "round_trip_fees": 4,
+    "round_trip_slippage": 20,
+    "targets": null,
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions"
+   },
+   "arithmetic": {
+    "rule_version": "v3.0",
+    "strategy": "trend",
+    "scope": "v3_plan_arithmetic_only",
+    "status": "valid",
+    "signal": "triggered",
+    "side": "short",
+    "missing_fields": [],
+    "issues": [],
+    "execution_permission": "not_evaluated",
+    "methodology_validation": "forward_research_not_performance_validated",
+    "risk_unit": 1084.0,
+    "cost_unit": 24.0,
+    "net_reward": null,
+    "reward_risk": null,
+    "targets": null,
+    "stop": 5207.0,
+    "final_lots": null,
+    "pending_checks": [
+     "frozen_prospective_definition_and_evidence",
+     "economic_causality",
+     "contract_life_and_forced_exit_dates",
+     "latest_executable_quotes",
+     "stress_and_events",
+     "account_and_capacity"
+    ],
+    "signal_inputs": {
+     "rule_version": "v3.0",
+     "strategy": "trend",
+     "scope": "v3_market_inputs_only",
+     "status": "valid",
+     "signal": "triggered",
+     "side": "short",
+     "missing_fields": [],
+     "issues": [],
+     "execution_permission": "not_evaluated",
+     "methodology_validation": "forward_research_not_performance_validated",
+     "contract": "SR2705",
+     "price_basis": "close",
+     "product": "SR",
+     "market_trade_date": "20261225",
+     "as_of_date": "20261225",
+     "signal_close": 5101.0,
+     "prior20_high": 5278.0,
+     "prior20_low": 5128.0,
+     "prior10_low": 5128.0,
+     "prior10_high": 5235.0,
+     "atr20": 52.77569008606474,
+     "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+     "sample_start": "20260924",
+     "targets": null,
+     "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+     "volatility_ratio": 0.886786649245897,
+     "volatility_status": "available",
+     "high_volatility": false
+    },
+    "entry_expiry": "20261229",
+    "entry_date": "20261229",
+    "latest_exit_date": "20270126",
+    "entry": 5101.0,
+    "signal_date": "2026-12-25",
+    "valid_until": "2026-12-29",
+    "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+    "prior10_channel_stop": 5235.0,
+    "entry_range": [
+     5075,
+     5127
+    ]
+   },
+   "stress_price": null,
+   "basis": "refresh_after_28_settlement",
+   "ticks": [
+    {
+     "entry": 5075,
+     "stop": 5181.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5076,
+     "stop": 5182.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5077,
+     "stop": 5183.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5078,
+     "stop": 5184.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5079,
+     "stop": 5185.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5080,
+     "stop": 5186.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5081,
+     "stop": 5187.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5082,
+     "stop": 5188.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5083,
+     "stop": 5189.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5084,
+     "stop": 5190.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5085,
+     "stop": 5191.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5086,
+     "stop": 5192.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5087,
+     "stop": 5193.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5088,
+     "stop": 5194.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5089,
+     "stop": 5195.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5090,
+     "stop": 5196.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5091,
+     "stop": 5197.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5092,
+     "stop": 5198.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5093,
+     "stop": 5199.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5094,
+     "stop": 5200.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5095,
+     "stop": 5201.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5096,
+     "stop": 5202.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5097,
+     "stop": 5203.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5098,
+     "stop": 5204.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5099,
+     "stop": 5205.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5100,
+     "stop": 5206.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5101,
+     "stop": 5207.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5102,
+     "stop": 5208.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5103,
+     "stop": 5209.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5104,
+     "stop": 5210.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5105,
+     "stop": 5211.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5106,
+     "stop": 5212.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5107,
+     "stop": 5213.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5108,
+     "stop": 5214.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5109,
+     "stop": 5215.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5110,
+     "stop": 5216.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5111,
+     "stop": 5217.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5112,
+     "stop": 5218.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5113,
+     "stop": 5219.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5114,
+     "stop": 5220.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5115,
+     "stop": 5221.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5116,
+     "stop": 5222.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5117,
+     "stop": 5223.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5118,
+     "stop": 5224.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5119,
+     "stop": 5225.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5120,
+     "stop": 5226.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5121,
+     "stop": 5227.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5122,
+     "stop": 5228.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5123,
+     "stop": 5229.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5124,
+     "stop": 5230.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5125,
+     "stop": 5231.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5126,
+     "stop": 5232.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    },
+    {
+     "entry": 5127,
+     "stop": 5233.0,
+     "risk": 1084.0,
+     "stress_loss": null,
+     "ratio": null
+    }
+   ]
+  }
+ ]
+}

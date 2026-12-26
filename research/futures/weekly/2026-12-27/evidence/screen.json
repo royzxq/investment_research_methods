@@ -1,0 +1,992 @@
+[
+ {
+  "contract": "CF2701",
+  "side": null,
+  "signal_close": 15790.0,
+  "signal": "not_triggered",
+  "prior20_low": 15325.0,
+  "prior20_high": 15795.0,
+  "atr20": 159.3417775493189,
+  "volatility_ratio": 0.6844818767347594,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "configured"
+  ],
+  "next_low": 15325.0,
+  "next_high": 15870.0,
+  "close_1218": 15725.0
+ },
+ {
+  "contract": "CF2705",
+  "side": null,
+  "signal_close": 15410.0,
+  "signal": "not_triggered",
+  "prior20_low": 14890.0,
+  "prior20_high": 15465.0,
+  "atr20": 170.26294795497768,
+  "volatility_ratio": 0.6673158730439906,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 14915.0,
+  "next_high": 15505.0,
+  "close_1218": 15340.0
+ },
+ {
+  "contract": "M2701",
+  "side": null,
+  "signal_close": 3164.0,
+  "signal": "not_triggered",
+  "prior20_low": 3048.0,
+  "prior20_high": 3254.0,
+  "atr20": 45.991393447974716,
+  "volatility_ratio": 1.0521164782206591,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "configured",
+   "review_only"
+  ],
+  "next_low": 3048.0,
+  "next_high": 3254.0,
+  "close_1218": 3112.0
+ },
+ {
+  "contract": "M2705",
+  "side": "long",
+  "signal_close": 2964.0,
+  "signal": "triggered",
+  "prior20_low": 2804.0,
+  "prior20_high": 2950.0,
+  "atr20": 35.99278046623219,
+  "volatility_ratio": 1.2496261196845837,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2816.0,
+  "next_high": 2966.0,
+  "close_1218": 2902.0,
+  "detection": {
+   "execution_permission": "not_evaluated",
+   "first_seen_at": "2026-12-21T19:32:28.750813+08:00",
+   "identity": "2026-12-21|M2705|long",
+   "registered_at": null,
+   "review_completed_at": null,
+   "valid_until": "2026-12-23"
+  }
+ },
+ {
+  "contract": "MA2701",
+  "side": null,
+  "signal_close": 3355.0,
+  "signal": "not_triggered",
+  "prior20_low": 2955.0,
+  "prior20_high": 3484.0,
+  "atr20": 115.08248048101184,
+  "volatility_ratio": 0.8411999740148572,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 2955.0,
+  "next_high": 3484.0,
+  "close_1218": 3409.0
+ },
+ {
+  "contract": "MA2703",
+  "side": null,
+  "signal_close": 3183.0,
+  "signal": "not_triggered",
+  "prior20_low": 2727.0,
+  "prior20_high": 3268.0,
+  "atr20": 102.48180920143257,
+  "volatility_ratio": 0.9149889011516076,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2727.0,
+  "next_high": 3268.0,
+  "close_1218": 3226.0
+ },
+ {
+  "contract": "RB2701",
+  "side": null,
+  "signal_close": 3026.0,
+  "signal": "not_triggered",
+  "prior20_low": 2980.0,
+  "prior20_high": 3097.0,
+  "atr20": 25.186827024063327,
+  "volatility_ratio": 0.7833695813937238,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 2997.0,
+  "next_high": 3097.0,
+  "close_1218": 3029.0
+ },
+ {
+  "contract": "RB2705",
+  "side": null,
+  "signal_close": 2940.0,
+  "signal": "not_triggered",
+  "prior20_low": 2930.0,
+  "prior20_high": 3072.0,
+  "atr20": 27.134715203889517,
+  "volatility_ratio": 1.0593508592058287,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 2930.0,
+  "next_high": 3072.0,
+  "close_1218": 2947.0
+ },
+ {
+  "contract": "SR2701",
+  "side": null,
+  "signal_close": 5156.0,
+  "signal": "not_triggered",
+  "prior20_low": 5007.0,
+  "prior20_high": 5248.0,
+  "atr20": 53.10458375310496,
+  "volatility_ratio": 1.0742047052918742,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 5037.0,
+  "next_high": 5248.0,
+  "close_1218": 5142.0
+ },
+ {
+  "contract": "SR2705",
+  "side": null,
+  "signal_close": 5216.0,
+  "signal": "not_triggered",
+  "prior20_low": 5058.0,
+  "prior20_high": 5278.0,
+  "atr20": 53.997246216122065,
+  "volatility_ratio": 1.0992218834896734,
+  "sample_start": "20260918",
+  "day": "20261221",
+  "roles": [
+   "V_current",
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 5085.0,
+  "next_high": 5278.0,
+  "close_1218": 5196.0
+ },
+ {
+  "contract": "CF2701",
+  "side": null,
+  "signal_close": 15665.0,
+  "signal": "not_triggered",
+  "prior20_low": 15325.0,
+  "prior20_high": 15870.0,
+  "atr20": 159.548589074569,
+  "volatility_ratio": 0.7575462554169466,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "configured"
+  ],
+  "next_low": 15325.0,
+  "next_high": 15870.0,
+  "close_1218": 15725.0
+ },
+ {
+  "contract": "CF2705",
+  "side": null,
+  "signal_close": 15245.0,
+  "signal": "not_triggered",
+  "prior20_low": 14915.0,
+  "prior20_high": 15505.0,
+  "atr20": 171.9494033912579,
+  "volatility_ratio": 0.7775501897244317,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 14915.0,
+  "next_high": 15505.0,
+  "close_1218": 15340.0
+ },
+ {
+  "contract": "M2701",
+  "side": null,
+  "signal_close": 3149.0,
+  "signal": "not_triggered",
+  "prior20_low": 3048.0,
+  "prior20_high": 3254.0,
+  "atr20": 45.330175883214515,
+  "volatility_ratio": 1.058045393026219,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "configured",
+   "review_only"
+  ],
+  "next_low": 3048.0,
+  "next_high": 3254.0,
+  "close_1218": 3112.0
+ },
+ {
+  "contract": "M2705",
+  "side": null,
+  "signal_close": 2961.0,
+  "signal": "not_triggered",
+  "prior20_low": 2816.0,
+  "prior20_high": 2966.0,
+  "atr20": 35.554184717289,
+  "volatility_ratio": 1.2529062328644576,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2816.0,
+  "next_high": 2985.0,
+  "close_1218": 2902.0
+ },
+ {
+  "contract": "MA2701",
+  "side": null,
+  "signal_close": 3418.0,
+  "signal": "not_triggered",
+  "prior20_low": 2955.0,
+  "prior20_high": 3484.0,
+  "atr20": 112.76200909978891,
+  "volatility_ratio": 0.8464403796641101,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3016.0,
+  "next_high": 3484.0,
+  "close_1218": 3409.0
+ },
+ {
+  "contract": "MA2703",
+  "side": null,
+  "signal_close": 3240.0,
+  "signal": "not_triggered",
+  "prior20_low": 2727.0,
+  "prior20_high": 3268.0,
+  "atr20": 100.41940457651219,
+  "volatility_ratio": 0.9180745221096271,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2792.0,
+  "next_high": 3268.0,
+  "close_1218": 3226.0
+ },
+ {
+  "contract": "RB2701",
+  "side": null,
+  "signal_close": 3042.0,
+  "signal": "not_triggered",
+  "prior20_low": 2997.0,
+  "prior20_high": 3097.0,
+  "atr20": 25.328128233642982,
+  "volatility_ratio": 0.7447068723603483,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3009.0,
+  "next_high": 3097.0,
+  "close_1218": 3029.0
+ },
+ {
+  "contract": "RB2705",
+  "side": null,
+  "signal_close": 2948.0,
+  "signal": "not_triggered",
+  "prior20_low": 2930.0,
+  "prior20_high": 3072.0,
+  "atr20": 26.96223670451581,
+  "volatility_ratio": 1.0714448737734223,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 2930.0,
+  "next_high": 3072.0,
+  "close_1218": 2947.0
+ },
+ {
+  "contract": "SR2701",
+  "side": null,
+  "signal_close": 5119.0,
+  "signal": "not_triggered",
+  "prior20_low": 5037.0,
+  "prior20_high": 5248.0,
+  "atr20": 53.27425083943865,
+  "volatility_ratio": 0.9558405494926442,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 5082.0,
+  "next_high": 5248.0,
+  "close_1218": 5142.0
+ },
+ {
+  "contract": "SR2705",
+  "side": null,
+  "signal_close": 5170.0,
+  "signal": "not_triggered",
+  "prior20_low": 5085.0,
+  "prior20_high": 5278.0,
+  "atr20": 54.364569449910995,
+  "volatility_ratio": 1.01262113320501,
+  "sample_start": "20260921",
+  "day": "20261222",
+  "roles": [
+   "V_current",
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 5128.0,
+  "next_high": 5278.0,
+  "close_1218": 5196.0
+ },
+ {
+  "contract": "CF2701",
+  "side": null,
+  "signal_close": 15735.0,
+  "signal": "not_triggered",
+  "prior20_low": 15325.0,
+  "prior20_high": 15870.0,
+  "atr20": 159.88702210108016,
+  "volatility_ratio": 0.7478920026959818,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "configured"
+  ],
+  "next_low": 15355.0,
+  "next_high": 15870.0,
+  "close_1218": 15725.0
+ },
+ {
+  "contract": "CF2705",
+  "side": null,
+  "signal_close": 15295.0,
+  "signal": "not_triggered",
+  "prior20_low": 14915.0,
+  "prior20_high": 15505.0,
+  "atr20": 171.84872041778087,
+  "volatility_ratio": 0.7751823153516295,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 14945.0,
+  "next_high": 15505.0,
+  "close_1218": 15340.0
+ },
+ {
+  "contract": "M2701",
+  "side": null,
+  "signal_close": 3150.0,
+  "signal": "not_triggered",
+  "prior20_low": 3048.0,
+  "prior20_high": 3254.0,
+  "atr20": 46.01442939089698,
+  "volatility_ratio": 1.0451923547113948,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "configured",
+   "review_only"
+  ],
+  "next_low": 3048.0,
+  "next_high": 3254.0,
+  "close_1218": 3112.0
+ },
+ {
+  "contract": "M2705",
+  "side": null,
+  "signal_close": 2943.0,
+  "signal": "not_triggered",
+  "prior20_low": 2816.0,
+  "prior20_high": 2985.0,
+  "atr20": 36.44490820479547,
+  "volatility_ratio": 1.253954293031091,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2825.0,
+  "next_high": 2985.0,
+  "close_1218": 2902.0
+ },
+ {
+  "contract": "MA2701",
+  "side": null,
+  "signal_close": 3394.0,
+  "signal": "not_triggered",
+  "prior20_low": 3016.0,
+  "prior20_high": 3484.0,
+  "atr20": 111.57615169484828,
+  "volatility_ratio": 0.8522844523547403,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3078.0,
+  "next_high": 3484.0,
+  "close_1218": 3409.0
+ },
+ {
+  "contract": "MA2703",
+  "side": null,
+  "signal_close": 3234.0,
+  "signal": "not_triggered",
+  "prior20_low": 2792.0,
+  "prior20_high": 3268.0,
+  "atr20": 99.65172303718025,
+  "volatility_ratio": 0.9224051472814114,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2841.0,
+  "next_high": 3307.0,
+  "close_1218": 3226.0
+ },
+ {
+  "contract": "RB2701",
+  "side": null,
+  "signal_close": 3050.0,
+  "signal": "not_triggered",
+  "prior20_low": 3009.0,
+  "prior20_high": 3097.0,
+  "atr20": 25.127143280748655,
+  "volatility_ratio": 0.5679705462516714,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3009.0,
+  "next_high": 3097.0,
+  "close_1218": 3029.0
+ },
+ {
+  "contract": "RB2705",
+  "side": null,
+  "signal_close": 2963.0,
+  "signal": "not_triggered",
+  "prior20_low": 2930.0,
+  "prior20_high": 3072.0,
+  "atr20": 26.981795290817722,
+  "volatility_ratio": 0.9375941996088246,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 2930.0,
+  "next_high": 3072.0,
+  "close_1218": 2947.0
+ },
+ {
+  "contract": "SR2701",
+  "side": null,
+  "signal_close": 5106.0,
+  "signal": "not_triggered",
+  "prior20_low": 5082.0,
+  "prior20_high": 5248.0,
+  "atr20": 51.93402970882962,
+  "volatility_ratio": 0.9604554838378822,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 5082.0,
+  "next_high": 5248.0,
+  "close_1218": 5142.0
+ },
+ {
+  "contract": "SR2705",
+  "side": null,
+  "signal_close": 5154.0,
+  "signal": "not_triggered",
+  "prior20_low": 5128.0,
+  "prior20_high": 5278.0,
+  "atr20": 53.21694086525561,
+  "volatility_ratio": 1.015297163533778,
+  "sample_start": "20260922",
+  "day": "20261223",
+  "roles": [
+   "V_current",
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 5128.0,
+  "next_high": 5278.0,
+  "close_1218": 5196.0
+ },
+ {
+  "contract": "CF2701",
+  "side": null,
+  "signal_close": 15660.0,
+  "signal": "not_triggered",
+  "prior20_low": 15355.0,
+  "prior20_high": 15870.0,
+  "atr20": 158.27398696515223,
+  "volatility_ratio": 0.7491005816875169,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "configured"
+  ],
+  "next_low": 15385.0,
+  "next_high": 15870.0,
+  "close_1218": 15725.0
+ },
+ {
+  "contract": "CF2705",
+  "side": null,
+  "signal_close": 15115.0,
+  "signal": "not_triggered",
+  "prior20_low": 14945.0,
+  "prior20_high": 15505.0,
+  "atr20": 175.09904671904837,
+  "volatility_ratio": 0.8483075302809798,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 14995.0,
+  "next_high": 15505.0,
+  "close_1218": 15340.0
+ },
+ {
+  "contract": "M2701",
+  "side": null,
+  "signal_close": 3140.0,
+  "signal": "not_triggered",
+  "prior20_low": 3048.0,
+  "prior20_high": 3254.0,
+  "atr20": 45.92487093678098,
+  "volatility_ratio": 1.0362055773364707,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "configured",
+   "review_only"
+  ],
+  "next_low": 3048.0,
+  "next_high": 3254.0,
+  "close_1218": 3112.0
+ },
+ {
+  "contract": "M2705",
+  "side": null,
+  "signal_close": 2944.0,
+  "signal": "not_triggered",
+  "prior20_low": 2825.0,
+  "prior20_high": 2985.0,
+  "atr20": 36.379327884504725,
+  "volatility_ratio": 1.2469306806797715,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2831.0,
+  "next_high": 2985.0,
+  "close_1218": 2902.0
+ },
+ {
+  "contract": "MA2701",
+  "side": null,
+  "signal_close": 3364.0,
+  "signal": "not_triggered",
+  "prior20_low": 3078.0,
+  "prior20_high": 3484.0,
+  "atr20": 108.76983373750474,
+  "volatility_ratio": 0.8294545453757698,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3100.0,
+  "next_high": 3484.0,
+  "close_1218": 3409.0
+ },
+ {
+  "contract": "MA2703",
+  "side": null,
+  "signal_close": 3206.0,
+  "signal": "not_triggered",
+  "prior20_low": 2841.0,
+  "prior20_high": 3307.0,
+  "atr20": 98.60419439077499,
+  "volatility_ratio": 0.9121277535179787,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2855.0,
+  "next_high": 3307.0,
+  "close_1218": 3226.0
+ },
+ {
+  "contract": "RB2701",
+  "side": null,
+  "signal_close": 3042.0,
+  "signal": "not_triggered",
+  "prior20_low": 3009.0,
+  "prior20_high": 3097.0,
+  "atr20": 25.29841623037271,
+  "volatility_ratio": 0.561316850156905,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3009.0,
+  "next_high": 3097.0,
+  "close_1218": 3029.0
+ },
+ {
+  "contract": "RB2705",
+  "side": null,
+  "signal_close": 2958.0,
+  "signal": "not_triggered",
+  "prior20_low": 2930.0,
+  "prior20_high": 3072.0,
+  "atr20": 27.11354844385246,
+  "volatility_ratio": 0.9305589068348987,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 2930.0,
+  "next_high": 3072.0,
+  "close_1218": 2947.0
+ },
+ {
+  "contract": "SR2701",
+  "side": null,
+  "signal_close": 5086.0,
+  "signal": "not_triggered",
+  "prior20_low": 5082.0,
+  "prior20_high": 5248.0,
+  "atr20": 51.72343136828674,
+  "volatility_ratio": 0.8579272548494995,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 5082.0,
+  "next_high": 5248.0,
+  "close_1218": 5142.0
+ },
+ {
+  "contract": "SR2705",
+  "side": null,
+  "signal_close": 5131.0,
+  "signal": "not_triggered",
+  "prior20_low": 5128.0,
+  "prior20_high": 5278.0,
+  "atr20": 53.29637361197981,
+  "volatility_ratio": 0.9297501265365878,
+  "sample_start": "20260923",
+  "day": "20261224",
+  "roles": [
+   "V_current",
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 5128.0,
+  "next_high": 5278.0,
+  "close_1218": 5196.0
+ },
+ {
+  "contract": "CF2701",
+  "side": "short",
+  "signal_close": 15285.0,
+  "signal": "triggered",
+  "prior20_low": 15385.0,
+  "prior20_high": 15870.0,
+  "atr20": 171.26248681146257,
+  "volatility_ratio": 1.0176329436283724,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "configured"
+  ],
+  "next_low": 15255.0,
+  "next_high": 15870.0,
+  "close_1218": 15725.0,
+  "detection": {
+   "execution_permission": "not_evaluated",
+   "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+   "identity": "2026-12-25|CF2701|short",
+   "registered_at": null,
+   "review_completed_at": null,
+   "valid_until": "2026-12-29"
+  }
+ },
+ {
+  "contract": "CF2705",
+  "side": "short",
+  "signal_close": 14555.0,
+  "signal": "triggered",
+  "prior20_low": 14995.0,
+  "prior20_high": 15505.0,
+  "atr20": 195.20131432286604,
+  "volatility_ratio": 1.221716698211165,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 14550.0,
+  "next_high": 15505.0,
+  "close_1218": 15340.0,
+  "detection": {
+   "execution_permission": "not_evaluated",
+   "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+   "identity": "2026-12-25|CF2705|short",
+   "registered_at": null,
+   "review_completed_at": null,
+   "valid_until": "2026-12-29"
+  }
+ },
+ {
+  "contract": "M2701",
+  "side": null,
+  "signal_close": 3134.0,
+  "signal": "not_triggered",
+  "prior20_low": 3048.0,
+  "prior20_high": 3254.0,
+  "atr20": 45.821036401608396,
+  "volatility_ratio": 0.9342186233284921,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "configured",
+   "review_only"
+  ],
+  "next_low": 3048.0,
+  "next_high": 3254.0,
+  "close_1218": 3112.0
+ },
+ {
+  "contract": "M2705",
+  "side": null,
+  "signal_close": 2911.0,
+  "signal": "not_triggered",
+  "prior20_low": 2831.0,
+  "prior20_high": 2985.0,
+  "atr20": 37.32674679024155,
+  "volatility_ratio": 1.2234378228328315,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2831.0,
+  "next_high": 2985.0,
+  "close_1218": 2902.0
+ },
+ {
+  "contract": "MA2701",
+  "side": null,
+  "signal_close": 3399.0,
+  "signal": "not_triggered",
+  "prior20_low": 3100.0,
+  "prior20_high": 3484.0,
+  "atr20": 105.75306937618521,
+  "volatility_ratio": 0.8311394080981104,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3100.0,
+  "next_high": 3484.0,
+  "close_1218": 3409.0
+ },
+ {
+  "contract": "MA2703",
+  "side": null,
+  "signal_close": 3215.0,
+  "signal": "not_triggered",
+  "prior20_low": 2855.0,
+  "prior20_high": 3307.0,
+  "atr20": 96.22217672994813,
+  "volatility_ratio": 0.9135229882679471,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "mapped"
+  ],
+  "next_low": 2855.0,
+  "next_high": 3307.0,
+  "close_1218": 3226.0
+ },
+ {
+  "contract": "RB2701",
+  "side": null,
+  "signal_close": 3052.0,
+  "signal": "not_triggered",
+  "prior20_low": 3009.0,
+  "prior20_high": 3097.0,
+  "atr20": 24.826546991303395,
+  "volatility_ratio": 0.5706936122503949,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 3009.0,
+  "next_high": 3097.0,
+  "close_1218": 3029.0
+ },
+ {
+  "contract": "RB2705",
+  "side": null,
+  "signal_close": 2973.0,
+  "signal": "not_triggered",
+  "prior20_low": 2930.0,
+  "prior20_high": 3072.0,
+  "atr20": 26.879718088275904,
+  "volatility_ratio": 0.9412528602424433,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 2930.0,
+  "next_high": 3072.0,
+  "close_1218": 2947.0
+ },
+ {
+  "contract": "SR2701",
+  "side": "short",
+  "signal_close": 5060.0,
+  "signal": "triggered",
+  "prior20_low": 5082.0,
+  "prior20_high": 5248.0,
+  "atr20": 50.720150140856916,
+  "volatility_ratio": 0.8007560604903393,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "V_current",
+   "configured",
+   "registered"
+  ],
+  "next_low": 5056.0,
+  "next_high": 5248.0,
+  "close_1218": 5142.0,
+  "detection": {
+   "execution_permission": "not_evaluated",
+   "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+   "identity": "2026-12-25|SR2701|short",
+   "registered_at": null,
+   "review_completed_at": null,
+   "valid_until": "2026-12-29"
+  }
+ },
+ {
+  "contract": "SR2705",
+  "side": "short",
+  "signal_close": 5101.0,
+  "signal": "triggered",
+  "prior20_low": 5128.0,
+  "prior20_high": 5278.0,
+  "atr20": 52.77569008606474,
+  "volatility_ratio": 0.886786649245897,
+  "sample_start": "20260924",
+  "day": "20261225",
+  "roles": [
+   "V_current",
+   "V_roll_preparation",
+   "mapped"
+  ],
+  "next_low": 5090.0,
+  "next_high": 5278.0,
+  "close_1218": 5196.0,
+  "detection": {
+   "execution_permission": "not_evaluated",
+   "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+   "identity": "2026-12-25|SR2705|short",
+   "registered_at": null,
+   "review_completed_at": null,
+   "valid_until": "2026-12-29"
+  }
+ }
+]

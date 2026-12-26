@@ -1,0 +1,168 @@
+{
+ "schema": "futures-weekly-anchor-review/v1",
+ "generator": "codex",
+ "as_of_date": "2026-12-27",
+ "frozen_at": "2026-12-27T01:16:01.403444+08:00",
+ "review_status": "no_economic_anchor_available",
+ "anchors": [],
+ "withdrawals": [],
+ "signal_observations": [],
+ "next_review": "2026-12-31",
+ "notes": "仅冻结逐月研究，费用按末日自然日间隔作敏感性，不是当前实际费率、可交割天数或目标。没有旧锚待撤。新锚须另版先冻，禁止回套。",
+ "source_refs": [
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/ordered-pairs.json",
+   "sha256": "0bc814af8e5e0f5de3fe6c214dda36db426718238dc593e63470a7ff88728712"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/contract-days.json",
+   "sha256": "ebe0a7d35774ad050f6077ede3ccd23dc9543e1e0c311cdd67dcf13774385ee8"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/public-readings.md",
+   "sha256": "56763c3f5486c97503e8e7fb18fc9a8e229f90117d10c8ac13c2b5978d8be02e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/public-risk-exchange-checks.json",
+   "sha256": "17a652bdaa689ddb4db53a044f1c84d95d803d17054c6ec3624bc26a440b3793"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/20261225-FutureDataWhsheet.xlsx",
+   "sha256": "76f9bda89a3972f97aae0a16f3996bf1bbdc87a1a40d478a80a0c78de29804dc"
+  }
+ ],
+ "reviews": [
+  {
+   "near_contract": "MA2701",
+   "far_contract": "MA2705",
+   "applicable_to": "MA2701/MA2705 only",
+   "status": "research_only",
+   "observed_on": "2026-12-25",
+   "spread": 404.0,
+   "volume20": [
+    1129410.15,
+    324974.2
+   ],
+   "expiry_interval_calendar_days": 124,
+   "fee_sensitivity_CNY_tonne_day": 2,
+   "storage_only_CNY_tonne": 248,
+   "remaining_near": 14,
+   "g1": "near_expired_for_strategy",
+   "hypothesis_and_counter": "若外轮恢复且内贸补库超过MTO复工消耗，近端溢价可能收窄。反证为外轮持续低位、出口及MTO复产。",
+   "missing": "新费率、可转仓货权、罐容和同口径到港/库存修订，09腿成交量。缺独立双侧区间、5–20场可检验催化、经济止损和同步执行证据。",
+   "invalidation": "更换任一腿、费率或交割规则变化、供需反证成立时重做，不沿用。",
+   "anchor_band": null,
+   "valid_until": null
+  },
+  {
+   "near_contract": "RB2701",
+   "far_contract": "RB2703",
+   "applicable_to": "RB2701/RB2703 only",
+   "status": "research_only",
+   "observed_on": "2026-12-25",
+   "spread": 101.0,
+   "volume20": [
+    156025.65,
+    66550.8
+   ],
+   "expiry_interval_calendar_days": 59,
+   "fee_sensitivity_CNY_tonne_day": null,
+   "storage_only_CNY_tonne": null,
+   "remaining_near": 14,
+   "g1": "near_expired_for_strategy",
+   "hypothesis_and_counter": "减产下社库转增可能减轻近月稀缺，实际成交改善与厂库继续下降构成反证。",
+   "missing": "核仓库批次、货龄、库点资格、区域调货成本与资金费，不能假定同一批钢材有效到远月。缺独立双侧区间、5–20场可检验催化、经济止损和同步执行证据。",
+   "invalidation": "更换任一腿、费率或交割规则变化、供需反证成立时重做，不沿用。",
+   "anchor_band": null,
+   "valid_until": null
+  },
+  {
+   "near_contract": "SR2701",
+   "far_contract": "SR2705",
+   "applicable_to": "SR2701/SR2705 only",
+   "status": "research_only",
+   "observed_on": "2026-12-25",
+   "spread": -38.0,
+   "volume20": [
+    166654.7,
+    260530.2
+   ],
+   "expiry_interval_calendar_days": 124,
+   "fee_sensitivity_CNY_tonne_day": 0.5,
+   "storage_only_CNY_tonne": 62.0,
+   "remaining_near": 14,
+   "g1": "near_expired_for_strategy",
+   "hypothesis_and_counter": "新糖注册增加可能压低近月，出糖率受损或节前采购可反转。",
+   "missing": "核季节仓储、仓单年度、排队换货与实际销糖，确认霜冻影响。缺独立双侧区间、5–20场可检验催化、经济止损和同步执行证据。",
+   "invalidation": "更换任一腿、费率或交割规则变化、供需反证成立时重做，不沿用。",
+   "anchor_band": null,
+   "valid_until": null
+  },
+  {
+   "near_contract": "SR2705",
+   "far_contract": "SR2709",
+   "applicable_to": "SR2705/SR2709 only",
+   "status": "research_only",
+   "observed_on": "2026-12-25",
+   "spread": -54.0,
+   "volume20": [
+    260530.2,
+    10449.45
+   ],
+   "expiry_interval_calendar_days": 118,
+   "fee_sensitivity_CNY_tonne_day": 0.5,
+   "storage_only_CNY_tonne": 59.0,
+   "remaining_near": 92,
+   "g1": "volume_and_term_pass_only",
+   "hypothesis_and_counter": "新糖注册增加可能压低近月，出糖率受损或节前采购可反转。",
+   "missing": "核季节仓储、仓单年度、排队换货与实际销糖，确认霜冻影响。缺独立双侧区间、5–20场可检验催化、经济止损和同步执行证据。",
+   "invalidation": "更换任一腿、费率或交割规则变化、供需反证成立时重做，不沿用。",
+   "anchor_band": null,
+   "valid_until": null
+  },
+  {
+   "near_contract": "MA2705",
+   "far_contract": "MA2709",
+   "applicable_to": "MA2705/MA2709 only",
+   "status": "research_only",
+   "observed_on": "2026-12-25",
+   "spread": 247.0,
+   "volume20": [
+    324974.2,
+    9322.7
+   ],
+   "expiry_interval_calendar_days": 118,
+   "fee_sensitivity_CNY_tonne_day": 2,
+   "storage_only_CNY_tonne": 236,
+   "remaining_near": 92,
+   "g1": "thin_far_leg",
+   "hypothesis_and_counter": "若外轮恢复且内贸补库超过MTO复工消耗，近端溢价可能收窄。反证为外轮持续低位、出口及MTO复产。",
+   "missing": "新费率、可转仓货权、罐容和同口径到港/库存修订，09腿成交量。缺独立双侧区间、5–20场可检验催化、经济止损和同步执行证据。",
+   "invalidation": "更换任一腿、费率或交割规则变化、供需反证成立时重做，不沿用。",
+   "anchor_band": null,
+   "valid_until": null
+  },
+  {
+   "near_contract": "RB2703",
+   "far_contract": "RB2705",
+   "applicable_to": "RB2703/RB2705 only",
+   "status": "research_only",
+   "observed_on": "2026-12-25",
+   "spread": -18.0,
+   "volume20": [
+    66550.8,
+    681903.8
+   ],
+   "expiry_interval_calendar_days": 63,
+   "fee_sensitivity_CNY_tonne_day": null,
+   "storage_only_CNY_tonne": null,
+   "remaining_near": 49,
+   "g1": "volume_and_term_pass_only",
+   "hypothesis_and_counter": "减产下社库转增可能减轻近月稀缺，实际成交改善与厂库继续下降构成反证。",
+   "missing": "核仓库批次、货龄、库点资格、区域调货成本与资金费，不能假定同一批钢材有效到远月。缺独立双侧区间、5–20场可检验催化、经济止损和同步执行证据。",
+   "invalidation": "更换任一腿、费率或交割规则变化、供需反证成立时重做，不沿用。",
+   "anchor_band": null,
+   "valid_until": null
+  }
+ ]
+}
