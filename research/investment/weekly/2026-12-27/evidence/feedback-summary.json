@@ -1,0 +1,1277 @@
+{
+  "after_exclusive": "2026-12-20T02:00:00+08:00",
+  "through_inclusive": "2026-12-27T02:00:00+08:00",
+  "scope": "formal v4 scorecard pairs with verifiable research receipts, not publication or returns",
+  "new_reports": 59,
+  "new_forecasts": 167,
+  "review_records": {},
+  "comparable_groups": 21,
+  "different_groups": {
+    "entry": 11,
+    "add": 7,
+    "holding": 7
+  },
+  "entry_eligibility_diff": 7,
+  "add_eligibility_diff": 5,
+  "groups": [
+    {
+      "batch_id": "07ef1c45039f45f3bc416fae9e32ae03",
+      "security": "SH-600660",
+      "pack_sha256": "8fd8151f9966755d5fb827453aa695960a124cd7f01c49515e266790b8a8d53a",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "07ef1c45039f45f3bc416fae9e32ae03",
+      "security": "SH-601717",
+      "pack_sha256": "6b1a4ce50a41c3b656ef7bf8da749e2f60bcec87838a9eff10aa293926b0aa50",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "07ef1c45039f45f3bc416fae9e32ae03",
+      "security": "SZ-300750",
+      "pack_sha256": "98d92481d8acb9aec0175e42bf57cb2da518493155cb7424320326c58da495e8",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "1ba448cfa2aa4fe48de55418425416b2",
+      "security": "SZ-000977",
+      "pack_sha256": "942516845919d8c22a44eb8386dc26252564010a45e8d4aeb109f56c24d89d26",
+      "method_file_sha256": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+      "different_scopes": [
+        "entry",
+        "add"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "1c84e4daabc64f0f81d91f086bb17e9a",
+      "security": "HK-01357",
+      "pack_sha256": "d27aa57a6b8160ac82266f5e4d7d0908c8dc98bff57214397cecf2105d5c977c",
+      "method_file_sha256": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+      "different_scopes": [
+        "entry",
+        "add"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "2857a88204d34574bf5271790897fb71",
+      "security": "SZ-300748",
+      "pack_sha256": "2b592b8f4c8acfea2197a2f60050bfaa605a941cef1fcab9cdc4b3c3c84f1cb3",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "71af36b76cef4c069185fe6f88252e41",
+      "security": "SH-601058",
+      "pack_sha256": "f199c8eee86f3a61b4d2dadcf715dc65b94e59d68b9a9b194640e129ef13175c",
+      "method_file_sha256": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "7870eb33f3c24df7963831c8e7bd9a1f",
+      "security": "SZ-002415",
+      "pack_sha256": "a4ec2f4f80951582cc0033be67c198685dfdbb3db1178c38a4b26ce7d763732c",
+      "method_file_sha256": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+      "different_scopes": [
+        "entry",
+        "add"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "a69fe9d8f7a24de88b81a7ab32fc8a9a",
+      "security": "HK-01109",
+      "pack_sha256": "41eae0d69115c3e5a0f9141a75c5b8376bf0298614d05d8f62e3dc279d5b3832",
+      "method_file_sha256": "ce2d6fc13ee14a13aeb11da6d90563caa7d6ddb5da3b4cbad5d639538c781e75",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "a69fe9d8f7a24de88b81a7ab32fc8a9a",
+      "security": "SH-600875",
+      "pack_sha256": "4e0bd1074837b21a8d902a6d15f9a7d4f603790f31433e89d39781ac0c039a73",
+      "method_file_sha256": "ce2d6fc13ee14a13aeb11da6d90563caa7d6ddb5da3b4cbad5d639538c781e75",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a69fe9d8f7a24de88b81a7ab32fc8a9a",
+      "security": "SH-601318",
+      "pack_sha256": "34c3f3d1c8795983d61c8ec049e6d1ae6aba79e300d9e7bbfa5318b15d1fd9f4",
+      "method_file_sha256": "ce2d6fc13ee14a13aeb11da6d90563caa7d6ddb5da3b4cbad5d639538c781e75",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "a69fe9d8f7a24de88b81a7ab32fc8a9a",
+      "security": "SZ-300454",
+      "pack_sha256": "1a0b3275b4ed23ec883d12410d1085d6da69b725d7ff7d25ac15a790eb69e4bd",
+      "method_file_sha256": "ce2d6fc13ee14a13aeb11da6d90563caa7d6ddb5da3b4cbad5d639538c781e75",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "b695ac0da33f4a10bf46ce39426b6449",
+      "security": "HK-00992",
+      "pack_sha256": "79a1e4c2d0256d5c69dd7ad4fedbc301f69699e7e4d7093da667c4b7040af0d7",
+      "method_file_sha256": "8168bce3bed8f3f1e5fe7149b822ab088823953b7f060a8a246a57fc9e10b864",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "be4eb09735954569babef14e91349fc3",
+      "security": "HK-00700",
+      "pack_sha256": "a572285b962a5782fb4154bf173f872b52fdc359bde562eb0a86aa07f10a9754",
+      "method_file_sha256": "2d62e497c051c0bd6031d61eb5c3ecb0baf495cf00df5474156777803847efb0",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "be4eb09735954569babef14e91349fc3",
+      "security": "HK-02318",
+      "pack_sha256": "0216ed9037154bc9f21c19b01d09b44258b7818e382517f66a94b8b8a719bc39",
+      "method_file_sha256": "2d62e497c051c0bd6031d61eb5c3ecb0baf495cf00df5474156777803847efb0",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "be4eb09735954569babef14e91349fc3",
+      "security": "SH-600036",
+      "pack_sha256": "f15cd78de62b504a72e88caf72a1a3fc59b9ade19e217137c73e46e3697d0915",
+      "method_file_sha256": "2d62e497c051c0bd6031d61eb5c3ecb0baf495cf00df5474156777803847efb0",
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "be4eb09735954569babef14e91349fc3",
+      "security": "SH-601985",
+      "pack_sha256": "93f533d3766c37b5800cbc6865d5703fc7e6ad9c38619d2f69cd2ea2e4a246da",
+      "method_file_sha256": "2d62e497c051c0bd6031d61eb5c3ecb0baf495cf00df5474156777803847efb0",
+      "different_scopes": [],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "be4eb09735954569babef14e91349fc3",
+      "security": "SZ-300760",
+      "pack_sha256": "795d4e0c82baaf1238fb3d897bb809c7375709056aa262ced7f313405333f3b5",
+      "method_file_sha256": "2d62e497c051c0bd6031d61eb5c3ecb0baf495cf00df5474156777803847efb0",
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "c6da3d3f49c646cf85381a9ffcbb46d6",
+      "security": "HK-01276",
+      "pack_sha256": "5ff5a1417971fc9fd02a8c9f1460fa5afaf451359f4fd5d1637b47ead8c50c42",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    },
+    {
+      "batch_id": "c6da3d3f49c646cf85381a9ffcbb46d6",
+      "security": "SH-600988",
+      "pack_sha256": "378c38fb6d0c126d4251a22ae1e05a23dfeee5e3416193a6e1cdaf77da15c086",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [
+        "entry",
+        "holding"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": false
+    },
+    {
+      "batch_id": "c6da3d3f49c646cf85381a9ffcbb46d6",
+      "security": "SH-603129",
+      "pack_sha256": "795d85d4dd893c50b6e91a3acce6d4e9fba42e24eead5528966c16325c81f1de",
+      "method_file_sha256": "7e1bc3f30591d8839beb6d9600360325a63d2551184fb4de8d5d2e6b1ab409d6",
+      "different_scopes": [
+        "entry"
+      ],
+      "generators": [
+        "codex",
+        "dsh",
+        "grok"
+      ],
+      "eligibility_diff": true
+    }
+  ],
+  "limitations": "本机正式配对诊断；不附私有批次、原公司报告、完成回执；只交待复核问题，不提供公开可验的公司销项。跨模型组不是投资成功率。",
+  "divergences": [
+    {
+      "company": "SH-600660",
+      "scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "review": "本端基线不同；Codex保留PCE/GDP及两笔SCP事后复核、持有模型复评；DSH保留D5/TEMP而少列新宏观窗口；Grok R14判通过。须核美元净敞口、实际兑付、能源成本篮子与完整现金桥；静态正OCF不等于所有压力均通过。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-23T08:44:19.279267+08:00",
+          "report_sha256": "052ece2d83b75c162605a653f543856dd542dedd6d265d3eef986abfe94fa220",
+          "price_map_sha256": "082c39236f23bee2ef31eb5b6aa19eb72d47a127ba0af346fac79bf1875bb64f",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "TEMP_FY_20261021",
+                "R6_FY_PCE_20261223",
+                "R6_FY_GDP_20261223",
+                "R6_FY_SCP002_20261222",
+                "R6_FY_SCP001_20261225"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "TEMP_FY_20261021",
+                "R14",
+                "R14_FY_OIL130",
+                "ADD_PLAN_CANCELLED",
+                "R6_FY_PCE_20261223",
+                "R6_FY_GDP_20261223",
+                "R6_FY_SCP002_20261222",
+                "R6_FY_SCP001_20261225"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "FY_MODEL_REVIEW_20261021"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-23T12:13:03.053027+08:00",
+          "report_sha256": "76aeb18e94e1425ef142a4e218e6e52bf5415ec10a07ad08331dd4b358fce9fc",
+          "price_map_sha256": "05120fc5c7706e47fb5f516cdf00631efaca71d47b96e09a9753ca7d6e03ff4d",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "TEMP_FY_20261021"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "ADD_PLAN_CANCELLED",
+                "D5",
+                "R14",
+                "R14_FY_OIL130",
+                "TEMP_FY_20261021"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-23T12:00:48.350692+08:00",
+          "report_sha256": "f414e4a5c831d290ddaf1a76177295335524c7e8702eda1f4837d1a14de7b1fd",
+          "price_map_sha256": "95dcf8ee96424547d4b9addcc7e84e2acc48ffa07c7e72e0203011a59698b8dd",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "SZ-000977",
+      "scopes": [
+        "entry",
+        "add"
+      ],
+      "eligibility_flips": [],
+      "review": "订单与现金对冲、LPR和R14适用性分歧。人民币浮息和互换已见但净额/时点不清；服务器标签不能单独证明或排除供应链成本传导。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-20T05:14:57.481783+08:00",
+          "report_sha256": "fa02fa2d674af1d9e4524f3fe1fa36b9dd04c90c0dde2d7b374f4400dc608570",
+          "price_map_sha256": "7df8e504de0525e1745045b550b4c1df0f849c6f13810a84118f53786b3face0",
+          "controls": {
+            "entry": {
+              "refs": [
+                "R8_AI_ORDER",
+                "R3_RATE_OFFSET",
+                "R4_CASH_THESIS",
+                "R5_CHIP",
+                "R6_LPR"
+              ],
+              "status": "blocked"
+            },
+            "add": {
+              "refs": [
+                "R8_AI_ORDER",
+                "R3_RATE_OFFSET",
+                "R4_CASH_THESIS",
+                "R5_CHIP",
+                "R6_LPR",
+                "R14_OIL"
+              ],
+              "status": "blocked"
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-20T05:58:34.520041+08:00",
+          "report_sha256": "59bd245d3024bbc242083d26af0a8513febd67037a6a9ee1f7e137520f0fca87",
+          "price_map_sha256": "6d36f98ac1d8dfa25363dcb7e97fe996020cb5bb2cef27c190f446e6e8b29f14",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "R8_ORDER_VISIBILITY"
+              ]
+            },
+            "add": {
+              "status": "unknown",
+              "refs": [
+                "R8_ORDER_VISIBILITY"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-20T05:45:23.954812+08:00",
+          "report_sha256": "071e9768f0b9935a094fbac7694d9d6c9c08e36c2ff24b097461d14029bcacab",
+          "price_map_sha256": "9fee256b3a0cb0a870cc6a4731474715483cd18051aec1999b89e5eed05f27ab",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R8-AI-DELIVERY"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R8-AI-DELIVERY",
+                "R14-OIL-PASS"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "HK-01357",
+      "scopes": [
+        "entry",
+        "add"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "review": "Codex R8收入—合同—收现链未知，另两端eligible。订阅增长及现金有支持，不能从总收入直接归因AI；LPR对已披露小额借款上界有限，不因未知未来余额冻结全市场。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-20T05:17:25.505907+08:00",
+          "report_sha256": "a5cd32dadddeccfd9d71365cba83aeae67686a519bf5316d8d87dcb07ffb9dcd",
+          "price_map_sha256": "daa558464833d8aa6a53882d7fa05e4033721e87e94c785abc1cb8741137365a",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "R8:MEITU_AI_CONVERSION"
+              ]
+            },
+            "add": {
+              "status": "unknown",
+              "refs": [
+                "R8:MEITU_AI_CONVERSION"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-20T06:07:55.400186+08:00",
+          "report_sha256": "010b44fc59a68758a891a7225e4565eb902bb7c19874082a815e2023b9f6a8a4",
+          "price_map_sha256": "f271aba6056037c5f41f18f8ff0c6945b0485a55a0ff7c81c22cb7774c12642f",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-20T05:54:07.851900+08:00",
+          "report_sha256": "6c93f8b9b4a0d99c0341eb9bfefb1f502be74211a3bacc440e792b26adcd1a1f",
+          "price_map_sha256": "15d9a47f4d4d4feefda60fcb8ca0cbae092fb2bf86003b2409daf5f010c573e4",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "SZ-002415",
+      "scopes": [
+        "entry",
+        "add"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "review": "HD2母公司分配覆盖与R14成本链有分歧。新增12/28终止机器人分拆表决已进入48h；公告无重大不利影响是公司判断，仍核替代融资和投入归属。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-20T05:15:43.483543+08:00",
+          "report_sha256": "994f34087f7e28a38672619831a43d66e713ba4f8bbef2c96c975706fa2489d5",
+          "price_map_sha256": "857cf7b25b6fab4599d106fbee13053c21638f67ea1d74e07e8c5d24fd230464",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "HD2:PARENT-PAYOUT-COVERAGE"
+              ]
+            },
+            "add": {
+              "status": "unknown",
+              "refs": [
+                "HD2:PARENT-PAYOUT-COVERAGE",
+                "R14:BRENT-130"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-20T06:04:59.605035+08:00",
+          "report_sha256": "e813123ad18ef0af31e00eb167ec89de133e8a8aa9d25fd750177494ce9caeb6",
+          "price_map_sha256": "d812b0310634b2fd91d603573b57d930235dfbc656e7fd1c2f90caa2d2b9e2c6",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-20T05:46:02.494935+08:00",
+          "report_sha256": "973d9361e489902f3d1b75d0fd6fb8871643db753623e17087518f3c92493b30",
+          "price_map_sha256": "971f49bce1b2de6b2e0bd46bb5050c7ade8001546aeb657c12c35dbed0375875",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "D5:002415-add-pause",
+                "R14-PURCHASE-COST"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "HK-01109",
+      "scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "review": "原司法款及资本占用、供股现金、持有上划、R14均有分歧。供股公告要求先满足条件；不能把233.324亿港元拟净筹当已到账，也不能把合并OCF直接当母公司可派。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-22T05:19:35.832460+08:00",
+          "report_sha256": "2da2ab15a03ef983600238db8d338b9760b15ec8533bba8c2cd6c95e4caeb3b4",
+          "price_map_sha256": "4a50fd499d330459f2998c42883056ba25893bd6a61518085647429bd98b1c4c",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "R4",
+                "R6_JUDICIAL_20261113",
+                "R9-CROWDING-20261112",
+                "METHOD_COMPATIBILITY",
+                "R6_USPCE_20261223"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "R4",
+                "ADD_PLAN_20261012",
+                "CASH_DEPLOYABILITY_2026H1",
+                "R14_COST_2026H1",
+                "R6_JUDICIAL_20261113",
+                "R9-CROWDING-20261112",
+                "METHOD_COMPATIBILITY",
+                "R6_USPCE_20261223"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLD_CASH_2026H1",
+                "HOLD_RIGHTS_20261208"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-22T06:14:19.483252+08:00",
+          "report_sha256": "a571bedf58b5970032c399695fedeb136cf2b450f04be746529be3720f0c06cd",
+          "price_map_sha256": "548f51b41bbbec15416ff7f56169bda37f3dc5dbac45b2f5b220bdf29c352ff7",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "TEMP"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "TEMP",
+                "ADD_PLAN_20261012"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-22T05:57:07.645703+08:00",
+          "report_sha256": "6ce2ca5965c9a0c0901e05a73fc882eeaac90df1a762140048761e28e2eb989a",
+          "price_map_sha256": "1d19c3d0d7485c4870aea2046cf7ee27cc3ef32fcef17676238ba06cebb438f5",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "HK-00992",
+      "scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "review": "Codex经营与筹码双轴、AI订单及库存现金限制；DSH订单unknown，Grok判断不同。核205.91亿美元库存的批次/去化和ISG毛利、应收/合同负债，投入增长不等于新增普通利润。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-20T05:17:40.638508+08:00",
+          "report_sha256": "0e9647cd9ce81c51f0af76e5a3a235e07759615d20fdbe0703a20f9ca0798ed1",
+          "price_map_sha256": "6d5af1dd9ea2dc0c4584e610cb554fe9e9da62f779cc35514b0c6fa2538ae172",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R5_DUAL_AXIS",
+                "R8_AI_ORDERS"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R5_DUAL_AXIS",
+                "R8_AI_ORDERS",
+                "R14_OIL_ADD"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "H1_CASH_CONVERSION"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-20T06:10:42.769668+08:00",
+          "report_sha256": "85ee23704850352f4fee43de227b1c661966d8b977b15a8e9b23f2ee967301c0",
+          "price_map_sha256": "5b89b85c3b538176bcbc4e138718553051aecc3bbd2ef5477fceb0cbc07933e4",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "R8_ORDER_VISIBILITY"
+              ]
+            },
+            "add": {
+              "status": "unknown",
+              "refs": [
+                "R8_ORDER_VISIBILITY",
+                "R14_OIL_EVIDENCE"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-20T05:54:34.565582+08:00",
+          "report_sha256": "d33299c717d57e4e40319005e3357db208cfe6c6e7919b9127392c78672dc10a",
+          "price_map_sha256": "8f08e38235ced697824a093a13851b48d87448c4a1ee7abcfa63ed2df48b4c9b",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R8_AI_ORDER_VISIBILITY"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R8_AI_ORDER_VISIBILITY"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "SH-600036",
+      "scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "review": "三个研究端已区分8.25/9.25/11.25监管层级，但宏观旧控制、外币净敞口和内部安全线解除不一。旧纠错不恢复，不能以某端说明自动公开销项。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-21T05:16:02.042786+08:00",
+          "report_sha256": "2e793ecec0ce7ffd8307984d8d0a6856851fe0616d047277842225e2b74e7e6f",
+          "price_map_sha256": "4850813869ae58fd82a90bc3779d0edfbee2e71975854d8f97daadfac630a587",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R6_CPI_20261014",
+                "R6_FOMC_20261028",
+                "R6_CN_PRICE_20261109",
+                "R6_CPI_20261110",
+                "R4_INDEPENDENCE",
+                "TEMP_MARKET_TEMPERATURE",
+                "R6_US_EMPLOYMENT_20261204",
+                "R6_CN_POLITBURO_20261207",
+                "R6_CN_PRICE_20261209",
+                "R6_FOMC_20261209",
+                "R6_CN_CEWC_20261210",
+                "R6_CPI_20261210",
+                "R6_CN_FINANCE_20261214",
+                "R6_NBS_HOUSING_20261215",
+                "R6_NBS_ACTIVITY_20261215",
+                "R6_USPPI_20261215",
+                "R6_ECB_20261217",
+                "R6_CN_LPR_20261221"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_EVENT_REVIEW"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-21T06:24:58.400364+08:00",
+          "report_sha256": "dcee8eb1d9439a4946fd64917d817bfbecf3b7e3fb83ffa3b563fbbc3ce6f3ec",
+          "price_map_sha256": "18e970b55c9b166fc641b61c3cfe83143c7f27db4928a7c49ed2b2689d186226",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "TEMP_MARKET_TEMPERATURE"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-21T06:09:10.897641+08:00",
+          "report_sha256": "3425a498e3f2698979df6230e165698bd9ea8fb6c82367c02b7d2556eabe41d2",
+          "price_map_sha256": "09b7950c884738447bfb9c0910b28f055370fb9ba50ae359de4513bf991e7a63",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R4_INDEPENDENCE",
+                "TEMP_MARKET_TEMPERATURE",
+                "R6_CPI_20261210",
+                "R6_FOMC_20261209",
+                "R6_CN_POLITBURO_20261207",
+                "R6_CN_CEWC_20261210",
+                "R6_CN_PRICE_20261209",
+                "METHOD_COMPATIBILITY",
+                "R6_CN_PRICE_20261109",
+                "R6_CPI_20261014",
+                "R6_CPI_20261110",
+                "R6_FOMC_20261028",
+                "R6_US_EMPLOYMENT_20261204"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_EVENT_REVIEW"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "SZ-300760",
+      "scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry"
+      ],
+      "review": "收入/利润正常化与持有H_QUALITY分歧。湖南20262030582新注册不等于20252030122产线复查复产；查省级复查、收入和召回范围；原利润、质押条件各自验收。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-21T05:13:47.081126+08:00",
+          "report_sha256": "fa5fce7c6a03ba253e4c4e7ab6267045dcd81ce2f9c26c671b9de7923477cb11",
+          "price_map_sha256": "25e22ad26659631dc5ccc73bccb885982982041ced2ccfda9ddd4151ef4e0f21",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "R9",
+                "R4",
+                "TEMP"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "H_PLEDGE",
+                "H_MARGIN",
+                "H_APT_GUIDEWIRE_20261105"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-21T05:57:53.384336+08:00",
+          "report_sha256": "16d045731cfe4e8310c98a38e0a4d06ef4971fd2695320743e6576935e1e3035",
+          "price_map_sha256": "95ef5ae0934f40ece1e6e2844fe726ee46de137b89b59e4532e1c3e09b46cb27",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "D5",
+                "R4",
+                "TEMP"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "H_QUALITY"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-21T05:37:19.415273+08:00",
+          "report_sha256": "593a7c3063340626eda7770b7926c649d39a2d8e666563fbb88edad1f0e1e743",
+          "price_map_sha256": "dfdce9017b1a9358ab3b9d0fae40964dc034d5166ce7f852f8624ec601cc9e04",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "HK-01276",
+      "scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "review": "授权交割、药品成本传导与持有判断不同；预计Q4交割未给实际净收现与普通股权益。不得将其他管线获批补作HRS-1596合同完成。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-24T05:22:16.325088+08:00",
+          "report_sha256": "04976f1becd4993976748f117c292712a5a115a8d439481353e2887804aba429",
+          "price_map_sha256": "b9e99dd6290ad25b3c383bc2f5d9547350578ec92b37ea41cbc0ec76c57178ab",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R6-20261120-JS-VBP12",
+                "R6-20261124-HN-VBP12",
+                "R6-20261120-QH-VBP12",
+                "R6-20261120-HB-VBP12",
+                "R6-20261121-BJ-VBP12",
+                "R4"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R6-20261120-JS-VBP12",
+                "R6-20261124-HN-VBP12",
+                "R6-20261120-QH-VBP12",
+                "R6-20261120-HB-VBP12",
+                "R6-20261121-BJ-VBP12",
+                "R4",
+                "R13-LONG-DURATION",
+                "R14-OIL",
+                "BD_SETTLEMENT"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "GROWTH_MISS"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-24T06:22:13.600709+08:00",
+          "report_sha256": "8311ec90fcaa9c2a60d5fe0ecf18cb7537d28de4e55846141422ff5bfb36e296",
+          "price_map_sha256": "bc78650a49194634c6665a3068bbe6ebaa30f7dc35586eb57677d68cbf5e9571",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R19-20260918-PHARMA",
+                "R4",
+                "TEMP"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R19-20260918-PHARMA",
+                "R4",
+                "TEMP",
+                "BD_SETTLEMENT",
+                "R14_STRESS",
+                "R14-COST-BRIDGE",
+                "R13-LONG-DURATION",
+                "ADD_PLAN_CANCELLED"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "GROWTH_MISS"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-24T06:07:18.020324+08:00",
+          "report_sha256": "513d1f8fe42ebcf65a2552ace30f67ef942716223fc5aa8e1f5dcb69b2a0a73d",
+          "price_map_sha256": "e444ce0b0118fbcf59a1ac9852f97b511154aadb27d95d4ef9debf407c9a58c5",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "SH-600988",
+      "scopes": [
+        "entry",
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "review": "R17、R14及旧追加计划/持有核验不同。柴油实物量已披露但单价、分矿传导与现金时点缺证；不能由金价收益抵销未核成本，也不由缺单价新增普遍卖出。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-24T05:22:13.790840+08:00",
+          "report_sha256": "226b8c370b78fd8f80a04d82df14b2e2e0f38d7f0da5095f6f29d5a07045626f",
+          "price_map_sha256": "399094578577493e49d3a6d85f678b3a088a497969115516179d71b1f20b860d",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R4-EARNINGS-600988",
+                "TEMP-600988",
+                "MARGIN_COST_QUALITY"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLD-Q3-20261024",
+                "HOLDING_MARGIN_REVIEW"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-24T06:12:37.100153+08:00",
+          "report_sha256": "ff0ee2dabb91d38cb510702ef5ea86cbb3ac90834283e13f139e4911ffc66ff1",
+          "price_map_sha256": "59c88ba2d4fa9ce06b1c7cf27312a4acf2556f777b5ee5c848a1027617b2c1aa",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "MARGIN_COST_QUALITY"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_MARGIN_REVIEW"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-24T05:58:06.529884+08:00",
+          "report_sha256": "e17d4b9b887b86bb386ec0274c1c5be305bbbb2d1cc7e1b8a0a8187ba1611fd1",
+          "price_map_sha256": "954114a276736bb33adffccb4761b7cb86ee53244ac1eef9d30923762aafdeb5",
+          "controls": {
+            "entry": {
+              "status": "unknown",
+              "refs": [
+                "R14_DIESEL"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    },
+    {
+      "company": "SH-603129",
+      "scopes": [
+        "entry"
+      ],
+      "eligibility_flips": [
+        "entry"
+      ],
+      "review": "R4紧缩下回报成立程度与R14强测边界分歧。Codex已核PCE实物消费事后影响；另端单变量运费+30%演示不能自动覆盖材料、关税和库存同时承压。",
+      "sources": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-24T05:21:25.638868+08:00",
+          "report_sha256": "e0abfa5f9f4af3deb3e339e01675dab37ec4853570eed6153bc3eed9480e6124",
+          "price_map_sha256": "8d7679dce89ca48355237852bb7333f539e7870a418724893b1603f236d3c0a7",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R4_TIGHTENING_DURABILITY_603129"
+              ]
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-24T05:58:45.708910+08:00",
+          "report_sha256": "7dcea3f8c7a28d56a0f1955a186f6a3b72137757828d6725a701a5a5f51ed9f5",
+          "price_map_sha256": "17550786886cddf1656df247f0a1d95cf3aec0bbe010db189c8408f57c460b87",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-24T05:47:43.194254+08:00",
+          "report_sha256": "92a6b622338fde27a9b8822f35b03f2d1532a44555dd7d4acadf93327bdf5e27",
+          "price_map_sha256": "deb70f7ba0a3b689c3c5233a6b59e86e132eb70231a7ea043bf259866065fc0a",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            }
+          },
+          "available_only_in_local_archive": true
+        }
+      ]
+    }
+  ],
+  "reverse_check_scope": {
+    "calculated": 30,
+    "limitations": "只读原模型/反解；DCF、DDM不套利润倍数，无新确定性算术纠错或投资绩效结论。"
+  }
+}

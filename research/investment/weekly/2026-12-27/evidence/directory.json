@@ -1,0 +1,1059 @@
+{
+  "queried_at": "2026-12-27",
+  "window": [
+    "2026-12-20",
+    "2026-12-27"
+  ],
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "000333.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"000333\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"关于控股股东及其一致行动人之间内部协议转让股份的提示性公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741738.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "000977.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"000977\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "000988.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"000988\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 4, \"announcements\": [{\"title\": \"关于与专业投资机构共同投资设立江苏华工瑞源三号创业投资合伙企业（有限合伙）暨关联交易的公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746950.PDF\"}, {\"title\": \"第九届董事会第三十次会议决议公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746952.PDF\"}, {\"title\": \"关于与专业投资机构共同投资设立黑龙江省龙华创业投资基金合伙企业（有限合伙）暨关联交易的公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746951.PDF\"}, {\"title\": \"关于2026年限制性股票激励计划授予登记完成的公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225740726.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "002371.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"002371\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "002415.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"002415\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "002439.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"002439\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "002475.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"002475\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"关于部分股票期权注销完成的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225743451.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "00700.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=00700&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "00941.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=00941&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "00992.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=00992&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01093.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01093&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01109.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01109&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01211.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01211&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01276.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01276&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01357.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01357&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01810.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01810&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "01952.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=01952&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "02020.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=02020&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "02158.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=02158&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "02318.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=02318&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "02513.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=02513&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "06618.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=06618&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "06886.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=06886&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "09926.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=09926&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "09961.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=09961&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "09988.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=09988&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "09992.HK",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"error\": \"403 Client Error: Forbidden for url: https://www1.hkexnews.hk/search/prefix.do?callback=callback&lang=EN&type=A&name=09992&market=SEHK\"}\n"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "300308.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"300308\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 5, \"announcements\": [{\"title\": \"H股公告（翌日披露报表）\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225742734.PDF\"}, {\"title\": \"投资者关系活动记录表\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225742057.PDF\"}, {\"title\": \"H股公告（翌日披露报表）\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225740694.PDF\"}, {\"title\": \"H股公告（翌日披露报表）\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738389.PDF\"}, {\"title\": \"H股公告（翌日披露报表）\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225735858.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "300454.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"300454\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"深信服科技股份有限公司2026年员工持股计划第一次持有人会议决议公告\", \"date\": \"2026-12-21\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-21/1225735622.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "300502.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"300502\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "300748.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"300748\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "300750.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"300750\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 4, \"announcements\": [{\"title\": \"关于控股股东无偿捐赠部分公司股份的进展公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225743185.PDF\"}, {\"title\": \"关于2021年股票期权与限制性股票激励计划部分股票期权注销完成的公告\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225740592.PDF\"}, {\"title\": \"关于选举2026年A股第二期员工持股计划管理委员会委员的公告\", \"date\": \"2026-12-21\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-21/1225737189.PDF\"}, {\"title\": \"关于2026年A股第二期员工持股计划完成非交易过户的公告\", \"date\": \"2026-12-21\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-21/1225737190.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "300760.SZ",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"300760\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"关于公司董事、高级管理人员辞职的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225745160.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600011.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600011\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 4, \"announcements\": [{\"title\": \"华能国际电力股份有限公司章程（2026年修订）\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741929.PDF\"}, {\"title\": \"华能国际第十二届董事会第一次会议决议公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741930.PDF\"}, {\"title\": \"华能国际2026年第二次临时股东会召开的法律意见书\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741931.PDF\"}, {\"title\": \"华能国际2026年第二次临时股东会决议公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741932.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600031.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600031\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 3, \"announcements\": [{\"title\": \"湖南启元律师事务所关于三一重工股份有限公司2026年第三次临时股东会的法律意见书\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741223.PDF\"}, {\"title\": \"三一重工股份有限公司2026年第三次临时股东会决议\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741231.PDF\"}, {\"title\": \"三一重工股份有限公司关于控股股东定向资管计划股份划转合并至控股股东名下账户的公告\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225736709.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600036.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600036\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600048.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600048\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"保利发展控股集团股份有限公司2026年第四次临时股东会会议资料\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225743397.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600050.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600050\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 7, \"announcements\": [{\"title\": \"中国联合网络通信股份有限公司关于公司增补独立董事的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744132.PDF\"}, {\"title\": \"中国联合网络通信股份有限公司关于聘任公司总裁的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744129.PDF\"}, {\"title\": \"中国联合网络通信股份有限公司关于公司独立董事离任的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744121.PDF\"}, {\"title\": \"中国联合网络通信股份有限公司关于日常关联交易的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744134.PDF\"}, {\"title\": \"中国联合网络通信股份有限公司第八届董事会第三十一次会议决议公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744136.PDF\"}, {\"title\": \"中国联合网络通信股份有限公司独立董事提名人声明\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744137.PDF\"}, {\"title\": \"中国联合网络通信股份有限公司独立董事候选人声明\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225744126.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600066.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600066\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"关于购买宇通商用车有限公司100%股权完成工商变更登记的公告\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738028.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600089.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600089\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"特变电工股份有限公司2026年第六次临时股东会会议资料\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225739916.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600276.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600276\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 4, \"announcements\": [{\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225742762.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225740646.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738484.PDF\"}, {\"title\": \"H股公告-翌日披露报表\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225736353.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600406.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600406\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 2, \"announcements\": [{\"title\": \"国电南瑞关于部分股权激励限制性股票回购注销实施公告\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738808.PDF\"}, {\"title\": \"上海东方华银律师事务所关于国电南瑞科技股份有限公司2021年限制性股票激励计划回购注销部分限制性股票实施情况之法律意见书\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738782.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600660.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600660\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600875.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600875\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600887.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600887\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600900.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600900\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600938.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600938\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"中国海洋石油有限公司2026年第九次董事会决议公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225740196.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "600988.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"600988\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"赤峰黄金H股市场公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225740952.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601021.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601021\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601058.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601058\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"赛轮轮胎关于完成工商变更登记的公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225745309.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601088.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601088\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 5, \"announcements\": [{\"title\": \"中国神华关于博州项目2号机组通过168小时试运行的公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225742939.PDF\"}, {\"title\": \"中国神华关于第六届董事会第二十五次会议决议及高级管理人员变动的公告\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225739420.PDF\"}, {\"title\": \"中国神华2026年第四次临时股东会决议公告\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225739524.PDF\"}, {\"title\": \"中国神华关于发行股份及支付现金购买资产并募集配套资金暨关联交易事项的进展公告\", \"date\": \"2026-12-23\", \"category\": \"issuance\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225739419.PDF\"}, {\"title\": \"北京市金杜律师事务所关于中国神华能源股份有限公司2026年第四次临时股东会的法律意见书\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225739414.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601318.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601318\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"中国平安H股公告\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225743494.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601717.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601717\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 11, \"announcements\": [{\"title\": \"中创智领（郑州）工业技术集团股份有限公司关于董事会换届选举的公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225745965.PDF\"}, {\"title\": \"独立董事候选人声明与承诺（宋衍蘅）\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746027.PDF\"}, {\"title\": \"独立董事候选人声明与承诺（程胜）\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746028.PDF\"}, {\"title\": \"中创智领（郑州）工业技术集团股份有限公司2027年度“提质增效重回报”2.0行动方案公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225745964.PDF\"}, {\"title\": \"独立董事候选人声明与承诺（朱西产）\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746019.PDF\"}, {\"title\": \"独立董事候选人声明与承诺（姚艳秋）\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225745961.PDF\"}, {\"title\": \"中创智领（郑州）工业技术集团股份有限公司第六届董事会第三十二次会议决议公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225745980.PDF\"}, {\"title\": \"独立董事提名人声明与承诺\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225746026.PDF\"}, {\"title\": \"中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券发行结果公告\", \"date\": \"2026-12-25\", \"category\": \"issuance\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225743608.PDF\"}, {\"title\": \"中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券网上中签结果公告\", \"date\": \"2026-12-23\", \"category\": \"issuance\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225737955.PDF\"}, {\"title\": \"中创智领（郑州）工业技术集团股份有限公司向不特定对象发行A股可转换公司债券网上中签率及优先配售结果公告\", \"date\": \"2026-12-22\", \"category\": \"issuance\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225736650.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601877.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601877\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601899.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601899\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 2, \"announcements\": [{\"title\": \"紫金矿业集团股份有限公司关于巨龙矿区新增资源储量通过评审备案的公告\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225741351.PDF\"}, {\"title\": \"紫金矿业集团股份有限公司2026年第一次临时股东会会议材料\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738798.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601919.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601919\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 4, \"announcements\": [{\"title\": \"中远海控H股公告：翌日披露报表\", \"date\": \"2026-12-25\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-25/1225742707.PDF\"}, {\"title\": \"中远海控H股公告：翌日披露报表\", \"date\": \"2026-12-24\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-24/1225740428.PDF\"}, {\"title\": \"中远海控H股公告：翌日披露报表\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225738528.PDF\"}, {\"title\": \"中远海控H股公告：翌日披露报表\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225736314.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601985.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601985\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "601988.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"601988\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "603129.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"603129\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "603993.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"603993\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"洛阳钼业H股市场公告\", \"date\": \"2026-12-23\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-23/1225739126.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "605499.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"605499\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 3, \"announcements\": [{\"title\": \"H股公告-建議採納H股股份獎勵計劃及建議授權董事會及╱或其獲授權人士處理與H股股份獎勵計劃有關的事宜\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225737394.PDF\"}, {\"title\": \"东鹏饮料（集团）股份有限公司关于签字注册会计师变更的公告\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225737391.PDF\"}, {\"title\": \"东鹏饮料（集团）股份有限公司第四届董事会第四次会议决议公告\", \"date\": \"2026-12-22\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-22/1225737395.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688018.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688018\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688041.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688041\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688099.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688099\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688111.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688111\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688208.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688208\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688256.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688256\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688356.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688356\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688825.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688825\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 1, \"announcements\": [{\"title\": \"关于以集中竞价交易方式首次回购公司股份的公告\", \"date\": \"2026-12-26\", \"category\": \"other\", \"pdf_url\": \"https://static.cninfo.com.cn/finalpage/2026-12-26/1225747233.PDF\"}], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "code": "688981.SH",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"symbol\": \"688981\", \"market\": \"A\", \"source\": \"cninfo\", \"start_date\": \"2026-12-20\", \"end_date\": \"2026-12-27\", \"total\": 0, \"announcements\": [], \"truncated\": false, \"body_extracted\": false, \"requested_category\": \"all\"}\n"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ]
+}

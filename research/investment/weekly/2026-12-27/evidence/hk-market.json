@@ -1,0 +1,392 @@
+{
+  "00700.HK": {
+    "api": "hk_daily",
+    "params": {
+      "ts_code": "00700.HK",
+      "start_date": "20261218",
+      "end_date": "20261224"
+    },
+    "at": "2026-12-27T02:08:20+08:00",
+    "rows": [
+      {
+        "ts_code": "00700.HK",
+        "trade_date": "20261224",
+        "open": 356.8,
+        "high": 361.6,
+        "low": 355.8,
+        "close": 359.0,
+        "pre_close": 360.6,
+        "change": -1.6,
+        "pct_chg": -0.44,
+        "vol": 10113183.0,
+        "amount": 3621857086.63
+      },
+      {
+        "ts_code": "00700.HK",
+        "trade_date": "20261223",
+        "open": 351.6,
+        "high": 368.0,
+        "low": 350.2,
+        "close": 360.6,
+        "pre_close": 344.6,
+        "change": 16.0,
+        "pct_chg": 4.64,
+        "vol": 39753549.0,
+        "amount": 14334497268.158
+      },
+      {
+        "ts_code": "00700.HK",
+        "trade_date": "20261222",
+        "open": 352.2,
+        "high": 352.4,
+        "low": 343.4,
+        "close": 344.6,
+        "pre_close": 349.4,
+        "change": -4.8,
+        "pct_chg": -1.37,
+        "vol": 15271864.0,
+        "amount": 5308987468.376
+      },
+      {
+        "ts_code": "00700.HK",
+        "trade_date": "20261221",
+        "open": 341.0,
+        "high": 351.0,
+        "low": 341.0,
+        "close": 349.4,
+        "pre_close": 341.0,
+        "change": 8.4,
+        "pct_chg": 2.46,
+        "vol": 23621470.0,
+        "amount": 8225707501.084
+      },
+      {
+        "ts_code": "00700.HK",
+        "trade_date": "20261218",
+        "open": 343.4,
+        "high": 347.6,
+        "low": 339.0,
+        "close": 341.0,
+        "pre_close": 342.0,
+        "change": -1.0,
+        "pct_chg": -0.29,
+        "vol": 19393266.0,
+        "amount": 6627108527.74
+      }
+    ]
+  },
+  "02513.HK": {
+    "api": "hk_daily",
+    "params": {
+      "ts_code": "02513.HK",
+      "start_date": "20261218",
+      "end_date": "20261224"
+    },
+    "at": "2026-12-27T02:08:20+08:00",
+    "rows": [
+      {
+        "ts_code": "02513.HK",
+        "trade_date": "20261224",
+        "open": 469.0,
+        "high": 481.6,
+        "low": 458.2,
+        "close": 471.0,
+        "pre_close": 452.6,
+        "change": 18.4,
+        "pct_chg": 4.07,
+        "vol": 6593963.0,
+        "amount": 3098897109.46
+      },
+      {
+        "ts_code": "02513.HK",
+        "trade_date": "20261223",
+        "open": 480.0,
+        "high": 483.6,
+        "low": 432.2,
+        "close": 452.6,
+        "pre_close": 486.4,
+        "change": -33.8,
+        "pct_chg": -6.95,
+        "vol": 16765363.0,
+        "amount": 7561624866.7
+      },
+      {
+        "ts_code": "02513.HK",
+        "trade_date": "20261222",
+        "open": 545.0,
+        "high": 561.0,
+        "low": 479.8,
+        "close": 486.4,
+        "pre_close": 565.0,
+        "change": -78.6,
+        "pct_chg": -13.91,
+        "vol": 14166821.0,
+        "amount": 7404415129.9
+      },
+      {
+        "ts_code": "02513.HK",
+        "trade_date": "20261221",
+        "open": 524.0,
+        "high": 569.5,
+        "low": 522.5,
+        "close": 565.0,
+        "pre_close": 510.0,
+        "change": 55.0,
+        "pct_chg": 10.78,
+        "vol": 14721630.0,
+        "amount": 8069325610.21
+      },
+      {
+        "ts_code": "02513.HK",
+        "trade_date": "20261218",
+        "open": 487.0,
+        "high": 512.0,
+        "low": 476.8,
+        "close": 510.0,
+        "pre_close": 475.8,
+        "change": 34.2,
+        "pct_chg": 7.19,
+        "vol": 14585050.0,
+        "amount": 7245054717.7
+      }
+    ]
+  },
+  "02158.HK": {
+    "api": "hk_daily",
+    "params": {
+      "ts_code": "02158.HK",
+      "start_date": "20261218",
+      "end_date": "20261224"
+    },
+    "at": "2026-12-27T02:08:20+08:00",
+    "rows": [
+      {
+        "ts_code": "02158.HK",
+        "trade_date": "20261224",
+        "open": 2.49,
+        "high": 2.525,
+        "low": 2.48,
+        "close": 2.52,
+        "pre_close": 2.49,
+        "change": 0.03,
+        "pct_chg": 1.2,
+        "vol": 568500.0,
+        "amount": 1422644.5
+      },
+      {
+        "ts_code": "02158.HK",
+        "trade_date": "20261223",
+        "open": 2.495,
+        "high": 2.525,
+        "low": 2.465,
+        "close": 2.49,
+        "pre_close": 2.495,
+        "change": -0.005,
+        "pct_chg": -0.2,
+        "vol": 854400.0,
+        "amount": 2126863.5
+      },
+      {
+        "ts_code": "02158.HK",
+        "trade_date": "20261222",
+        "open": 2.56,
+        "high": 2.575,
+        "low": 2.495,
+        "close": 2.495,
+        "pre_close": 2.56,
+        "change": -0.065,
+        "pct_chg": -2.54,
+        "vol": 1200000.0,
+        "amount": 3037907.7
+      },
+      {
+        "ts_code": "02158.HK",
+        "trade_date": "20261221",
+        "open": 2.47,
+        "high": 2.57,
+        "low": 2.465,
+        "close": 2.56,
+        "pre_close": 2.47,
+        "change": 0.09,
+        "pct_chg": 3.64,
+        "vol": 1388300.0,
+        "amount": 3519079.0
+      },
+      {
+        "ts_code": "02158.HK",
+        "trade_date": "20261218",
+        "open": 2.46,
+        "high": 2.47,
+        "low": 2.39,
+        "close": 2.47,
+        "pre_close": 2.41,
+        "change": 0.06,
+        "pct_chg": 2.49,
+        "vol": 2241450.0,
+        "amount": 5493477.75
+      }
+    ]
+  },
+  "02800.HK": {
+    "api": "hk_daily",
+    "params": {
+      "ts_code": "02800.HK",
+      "start_date": "20261218",
+      "end_date": "20261224"
+    },
+    "at": "2026-12-27T02:08:20+08:00",
+    "rows": []
+  },
+  "01810.HK": {
+    "api": "hk_daily",
+    "params": {
+      "ts_code": "01810.HK",
+      "start_date": "20261218",
+      "end_date": "20261224"
+    },
+    "at": "2026-12-27T02:08:20+08:00",
+    "rows": [
+      {
+        "ts_code": "01810.HK",
+        "trade_date": "20261224",
+        "open": 24.5,
+        "high": 25.48,
+        "low": 24.48,
+        "close": 25.28,
+        "pre_close": 24.7,
+        "change": 0.58,
+        "pct_chg": 2.35,
+        "vol": 65641782.0,
+        "amount": 1648690611.0
+      },
+      {
+        "ts_code": "01810.HK",
+        "trade_date": "20261223",
+        "open": 24.52,
+        "high": 25.34,
+        "low": 24.52,
+        "close": 24.7,
+        "pre_close": 24.46,
+        "change": 0.24,
+        "pct_chg": 0.98,
+        "vol": 109116429.0,
+        "amount": 2718256343.5
+      },
+      {
+        "ts_code": "01810.HK",
+        "trade_date": "20261222",
+        "open": 24.6,
+        "high": 24.84,
+        "low": 24.2,
+        "close": 24.46,
+        "pre_close": 24.7,
+        "change": -0.24,
+        "pct_chg": -0.97,
+        "vol": 64838873.0,
+        "amount": 1591712622.916
+      },
+      {
+        "ts_code": "01810.HK",
+        "trade_date": "20261221",
+        "open": 24.26,
+        "high": 24.78,
+        "low": 24.26,
+        "close": 24.7,
+        "pre_close": 24.22,
+        "change": 0.48,
+        "pct_chg": 1.98,
+        "vol": 105218376.0,
+        "amount": 2589427161.64
+      },
+      {
+        "ts_code": "01810.HK",
+        "trade_date": "20261218",
+        "open": 24.4,
+        "high": 24.78,
+        "low": 24.14,
+        "close": 24.22,
+        "pre_close": 24.16,
+        "change": 0.06,
+        "pct_chg": 0.25,
+        "vol": 104761651.0,
+        "amount": 2548820069.12
+      }
+    ]
+  },
+  "09926.HK": {
+    "api": "hk_daily",
+    "params": {
+      "ts_code": "09926.HK",
+      "start_date": "20261218",
+      "end_date": "20261224"
+    },
+    "at": "2026-12-27T02:08:21+08:00",
+    "rows": [
+      {
+        "ts_code": "09926.HK",
+        "trade_date": "20261224",
+        "open": 81.65,
+        "high": 82.4,
+        "low": 80.85,
+        "close": 82.15,
+        "pre_close": 81.65,
+        "change": 0.5,
+        "pct_chg": 0.61,
+        "vol": 2566028.0,
+        "amount": 209562111.2
+      },
+      {
+        "ts_code": "09926.HK",
+        "trade_date": "20261223",
+        "open": 82.4,
+        "high": 82.9,
+        "low": 81.3,
+        "close": 81.65,
+        "pre_close": 81.7,
+        "change": -0.05,
+        "pct_chg": -0.06,
+        "vol": 5178846.0,
+        "amount": 423952770.15
+      },
+      {
+        "ts_code": "09926.HK",
+        "trade_date": "20261222",
+        "open": 83.6,
+        "high": 84.3,
+        "low": 81.55,
+        "close": 81.7,
+        "pre_close": 84.15,
+        "change": -2.45,
+        "pct_chg": -2.91,
+        "vol": 5562257.0,
+        "amount": 458708287.85
+      },
+      {
+        "ts_code": "09926.HK",
+        "trade_date": "20261221",
+        "open": 86.0,
+        "high": 86.85,
+        "low": 83.85,
+        "close": 84.15,
+        "pre_close": 85.15,
+        "change": -1.0,
+        "pct_chg": -1.17,
+        "vol": 5651627.0,
+        "amount": 480605057.55
+      },
+      {
+        "ts_code": "09926.HK",
+        "trade_date": "20261218",
+        "open": 83.0,
+        "high": 85.65,
+        "low": 82.95,
+        "close": 85.15,
+        "pre_close": 81.8,
+        "change": 3.35,
+        "pct_chg": 4.1,
+        "vol": 8786368.0,
+        "amount": 742637739.7
+      }
+    ]
+  }
+}

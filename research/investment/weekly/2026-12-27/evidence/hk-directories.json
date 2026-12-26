@@ -1,0 +1,142 @@
+{
+  "00700": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:14+08:00",
+      "status": 403,
+      "sha256": "a03db8a09a8c4d69cf1ed62238c39bb6d108bf79b9c4a2494f2cbe3c44d8033f"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=7609&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:15+08:00",
+      "status": 403,
+      "sha256": "08ebdde9e438475c3ba7ede4da7ae123319da9fa750feb8978f6438dee0b8aec"
+    }
+  },
+  "01810": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=190371&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:14+08:00",
+      "status": 403,
+      "sha256": "3d1fe8ccad7a86affd90dea086f737d98e51233382704ec5cffd05a70f0dbec8"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=190371&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:15+08:00",
+      "status": 403,
+      "sha256": "a6dde278b099c44b752176d77d7545a5aebe7256d998c8a21c7dd5a84baa27b8"
+    }
+  },
+  "02158": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000072229&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:14+08:00",
+      "status": 403,
+      "sha256": "2878e472596a53fa765c57418ce7d5a1b542b699eceaa1638cb8f6db573b0033"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000072229&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:15+08:00",
+      "status": 403,
+      "sha256": "a963c0c32a31b0932a58c8ba3c57488b084f17e7683d9b99532a66d4d2ba7568"
+    }
+  },
+  "02513": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000286748&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:14+08:00",
+      "status": 403,
+      "sha256": "a203c949e8d373552fec6d3fbb6b636fb9e76d8c9d10848c82347e957b9ce628"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000286748&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:15+08:00",
+      "status": 403,
+      "sha256": "5279ad73fb9d3e5e0662b70d5dea8edec9efa960a445b4abb1cf1f8a3abc0a88"
+    }
+  },
+  "09926": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000035461&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:16+08:00",
+      "status": 403,
+      "sha256": "741b96f7baa90055ccbee7b519a4561fb2fd8fc171c283f71aeb9128ccf9cd7c"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000035461&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:17+08:00",
+      "status": 403,
+      "sha256": "426ce028278433989ddc1be92c01c89e794790debc731b48a2d58988ad4749d9"
+    }
+  },
+  "09988": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000015694&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:16+08:00",
+      "status": 403,
+      "sha256": "2ec25518d0e9f4f394cb2841cffa2fd8a95223b6cef5c07ce57107df188dcb47"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000015694&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:17+08:00",
+      "status": 403,
+      "sha256": "ea27facdf104f9516bca2c36cc5d3b090b10b4d5111d59facad823e9696a1dd4"
+    }
+  },
+  "01276": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000260506&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:16+08:00",
+      "status": 403,
+      "sha256": "2a8a8e3030d415d805b172c96f91b275ac222a4fd87ede6f019dd4bda2da894c"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000260506&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:17+08:00",
+      "status": 403,
+      "sha256": "2848b002b6ab7664628f51664627f46cb63ad54ddbdb01d929c7627cbb00bcaf"
+    }
+  },
+  "01952": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000059110&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:16+08:00",
+      "status": 403,
+      "sha256": "83a357d690aefed59ba489045555972448b5a37643edbe644cfacf5753779bfc"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=1000059110&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:17+08:00",
+      "status": 403,
+      "sha256": "6fa6b4821a4dc3579d2fe26bf5c5e2e95c10121b874ebe38d7e53766dbbf7690"
+    }
+  },
+  "06886": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=124855&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:17+08:00",
+      "status": 403,
+      "sha256": "a78de6948333c98890b44b00002c6c110bf87e20b3bc07783317c6e6b5bd783d"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=124855&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:18+08:00",
+      "status": 403,
+      "sha256": "3aa1fa2b967a587033f7d6d02b91c65df7ce6a8ad9fe7972346e11189c4ee1aa"
+    }
+  },
+  "00941": {
+    "ZH": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=2247&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=ZH&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:18+08:00",
+      "status": 403,
+      "sha256": "446f0646448b742e8345b0dbbb047574a28d0d8c9a7cac89d80629dab0948a34"
+    },
+    "EN": {
+      "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=2247&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&title=&lang=EN&dateStart=20261220&dateEnd=20261227&rowRange=100",
+      "at": "2026-12-27T02:08:18+08:00",
+      "status": 403,
+      "sha256": "0871f1f4ef0d753743271ce581c33eefff771b88127cbc5e669c8a18df28ed23"
+    }
+  }
+}
