@@ -185,9 +185,9 @@ future_data取候选行情；futures_strategy算T/V与计划；futures_risk size
 末期总结 MA 的反证及 T、AL 的证据缺口、一手风险和相对五品种新增的信息。2027-01-18 起试观察自动结束，MA 恢复常规优先级。缺期不顺延，执行范围与风控不变。
 <!-- futures-observation-trial:end -->
 
-2026-12-20 周更按 origin/main `ebeccb3` 的 v3.0 复核至 12/18。12/14 豆粕主力转 05、甲醇转 03。本周补查五品种主力和配置共 50 个合约日，仅 RB2705 在 14 日向下突破。15、16 日压力损失最低为计划风险的 2.50、2.35 倍，未登记，原窗口于 16 日结束。18 日十张合约均未触发 T。六组月差缺事前经济锚，V 未评估。[市场研究](../research/futures/weekly/2026-12-20/2026-12-20-market-research.md) · [执行审计](../research/futures/weekly/2026-12-20/2026-12-20-execution-audit.md)
+2026-12-27 周更按 origin/main `0c12c15` 的 v3.0 复核至 12/25。盘后 5/5，配置与主力共 50 个合约日。21 日 M05 上破已失效。25 日糖、棉 01 与 05 下破，01 期限不足。CF05 夜盘越带取消，SR05 仅在 28 日结算后按原窗复核至 29 日。28 日两张 05 最低压力分别为计划风险的 2.61、2.18 倍，均不新开。六对 V 无事前锚。首周观察覆盖五日。[市场研究](../research/futures/weekly/2026-12-27/2026-12-27-market-research.md) · [执行审计](../research/futures/weekly/2026-12-27/2026-12-27-execution-audit.md)
 
-五个原案入场均过期。若有 2701 敞口，先核退出回单。RB 旧多头参考止损 3051 于 12/10 被穿，MA/SR/CF 与 M/RB 的期限边界分别为 12/16、17。实际持仓、退出与收益未知。撤回 M2701 在 12/09–11 的独立日终限额依据。18 日盘中为 27808 手，21 日须核换档和当场参数。方法不变。[变化判定](../research/futures/weekly/2026-12-20/2026-12-20-change-decision.md) · [刷新](../research/futures/refresh/2026-12-20/2026-12-20-signal-refresh-r2.json) · [锚维护](../research/futures/anchors/2026-12-20/2026-12-20-anchors.json) · [采纳交接](../research/futures/weekly/2026-12-20/2026-12-20-handoff.json)
+五个旧案入场过期。若有 01 敞口先核退出与行权回单，实际持仓和收益未知。按 12/22 起郑州原表纠正六张合约末日，五张 01 在 25 日后均余 14 场。甲醇港库环比基准待核，方法不变。[变化判定](../research/futures/weekly/2026-12-27/2026-12-27-change-decision.md) · [刷新](../research/futures/refresh/2026-12-27/2026-12-27-signal-refresh-r2.json) · [锚维护](../research/futures/anchors/2026-12-27/2026-12-27-anchors.json) · [采纳交接](../research/futures/weekly/2026-12-27/2026-12-27-handoff.json)
 
 <a id="r-v3-retirement"></a>
 本次用户授权方法重构：退役A–H、加权分/隔夜门、D8高位禁入、D11/D12重复处罚、固定季节窗、③全局方向冻结、M无模型/RB单边冻结/MA永久方向禁令、旧追涨冷却/原油百分比门；经济事实可作当期反证/风险，旧编号无隐含否决权。旧休眠模型不再是有效备用规则，扩池另修订。

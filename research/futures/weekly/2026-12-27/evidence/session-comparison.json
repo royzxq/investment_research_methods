@@ -1,0 +1,7 @@
+{
+ "rows": 70,
+ "discrepancies": [],
+ "fields": "board, intraday and settlement margins, session position and open limit, dce_basis, position_source_date",
+ "sections": "latest_session 21–24, weekly 25",
+ "legacy_price_paths_rechecked": true
+}

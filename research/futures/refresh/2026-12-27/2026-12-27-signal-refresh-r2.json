@@ -1,0 +1,1077 @@
+{
+  "schema_version": 1,
+  "refresh_version": "1.5",
+  "rule_version": "v3.0",
+  "as_of_date": "2026-12-27",
+  "evaluated_at": "2026-12-27T01:09:48.061843+08:00",
+  "generator": "codex",
+  "scope": "mechanical_refresh_only",
+  "refresh_status": "fresh",
+  "issues": [],
+  "trend": [
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "triggered",
+      "side": "short",
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "CF2701",
+      "price_basis": "close",
+      "product": "CF",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 15285.0,
+      "prior20_high": 15870.0,
+      "prior20_low": 15385.0,
+      "prior10_low": 15580.0,
+      "prior10_high": 15870.0,
+      "atr20": 171.26248681146257,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 1.0176329436283724,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "signal_date": "2026-12-25",
+      "valid_entry_dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "valid_until": "2026-12-29",
+      "registered_at": null,
+      "roles": [
+        "configured"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "triggered",
+      "side": "short",
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "CF2705",
+      "price_basis": "close",
+      "product": "CF",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 14555.0,
+      "prior20_high": 15505.0,
+      "prior20_low": 14995.0,
+      "prior10_low": 15075.0,
+      "prior10_high": 15505.0,
+      "atr20": 195.20131432286604,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 1.221716698211165,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "signal_date": "2026-12-25",
+      "valid_entry_dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "valid_until": "2026-12-29",
+      "registered_at": null,
+      "roles": [
+        "mapped"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "not_triggered",
+      "side": null,
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "M2701",
+      "price_basis": "close",
+      "product": "M",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 3134.0,
+      "prior20_high": 3254.0,
+      "prior20_low": 3048.0,
+      "prior10_low": 3048.0,
+      "prior10_high": 3199.0,
+      "atr20": 45.821036401608396,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.9342186233284921,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "roles": [
+        "configured",
+        "review_only"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "not_triggered",
+      "side": null,
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "M2705",
+      "price_basis": "close",
+      "product": "M",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 2911.0,
+      "prior20_high": 2985.0,
+      "prior20_low": 2831.0,
+      "prior10_low": 2831.0,
+      "prior10_high": 2985.0,
+      "atr20": 37.32674679024155,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 1.2234378228328315,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "roles": [
+        "mapped"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "not_triggered",
+      "side": null,
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "MA2701",
+      "price_basis": "close",
+      "product": "MA",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 3399.0,
+      "prior20_high": 3484.0,
+      "prior20_low": 3100.0,
+      "prior10_low": 3155.0,
+      "prior10_high": 3484.0,
+      "atr20": 105.75306937618521,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.8311394080981104,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "roles": [
+        "V_current",
+        "configured",
+        "registered"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "not_triggered",
+      "side": null,
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "MA2703",
+      "price_basis": "close",
+      "product": "MA",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 3215.0,
+      "prior20_high": 3307.0,
+      "prior20_low": 2855.0,
+      "prior10_low": 2941.0,
+      "prior10_high": 3307.0,
+      "atr20": 96.22217672994813,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.9135229882679471,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "roles": [
+        "mapped"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "not_triggered",
+      "side": null,
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "RB2701",
+      "price_basis": "close",
+      "product": "RB",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 3052.0,
+      "prior20_high": 3097.0,
+      "prior20_low": 3009.0,
+      "prior10_low": 3009.0,
+      "prior10_high": 3068.0,
+      "atr20": 24.826546991303395,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.5706936122503949,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "roles": [
+        "V_current",
+        "configured",
+        "registered"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "not_triggered",
+      "side": null,
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "RB2705",
+      "price_basis": "close",
+      "product": "RB",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 2973.0,
+      "prior20_high": 3072.0,
+      "prior20_low": 2930.0,
+      "prior10_low": 2930.0,
+      "prior10_high": 3001.0,
+      "atr20": 26.879718088275904,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.9412528602424433,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "roles": [
+        "V_roll_preparation",
+        "mapped"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "triggered",
+      "side": "short",
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "SR2701",
+      "price_basis": "close",
+      "product": "SR",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 5060.0,
+      "prior20_high": 5248.0,
+      "prior20_low": 5082.0,
+      "prior10_low": 5085.0,
+      "prior10_high": 5184.0,
+      "atr20": 50.720150140856916,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.8007560604903393,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "signal_date": "2026-12-25",
+      "valid_entry_dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "valid_until": "2026-12-29",
+      "registered_at": null,
+      "roles": [
+        "V_current",
+        "configured",
+        "registered"
+      ]
+    },
+    {
+      "rule_version": "v3.0",
+      "strategy": "trend",
+      "scope": "v3_market_inputs_only",
+      "status": "valid",
+      "signal": "triggered",
+      "side": "short",
+      "missing_fields": [],
+      "issues": [],
+      "execution_permission": "not_evaluated",
+      "methodology_validation": "forward_research_not_performance_validated",
+      "contract": "SR2705",
+      "price_basis": "close",
+      "product": "SR",
+      "market_trade_date": "20261225",
+      "as_of_date": "20261225",
+      "signal_close": 5101.0,
+      "prior20_high": 5278.0,
+      "prior20_low": 5128.0,
+      "prior10_low": 5128.0,
+      "prior10_high": 5235.0,
+      "atr20": 52.77569008606474,
+      "atr_initialization": "61_bars_first20_TR_mean_then_Wilder",
+      "sample_start": "20260924",
+      "targets": null,
+      "exit_rule": "initial_2atr_and_prior10_channel_tighten_only_max20_sessions",
+      "volatility_ratio": 0.886786649245897,
+      "volatility_status": "available",
+      "high_volatility": false,
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225",
+      "signal_date": "2026-12-25",
+      "valid_entry_dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "valid_until": "2026-12-29",
+      "registered_at": null,
+      "roles": [
+        "V_current",
+        "V_roll_preparation",
+        "mapped"
+      ]
+    }
+  ],
+  "economic_reversion": [
+    {
+      "near_contract": "MA2701",
+      "far_contract": "MA2705",
+      "research_stage": "current",
+      "status": "not_evaluated",
+      "signal": "unknown",
+      "reason": "frozen_economic_anchor_not_supplied",
+      "execution_permission": "not_evaluated",
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225"
+    },
+    {
+      "near_contract": "RB2701",
+      "far_contract": "RB2703",
+      "research_stage": "current",
+      "status": "not_evaluated",
+      "signal": "unknown",
+      "reason": "frozen_economic_anchor_not_supplied",
+      "execution_permission": "not_evaluated",
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225"
+    },
+    {
+      "near_contract": "SR2701",
+      "far_contract": "SR2705",
+      "research_stage": "current",
+      "status": "not_evaluated",
+      "signal": "unknown",
+      "reason": "frozen_economic_anchor_not_supplied",
+      "execution_permission": "not_evaluated",
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225"
+    },
+    {
+      "near_contract": "SR2705",
+      "far_contract": "SR2709",
+      "research_stage": "roll_preparation",
+      "status": "not_evaluated",
+      "signal": "unknown",
+      "reason": "frozen_economic_anchor_not_supplied",
+      "execution_permission": "not_evaluated",
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225"
+    },
+    {
+      "near_contract": "MA2705",
+      "far_contract": "MA2709",
+      "research_stage": "roll_preparation",
+      "status": "not_evaluated",
+      "signal": "unknown",
+      "reason": "frozen_economic_anchor_not_supplied",
+      "execution_permission": "not_evaluated",
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225"
+    },
+    {
+      "near_contract": "RB2703",
+      "far_contract": "RB2705",
+      "research_stage": "roll_preparation",
+      "status": "not_evaluated",
+      "signal": "unknown",
+      "reason": "frozen_economic_anchor_not_supplied",
+      "execution_permission": "not_evaluated",
+      "freshness": "fresh",
+      "expected_market_trade_date": "20261225"
+    }
+  ],
+  "registered_plan_windows": [
+    {
+      "opportunity_id": "20261011-observe-MA2701-trend-long-v3",
+      "signal_date": "2026-10-09",
+      "valid_until": "2026-10-13",
+      "registered_at": "2026-10-11T18:14:54+08:00",
+      "status": "expired",
+      "execution_permission": "not_evaluated",
+      "signal_clock_reset": false,
+      "calendar_checks": [
+        {
+          "contract": "MA2701",
+          "basis": "exact_contract_inputs",
+          "exchange": "CZCE",
+          "source_contracts": [
+            "MA2701"
+          ],
+          "calendar_source": "future_data v1.18 family: Tushare Pro trade_cal(exchange=SSE); actual dated sessions",
+          "price_refresh_status": "mixed_raw_input_status",
+          "price_input_checks": [
+            {
+              "source_contract": "MA2701",
+              "input_kind": "trend_raw_inputs",
+              "status": "fresh"
+            },
+            {
+              "source_contract": "MA2701",
+              "input_kind": "spread_leg_raw_inputs",
+              "status": "raw_inputs_present_not_reassessed"
+            }
+          ]
+        }
+      ],
+      "registration_order_status": "verified_date_order",
+      "original_valid_entry_dates": [
+        "2026-10-12",
+        "2026-10-13"
+      ],
+      "remaining_entry_dates": [],
+      "entry_session_checks_required_dates": [],
+      "allowed_execution_session": "not_evaluated_require_after_registration"
+    },
+    {
+      "opportunity_id": "20261025-observe-RB2701-trend-short-v3",
+      "signal_date": "2026-10-23",
+      "valid_until": "2026-10-27",
+      "registered_at": "2026-10-25T01:06:50.045735+08:00",
+      "status": "expired",
+      "execution_permission": "not_evaluated",
+      "signal_clock_reset": false,
+      "calendar_checks": [
+        {
+          "contract": "RB2701",
+          "basis": "exact_contract_inputs",
+          "exchange": "SHFE",
+          "source_contracts": [
+            "RB2701"
+          ],
+          "calendar_source": "future_data v1.18 family: Tushare Pro trade_cal(exchange=SSE); actual dated sessions",
+          "price_refresh_status": "mixed_raw_input_status",
+          "price_input_checks": [
+            {
+              "source_contract": "RB2701",
+              "input_kind": "trend_raw_inputs",
+              "status": "fresh"
+            },
+            {
+              "source_contract": "RB2701",
+              "input_kind": "spread_leg_raw_inputs",
+              "status": "raw_inputs_present_not_reassessed"
+            }
+          ]
+        }
+      ],
+      "registration_order_status": "verified_date_order",
+      "original_valid_entry_dates": [
+        "2026-10-26",
+        "2026-10-27"
+      ],
+      "remaining_entry_dates": [],
+      "entry_session_checks_required_dates": [],
+      "allowed_execution_session": "not_evaluated_require_after_registration"
+    },
+    {
+      "opportunity_id": "20261113-observe-SR2701-trend-short-v3",
+      "signal_date": "2026-11-13",
+      "valid_until": "2026-11-17",
+      "registered_at": "2026-11-15T01:17:47.773776+08:00",
+      "status": "expired",
+      "execution_permission": "not_evaluated",
+      "signal_clock_reset": false,
+      "calendar_checks": [
+        {
+          "contract": "SR2701",
+          "basis": "exact_contract_inputs",
+          "exchange": "CZCE",
+          "source_contracts": [
+            "SR2701"
+          ],
+          "calendar_source": "future_data v1.18 family: Tushare Pro trade_cal(exchange=SSE); actual dated sessions",
+          "price_refresh_status": "mixed_raw_input_status",
+          "price_input_checks": [
+            {
+              "source_contract": "SR2701",
+              "input_kind": "trend_raw_inputs",
+              "status": "fresh"
+            },
+            {
+              "source_contract": "SR2701",
+              "input_kind": "spread_leg_raw_inputs",
+              "status": "raw_inputs_present_not_reassessed"
+            }
+          ]
+        }
+      ],
+      "registration_order_status": "verified_date_order",
+      "original_valid_entry_dates": [
+        "2026-11-16",
+        "2026-11-17"
+      ],
+      "remaining_entry_dates": [],
+      "entry_session_checks_required_dates": [],
+      "allowed_execution_session": "not_evaluated_require_after_registration"
+    },
+    {
+      "opportunity_id": "20261127-observe-RB2701-trend-long-v3",
+      "signal_date": "2026-11-27",
+      "valid_until": "2026-12-01",
+      "registered_at": "2026-11-29T01:10:52.509006+08:00",
+      "status": "expired",
+      "execution_permission": "not_evaluated",
+      "signal_clock_reset": false,
+      "calendar_checks": [
+        {
+          "contract": "RB2701",
+          "basis": "exact_contract_inputs",
+          "exchange": "SHFE",
+          "source_contracts": [
+            "RB2701"
+          ],
+          "calendar_source": "future_data v1.18 family: Tushare Pro trade_cal(exchange=SSE); actual dated sessions",
+          "price_refresh_status": "mixed_raw_input_status",
+          "price_input_checks": [
+            {
+              "source_contract": "RB2701",
+              "input_kind": "trend_raw_inputs",
+              "status": "fresh"
+            },
+            {
+              "source_contract": "RB2701",
+              "input_kind": "spread_leg_raw_inputs",
+              "status": "raw_inputs_present_not_reassessed"
+            }
+          ]
+        }
+      ],
+      "registration_order_status": "verified_date_order",
+      "original_valid_entry_dates": [
+        "2026-11-30",
+        "2026-12-01"
+      ],
+      "remaining_entry_dates": [],
+      "entry_session_checks_required_dates": [],
+      "allowed_execution_session": "not_evaluated_require_after_registration"
+    }
+  ],
+  "calendar_source": "Tushare Pro trade_cal + fut_mapping",
+  "publication_note": "18:00 cutoff is a guard, not verified final-settlement publication",
+  "execution_permission": "not_evaluated",
+  "readiness": "not_evaluated",
+  "final_lots": null,
+  "performance_status": "not_automated",
+  "source_inputs": [
+    {
+      "role": "market-inputs",
+      "original_path": "/private/tmp/futures-weekly-automation-2026-12-27/research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh/market-inputs.json",
+      "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/market-inputs.json",
+      "sha256": "453f882907e14a9ade46e6b2c7af2da81ac3025ef0901516317cc0c57e19c71c",
+      "bytes": 1266080
+    },
+    {
+      "role": "data-snapshot",
+      "original_path": "/private/tmp/futures-weekly-automation-2026-12-27/research/futures/snapshots/2026-12-27-data-snapshot.txt",
+      "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/data-snapshot.txt",
+      "sha256": "2072eed3bd1d7748469160019861627e23b838bc818de1ea9ca650ef19f19034",
+      "bytes": 28144
+    },
+    {
+      "role": "frozen-anchors",
+      "original_path": "/private/tmp/futures-weekly-automation-2026-12-27/research/futures/weekly/2026-12-27/evidence/anchors.json",
+      "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/frozen-anchors.json",
+      "sha256": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+      "bytes": 70
+    },
+    {
+      "role": "registered-plans",
+      "original_path": "/private/tmp/futures-weekly-automation-2026-12-27/research/futures/weekly/2026-12-27/evidence/plans.json",
+      "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/registered-plans.json",
+      "sha256": "9e30ed90881ba322595ad9155bc08a6e92b7ccc4e23cabdf3b1feb27393574eb",
+      "bytes": 4388
+    },
+    {
+      "role": "continuity",
+      "original_path": "/private/tmp/futures-weekly-automation-2026-12-27/research/futures/weekly/2026-12-27/evidence/continuity.json",
+      "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/continuity.json",
+      "sha256": "f73dc541e12d2eba110be70e0e925b86fb31e0dc94f6fc0fc0c3b682f9ab7273",
+      "bytes": 671
+    }
+  ],
+  "method": {
+    "canonical": "framework/futures_framework.md",
+    "canonical_sha256": "0b6704e40865940e38442fcef0153bf87a708e2257057e037cea30f5393a3beb",
+    "helper": "scripts/futures_strategy.py",
+    "helper_sha256": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444",
+    "refresh_sha256": "e36280dab5e09117b08c4c7b94341763e237f6c02447c11312a4b4a0838dbfb8"
+  },
+  "input_script_version": "v1.18.5",
+  "evaluated_snapshot_sha256": "2072eed3bd1d7748469160019861627e23b838bc818de1ea9ca650ef19f19034",
+  "coverage": {
+    "configured": [
+      "MA2701",
+      "RB2701",
+      "M2701",
+      "SR2701",
+      "CF2701"
+    ],
+    "mapped": {
+      "CF": "CF2705",
+      "M": "M2705",
+      "MA": "MA2703",
+      "RB": "RB2705",
+      "SR": "SR2705"
+    },
+    "roles": {
+      "CF2701": [
+        "configured"
+      ],
+      "CF2705": [
+        "mapped"
+      ],
+      "M2701": [
+        "configured",
+        "review_only"
+      ],
+      "M2705": [
+        "mapped"
+      ],
+      "MA2701": [
+        "V_current",
+        "configured",
+        "registered"
+      ],
+      "MA2703": [
+        "mapped"
+      ],
+      "MA2705": [
+        "V_current",
+        "V_roll_preparation"
+      ],
+      "MA2709": [
+        "V_roll_preparation"
+      ],
+      "RB2701": [
+        "V_current",
+        "configured",
+        "registered"
+      ],
+      "RB2703": [
+        "V_current",
+        "V_roll_preparation"
+      ],
+      "RB2705": [
+        "V_roll_preparation",
+        "mapped"
+      ],
+      "SR2701": [
+        "V_current",
+        "configured",
+        "registered"
+      ],
+      "SR2705": [
+        "V_current",
+        "V_roll_preparation",
+        "mapped"
+      ],
+      "SR2709": [
+        "V_roll_preparation"
+      ]
+    },
+    "latest": {
+      "CZCE": "20261225",
+      "DCE": "20261225",
+      "SHFE": "20261225"
+    },
+    "pairs": [
+      [
+        "current",
+        "MA2701",
+        "MA2705"
+      ],
+      [
+        "current",
+        "RB2701",
+        "RB2703"
+      ],
+      [
+        "current",
+        "SR2701",
+        "SR2705"
+      ],
+      [
+        "roll_preparation",
+        "SR2705",
+        "SR2709"
+      ],
+      [
+        "roll_preparation",
+        "MA2705",
+        "MA2709"
+      ],
+      [
+        "roll_preparation",
+        "RB2703",
+        "RB2705"
+      ]
+    ],
+    "requested": {
+      "registered": [
+        "MA2701",
+        "RB2701",
+        "SR2701"
+      ],
+      "review_only": [
+        "M2701"
+      ],
+      "pairs": []
+    },
+    "details": {
+      "CF2701": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "CF2701.ZCE",
+        "delist_date": "20270114",
+        "latest_bar": "20261225",
+        "volume20": 170416.2
+      },
+      "CF2705": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "CF2705.ZCE",
+        "delist_date": "20270514",
+        "latest_bar": "20261225",
+        "volume20": 311378.25
+      },
+      "M2701": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "M2701.DCE",
+        "delist_date": "20270115",
+        "latest_bar": "20261225",
+        "volume20": 481159.75
+      },
+      "M2705": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "M2705.DCE",
+        "delist_date": "20270519",
+        "latest_bar": "20261225",
+        "volume20": 732348.4
+      },
+      "MA2701": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "MA2701.ZCE",
+        "delist_date": "20270114",
+        "latest_bar": "20261225",
+        "volume20": 1129410.15
+      },
+      "MA2703": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "MA2703.ZCE",
+        "delist_date": "20270312",
+        "latest_bar": "20261225",
+        "volume20": 1529825.8
+      },
+      "MA2705": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "MA2705.ZCE",
+        "delist_date": "20270514",
+        "latest_bar": "20261225",
+        "volume20": 324974.2
+      },
+      "MA2709": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "MA2709.ZCE",
+        "delist_date": "20270914",
+        "latest_bar": "20261225",
+        "volume20": 9322.7
+      },
+      "RB2701": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "RB2701.SHF",
+        "delist_date": "20270115",
+        "latest_bar": "20261225",
+        "volume20": 156025.65
+      },
+      "RB2703": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "RB2703.SHF",
+        "delist_date": "20270315",
+        "latest_bar": "20261225",
+        "volume20": 66550.8
+      },
+      "RB2705": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "RB2705.SHF",
+        "delist_date": "20270517",
+        "latest_bar": "20261225",
+        "volume20": 681903.8
+      },
+      "SR2701": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "SR2701.ZCE",
+        "delist_date": "20270114",
+        "latest_bar": "20261225",
+        "volume20": 166654.7
+      },
+      "SR2705": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "SR2705.ZCE",
+        "delist_date": "20270514",
+        "latest_bar": "20261225",
+        "volume20": 260530.2
+      },
+      "SR2709": {
+        "execution_permission": "not_evaluated",
+        "ts_code": "SR2709.ZCE",
+        "delist_date": "20270914",
+        "latest_bar": "20261225",
+        "volume20": 10449.45
+      }
+    },
+    "observed_at": "2026-12-27T01:04:18.962060+08:00",
+    "public_risk_gaps": [],
+    "public_risk_issues": [],
+    "meal_session_risk": [
+      {
+        "ts_code": "M2701.DCE",
+        "trade_date": "20261225",
+        "up_limit": 3347.0,
+        "down_limit": 2969.0,
+        "minimum_margin_pct": 10.0,
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "session_position_limit_lots": 7500,
+        "position_source_date": "20261225",
+        "session_open_limit_lots": null,
+        "closing_table_position_limit_lots": null,
+        "issues": [],
+        "dce_basis": {
+          "position_source_dates": [
+            "20261225"
+          ],
+          "position_oi_date": "20261224",
+          "prior_oi": 140975,
+          "rule_check_lots": 7500,
+          "position_basis": "session_date",
+          "closing_table_verified": false
+        }
+      },
+      {
+        "ts_code": "M2705.DCE",
+        "trade_date": "20261225",
+        "up_limit": 3132.0,
+        "down_limit": 2778.0,
+        "minimum_margin_pct": 7.0,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "session_position_limit_lots": 102704,
+        "position_source_date": "20261225",
+        "session_open_limit_lots": null,
+        "closing_table_position_limit_lots": null,
+        "issues": [],
+        "dce_basis": {
+          "position_source_dates": [
+            "20261225"
+          ],
+          "position_oi_date": "20261224",
+          "prior_oi": 2054094,
+          "rule_check_lots": 102704,
+          "position_basis": "session_date",
+          "closing_table_verified": false
+        }
+      }
+    ],
+    "dce_rebuilt_from_legacy": false,
+    "coverage_sha256": "cf031025e4caa1f67a74665e08d898b911a9d1edfd913518b9a50e91fdb6dd85",
+    "mapping_only": [
+      "CF2705",
+      "M2705",
+      "MA2703",
+      "RB2705",
+      "SR2705"
+    ],
+    "configured_only": [
+      "CF2701",
+      "M2701",
+      "MA2701",
+      "RB2701",
+      "SR2701"
+    ]
+  },
+  "observations": {
+    "as_of": "20261227",
+    "cutoff": "20261226",
+    "ma_priority": true,
+    "products": {
+      "AU": {
+        "status": "ok",
+        "trade_date": "20261225",
+        "ts_code": "AU2702.SHF",
+        "close": 781.72,
+        "settle": 783.96,
+        "pre_settle": 780.5,
+        "change20_pct": -0.52428,
+        "volume20": 315970.9,
+        "prior20_high": 826.0,
+        "prior20_low": 764.1,
+        "range_position": "inside",
+        "issues": []
+      },
+      "SC": {
+        "status": "ok",
+        "trade_date": "20261225",
+        "ts_code": "SC2702.INE",
+        "close": 568.0,
+        "settle": 567.1,
+        "pre_settle": 572.7,
+        "change20_pct": -4.361004,
+        "volume20": 63362.9,
+        "prior20_high": 621.9,
+        "prior20_low": 525.7,
+        "range_position": "inside",
+        "issues": []
+      },
+      "T": {
+        "status": "ok",
+        "trade_date": "20261225",
+        "ts_code": "T2703.CFX",
+        "close": 110.45,
+        "settle": 110.44,
+        "pre_settle": 110.515,
+        "change20_pct": 0.48674,
+        "volume20": 104820.45,
+        "prior20_high": 110.835,
+        "prior20_low": 109.765,
+        "range_position": "inside",
+        "issues": []
+      },
+      "AL": {
+        "status": "ok",
+        "trade_date": "20261225",
+        "ts_code": "AL2702.SHF",
+        "close": 18200.0,
+        "settle": 18330.0,
+        "pre_settle": 18670.0,
+        "change20_pct": -13.374584,
+        "volume20": 250427.2,
+        "prior20_high": 21220.0,
+        "prior20_low": 18530.0,
+        "range_position": "below",
+        "issues": []
+      }
+    },
+    "sc_spread": {
+      "status": "ok",
+      "trade_date": "20261225",
+      "near": "SC2702.INE",
+      "far": "SC2703.INE",
+      "near_settle": 567.1,
+      "far_settle": 562.9,
+      "spread": 4.2,
+      "issues": []
+    },
+    "issues": [],
+    "observed_at": "2026-12-27T01:04:43.600896+08:00",
+    "status": "complete"
+  },
+  "contract_coverage": "complete",
+  "input_selection": {
+    "selected": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh/market-inputs.json",
+    "selected_sha256": "453f882907e14a9ade46e6b2c7af2da81ac3025ef0901516317cc0c57e19c71c",
+    "attempted": [
+      {
+        "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh/market-inputs.json",
+        "snapshot": "research/futures/snapshots/2026-12-27-data-snapshot.txt",
+        "refresh_status": "fresh",
+        "issues": [],
+        "raw_sha256": "453f882907e14a9ade46e6b2c7af2da81ac3025ef0901516317cc0c57e19c71c",
+        "price_gaps": []
+      }
+    ],
+    "selected_snapshot": "research/futures/snapshots/2026-12-27-data-snapshot.txt"
+  },
+  "complete": true
+}

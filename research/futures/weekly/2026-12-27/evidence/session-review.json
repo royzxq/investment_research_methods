@@ -1,0 +1,227 @@
+{
+ "days": [
+  {
+   "day": "20261221",
+   "backfill": false,
+   "status": "fresh",
+   "open_venues": [
+    "CZCE",
+    "DCE",
+    "SHFE"
+   ],
+   "entry_digest": "377498641901118e86b9bb283ace7bbd5f87894d64aef5fa04a1d931b1490b6b",
+   "note_digest": "8020fc414cbde692997fd91d94eedf70b243719a4072101ca7238ce758e72b3b",
+   "report_digest": "58c1907bea2a11d1bafbce0a90ffd8b04653e41a8c460151c6473d8684c1994d",
+   "session_snapshot": {
+    "market-inputs": "b623e008e0273ac23b518d3cd186070d60e6185c0404ba3a9cd7724eff1eef7f",
+    "data-snapshot": "6706e1008dbdd5e9d607cca0805ee2d1744f93ad60d95173501ea107a7741127",
+    "registered-plans": "09cd87eac7b1db3a2da4fd310c592825c9330f958bbfc7bf99130c1e7e9e705c",
+    "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+    "continuity": "0f28282115dd452f126a277864d0ea369e03d7e3e4db8b94982577a07a7fab34"
+   },
+   "screened_at": "2026-12-21T19:32:28.750813+08:00",
+   "observation_status": "complete",
+   "independently_checked_at": "2026-12-27T01:11:39.869968+08:00",
+   "mapped": {
+    "M": "M2705",
+    "RB": "RB2705",
+    "MA": "MA2703",
+    "CF": "CF2705",
+    "SR": "SR2705"
+   },
+   "detections": [
+    {
+     "execution_permission": "not_evaluated",
+     "first_seen_at": "2026-12-21T19:32:28.750813+08:00",
+     "identity": "2026-12-21|M2705|long",
+     "registered_at": null,
+     "review_completed_at": null,
+     "valid_until": "2026-12-23"
+    }
+   ],
+   "scope_count": 30,
+   "correction_count": 42,
+   "m_review_at": null,
+   "method": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+   "review_inputs_verified": true
+  },
+  {
+   "day": "20261222",
+   "backfill": false,
+   "status": "fresh",
+   "open_venues": [
+    "CZCE",
+    "DCE",
+    "SHFE"
+   ],
+   "entry_digest": "0247336b9a558b3f8038cf7a7d7288ea314de1addc2305ce4962795f831d19c6",
+   "note_digest": "77901ca1959539eb2f73addba11e79dffba510c9ea770a9d0dba371ed6782087",
+   "report_digest": "d73ce8ad5280e60eef658427312ee6be449a3696b324b7a3b9e3fdadc953b4a1",
+   "session_snapshot": {
+    "market-inputs": "8c522503259c80cd8e4e47b965eb01038d05a178906b20d81710655f59fa92dc",
+    "data-snapshot": "54cc9426d186241fa206b54096e0a6e3b00e9ff80de4c5216b725cc87baebfd7",
+    "registered-plans": "bcd2adb04051f84987dc609566a622d68e8461844f20b040a75c06d8fa12526f",
+    "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+    "continuity": "37ae9335508dc91f8b2cf497ba2c52f46a8aaecf1d81fab635c8a26e313106c6"
+   },
+   "screened_at": "2026-12-22T19:31:23.091957+08:00",
+   "observation_status": "complete",
+   "independently_checked_at": "2026-12-27T01:11:40.109212+08:00",
+   "mapped": {
+    "M": "M2705",
+    "RB": "RB2705",
+    "MA": "MA2703",
+    "CF": "CF2705",
+    "SR": "SR2705"
+   },
+   "detections": [],
+   "scope_count": 30,
+   "correction_count": 42,
+   "m_review_at": "2026-12-22T08:13:48+08:00",
+   "method": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+   "review_inputs_verified": true
+  },
+  {
+   "day": "20261223",
+   "backfill": false,
+   "status": "fresh",
+   "open_venues": [
+    "CZCE",
+    "DCE",
+    "SHFE"
+   ],
+   "entry_digest": "bf6cf2bf1c30c77f3d7332ac6cc4217d736f79e5b6e70f6cf180404ba07c6669",
+   "note_digest": "bdff472983552f8f4e18d9b9ff45c2fbb28647b37ecdcb1d8e41fac5ee9de898",
+   "report_digest": "14f2858fcc485524638a0884127b564accc2366c83f4d70a620d4ef4b889d8a9",
+   "session_snapshot": {
+    "market-inputs": "f70ab2217f07d9dca57bc36857a8b04f732b97a724aa9eafbefde46348a0e507",
+    "data-snapshot": "d23683837e9994a533e93e9ffdf53d2921d25aa7357cc255f29cd039bffb1ec4",
+    "registered-plans": "65ae25c2180dc110bd28f6e20c9b04f44590e66732eeaaf8051aa1957fdb682f",
+    "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+    "continuity": "03e9b15fe73b005c6caed7036e5bee6d209ceef5fc749e7d05704eb8157949f7"
+   },
+   "screened_at": "2026-12-23T19:32:27.914954+08:00",
+   "observation_status": "complete",
+   "independently_checked_at": "2026-12-27T01:11:40.348624+08:00",
+   "mapped": {
+    "M": "M2705",
+    "RB": "RB2705",
+    "MA": "MA2703",
+    "CF": "CF2705",
+    "SR": "SR2705"
+   },
+   "detections": [],
+   "scope_count": 30,
+   "correction_count": 42,
+   "m_review_at": null,
+   "method": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+   "review_inputs_verified": true
+  },
+  {
+   "day": "20261224",
+   "backfill": false,
+   "status": "fresh",
+   "open_venues": [
+    "CZCE",
+    "DCE",
+    "SHFE"
+   ],
+   "entry_digest": "e1a22cc67b55fec4e137263c97b22b872d14286894a3ba7483afad2e04518504",
+   "note_digest": "53146186a04f0e8693041f58e54592d585890f4dad44c292916df76775eebfb1",
+   "report_digest": "2593d6062b661be76aaf55edca5af2c7179a0e5fc15571129798b3681ed478d4",
+   "session_snapshot": {
+    "market-inputs": "b97b69c2e801de80f41cd998d69cf9c950d4a9af787d5f7d8b04d5dac7ae33d8",
+    "data-snapshot": "9eb5222f2433c47c53a7d57eb2dea1ae558cd7cc05c689ec0bd46984d2df32ac",
+    "registered-plans": "14224eecf3afd7a7f354608943c0916f2d8dab22618b4d03cda358a3aa60433e",
+    "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+    "continuity": "76561659bcddb49b66497ad2e7976458d91656b406c4966be730b2a7e7be622e"
+   },
+   "screened_at": "2026-12-24T19:31:07.047152+08:00",
+   "observation_status": "complete",
+   "independently_checked_at": "2026-12-27T01:11:40.596719+08:00",
+   "mapped": {
+    "M": "M2705",
+    "RB": "RB2705",
+    "MA": "MA2703",
+    "CF": "CF2705",
+    "SR": "SR2705"
+   },
+   "detections": [],
+   "scope_count": 30,
+   "correction_count": 42,
+   "m_review_at": null,
+   "method": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+   "review_inputs_verified": true
+  },
+  {
+   "day": "20261225",
+   "backfill": false,
+   "status": "fresh",
+   "open_venues": [
+    "CZCE",
+    "DCE",
+    "SHFE"
+   ],
+   "entry_digest": "6782d15ab26dbe579b4304d82647affb9e02e07f14cd2c1a664014bf11fbe587",
+   "note_digest": "7f5ae1e51b443928344f72748be61cb11e54478dc3f80c3981d0ee0928156a46",
+   "report_digest": "7f24dec60d0b40c83715ef6a38fe4bf4900a4b72eb490da2247c73c94f3632e7",
+   "session_snapshot": {
+    "market-inputs": "4272829ac6aa768393b94eba88b2827a132b716159b7f86b0e6bab232d19b016",
+    "data-snapshot": "d69fda4a8dabb48458aaa0dffae61c252510a61420cf0e9b571b9df4b8a00d72",
+    "registered-plans": "a0e3f490f42e39c76254bca65095340745382764b1fefd551707a947d5110748",
+    "frozen-anchors": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd",
+    "continuity": "b6ea3160cf902cc09f8cd34c6ff442313792b4f73101867fe4681ab002918501"
+   },
+   "screened_at": "2026-12-25T19:34:25.935489+08:00",
+   "observation_status": "complete",
+   "independently_checked_at": "2026-12-27T01:11:40.881915+08:00",
+   "mapped": {
+    "M": "M2705",
+    "RB": "RB2705",
+    "MA": "MA2703",
+    "CF": "CF2705",
+    "SR": "SR2705"
+   },
+   "detections": [
+    {
+     "execution_permission": "not_evaluated",
+     "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+     "identity": "2026-12-25|CF2701|short",
+     "registered_at": null,
+     "review_completed_at": null,
+     "valid_until": "2026-12-29"
+    },
+    {
+     "execution_permission": "not_evaluated",
+     "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+     "identity": "2026-12-25|CF2705|short",
+     "registered_at": null,
+     "review_completed_at": null,
+     "valid_until": "2026-12-29"
+    },
+    {
+     "execution_permission": "not_evaluated",
+     "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+     "identity": "2026-12-25|SR2701|short",
+     "registered_at": null,
+     "review_completed_at": null,
+     "valid_until": "2026-12-29"
+    },
+    {
+     "execution_permission": "not_evaluated",
+     "first_seen_at": "2026-12-25T19:34:25.935489+08:00",
+     "identity": "2026-12-25|SR2705|short",
+     "registered_at": null,
+     "review_completed_at": null,
+     "valid_until": "2026-12-29"
+    }
+   ],
+   "scope_count": 31,
+   "correction_count": 44,
+   "m_review_at": null,
+   "method": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+   "review_inputs_verified": true
+  }
+ ],
+ "risk_differences": []
+}

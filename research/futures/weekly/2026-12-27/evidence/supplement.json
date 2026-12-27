@@ -1,0 +1,32 @@
+[
+ {
+  "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261225/FutureDataWhsheet.xlsx",
+  "fetched_at": "2026-12-27T01:07:19.525627+08:00",
+  "path": "research/futures/weekly/2026-12-27/evidence/20261225-FutureDataWhsheet.xlsx",
+  "sha256": "76f9bda89a3972f97aae0a16f3996bf1bbdc87a1a40d478a80a0c78de29804dc"
+ },
+ {
+  "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataReferenceData.xml",
+  "fetched_at": "2026-12-27T01:07:19.775345+08:00",
+  "path": "research/futures/weekly/2026-12-27/evidence/20261221-FutureDataReferenceData.xml",
+  "sha256": "51225fa8926db114f57a77ce424b8efe5eba54301ba8f39d0372e3b7c1378e99"
+ },
+ {
+  "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261222/FutureDataReferenceData.xml",
+  "fetched_at": "2026-12-27T01:07:20.038474+08:00",
+  "path": "research/futures/weekly/2026-12-27/evidence/20261222-FutureDataReferenceData.xml",
+  "sha256": "09680c221604738170c80617636fa344602b173695a1d562a303dd16eaabec72"
+ },
+ {
+  "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261223/FutureDataReferenceData.xml",
+  "fetched_at": "2026-12-27T01:07:20.319855+08:00",
+  "path": "research/futures/weekly/2026-12-27/evidence/20261223-FutureDataReferenceData.xml",
+  "sha256": "7b9c7b6641223f1c9a4353266b7c65ccf2ab0329402dea74c1606a03b15d1875"
+ },
+ {
+  "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261224/FutureDataReferenceData.xml",
+  "fetched_at": "2026-12-27T01:07:20.522462+08:00",
+  "path": "research/futures/weekly/2026-12-27/evidence/20261224-FutureDataReferenceData.xml",
+  "sha256": "12b0d0ae7ed84b72929c5310c2a82d42e3915bf9556463f8b4532d3f16e2efc7"
+ }
+]

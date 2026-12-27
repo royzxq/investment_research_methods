@@ -1,0 +1,317 @@
+{
+ "generator": "codex",
+ "as_of_date": "2026-12-27",
+ "verified_at": "2026-12-27T01:20:58.567737+08:00",
+ "baseline": "0c12c158b24801a5ecfba7ac4e392dd59e985f6d",
+ "method": {
+  "path": "framework/futures_framework.md",
+  "version": "v3.0",
+  "fingerprint_schema": "futures-effective-rules/v1",
+  "rule_sections": {
+   "r-v3-scope": "5b81af28271d88744c25d02d644a11a1f11ea503795a2725d2cd8a8f6320f712",
+   "r-v3-pool": "4685daa7ee7da441b33ddd53d74973f9d3135e17e8f5a795f46ead7304fe070d",
+   "r-v3-workflow": "ac406122dda886b8c2569f0173b6b2cdd0f8126dd0e4d14156347f47f82ac897",
+   "r-v3-data": "7f50bbd5f7d46519d6328db564b83f5dbead890b2610ec1f6985cc847d88acf1",
+   "r-v3-calendar": "de876d0c34b7ebc5e04fd339b3774fee2bdf63d9d02ed83c8a0e70ca6af2fb61",
+   "r-v3-economics": "a28ec6fa1cc4cd46cdde6a8c6d1c110820fd6b710eba61c6c4adb04a66428434",
+   "r-v3-quality": "c03221c9598a7f72297ed018286a35de6aa1ad195a189cf24f415cb8bd2329fc",
+   "r-v3-signal-t": "2bba1ec2abad37b6fbf38771d178801908e6aa4f2d649112cd97825029f69ba9",
+   "r-v3-plan-t": "5315eb7516730fbd8e05e54a40deb78ec95065e8548c7f4a03fe1fb4b80a058f",
+   "r-v3-signal-v": "73837a3e9d75da928ab23c19864db2d7a066b08a76d5828ae06a79e3f4d56330",
+   "r-v3-plan-v": "7896ee1e7f62c74943b2dd060bd12b5d8cfa01cedaa3dccd8711e1ae65c665a6",
+   "r-v3-expiry": "4a2574c2b4bdf57788539848ae02734d5642b5005c7f8061c029ce3d8aabae51",
+   "r-v3-liquidity": "86806e831b97ab3c81a67020589a9ef7b0d9f7382d09dbe779490ac5e9f688db",
+   "r-v3-budget": "91d5981c97fc8d079f80fb93659531ad6606b77b836f77438d79ccf7a064fc42",
+   "r-v3-factors": "ae6a7d2d50725136a874e8ac16db70d1fdb7f63d0f3cc55282e9f72da2a0d736",
+   "r-v3-account": "e2913a4f75177eceeab4c856a633d197d4925c5c3b63c8bdcef4113b61c2b97d",
+   "r-v3-margin": "90b57870c9e5a039ec8dc5538ecb3a1f38c760e5b750c568ab50c74bccaf11b6",
+   "r-v3-gap": "57793d9c1dfc9e84874e49bc7dc39ccfc0d843aaa993cab03f6993c4680ded8e",
+   "r-v3-pair": "ef20a22534a928e247ab4c7e6ab44bf91ddcf54ca9254f45d09f7aa0bd2b60ee",
+   "r-v3-event": "e92033b6762bd9a2b60434ed399ea67d6c0b1e7e2abb86d710f970f6bdfa0e02",
+   "r-v3-stop": "30bcc722990fdf8381dbade33c0c5f4e726fd74c62e4a9336bf9e7938acfd719",
+   "r-v3-manage": "e2beb1ceaf330ea2e6dede59209f3d68aeadfacb75c95f3980f49bb1967d6bda",
+   "r-v3-roll": "247f63376cf69c340ba472e880f7e38012b0b2a3966ec25294302bf7d81299f9",
+   "r-v3-status": "4df254ab718d3b7df4aefd8113c59761821d786691e0828ccdc27c3f5bf7066e",
+   "r-v3-audit": "741675242b5e8bd9616d1cc365962b64e04d9556b0b11898c8625ce88d3f1a9d",
+   "r-v3-shadow": "8004a466099a2f4891e61a0ce4f07bc03e7e4ec9a4a91d88d11f51d262731302",
+   "r-v3-validation": "04733e6117c79567975f740b60da79227dec3c3abb14b6e76dadfc9f7252272b",
+   "r-v3-retirement": "e52a13bcc08b45c4197ca08d1438506bca9f3c7e02610b2622a589505227e19a"
+  },
+  "dependencies": {
+   "scripts/futures_strategy.py": "093a6194c435e99d5c4247530ec61171b18b146fe1735c8bd05280fa342b7ac5",
+   "scripts/futures_risk.py": "881d0638174179a0f3517f3dd9f5c143a01e860bd11d15a76cde743a0fd26f19"
+  },
+  "source_dependencies": {
+   "scripts/futures_strategy.py": "24cc9025e289244eb804e57083b146b7b53f517920afe69d276f7c47cba9b444",
+   "scripts/futures_risk.py": "9c10a5aa2f668d15b91b0e2b92bbb2b0c3d1f4ebcae4866034658d66077e99f8",
+   "scripts/future_data.py": "8283c4eda626f8ccc99935c38c6dd92f842eb3c662fcfad5060e71c254befea5"
+  },
+  "sha256": "c3b3f87f039c46fda68f8d584f28d9496529a166100526c44c04cb564c879a55",
+  "canonical_full_sha256": "0b6704e40865940e38442fcef0153bf87a708e2257057e037cea30f5393a3beb"
+ },
+ "execution_permission": "not_evaluated",
+ "public_inputs": [
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/20261221-FutureDataReferenceData.xml",
+   "sha256": "51225fa8926db114f57a77ce424b8efe5eba54301ba8f39d0372e3b7c1378e99"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/20261222-FutureDataReferenceData.xml",
+   "sha256": "09680c221604738170c80617636fa344602b173695a1d562a303dd16eaabec72"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/20261223-FutureDataReferenceData.xml",
+   "sha256": "7b9c7b6641223f1c9a4353266b7c65ccf2ab0329402dea74c1606a03b15d1875"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/20261224-FutureDataReferenceData.xml",
+   "sha256": "12b0d0ae7ed84b72929c5310c2a82d42e3915bf9556463f8b4532d3f16e2efc7"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/20261225-FutureDataWhsheet.xlsx",
+   "sha256": "76f9bda89a3972f97aae0a16f3996bf1bbdc87a1a40d478a80a0c78de29804dc"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/anchors.json",
+   "sha256": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/continuity-review.json",
+   "sha256": "de48328869a5ef72fc785313fa71d04aa65f860ab3ad984c03715373b7b827d5"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/continuity.json",
+   "sha256": "f73dc541e12d2eba110be70e0e925b86fb31e0dc94f6fc0fc0c3b682f9ab7273"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/contract-days.json",
+   "sha256": "ebe0a7d35774ad050f6077ede3ccd23dc9543e1e0c311cdd67dcf13774385ee8"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/bars20261218",
+   "sha256": "c6183c89a75f5fd95d1073dda82c9bfea3013d6d7efc628bc7317ccce4fbe626"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/bars20261221",
+   "sha256": "f2a08ccb44f641af020216afc030d919d277a0255fcc8f790c5ba20ca2b8ce2a"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/bars20261222",
+   "sha256": "3d8d5e9b351bbe01207e592235dfbe1a6b477a34d888354804bff0fe13055335"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/bars20261223",
+   "sha256": "996aa2e8b232b72139aacc6ec42807019d7ff44b8fdf3ebbf2cf10b07d8f9e85"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/bars20261224",
+   "sha256": "5d08e80c703f6fd6174434872d1318cf17c217b55c44d0f41268a1272bb07bdc"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/bars20261225",
+   "sha256": "d281884e1d5009e929dfb0c1af2a865fb5f9101981ca03d30df01f93d824a1c1"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/cz20261218",
+   "sha256": "a45f831b6cec36aba0ba0ac9867b076ccfcc6916accc410b1963c2155d959d9b"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/cz20261221",
+   "sha256": "5b0d2f54112b4030a6e8bbf624d852b2c8316d9f7d19123a6a3d8e2791523570"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/cz20261222",
+   "sha256": "ff57719403472258d390b352d01bd0d1282d94edc68667b49eda3779ced3398e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/cz20261223",
+   "sha256": "70deecd21c428792849365fe2a5aadb2acb4eb4ce45766aa4bf5a0325ae930a4"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/cz20261224",
+   "sha256": "be4ef1eeb6a2a0a4341997c33c98471b5c31ec254aaddc2b192a25f0fbfbc822"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/cz20261225",
+   "sha256": "010a96461ab771b94b3c4801705597264a78ed3329c48d0844ffe9162410e718"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/dce-e11500b57aefdc19",
+   "sha256": "6c5ab853edfc4e011f3eb1d3474d71f96f1c8209d5f85b3b9de5091a41d81dcf"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/param20261218",
+   "sha256": "93343412e478833f0dd8ef9f0271079c1dcae8d8082320a689a8e857770fdcc6"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/param20261221",
+   "sha256": "bf18defc5c0d2bd15e5605858cc9d3669f7792015539b9b4ab0a2667b800aa5a"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/param20261222",
+   "sha256": "7c4595d0472393edfd0868da98b63ca9d3b21f4d3102a8f6d248e88394a31321"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/param20261223",
+   "sha256": "8df6bf942c486c1c126c4e90c0ba3fb47c51f24eb20a9820e296f51f63796b5e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/param20261224",
+   "sha256": "5c5230c149ab58d41fa8f0eee7f46068f0787d28b1cf9b314a1206562cf84511"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/param20261225",
+   "sha256": "a8b802929f4706d3e5243457592afe1ae9559882663aaa811f932ffcfd13c526"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/rb-378a5c0c2eaf3ee3",
+   "sha256": "ea5ebcec24c283f2e60d6268ac89ab97897b2671ef53fd619897b84d52e8fa98"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/settle20261218",
+   "sha256": "c4826ea50f927345d49d1471760b7b25666c382a4d3916b7d0594a7949687a83"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/settle20261221",
+   "sha256": "b54cbd34244c323e6cc74c73449ab9493c469bbe0e9a48912cdb23baa838577e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/settle20261222",
+   "sha256": "037990bc2084e7fa33906e64e45ecf6e9bc13bef5b96dfe3fc5d5ff9e7fb9e93"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/settle20261223",
+   "sha256": "20adb380c4b2c4964b67d8426d38067d09db6eb1a22fc36313d86d10fa9785a6"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/settle20261224",
+   "sha256": "a9bc8cf14e1b467c81b9ad34eec9a0f32043a064ca02da47a8ebaea6fc24f108"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/settle20261225",
+   "sha256": "6350c5d64e91d626d9a088c3bfcf923c06ab58c667e2af4205b09501331a0fa5"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/exchange/xml-3856885647531f20",
+   "sha256": "59b6210301df12a5b58824417229c309be9cc32b6b9f7852cce306b1be6b05c8"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/existing-review.json",
+   "sha256": "00b4f30717fcf93ab72ea31516f28b141f3c2df5fe82ad51ff4c2badbb20dd0a"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/independent.json",
+   "sha256": "c0a02c82e1dc4e04ba3dedf049ef62b2502c4d94e5b52b0d3d43d54f98fcc3a4"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/next-parameters.json",
+   "sha256": "117a09d9892d21c65d5339700b23b15fad01967c654d4119bf11b136bc0de593"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/observations.json",
+   "sha256": "7471f2db5a21e4f0c2f4bb7efd4fcca4b73c605c4d0132d0a970e06b2849b09a"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/ordered-pairs.json",
+   "sha256": "0bc814af8e5e0f5de3fe6c214dda36db426718238dc593e63470a7ff88728712"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/plans.json",
+   "sha256": "9e30ed90881ba322595ad9155bc08a6e92b7ccc4e23cabdf3b1feb27393574eb"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/public-readings.md",
+   "sha256": "56763c3f5486c97503e8e7fb18fc9a8e229f90117d10c8ac13c2b5978d8be02e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/public-risk-exchange-checks.json",
+   "sha256": "17a652bdaa689ddb4db53a044f1c84d95d803d17054c6ec3624bc26a440b3793"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/quote.json",
+   "sha256": "ff064abba6356c914a4dff3c28f3980a2eee29c0635d1af583d7a7872bfcddc4"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/screen.json",
+   "sha256": "2856f17949816f089b38a71b0179528173305710f086de725eeed4de9ecdf3c8"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/session-comparison.json",
+   "sha256": "6b99820d5c0f9ca1dfc11deece5e09561e54d7c7160a52f0ae8f4a77a6d2f71e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/session-review.json",
+   "sha256": "8ba8a59a8e698d1a0e6cac3ce75bbefe7652d181a5e721033a4828110986382b"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/stress.json",
+   "sha256": "23c6976578ecb30eedc21d4445704bc1f9832cd2a34c8310335ee8854e120f0e"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/supplement.json",
+   "sha256": "c6b438f5f29a3d5b34204bc3a8b4751f4f9600bfafef0d59604215fb92eee8af"
+  },
+  {
+   "path": "research/futures/weekly/2026-12-27/evidence/web-receipts.json",
+   "sha256": "43037a3acbc85300bd600f874ae13cabee0f344c331abcb50f32f63f4f80dbaf"
+  },
+  {
+   "path": "research/futures/anchors/2026-12-27/2026-12-27-anchors.json",
+   "sha256": "56530859e82a034b5cdbc4aaed4076046ed1b783b067b43aca004a9577f3ae57"
+  },
+  {
+   "path": "research/futures/snapshots/2026-12-27-data-snapshot.txt",
+   "sha256": "2072eed3bd1d7748469160019861627e23b838bc818de1ea9ca650ef19f19034"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/2026-12-27-signal-refresh-r2.json",
+   "sha256": "911e446bde77fbbe89b7fe36dc906dd570282c108fca36b2d09f0818ea65492d"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/2026-12-27-signal-refresh-r2.md",
+   "sha256": "2299b5c871a5fa89d95144142721bc5c960a82ebf65a70f9c0c44ab68fb08717"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/continuity.json",
+   "sha256": "f73dc541e12d2eba110be70e0e925b86fb31e0dc94f6fc0fc0c3b682f9ab7273"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/data-snapshot.txt",
+   "sha256": "2072eed3bd1d7748469160019861627e23b838bc818de1ea9ca650ef19f19034"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/frozen-anchors.json",
+   "sha256": "519a0f9f15b2041b20ef8f2b296cf7603ec40be45f0c53c8459b3cfbd7c6a9dd"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/market-inputs.json",
+   "sha256": "453f882907e14a9ade46e6b2c7af2da81ac3025ef0901516317cc0c57e19c71c"
+  },
+  {
+   "path": "research/futures/refresh/2026-12-27/evidence/2026-12-27-signal-refresh-r2/registered-plans.json",
+   "sha256": "9e30ed90881ba322595ad9155bc08a6e92b7ccc4e23cabdf3b1feb27393574eb"
+  }
+ ],
+ "local_refresh_digest": "d4d911f8973f4d355039b81fe0adf17e6fbda3ab6bf87c70b2d59dff7ee62fec",
+ "replay_differences": [
+  "source_inputs",
+  "input_selection",
+  "evaluated_at"
+ ],
+ "checks": {
+  "schema3": "valid",
+  "governance": "structural pass",
+  "offline_tests": 1891,
+  "actual_api": "Tushare v1.18.5 and independent 42 responses, ft_limit 2, next fut_trade_param empty x2",
+  "bars": 50,
+  "signals": 5,
+  "closed_day_reports": 5,
+  "source_inputs_verified": 25,
+  "observation_days": 20,
+  "spread_days": 30,
+  "risk_contract_days": 70,
+  "exchange_raw_CZCE_SHFE": 60,
+  "provider_rule_DCE": 10
+ },
+ "performance": null
+}

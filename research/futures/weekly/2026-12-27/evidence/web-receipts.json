@@ -1,0 +1,26 @@
+[
+ {
+  "retrieved": "2026-12-27T01:08:49.550676+08:00",
+  "url": "https://ncp.mysteel.com/a/26122619/9BE5B82C1FF2825B.html",
+  "sha256": "4933e70b9ea73fa82cfd6dc6397f652be9bafd17461151ba433d3a1ba91c5981",
+  "status": 200
+ },
+ {
+  "retrieved": "2026-12-27T01:08:51.148941+08:00",
+  "url": "https://ncp.mysteel.com/a/26122518/55205F4AAF66B685.html",
+  "sha256": "9904e540dc754d73bad21282eb2cbd2a162efb4c5aaa5f1d1c14e1cd637f4680",
+  "status": 200
+ },
+ {
+  "retrieved": "2026-12-27T01:08:53.652679+08:00",
+  "url": "https://ncp.mysteel.com/article/p-4275----070301---------1.html",
+  "sha256": "037bd7e077736351280b8d8f77de9b80d90d2225cc401de3a85b241e592f257a",
+  "status": 200
+ },
+ {
+  "retrieved": "2026-12-27T01:08:55.448847+08:00",
+  "url": "https://ncp.mysteel.com/a/26122510/81912AEA5F5296A4.html",
+  "sha256": "a047949e3b7d5bcaedb8338b021ebd09943909534019855bb42e4b264d05ccf7",
+  "status": 200
+ }
+]

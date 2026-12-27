@@ -1,0 +1,60 @@
+[
+ {
+  "fetched": "2026-12-27T01:12:39.330936+08:00",
+  "api": "ft_limit",
+  "request": {
+   "ts_code": "CF2705.ZCE",
+   "start_date": "20261228",
+   "end_date": "20261228"
+  },
+  "rows": [
+   {
+    "ts_code": "CF2705.ZCE",
+    "trade_date": "20261228",
+    "exchange": "CZCE",
+    "up_limit": 15700.0,
+    "down_limit": 13920.0,
+    "m_ratio": 7.0
+   }
+  ]
+ },
+ {
+  "fetched": "2026-12-27T01:12:39.624519+08:00",
+  "api": "ft_limit",
+  "request": {
+   "ts_code": "SR2705.ZCE",
+   "start_date": "20261228",
+   "end_date": "20261228"
+  },
+  "rows": [
+   {
+    "ts_code": "SR2705.ZCE",
+    "trade_date": "20261228",
+    "exchange": "CZCE",
+    "up_limit": 5361.0,
+    "down_limit": 4849.0,
+    "m_ratio": 6.0
+   }
+  ]
+ },
+ {
+  "fetched": "2026-12-27T01:12:39.898551+08:00",
+  "api": "fut_trade_param",
+  "request": {
+   "ts_code": "CF2705.ZCE",
+   "start_date": "20261228",
+   "end_date": "20261228"
+  },
+  "rows": []
+ },
+ {
+  "fetched": "2026-12-27T01:12:40.116303+08:00",
+  "api": "fut_trade_param",
+  "request": {
+   "ts_code": "SR2705.ZCE",
+   "start_date": "20261228",
+   "end_date": "20261228"
+  },
+  "rows": []
+ }
+]

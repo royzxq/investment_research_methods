@@ -1,0 +1,1571 @@
+{
+  "week_ending": "20261225",
+  "observed_at": "2026-12-27T01:05:28.955357+08:00",
+  "input_sha256": "6f3fcdf5fdcfcf82471c6daffe6588ebc936163a14651879af93e6357212ab62",
+  "adopted_inputs_sha256": "453f882907e14a9ade46e6b2c7af2da81ac3025ef0901516317cc0c57e19c71c",
+  "sources": {
+    "cz20261218": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261218/FutureDataClearParams.txt",
+      "sha256": "a45f831b6cec36aba0ba0ac9867b076ccfcc6916accc410b1963c2155d959d9b"
+    },
+    "cz20261221": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261221/FutureDataClearParams.txt",
+      "sha256": "5b0d2f54112b4030a6e8bbf624d852b2c8316d9f7d19123a6a3d8e2791523570"
+    },
+    "cz20261222": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261222/FutureDataClearParams.txt",
+      "sha256": "ff57719403472258d390b352d01bd0d1282d94edc68667b49eda3779ced3398e"
+    },
+    "cz20261223": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261223/FutureDataClearParams.txt",
+      "sha256": "70deecd21c428792849365fe2a5aadb2acb4eb4ce45766aa4bf5a0325ae930a4"
+    },
+    "cz20261224": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261224/FutureDataClearParams.txt",
+      "sha256": "be4ef1eeb6a2a0a4341997c33c98471b5c31ec254aaddc2b192a25f0fbfbc822"
+    },
+    "cz20261225": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261225/FutureDataClearParams.txt",
+      "sha256": "010a96461ab771b94b3c4801705597264a78ed3329c48d0844ffe9162410e718"
+    },
+    "settle20261218": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/js20261218.dat",
+      "sha256": "c4826ea50f927345d49d1471760b7b25666c382a4d3916b7d0594a7949687a83"
+    },
+    "settle20261221": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/js20261221.dat",
+      "sha256": "b54cbd34244c323e6cc74c73449ab9493c469bbe0e9a48912cdb23baa838577e"
+    },
+    "settle20261222": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/js20261222.dat",
+      "sha256": "037990bc2084e7fa33906e64e45ecf6e9bc13bef5b96dfe3fc5d5ff9e7fb9e93"
+    },
+    "settle20261223": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/js20261223.dat",
+      "sha256": "20adb380c4b2c4964b67d8426d38067d09db6eb1a22fc36313d86d10fa9785a6"
+    },
+    "settle20261224": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/js20261224.dat",
+      "sha256": "a9bc8cf14e1b467c81b9ad34eec9a0f32043a064ca02da47a8ebaea6fc24f108"
+    },
+    "settle20261225": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/js20261225.dat",
+      "sha256": "6350c5d64e91d626d9a088c3bfcf923c06ab58c667e2af4205b09501331a0fa5"
+    },
+    "bars20261218": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx20261218.dat",
+      "sha256": "c6183c89a75f5fd95d1073dda82c9bfea3013d6d7efc628bc7317ccce4fbe626"
+    },
+    "bars20261221": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx20261221.dat",
+      "sha256": "f2a08ccb44f641af020216afc030d919d277a0255fcc8f790c5ba20ca2b8ce2a"
+    },
+    "bars20261222": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx20261222.dat",
+      "sha256": "3d8d5e9b351bbe01207e592235dfbe1a6b477a34d888354804bff0fe13055335"
+    },
+    "bars20261223": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx20261223.dat",
+      "sha256": "996aa2e8b232b72139aacc6ec42807019d7ff44b8fdf3ebbf2cf10b07d8f9e85"
+    },
+    "bars20261224": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx20261224.dat",
+      "sha256": "5d08e80c703f6fd6174434872d1318cf17c217b55c44d0f41268a1272bb07bdc"
+    },
+    "bars20261225": {
+      "url": "https://www.shfe.com.cn/data/tradedata/future/dailydata/kx20261225.dat",
+      "sha256": "d281884e1d5009e929dfb0c1af2a865fb5f9101981ca03d30df01f93d824a1c1"
+    },
+    "param20261218": {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261218.dat",
+      "sha256": "93343412e478833f0dd8ef9f0271079c1dcae8d8082320a689a8e857770fdcc6"
+    },
+    "param20261221": {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261221.dat",
+      "sha256": "bf18defc5c0d2bd15e5605858cc9d3669f7792015539b9b4ab0a2667b800aa5a"
+    },
+    "param20261222": {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261222.dat",
+      "sha256": "7c4595d0472393edfd0868da98b63ca9d3b21f4d3102a8f6d248e88394a31321"
+    },
+    "param20261223": {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261223.dat",
+      "sha256": "8df6bf942c486c1c126c4e90c0ba3fb47c51f24eb20a9820e296f51f63796b5e"
+    },
+    "param20261224": {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261224.dat",
+      "sha256": "5c5230c149ab58d41fa8f0eee7f46068f0787d28b1cf9b314a1206562cf84511"
+    },
+    "param20261225": {
+      "url": "https://www.shfe.com.cn/data/busiparamdata/future/ContractDailyTradeArgument20261225.dat",
+      "sha256": "a8b802929f4706d3e5243457592afe1ae9559882663aaa811f932ffcfd13c526"
+    },
+    "rb": {
+      "url": "https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829962.html",
+      "sha256": "ea5ebcec24c283f2e60d6268ac89ab97897b2671ef53fd619897b84d52e8fa98"
+    },
+    "dce": {
+      "url": "https://www.hongtaqh.com/tzzjy/zcfg/zlgz/202511/20251117_11189.html",
+      "sha256": "6c5ab853edfc4e011f3eb1d3474d71f96f1c8209d5f85b3b9de5091a41d81dcf"
+    },
+    "xml": {
+      "url": "https://www.czce.com.cn/cn/DFSStaticFiles/Future/2026/20261225/FutureDataReferenceData.xml",
+      "sha256": "59b6210301df12a5b58824417229c309be9cc32b6b9f7852cce306b1be6b05c8"
+    }
+  },
+  "contracts": {
+    "CF2701.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 15715.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 4000,
+        "closing_table_position_limit_lots": 4000,
+        "session_open_limit_lots": 10000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 15805.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 4000,
+        "closing_table_position_limit_lots": 4000,
+        "session_open_limit_lots": 10000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 15690.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 4000,
+        "closing_table_position_limit_lots": 4000,
+        "session_open_limit_lots": 10000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 15710.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 4000,
+        "closing_table_position_limit_lots": 4000,
+        "session_open_limit_lots": 10000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 15670.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 4000,
+        "closing_table_position_limit_lots": 4000,
+        "session_open_limit_lots": 10000
+      }
+    },
+    "CF2705.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 15330.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 65537,
+        "closing_table_position_limit_lots": 69671,
+        "session_open_limit_lots": 10000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 15435.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 69671,
+        "closing_table_position_limit_lots": 69478,
+        "session_open_limit_lots": 10000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 15290.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 69478,
+        "closing_table_position_limit_lots": 67453,
+        "session_open_limit_lots": 10000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 15285.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 67453,
+        "closing_table_position_limit_lots": 70831,
+        "session_open_limit_lots": 10000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 15180.0,
+        "band_pct": 6.0,
+        "tick": 5.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 70831,
+        "closing_table_position_limit_lots": 81218,
+        "session_open_limit_lots": 10000
+      }
+    },
+    "M2701.DCE": {
+      "20261221": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261221"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_oi": 413899.0,
+        "close_oi": 314228.0,
+        "session_position_limit_lots": 7500,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261222": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261222"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_oi": 314228.0,
+        "close_oi": 248633.0,
+        "session_position_limit_lots": 7500,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261223": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261223"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_oi": 248633.0,
+        "close_oi": 182064.0,
+        "session_position_limit_lots": 7500,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261224": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261224"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_oi": 182064.0,
+        "close_oi": 140975.0,
+        "session_position_limit_lots": 7500,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261225": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261225"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_oi": 140975.0,
+        "close_oi": 109779.0,
+        "session_position_limit_lots": 7500,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "sources": [
+          "dce"
+        ]
+      }
+    },
+    "M2705.DCE": {
+      "20261221": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261221"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_oi": 1912208.0,
+        "close_oi": 1963733.0,
+        "session_position_limit_lots": 95610,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261222": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261222"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_oi": 1963733.0,
+        "close_oi": 2000661.0,
+        "session_position_limit_lots": 98186,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261223": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261223"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_oi": 2000661.0,
+        "close_oi": 2022556.0,
+        "session_position_limit_lots": 100033,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261224": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261224"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_oi": 2022556.0,
+        "close_oi": 2054094.0,
+        "session_position_limit_lots": 101127,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "sources": [
+          "dce"
+        ]
+      },
+      "20261225": {
+        "status": "Tushare逐场参数与限仓规则复算，未取得大商所逐日原表",
+        "board": "both_prices_match_session_date",
+        "parameter_dates": [
+          "20261225"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_oi": 2054094.0,
+        "close_oi": 1983385.0,
+        "session_position_limit_lots": 102704,
+        "closing_table_position_limit_lots": null,
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 7.0,
+          "s_hedging_margin_rate": 7.0
+        },
+        "sources": [
+          "dce"
+        ]
+      }
+    },
+    "MA2701.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 3425.0,
+        "band_pct": 8.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 3000,
+        "closing_table_position_limit_lots": 3000,
+        "session_open_limit_lots": 25000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 3387.0,
+        "band_pct": 8.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 3000,
+        "closing_table_position_limit_lots": 3000,
+        "session_open_limit_lots": 25000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 3383.0,
+        "band_pct": 8.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 3000,
+        "closing_table_position_limit_lots": 3000,
+        "session_open_limit_lots": 25000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 3428.0,
+        "band_pct": 8.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 3000,
+        "closing_table_position_limit_lots": 3000,
+        "session_open_limit_lots": 25000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 3373.0,
+        "band_pct": 8.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 3000,
+        "closing_table_position_limit_lots": 3000,
+        "session_open_limit_lots": 25000
+      }
+    },
+    "MA2703.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 3231.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 106404,
+        "closing_table_position_limit_lots": 113113,
+        "session_open_limit_lots": 25000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 3225.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 113113,
+        "closing_table_position_limit_lots": 117977,
+        "session_open_limit_lots": 25000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 3217.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 117977,
+        "closing_table_position_limit_lots": 118405,
+        "session_open_limit_lots": 25000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 3267.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 118405,
+        "closing_table_position_limit_lots": 117476,
+        "session_open_limit_lots": 25000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 3228.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 117476,
+        "closing_table_position_limit_lots": 116951,
+        "session_open_limit_lots": 25000
+      }
+    },
+    "MA2705.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 2967.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 36240,
+        "closing_table_position_limit_lots": 37029,
+        "session_open_limit_lots": 25000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 2949.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 37029,
+        "closing_table_position_limit_lots": 37439,
+        "session_open_limit_lots": 25000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 2953.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 37439,
+        "closing_table_position_limit_lots": 37976,
+        "session_open_limit_lots": 25000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 2998.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 37976,
+        "closing_table_position_limit_lots": 37872,
+        "session_open_limit_lots": 25000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 2968.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 37872,
+        "closing_table_position_limit_lots": 37347,
+        "session_open_limit_lots": 25000
+      }
+    },
+    "MA2709.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 2721.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 25000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 2701.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 25000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 2706.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 25000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 2750.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 25000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 2719.0,
+        "band_pct": 6.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 7.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 25000
+      }
+    },
+    "RB2701.SHF": {
+      "20261221": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261221",
+          "settle20261221",
+          "bars20261218",
+          "bars20261221",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          256698,
+          235749
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "position_rule": {
+          "description": "4,500手（规则档）",
+          "fixed_branch_lots": 4500,
+          "fraction": null
+        }
+      },
+      "20261222": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261222",
+          "settle20261222",
+          "bars20261221",
+          "bars20261222",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          235749,
+          215473
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "position_rule": {
+          "description": "4,500手（规则档）",
+          "fixed_branch_lots": 4500,
+          "fraction": null
+        }
+      },
+      "20261223": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261223",
+          "settle20261223",
+          "bars20261222",
+          "bars20261223",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          215473,
+          200366
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "position_rule": {
+          "description": "4,500手（规则档）",
+          "fixed_branch_lots": 4500,
+          "fraction": null
+        }
+      },
+      "20261224": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261224",
+          "settle20261224",
+          "bars20261223",
+          "bars20261224",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          200366,
+          180932
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "position_rule": {
+          "description": "4,500手（规则档）",
+          "fixed_branch_lots": 4500,
+          "fraction": null
+        }
+      },
+      "20261225": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261225",
+          "settle20261225",
+          "bars20261224",
+          "bars20261225",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          180932,
+          168997
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 10.0,
+          "short_margin_rate": 10.0,
+          "b_hedging_margin_rate": 10.0,
+          "s_hedging_margin_rate": 10.0
+        },
+        "position_rule": {
+          "description": "4,500手（规则档）",
+          "fixed_branch_lots": 4500,
+          "fraction": null
+        }
+      }
+    },
+    "RB2703.SHF": {
+      "20261221": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261221",
+          "settle20261221",
+          "bars20261218",
+          "bars20261221",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          482413,
+          484322
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "90,000手（规则档）",
+          "fixed_branch_lots": 90000,
+          "fraction": null
+        }
+      },
+      "20261222": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261222",
+          "settle20261222",
+          "bars20261221",
+          "bars20261222",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          484322,
+          489213
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "90,000手（规则档）",
+          "fixed_branch_lots": 90000,
+          "fraction": null
+        }
+      },
+      "20261223": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261223",
+          "settle20261223",
+          "bars20261222",
+          "bars20261223",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          489213,
+          482795
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "90,000手（规则档）",
+          "fixed_branch_lots": 90000,
+          "fraction": null
+        }
+      },
+      "20261224": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261224",
+          "settle20261224",
+          "bars20261223",
+          "bars20261224",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          482795,
+          477127
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "90,000手（规则档）",
+          "fixed_branch_lots": 90000,
+          "fraction": null
+        }
+      },
+      "20261225": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261225",
+          "settle20261225",
+          "bars20261224",
+          "bars20261225",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          477127,
+          474931
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "90,000手（规则档）",
+          "fixed_branch_lots": 90000,
+          "fraction": null
+        }
+      }
+    },
+    "RB2705.SHF": {
+      "20261221": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261221",
+          "settle20261221",
+          "bars20261218",
+          "bars20261221",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          1860176,
+          1845766
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "单向持仓量×10%（规则档）",
+          "fixed_branch_lots": null,
+          "fraction": 0.1
+        }
+      },
+      "20261222": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261222",
+          "settle20261222",
+          "bars20261221",
+          "bars20261222",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          1845766,
+          1874328
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "单向持仓量×10%（规则档）",
+          "fixed_branch_lots": null,
+          "fraction": 0.1
+        }
+      },
+      "20261223": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261223",
+          "settle20261223",
+          "bars20261222",
+          "bars20261223",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          1874328,
+          1827421
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "单向持仓量×10%（规则档）",
+          "fixed_branch_lots": null,
+          "fraction": 0.1
+        }
+      },
+      "20261224": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261224",
+          "settle20261224",
+          "bars20261223",
+          "bars20261224",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          1827421,
+          1825091
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "单向持仓量×10%（规则档）",
+          "fixed_branch_lots": null,
+          "fraction": 0.1
+        }
+      },
+      "20261225": {
+        "status": "SHFE交易参数、结算参数、日行情及螺纹钢细则第四十七条",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "param20261225",
+          "settle20261225",
+          "bars20261224",
+          "bars20261225",
+          "rb"
+        ],
+        "observed_single_side_oi": [
+          1825091,
+          1822954
+        ],
+        "band_pct": [
+          5.0,
+          5.0
+        ],
+        "settlement_margin_pct": {
+          "long_margin_rate": 7.0,
+          "short_margin_rate": 7.0,
+          "b_hedging_margin_rate": 6.0,
+          "s_hedging_margin_rate": 6.0
+        },
+        "position_rule": {
+          "description": "单向持仓量×10%（规则档）",
+          "fixed_branch_lots": null,
+          "fraction": 0.1
+        }
+      }
+    },
+    "SR2701.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 5143.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 6000,
+        "closing_table_position_limit_lots": 6000,
+        "session_open_limit_lots": 10000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 5160.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 6000,
+        "closing_table_position_limit_lots": 6000,
+        "session_open_limit_lots": 10000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 5128.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 6000,
+        "closing_table_position_limit_lots": 6000,
+        "session_open_limit_lots": 10000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 5105.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 6000,
+        "closing_table_position_limit_lots": 6000,
+        "session_open_limit_lots": 10000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 5105.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 10.0,
+        "session_position_limit_lots": 6000,
+        "closing_table_position_limit_lots": 6000,
+        "session_open_limit_lots": 10000
+      }
+    },
+    "SR2705.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 5198.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 52117,
+        "closing_table_position_limit_lots": 52303,
+        "session_open_limit_lots": 10000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 5215.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 52303,
+        "closing_table_position_limit_lots": 53651,
+        "session_open_limit_lots": 10000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 5179.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 53651,
+        "closing_table_position_limit_lots": 56303,
+        "session_open_limit_lots": 10000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 5154.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 56303,
+        "closing_table_position_limit_lots": 57853,
+        "session_open_limit_lots": 10000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 5158.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 57853,
+        "closing_table_position_limit_lots": 61312,
+        "session_open_limit_lots": 10000
+      }
+    },
+    "SR2709.ZCE": {
+      "20261221": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261218",
+          "cz20261221",
+          "xml"
+        ],
+        "settlement_basis_day": "20261218",
+        "prior_settle": 5249.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 10000
+      },
+      "20261222": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261221",
+          "cz20261222",
+          "xml"
+        ],
+        "settlement_basis_day": "20261221",
+        "prior_settle": 5268.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 10000
+      },
+      "20261223": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261222",
+          "cz20261223",
+          "xml"
+        ],
+        "settlement_basis_day": "20261222",
+        "prior_settle": 5236.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 10000
+      },
+      "20261224": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261223",
+          "cz20261224",
+          "xml"
+        ],
+        "settlement_basis_day": "20261223",
+        "prior_settle": 5209.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 10000
+      },
+      "20261225": {
+        "status": "CZCE逐日结算原表与合约参考数据",
+        "board": "provider_absolute_vs_exchange_band_within_one_tick",
+        "sources": [
+          "cz20261224",
+          "cz20261225",
+          "xml"
+        ],
+        "settlement_basis_day": "20261224",
+        "prior_settle": 5212.0,
+        "band_pct": 5.0,
+        "tick": 1.0,
+        "general_settlement_margin_pct": 6.0,
+        "session_position_limit_lots": 30000,
+        "closing_table_position_limit_lots": 30000,
+        "session_open_limit_lots": 10000
+      }
+    }
+  }
+}
