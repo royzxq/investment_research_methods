@@ -796,6 +796,14 @@ def validate_report(report, document, *, root=None, expected_baseline=None, requ
     require(isinstance(audit, dict), 'research audit must be an object')
     if new_delivery and document.get('meta', {}).get('schema_version') == 'stock-research/v4':
         _validate_delivery_control_ownership(audit, document)
+        rules = audit.get('constraints')
+        for rule in (rules if isinstance(rules, list) else []):
+            if not isinstance(rule, dict) or 'clearance' not in rule:
+                continue
+            clearance = rule['clearance']
+            require(isinstance(clearance, dict), 'clearance: expected object (omit when absent)')
+            if 'stage' in clearance:
+                string(clearance['stage'], 'clearance.stage (omit when absent)')
     if expected_schema is not None:
         require(audit.get('schema_version') == expected_schema, 'frozen audit contract mismatch')
     values = {}

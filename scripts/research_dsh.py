@@ -216,7 +216,7 @@ def _key(env):
     raise ValueError('DSH requires an available credential for the verified official DeepSeek route')
 
 
-def _events(folder, strict_json):
+def _events(folder, strict_json, *, previous_turn=None):
     """Require a fresh, ordered completed headless run, then its exact answer."""
     active = None
     last_turn = 0
@@ -246,7 +246,8 @@ def _events(folder, strict_json):
             if event.get('truncated') or type(turn) is not int or turn < 1:
                 raise ValueError('DSH terminal turn event is invalid')
             if event['phase'] == 'turn_start':
-                if active is not None or turn <= last_turn:
+                if (active is not None or turn <= last_turn
+                        or (not last_turn and previous_turn is not None and turn != previous_turn + 1)):
                     raise ValueError('DSH turn sequence is invalid')
                 active = turn
                 ended = False

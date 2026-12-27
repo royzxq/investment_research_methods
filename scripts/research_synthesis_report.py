@@ -247,11 +247,15 @@ def _adjudicate(run, methods, request, inputs, prompt, cli, timeout, cancelled, 
         workspace, _, hashes = draft.stock_workspace(run, folder, methods, task, frozen, bundle, digest,
                                                       runner.write_new, request=request, synthesis=True)
         for key, body in attachments.items():
-            require(key not in hashes and re.fullmatch(r'evidence/r14/(index\.json|[0-9a-f]{64}\.txt)', key),
+            require(key not in hashes and (key == 'evidence/maintenance-review.json'
+                    or re.fullmatch(r'evidence/r14/(index\.json|[0-9a-f]{64}\.txt)', key)),
                     'unexpected R14 attachment')
             runner.write_new(workspace/key, body)
             hashes[key] = runner.sha(body)
         payload = _instructions(request, task, frozen, digest, preflight.final_reports(prompt))
+        if 'evidence/maintenance-review.json' in attachments:
+            payload += ('核对 evidence/maintenance-review.json 中的周更接续意见，仅作兼容性资料，'
+                        '维持冻结取证截止与原限制，不据此解除风险。\n').encode()
         if previous is not None:
             for key in ('failure.json', 'submitted.json'):
                 if (previous/key).is_file():
@@ -302,8 +306,10 @@ def generate(run, methods, request, task_id, prompt, cli, timeout, cancelled, mo
     require_stopped(decision)
     require(not cancelled.is_set(), 'synthesis cancelled before publication')
     inputs = _inputs(run, methods, request, task_id)
-    compatibility = runner.framework_compatibility(run, methods, frozen['frameworks'],
-                                                     request['valuation_date'], frozen['maintenance'])
+    compatibility = runner.publication_compatibility(run, methods, frozen, request, task_id)
     require(not compatibility['needs_review'], 'synthesis publication requires framework review')
+    review = (attachments or {}).get('evidence/maintenance-review.json')
+    require(compatibility.get('maintenance_review_sha256') == (runner.sha(review) if review is not None else None),
+            'maintenance review changed during synthesis')
     return _finish(methods, request, inputs, _strict_json(regular_bytes(decision, 'accepted.json'), 'accepted'),
                    prompt, publish=True, attachments=attachments)

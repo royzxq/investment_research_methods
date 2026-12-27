@@ -59,8 +59,11 @@ def _inputs(entries, methods):
         if 'brief' in entry:
             _, raw = _artifact(entry['brief'], methods, 'panel note')
             note = _strict_json(raw, 'panel note')
+            # The sealed loader already verified every ID against the frozen bundle.
+            ids = {i for i in note['evidence'] if isinstance(i, str)}
             reports[seat] = research_brief.narrative(note) + '\n' + panel._json(
-                dict(valuation=note['valuation'], evidence=note['evidence'], checks=note['checks']))
+                dict(valuation=note['valuation'], evidence=research_brief.cited_evidence(note, ids),
+                     checks=note['checks']))
             opinions[seat] = dict(role='brief', mode=note['mode'], valuation=note['valuation'])
             continue
         require('t1_review' in entry, 'synthesis requires an audited T1 disposition')
@@ -192,6 +195,9 @@ def _materials(ctx, run, methods, supplement):
     prompt = panel.final_prompt(reports, opinions, seed, route['review'])
     aliases = panel.aliases(reports, seed)
     files = _r14_files(methods, task, ctx['request']['valuation_date'], reports, aliases, entries)
+    review = directory(run, task)/'maintenance-review.json'
+    if review.is_file():
+        files['evidence/maintenance-review.json'] = regular_bytes(review.parent, review.name)
     return prompt, third, aliases, files
 
 

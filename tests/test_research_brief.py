@@ -56,6 +56,43 @@ class BriefTests(unittest.TestCase):
             with self.subTest(edit=edit), self.assertRaises(ValueError):
                 self.check(dict(note,**edit))
 
+    def test_filter_only_unused_verified_ids_after_receipt_binding(self):
+        for producer in ('dsh', 'grok'):
+            with self.subTest(producer=producer), tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                source = folder/brief.FILES[producer]
+                source.parent.mkdir(parents=True)
+                ids = [f'F{i}' for i in range(1, 51)]
+                facts = folder/'bundle.json'
+                facts.write_text(json.dumps(dict(facts=[dict(id=i) for i in ids])))
+                digest = hashlib.sha256(facts.read_bytes()).hexdigest()
+                note = dict(self.example(producer), bundle_sha256=digest, evidence=ids)
+                note['impact'] += ' F20 F15a F30_'
+                self.assertEqual(brief.cited_evidence(note, set(ids)), ['F1', 'F20'])
+                if producer == 'grok':
+                    note['valuation']['calculation'] += ' 与 F24 一致'
+                    self.assertEqual(brief.cited_evidence(note, set(ids)), ['F1', 'F20', 'F24'])
+                def deliver(value):
+                    source.write_text(json.dumps(value))
+                    checksum = hashlib.sha256(source.read_bytes()).hexdigest()
+                    receipt = dict(brief.identity(self.request,self.task,producer), report_path=None,
+                                   price_map_path=None, status='completed', reason=None,
+                                   summary=('Grok draft SHA256 ' if producer=='grok' else '') + checksum)
+                    result = brief.accepted(folder, folder, self.request, self.task, producer, receipt,
+                                            facts, digest, self.route, 'start', 'end')
+                    self.assertEqual(result['brief']['sha256'], checksum)
+                    self.assertEqual(json.loads(source.read_bytes()), value)
+                deliver(note)
+                for edit in (dict(evidence=ids+['F999']), dict(evidence=ids+[{}]), dict(evidence=['F2']),
+                             dict(impact=' '.join(ids))):
+                    with self.assertRaises(ValueError):
+                        deliver(dict(note, **edit))
+                for edit, cause in [(dict(escalate=True), 'producer_escalation'),
+                                    (dict(checks=dict(note['checks'], add='escalate')), 'risk_check')]:
+                    with self.assertRaises(brief.ReviewRequired) as exc:
+                        deliver(dict(note, **edit))
+                    self.assertEqual(exc.exception.outcome, cause)
+
     def test_local_excerpt_requires_a_permitted_filename_and_frozen_contents(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
