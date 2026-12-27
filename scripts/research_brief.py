@@ -20,10 +20,16 @@ CONTROLS = {'entry', 'add', 'holding'}
 SOURCE_FILES = tuple(f'agent/evidence/{n}.txt' for n in range(1, 4))
 
 
-def eligible(frozen, generator, attempt, fallback, recovery):
+def _focused(generator, route):
+    return (generator == 'dsh' and route is not None
+            and route['review'].get('schema_version') == research_runtime.FOCUSED_REVIEW)
+
+
+def eligible(frozen, generator, attempt, fallback, recovery, route=None):
     prior = frozen.get('earnings_input') or {}
     review = frozen.get('decision_review') or {}
     return (frozen.get('briefs') and generator in FILES and attempt == 1 and not fallback and not recovery
+            and not (_focused(generator, route) and route['review']['kind'] == 'hard_risk')
             and not review.get('constraints')
             and not any(prior.get(k) for k in ('due', 'earnings_trigger', 'unverified_reports')))
 
@@ -57,6 +63,17 @@ def prompt(request, task, generator, digest, route):
                   'valuation 必须为空，无需独立报价。关键缺证使冻结问题无法判断，或结论需重新定价、'
                   '复核硬限制时必须升级。能用证据、敏感性和证伪条件回答的未来不确定性写入 uncertainty，'
                   '说明边界与影响，不因未披露预测值本身升级。')
+    if _focused(generator, route):
+        example['resolution'] = 'answered'
+        escalation = (
+            'valuation 必须为空。只查能区分两种解释的原件或复算，列关键数字、期间、分母及来源。'
+            '回答后停止，不扩展成整股尽调。resolution 按以下条件选择。'
+            'answered 已回答。bounded 有条件结论，在 impact 写可复算的范围或压力情景与影响，'
+            '在 uncertainty 写缺失证据、验证时点和推翻条件。未来实绩、非公开合同或尚未披露的回款'
+            '不能靠重做研报取得，能回答到边界就选 bounded，保留限制。'
+            '这两类无新增硬限制时填 escalate=false。单项参数或情景调整交终审重新定价。'
+            'material_gap 表示关键事实冲突或缺失导致无法可靠设界，reprice 表示原估值基础失效，'
+            '须独立重建整套估值。后两类或任何硬限制检查升级时均须 escalate=true，并在 impact 写明原因。')
     route_data = task['data_pack_meta'].get('research_route') or {}
     strategy = route_data.get('strategy') or '按冻结方法及持有目的分流'
     return (f"独立补充研究 {task['name']} {task['code']}，截止 {request['valuation_date']}，策略 {strategy}。{job}\n"
@@ -114,9 +131,9 @@ def cited_evidence(note, facts):
 class ReviewRequired(ValueError):
     """The producer explicitly requested a substantive recheck."""
 
-    def __init__(self, note):
+    def __init__(self, note, outcome='producer_escalation'):
         self.outcome = ('risk_check' if any(x != 'no_new_block' for x in note['checks'].values())
-                        else 'producer_escalation')
+                        else outcome)
         super().__init__('升级完整研究，复核以下风险及依据（仅资料）' +
                          json.dumps({k: note[k] for k in ('checks','impact','uncertainty','evidence')},
                                     ensure_ascii=False)[:1800])
@@ -124,13 +141,20 @@ class ReviewRequired(ValueError):
 
 def validate(note, folder, task, bundle, digest, route, cutoff, generator):
     scope = assignment(generator, route)
+    focused = _focused(generator, route)
+    if focused:
+        require(route['review']['kind'] != 'hard_risk', 'hard risk requires full research')
     fields(note, set(TEXT) | {'bundle_sha256', 'checks', 'evidence', 'escalate', 'valuation'} | scope.keys(),
-           'research note')
+           'research note', optional={'resolution'} if focused else set())
     require(note['bundle_sha256'] == digest and all(note[k] == v for k,v in scope.items()),
             'research note assignment or evidence mismatch')
     fields(note['checks'], CONTROLS, 'risk checks')
+    if focused and note.get('resolution') in ('material_gap', 'reprice'):
+        raise ReviewRequired(note, note['resolution'])
     if note['escalate'] is not False or any(x != 'no_new_block' for x in note['checks'].values()):
         raise ReviewRequired(note)
+    if focused:
+        require(note.get('resolution') in ('answered', 'bounded'), 'missing focused review disposition')
     for k in TEXT:
         require(len(string(note[k], k).strip()) >= 8, 'insufficient note analysis: ' + k)
     v = note['valuation']
@@ -232,13 +256,15 @@ def load_results(path, request_path, methods, *, grok_supplement=False):
     require(research_runtime.brief_enabled(plan), 'research note requires frozen v5 plan')
     frozen = dict(briefs=True, earnings_input=runner.scorecard_input(run, snapshot, task, generator),
                   decision_review=runner.research_decision_review.controls(task))
-    require(eligible(frozen, generator, 1, None, False)
+    route = _read(folder.parent,'dsh-review-route.json') if generator == 'dsh' else None
+    if generator == 'dsh':
+        require(_focused(generator, route) == ('triage' in plan), 'wrong note review version')
+    require(eligible(frozen, generator, 1, None, False, route)
             and proc.get('task_id') == task['task_id'] and proc.get('generator') == generator
             and proc.get('attempt') == 1 and proc.get('execution_profile') == plan['profiles'][generator]
             and proc.get('execution_plan_sha256') == snapshot['execution_plan']['sha256']
             and proc.get('status') == 'completed' and proc.get('exit_code') == 0
             and not proc.get('quota_fallback'), 'research note requires frozen v5 execution')
-    route = _read(folder.parent,'dsh-review-route.json') if generator == 'dsh' else None
     payload = regular_bytes(folder, 'jev-runtime-prompt.txt')
     require(proc.get('brief_mode') == assignment(generator, route)['mode']
             and proc.get('jev_runtime_prompt_sha256') == _sha(payload), 'wrong note assignment')

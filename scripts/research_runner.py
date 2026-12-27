@@ -2194,6 +2194,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     route = _synthesis_trigger(run, request, task['task_id'], root)
                     process['dsh_route_seal_sha256'] = route['seal_sha256']
                     process['synthesis_route_sha256'] = sha(encode(route))
+                    if route['review']['schema_version'] == research_runtime.FOCUSED_REVIEW:
+                        process['dsh_triage'] = route['review']['kind']
                     question = route['review']['question']
                     mode = ('构建最强反方论证，并检验反方自身的证据与可证伪条件。'
                             '只作压力测试，不能据此刻意压低或抬高中性估值。'
@@ -2207,7 +2209,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                     process['dsh_route_seal_sha256'] = route['seal_sha256']
                     questions = [research_grok_review.QUESTIONS[reason] for reason in route['reasons']]
                     payload += ('\n独立核查问题\n' + '\n'.join(questions)).encode()
-            brief = not formal_only and research_brief.eligible(frozen, generator, attempt, fallback, grok_recovery)
+            brief = not formal_only and research_brief.eligible(
+                frozen, generator, attempt, fallback, grok_recovery, route)
             upgrading = (attempt == 2 and frozen.get('briefs') and generator in research_brief.FILES
                          and _strict_json((folder.parent/'process.json').read_bytes(), 'first attempt').get('brief_mode'))
             if research_grok_draft.enabled(profile):
@@ -2379,8 +2382,11 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
             if brief:
                 entry = research_brief.accepted(folder, root, request, task, generator, receipt, bundle_path,
                     dependency['bundle']['sha256'], route, started, completed)
-                if generator == 'dsh' and profile.get('tools', {}).get('evidence_context'):
+                if generator == 'dsh':
                     note = _strict_json(_artifact(entry['brief'], root, 'note')[1], 'note')
+                    if 'resolution' in note:
+                        process['brief_resolution'] = note['resolution']
+                if generator == 'dsh' and profile.get('tools', {}).get('evidence_context'):
                     audit = adapter.evidence_citation_audit(folder, research_brief.narrative(note).encode())
                     write_new(folder/'runner/evidence-citations.json', encode(audit))
                     if audit['status'] == 'failed':

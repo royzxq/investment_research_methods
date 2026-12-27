@@ -180,8 +180,9 @@ def stock(task):
                 rows[-1].update(status=process.get('status'), delivery=process.get('brief_mode','full'))
                 if folder.name == 'continuation':
                     rows[-1]['delivery'] = 'continuation'
-                if 'brief_outcome' in process:
-                    rows[-1]['brief_outcome'] = process['brief_outcome']
+                for key in ('brief_outcome', 'brief_resolution', 'dsh_triage'):
+                    if key in process:
+                        rows[-1][key] = process[key]
             t1(stage, folder/'runner', num)
     panel = task/'synthesis'
     attempts = {int(m[1]) for log in panel.glob('triage-*-events.jsonl')
@@ -189,6 +190,13 @@ def stock(task):
     if attempts or (panel/'triage.json').is_file():
         for num in range(1, max(attempts, default=1) + 1):
             record('triage', 'codex', panel, f'triage-{num}-events.jsonl', num)
+        # Associate the final classification only with the accepted triage attempt.
+        try:
+            review = _read(panel/'triage.json')['review']
+            if isinstance(review, dict) and 'kind' in review:
+                rows[-1]['dsh_triage'] = review['kind']
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     for folder in sorted((panel/'decision').glob('attempt-[12]')):
         if not _attempted(folder, _process(folder)):
             continue

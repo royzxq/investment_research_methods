@@ -45,6 +45,8 @@ def _base(path, methods, exchange):
                        run/'framework-snapshot', 'synthesis plan')
     plan = _strict_json(raw, 'synthesis plan')
     ctx['policy'] = plan.get('synthesis')
+    # A replacement DSH already occupies the second seat. It has no third-party dispatch.
+    ctx['triage'] = panel.SCHEMA if 'dsh' in ctx['entries'] else plan.get('triage', panel.SCHEMA)
     require(research_runtime.synthesis_enabled(plan), 'synthesis missing from frozen plan')
     for provider in seal['results']:
         process = seals.read((methods/provider['manifest']).with_name('process.json'))
@@ -65,6 +67,8 @@ def _inputs(entries, methods):
                 dict(valuation=note['valuation'], evidence=research_brief.cited_evidence(note, ids),
                      checks=note['checks']))
             opinions[seat] = dict(role='brief', mode=note['mode'], valuation=note['valuation'])
+            if 'resolution' in note:
+                opinions[seat]['resolution'] = note['resolution']
             continue
         require('t1_review' in entry, 'synthesis requires an audited T1 disposition')
         _, raw = _artifact(entry['price_map'], methods, 'panel price map')
@@ -84,16 +88,20 @@ def _route(ctx, run, methods, *, reviewer=None):
     labels = panel.aliases(reports, seed)
     require(not path.is_symlink() and not receipt.is_symlink(), 'invalid synthesis route')
     saved = seals.read(path) if path.exists() else None
-    if receipt.exists():
+    reuse = receipt.exists()
+    if reuse:
         record = seals.read(receipt)
         fields(record, {'aliases', 'review'}, 'synthesis triage receipt')
         require(record['aliases'] == labels, 'synthesis triage seat mismatch')
         review = record['review']
     else:
         require(reviewer is not None and not path.exists(), 'missing synthesis review')
-        review = panel.review(reports, opinions, seed, *reviewer, usage_dir=receipt.parent)
-        routing.record(receipt, dict(aliases=labels, review=review))
+        review = panel.review(reports, opinions, seed, *reviewer, usage_dir=receipt.parent,
+                              focused=ctx['triage'] == research_runtime.FOCUSED_REVIEW)
     panel.validate(review, reports, opinions, seed)
+    require(review['schema_version'] == ctx['triage'], 'wrong synthesis triage version')
+    if not reuse:
+        routing.record(receipt, dict(aliases=labels, review=review))
     triggered = review['mode'] != 'none'
     require(not triggered or 'dsh' not in opinions, 'fallback DSH cannot also act as a third seat')
     signals = routing.decision(ctx)

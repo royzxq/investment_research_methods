@@ -48,9 +48,75 @@ class SynthesisReviewTests(unittest.TestCase):
         return dict(mode=mode, question=question, reason='初审判断已归档，不能诱导下一次评审。',
                     citations={k: self.statements[v] for k, v in panel.aliases(self.reports, self.seed).items()})
 
-    def run_review(self, cli='fake'):
+    def run_review(self, cli='fake', *, focused=False):
         return panel.review(self.reports, self.opinions, self.seed, cli, 10, self.cancelled,
-                            {'model': 'test-main', 'effort': 'high'})
+                            {'model': 'test-main', 'effort': 'high'}, focused=focused)
+
+    def focused_decision(self, kind):
+        data = self.raw_review('independent')
+        del data['mode']
+        if kind in ('resolved', 'unavailable', 'judgment'):
+            return dict(data, kind=kind, target='none', test='', question='')
+        return dict(data, kind=kind, target='holding',
+                    test='按账龄表重算逾期应收占比，超过约定上限触发持有复评')
+
+    def test_focused_disputes_determine_dispatch_and_preserve_blinding(self):
+        for kind, mode in [('resolved','none'), ('unavailable','none'), ('judgment','none'),
+                           ('disclosure','independent'), ('rebuild','independent'),
+                           ('hard_risk','independent'), ('counter','counter')]:
+            with self.subTest(kind=kind), patch.object(panel.research_quote_review, 'collect_review',
+                                                       return_value=self.focused_decision(kind)) as cli:
+                record = self.run_review(focused=True)
+                self.assertEqual(record['mode'], mode)
+                self.assertEqual(cli.call_count, 1)
+                self.assertEqual(set(cli.call_args.kwargs['output_schema']['required']),
+                                 set(self.focused_decision(kind)))
+                self.assertIn('非公开', cli.call_args.kwargs['prompt'])
+                self.assertIs(panel.validate(record, self.reports, self.opinions, self.seed), record)
+                reports, opinions = self.reports.copy(), self.opinions.copy()
+                if mode != 'none':
+                    reports['dsh'] = self.source('dsh')
+                    opinions['dsh'] = opinions['grok']
+                prompt = panel.final_prompt(reports, opinions, self.seed, record)
+                self.assertNotIn(record['reason'], prompt)
+                if record['test']:
+                    self.assertNotIn(record['test'], prompt)
+                    self.assertIn(record['question'], prompt)
+                with self.assertRaises(ValueError):
+                    panel.validate(dict(record, mode='counter' if mode!='counter' else 'independent'),
+                                   self.reports, self.opinions, self.seed)
+
+    def test_invalid_classification_never_silently_skips_or_dispatches(self):
+        risk = self.focused_decision('hard_risk')
+        skip = self.focused_decision('unavailable')
+        for invalid in [dict(risk, target='valuation'), dict(risk, kind='unknown'), dict(risk, test=''),
+                        dict(risk, test=risk['question']), dict(risk, question=''), dict(risk, mode='none'),
+                        dict(skip, question=risk['question']), dict(skip, test=risk['test']),
+                        dict(skip, target='entry'), self.raw_review('none')]:
+            with self.subTest(invalid=invalid), patch.object(panel.research_quote_review, 'collect_review',
+                                                             return_value=invalid) as cli:
+                with self.assertRaisesRegex(ValueError, 'failed after retry'):
+                    self.run_review(focused=True)
+                self.assertEqual(cli.call_count, 2)
+
+    def test_focused_cli_receives_exact_schema_and_only_blind_materials(self):
+        result = self.focused_decision('rebuild')
+        with tempfile.TemporaryDirectory() as tmp:
+            cli = Path(tmp) / 'review-cli'
+            cli.write_text(
+                '#!/usr/bin/env python3\nimport sys, json\nfrom pathlib import Path\n'
+                'schema = json.loads(Path(sys.argv[sys.argv.index("--output-schema")+1]).read_text())\n'
+                'assert schema["additionalProperties"] is False\n'
+                'assert "hard_risk" in schema["properties"]["kind"]["enum"]\n'
+                'assert set(schema["required"]) == set(' + repr(list(result)) + ')\n'
+                'prompt, text = sys.stdin.read().split("\\n", 1)\n'
+                'assert "unavailable" in prompt and "codex" not in text.lower()\n'
+                'assert set(json.loads(text)["reports"]) == {"A", "B"}\n'
+                'out = Path(sys.argv[sys.argv.index("--output-last-message")+1])\n'
+                'out.write_text(' + repr(json.dumps(result)) + ')\n')
+            cli.chmod(0o700)
+            record = self.run_review(str(cli), focused=True)
+            self.assertEqual((record['mode'], record['kind']), ('independent', 'rebuild'))
 
     def reviewed(self, mode):
         with patch.object(panel.research_quote_review, 'collect_review', return_value=self.raw_review(mode)):

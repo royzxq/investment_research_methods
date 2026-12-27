@@ -125,3 +125,31 @@ class BriefTests(unittest.TestCase):
         for edit in (dict(question='改写问题'),dict(mode='independent'),dict(valuation={'base':2})):
             with self.assertRaises(ValueError):
                 self.check(dict(note,**edit),'dsh')
+
+    def test_focused_dsh_bounds_require_evidence_and_never_cancel_escalation(self):
+        self.route['review'].update(schema_version=runtime.FOCUSED_REVIEW, kind='rebuild',
+                                    mode='independent', test='初审不传递的私人目标')
+        note = self.example('dsh')
+        self.assertEqual(note['resolution'], 'answered')
+        self.check(note,'dsh')
+        bounded = dict(note, resolution='bounded', impact='按 F1 将本期增量应付全扣作为最差边界。',
+                       uncertainty='年报核对期后结算，账期缩短时重算现金压力。')
+        self.check(bounded,'dsh')
+        self.assertNotIn(self.route['review']['test'],
+                         brief.prompt(self.request,self.task,'dsh',self.digest,self.route).decode())
+        for change, expected in [(dict(escalate=True), 'producer_escalation'),
+                                 (dict(resolution='material_gap'), 'material_gap'),
+                                 (dict(resolution='reprice'), 'reprice'),
+                                 *((dict(checks=dict(note['checks'], **{scope:'escalate'})), 'risk_check')
+                                   for scope in brief.CONTROLS)]:
+            with self.subTest(change=change), self.assertRaises(brief.ReviewRequired) as exc:
+                self.check(dict(bounded, **change),'dsh')
+            self.assertEqual(exc.exception.outcome, expected)
+        for change in [dict(resolution=None), dict(resolution='ignore'), dict(evidence=[]),
+                       dict(evidence=['F999']), dict(valuation={}), dict(uncertainty='待核')]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.check(dict(bounded, **change),'dsh')
+        self.route['review']['kind'] = 'hard_risk'
+        self.assertFalse(brief.eligible(dict(briefs=True),'dsh',1,None,False,self.route))
+        with self.assertRaisesRegex(ValueError, 'full research'):
+            self.check(bounded,'dsh')
