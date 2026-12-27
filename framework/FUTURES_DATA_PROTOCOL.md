@@ -114,7 +114,7 @@ python3 scripts/futures_risk.py size-v3 --input risk-request.json
 
 跨期先用`futures_handoff.py`按市场报告/执行审计类型读取明确采纳的路径、哈希、纠错范围与方法版本；审计单独更新不遮蔽前期市场基线，不按最大`-rN`或修改时间选稿。v2 兼容性核有效规则与 strategy/risk 计算依赖，完整文件哈希另留溯源；纯标题/维护说明不自动重置计划。v1 缺依赖身份，须核登记时原件并显式留档迁移，否则仅供历史事实重评。published 消费核当前 HEAD 已提交内容，编排器另核实际 origin/main；损坏不静默回退。
 
-日频与周更都通过`futures_continuity.py`读写同一本地持续采纳存储，冻结引用材料并接续原 ID、原登记/期限、累积纠错及 V 锚/撤回。源 worktree 删除不应丢失这些独有材料；共享存储不作为可丢弃缓存，也不算 Git 发布。候选兼容仍须当前行情、事件与账户重评；历史不兼容记录只作为待重评事实。周更将实际使用的共享材料冻结到正式证据后按已有授权发布，状态引用 PR 未合并不阻断已采纳日志接续。没有对应采纳记录才按严格正式名发现并披露缺口。
+日频与周更都通过`futures_continuity.py`读写同一本地持续采纳存储，冻结引用材料并接续原 ID、原登记/期限、累积纠错及 V 锚/撤回。源 worktree 删除不应丢失这些独有材料；共享存储不作为可丢弃缓存，也不算 Git 发布。候选兼容仍须当前行情、事件与账户重评；历史不兼容记录只作为待重评事实。周更将实际使用的共享材料冻结到正式证据，与日志、交接和框架更新一并提交同一个 PR。人工合并前共享材料仅供本地接续，主线采纳以核验后的 `origin/main` 为准。没有对应采纳记录才按严格正式名发现并披露缺口。
 
 每个necessary unknown写`gap.kind/owner/next_action/due_at`：definition/plan归research，calculation归data_pipeline，account归user，not_published归publisher并附正式发布时间证据。已知fail与unknown同时保留；only_blocker须完整核验。无账户必须null而不是0，不推断实际成交/减仓。
 

@@ -104,7 +104,13 @@ python3 scripts/futures_handoff.py register --as-of YYYY-MM-DD --market-as-of YY
 - 可加 `--change-decision`、`--correction-scope` 和可重复的 `--supersedes <原路径>`，将明确替代范围写清。不因日期新就默认取代所有历史内容。
 - 首次登记拒绝覆盖；修订采纳用 `--replace`，工具先验证旧引用完整并备份旧 manifest。这只是显式修改采纳指针，不覆盖原报告。
 - handoff 的 status=adopted 表示明确选用这些报告，不证明方法已发布生效；scope 仅 local/published。拟议审计保留 proposed_framework_reassessment；其 handoff 仅在更新分支作 local 接续，不覆盖 main 的采纳记录。
-- 完整 publish 的顺序：在实际已采用、canonical 与 HEAD 一致的干净 origin/main 隔离基线上，先按授权提交新原料和本期原框架日志 → register --scope published → 提交 manifest 及必要历史备份并核 published 消费 → 将仅含授权日志、原料和交接的提交安全推送 origin/main 并核远端包含 → 从该基线创建或复用一个 codex/ 更新分支，再写状态片段或方法变更并开单一 PR。非快进先同步复核，绝不强推；失败保存本地产物并报告。仅状态更新复用本期已登记 handoff，有新采纳修订才显式 --replace。未提交的 canonical 状态修改也会阻止 published 登记，不能先弄脏基线再跳过校验；必要时先形成待写片段。
-- 方法 PR 未合并时保留原采用方法与原框架审计；合并采纳后才登记新方法交接。工具的 publication_verified 不能证明远端采用，完成发布后另核实际 main 基线及引用；不为满足接续而跳过 Git 授权。
-- 登记后运行 `python3 scripts/futures_handoff.py check research/futures/weekly/YYYY-MM-DD/YYYY-MM-DD-handoff.json --scope local`，发布消费改为 `--scope published` 并在交接文件提交后检查。结构通过仍不证明行情新鲜、策略收益或交易许可。
-- 将实际采纳的 handoff/锚交付上述共享入口；状态引用 PR 未合并不阻断日志或共享接续。拟议方法材料不覆盖现行方法记录，真实规则改变须重评后明确采纳。
+- 登记后运行 `python3 scripts/futures_handoff.py check research/futures/weekly/YYYY-MM-DD/YYYY-MM-DD-handoff.json --scope local`。结构通过仍不证明行情新鲜、策略收益或交易许可。
+- 实际采纳的 handoff 和锚按上文交付本地共享入口。未合并 PR 中的拟议方法与重评不得覆盖现行方法记录。
+
+## 统一周更发布
+
+1. 仅在获授权的完整 `publish` 中，从最新 `origin/main` 的干净隔离基线创建或复用本期 `codex/` 分支。重跑先核已有分支、PR 和已合并内容，复用匹配提交。基线前进时先同步并核实方法、依赖和输入，变化影响本期结论时重评。
+2. 在同一分支先提交本期原框架日志和实际使用的证据，再运行 `register --scope published`。登记时 canonical 和 helper 必须与采用基线及当前 HEAD 一致，状态片段留待登记后写入。提交 manifest 和必要的历史备份或迁移证据后，用上述 `check` 命令改传 `--scope published` 核对提交。仅状态更新复用本期 handoff，有新采纳修订才显式 `--replace`。
+3. 继续在该分支提交双版状态与必要的适配、同步和重评。只改状态时再核原交接兼容性。方法变化时保留原审计，拟议重评单列，人工合并并确认采纳后才登记新方法交接。核对相对主线的完整文件清单，排除本机私有台账、账户和无关改动。
+4. 只推送该工作分支，将全部提交纳入同一个面向 `main` 的 PR，核实远端分支、PR 目标和提交后附加到当前聊天。禁止直推 `main`、强推、自行合并或启用自动合并。失败保留本地结果，不拆单另发。
+5. PR 待审期间仅按 local 接续已核实的本地材料。`publication_verified` 只验证当前 HEAD。人工合并后再从实际 `origin/main` 核对 manifest、引用哈希、双版正文及方法兼容性，区分原方法历史审计和新方法采纳。
