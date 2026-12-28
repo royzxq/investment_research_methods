@@ -20,7 +20,10 @@ plan 不写台账、不启动研究。run 会真实使用 CLI 账户；默认每
 `python3 -B scripts/research_scheduler.py refresh` 只读预览当前刷新清单。加 `--apply-refresh` 后在队列空闲时持锁重建 `refresh-needed.json` 与 `refresh-audit/YYYY-MM-DD.json`。不执行研究，不改原始队列、写回凭证、已用名额或当天检查标记。定时检查无论是否派发均会更新这两份文件。
 
 - 历史请求有同批或更新估值日的正式写回凭证，或纯候选复核后来明确沿用同一份研究证据时，记为 `retired`。历史纯候选或超龄请求若已暂停监控则记为 `paused`，解除暂停后重新判断。两类均从刷新清单排除，审计文件保留理由与证据。原队列仍保留历史状态，防止旧轮次意外写回。
+- 清仓核销只处理早于今天、无失败记录且唯一来源为 `sell_agent` 的请求。调度器在独立只读进程中复用相邻 `ai_investment` 的持仓校验。要求最后成交日只有卖出，卖出数量按账户和币种与卖出前一日的全部可核收盘持仓相符，卖出结单有已验证覆盖，正式及最新持仓的账户一致且均已归零，且无待确认变动。零股截图、部分卖出、重新持有、账本不完整或读取失败均保留请求。
+- 成交只有日期，同日仅认北京时间 09:00 前的请求。若同一告警在卖出后再次打包，须找回卖出前同一证券、来源和事件证据的原请求，校验原批次及数据包。新包如有清仓当日或之后的持仓凭证，保留请求。审计标记 `retired / position_closed`，保留成交日和结单摘要。后续重建会重新核对，凭证失效时恢复显示。不删除历史记录，不登记研究成功，不改变冷却或配额。
 - `cooldown`、`admission_wait` 和 `pending` 分别表示冷却、准入等待和排队。检查 `next_eligible_at` 和准入决定，冷却到期仅恢复资格。`failed` 和 `stale_input` 分别表示未解决的执行失败和需要核实的历史输入。审计时间取实际汇总时刻。启动前失败即使退回配额、重回队列，仍按失败汇报。无凭证时保留需求。暂停和候选结论不能核销失败、持仓或财报需求。
+- 紫金矿业清仓回放可运行 `../ai_investment/myenv/bin/python -B -m unittest discover -s tests -p test_research_position_exits.py -v`。跨仓用例在临时目录模拟正式成交，不读取实盘持仓。缺少相邻仓库时跳过跨仓用例。
 - 八股离线回放及边界检查可运行 `python3 -B -m unittest discover -s tests -p test_research_refresh.py -v`。
 
 用户确认已手动接手的股票，可在同一 queue 中保存 `manual_holds.json`（`research-manual-holds/v1`）。顶层为 `schema_version` 和 `tasks`；后者按 task_id 映射 `event_key`、`reason`、带时区的 `created_at`。plan/run 均跳过这些证券的同轮信号，包括中断恢复和次日重新抓包；触发证据改变产生新事件后可正常入队。这是人工声明，不代表研究完成，不复用人工报告或伪造封口。格式损坏时停止调度。

@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import csv
+import json
 from datetime import date
+from functools import cache
 from hashlib import sha256
 from pathlib import Path
 
 if __package__:
-    from .research_exchange import SHA256, _strict_json, _timestamp
+    from . import research_position_exits
+    from .research_exchange import SHA256, _strict_json, _timestamp, _validate_request
 else:
-    from research_exchange import SHA256, _strict_json, _timestamp
+    import research_position_exits
+    from research_exchange import SHA256, _strict_json, _timestamp, _validate_request
 
 
 BAD_PROOF = (OSError, ValueError, TypeError, KeyError, AttributeError, csv.Error, RuntimeError)
@@ -123,7 +127,71 @@ def _failed(entry):
     return entry['status'] == 'failed' or 'error' in entry
 
 
-def _history(entry, exchange, methods, now):
+def _exit_evidence(entry, task, exchange, now, proof):
+    """Bind an exit to this exact pre-sale alert, including a stale cache repack."""
+    if not proof or task['sources'] != ['sell_agent']:
+        return None
+    venue, code = entry['task_id'].split('-')
+    if task['code'] != f'{code}.{venue}':
+        return None
+    trigger = task['data_pack_meta']['research_trigger']
+    facts = trigger['evidence']
+    if (set(facts) != {'sell_agent'} or not isinstance(facts['sell_agent'], dict)
+            or not facts['sell_agent'] or facts['sell_agent'].get('ai_call_failed_at')):
+        return None
+    identity = dict(market='HK' if venue == 'HK' else 'A', code=code, sources=task['sources'], evidence=facts)
+    raw = json.dumps(identity, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
+    if sha256(raw).hexdigest() != entry['event_key']:
+        return None
+    closed = date.fromisoformat(proof['closed_on'])
+    if closed > now.date() or (closed == now.date() and now.hour < 9):
+        return None
+
+    # Trades are date-only. A same-day request is unambiguously earlier only
+    # before the trading session. Never use first_seen alone: it spans events.
+    def predates_exit(request):
+        created = _timestamp(request['created_at'], 'request time').astimezone(now.tzinfo)
+        return (created.date() == date.fromisoformat(request['valuation_date'])
+                and (created.date() < closed or created.date() == closed and created.hour < 9))
+
+    # Holding confirmations live outside the event hash. A later confirmed
+    # position takes precedence even if the cached sell alert is identical.
+    original = predates_exit(entry)
+    holding = task['data_pack_meta'].get('holding_proof')
+    if holding is not None:
+        held = date.fromisoformat(holding['held_as_of'])
+        if (holding['code'] != task['code'] or held > date.fromisoformat(entry['valuation_date'])
+                or (not original and held >= closed)):
+            return None
+    if original:
+        return proof
+    first = _timestamp(entry['first_seen'], 'first seen').astimezone(now.tzinfo)
+    if first.date() > closed:
+        return None
+    for path in (exchange/'requests').glob('*/request.json'):
+        try:
+            if not path.resolve().is_relative_to(exchange):
+                continue
+            raw = path.read_bytes()
+            request = _strict_json(raw, path.name)
+            if request['batch_id'] != path.parent.name or not predates_exit(request):
+                continue
+            if date.fromisoformat(request['valuation_date']) < first.date():
+                continue
+            for earlier in request['tasks']:
+                if (earlier['task_id'] == entry['task_id'] and earlier['code'] == task['code']
+                        and earlier['sources'] == task['sources']
+                        and earlier['data_pack_meta']['research_trigger'] == trigger):
+                    # Unlike the queued request this file has no trusted digest.
+                    # Validate the original batch and its packs before using it.
+                    _validate_request(request, path.parent)
+                    return dict(proof, original_request_sha256=sha256(raw).hexdigest())
+        except BAD_PROOF:
+            continue
+    return None
+
+
+def _history(entry, exchange, methods, now, exits):
     # The producer owns these local files. Never infer the AI root for a
     # different exchange layout (e.g. a manual or test exchange).
     if exchange.parts[-3:] != ('investment_rawdata', 'data_packs', 'research_exchange'):
@@ -134,6 +202,11 @@ def _history(entry, exchange, methods, now):
     receipt = _publication(entry, ai, methods, exchange, now)
     if receipt:
         return ('retired', *receipt)
+    if not _failed(entry) and sources == {'sell_agent'}:
+        proof = _exit_evidence(entry, original, exchange, now, exits(ai).get(entry['task_id']))
+        if proof:
+            return 'retired', 'position_closed', proof
+        return None
     # A pause or a later candidate review must not suppress a failure,
     # independent holding trigger, explicit candidate or earnings recovery.
     if (_failed(entry) or not sources
@@ -154,6 +227,14 @@ def _history(entry, exchange, methods, now):
 
 def project(entries, exchange, methods, now, cooldown):
     """Keep unproven items. Recheck evidence each time, including removal of a pause."""
+    entries = list(entries)
+
+    @cache
+    def exits(ai):
+        tasks = [e['task_id'] for e in entries if e['status'] == 'pending'
+                 and e['valuation_date'] < now.date().isoformat() and not _failed(e)]
+        return research_position_exits.read_exits(ai, now, tasks)
+
     pending, items = [], []
     exchange = Path(exchange).resolve()
     for entry in entries:
@@ -163,7 +244,7 @@ def project(entries, exchange, methods, now, cooldown):
         old = entry['valuation_date'] < now.date().isoformat()
         if old:
             try:
-                result = _history(entry, exchange, methods, now)
+                result = _history(entry, exchange, methods, now, exits)
             except BAD_PROOF:
                 result = None
             if result:
