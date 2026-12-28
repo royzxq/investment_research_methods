@@ -15,6 +15,14 @@ plan 不写台账、不启动研究。run 会真实使用 CLI 账户；默认每
 
 台账在 `output/research_queue/state.json`；新增 `last_started` 记录上市证券最近一轮首次启动，兼容原v1台账，不重置已有额度。历史从原runner的已校验请求/claim/process（进程记录缺失时使用entry）迁移，新runner在Popen返回后保存相同的started_at/launched_at，两端同轮取最早可信启动时刻。旧process只有预检started_at时，改以completed_at保守计算，原历史缓存同步向后校正；旧在途或缺进程证据的claim以当前检查时间保持冷却，直到证据补齐。PID证明实际启动，明确pid为空且失败不计冷却；旧一批可延长等待，不能提前准入。plan只在内存迁移，输出 `cooldown_skipped` 与 `next_eligible_at`，run原子保存并写统一日志。`sealed/` 是 ai 消费依据，`refresh-needed.json` 提供延期财报重抓线索。已开始的同批次、同请求任务恢复及双端补完不算新轮、不推进首次启动时刻，恢复时先查原 entry/process/claim；不能确认原进程终止时不重复启动。已有claim但process/PID缺失或仍是starting/pid为空时，会在每日检查与新准入前停止，要求核对尝试目录及实际进程；明确failed/pid为空的预检记录可恢复。一次性队列写盘错误也停止新派发，启动检查间隙取消不把未启动端记成最终失败。坏账或初始化后台账消失拒绝运行，不能删除台账重置额度。需要备份整个 queue、相应 `output/runs/investment` 和正式 `research/investment/companies` 文件。
 
+定时晨检在预留配额前最多等待一次，最长 3 分钟。只考虑在此期间可结束冷却、满足当日准入且按优先级有名额的请求与指定候选。等待在原检查和队列锁内进行，取消时不占用新名额。醒来后重新读取已发布的请求，按真实北京时间检查冷却和准入，保留既有持仓重大财报例外。手工运行和预览均不等待。
+
+`python3 -B scripts/research_scheduler.py refresh` 只读预览当前刷新清单。加 `--apply-refresh` 后在队列空闲时持锁重建 `refresh-needed.json` 与 `refresh-audit/YYYY-MM-DD.json`。不执行研究，不改原始队列、写回凭证、已用名额或当天检查标记。定时检查无论是否派发均会更新这两份文件。
+
+- 历史请求有同批或更新估值日的正式写回凭证，或纯候选复核后来明确沿用同一份研究证据时，记为 `retired`。历史纯候选或超龄请求若已暂停监控则记为 `paused`，解除暂停后重新判断。两类均从刷新清单排除，审计文件保留理由与证据。原队列仍保留历史状态，防止旧轮次意外写回。
+- `cooldown`、`admission_wait` 和 `pending` 分别表示冷却、准入等待和排队。检查 `next_eligible_at` 和准入决定，冷却到期仅恢复资格。`failed` 和 `stale_input` 分别表示未解决的执行失败和需要核实的历史输入。审计时间取实际汇总时刻。启动前失败即使退回配额、重回队列，仍按失败汇报。无凭证时保留需求。暂停和候选结论不能核销失败、持仓或财报需求。
+- 八股离线回放及边界检查可运行 `python3 -B -m unittest discover -s tests -p test_research_refresh.py -v`。
+
 用户确认已手动接手的股票，可在同一 queue 中保存 `manual_holds.json`（`research-manual-holds/v1`）。顶层为 `schema_version` 和 `tasks`；后者按 task_id 映射 `event_key`、`reason`、带时区的 `created_at`。plan/run 均跳过这些证券的同轮信号，包括中断恢复和次日重新抓包；触发证据改变产生新事件后可正常入队。这是人工声明，不代表研究完成，不复用人工报告或伪造封口。格式损坏时停止调度。
 
 `config/research_candidates.json` 保存人工指定的调研候选及北京时间 `research_on`。05:00 晨检先用 `ai_investment` 的同一数据包构建器抓取当日候选，再按清单顺序优先领取成功交接的证券。候选与原信号共用每日 5 只及 7 天冷却。抓包失败按股记录，原队列继续运行；手动 `run` 可在同一估值日补抓尚未交接且仍满足门禁的候选。候选研究保留正式报告与独立的 `candidate-sealed/` 封口，供本地查阅。
