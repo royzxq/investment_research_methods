@@ -168,6 +168,24 @@ def _r14_files(methods, task, cutoff, reports, aliases, entries=None):
     return files
 
 
+def _peer_controls(reports, opinions, aliases):
+    """Only exact, anonymous, active obligations from the sealed full panel."""
+    peers = {}
+    for side in sorted(aliases):
+        seat = aliases[side]
+        if opinions[seat].get('role') == 'brief':
+            continue
+        audit = report.runner.research_consistency.extract_audit(reports[seat])
+        for rule in audit['constraints']:
+            if (rule['status'] not in ('blocking', 'unknown') or rule in peers.values()
+                    or rule['id'] == report.runner.research_consistency.PUBLICATION_PRICE_ID
+                    or rule != panel._blind(rule) or re.search(
+                        r'P[12]|T1|V50|股价|报价|目标价|买入价|卖出价|元/股|https?://|(?:[.]?[.]/|[A-Z]:\\)', panel._json(rule), re.I)):
+                continue
+            peers[f'peer-{len(peers)+1}'] = rule
+    return peers
+
+
 def _materials(ctx, run, methods, supplement):
     route = _route(ctx, run, methods)
     task = route['task_id']
@@ -189,8 +207,12 @@ def _materials(ctx, run, methods, supplement):
         require(supplement is None, 'unexpected third opinion')
     reports, opinions = _inputs(entries, methods)
     seed = ctx['base_sha256']
-    prompt = panel.final_prompt(reports, opinions, seed, route['review'])
     aliases = panel.aliases(reports, seed)
+    prompt = panel.final_prompt(reports, opinions, seed, route['review'])
+    if 'control_reviews' in report.runner._verified_snapshot(run)[1]:
+        peers = _peer_controls(reports, opinions, aliases)
+        marker = report.preflight.SYNTHESIS_MARKER
+        prompt = prompt.replace(marker, report.PEERS + panel._json(peers) + marker, 1)
     files = _r14_files(methods, task, ctx['request']['valuation_date'], reports, aliases, entries)
     return prompt, third, aliases, files
 
