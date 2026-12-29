@@ -71,7 +71,7 @@ def final_reports(prompt):
     return bodies
 
 
-def inputs(request, task, frozen, digest):
+def inputs(request, task, frozen, digest, *, synthesis=False):
     """Project only existing stock-local facts, own baseline and method bindings."""
     market = task['data_pack_meta'].get('market_data') or {}
     anchor = dict(trade_date=market.get('trade_date'), latest=dict(close=(market.get('latest') or {}).get('close')))
@@ -82,6 +82,11 @@ def inputs(request, task, frozen, digest):
                                                 'research_baseline', 'targets', 'earnings_input',
                                                 'd5_instances', 'ai_watchlist', 'delivery')},
                 digest=digest)
+    catalog = frozen.get('control_catalog')
+    if catalog is not None:
+        if not synthesis and catalog['peers']:
+            raise ValueError('peer references are restricted to synthesis')
+        data['frozen']['control_catalog'] = catalog
     return json.dumps(data, ensure_ascii=False, allow_nan=False, sort_keys=True).encode()
 
 

@@ -29,6 +29,8 @@ import time
 from zoneinfo import ZoneInfo
 
 try:
+    from . import research_control_inputs, research_control_review
+    from .research_control_inputs import control_catalog
     from .dividend_data import validate_route
     from .investment_maintenance import check_adoption_lifecycle, method_fingerprint, select_adopted, validate_handoff
     from .research_exchange import (
@@ -43,6 +45,8 @@ try:
     from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
     from . import research_harness, research_runtime, research_brief, research_shared_evidence, research_dsh_metrics, research_grok_draft, research_grok_review
 except ImportError:
+    import research_control_inputs, research_control_review
+    from research_control_inputs import control_catalog
     from dividend_data import validate_route
     from investment_maintenance import check_adoption_lifecycle, method_fingerprint, select_adopted, validate_handoff
     from research_exchange import (
@@ -128,6 +132,9 @@ def validate_research_report(report, price, frozen, request, root, *, new_delive
     if frozen['earnings_input'] is not None:
         earnings_scorecard.validate_report(report, frozen['earnings_input'], request['batch_id'], price)
     contract = frozen['delivery']
+    if frozen.get('control_catalog') is not None or research_control_review.VERSION in report:
+        research_control_review.validate(report, research_consistency.extract_audit(report),
+                                         frozen.get('control_catalog'))
     return research_consistency.validate_report(report, price, root=root, new_delivery=new_delivery,
         d5_instances=frozen['d5_instances'], decision_review=frozen.get('decision_review'),
         expected_baseline=frozen['research_baseline'], expected_schema=frozen['research_validation'],
@@ -841,6 +848,11 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
                     (folder / target).chmod(0o444)
                     baselines[key] = dict(path=target, sha256=sha(raw), original_path=original)
         document['research_baselines'] = baselines
+        if (delivery == FORECAST_CONTRACT and legacy_inputs is None
+                and set(research_request['generators']) <= {'codex', 'dsh'}):
+            controls = research_control_inputs.freeze(folder, root, research_request, write_new)
+            if controls is not None:
+                document['control_reviews'] = controls
     write_new(folder / 'manifest.json', encode(document))
     (folder / 'manifest.json').chmod(0o444)
     return document
@@ -935,6 +947,11 @@ def _verified_snapshot(run):
             document['review_checklist'] != research_review_inputs.VERSION
             or 'review_guidance' not in document or not document.get('maintenance')):
         raise ValueError('unsupported stock review checklist in snapshot')
+    if ('control_reviews' in document) != (folder/'control-priors').exists():
+        raise ValueError('control review snapshot mismatch')
+    if 'control_reviews' in document and (contract != FORECAST_CONTRACT
+            or document['origin'] != 'prepared' or document['control_reviews'].get('version') != research_control_review.VERSION):
+        raise ValueError('unsupported control review snapshot')
     research_shared_evidence.enabled(document)
     if document.get('research_validation') not in (None, *research_consistency.SUPPORTED_SCHEMAS):
         raise ValueError('unsupported prepared research validation contract')
@@ -1048,6 +1065,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                  review_guidance=snapshot.get('review_guidance'),
                                  review_checklist=checklist,
                                  single_copy_inputs=single_copy_inputs)
+            prompt = research_control_inputs.bind(prompt, snapshot, task)
             if (input_folder / 'prompt.txt').read_bytes() != prompt:
                 raise ValueError(f"prepared prompt mismatch: {task['task_id']} {generator}")
             record = _strict_json((input_folder / 'input.json').read_bytes(), 'input record')
@@ -1074,6 +1092,8 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
                                                          ai_watchlist=ai_watchlist,
                                                          execution_profile=research_runtime.profile_for_plan(runtime_plan, generator),
                                                          execution_plan_sha256=(snapshot.get('execution_plan') or {}).get('sha256'))
+            if 'control_reviews' in snapshot:
+                verified[task['task_id'], generator]['control_catalog'] = control_catalog(run, snapshot, task, generator)
     return request, raw, packs, verified
 
 
@@ -1131,6 +1151,7 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
                              evidence_workflow=snapshot.get('evidence_workflow'),
                              single_copy_inputs=snapshot.get('single_copy_inputs', False))
         folder = run / 'execution' / task['task_id'] / generator
+        prompt = research_control_inputs.bind(prompt, snapshot, task)
         write_new(folder / 'prompt.txt', prompt)
         write_new(folder / 'targets.json', encode(targets))
         write_new(folder / 'input.json', encode(input_record(request, raw, task, generator, prompt, frameworks, targets)))
@@ -1203,6 +1224,11 @@ def _recovery_inputs(request, raw, packs, parent_run, root):
             raise ValueError('recovery snapshot dependency path collision')
         files[relative] = body
 
+    if 'control_reviews' in snapshot:
+        entries = {t['task_id']: snapshot['control_reviews']['entries'][t['task_id']] for t in request['tasks']}
+        inherited['control_reviews']['entries'] = entries
+        for entry in entries.values():
+            copy_artifact(entry, 'parent control prior')
     if scorecard_enabled(delivery_contract(snapshot), 'dsh'):
         references = {}
         for task in request['tasks']:
@@ -1296,6 +1322,7 @@ def prepare_recovery_request(request_path, parent_run, root=ROOT):
                              evidence_workflow=snapshot.get('evidence_workflow'),
                              single_copy_inputs=snapshot.get('single_copy_inputs', False))
         folder = run / 'execution' / task['task_id'] / 'dsh'
+        prompt = research_control_inputs.bind(prompt, snapshot, task)
         write_new(folder / 'prompt.txt', prompt)
         write_new(folder / 'targets.json', encode(targets))
         write_new(folder / 'input.json', encode(input_record(request, raw, task, 'dsh', prompt, frameworks, targets)))
@@ -2093,6 +2120,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],
                                       evidence_workflow=frozen['evidence_workflow'], ai_watchlist=frozen['ai_watchlist'],
                                       single_copy_inputs=frozen['single_copy_inputs'])
+                if 'control_catalog' in frozen:
+                    payload = research_control_inputs.bind(payload, snapshot_hashes(run)[1], task)
                 first = execution_folder(run, task, generator)
                 prior_path = owned_path(root, first/'entry.json')
                 if prior_path.is_symlink():
@@ -2463,6 +2492,8 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                 # after research, before anything can reach company discovery.
                 _, _, _, rechecked = verify_prepared(run, request_raw, root, include_supplement=generator == 'grok')
                 final_profile = rechecked[(task['task_id'], generator)]
+                if final_profile.get('control_catalog') != frozen.get('control_catalog'):
+                    raise ValueError('frozen control review changed during research')
                 if final_profile['decision_review'] != frozen['decision_review']:
                     raise ValueError('frozen decision review changed during research')
                 if final_profile['earnings_input'] != frozen['earnings_input']:
