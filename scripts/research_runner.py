@@ -36,7 +36,7 @@ try:
         _strict_json, _validate_request, load_results,
     )
     from .research_paths import company_path, company_runs, refresh_company_index
-    from . import research_review_inputs, research_decision_review
+    from . import research_review_inputs, research_decision_review, research_thesis
     from .research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -50,7 +50,7 @@ except ImportError:
         _strict_json, _validate_request, load_results,
     )
     from research_paths import company_path, company_runs, refresh_company_index
-    import research_review_inputs, research_decision_review
+    import research_review_inputs, research_decision_review, research_thesis
     from research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
@@ -375,7 +375,7 @@ def make_legacy_prompt(request, task, generator, pack, root, frameworks, targets
 def make_prompt(request, task, generator, pack, root, frameworks, targets, attempt=1,
                 *, snapshot=True, maintenance=None, research_validation=None, research_baseline=None,
                 delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False,
-                d5_instances=False, review_guidance=None, review_checklist=None, decision_review=None):
+                d5_instances=False, review_guidance=None, review_checklist=None, decision_review=None, thesis_note=""):
     delivery = NEW_CONTRACT if delivery is None else delivery
     if review_guidance is not None and (review_guidance != REVIEW_GUIDANCE or delivery != FORECAST_CONTRACT):
         raise ValueError('unsupported stock review guidance')
@@ -584,6 +584,7 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
                            f"--as-of {request['valuation_date']} --currency {currency} --table 生成的整段原样放在价格节复算表前。\n")
             prefix += f'本批 research_consistency.py check 另加 --decision-review --t1-selection{flag}。仅check用此参数。\n'
     prefix += review_instructions(review_guidance)
+    prefix += thesis_note
     prefix += research_review_inputs.instructions(review_checklist, task, generator)
     if scorecard_enabled(delivery, generator):
         input_path = (Path(root).resolve()/'output/runs/investment'/request['valuation_date']/request['batch_id']
@@ -773,6 +774,15 @@ def write_framework_snapshot(run, contents, root, as_of, *, legacy_inputs=None, 
             document['review_guidance'] = REVIEW_GUIDANCE
             if maintenance is not None:
                 document['review_checklist'] = research_review_inputs.VERSION
+    if delivery == FORECAST_CONTRACT and research_runtime.synthesis_enabled(runtime_plan):
+        entries = {}
+        for task in research_request['tasks']:
+            relative = 'synthesis-priors/' + task['task_id'] + '.json'
+            data = encode(research_thesis.freeze(root, research_request, task))
+            write_new(folder/relative, data)
+            (folder/relative).chmod(0o444)
+            entries[task['task_id']] = dict(path=relative, sha256=sha(data))
+        document['thesis_reviews'] = dict(version=research_thesis.VERSION, entries=entries)
     if runtime_plan is not None:
         plan_raw = research_runtime.canonical_bytes(runtime_plan)
         write_new(folder / research_runtime.PLAN_FILENAME, plan_raw)
@@ -966,6 +976,20 @@ def planned_generators(request, plan):
     return list(plan['profiles']) if plan is not None else request['generators']
 
 
+def thesis_input(run, snapshot, task, generator):
+    if generator != 'codex' or 'thesis_reviews' not in snapshot:
+        return None
+    group = snapshot['thesis_reviews']
+    if group.get('version') != research_thesis.VERSION:
+        raise ValueError('unsupported thesis review snapshot')
+    ref = group['entries'][task['task_id']]
+    _, raw = _artifact(ref, run/'framework-snapshot', 'synthesis prior')
+    prior = _strict_json(raw, 'synthesis prior')
+    if prior['code'] != task['code']:
+        raise ValueError('wrong frozen synthesis prior')
+    return prior
+
+
 def verify_prepared(run, original_raw, root, *, include_supplement=False):
     request, raw, packs = read_request(run / 'request.json')
     if raw != original_raw:
@@ -1013,8 +1037,10 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             ai_watchlist = (snapshot.get('ai_watchlists') or {}).get(task['task_id'])
             earnings_input = scorecard_input(run, snapshot, task, generator)
             checklist = research_review_inputs.for_task(reviews, task['task_id'], generator, baseline)
+            thesis = thesis_input(run, snapshot, task, generator)
+            note = research_thesis.evidence_prompt(thesis)
             prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
-                                 frameworks, targets, maintenance=snapshot.get('maintenance'),
+                                 frameworks, targets, thesis_note=note, maintenance=snapshot.get('maintenance'),
                                  research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                                  ai_watchlist=ai_watchlist, evidence_workflow=snapshot.get('evidence_workflow'),
                                  d5_instances=d5_instances,
@@ -1030,6 +1056,7 @@ def verify_prepared(run, original_raw, root, *, include_supplement=False):
             if _strict_json((folder / 'receipt-schema.json').read_bytes(), 'receipt schema') != receipt_schema(request, task, generator, targets):
                 raise ValueError('prepared receipt schema mismatch')
             verified[(task['task_id'], generator)] = dict(prompt=prompt, frameworks=frameworks, earnings_input=earnings_input,
+                                                         thesis_note=note, thesis=thesis,
                                                          d5_instances=d5_instances,
                                                          authoring_aids=snapshot.get('authoring_aids'),
                                                          decision_review=prior,
@@ -1089,13 +1116,16 @@ def prepare_request(request_path, root=ROOT, *, runtime_config=None):
         if baseline is not None:
             baseline = dict(report_path=(run / 'framework-snapshot' / baseline['path']).relative_to(Path(root).resolve()).as_posix(),
                             sha256=baseline['sha256'])
+        checklist = research_review_inputs.for_task(reviews, task['task_id'], generator, baseline)
+        thesis = thesis_input(run, snapshot, task, generator)
+        note = research_thesis.evidence_prompt(thesis)
         prompt = make_prompt(request, task, generator, packs[task['task_id']], root,
                              frameworks, targets, maintenance=snapshot.get('maintenance'),
-                             d5_instances=d5_instances,
+                             d5_instances=d5_instances, thesis_note=note,
                              decision_review=research_decision_review.for_task(
                                  contents[FRAMEWORKS[0]], task, snapshot, request['valuation_date']),
                              review_guidance=snapshot.get('review_guidance'),
-                             review_checklist=research_review_inputs.for_task(reviews, task['task_id'], generator, baseline),
+                             review_checklist=checklist,
                              research_validation=snapshot.get('research_validation'), research_baseline=baseline, delivery=delivery_contract(snapshot),
                              ai_watchlist=(snapshot.get('ai_watchlists') or {}).get(task['task_id']),
                              evidence_workflow=snapshot.get('evidence_workflow'),
@@ -1148,6 +1178,7 @@ def _recovery_inputs(request, raw, packs, parent_run, root):
         profiles={'dsh': research_runtime.profile_for_plan(parent_plan, 'dsh')}), request, raw)
     plan_raw = research_runtime.canonical_bytes(plan)
     inherited = deepcopy(snapshot)
+    inherited.pop('thesis_reviews', None)  # DSH-only recovery never issues a synthesis.
     if 'ai_watchlists' in snapshot:
         inherited['ai_watchlists'] = {t['task_id']: snapshot['ai_watchlists'][t['task_id']] for t in request['tasks']
                                      if t['task_id'] in snapshot['ai_watchlists']}
@@ -2056,7 +2087,7 @@ def execute_task(run, request, request_raw, task, generator, cli, root, timeout,
                                       d5_instances=frozen['d5_instances'],
                                       decision_review=frozen.get('decision_review'),
                                       review_guidance=frozen['review_guidance'],
-                                      review_checklist=frozen['review_checklist'],
+                                      review_checklist=frozen['review_checklist'], thesis_note=frozen.get('thesis_note', ''),
                                       maintenance=frozen['maintenance'],
                                       research_validation=frozen['research_validation'],
                                       research_baseline=frozen['research_baseline'], delivery=frozen['delivery'],

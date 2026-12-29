@@ -77,6 +77,8 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
             helpers.append('research_t1_claims')
     if retry:
         ledger = _strict_json(regular_bytes(folder.parent, 'runner/workspace-inputs.json'), 'original workspace inputs')
+    if synthesis and frozen.get('thesis') is not None:
+        helpers.append('research_thesis')
     for module in helpers:
         name = module + '.py'
         if retry:
@@ -94,7 +96,10 @@ def stock_workspace(run, folder, root, task, frozen, bundle, digest, write_new, 
         raw = research_grok_preflight.inputs(request, task, frozen, digest)
         if synthesis:
             # Only the runner selects this role. The model's draft never chooses its identity.
-            raw = json.dumps(dict(json.loads(raw), synthesis=True), ensure_ascii=False, sort_keys=True).encode()
+            data = dict(json.loads(raw), synthesis=True)
+            if frozen.get('thesis') is not None:
+                data['frozen']['thesis'] = frozen['thesis']
+            raw = json.dumps(data, ensure_ascii=False, sort_keys=True).encode()
         hashes[name] = hashlib.sha256(raw).hexdigest()
         if retry:
             if ledger.get(name) != hashes[name] or regular_bytes(workspace, name) != raw:
@@ -472,6 +477,15 @@ def _assemble(raw, folder, root, request, task, frozen, bundle_path, digest, fai
     sections = draft['sections']
     if not isinstance(sections, list) or len(sections) != 9 or not all(isinstance(x, str) and x.strip() for x in sections):
         raise ValueError('Grok draft requires nine nonempty research sections')
+    if synthesis and frozen.get('thesis') is not None:
+        if __package__:
+            from . import research_thesis
+        else:
+            import research_thesis
+        try:
+            research_thesis.render(sections, frozen['thesis'], draft['earnings']['forecasts'])
+        except FIELD_ERRORS as exc:
+            failures.append(f'thesis: {exc}')
     sections[0] += '\n\n冻结批次 ' + request['batch_id'] + '。行情包 ' + task['data_pack']['sha256'] + '。共享事实包 ' + digest + '。\n\n'
     sections[0] += '\n'.join(f'- {k} `{v}`' for k, v in frozen['frameworks'].items())
     # These blocks have independent validators. Send their failures back together.

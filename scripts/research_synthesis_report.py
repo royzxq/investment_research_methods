@@ -29,6 +29,7 @@ def _instructions(request, task, frozen, digest, reports):
     steps = runner.research_decision_review.instructions(prior).replace('Grok放进', '复算表放进')
     steps += runner.review_instructions(frozen.get('review_guidance'), scoped=True)
     steps += runner.research_review_inputs.instructions(frozen.get('review_checklist'), task, 'codex')
+    steps += runner.research_thesis.instructions(frozen.get('thesis'))
     check = ('python3 -B research_grok_preflight.py agent/grok-draft.json' if (prior or {}).get('delivery_preflight')
              else 'python3 -B research_control_links.py agent/grok-draft.json')
     return (
