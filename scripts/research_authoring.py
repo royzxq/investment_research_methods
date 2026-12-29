@@ -176,6 +176,10 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
         if name in frozen['frameworks']:
             path, raw = _artifact(dict(path=name, sha256=frozen['frameworks'][name]), method, 'authoring method')
             reading.extend(['', f'## {role} · {path}', '', section_index(raw.decode('utf-8'))])
+    catalog = frozen.get('control_catalog')
+    if catalog is not None:
+        files['control-catalog.json'] = catalog
+        files['audit.json']['control_review'] = {}
     for name, value in files.items():
         write_new(dest/name, (json.dumps(value, ensure_ascii=False, indent=2, default=str) + '\n').encode())
     write_new(dest/'reading.md', ('\n'.join(reading) + '\n').encode())
@@ -210,6 +214,17 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
         guide = guide.replace(invocation + ' ', invocation + review_option + ' ')
         guide += ('\n本次按提示在价格节附 stock-review-v1 复算表。render 不替你填写。'
                   'check 核本端表，另按共同清单逐项检查，发布前会用冻结输入复核全部旧限制。\n')
+    if catalog is not None:
+        if __package__:
+            from . import research_control_review as review
+        else:
+            import research_control_review as review
+        option = ' --control-catalog ' + shlex.quote(str(dest/'control-catalog.json'))
+        guide = guide.replace(' --audit ', option + ' --audit ').replace(' check' + d5_option +
+            review_option + ' --report ', ' check' + d5_option + review_option + option + ' --report ')
+        guide += '\n' + review.instructions()
+        render_option += option
+        review_option += option
     bindings = dict(attempt=folder, scratch=folder/'agent', forms=dest, generator=generator,
                     report=staged/frozen['targets']['report_path'], price=staged/frozen['targets']['price_map_path'])
     assignments = '\n'.join(f'{key}={shlex.quote(str(value))}' for key, value in bindings.items())
@@ -221,6 +236,8 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
     if folder.name == 'retry-1':
         research_note = ('按首次失败反馈接续本轮同端草稿和核验记录，在本次尝试的路径提交修订。'
                          '格式修正沿用已核实的研究依据；草稿缺失或研究本身有缺口时，按冻结原件和原技能补齐。')
+    if catalog is not None:
+        research_note += '请读取本端 control-catalog.json。' + review.instructions()
     return (f'\n本轮底稿目录 {dest}。reading.md 可定位冻结原文。{research_note}\n'
             '新建底稿时将 price-input.json、audit.json、acceptance.json 复制到本次 agent/ 再填。'
             'null 是待填项，按实际证据决定合法空值。数组中的样板行按事实增删。选择适用模型，从 valuation-models.json '

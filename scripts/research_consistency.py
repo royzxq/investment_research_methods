@@ -875,6 +875,12 @@ def isolate_report(report, document, *, root=None, exact=False):
     else:
         rule['effect'] = 'freeze'
         audit['release_all_of'].append('METHOD_COMPATIBILITY')
+    if 'control-review/v1' in report:
+        if __package__:
+            from . import research_control_review
+        else:
+            import research_control_review
+        report = research_control_review.add_isolation(report, rule)
     audit['constraints'].append(rule)
     pattern = re.escape(START) + r'.*?' + re.escape(END)
     replacement = START + '\n```json\n' + encode_audit(audit, exact=exact) + '\n```\n' + END
@@ -902,12 +908,40 @@ def render_report_block(audit, document, *, root=None, d5_instances=False, value
             + '\n```\n' + END + '\n\n</details>\n')
 
 
+def published_control_review(report, *, root, task, request, role):
+    """Accept old seals; require the review when the original stock input was marked."""
+    root = Path(root).resolve()
+    run = root/'output/runs/investment'/request['valuation_date']/request['batch_id']
+    manifest = run/'framework-snapshot/manifest.json'
+    if not manifest.is_file() or 'control_reviews' not in load_json(manifest):
+        require('control-review/v1' not in report and not (manifest.parent/'control-priors').exists(),
+                'control review missing frozen input')
+        return None
+    if __package__:
+        from . import research_runner as runner, research_control_review as review
+    else:
+        import research_runner as runner, research_control_review as review
+    require(run.resolve() == run and run.is_relative_to(root), 'control review outside run')
+    checked, _, _, prepared = runner.verify_prepared(
+        run, (run/'request.json').read_bytes(), root, include_supplement=True)
+    generator = 'codex' if role == 'synthesis' else role
+    require(checked == request and task in checked['tasks'] and (task['task_id'], generator) in prepared,
+            'control review request mismatch')
+    if role == 'synthesis':
+        # load_synthesis has already replayed the exact anonymous input table.
+        catalog = runner.control_catalog(run, runner.snapshot_hashes(run)[1], task, role)
+    else:
+        catalog = prepared[task['task_id'], role]['control_catalog']
+    return review.validate(report, extract_audit(report), catalog, verified_peers=role == 'synthesis')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('check', 'render', 'claims'))
     parser.add_argument('--price-map', type=Path)
     parser.add_argument('--report', type=Path)
     parser.add_argument('--audit', type=Path)
+    parser.add_argument('--control-catalog', type=Path, help='frozen authoring input for control-review/v1')
     parser.add_argument('--acceptance', type=Path, help='new evidence/recovery JSON, render only')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--require-lifecycle', action='store_true', help='new controls semantics; legacy check remains readable')
@@ -926,9 +960,19 @@ def main(argv=None):
     parser.add_argument('--expected-schema', choices=sorted(SUPPORTED_SCHEMAS), help='enforce frozen audit version')
     args = parser.parse_args(argv)
     try:
+        if args.control_catalog:
+            if __package__:
+                from . import research_control_review as review
+            else:
+                import research_control_review as review
+            catalog = load_json(args.control_catalog)
         if args.command == 'claims':
             require(args.audit is not None, 'claims requires --audit')
-            rules = load_json(args.audit)['constraints']
+            draft = load_json(args.audit)
+            if args.control_catalog:
+                review.assemble(draft, catalog)
+            require('control_review' not in draft, 'references require --control-catalog')
+            rules = draft['constraints']
             print(json.dumps({r['id']:constraint_claim_sha256(r) for r in rules}, ensure_ascii=False))
             return
         require(args.price_map is not None, 'check/render requires --price-map')
@@ -942,6 +986,8 @@ def main(argv=None):
             require(args.report is not None, 'check requires --report')
             prior = None
             report = args.report.read_text()
+            if args.control_catalog:
+                review.validate(report, extract_audit(report), catalog)
             if __package__:
                 from . import research_decision_review, research_exchange
             else:
@@ -999,6 +1045,7 @@ def main(argv=None):
         else:
             require(args.audit is not None, 'render requires --audit')
             audit = load_json(args.audit)
+            block = review.assemble(audit, catalog) if args.control_catalog else ''
             values = {}
             rendered = render_report_block(audit, document, root=args.root, d5_instances=args.d5_instances,
                                            exact=args.delivery_preflight, values_out=values)
@@ -1015,7 +1062,7 @@ def main(argv=None):
                     import research_acceptance
                 rendered += '\n\n' + research_acceptance.render_block(
                     load_json(args.acceptance), audit, root=args.root, numeric_review=args.numeric_review)
-            print(rendered)
+            print(rendered + ('\n\n' + block if block else ''))
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, 'Research consistency failed: ' + str(exc) + '\n')
 
