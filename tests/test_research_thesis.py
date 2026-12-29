@@ -98,6 +98,35 @@ class ThesisTests(unittest.TestCase):
         self.assertNotIn('支持', thesis.evidence_prompt(result))
         self.assertIn('支持', thesis.instructions(result))
 
+    def test_leading_evidence_guidance_only_reaches_final_review_with_thesis(self):
+        from scripts import research_synthesis_report as synthesis
+        task = dict(self.task, name='样本', data_pack={'path':'pack.md'})
+        frozen = dict(decision_review=None, ai_watchlist=None, research_baseline=None)
+
+        def prompt():
+            return synthesis._instructions(self.req, task, frozen, 'a'*64, ['A', 'B']).decode()
+
+        self.assertNotIn('领先经营证据', prompt())
+        frozen['thesis'] = self.initial
+        instructions = prompt()
+        for required in ('领先经营证据', '本轮同证券同口径', '不为此增删或改写监控',
+                         '后续财务验证', '未披露不等于证伪'):
+            self.assertIn(required, instructions)
+        self.assertNotIn('领先经营证据', thesis.evidence_prompt(self.initial))
+
+    def test_monthly_evidence_does_not_replace_financial_test_or_enter_primary_prompt(self):
+        first = self.issue(self.initial, '新假设 H1｜运力扩张能带动收入。OPS_RPK 连续两月运量增速低于运力且客座率同比降则下修运量，'
+                           '量价齐升才支持增长，年报核集团全年收入｜annual｜下一份月度运营公告｜旅客周转量')
+        second = self.issue(first, '复评假设 H1｜未决｜保留｜运量增长但票价尚未披露｜维持收入待核｜'
+                            '2026年报｜营业收入', '2027-01-01')
+        self.assertEqual(first['active']['H1']['origin'], second['active']['H1']['origin'])
+        self.assertIn('245亿元', second['active']['H1']['origin'])
+        self.assertIn('2026年报', thesis.evidence_prompt(second))
+        for text in ('OPS_RPK', '旅客周转量', '量价齐升'):
+            self.assertNotIn(text, thesis.evidence_prompt(first))
+            self.assertNotIn(text, thesis.evidence_prompt(second))
+            self.assertIn(text, thesis.instructions(second))
+
     def test_unreviewed_metric_text_is_reserved_for_final_review(self):
         prior = self.issue(self.initial, NEW)
         for metric in ('利润翻倍', '毛利率走弱', '现金流转负', '分红腰斩', '看好公司股价', '海外专科门诊量'):
