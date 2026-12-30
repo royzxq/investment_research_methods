@@ -222,7 +222,7 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
         option = ' --control-catalog ' + shlex.quote(str(dest/'control-catalog.json'))
         guide = guide.replace(' --audit ', option + ' --audit ').replace(' check' + d5_option +
             review_option + ' --report ', ' check' + d5_option + review_option + option + ' --report ')
-        guide += '\n' + review.instructions()
+        guide += '\n' + review.instructions(catalog)
         render_option += option
         review_option += option
     bindings = dict(attempt=folder, scratch=folder/'agent', forms=dest, generator=generator,
@@ -237,7 +237,7 @@ def prepare(folder, root, run, staged, request, task, generator, frozen, write_n
         research_note = ('按首次失败反馈接续本轮同端草稿和核验记录，在本次尝试的路径提交修订。'
                          '格式修正沿用已核实的研究依据；草稿缺失或研究本身有缺口时，按冻结原件和原技能补齐。')
     if catalog is not None:
-        research_note += '请读取本端 control-catalog.json。' + review.instructions()
+        research_note += '请读取本端 control-catalog.json。' + review.instructions(catalog)
     return (f'\n本轮底稿目录 {dest}。reading.md 可定位冻结原文。{research_note}\n'
             '新建底稿时将 price-input.json、audit.json、acceptance.json 复制到本次 agent/ 再填。'
             'null 是待填项，按实际证据决定合法空值。数组中的样板行按事实增删。选择适用模型，从 valuation-models.json '

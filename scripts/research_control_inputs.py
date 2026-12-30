@@ -32,11 +32,44 @@ def _rules(raw, task, role, until):
     return rules
 
 
+def _review_groups(data):
+    """Only project a complete partition of an existing row. Never infer membership."""
+    hints = data.get('review_groups', [])
+    if not isinstance(hints, list):
+        return {}
+    rows = {(r['id'], r['scope']): r for r in data['constraints']}
+    result = {}
+    for hint in hints:
+        if (not isinstance(hint, dict) or set(hint) != {'id', 'scope', 'groups', 'conflict'}
+                or not isinstance(hint['id'], str) or not hint['id'].startswith('R6_')
+                or hint['scope'] not in ('entry', 'add') or type(hint['conflict']) is not bool):
+            return {}
+        key = hint['id'], hint['scope']
+        row = rows.get(key)
+        groups = hint['groups']
+        if (not row or key in result or row['covered'] or row.get('stage', '') is not None
+                or not isinstance(groups, list) or not groups
+                or not all(isinstance(g, list) and g and all(isinstance(c, str) for c in g) for g in groups)
+                or not any(len(g) > 1 for g in groups)):
+            return {}
+        indices = {c:i for i,c in enumerate(row['claims'], 1)}
+        if (len(indices) != len(row['claims'])
+                or sorted(c for g in groups for c in g) != sorted(indices)):
+            return {}
+        result[key] = dict(conflict=hint['conflict'], positions=[[indices[c] for c in g] for g in groups])
+    return result
+
+
 def _query(ai, root, task, until):
     code = task['code']
-    result = subprocess.run([str(ai/'myenv/bin/python'), '-B', 'scripts/research_control_prior.py',
-                             '--code', code, '--cutoff', until], cwd=ai, check=True, timeout=30,
-                            capture_output=True)
+    command = [str(ai/'myenv/bin/python'), '-B', 'scripts/research_control_prior.py',
+               '--code', code, '--cutoff', until]
+    try:
+        result = subprocess.run(command + ['--review-groups'], cwd=ai, check=True, timeout=30, capture_output=True)
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode != 2 or not (exc.stderr or b'').rstrip().endswith(b'unrecognized arguments: --review-groups'):
+            raise
+        result = subprocess.run(command, cwd=ai, check=True, timeout=30, capture_output=True)
     data = _strict_json(result.stdout, 'control prior')
     require(data['schema'] == 'research-control-prior/v1' and data['code'] == code
             and data['cutoff'] == until and isinstance(data['constraints'], list), 'wrong control prior')
@@ -56,6 +89,11 @@ def _query(ai, root, task, until):
                 and all(re.fullmatch('[a-f0-9]{64}', c) for c in row['claims'])
                 and set(row['covered']) <= set(row['claims']), 'invalid control obligation')
         seen.add(key)
+        row.pop('review_groups', None)
+    # The presence of the option marks the new verifier, independently of
+    # whether any private hint can be shown to a particular author.
+    if 'review_groups' in data and not _review_groups(data):
+        data['review_groups'] = []
     data['final_rules'] = {}
     if data['synthesis']:
         ref = data['synthesis']
@@ -84,7 +122,8 @@ def freeze(folder, root, request, write_new):
             data = _query(ai, root, task, until)
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as exc:
             # No fallback to an older convenient publication. Full research is still required.
-            data = dict(code=task['code'], cutoff=until, constraints=[], final_rules={}, gap=type(exc).__name__)
+            data = dict(code=task['code'], cutoff=until, constraints=[], final_rules={}, review_groups=[],
+                        gap=type(exc).__name__)
         relative = 'control-priors/' + task['task_id'] + '.json'
         raw = json.dumps(data, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
         write_new(folder/relative, raw)
@@ -137,9 +176,16 @@ def control_catalog(run, snapshot, task, role):
                            and digest in r['claims'] and digest not in r['covered'] for r in targets):
             # Persistent is the v4 default. Both identity functions omit it.
             allowed[ident] = {'lifecycle':'persistent', **rule}
+    # Grouping is a private reading aid, never a source of template permissions.
+    hints = _review_groups(data)
+    for row in rows:
+        key = row['id'], row['scope']
+        if row['id'] in allowed and key in hints:
+            row['review_groups'] = hints[key]
     # Other published scopes supply only coverage checks. They do not
     # authorize a template, reveal an author, or impose another seat's vote.
     coverage = [{k:r[k] for k in ('id', 'scope', 'claims', 'covered')}
                 for r in data['constraints'] if (r['id'], r['scope']) not in current]
     return dict(baseline=allowed, prior_ids=prior_ids, peers={}, obligations=rows, coverage=coverage,
+                **({'require_r6_evidence':True} if 'review_groups' in data else {}),
                 **({'gap':data['gap']} if 'gap' in data else {}))
