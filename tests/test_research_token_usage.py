@@ -101,3 +101,38 @@ class TokenUsageTests(unittest.TestCase):
         session['tokens']['inputTokens']['missing_samples'] = 1
         bind()
         self.assertIsNone(usage.summarize(self.run)['total'])
+
+    def test_resumed_dsh_counts_only_delta_and_requires_matching_parent(self):
+        def bind(folder, amount, session_id='s', child=0, **more):
+            counters = {k:dict(missing_samples=0,known_samples=1,known_sum=amount)
+                        for k in ('inputTokens','cacheReadTokens','cacheWriteTokens','outputTokens')}
+            session = dict(session_id=session_id, role='main', usage_samples=1, assistant_records_without_usage=0,
+                           invalid_records=0, tokens=counters)
+            sessions = [session]
+            if child:
+                sessions.append(dict(session, session_id='sub', role='child_or_unattributed',
+                                     tokens={k:dict(v,known_sum=child) for k,v in counters.items()}))
+            path = self.write(folder+'/runner/dsh-metrics.json', dict(issues=[],sessions=sessions))
+            return self.write(folder+'/process.json',dict(
+                dsh_metrics=dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest()), **more))
+        first = bind('dsh/retry-1', 30)
+        def resume(total, **extra):
+            bind('dsh/retry-1/continuation', total, resume_session_id='s', **extra,
+                 original_process_sha256=hashlib.sha256(first.read_bytes()).hexdigest())
+        resume(41)
+        result = usage.summarize(self.run)
+        self.assertEqual(result['total']['output'], 41)
+        self.assertEqual(result['stocks'][0]['stages'][-1]['counts']['output'], 11)
+        resume(20)
+        self.assertIsNone(usage.summarize(self.run)['total'])
+        resume(41)
+        first.write_bytes(first.read_bytes()+b' ')
+        self.assertIsNone(usage.summarize(self.run)['total'])
+        first = bind('dsh/retry-1', 30, session_id='unrelated')
+        resume(41)
+        self.assertIsNone(usage.summarize(self.run)['total'])
+        first = bind('dsh/retry-1', 30, child=8)
+        resume(41, child=2)
+        self.assertIsNone(usage.summarize(self.run)['total'])
+        resume(41, child=10)
+        self.assertEqual(usage.summarize(self.run)['total']['output'], 51)

@@ -1371,6 +1371,61 @@ else:
         self.assertEqual(checked['classification'],'needs_review')
         self.assertEqual(checked['maintenance_lifecycle']['status'],'withdrawn')
 
+    def test_exhausted_dsh_step_can_end_with_partial_non_receipt_text(self):
+        def stream(reason, text):
+            return '\n'.join(map(json.dumps, [
+                dict(type='session', sessionId='session-test'),
+                dict(type='status', phase='turn_end', turn=1, reason=dict(kind=reason)),
+                dict(type='final', text=text)])).encode()
+        for text in ('', 'unfinished'):
+            self.assertTrue(runner.dsh_output_exhausted(stream('max-tokens', text)))
+        self.assertFalse(runner.dsh_output_exhausted(stream('completed', 'max-tokens')))
+        self.assertFalse(runner.dsh_output_exhausted(b'not a terminal stream'))
+
+    def test_stock_review_requires_exact_same_day_observation_replacement(self):
+        run = self.methods/'run'
+        task = 'SH-600066'
+        receipt = run/'execution'/task/'synthesis/maintenance-review.json'
+        receipt.parent.mkdir(parents=True)
+        (run/'request.json').write_bytes(b'{}')
+        old = runner.encode(dict(id='old', reviews=[]))
+        handoff = run/'framework-snapshot/old.json'
+        handoff.parent.mkdir()
+        handoff.write_bytes(old)
+        hashes = {**dict.fromkeys(runner.FRAMEWORKS, 'a'*64), 'common.md':'b'*64}
+        frozen = dict(frameworks=hashes, maintenance=dict(handoff=dict(path='old.json', sha256=runner.sha(old))))
+        request = dict(valuation_date='2026-12-27')
+        current = {**hashes, runner.FRAMEWORKS[0]:'c'*64}
+        evidence = dict(path='new.json', sha256='d'*64, as_of=request['valuation_date'])
+        base = dict(needs_review=True, snapshot_method_sha256=hashes, current_method_sha256=hashes,
+                    current_sha256=current, maintenance_lifecycle=dict(status='superseded', evidence=[evidence]))
+        record = dict(as_of=request['valuation_date'], supersedes=['old'], reviews=[],
+                      methods={k:dict(sha256='a'*64) for k in ('canonical','compact')},
+                      classification=dict(evidence_correction=False, method_change=False,
+                                          state_refresh=True, update_needed=False))
+        review = dict(task_id=task, request_sha256=runner.sha(b'{}'), previous_sha256=runner.sha(old),
+                      adopted_sha256=evidence['sha256'], current_sha256=current,
+                      decision='retain_frozen_cutoff', rationale='Verified the unchanged stock obligations.')
+        def verify(**changes):
+            adoption = dict(path='new.json', sha256=evidence['sha256'], record=dict(record, **changes))
+            with patch.object(runner,'framework_compatibility',return_value=dict(base)), \
+                 patch.object(runner,'select_adopted',return_value=adoption):
+                return runner.publication_compatibility(run, self.methods, frozen, request, task)
+        self.assertTrue(verify()['needs_review'])
+        receipt.write_bytes(runner.encode(review))
+        self.assertFalse(verify()['needs_review'])
+        for edit in [dict(reviews=[dict(company=task)]), dict(as_of='2026-12-26'),
+                     dict(supersedes=[]), dict(withdrawn_sources=['changed']), dict(classification={})]:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                verify(**edit)
+        receipt.write_bytes(runner.encode(dict(review, task_id='SH-600011')))
+        with self.assertRaises(ValueError):
+            verify()
+        receipt.write_bytes(runner.encode(review))
+        base['maintenance_lifecycle']['status'] = 'withdrawn'
+        with self.assertRaises(ValueError):
+            verify()
+
     def test_unplanned_provider_refused(self):
         self.request['generators']=['codex']; self.write_request()
         with self.assertRaisesRegex(ValueError,'planned'): self.execute()

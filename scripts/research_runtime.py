@@ -34,6 +34,7 @@ SYNTHESIS_PLAN_SCHEMA = 'research-execution-plan/v4'
 SYNTHESIS = 'gpt-synthesis/v1'
 BRIEF_PLAN_SCHEMA = 'research-execution-plan/v5'
 BRIEF = 'gpt-synthesis/v2'
+FOCUSED_REVIEW = 'stock-synthesis-review/v2'
 GROK_FIRST = 'grok_first'
 DSH_FIRST = 'dsh_first'
 PLAN_FILENAME = 'execution-plan.json'
@@ -77,7 +78,11 @@ class RuntimeConfig(OrderOption):
     active: dict[str, str]
 
 
-class ExecutionPlan(OrderOption):
+class PlanOptions(OrderOption, total=False):
+    triage: str
+
+
+class ExecutionPlan(PlanOptions):
     schema_version: str
     batch_id: str
     request_sha256: str
@@ -311,6 +316,7 @@ def build_plan(request: dict, request_raw: bytes,
         if brief_enabled(current):
             schema = BRIEF_PLAN_SCHEMA
     return validate_plan(dict(schema_version=schema,
+                              **({'triage': FOCUSED_REVIEW} if schema == BRIEF_PLAN_SCHEMA else {}),
                               **({'synthesis': current['synthesis']} if ordered and synthesis_enabled(current) else {}),
                               **({'research_order': GROK_FIRST} if ordered else {}), batch_id=batch_id,
                               request_sha256=request_hash, profiles=selected), request, request_raw)
@@ -321,8 +327,12 @@ def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan
     batch_id, generators, request_hash = _request_binding(request, request_raw)
     synthesis = isinstance(plan, dict) and plan.get('schema_version') in (SYNTHESIS_PLAN_SCHEMA, BRIEF_PLAN_SCHEMA)
     ordered = synthesis or isinstance(plan, dict) and plan.get('schema_version') == ORDERED_PLAN_SCHEMA
+    # Marker-free v5 plans keep their old reviewer, including any pending dispatch.
+    focused = isinstance(plan, dict) and plan.get('schema_version') == BRIEF_PLAN_SCHEMA and 'triage' in plan
     _fields(plan, PLAN_KEYS | ({'research_order'} if ordered else set())
-            | ({'synthesis'} if synthesis else set()), 'execution plan')
+            | ({'synthesis'} if synthesis else set()) | ({'triage'} if focused else set()), 'execution plan')
+    if focused:
+        _require(plan['triage'] == FOCUSED_REVIEW, 'invalid frozen synthesis triage')
     schema = plan['schema_version']
     if ordered:
         _require(grok_first(plan), 'execution plan: invalid frozen research_order')
@@ -352,6 +362,7 @@ def validate_plan(plan: Any, request: dict, request_raw: bytes) -> ExecutionPlan
         _require(plan['synthesis'] == expected, 'invalid frozen synthesis policy')
         _check_synthesis_profiles(profiles)
     return dict(schema_version=schema, batch_id=batch_id,
+                **({'triage': FOCUSED_REVIEW} if focused else {}),
                 **({'synthesis': plan['synthesis']} if synthesis else {}),
                 **({'research_order': GROK_FIRST} if ordered else {}),
                 request_sha256=request_hash, profiles=profiles)

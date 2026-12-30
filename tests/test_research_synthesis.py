@@ -42,6 +42,20 @@ class SynthesisTests(unittest.TestCase):
         self.assertNotIn('synthesis', old)
         self.assertEqual(runtime.validate_plan(plan, f.request, raw), plan)
 
+    def test_focused_review_policy_only_marks_new_v5_plans(self):
+        f = self.f
+        raw = f.request_path.read_bytes()
+        old = runtime.build_plan(f.request, raw, f.config)
+        self.assertNotIn('triage', old)
+        current = runtime.build_plan(f.request, raw, dict(f.config, synthesis=runtime.BRIEF))
+        self.assertEqual(current['triage'], runtime.FOCUSED_REVIEW)
+        legacy = dict(current)
+        legacy.pop('triage')
+        self.assertEqual(runtime.validate_plan(legacy, f.request, raw), legacy)
+        for invalid in [dict(old, triage=runtime.FOCUSED_REVIEW), dict(current, triage='wrong')]:
+            with self.assertRaises(ValueError):
+                runtime.validate_plan(invalid, f.request, raw)
+
     def stub_review(self, fields, reports, *args, **kwargs):
         if 'signals' not in fields:
             return self.collect(fields, reports, *args, **kwargs)
@@ -50,8 +64,13 @@ class SynthesisTests(unittest.TestCase):
         self.assertEqual(set(reports), {'A','B'})
         citations = {k:next(line.strip()[:100] for line in text.splitlines()
                             if len(line.strip()) >= 8 and '〔' not in line) for k, text in reports.items()}
-        return dict(mode=self.mode, reason='需核实现金流覆盖' if self.mode!='none' else '差异可由原文核实',
-                    citations=citations, question='经营现金是否足以覆盖扩产需求？' if self.mode!='none' else '')
+        review = dict(reason='需核实现金流覆盖' if self.mode!='none' else '差异可由原文核实',
+                      citations=citations, question='经营现金是否足以覆盖扩产需求？' if self.mode!='none' else '')
+        if kwargs.get('output_schema'):
+            kind = getattr(self, 'kind', {'none':'resolved', 'counter':'counter', 'independent':'rebuild'}[self.mode])
+            return dict(review, kind=kind, target='holding' if self.mode!='none' else 'none',
+                        test='从半年报扣除新增应付款，现金不足则复核持有逻辑' if self.mode!='none' else '')
+        return dict(review, mode=self.mode)
 
     def scheduled_round(self, *, diverge=False):
         from scripts import research_synthesis as synthesis
@@ -196,6 +215,9 @@ out['price_map_path'] = out['report_path']
         wrapper = self.escalated_dsh_round()
         attempt = f.execution/'dsh/retry-1'
         original = f.read(attempt/'cli-receipt.json')
+        self.assertEqual(f.read(attempt.parent/'process.json')['brief_outcome'], 'risk_check')
+        self.assertEqual(f.read(attempt/'process.json')['prior_note_sha256'],
+                         hashlib.sha256((attempt.parent/'stock-workspace/agent/note.json').read_bytes()).hexdigest())
         targets = f.read(attempt/'targets.json')
         self.assertEqual(original['price_map_path'], targets['report_path'])
         audit = attempt/'runner/receipt-path-correction.json'
@@ -215,6 +237,121 @@ out['price_map_path'] = out['report_path']
         audit.write_bytes(audit.read_bytes() + b' ')
         with self.assertRaisesRegex(ValueError, 'DSH receipt correction mismatch'):
             synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+
+    def test_note_recovery_preserves_original_failure_and_requires_exhausted_retry(self):
+        from scripts import research_runner as runner, research_synthesis as synthesis
+        self.enable_briefs()
+        self.mode = 'independent'
+        f = self.f
+        cli = f.dsh_cli
+        cli.write_text(cli.read_text().replace(" + key + ' F1'", " + key")
+                       .replace("['F1',dict(path=", "['F1']*41+[dict(path="))
+        _, wrapper = self.scheduled_round()
+        folder = f.execution/'dsh'
+        result = folder/'note-recovery'
+        (result/'runner').mkdir(parents=True)
+        for name in ['entry.json','accepted.json','queue-result.json','runner/framework-compatibility.json',
+                     'runner/evidence-citations.json']:
+            if (folder/name).is_file():
+                (folder/name).rename(result/name)
+        original = f.read(folder/'process.json')
+        failed = dict(original, status='failed', reason='missing or excessive evidence', retryable=True)
+        for key in ['framework_compatibility','needs_review']:
+            failed.pop(key)
+        entry = dict(f.read(result/'entry.json'), status='failed', reason=failed['reason'])
+        entry.pop('brief')
+        (folder/'process.json').write_bytes(runner.encode(failed))
+        (folder/'entry.json').write_bytes(runner.encode(entry))
+        def failed_manifest(row):
+            return runner.encode(runner.manifest(f.request, f.request_path.read_bytes(), [row]))
+        (folder/'queue-result.json').write_bytes(failed_manifest(entry))
+        (result/'process.json').write_bytes(runner.encode(dict(original, original_process_sha256=runner.sha(runner.encode(failed)))))
+        retry = folder/'retry-1'
+        retry.mkdir()
+        retry_proc = dict(failed, attempt=2, exit_code=1, reason='max-tokens', retryable=False)
+        retry_proc.pop('brief_mode')
+        retry_row = dict(entry, reason=retry_proc['reason'])
+        (retry/'process.json').write_bytes(runner.encode(retry_proc))
+        (retry/'entry.json').write_bytes(runner.encode(retry_row))
+        (retry/'queue-result.json').write_bytes(failed_manifest(retry_row))
+        events = [dict(type='session', sessionId='session-offline'), dict(type='status', phase='turn_start', turn=1),
+                  dict(type='status', phase='turn_end', turn=1, reason=dict(kind='max-tokens')),
+                  dict(type='final', text='unfinished')]
+        (retry/'events.jsonl').write_text('\n'.join(map(json.dumps, events)))
+        wrapper['supplement']['manifest'] = (result/'queue-result.json').relative_to(f.methods).as_posix()
+        f.seal.write_bytes(runner.encode(wrapper))
+        self.assertEqual(synthesis.load_synthesis(f.seal, f.methods, f.exchange)[1], wrapper)
+        for path, edit in [(retry/'process.json', dict(task_id='SZ-000001')),
+                           (retry/'process.json', dict(execution_plan_sha256='a'*64)),
+                           (retry/'queue-result.json', dict(request_sha256='b'*64)),
+                           (folder/'queue-result.json', dict(request_sha256='c'*64))]:
+            raw = path.read_bytes()
+            path.write_bytes(runner.encode(dict(f.read(path), **edit)))
+            with self.subTest(path=path, edit=edit), self.assertRaises(ValueError):
+                synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+            path.write_bytes(raw)
+        (retry/'events.jsonl').write_text('\n'.join(map(json.dumps, events)).replace('max-tokens','completed'))
+        with self.assertRaisesRegex(ValueError, 'exhausted retry'):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+
+    def test_continuation_binds_original_exhaustion_session_and_review(self):
+        import shutil
+        from scripts import research_runner as runner, research_synthesis as synthesis
+        f = self.f
+        wrapper = self.escalated_dsh_round()
+        retry = f.execution/'dsh/retry-1'
+        resumed = retry/'continuation'
+        # Build two consecutive turns from the same offline CLI fixture.
+        for path in list(retry.iterdir()):
+            dst = resumed/path.name
+            if path.is_dir():
+                shutil.copytree(path, dst)
+            else:
+                dst.parent.mkdir(exist_ok=True)
+                shutil.copyfile(path, dst)
+        log = retry/'events.jsonl'
+        (retry/'accepted.json').unlink()
+        events = [json.loads(line) for line in log.read_bytes().splitlines()]
+        for event in events:
+            if 'turn' in event:
+                event['turn'] = 2
+        (resumed/'events.jsonl').write_text('\n'.join(map(json.dumps, events)))
+        session = events[0]['sessionId']
+        history = next((retry/'dsh-sessions').glob('*/*/session.v4.jsonl'))
+        history.write_bytes(history.read_bytes().splitlines(keepends=True)[0])
+        events[1]['turn'] = events[2]['turn'] = 1
+        events[2]['reason']['kind'] = 'max-tokens'
+        events[3]['text'] = ''
+        log.write_text('\n'.join(map(json.dumps, events)))
+        process = f.read(retry/'process.json')
+        failed = dict(process, status='failed', exit_code=1, reason='max-tokens')
+        entry = dict(wrapper['third_entry'], status='failed', reason=failed['reason'], report=None, price_map=None)
+        entry.pop('t1_review')
+        (retry/'entry.json').write_bytes(runner.encode(entry))
+        (retry/'queue-result.json').write_bytes(runner.encode(dict(f.read(retry/'queue-result.json'), results=[entry])))
+        (retry/'process.json').write_bytes(runner.encode(failed))
+        process.update(original_process_sha256=runner.sha(runner.encode(failed)),
+                       original_events_sha256=runner.sha(log.read_bytes()), resume_session_id=session,
+                       original_session_sha256=runner.sha(history.read_bytes()))
+        (resumed/'process.json').write_bytes(runner.encode(process))
+        citations = resumed/'runner/evidence-citations.json'
+        if not citations.exists():
+            citations.write_bytes(runner.encode(dict(status='not_exercised', report_sha256=wrapper['third_entry']['report']['sha256'])))
+        wrapper['supplement']['manifest'] = (resumed/'queue-result.json').relative_to(f.methods).as_posix()
+        f.seal.write_bytes(runner.encode(wrapper))
+        self.assertEqual(synthesis.load_synthesis(f.seal, f.methods, f.exchange)[1], wrapper)
+        stream = resumed/'events.jsonl'
+        original = stream.read_bytes()
+        stream.write_bytes(original.replace(b'"turn": 2', b'"turn": 1'))
+        with self.assertRaises(ValueError):
+            synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+        stream.write_bytes(original)
+        for path in [log, history, resumed/'runner/t1-review.json', citations]:
+            raw = path.read_bytes()
+            path.write_bytes(b'{}')
+            with self.subTest(path=path.name), self.assertRaises(ValueError):
+                synthesis.load_synthesis(f.seal, f.methods, f.exchange)
+            path.write_bytes(raw)
 
     def test_recovered_dsh_manifest_requires_the_original_path_only_failure(self):
         from scripts import research_runner as runner, research_synthesis as synthesis
@@ -279,6 +416,7 @@ out['price_map_path'] = out['report_path']
 
     def test_no_dsh_or_auxiliary_t1_on_sufficient_notes(self):
         self.enable_briefs()
+        self.kind = 'unavailable'
         f = self.f
         _, wrapper = self.scheduled_round()
         self.assertEqual(set(wrapper['briefs']), {'grok'})
@@ -287,7 +425,43 @@ out['price_map_path'] = out['report_path']
         self.assertNotIn('independent_t1', telemetry['by_stage'])
         self.assertIn('primary_t1', telemetry['by_stage'])
         self.assertIn('triage', telemetry['by_stage'])
+        triage = next(x for x in telemetry['stocks'][0]['stages'] if x['stage']=='triage')
+        self.assertEqual(triage['dsh_triage'], 'unavailable')
         self.assertIsNone(telemetry['total'])
+
+    def test_hard_risk_dispatches_full_dsh_without_spending_note_attempt(self):
+        f = self.f
+        full = f.dsh_cli.read_text()
+        self.enable_briefs()
+        f.dsh_cli.write_text(full)
+        self.mode, self.kind = 'independent', 'hard_risk'
+        _, wrapper = self.scheduled_round()
+        self.assertEqual(set(wrapper['briefs']), {'grok'})
+        self.assertIn('t1_review', wrapper['third_entry'])
+        proc = f.read(f.execution/'dsh/process.json')
+        self.assertNotIn('brief_mode', proc)
+        self.assertEqual(proc['dsh_triage'], 'hard_risk')
+        self.assertFalse((f.execution/'dsh/retry-1').exists())
+
+    def test_bounded_dispute_enters_final_without_full_dsh_or_price_vote(self):
+        f = self.f
+        self.enable_briefs()
+        self.mode = 'independent'
+        f.dsh_cli.write_text(f.dsh_cli.read_text().replace(
+            "path.write_text(json.dumps(note))", "note['resolution']='bounded'\npath.write_text(json.dumps(note))"))
+        _, wrapper = self.scheduled_round()
+        self.assertEqual(set(wrapper['briefs']), {'grok','dsh'})
+        self.assertIsNone(wrapper['third_entry']['price_map'])
+        self.assertFalse((f.execution/'dsh/retry-1').exists())
+        triage = f.read(f.execution/'synthesis/triage.json')['review']
+        self.assertEqual(triage['kind'], 'rebuild')
+        prompt = (f.execution/'synthesis/decision/attempt-1/stock-workspace/case.txt').read_text()
+        self.assertIn('"resolution":"bounded"', prompt)
+        self.assertNotIn(triage['test'], prompt)
+        usage = f.read(f.methods/'output/audits/investment'/f.day/'token-usage'/(f.run.name+'.json'))
+        self.assertNotIn('supplement_t1', usage['by_stage'])
+        row = next(x for x in usage['stocks'][0]['stages'] if x['stage']=='supplement')
+        self.assertEqual((row['brief_resolution'], row['dsh_triage']), ('bounded','rebuild'))
 
     def test_custom_queue_restarts_after_publication_before_state_update(self):
         from scripts import research_scheduler as scheduler, research_synthesis as synthesis

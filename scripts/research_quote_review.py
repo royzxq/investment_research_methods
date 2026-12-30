@@ -173,7 +173,8 @@ def _field_review_schema(fields, reports):
     return required_object(decisions)
 
 
-def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=None, *, prompt=None, usage_log=None):
+def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=None, *, prompt=None,
+                   usage_log=None, output_schema=None):
     if __package__:
         from .research_runner import stop_group, wait_for_process
     else:
@@ -193,8 +194,10 @@ def collect_review(fields, reports, cli, timeout, cancelled=None, model_options=
                 '--sandbox', 'read-only', '--skip-git-repo-check', '-C', tmp,
                 '--json', '--output-last-message', str(output)]
         if field_review:
+            output_schema = _field_review_schema(fields, reports)
+        if output_schema is not None:
             schema = Path(tmp) / 'field-review-schema.json'
-            schema.write_text(json.dumps(_field_review_schema(fields, reports)), encoding='utf-8')
+            schema.write_text(json.dumps(output_schema), encoding='utf-8')
             args.extend(['--output-schema', str(schema)])
         if model_options and model_options.get('model'):
             args.extend(['--model', model_options['model']])

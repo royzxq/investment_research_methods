@@ -391,10 +391,10 @@ def _pricing_parent_allowed(parent, methods, request_path, directed_exchange):
 def verified_supplement(run, methods, route, request_path, descriptor, third):
     """Check the third opinion before either numeric aggregation or GPT review."""
     if __package__:
-        from .research_runner import execution_profile, snapshot_hashes, verify_dsh_correction
+        from .research_runner import execution_profile, snapshot_hashes, verify_dsh_correction, verify_dsh_continuation
         from .research_shared_evidence import regular_bytes
     else:
-        from research_runner import execution_profile, snapshot_hashes, verify_dsh_correction
+        from research_runner import execution_profile, snapshot_hashes, verify_dsh_correction, verify_dsh_continuation
         from research_shared_evidence import regular_bytes
     request = seals.read(request_path)
     task_id = route['task_id']
@@ -403,14 +403,18 @@ def verified_supplement(run, methods, route, request_path, descriptor, third):
     manifest, _ = _artifact(descriptor, methods, 'supplemental pricing manifest')
     recovered = (third == 'dsh' and route.get('policy') == research_runtime.BRIEF
                  and manifest == folder/'retry-1/receipt-recovery/queue-result.json')
-    if not recovered and manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
+    note_recovery = (third == 'dsh' and route.get('policy') == research_runtime.BRIEF
+                     and manifest == folder/'note-recovery/queue-result.json')
+    continued = (third == 'dsh' and route.get('policy') == research_runtime.BRIEF
+                 and manifest == folder/'retry-1/continuation/queue-result.json')
+    if not (recovered or note_recovery or continued) and manifest not in (folder/'queue-result.json', folder/'retry-1/queue-result.json'):
         raise ValueError('supplemental pricing manifest outside this attempt')
     accepted = manifest.with_name('accepted.json')
     entries = seals.load_results(manifest, request_path, methods, grok_supplement=third == 'grok')['results']
     if (accepted.is_symlink() or len(entries) != 1
             or seals.load_results(accepted, request_path, methods, grok_supplement=third == 'grok')['results'] != entries
             or entries[0]['task_id'] != task_id or entries[0]['generator'] != third
-            or entries[0]['status'] != 'completed'):
+            or entries[0]['status'] != 'completed' or (note_recovery and 'brief' not in entries[0])):
         raise ValueError('supplemental pricing requires a matching accepted terminal delivery')
     process = _strict_json(regular_bytes(manifest.parent, 'process.json'), 'supplemental pricing execution')
     dependency_raw = regular_bytes(folder, 'runner/evidence-dependency.json')
@@ -425,6 +429,8 @@ def verified_supplement(run, methods, route, request_path, descriptor, third):
             or dependency.get('task_id') != task_id or dependency.get('consumer_request_sha256') != route['request_sha256']):
         raise ValueError('third opinion not bound to the pricing plan, base seal and evidence')
     if third == 'dsh':
+        if continued:
+            verify_dsh_continuation(manifest.parent, request_path, entries[0], methods, process)
         verify_dsh_correction(manifest.parent, request_path, entries[0], methods, process, recovered=recovered)
     compatibility = _strict_json(regular_bytes(manifest.parent, 'runner/framework-compatibility.json'),
                                  'supplemental framework compatibility')
@@ -436,6 +442,10 @@ def verified_supplement(run, methods, route, request_path, descriptor, third):
     if process['needs_review']:
         # The completed report is archived for review. Only adopted methods can set formal prices.
         return None
+    if (continued or note_recovery) and 'maintenance_review_sha256' in compatibility:
+        review = regular_bytes(folder.parent/'synthesis', 'maintenance-review.json')
+        if seals.sha(review) != compatibility['maintenance_review_sha256']:
+            raise ValueError('recovery maintenance review changed')
     codex = folder.parent/'codex'
     source, _ = _artifact(dependency.get('accepted'), methods, 'accepted Codex evidence source')
     bundle, _ = _artifact(dependency.get('bundle'), methods, 'shared facts')

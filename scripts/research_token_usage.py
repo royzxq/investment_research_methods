@@ -51,16 +51,17 @@ def _native(path, grok):
     return counts
 
 
-def _dsh(folder):
+def _dsh_sessions(folder):
     # Use the existing session parser's replacement / retry accounting, not stream deltas.
     path = folder/'runner/dsh-metrics.json'
     if path.is_symlink() or not path.is_file():
         raise ValueError('missing DSH metrics')
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != _read(folder/'process.json')['dsh_metrics']['sha256']:
+    process = _read(folder/'process.json')
+    if hashlib.sha256(raw).hexdigest() != process['dsh_metrics']['sha256']:
         raise ValueError('DSH metrics changed')
     data = json.loads(raw)
-    total = Counter()
+    sessions = []
     if data['issues'] or not data['sessions']:
         raise ValueError('unverified sessions')
     for s in data['sessions']:
@@ -72,7 +73,35 @@ def _dsh(folder):
             if metric['missing_samples'] or metric['known_samples'] != s['usage_samples']:
                 raise ValueError('incomplete DSH counters')
             values.append(metric['known_sum'])
-        total.update(_counts(values))
+        sessions.append((s, _counts(values)))
+    return process, sessions
+
+
+def _dsh(folder):
+    process, sessions = _dsh_sessions(folder)
+    total = Counter()
+    for _, counts in sessions:
+        total.update(counts)
+    if folder.name == 'continuation':
+        # Session persistence includes the entire previous turn. A missing or
+        # mismatched baseline must never be charged again as a new call.
+        prior = folder.parent/'process.json'
+        session = process.get('resume_session_id')
+        if (not session or prior.is_symlink()
+                or hashlib.sha256(prior.read_bytes()).hexdigest() != process.get('original_process_sha256')):
+            raise ValueError('unbound DSH continuation')
+        def indexed(rows):
+            ids = {s['session_id']: counts for s, counts in rows}
+            if (len(ids) != len(rows) or not all(ids)
+                    or [s['session_id'] for s,_ in rows if s.get('role') == 'main'] != [session]):
+                raise ValueError('unmatched DSH sessions')
+            return ids
+        current = indexed(sessions)
+        for key, previous in indexed(_dsh_sessions(folder.parent)[1]).items():
+            if key not in current or any(current[key][k] < previous[k] for k in FIELDS):
+                raise ValueError('missing or decreasing DSH session counters')
+            total.subtract(previous)
+        return _counts([total[k] for k in FIELDS])
     return dict(total)
 
 
@@ -133,6 +162,8 @@ def stock(task):
         if any((first/'runner/sol-facts'/name).is_file() for name in ('events.jsonl', 'answer.json')):
             record('filing_extraction', 'codex', first, 'runner/sol-facts/events.jsonl')
         attempts = [first, first/'retry-1']
+        if producer == 'dsh':
+            attempts.append(first/'retry-1/continuation')
         if producer == 'grok':
             attempts.append(first/'recovery')
         for num, folder in enumerate(attempts, 1):
@@ -147,6 +178,11 @@ def stock(task):
             record(stage, producer, folder, 'runner/dsh-metrics.json' if producer == 'dsh' else 'events.jsonl', num)
             if process:
                 rows[-1].update(status=process.get('status'), delivery=process.get('brief_mode','full'))
+                if folder.name == 'continuation':
+                    rows[-1]['delivery'] = 'continuation'
+                for key in ('brief_outcome', 'brief_resolution', 'dsh_triage'):
+                    if key in process:
+                        rows[-1][key] = process[key]
             t1(stage, folder/'runner', num)
     panel = task/'synthesis'
     attempts = {int(m[1]) for log in panel.glob('triage-*-events.jsonl')
@@ -154,6 +190,13 @@ def stock(task):
     if attempts or (panel/'triage.json').is_file():
         for num in range(1, max(attempts, default=1) + 1):
             record('triage', 'codex', panel, f'triage-{num}-events.jsonl', num)
+        # Associate the final classification only with the accepted triage attempt.
+        try:
+            review = _read(panel/'triage.json')['review']
+            if isinstance(review, dict) and 'kind' in review:
+                rows[-1]['dsh_triage'] = review['kind']
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     for folder in sorted((panel/'decision').glob('attempt-[12]')):
         if not _attempted(folder, _process(folder)):
             continue

@@ -28,6 +28,19 @@ def example():
 
 
 class ResearchConsistencyTests(unittest.TestCase):
+    def test_new_delivery_rejects_empty_optional_clearance_stage(self):
+        import json
+        doc = dict(meta=dict(schema_version='stock-research/v4'))
+        for stage in (None, '', ' ', 0):
+            audit = dict(constraints=[dict(id='R6', clearance=dict(evidence=[], stage=stage))])
+            text = checks.START + '\n```json\n' + json.dumps(audit) + '\n```\n' + checks.END
+            with self.subTest(stage=stage), self.assertRaisesRegex(ValueError, 'clearance.stage'):
+                checks.validate_report(text, doc, new_delivery=True)
+        audit = dict(constraints=[dict(id='R6', clearance=None)])
+        text = checks.START + '\n```json\n' + json.dumps(audit) + '\n```\n' + checks.END
+        with self.assertRaisesRegex(ValueError, 'clearance: expected object'):
+            checks.validate_report(text, doc, new_delivery=True)
+
     def test_full_chain_and_visible_view_round_trip_preserve_quotes(self):
         audit, doc = example()
         before = deepcopy(doc)

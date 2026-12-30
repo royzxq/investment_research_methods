@@ -25,6 +25,9 @@ def draft_fixture(methods, run, task_id, prompt):
         snippet = next(line for line in text.splitlines() if len(line.strip()) >= 6 and '〔已隐去〕' not in line)
         sections[0] += f'\n裁决 {side}｜部分采纳｜{snippet}｜原件可核实，预测有不确定性。'
     sections[0] += ''.join('\n'+title+'｜测试预期有据，持有资格仍需复评。' for title in report.preflight.SYNTHESIS_NOTES)
+    if 'thesis_reviews' in json.loads((run/'framework-snapshot/manifest.json').read_bytes()):
+        sections[0] += '\n跨期归因｜V50 首轮建立中性估值｜P1 显式折扣｜T1 拟议回报复评点'
+        sections[5] += '\n新假设 H1｜验收增长，延迟则推翻｜-｜半年报｜营业收入'
     if runner.research_decision_review.FENCE in body:
         sheet = runner.research_decision_review.extract(body)
         sections[7] += '\n' + runner.research_decision_review.FENCE + '\n' + json.dumps(sheet, default=float) + '\n```'
@@ -87,6 +90,57 @@ class FinalReportTests(unittest.TestCase):
             report.verify(*self.args, dict(result, fields=dict(p1=dict(value=30))))
         path.write_text('tampered')
         with self.assertRaisesRegex(ValueError, 'changed synthesis artifact'):
+            report.verify(*self.args, result)
+
+    def test_unmarked_previous_synthesis_does_not_consult_or_require_thesis(self):
+        # Reproduce the old frozen manifest before any producer starts.
+        freeze = runner.write_framework_snapshot
+        def old_snapshot(*args, **kwargs):
+            snap = freeze(*args, **kwargs)
+            snap.pop('thesis_reviews', None)
+            path = self.run/'framework-snapshot/manifest.json'
+            path.chmod(0o600)
+            path.write_bytes(runner.encode(snap))
+            return snap
+        with patch.object(runner, 'write_framework_snapshot', side_effect=old_snapshot):
+            raw = self.prepare()
+        self.assertNotIn('跨期归因', json.loads(raw)['sections'][0])
+        with patch.object(runner.research_thesis, 'query', side_effect=AssertionError('replay query')), \
+             patch.object(report, '_run_cli', return_value=raw), \
+             patch.object(report.purpose, 'review_t1_purpose', return_value=self.verdict()):
+            final = report.generate(*self.generate)
+            self.assertEqual(report.verify(*self.args, final), final)
+        self.assertNotIn('跨期参照', (self.methods/final['report']['path']).read_text())
+
+    def test_prior_frozen_before_research_isolated_and_replayed(self):
+        from scripts import research_thesis as thesis
+        original = dict(valuation_date='2025-12-01', available_at='2025-12-01T17:00:00+08:00',
+                        seal_sha256='b'*64, p1=13.971, t1=25.972)
+        prior = dict(code=self.task['code'], cutoff=self.request['created_at'], research=None, prices=original,
+                     gaps=[], active={'H9':dict(origin='旧判断定性证据', next_check='年报', metric='分部应收账款')})
+        with patch.object(thesis, 'freeze', return_value=prior) as lookup:
+            value = json.loads(self.prepare())
+        self.assertEqual(lookup.call_count, 1)
+        primary = (self.execution/'codex/prompt.txt').read_text()
+        self.assertIn('分部应收账款', primary)
+        for prompt in [primary, (self.execution/'grok/prompt.txt').read_text()]:
+            self.assertNotIn('旧判断定性证据', prompt)
+            self.assertNotIn('13.971', prompt)
+        missing = json.dumps(value).encode()
+        value['sections'][5] += '\n复评假设 H9｜未决｜保留｜年报未到披露期｜维持盈利预测｜年报｜分部应收账款'
+        with patch.object(thesis, 'query', side_effect=AssertionError('live query on retry')), \
+             patch.object(report, '_run_cli', side_effect=[missing, json.dumps(value).encode()]) as cli, \
+             patch.object(report.purpose, 'review_t1_purpose', return_value=self.verdict()):
+            result = report.generate(*self.generate)
+            self.assertEqual(cli.call_count, 2)
+            self.assertEqual(result, report.verify(*self.args, result))
+        attempt = self.execution/'synthesis/decision/attempt-2'
+        self.assertIn('旧判断定性证据', (attempt/'prompt.txt').read_text())
+        self.assertIn('原假设 H9', (self.methods/result['report']['path']).read_text())
+        snap = self.run/'framework-snapshot/synthesis-priors'/f'{self.task_id}.json'
+        snap.chmod(0o600)
+        snap.write_text(snap.read_text().replace('旧判断定性证据', '擅改经营条件'))
+        with self.assertRaises(ValueError):
             report.verify(*self.args, result)
 
     def test_decline_false_citation_and_undocumented_dissent(self):

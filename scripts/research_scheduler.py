@@ -32,6 +32,7 @@ try:
     from .research_exchange import _strict_json, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from .research_loop_log import record
     from . import research_runtime, research_brief, research_grok_review, research_grok_draft, research_sol_pilot
+    from . import research_refresh
     from .research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 except ImportError:
     from research_runner import (ROOT, read_request, run_provider, manifest, group_alive,
@@ -41,12 +42,14 @@ except ImportError:
     from research_exchange import _strict_json, _timestamp, ENTRY_KEYS, DEFAULT_GENERATORS, seal_schema
     from research_loop_log import record
     import research_runtime, research_brief, research_grok_review, research_grok_draft, research_sol_pilot
+    import research_refresh
     from research_candidate_packs import SOURCE as CANDIDATE_SOURCE, due_candidates
 
 DAILY_LIMIT = 5
 MAX_CONCURRENCY = 5
 CANDIDATE_PACK_CONCURRENCY = 4
 RESEARCH_INTERVAL = timedelta(days=7)
+MAX_COOLDOWN_WAIT = timedelta(minutes=3)
 LISTING = r'(?:SH|SZ)-\d{6}|HK-\d{5}'
 ZONE = ZoneInfo('Asia/Shanghai')
 
@@ -502,16 +505,46 @@ def merge_candidates(state, records, now):
         state['entries'][key] = dict(record, first_seen=first, status='pending')
 
 
+def _pending_today(state, day, held):
+    return [e for e in state['entries'].values()
+            if e['status'] == 'pending' and e['valuation_date'] == day
+            and (e['task_id'], e['event_key']) not in held
+            and e.get('admission', {}).get('date') != day]
+
+
+def wait_until(state, now, held, due):
+    """One bounded wait before packing/reserving, never a second daily admission."""
+    day = now.date().isoformat()
+    used = state['days'].get(day, {})
+    if len(used) >= DAILY_LIMIT or any(e['status'] in {'reserved', 'running', 'interrupted'}
+                                      for e in state['entries'].values()):
+        return None
+    eligible = {e['task_id']: e for e in _pending_today(state, day, held)}
+    held_ids = {task for task, _ in held}
+    for candidate in due:
+        code, suffix = candidate['code'].split('.')
+        task = f'{suffix}-{code}'
+        if task not in held_ids:
+            eligible[task] = dict(task_id=task, candidate_order=candidate['order'], first_seen='')
+    deadlines = []
+    for task, entry in eligible.items():
+        if task in used:
+            continue
+        stamp = cooldown_until(state, entry, now)
+        ready = _timestamp(stamp, 'cooldown end') if stamp else now
+        if ready.date() == now.date() and ready <= now + MAX_COOLDOWN_WAIT:
+            deadlines.append((queue_order(entry), ready))
+    selected = sorted(deadlines)[:DAILY_LIMIT-len(used)]
+    return max((ready for _, ready in selected if ready > now), default=None)
+
+
 def pending_admissions(state, now, *, held=frozenset()):
     """Preview the existing priority/budget rules without claiming quota."""
     today = now.astimezone(ZONE).date().isoformat()
     used = state['days'].get(today, {})
     remaining = max(0, DAILY_LIMIT - len(used))
-    candidates = [e for e in state['entries'].values() if e['status']=='pending'
-                  and e['valuation_date']==today and e['task_id'] not in used
-                  and (e['task_id'], e['event_key']) not in held
-                  and not (e.get('admission', {}).get('date') == today)
-                  and cooldown_until(state, e, now) is None]
+    candidates = [e for e in _pending_today(state, today, held)
+                  if e['task_id'] not in used and cooldown_until(state, e, now) is None]
     candidates.sort(key=queue_order)
     return candidates[:remaining]
 
@@ -911,6 +944,33 @@ def review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
     return failures
 
 
+def _refresh(state, entries, exchange, methods, state_root, now, *, apply):
+    pending, audit = research_refresh.project(
+        entries, exchange, methods, now, lambda entry: cooldown_until(state, entry, now))
+    if apply:
+        atomic_json(state_root/'refresh-audit'/f'{now.date()}.json', audit)
+        atomic_json(state_root/'refresh-needed.json', pending)
+    return len(pending), audit
+
+
+def refresh_view(exchange, methods, state_root, now, *, apply=False):
+    """Rebuild only the refresh view. Never run a check or change queue history."""
+    def build():
+        if not (state_root/'state.json').is_file():
+            raise ValueError('queue ledger missing; cannot rebuild refresh view')
+        state = load_state(state_root/'state.json')
+        held = load_manual_holds(state_root)
+        entries = [e for e in state['entries'].values() if (e['task_id'], e['event_key']) not in held]
+        if apply and any(e['status'] in {'reserved', 'running', 'interrupted'} for e in state['entries'].values()):
+            raise ValueError('cannot refresh with active queue entries')
+        return _refresh(state, entries, exchange, methods, state_root, now, apply=apply)[1]
+
+    if not apply:
+        return build()
+    with queue_lock(state_root):
+        return build()
+
+
 def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, timeout=3600,
          once_daily=False,event_log=None,max_concurrency=MAX_CONCURRENCY,runtime_config=None):
     if type(max_concurrency) is not int or not 1 <= max_concurrency <= MAX_CONCURRENCY:
@@ -960,6 +1020,28 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
             atomic_json(check_path,dict(checked_on=now.date().isoformat(),checked_at=now.isoformat()))
         records, rejected = scan_requests(exchange, now)
         apply_cooldown(state, methods, now, held)
+        merge_candidates(state, records, now)
+        if once_daily:
+            # Resolve current demand first so a waiting disclosure cannot delay
+            # the check. The pack/admission gates run again at the actual clock.
+            apply_admission(state, exchange, now)
+            try:
+                due = due_candidates(methods/'config/research_candidates.json', now.date().isoformat())
+            except (OSError, TypeError, ValueError):
+                due = []  # collect_candidate_packs records the configuration error.
+            deadline = wait_until(state, now, held, due)
+            if deadline:
+                journal(event_log, 'cooldown_wait', run_id=run_id, details={'until': deadline.isoformat()})
+                delay = min(MAX_COOLDOWN_WAIT, deadline - datetime.now(ZONE))
+                if delay.total_seconds() > 0 and cancelled.wait(delay.total_seconds()):
+                    return dict(mode='run', status='cancelled', failures=[], rejected=rejected)
+                now = datetime.now(ZONE)
+                if now.date() != deadline.date():
+                    raise ValueError('day changed during cooldown wait')
+                # The queue lock does not lock the upstream pack publisher.
+                # Re-read before selecting a batch or checking its admission.
+                records, rejected = scan_requests(exchange, now)
+                merge_candidates(state, records, now)
         attempted, failures = collect_candidate_packs(methods, exchange, now, state, held, records,
                                                        cancelled, event_log, run_id)
         if cancelled.is_set():
@@ -967,7 +1049,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         if attempted:
             now = datetime.now(ZONE)
             records, rejected = scan_requests(exchange, now)
-        merge_candidates(state, records, now)
+            merge_candidates(state, records, now)
         cooldown_skipped = apply_cooldown(state, methods, now, held)
         admission_warnings = apply_admission(state, exchange, now)
         for warning in admission_warnings:
@@ -984,23 +1066,18 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         journal(event_log,'queue_checked',run_id=run_id,
                 details=dict(candidates=len(eligible),manual_held=manual_held,rejected=rejected))
         active = any(e['status'] in {'reserved','running','interrupted'} for e in eligible)
-        available = any(e['status']=='pending' and e['valuation_date']==now.date().isoformat()
-                        and not e.get('admission')
-                        and e['task_id'] not in state['days'].get(now.date().isoformat(), {})
-                        and cooldown_until(state, e, now) is None
-                        for e in eligible)
-        if not active and (not available or len(state['days'].get(now.date().isoformat(), {})) >= DAILY_LIMIT):
+        ready = pending_admissions(state, now, held=held)
+        if not active and not ready:
             atomic_json(state_path, state)
-            pending = [e for e in eligible if e['status'] in {'pending','failed'}]
-            atomic_json(state_root/'refresh-needed.json', pending)
+            deferred, _ = _refresh(state, eligible, exchange, methods, state_root, datetime.now(ZONE), apply=True)
             recovered_failures = review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                                                         held, event_log, run_id, grok_quota)
-            journal(event_log,'no_research',run_id=run_id,details=dict(deferred=len(pending)))
+            journal(event_log,'no_research',run_id=run_id,details=dict(deferred=deferred))
             return dict(mode='run', used=len(state['days'].get(now.date().isoformat(), {})),
-                        deferred=len(pending), rejected=rejected, failures=failures, manual_held=manual_held,
+                        deferred=deferred, rejected=rejected, failures=failures, manual_held=manual_held,
                         cooldown_skipped=cooldown_skipped, supplement_failures=recovered_failures)
         admissions = [e for e in eligible if e['status'] in {'reserved', 'running', 'interrupted'}]
-        admissions.extend(pending_admissions(state, now, held=held))
+        admissions.extend(ready)
         profiles, preparation_configs = admission_profiles(admissions, methods, runtime_config)
         # Every selected profile must pass before claiming daily slots. The
         # callback remains the scheduler's public compatibility/patch point.
@@ -1249,8 +1326,7 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
         for task_id, (entry, request, raw, run) in contexts.items():
             if task_id in errors or entry['status'] == 'running':
                 persist_entry(entry, errors.get(task_id, 'scheduler cancelled; unlaunched provider remains pending'))
-        pending = [e for e in eligible if e['status'] in {'pending','failed'}]
-        atomic_json(state_root / 'refresh-needed.json', pending)
+        deferred, _ = _refresh(state, eligible, exchange, methods, state_root, datetime.now(ZONE), apply=True)
         supplement_failures.extend(review_recovered_pairs(state, state_root, methods, clis, timeout, cancelled,
                                                           held, event_log, run_id, grok_quota))
         for run in {run for _, _, _, run in contexts.values()}:
@@ -1265,18 +1341,19 @@ def tick(exchange, methods=ROOT, state_root=None, *, execute=False, clis=None, t
                 # Metering failures must not change the stock's acceptance or consume a new slot.
                 journal(event_log, 'usage_unavailable', run_id=run_id, batch_id=run.name,
                         details={'error':type(exc).__name__})
-        journal(event_log,'finished',run_id=run_id,details=dict(deferred=len(pending), failures=failures,
+        journal(event_log,'finished',run_id=run_id,details=dict(deferred=deferred, failures=failures,
                                                                supplement_failures=supplement_failures,
                                                                partial_successes=partial_successes))
         return dict(mode='run', used=len(state['days'].get(now.date().isoformat(), {})),
-                    deferred=len(pending), rejected=rejected, failures=failures, supplement_failures=supplement_failures,
+                    deferred=deferred, rejected=rejected, failures=failures, supplement_failures=supplement_failures,
                     partial_successes=partial_successes,
                     manual_held=manual_held, cooldown_skipped=cooldown_skipped)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'run'))
+    parser.add_argument('mode', choices=('plan', 'run', 'refresh'))
+    parser.add_argument('--apply-refresh', action='store_true', help='Rebuild only the refresh list and its audit')
     parser.add_argument('--exchange', type=Path, default=ROOT.parent / 'ai_investment/investment_rawdata/data_packs/research_exchange')
     parser.add_argument('--state-root', type=Path)
     parser.add_argument('--codex-cli', default=None)
@@ -1290,6 +1367,18 @@ def main(argv=None):
                         help='Maximum live research CLI processes across all generators (default: %(default)s)')
     parser.add_argument('--scheduled',action='store_true',help='Consume the daily check even when no input exists; no later admission today')
     args = parser.parse_args(argv)
+    if args.mode == 'refresh':
+        if args.scheduled:
+            parser.error('refresh cannot consume a daily check')
+        try:
+            view = refresh_view(args.exchange, ROOT, args.state_root or ROOT/'output/research_queue',
+                                datetime.now(ZONE), apply=args.apply_refresh)
+        except (OSError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(view, ensure_ascii=False, indent=2))
+        return 0
+    if args.apply_refresh:
+        parser.error('--apply-refresh requires refresh')
     if args.timeout_seconds <= 0:
         parser.error('timeout must be positive')
     clis = {producer: cli for producer, cli in (('codex', args.codex_cli), ('claude', args.claude_cli), ('dsh', args.dsh_cli), ('grok', args.grok_cli))

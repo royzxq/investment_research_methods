@@ -45,6 +45,8 @@ def _base(path, methods, exchange):
                        run/'framework-snapshot', 'synthesis plan')
     plan = _strict_json(raw, 'synthesis plan')
     ctx['policy'] = plan.get('synthesis')
+    # A replacement DSH already occupies the second seat. It has no third-party dispatch.
+    ctx['triage'] = panel.SCHEMA if 'dsh' in ctx['entries'] else plan.get('triage', panel.SCHEMA)
     require(research_runtime.synthesis_enabled(plan), 'synthesis missing from frozen plan')
     for provider in seal['results']:
         process = seals.read((methods/provider['manifest']).with_name('process.json'))
@@ -59,9 +61,14 @@ def _inputs(entries, methods):
         if 'brief' in entry:
             _, raw = _artifact(entry['brief'], methods, 'panel note')
             note = _strict_json(raw, 'panel note')
+            # The sealed loader already verified every ID against the frozen bundle.
+            ids = {i for i in note['evidence'] if isinstance(i, str)}
             reports[seat] = research_brief.narrative(note) + '\n' + panel._json(
-                dict(valuation=note['valuation'], evidence=note['evidence'], checks=note['checks']))
+                dict(valuation=note['valuation'], evidence=research_brief.cited_evidence(note, ids),
+                     checks=note['checks']))
             opinions[seat] = dict(role='brief', mode=note['mode'], valuation=note['valuation'])
+            if 'resolution' in note:
+                opinions[seat]['resolution'] = note['resolution']
             continue
         require('t1_review' in entry, 'synthesis requires an audited T1 disposition')
         _, raw = _artifact(entry['price_map'], methods, 'panel price map')
@@ -81,16 +88,20 @@ def _route(ctx, run, methods, *, reviewer=None):
     labels = panel.aliases(reports, seed)
     require(not path.is_symlink() and not receipt.is_symlink(), 'invalid synthesis route')
     saved = seals.read(path) if path.exists() else None
-    if receipt.exists():
+    reuse = receipt.exists()
+    if reuse:
         record = seals.read(receipt)
         fields(record, {'aliases', 'review'}, 'synthesis triage receipt')
         require(record['aliases'] == labels, 'synthesis triage seat mismatch')
         review = record['review']
     else:
         require(reviewer is not None and not path.exists(), 'missing synthesis review')
-        review = panel.review(reports, opinions, seed, *reviewer, usage_dir=receipt.parent)
-        routing.record(receipt, dict(aliases=labels, review=review))
+        review = panel.review(reports, opinions, seed, *reviewer, usage_dir=receipt.parent,
+                              focused=ctx['triage'] == research_runtime.FOCUSED_REVIEW)
     panel.validate(review, reports, opinions, seed)
+    require(review['schema_version'] == ctx['triage'], 'wrong synthesis triage version')
+    if not reuse:
+        routing.record(receipt, dict(aliases=labels, review=review))
     triggered = review['mode'] != 'none'
     require(not triggered or 'dsh' not in opinions, 'fallback DSH cannot also act as a third seat')
     signals = routing.decision(ctx)
@@ -168,6 +179,24 @@ def _r14_files(methods, task, cutoff, reports, aliases, entries=None):
     return files
 
 
+def _peer_controls(reports, opinions, aliases):
+    """Only exact, anonymous, active obligations from the sealed full panel."""
+    peers = {}
+    for side in sorted(aliases):
+        seat = aliases[side]
+        if opinions[seat].get('role') == 'brief':
+            continue
+        audit = report.runner.research_consistency.extract_audit(reports[seat])
+        for rule in audit['constraints']:
+            if (rule['status'] not in ('blocking', 'unknown') or rule in peers.values()
+                    or rule['id'] == report.runner.research_consistency.PUBLICATION_PRICE_ID
+                    or rule != panel._blind(rule) or re.search(
+                        r'P[12]|T1|V50|股价|报价|目标价|买入价|卖出价|元/股|https?://|(?:[.]?[.]/|[A-Z]:\\)', panel._json(rule), re.I)):
+                continue
+            peers[f'peer-{len(peers)+1}'] = rule
+    return peers
+
+
 def _materials(ctx, run, methods, supplement):
     route = _route(ctx, run, methods)
     task = route['task_id']
@@ -189,9 +218,16 @@ def _materials(ctx, run, methods, supplement):
         require(supplement is None, 'unexpected third opinion')
     reports, opinions = _inputs(entries, methods)
     seed = ctx['base_sha256']
-    prompt = panel.final_prompt(reports, opinions, seed, route['review'])
     aliases = panel.aliases(reports, seed)
+    prompt = panel.final_prompt(reports, opinions, seed, route['review'])
+    if 'control_reviews' in report.runner._verified_snapshot(run)[1]:
+        peers = _peer_controls(reports, opinions, aliases)
+        marker = report.preflight.SYNTHESIS_MARKER
+        prompt = prompt.replace(marker, report.PEERS + panel._json(peers) + marker, 1)
     files = _r14_files(methods, task, ctx['request']['valuation_date'], reports, aliases, entries)
+    review = directory(run, task)/'maintenance-review.json'
+    if review.is_file():
+        files['evidence/maintenance-review.json'] = regular_bytes(review.parent, review.name)
     return prompt, third, aliases, files
 
 
