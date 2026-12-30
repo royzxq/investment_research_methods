@@ -14,6 +14,8 @@ __pycache__/
 .migration-backups/
 # 公司研究按既有策略仅本地保存；本机导航使用 index --local
 research/investment/companies/
+# 实盘交易记录与联合复盘仅保留在本机
+/research/investment/tracking/trade-journal/
 # 11 月 15 日估值回放的整份下载、全文提取与机械盘点；留档出处见 research/README.md
 /research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.pdf
 /research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.txt

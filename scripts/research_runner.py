@@ -950,7 +950,8 @@ def _verified_snapshot(run):
     if ('control_reviews' in document) != (folder/'control-priors').exists():
         raise ValueError('control review snapshot mismatch')
     if 'control_reviews' in document and (contract != FORECAST_CONTRACT
-            or document['origin'] != 'prepared' or document['control_reviews'].get('version') != research_control_review.VERSION):
+            or document['origin'] != 'prepared' or not isinstance(document['control_reviews'], dict)
+            or document['control_reviews'].get('version') != research_control_review.VERSION):
         raise ValueError('unsupported control review snapshot')
     research_shared_evidence.enabled(document)
     if document.get('research_validation') not in (None, *research_consistency.SUPPORTED_SCHEMAS):

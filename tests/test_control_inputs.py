@@ -217,7 +217,7 @@ class ControlInputs(unittest.TestCase):
 
 
 class ReviewRun(unittest.TestCase):
-    def test_real_codex_dsh_runner_and_publication_hook_use_the_frozen_mark(self):
+    def publish(self):
         import test_research_shared_evidence as shared
         case = shared.SharedEvidenceTests()
         self.addCleanup(case.doCleanups)
@@ -245,6 +245,10 @@ block=render_report_block(audit,doc,root=Path.cwd())+'\\n\\n'+marker"""
         result = case.tick()
         self.assertEqual(result['failures'], [])
         case.prepare()
+        return case
+
+    def test_real_codex_dsh_runner_and_publication_hook_use_the_frozen_mark(self):
+        case = self.publish()
         task = case.request['tasks'][0]
         for role in ('codex','dsh'):
             entry = runner.execution_folder(case.run, task, role)/'entry.json'
@@ -254,3 +258,41 @@ block=render_report_block(audit,doc,root=Path.cwd())+'\\n\\n'+marker"""
             items = audit.published_control_review(text, root=case.methods, task=task,
                                                    request=case.request, role=role)
             self.assertEqual(set(items), {r['id'] for r in audit.extract_audit(text)['constraints']})
+
+    def test_weekly_and_pending_reviews_revalidate_frozen_controls(self):
+        from datetime import timedelta
+        from scripts import investment_review_reconcile as pending, investment_weekly_feedback as weekly
+
+        case = self.publish()
+        task_id = case.request['tasks'][0]['task_id']
+        reviews = [dict(company=task_id, trigger_date=case.day)]
+        after, by = case.now - timedelta(days=1), case.now + timedelta(days=1)
+
+        def replay():
+            report = weekly.collect(case.methods, after, by)
+            return ((report['deliveries'], report['gaps']), pending._inventory(case.methods, reviews, by, set()))
+
+        def check_gaps(reason):
+            for rows, gaps in replay():
+                self.assertEqual(rows, [])
+                self.assertEqual(len(gaps), 2)
+                for gap in gaps:
+                    self.assertIn(reason, gap['reason'])
+
+        for rows, gaps in replay():
+            self.assertEqual(gaps, [])
+            self.assertCountEqual([r['generator'] for r in rows], ['codex', 'dsh'])
+
+        manifest = case.run/'framework-snapshot/manifest.json'
+        original = manifest.read_bytes()
+        manifest.chmod(0o600)
+        for marker in (None, []):
+            with self.subTest(marker=marker):
+                manifest.write_bytes(runner.encode(dict(json.loads(original), control_reviews=marker)))
+                check_gaps('unsupported control review snapshot')
+        manifest.write_bytes(original)
+
+        prior = case.run/'framework-snapshot/control-priors'/f'{task_id}.json'
+        prior.chmod(0o600)
+        prior.write_bytes(prior.read_bytes() + b' ')
+        check_gaps('control prior.sha256')

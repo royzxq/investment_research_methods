@@ -79,6 +79,7 @@ def _delivery(root, price, by, batches):
         context = runner.scorecard_input(run, snapshot, task, generator)
         frozen = dict(delivery=contract, research_validation=snapshot["research_validation"],
                       research_baseline=baseline, earnings_input=context,
+                      control_catalog=runner.control_catalog(run, snapshot, task, generator),
                       d5_instances=runner.research_consistency.d5_instances_enabled(
                           maintenance._check_ref(root, methods["canonical"])))
         runner.validate_research_report(raw.decode(), document, frozen, request, root, new_delivery=False)

@@ -56,3 +56,7 @@ description: 维护本仓 A 股与港股研究框架，执行周度元研究、�
 - 保留每周全市场研究；财报、政策、重大风险证据或既有解除条件变化时局部 `refresh`，只重评受影响公司。触发只生成待复评，完成必须有对应公司报告/JSON 凭证。研究完成不等于交易，股票无需每日全市场重跑；不改现有个股研究冷却期。
 
 2026-11-17中性校准接续：新controls-v10/audit-v7保留v6可用性复核，所有已采纳V50须完成neutral_review；完成凭证仍核lifecycle/acceptance，旧冻结v1–v9不追补，隔离对照不清除pending。新方法以明确采纳和正文指纹接续，不更新历史市场证据。
+
+## 本机联合复盘（按需）
+
+周日交易仓 `weekly_feedback` 完成后，按需由本机 Codex 单独执行。读取 `ai_investment/docs/playbooks/review_joint.md`，按手册用交易仓 `scripts/tools/review_joint.py` 核对同一截止时点的研究与交易记录。财报外的经营证据也要核对首次可见时间、对应假设和后续验证结果。五节报告仅保存到本研究仓本机 `research/investment/tracking/trade-journal/周报复盘/联合复盘/`。交易记录、复盘材料和结论均不得写入公开周更、handoff 或随 `publish` 发布。此步骤不加入周更调度，不自动改变交易规则或关闭待复评项。
