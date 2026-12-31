@@ -14,8 +14,8 @@ VERSION = 'control-review/v1'
 _ACTIVE = ('blocking', 'unknown')
 
 
-def instructions():
-    return (
+def instructions(catalog=None):
+    text = (
         '在 audit.control_review 按每个约束 ID 填一项，含 mode 和非空 observation，记录本轮事实、证据及判断。'
         'obligations、coverage 只核对已有范围和解除进度。covered 中的旧主张重新成立须明确 reassert。'
         '每个 prior_ids 都须复核。仅复述、日期更新或原缺口仍在时用 continue，另填 ref 为 baseline，'
@@ -27,6 +27,20 @@ def instructions():
         'clear 和 not_applicable 解除旧限制须给出本轮证据及覆盖指纹，不能凭遗漏、等待或换日解除。'
         '若没有约束，control_review 填空对象。\n'
     )
+    if catalog and any('review_groups' in r for r in catalog.get('obligations', [])):
+        text += (
+            'review_groups.positions 按当前行 claims 从 1 编号，同组可共查解除条件，逐项判断。'
+            'conflict 表示历史意见有分歧，不能当作已解除。不能从组内其他成员推定事实。\n'
+        )
+    if catalog and catalog.get('require_r6_evidence'):
+        text += (
+            '对 obligations 或 coverage 已列出的 R6_ 实例，只有 clear 或 not_applicable 时必须在 control_review 对应项增加 '
+            'evidence_by_scope，如 {"entry":{"完整指纹":[1]},"add":{"完整指纹":[1,2]}}。'
+            '每个本次申请解除的范围都要逐一列出 covers 在该范围命中的全部指纹，'
+            '值是本条 clearance.evidence 从 1 起的非空序号列表。证据可共用，不能整组代填。'
+            '证据不足的主张不得列入 covers，无法核实则保留限制。\n'
+        )
+    return text
 
 
 def _restore(row, template, ref, checks):
@@ -46,6 +60,20 @@ def _restore(row, template, ref, checks):
     return result
 
 
+def _check_evidence(mapping, scopes, targets, covers, evidence, ident):
+    require(isinstance(mapping, dict) and set(mapping) == scopes == {r['scope'] for r in targets},
+            'wrong evidence scopes: ' + ident)
+    require(covers <= {c for r in targets for c in r['claims']}, 'unknown claim in release: ' + ident)
+    for row in targets:
+        members = mapping[row['scope']]
+        require(isinstance(members, dict) and set(members) == covers.intersection(row['claims']),
+                'wrong scope evidence coverage: ' + ident)
+        for refs in members.values():
+            require(isinstance(refs, list) and refs
+                    and all(type(n) is int and 1 <= n <= len(evidence) for n in refs)
+                    and len(set(refs)) == len(refs), 'invalid evidence reference: ' + ident)
+
+
 def _disposition(row, item, old, prior, catalog, checks):
     ident, mode = row['id'], item['mode']
     fields(row, {'id', 'scope', 'action', 'status', 'reason', 'release_conditions'}, ident,
@@ -59,12 +87,14 @@ def _disposition(row, item, old, prior, catalog, checks):
     targets.extend(r for r in catalog.get('coverage', []) if r['id'] == ident and r['scope'] in scopes)
     if row['status'] not in _ACTIVE:
         require(mode == row['status'] and mode in ('clear', 'not_applicable'), 'wrong release mode: ' + ident)
-        if ident in prior or targets:
-            checks.text_list(proof.get('evidence'), ident + '.evidence')
+        if ident in prior or targets or 'evidence_by_scope' in item:
+            evidence = checks.text_list(proof.get('evidence'), ident + '.evidence')
             covers = set(checks.text_list(proof.get('covers'), ident + '.covers'))
             require((not old or checks.constraint_claim_sha256(old) in covers)
                     and all(not covers.isdisjoint(r['claims']) for r in targets),
                     'incomplete control coverage: ' + ident)
+            if 'evidence_by_scope' in item:
+                _check_evidence(item['evidence_by_scope'], scopes, targets, covers, evidence, ident)
             if checks._requires_d5_stage(ident, True):
                 require(proof.get('stage') == 'rebuild_review_complete', 'D5 rebuild incomplete: ' + ident)
         return
@@ -93,6 +123,7 @@ def _check(audit, items, catalog, *, assembling=False, verified_peers=False):
 
     require(isinstance(items, dict) and isinstance(audit.get('constraints'), list), 'missing control review')
     obligations = catalog.get('obligations', [])
+    published = {r['id'] for r in obligations + catalog.get('coverage', [])}
     prior = set(catalog['prior_ids']) | set(catalog['baseline']) | {r['id'] for r in obligations}
     seen, resolved = set(), []
     for row in audit['constraints']:
@@ -101,7 +132,11 @@ def _check(audit, items, catalog, *, assembling=False, verified_peers=False):
         require(ident not in seen and ident != checks.PUBLICATION_PRICE_ID, 'duplicate or reserved ID: ' + ident)
         seen.add(ident)
         item = items.get(ident)
-        fields(item, {'mode', 'observation'}, ident + ' review', optional={'ref'})
+        required = {'mode', 'observation'}
+        if (catalog.get('require_r6_evidence') and ident in published and ident.startswith('R6_')
+                and row.get('status') in ('clear', 'not_applicable')):
+            required.add('evidence_by_scope')
+        fields(item, required, ident + ' review', optional={'ref'})
         string(item['observation'], ident + '.observation')
         mode = item['mode']
         old = catalog['baseline'].get(ident)
