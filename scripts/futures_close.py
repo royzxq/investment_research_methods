@@ -129,7 +129,7 @@ def assess(root, published, store, attempt, prior):
     for name, value, role in (("plans", plans, "registered-plans"), ("anchors", anchors, "frozen-anchors"),
                               ("continuity", history, "continuity")):
         files.append((role, folder / (name + ".json"), refresh.digest(continuity.encoded(value))))
-    target, _ = refresh.save_report(report, root, files)
+    target, _ = refresh.save_report(report, root, files, close_store=store)
     stale = any("stale" in str(r.get("missing_fields", [])) or "stale" in str(r.get("reason", ""))
                 for r in report["trend"] + report["economic_reversion"])
     attempt.update(status="stale" if stale else report["refresh_status"], report=str(target.relative_to(root)),

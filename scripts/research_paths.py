@@ -36,6 +36,13 @@ def iso_date(value):
     return date.fromisoformat(value).isoformat()
 
 
+def futures_refresh_path(as_of, root=ROOT, *, close_store=None):
+    """Keep daily close evidence in the ledger's store, outside weekly discovery."""
+    day = iso_date(as_of)
+    base = Path(close_store) if close_store is not None else Path(root) / "research/futures"
+    return base / "refresh" / day / f"{day}-signal-refresh.json"
+
+
 def artifact_path(track, kind, as_of, root=ROOT):
     day = iso_date(as_of)
     base = Path(root) / "research" / track
@@ -51,7 +58,7 @@ def artifact_path(track, kind, as_of, root=ROOT):
     if track == "futures" and kind == "handoff":
         return base / "weekly" / day / f"{day}-handoff.json"
     if track == "futures" and kind == "signal-refresh":
-        return base / "refresh" / day / f"{day}-signal-refresh.json"
+        return futures_refresh_path(day, root)
     if track == "futures" and kind == "anchors":
         return base / "anchors" / day / f"{day}-anchors.json"
     if track == "investment" and kind == "handoff":

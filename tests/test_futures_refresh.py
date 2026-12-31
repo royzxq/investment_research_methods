@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts import futures_refresh as refresh
+from scripts import futures_close as close, futures_refresh as refresh, research_paths
 from scripts.futures_strategy import trend_inputs
 
 
@@ -694,6 +694,51 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual((self.root / manifest["path"]).read_bytes(), raw)
         self.assertEqual(manifest["sha256"], refresh.digest(raw))
         self.assertTrue(first_md.exists())
+
+    def test_close_report_and_retry_are_local_and_independent_of_same_day_weekly(self):
+        day = refresh.iso_date(self.day)
+        store = self.root / "research/futures/local-continuity"
+        raw = self.root / "inputs.json"
+        raw.write_text(json.dumps(self.payload))
+        (self.root / "scripts").symlink_to(close.ROOT / "scripts", target_is_directory=True)
+        with (patch.object(close, "calendar", return_value={"DCE": [self.day]}),
+              patch.object(close, "baseline", return_value={}),
+              patch.object(close.handoff, "method_fingerprint", return_value={}),
+              patch.object(refresh, "fetch_isolated", return_value=(raw, self.snapshot, None)) as fetch):
+            first, = close.run(self.root, self.root, store, self.now)
+            local = store / "refresh" / day / f"{day}-signal-refresh.json"
+            self.assertEqual(first["status"], "fresh", first)
+            self.assertEqual(self.root / first["report"], local)
+            self.assertTrue(local.with_suffix(".md").is_file())
+            sources = json.loads(local.read_bytes())["source_inputs"]
+            self.assertEqual(len(sources), 5)
+            for source in sources:
+                self.assertEqual((self.root / source["path"]).parent, local.parent / "evidence" / local.stem)
+            self.assertEqual(research_paths.discover("futures", "signal-refresh", day, self.root), [])
+            reused, = close.run(self.root, self.root, store, self.now)
+            self.assertTrue(reused["reused"])
+            fetch.assert_called_once()
+
+            weekly, _ = refresh.save_report(self.evaluate(), self.root, [("market-inputs", raw)])
+            self.assertEqual(weekly, self.root / "research/futures/refresh" / day / local.name)
+            retry, = close.run(self.root, self.root, store, self.now, retry=True)
+            self.assertEqual(self.root / retry["report"], local.with_name(f"{local.stem}-r2.json"))
+            close.verified_report(self.root, first)
+            close.verified_report(self.root, retry)
+            self.assertEqual(research_paths.discover("futures", "signal-refresh", day, self.root), [weekly])
+
+    def test_close_reuses_legacy_ledger_paths_without_rewriting_or_fetching(self):
+        day = refresh.iso_date(self.day)
+        store = self.root / "research/futures/local-continuity"
+        legacy, _ = refresh.save_report(self.evaluate(), self.root, [("data-snapshot", self.snapshot)])
+        attempt = dict(day=day, status="fresh", report=str(legacy.relative_to(self.root)),
+                       sha256=refresh.digest(legacy.read_bytes()))
+        close.record(store, attempt)
+        with patch.object(close, "calendar", return_value={"DCE": [self.day]}), patch.object(close, "assess") as assess:
+            self.assertEqual(close.run(self.root, self.root, store, self.now), [dict(attempt, reused=True)])
+            assess.assert_not_called()
+        self.assertFalse((store / "refresh").exists())
+        self.assertEqual(close.load_attempts(store, day), [attempt])
 
     def test_fetch_failure_preserves_formal_and_cache_files(self):
         formal = self.root / "research/futures/snapshots" / f"{refresh.iso_date(self.day)}-data-snapshot.txt"

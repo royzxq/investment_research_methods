@@ -26,12 +26,12 @@ try:
     from . import futures_coverage as coverage, futures_public_risk, futures_observations
     from .futures_strategy import RULE_VERSION, TREND_PRODUCTS, REVERSION_PRODUCTS, trend_inputs, reversion_inputs
     from .price_evidence import completed_day_cutoff
-    from .research_paths import ROOT, iso_date, snapshot_complete, artifact_path
+    from .research_paths import ROOT, iso_date, snapshot_complete, futures_refresh_path
 except ImportError:
     import futures_coverage as coverage, futures_public_risk, futures_observations
     from futures_strategy import RULE_VERSION, TREND_PRODUCTS, REVERSION_PRODUCTS, trend_inputs, reversion_inputs
     from price_evidence import completed_day_cutoff
-    from research_paths import ROOT, iso_date, snapshot_complete, artifact_path
+    from research_paths import ROOT, iso_date, snapshot_complete, futures_refresh_path
 
 CHINA = ZoneInfo("Asia/Shanghai")
 VERSION = "1.5"
@@ -775,7 +775,7 @@ def fetch_isolated(root, as_of, python, *, extra=None):
     return run / f"v3_research_inputs_{as_of}.json", snapshot, None
 
 
-def save_report(report, root, source_files):
+def save_report(report, root, source_files, *, close_store=None):
     """Stage evidence first; the final exclusive JSON link is the commit marker.
 
     A failed publish leaves an isolated .partial staging directory, never an
@@ -783,7 +783,7 @@ def save_report(report, root, source_files):
     is read once and checked against its digest from the evaluation, when given.
     """
     day = report["as_of_date"]
-    base = artifact_path("futures", "signal-refresh", day, root=root)
+    base = futures_refresh_path(day, root, close_store=close_store)
     directory = base.parent
     directory.mkdir(parents=True, exist_ok=True)
     index = 1

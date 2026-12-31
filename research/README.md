@@ -24,7 +24,8 @@
 |---|---|---|
 | 期货周更及单阶段 | `futures/weekly/<日期>/<日期>-{market-research,change-decision,execution-audit,adaption-report}.md` | `output/runs/futures/<日期>/<run-id>/` |
 | 期货已采纳版本接续 | `futures/weekly/<日期>/<日期>-handoff.json`；旧采纳记录保留在同日 `evidence/handoff-history/` | 接续含独有选择与纠错范围，非可丢弃缓存 |
-| 期货轻量行情刷新 | `futures/refresh/<日期>/<日期>-signal-refresh[-rN].{md,json}`，原料在同日 `evidence/` | 隔离取数工作目录 `output/futures-refresh-fetch/` |
+| 期货周更及独立轻量刷新（`futures_refresh.py`） | `futures/refresh/<日期>/<日期>-signal-refresh[-rN].{md,json}`，原料在同日 `evidence/` | 隔离取数工作目录 `output/futures-refresh-fetch/` |
+| 期货日频盘后与补查（`futures_close.py`） | 仅在主 checkout 保存 | `futures/local-continuity/refresh/<日期>/<日期>-signal-refresh[-rN].{md,json}` 和同日 `evidence/`，台账在 `futures/local-continuity/close/<日期>/` |
 | 期货 V 观察锚 | `futures/anchors/<日期>/<日期>-anchors[-rN].json`；来源计算留同日 evidence/研究报告，冻结及撤回不可变 | 共享接续后仍需核本期适用性 |
 | 期货跨 worktree 本地接续 | 主 checkout 的 `futures/local-continuity/`：内容寻址来源副本、采纳索引 | Git 忽略的持续状态，非缓存；`scripts/futures_continuity.py location` 定位，不能仅留 memory |
 | 股票周更及单阶段 | `investment/weekly/<日期>/investment-<日期>-{market-research,change-decision,adaption-report}[-rN].md` | `output/runs/investment/<日期>/<run-id>/` |
@@ -93,7 +94,9 @@ python3 scripts/research_paths.py index --as-of 2026-10-05 --local
 
 股票周更用 `scripts/investment_maintenance.py` 区分状态刷新、证据纠错、方法变更。发现报告不代表采纳，`update_needed` 兼容字段只表达方法是否需要修改；无方法修改也可形成新的状态/纠错交接。同日新增证据写整个更新包的配套 `-rN`，明确采纳、替代及受影响结论，不覆盖旧日志。已采纳交接绑定确切方法正文与报告哈希；未合并提案只作研究线索。研究日志和状态交接按既有 publish 授权发布，框架正文及方法修改仍统一 PR，状态消费不等待该 PR。首次接续历史报告须明确证据截止与采用依据，不凭文件名或旧报告的“已执行”声明补造完成事实。
 
-股票关联工作区只读主 checkout 的本机采纳记录。独立副本可用 `INVESTMENT_ARCHIVE_ROOT` 显式指向同一受信档案。周更 evidence 的 `investment-<日期>-archive.json` 只保留核对索引和局部禁用范围，详见[跨工作区接续](../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#跨工作区接续)。期货盘后运行台账在主 checkout 的 `futures/local-continuity/close/<日期>/`，刷新报告和取证目录仍按上表归档，带本机历史的内容只作本地研究。
+期货盘后与周更按各自目录独立编号。盘前和周更追查日频记录时，按主 checkout 台账的 `report` 和报告的 `source_inputs` 读取并核验哈希。旧台账仍指向 `futures/refresh/`，原件保留原位。本地备份时要同时包含台账和所引用的新旧证据。周更单独生成可共享的刷新和证据。
+
+股票关联工作区只读主 checkout 的本机采纳记录。独立副本可用 `INVESTMENT_ARCHIVE_ROOT` 显式指向同一受信档案。周更 evidence 的 `investment-<日期>-archive.json` 只保留核对索引和局部禁用范围，详见[跨工作区接续](../.agents/skills/investment-weekly-review/references/maintenance-handoff.md#跨工作区接续)。
 
 股票方法指纹仅排除通过严格结构验证的原位观测块；阈值、动作及混排 D 段仍在方法比较范围。正文任何其他变化需要明确兼容核对，不以相同版本标签证明规则相同。个股以估值截止内、方法兼容的已采纳交接刷新判断；没有交接时仍可按现行已采纳方法定向补证，不新增等待周更的门槛。触发、待复评、完成分别记录，完成需对应报告凭证；研究完成不等于账户执行。
 

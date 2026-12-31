@@ -4,18 +4,38 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
 .DS_Store
 # 未完成产物；正式 txt/json 证据继续入库
 /research/**/*.partial
 /research/**/*.tmp
 # 本机环境、旧 Claude worktree 与含会话/账户资料的私有迁移备份
+.env
+.env.local
+.env.*.local
 .venv/
+/myenv/
+/.claude/settings.local.json
 .claude/worktrees/
 .migration-backups/
 # 公司研究按既有策略仅本地保存；本机导航使用 index --local
 research/investment/companies/
 # 实盘交易记录与联合复盘仅保留在本机
 /research/investment/tracking/trade-journal/
+# 个人复查日历、当次可转债配置与持仓检查
+/research/investment/**/*.ics
+/research/investment/studies/convertible-bonds/2026-12-25/investment-2026-12-25-cb-7000.md
+/research/investment/studies/convertible-bonds/2026-12-25/investment-2026-12-25-convertible-bonds-screen.md
+/research/investment/studies/convertible-bonds/2026-12-25/investment-deep-2026-12-25-cb-credit.md
+/research/investment/studies/convertible-bonds/2026-12-25/investment-deep-2026-12-25-convertible-bonds.md
+/research/investment/studies/convertible-bonds/2026-12-25/investment-deep-2026-12-25-tw-put.md
+/research/investment/studies/convertible-bonds/2026-12-31/investment-2026-12-31-cb-monitor.md
+# 当日无派发样本的本机调度诊断
+/research/investment/maintenance/2026-12-23/investment-2026-12-23-v15-review-codex.*
 # 11 月 15 日估值回放的整份下载、全文提取与机械盘点；留档出处见 research/README.md
 /research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.pdf
 /research/investment/studies/valuation-revisions/2026-11-15*/**/sources/*.txt
@@ -38,5 +58,10 @@ research/investment/companies/
 /research/investment/maintenance/2026-12-13/evidence/investment-2026-12-13-pair-check.*
 /research/investment/maintenance/2026-12-13/evidence/investment-2026-12-13-execution-validation.py
 /research/investment/maintenance/2026-12-13/evidence/investment-2026-12-13-weekly-reverse-check.json
-# 跨 worktree 本地采纳存储：含独有计划/纠错，不是可丢弃缓存；由 continuity 工具冻结备份
+# 旧盘后台账仍按原路径核验这七天的首版和证据。周更及 -rN 修订仍可入库。
+/research/futures/refresh/2026-12-2[234589]/*-signal-refresh.*
+/research/futures/refresh/2026-12-2[234589]/evidence/*-signal-refresh/
+/research/futures/refresh/2026-12-30/*-signal-refresh.*
+/research/futures/refresh/2026-12-30/evidence/*-signal-refresh/
+# 跨 worktree 的采纳记录、盘后台账和日频刷新证据均为本地持续状态
 /research/futures/local-continuity/

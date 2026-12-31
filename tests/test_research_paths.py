@@ -70,6 +70,27 @@ class LayoutTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         paths.artifact_path(track, kind, '2026-10-11', self.root)
 
+    def test_git_ignores_daily_packages_but_keeps_weekly_inputs_and_revisions(self):
+        subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True)
+        shutil.copyfile(paths.ROOT / '.gitignore', self.root / '.gitignore')
+        store = self.root / 'research/futures/local-continuity'
+
+        def package(report):
+            inputs = report.parent / 'evidence' / report.stem / 'market-inputs.json'
+            return [p.relative_to(self.root).as_posix() for p in (report, report.with_suffix('.md'), inputs)]
+
+        ignored = package(paths.futures_refresh_path('2027-01-04', self.root, close_store=store))
+        visible = package(paths.artifact_path('futures', 'signal-refresh', '2027-01-04', self.root))
+        visible += package(paths.artifact_path('futures', 'signal-refresh', '2026-12-27', self.root))
+        for day in ('22', '23', '24', '25', '28', '29', '30'):
+            legacy = paths.artifact_path('futures', 'signal-refresh', '2026-12-' + day, self.root)
+            ignored += package(legacy)
+            visible += package(legacy.with_name(legacy.stem + '-r2.json'))
+        matched = subprocess.run(['git', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '--stdin'],
+                                 input='\n'.join(ignored + visible) + '\n', cwd=self.root,
+                                 text=True, capture_output=True, check=True)
+        self.assertEqual(matched.stdout.splitlines(), ignored)
+
     def test_investment_handoff_discovery_does_not_adopt_revisions_or_other_tracks(self):
         official = paths.artifact_path('investment', 'handoff', '2026-10-11', self.root)
         self.assertEqual(official.relative_to(self.root).as_posix(),

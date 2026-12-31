@@ -50,6 +50,8 @@ python3 scripts/futures_continuity.py collect --as-of YYYY-MM-DD --out-dir outpu
 
 北京时间工作日 19:30 调度，按 DCE、SHFE、CZCE 返回的逐日开闭标记核期。18:00 前不作当天收盘检查。启动日含在 `--since` 中，先核今天，再补缺日。休市不造新信号。检查 `research/futures/local-continuity/close/<日期>/` 各次记录和报告哈希，按日区分未查、closed、calendar_unavailable、failed、stale、partial、fresh。已完成的同日结果核验后复用，过去的 partial 仍列在本次结果中。输入更新可用 `--retry` 另存当天修订及起始日以来仍为 partial 的补查修订。保留原时钟和过往完整记录。
 
+`futures_close.py` 将日频报告、补查修订和冻结原料写入主项目 `research/futures/local-continuity/refresh/<日期>/`。盘前与周更按台账的 `report` 和报告的 `source_inputs` 在主项目核对路径与哈希，兼容旧台账指向的 `research/futures/refresh/`。周更按下节独立生成本期可共享的刷新和证据。
+
 盘后只刷新数据和检查风险。查 `continuity.json` 的全部存量、冲突与撤回，结合主项目 `research/futures/local-continuity/preopen/` 的有效方案核对风险，不从提醒推断持仓。需要重读证据时按同一共享索引重新 collect 到新的隔离目录，核对原 entry_id。新触发保留原信号日、首次发现时间和原截止。若有风险变化、缺口或待复核信号，在对应 `close/<日期>/` 下另存 `risk-<时间戳>.md`，引用原台账和证据。盘后不深研新机会、不登记新计划、不发飞书。
 
 周更和工作日盘前按逐日台账追缺，复核当期映射及实际适用参数。日常深研集中在 08:00 盘前。先核存量风险，再查刷新结果中的 `detections`，即使没有风险交接文件也要读原台账。从上次成功核验的截止时刻补查隔夜、周末、长假及漏跑时段。研究复核完成时另记真实时间及依据，不把机械评估当完成复核，不延长原信号窗口。
