@@ -160,3 +160,99 @@ class ReviewTest(TestCase):
                      dict(mode='continue', observation='新证据', ref='baseline', claims=['f'*64])]:
             with self.assertRaises(ValueError):
                 review.assemble(dict(constraints=[dict(id='R6')], control_review={'R6':item}), self.catalog)
+
+
+class GroupedEvidenceTest(TestCase):
+    def setUp(self):
+        self.ident = 'R6_CPI_20261014'
+        rules = [risk(id=self.ident, reason=f'观察{i}', release_conditions=['共同条件' if i < 7 else f'条件{i}'])
+                 for i in range(9)]
+        self.claims = [checks.constraint_claim_sha256(row) for row in rules]
+        self.covers = self.claims[:6] + self.claims[8:]
+        self.rows = [dict(id=self.ident, scope=scope, status='blocking', action='freeze',
+                          stage=None, claims=self.claims, covered=[], review_groups=dict(
+                              conflict=True, positions=[list(range(1, 8)), [8], [9]]))
+                     for scope in ('entry', 'add')]
+        self.catalog = dict(prior_ids=[self.ident], baseline={self.ident:rules[0]}, require_r6_evidence=True,
+                            obligations=self.rows, peers={})
+
+    def release(self, mode='clear'):
+        row = risk(id=self.ident, status=mode, clearance=dict(evidence=['本轮公告'], covers=list(self.covers)))
+        data = draft(row, mode, None)
+        data['control_review'][self.ident]['evidence_by_scope'] = {
+            r['scope']:{c:[1] for c in self.covers if c in r['claims']} for r in self.rows}
+        return data
+
+    def test_shared_evidence_does_not_expand_six_plus_one_to_entire_group(self):
+        for mode in ('clear', 'not_applicable'):
+            data = self.release(mode)
+            items = data['control_review']
+            text = review.assemble(data, self.catalog)
+            self.assertEqual(data['constraints'][0]['clearance']['covers'], self.covers)
+            self.assertEqual(review.validate(text, data, self.catalog), items)
+            # A tampered report cannot borrow the shared evidence of its neighbours.
+            with self.assertRaises(ValueError):
+                review.validate(text.replace(self.claims[0], self.claims[6], 1), data, self.catalog)
+            data['constraints'][0]['clearance']['covers'].append(self.claims[6])
+            with self.assertRaises(ValueError):
+                review.validate(text, data, self.catalog)
+
+    def test_require_mapping_only_for_new_protocol_releases(self):
+        data = self.release()
+        proof = data['control_review'][self.ident].pop('evidence_by_scope')
+        with self.assertRaises(ValueError):
+            review.assemble(data, self.catalog)
+        old = dict(self.catalog, require_r6_evidence=False, obligations=[{k:v for k,v in r.items() if k != 'review_groups'}
+                                              for r in self.rows])
+        review.validate(review.assemble(data, old), data, old)
+        continued = draft(dict(id=self.ident))
+        continued['control_review'][self.ident]['evidence_by_scope'] = proof
+        with self.assertRaises(ValueError):
+            review.assemble(continued, self.catalog)
+
+    def test_other_seat_cannot_bypass_scope_proofs_through_coverage(self):
+        self.rows[1]['claims'] = self.claims[:-1]
+        coverage = [{k:r[k] for k in ('id', 'scope', 'claims', 'covered')} for r in self.rows]
+        private = dict(prior_ids=[], baseline={}, obligations=[], peers={}, coverage=coverage,
+                       require_r6_evidence=True)
+        for mode in ('clear', 'not_applicable'):
+            valid = self.release(mode)
+            text = review.assemble(valid, private)
+            review.validate(text, valid, private)
+            unbound = self.release(mode)
+            del unbound['control_review'][self.ident]['evidence_by_scope']
+            with self.assertRaises(ValueError):
+                review.assemble(unbound, private)
+            with self.assertRaises(ValueError):
+                review.validate(review._block(unbound['control_review']), valid, private)
+
+    def test_each_scope_requires_its_own_exact_intersection(self):
+        self.rows[1]['claims'] = self.claims[:-1]
+        self.rows[1].pop('review_groups')
+        valid = self.release()
+        review.validate(review.assemble(valid, self.catalog), valid, self.catalog)
+        for bad in ['missing_scope', 'extra_scope', 'cross_scope', 'missing_claim', 'unknown', 'duplicate']:
+            data = self.release()
+            proof = data['control_review'][self.ident]['evidence_by_scope']
+            covers = data['constraints'][0]['clearance']['covers']
+            if bad == 'missing_scope':
+                del proof['add']
+            elif bad == 'extra_scope':
+                proof['holding'] = proof['entry']
+            elif bad == 'cross_scope':
+                proof['add'][self.claims[8]] = [1]
+            elif bad == 'missing_claim':
+                del proof['entry'][self.claims[1]]
+            elif bad == 'unknown':
+                covers.append('a' * 64)
+            else:
+                covers.append(covers[0])
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                review.assemble(data, self.catalog)
+
+    def test_proof_positions_only_reference_this_round_evidence(self):
+        for invalid in [None, [], 'group-1', [0], [-1], [2], [True], [1.0], ['1'], [1, 1]]:
+            data = self.release()
+            data['control_review'][self.ident]['evidence_by_scope']['entry'][self.claims[0]] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                review.assemble(data, self.catalog)

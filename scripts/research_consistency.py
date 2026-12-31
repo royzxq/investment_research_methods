@@ -940,7 +940,14 @@ def published_control_review(report, *, root, task, request, role):
         catalog = runner.control_catalog(run, runner.snapshot_hashes(run)[1], task, role)
     else:
         catalog = prepared[task['task_id'], role]['control_catalog']
-    return review.validate(report, extract_audit(report), catalog, verified_peers=role == 'synthesis')
+    items = review.validate(report, extract_audit(report), catalog, verified_peers=role == 'synthesis')
+    if catalog.get('require_r6_evidence'):
+        # Verified releases of unpublished private baselines must never be
+        # credited against a restriction first published after this freeze.
+        for ident, item in items.items():
+            if ident.startswith('R6_') and item['mode'] in ('clear', 'not_applicable'):
+                item.setdefault('evidence_by_scope', {})
+    return items
 
 
 def main(argv=None):
