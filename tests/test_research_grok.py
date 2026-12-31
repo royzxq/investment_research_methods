@@ -92,6 +92,10 @@ class GrokSupplementTests(unittest.TestCase):
         self.assertIn(b'clearance.stage=waiting_review', prompt())
         self.assertNotIn('按主模型原式回代'.encode(), prompt())
         frozen['review_guidance'] = runner.REVIEW_GUIDANCE
+        alert = self.task['data_pack_meta']['research_trigger']['evidence']['sell_agent']
+        alert.update(peak_drawdown_review_required=True, current_observation={'ai_action': 'private-action'})
+        self.assertNotIn(b'peak_drawdown_review_required', prompt())
+        self.assertNotIn(b'private-action', prompt())
         old_draft = self.root/research_grok_draft.DRAFT
         old_draft.parent.mkdir(parents=True, exist_ok=True)
         old_draft.write_text('{}')

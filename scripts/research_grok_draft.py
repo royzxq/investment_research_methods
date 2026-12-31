@@ -268,10 +268,10 @@ def draft_guide(frozen, *, scoped=True):
 def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, resumed=False, limit=10_000_000, questions=()):
     if __package__:
         from . import research_review_inputs
-        from .research_prompt_inputs import review_instructions
+        from .research_prompt_inputs import REVIEW_GUIDANCE, review_instructions
     else:
         import research_review_inputs
-        from research_prompt_inputs import review_instructions
+        from research_prompt_inputs import REVIEW_GUIDANCE, review_instructions
     control_check = ''
     scoped_prompt = bool(questions or frozen.get('grok_first'))
     if scoped_prompt and frozen.get('control_catalog') is None and (run/'research_control_links.py').is_file():
@@ -316,8 +316,9 @@ def prompt(run, folder, request, task, frozen, bundle, digest, *, error=None, re
                 valuation_date=request['valuation_date'], request_created_at=request['created_at'],
                 task_sources=task['sources'], data_pack_meta=task['data_pack_meta'], targets=frozen['targets'],
                 ai_watchlist=frozen['ai_watchlist'], baseline=frozen['research_baseline'], maintenance=frozen['maintenance'])
-    if prior is not None:
-        meta['data_pack_meta'] = research_decision_review.without_opinions(meta['data_pack_meta'])
+    legacy = frozen.get('review_guidance') != REVIEW_GUIDANCE
+    if not legacy or prior is not None:
+        meta['data_pack_meta'] = research_decision_review.without_opinions(meta['data_pack_meta'], legacy=legacy)
     if scoped_prompt:
         meta.pop('task_sources')
         meta['data_pack_meta'] = {k:task['data_pack_meta'][k] for k in ('market', 'research_route')

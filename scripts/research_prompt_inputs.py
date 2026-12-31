@@ -4,13 +4,14 @@ import json
 
 # An authoring aid, not a new valuation method or acceptance schema. Older
 # v11 batches (including retries) must reconstruct their original prompt bytes.
-REVIEW_GUIDANCE = 'stock-review-guidance/v1'
+REVIEW_GUIDANCE = 'stock-review-guidance/v2'
+SUPPORTED_GUIDANCE = ('stock-review-guidance/v1', REVIEW_GUIDANCE)
 
 
 def review_instructions(version, *, scoped=False):
     if version is None:
         return ''
-    if version != REVIEW_GUIDANCE:
+    if version not in SUPPORTED_GUIDANCE:
         raise ValueError('unsupported stock review guidance')
     intro = ('按本股冻结方法定稿复核。' if scoped else
              '定稿复核（按冻结方法，见 stock-research/references/valuation-and-output.md 的定稿复算）。')
@@ -18,6 +19,8 @@ def review_instructions(version, *, scoped=False):
                'profit_pe将报告审计块交 python3 scripts/investment_valuation_reconcile.py --report 报告路径，'
                '核正文所引倍数与基准利润。事件时距可用 scripts/investment_event_window.py 只读核算，'
                '其他模型按原式核算。')
+    if version == REVIEW_GUIDANCE and not scoped:
+        intro += '原始 request.json 仅供本地验收命令使用。独立取证时只用提示中给出的触发资料，不读取上游交易判断。'
     return (intro +
             '按主模型原式回代现价反解，比较前对齐利润税前税后、期间、权益归属、汇率、股本与单位。'
             '倍数法以基准情景实际乘倍数的利润作比较分母，以扣除同一组有符号权益调整后的市值反解。'
