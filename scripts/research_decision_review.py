@@ -262,12 +262,45 @@ def common_inputs(prior):
                          'numeric_review', 't1_claims', 'holding_disposition', 'holding_proof')}
 
 
-def without_opinions(meta):
-    """Keep trigger dates and facts. Never send an upstream decision as an independent research input."""
-    if 'holding_proof' in meta:
-        meta = {k: v for k, v in meta.items() if k != 'holding_proof'}  # Only the rechecked projection is authoritative.
+def _trigger_facts(source, event):
+    # New discipline tags and nested current_observation must stay local by default.
+    dates = {
+        'sell_agent': ('ai_analysis_time', 'ai_call_failed_at', 'anchor_date'),
+        'candidate_review': ('last_review_date',),
+        'monitor_stale': ('anchor_date',),
+        'earnings_disclosure': ('anchor_date',),
+        'research_candidate': ('research_on',),
+    }
+    facts = {k: v for k, v in event.items() if k in dates.get(source, ()) and (v is None or isinstance(v, str))}
+    if source == 'earnings_disclosure' and isinstance(event.get('events'), dict):
+        # The request also carries held_as_of for local cooldown checks. Only a
+        # separately revalidated holding proof may be used for research.
+        facts['events'] = {}
+        for key, row in event['events'].items():
+            if not isinstance(row, dict):
+                continue
+            filing = {k: v for k, v in row.items() if k in ('notified_on', 'ann_date', 'period_end', 'observed_on')
+                      and (v is None or isinstance(v, str))}
+            if isinstance(row.get('downside'), dict):
+                filing['downside'] = {k: v for k, v in row['downside'].items()
+                                      if k in ('type', 'p_change_min', 'p_change_max', 'n_income', 'yoy_net_profit')
+                                      and isinstance(v, (str, int, float))}
+            facts['events'][key] = filing
+    return facts
+
+
+def without_opinions(meta, *, legacy=False):
+    """Keep dates and disclosure facts. Active controls come from controls() separately."""
+    meta = {k: v for k, v in meta.items() if k != 'holding_proof' and (legacy or k != 'candidate_review_response')}
     trigger = meta.get('research_trigger') or {}
     evidence = trigger.get('evidence')
+    if not legacy and trigger:
+        facts = {source: _trigger_facts(source, event) for source, event in (evidence or {}).items()
+                 if isinstance(event, dict)}
+        identity = {k: trigger[k] for k in ('schema_version', 'event_key') if k in trigger}
+        return dict(meta, research_trigger=dict(identity, evidence=facts))
+
+    # Frozen pre-v2 prompts are verified byte for byte, including unstructured notes.
     if not evidence:
         return meta
     projected = {}

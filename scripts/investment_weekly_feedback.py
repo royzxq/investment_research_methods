@@ -90,6 +90,7 @@ def _delivery(root, item, by, batches):
         baseline = dict(report_path=path, sha256=baseline["sha256"])
     frozen = dict(delivery=runner.delivery_contract(snapshot), earnings_input=context,
                   research_validation=snapshot["research_validation"], research_baseline=baseline,
+                  control_catalog=runner.control_catalog(run, snapshot, task, generator),
                   d5_instances=runner.research_consistency.d5_instances_enabled(
                       (run / "framework-snapshot" / runner.FRAMEWORKS[0]).read_bytes()))
     document = exchange._strict_json(price_raw, "formal price map")

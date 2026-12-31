@@ -39,7 +39,7 @@ try:
     )
     from .research_paths import company_path, company_runs, refresh_company_index
     from . import research_review_inputs, research_decision_review, research_thesis
-    from .research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
+    from .research_prompt_inputs import REVIEW_GUIDANCE, SUPPORTED_GUIDANCE, review_instructions, trigger_metadata
     from .stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     from . import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
     from . import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
@@ -55,7 +55,7 @@ except ImportError:
     )
     from research_paths import company_path, company_runs, refresh_company_index
     import research_review_inputs, research_decision_review, research_thesis
-    from research_prompt_inputs import REVIEW_GUIDANCE, review_instructions, trigger_metadata
+    from research_prompt_inputs import REVIEW_GUIDANCE, SUPPORTED_GUIDANCE, review_instructions, trigger_metadata
     from stock_price_map import SCHEMA, validate_price_references, validate_t1_delivery, validate_monitoring_delivery
     import research_authoring, research_jev, research_sol_pilot, stock_ai_watchlist, stock_framework_bundle
     import earnings_scorecard, research_consistency, stock_disclosure_evidence, research_quota, research_quote_review
@@ -384,7 +384,8 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
                 delivery=None, evidence_workflow=None, ai_watchlist=None, single_copy_inputs=False,
                 d5_instances=False, review_guidance=None, review_checklist=None, decision_review=None, thesis_note=""):
     delivery = NEW_CONTRACT if delivery is None else delivery
-    if review_guidance is not None and (review_guidance != REVIEW_GUIDANCE or delivery != FORECAST_CONTRACT):
+    if review_guidance is not None and (review_guidance not in SUPPORTED_GUIDANCE or delivery != FORECAST_CONTRACT
+                                        or (review_guidance == REVIEW_GUIDANCE and not single_copy_inputs)):
         raise ValueError('unsupported stock review guidance')
     single_copy_inputs = single_copy_inputs and delivery == FORECAST_CONTRACT
     contract = NEUTRAL_CONTRACT if delivery == FORECAST_CONTRACT else delivery
@@ -600,8 +601,8 @@ def make_prompt(request, task, generator, pack, root, frameworks, targets, attem
     if single_copy_inputs:
         # Insert source data after all version-specific wording substitutions.
         meta = task['data_pack_meta']
-        if decision_review is not None:
-            meta = research_decision_review.without_opinions(meta)
+        if review_guidance == REVIEW_GUIDANCE or decision_review is not None:
+            meta = research_decision_review.without_opinions(meta, legacy=review_guidance != REVIEW_GUIDANCE)
         context = dict(sources=task['sources'], **trigger_metadata(meta))
         if 'holding_controls_from' in context:
             prefix += 'holding_controls_from 将每个共享持仓控制的触发来源指向 evidence 中保留完整 holding_controls 的来源。\n'
@@ -940,7 +941,8 @@ def _verified_snapshot(run):
     if expected != FRAMEWORKS and contract not in BUNDLE_CONTRACTS:
         raise ValueError('strategy bundle requires the current frozen delivery contract')
     if 'review_guidance' in document and (
-            document['review_guidance'] != REVIEW_GUIDANCE or contract != FORECAST_CONTRACT
+            document['review_guidance'] not in SUPPORTED_GUIDANCE or contract != FORECAST_CONTRACT
+            or (document['review_guidance'] == REVIEW_GUIDANCE and not document.get('single_copy_inputs'))
             or expected != stock_framework_bundle.BUNDLE or document['origin'] != 'prepared'):
         raise ValueError('unsupported stock review guidance in snapshot')
     if 'review_checklist' in document and (
@@ -950,7 +952,8 @@ def _verified_snapshot(run):
     if ('control_reviews' in document) != (folder/'control-priors').exists():
         raise ValueError('control review snapshot mismatch')
     if 'control_reviews' in document and (contract != FORECAST_CONTRACT
-            or document['origin'] != 'prepared' or document['control_reviews'].get('version') != research_control_review.VERSION):
+            or document['origin'] != 'prepared' or not isinstance(document['control_reviews'], dict)
+            or document['control_reviews'].get('version') != research_control_review.VERSION):
         raise ValueError('unsupported control review snapshot')
     research_shared_evidence.enabled(document)
     if document.get('research_validation') not in (None, *research_consistency.SUPPORTED_SCHEMAS):

@@ -46,10 +46,10 @@ class ControlInputs(unittest.TestCase):
         patched.start()
         self.addCleanup(patched.stop)
 
-    def enable(self, *, code='600066.SH', available='2026-10-05T08:00:00+08:00', synthesis=None):
+    def enable(self, *, code='600066.SH', available='2026-10-05T08:00:00+08:00', synthesis=None, **extra):
         data = dict(schema='research-control-prior/v1', code=code, synthesis=synthesis, constraints=self.rows,
             publication=dict(available_at=available, evidence_ref=dict(path='file.json',sha256='b'*64),
-                             seal_sha256='a'*64))
+                             seal_sha256='a'*64), **extra)
         self.script.write_text("import json, sys\nprint(json.dumps(dict("+repr(data)+
             ",cutoff=sys.argv[sys.argv.index('--cutoff')+1])))")
 
@@ -84,6 +84,96 @@ class ControlInputs(unittest.TestCase):
         path.write_bytes(b'{}')
         with self.assertRaises(ValueError):
             self.verify()
+
+    def r6(self):
+        self.rule['id'] = 'R6_CPI_20261014'
+        self.old.write_text(report(self.rule))
+        self.claim = audit.constraint_claim_sha256(self.rule)
+        for row in self.rows:
+            row.update(id=self.rule['id'], claims=[self.claim, 'a'*64, 'b'*64])
+        return dict(id=self.rule['id'], scope='entry', conflict=True,
+                    groups=[['b'*64], [self.claim, 'a'*64]])
+
+    def test_freeze_grouped_review_is_local_to_scope_and_seat_and_survives_retry(self):
+        hint = self.r6()
+        self.enable(review_groups=[hint])
+        self.script.write_text("import sys\nassert '--review-groups' in sys.argv\n" + self.script.read_text())
+        prepared = self.prepare()
+        profile = prepared['SH-600066','codex']
+        cat = profile['control_catalog']
+        entry, add = cat['obligations']
+        self.assertEqual(entry['claims'], self.rows[0]['claims'])
+        self.assertEqual(entry['review_groups'], dict(positions=[[3],[1,2]], conflict=True))
+        self.assertEqual(add, self.rows[1])
+        self.assertEqual(cat['baseline'], {self.rule['id']:self.rule})
+        other = prepared['SH-600066','dsh']['control_catalog']
+        self.assertEqual(other['coverage'], [{k:r[k] for k in ('id','scope','claims','covered')} for r in self.rows])
+        self.assertNotIn('review_groups', str(other))
+        self.assertNotIn('review_groups', str(runner.control_catalog(self.run,self.manifest,self.task,'synthesis')))
+        dest = self.run/'test'
+        guide = authoring.prepare(dest, self.methods, self.run, dest, self.request, self.task, 'codex', profile, runner.write_new)
+        self.assertIn('evidence_by_scope', guide)
+        self.assertIn('evidence_by_scope', runner.research_grok_draft.draft_guide(profile, scoped=False))
+        other_guide = runner.research_grok_draft.draft_guide(dict(control_catalog=other))
+        self.assertIn('evidence_by_scope', other_guide)
+        self.assertNotIn('review_groups', other_guide)
+        self.assertTrue(other['require_r6_evidence'])
+        self.script.write_text('raise AssertionError()')
+        self.assertEqual(self.verify()['SH-600066','codex']['control_catalog'], cat)
+
+    def test_invalid_optional_group_does_not_erase_frozen_obligations(self):
+        hint = self.r6()
+        self.enable(review_groups=[dict(hint, groups=[[self.claim, 'a'*64], ['a'*64]])])
+        cat = self.prepare()['SH-600066','codex']['control_catalog']
+        self.assertEqual(cat['obligations'], self.rows)
+        self.assertNotIn('gap',cat)
+        self.assertTrue(cat['require_r6_evidence'])
+
+    def test_scoped_proof_required_even_without_shared_conditions(self):
+        self.r6()
+        self.enable(review_groups=[])
+        cat = self.prepare()['SH-600066','dsh']['control_catalog']
+        self.assertTrue(cat['require_r6_evidence'])
+        self.assertNotIn('review_groups', str(cat))
+
+    def test_publication_rebuilds_scoped_evidence_even_for_another_seat(self):
+        from scripts import research_control_review as review
+        hint = self.r6()
+        self.enable(review_groups=[hint])
+        cat = self.prepare()['SH-600066','dsh']['control_catalog']
+        rule = dict(self.rule, status='clear', clearance=dict(evidence=['本轮披露'], covers=[self.claim]))
+        item = dict(mode='clear', observation='核实', evidence_by_scope={s:{self.claim:[1]} for s in rule['scope']})
+        draft = dict(constraints=[rule], control_review={rule['id']:item})
+        def publish(block):
+            return audit.published_control_review(report(rule, 'dsh') + '\n' + block,
+                root=self.methods, task=self.task, request=self.request, role='dsh')
+        self.assertEqual(publish(review.assemble(draft, cat)), {rule['id']:item})
+        # A locally downgraded authoring catalog cannot change the frozen verifier.
+        del item['evidence_by_scope']
+        draft['control_review'] = {rule['id']:item}
+        with self.assertRaisesRegex(ValueError, 'evidence_by_scope'):
+            publish(review.assemble(draft, dict(cat, require_r6_evidence=False)))
+
+    def test_private_baseline_release_cannot_clear_a_late_publication(self):
+        from scripts import research_control_review as review
+        self.r6()
+        self.rows = []
+        self.enable(review_groups=[])
+        cat = self.prepare()['SH-600066','codex']['control_catalog']
+        rule = dict(self.rule, status='clear', clearance=dict(evidence=['本轮披露'], covers=[self.claim]))
+        item = dict(mode='clear', observation='核实本端历史意见')
+        draft = dict(constraints=[rule], control_review={rule['id']:item})
+        block = review.assemble(draft,cat)
+        bound = audit.published_control_review(report(rule) + '\n' + block, root=self.methods,
+            task=self.task, request=self.request, role='codex')
+        self.assertEqual(bound[rule['id']], dict(item, evidence_by_scope={}))
+        self.assertNotIn('evidence_by_scope', block)
+
+    def test_older_investment_query_without_group_flag(self):
+        self.enable()
+        self.script.write_text("import argparse\np=argparse.ArgumentParser()\np.add_argument('--code')\n"
+                               "p.add_argument('--cutoff')\np.parse_args()\n" + self.script.read_text())
+        self.assertEqual(self.prepare()['SH-600066','codex']['control_catalog']['obligations'], self.rows)
 
     def test_legacy_snapshot_never_retrofits_live_prior(self):
         prepared = self.prepare()
@@ -217,7 +307,7 @@ class ControlInputs(unittest.TestCase):
 
 
 class ReviewRun(unittest.TestCase):
-    def test_real_codex_dsh_runner_and_publication_hook_use_the_frozen_mark(self):
+    def publish(self):
         import test_research_shared_evidence as shared
         case = shared.SharedEvidenceTests()
         self.addCleanup(case.doCleanups)
@@ -245,6 +335,10 @@ block=render_report_block(audit,doc,root=Path.cwd())+'\\n\\n'+marker"""
         result = case.tick()
         self.assertEqual(result['failures'], [])
         case.prepare()
+        return case
+
+    def test_real_codex_dsh_runner_and_publication_hook_use_the_frozen_mark(self):
+        case = self.publish()
         task = case.request['tasks'][0]
         for role in ('codex','dsh'):
             entry = runner.execution_folder(case.run, task, role)/'entry.json'
@@ -254,3 +348,41 @@ block=render_report_block(audit,doc,root=Path.cwd())+'\\n\\n'+marker"""
             items = audit.published_control_review(text, root=case.methods, task=task,
                                                    request=case.request, role=role)
             self.assertEqual(set(items), {r['id'] for r in audit.extract_audit(text)['constraints']})
+
+    def test_weekly_and_pending_reviews_revalidate_frozen_controls(self):
+        from datetime import timedelta
+        from scripts import investment_review_reconcile as pending, investment_weekly_feedback as weekly
+
+        case = self.publish()
+        task_id = case.request['tasks'][0]['task_id']
+        reviews = [dict(company=task_id, trigger_date=case.day)]
+        after, by = case.now - timedelta(days=1), case.now + timedelta(days=1)
+
+        def replay():
+            report = weekly.collect(case.methods, after, by)
+            return ((report['deliveries'], report['gaps']), pending._inventory(case.methods, reviews, by, set()))
+
+        def check_gaps(reason):
+            for rows, gaps in replay():
+                self.assertEqual(rows, [])
+                self.assertEqual(len(gaps), 2)
+                for gap in gaps:
+                    self.assertIn(reason, gap['reason'])
+
+        for rows, gaps in replay():
+            self.assertEqual(gaps, [])
+            self.assertCountEqual([r['generator'] for r in rows], ['codex', 'dsh'])
+
+        manifest = case.run/'framework-snapshot/manifest.json'
+        original = manifest.read_bytes()
+        manifest.chmod(0o600)
+        for marker in (None, []):
+            with self.subTest(marker=marker):
+                manifest.write_bytes(runner.encode(dict(json.loads(original), control_reviews=marker)))
+                check_gaps('unsupported control review snapshot')
+        manifest.write_bytes(original)
+
+        prior = case.run/'framework-snapshot/control-priors'/f'{task_id}.json'
+        prior.chmod(0o600)
+        prior.write_bytes(prior.read_bytes() + b' ')
+        check_gaps('control prior.sha256')

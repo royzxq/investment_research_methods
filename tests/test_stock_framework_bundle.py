@@ -2,6 +2,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import runpy
 import shutil
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ except ImportError:
     from tests import test_research_runner as fixtures
 
 ROOT = Path(__file__).resolve().parents[1]
+AI_PRIORITY = ROOT.parent/'ai_investment/src/decision/reeval_targets.py'
 
 
 class FrameworkBundleTests(unittest.TestCase):
@@ -48,7 +50,7 @@ class FrameworkBundleTests(unittest.TestCase):
         self.assertIn('--d5-instances', prompt)
         self.assertIn('少数核心管线的成败会明显改变公司整体估值时', prompt)
         self.assertIn('仅普通策略命中冻结框架的 AI 业务调用条件时', prompt)
-        self.assertEqual(snapshot['review_guidance'], 'stock-review-guidance/v1')
+        self.assertEqual(snapshot['review_guidance'], 'stock-review-guidance/v2')
         self.assertIn('按主模型原式回代', prompt)
         self.assertIn('逐公司重核48小时', prompt)
         self.assertIn('缺证只列集团情景', prompt)
@@ -62,29 +64,37 @@ class FrameworkBundleTests(unittest.TestCase):
         path = run/'framework-snapshot/manifest.json'
         original = json.loads(path.read_bytes())
         path.chmod(0o644)
-        for value in (None, 'stock-review-guidance/v2', False):
+        for value in (None, 'stock-review-guidance/v3', False):
             path.write_bytes(runner.encode(dict(original, review_guidance=value)))
             with self.assertRaisesRegex(ValueError, 'unsupported stock review guidance'):
                 runner.snapshot_hashes(run)
+        path.write_bytes(runner.encode(dict(original, review_guidance='stock-review-guidance/v1')))
+        with self.assertRaisesRegex(ValueError, 'prepared prompt mismatch'):
+            runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
         del original['review_guidance']
         path.write_bytes(runner.encode(original))
         with self.assertRaisesRegex(ValueError, 'prepared prompt mismatch'):
             runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
 
-    def test_current_methods_before_review_guidance_resume_unchanged(self):
+    def prepare_with_old_guidance(self, version=None):
         self.enable_bundle()
         original = runner.write_framework_snapshot
 
         def prior_snapshot(run, *args, **kwargs):
             doc = original(run, *args, **kwargs)
             doc.pop('review_guidance')
+            if version:
+                doc['review_guidance'] = version
             path = run/'framework-snapshot/manifest.json'
             path.chmod(0o644)
             path.write_bytes(runner.encode(doc))
             return doc
 
         with patch.object(runner, 'write_framework_snapshot', side_effect=prior_snapshot):
-            run = self.prepare()
+            return self.prepare()
+
+    def test_current_methods_before_review_guidance_resume_unchanged(self):
+        run = self.prepare_with_old_guidance()
         request, _, packs, inputs = runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
         task = request['tasks'][0]
         frozen = inputs[task['task_id'], 'codex']
@@ -135,7 +145,65 @@ class FrameworkBundleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.read_request(self.fixture.request_path)
 
-    def test_trigger_projection_round_trips_and_freezes_across_attempts(self):
+    def test_independent_prompts_keep_dates_and_filings_without_scheduling_or_trade_decisions(self):
+        self.enable_bundle()
+        task = self.fixture.request['tasks'][0]
+        dates = dict(ai_analysis_time='2026-10-05 04:00:00', ai_call_failed_at=None, anchor_date='2026-10-01')
+        sell = dict(dates, peak_drawdown_review_required=True, stop_loss_reduced=True, dominant_layer='硬纪律',
+                    ai_action='复核', current_observation={'dominant_reason': 'private-sell-reason'},
+                    holding_controls={'legacy': 'private-note'}, future_flag='private-flag')
+        filing = dict(events={'A:600066:report:20260930': dict(ann_date='20261005', downside={'n_income': -20})})
+        evidence = dict(sell_agent=sell, candidate_review=dict(last_review_date='2026-10-05', decision='观察'),
+                        earnings_disclosure=copy.deepcopy(filing))
+        event = evidence['earnings_disclosure']['events']['A:600066:report:20260930']
+        event.update(held_as_of='2026-10-04', future_flag='private-holding')
+        event['downside']['action'] = 'private-opinion'
+        task['sources'] = list(evidence)
+        task['data_pack_meta']['research_trigger'] = dict(evidence=evidence, priority=3, event_key='a'*64)
+        self.fixture.write_request()
+        original = self.fixture.request_path.read_bytes()
+        run = self.prepare()
+        request, _, packs, inputs = runner.verify_prepared(run, original, self.root)
+        self.assertEqual((run/'request.json').read_bytes(), original)
+        for (task_id, seat), frozen in inputs.items():
+            retry = runner.make_prompt(request, request['tasks'][0], seat, packs[task_id], self.root,
+                                       frozen['frameworks'], frozen['targets'], attempt=2,
+                                       decision_review=frozen['decision_review'], single_copy_inputs=True,
+                                       review_guidance=frozen['review_guidance'])
+            for prompt in (frozen['prompt'], retry):
+                self.assertNotIn(b'private-', prompt)
+                context = json.loads(prompt.decode().split('上游触发与缺口（待核验，不作事实证明）：\n')[1].splitlines()[0])
+                self.assertNotIn('candidate_review_response', context['data_pack_meta'])
+                trigger = context['data_pack_meta']['research_trigger']
+                self.assertNotIn('priority', trigger)
+                self.assertEqual(trigger['evidence'], dict(sell_agent=dates, earnings_disclosure=filing,
+                                 candidate_review=dict(last_review_date='2026-10-05')))
+        self.assertEqual(request['tasks'][0]['data_pack_meta'], task['data_pack_meta'])
+
+    @unittest.skipUnless(AI_PRIORITY.is_file(), 'requires adjacent AI priority rules')
+    def test_drawdown_priority_is_frozen_for_queue_only(self):
+        self.enable_bundle()
+        ai = runpy.run_path(str(AI_PRIORITY))
+        event = dict(peak_drawdown_review_required=True, ai_action='复核', dominant_layer='硬纪律',
+                     anchor_date='2026-10-01', stop_loss_reduced=False)
+        target = ai['ReevalTarget']('宇通客车', '600066', 'A', ['sell_agent'], '2026-10-06', {'sell_agent': event})
+        task = self.fixture.request['tasks'][0]
+        task['sources'] = target.sources
+        task['data_pack_meta']['research_trigger'] = ai['research_trigger'](target)
+        self.fixture.write_request()
+        run = self.prepare()
+        request, _, _, seats = runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
+        trigger = request['tasks'][0]['data_pack_meta']['research_trigger']
+        self.assertEqual(trigger['priority'], 4)
+        self.assertEqual(trigger['evidence']['sell_agent'], event)
+        for seat in seats.values():
+            context = json.loads(seat['prompt'].decode().split('上游触发与缺口（待核验，不作事实证明）：\n')[1].splitlines()[0])
+            shown = context['data_pack_meta']['research_trigger']
+            self.assertEqual(shown['event_key'], trigger['event_key'])
+            self.assertNotIn('priority', shown)
+            self.assertEqual(shown['evidence']['sell_agent'], {'anchor_date': event['anchor_date']})
+
+    def test_v1_trigger_projection_round_trips_and_freezes_across_attempts(self):
         self.enable_bundle()
         task = self.fixture.request['tasks'][0]
         task['sources'] = ['candidate_review', 'sell_agent', 'third', 'fourth']
@@ -148,7 +216,7 @@ class FrameworkBundleTests(unittest.TestCase):
         }
         task['data_pack_meta'].update(research_route=self.route(), research_trigger=dict(evidence=evidence))
         self.fixture.write_request()
-        run = self.prepare()
+        run = self.prepare_with_old_guidance('stock-review-guidance/v1')
         request, _, packs, inputs = runner.verify_prepared(run, self.fixture.request_path.read_bytes(), self.root)
         task = request['tasks'][0]
         frozen = inputs[task['task_id'], 'codex']

@@ -1,5 +1,17 @@
 # 项目状态与迁移边界
 
+**2026-12-31 研究控制去重进入运行观察**
+
+研究仓 [#96](https://github.com/royzxq/investment_research_methods/pull/96) 和 [#98](https://github.com/royzxq/investment_research_methods/pull/98) 已合入 `dev`，配套的[投资仓发布校验](https://github.com/royzxq/ai_investment/pull/288)已部署。12 月 30 日和 31 日共 33 份旧输入按原协议重放通过。新批次按[冻结与沿用约定](../adr/ADR-20261229-control-review.md)区分原定义和本轮观察，按[分范围举证约定](../adr/ADR-20261230-r6-review-groups.md)复核共同条件。
+
+接下来观察 2～3 轮自然复研。按批次、证券和角色对照 `framework-snapshot/control-priors/`、本端目录、封口报告和正式写回结果。重试与 DSH 续交沿用原快照。优先查三件事。
+
+- 仅更新日期或措辞是否又产生新指纹。对照上轮原定义，区分真实新增风险、无可用基线和重复改写。
+- 角色能否只看到自己可用的分组。招商银行离线样本中，DSH 无分组提示，仍须对已发布 R6 的解除意见分范围举证。一个指纹的证据不能扩展到全组。
+- 若有误放、漏项或完整证据被拒，按范围保留原始指纹、`covers`、`evidence_by_scope` 和冻结时点，核对发布前有无新限制。疑似误解冻立即排查。未遇到真实解除时，明确标记该场景尚未观察到。
+
+投资仓的 `docs/playbooks/observe_research_controls.md` 提供只读核对命令。招商银行 184 项 R6 范围主张可以归为 100 个问题，原始义务不变。本轮不做模糊匹配或自动扩大覆盖。
+
 2026-12-27 [期货周更发布流程](../../.agents/skills/futures-weekly-review/references/refresh-and-handoff.md#统一周更发布)改为研究日志、原料、交接与框架更新统一提交一个 PR，等待人工合并。此项取代 10 月 11 日关于期货日志直推主线的授权。日频仍只在本地接续，股票周更不变。
 
 2026-12-24 本机自动个股研究已启用 [GPT 综合裁决](../adr/ADR-20261223-gpt-research-synthesis.md)的 v5 执行计划。新批次由 Codex 完整主研，Grok 默认独立估值和核证，GPT 初审按需请 DSH 独立补证或反方检验，最终由新 GPT 会话综合。需逐项复核存量限制、财报预测或新增硬限制时保留完整研究。配套写回已重载，只有 P1 时只作观察。已冻结批次沿用原协议。见[启用和回退](../../deploy/README.md#启用-gpt-综合裁决)、[分阶段用量](../../deploy/README.md#分阶段-token-用量)及[综合稿查询](../../research/README.md#gpt-综合裁决)。
