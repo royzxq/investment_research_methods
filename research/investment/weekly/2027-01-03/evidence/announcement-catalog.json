@@ -1,0 +1,430 @@
+{
+  "retrieved_at": "2027-01-03",
+  "start_date": "2026-12-27",
+  "end_date": "2027-01-02",
+  "catalog_only": true,
+  "results": [
+    {
+      "symbol": "688256",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 5,
+      "announcements": [
+        {
+          "title": "董事会薪酬与考核委员会关于2023年限制性股票激励计划首次授予部分第二个归属期归属名单的核查意见",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765042.PDF"
+        },
+        {
+          "title": "关于2023年限制性股票激励计划首次授予部分第二个归属期符合归属条件的公告",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765053.PDF"
+        },
+        {
+          "title": "关于作废部分限制性股票的公告",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765060.PDF"
+        },
+        {
+          "title": "北京市中伦律师事务所关于中科寒武纪科技股份有限公司2023年限制性股票激励计划首次授予部分第二个归属期归属条件成就暨部分限制性股票作废事项的法律意见书",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765051.PDF"
+        },
+        {
+          "title": "第三届董事会第十二次会议决议公告",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765058.PDF"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "02513.HK",
+      "market": "HK",
+      "source": "hkexnews",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "total_basis": "provider_record_count",
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "688041",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "688825",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "000988",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "002475",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 10,
+      "announcements": [
+        {
+          "title": "H股公告-修订持续关连交易年度上限",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225762102.PDF"
+        },
+        {
+          "title": "关于调整2021年、2022年、2025年股票期权激励计划行权价格的公告",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761029.PDF"
+        },
+        {
+          "title": "北京市汉坤（深圳）律师事务所关于立讯精密工业股份有限公司2022年股票期权激励计划调整行权价格的法律意见书",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761033.PDF"
+        },
+        {
+          "title": "北京市汉坤（深圳）律师事务所关于立讯精密工业股份有限公司2025年股票期权激励计划调整行权价格的法律意见书",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761032.PDF"
+        },
+        {
+          "title": "董事会薪酬与考核委员会关于调整2021年、2022年、2025年股票期权激励计划行权价格的核查意见",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761030.PDF"
+        },
+        {
+          "title": "北京市汉坤（深圳）律师事务所关于立讯精密工业股份有限公司2021年股票期权激励计划调整行权价格的法律意见书",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761031.PDF"
+        },
+        {
+          "title": "关于召开2027年第一次临时股东会的通知",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761035.PDF"
+        },
+        {
+          "title": "第六届董事会第三十一次会议决议公告",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761034.PDF"
+        },
+        {
+          "title": "关于2027年度对外担保额度预计的公告",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761036.PDF"
+        },
+        {
+          "title": "关于拟申请发行境内外债务融资工具的公告",
+          "date": "2026-12-31",
+          "category": "issuance",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761037.PDF"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "688099",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "688018",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "688981",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 1,
+      "announcements": [
+        {
+          "title": "港股公告：翌日披露报表",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750527.PDF"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "002371",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "002415",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 2,
+      "announcements": [
+        {
+          "title": "2026年第二次临时股东会决议公告",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225749218.PDF"
+        },
+        {
+          "title": "国浩律师（杭州）事务所关于公司2026年第二次临时股东会之法律意见书",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225749219.PDF"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "01109.HK",
+      "market": "HK",
+      "source": "hkexnews",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 1,
+      "total_basis": "provider_record_count",
+      "announcements": [
+        {
+          "title": "POLL RESULTS OF THE EXTRAORDINARY GENERAL MEETING HELD ON 28 DECEMBER 2026",
+          "date": "2026-12-28",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801513.pdf",
+          "type": "Announcements and Notices - [Results of EGM/SGM / Capital Reorganisation]"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "600276",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 7,
+      "announcements": [
+        {
+          "title": "恒瑞医药关于药品上市许可申请获受理的提示性公告",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225763072.PDF"
+        },
+        {
+          "title": "H股公告-翌日披露报表",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225759699.PDF"
+        },
+        {
+          "title": "H股公告-翌日披露报表",
+          "date": "2026-12-30",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-30/1225754725.PDF"
+        },
+        {
+          "title": "H股公告-根据2026年H股股份计划授出受限制股份单位",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750602.PDF"
+        },
+        {
+          "title": "H股公告-翌日披露报表",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750599.PDF"
+        },
+        {
+          "title": "恒瑞医药关于获得药物临床试验批准通知书的公告",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225748528.PDF"
+        },
+        {
+          "title": "H股公告-翌日披露报表",
+          "date": "2026-12-28",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-28/1225747913.PDF"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "01276.HK",
+      "market": "HK",
+      "source": "hkexnews",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 7,
+      "total_basis": "provider_record_count",
+      "announcements": [
+        {
+          "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+          "date": "2026-12-31",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123101420.htm",
+          "type": "Announcements and Notices - [Overseas Regulatory Announcement - Other]"
+        },
+        {
+          "title": "Next Day Disclosure Return",
+          "date": "2026-12-30",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1230/2026123000878.pdf",
+          "type": "Next Day Disclosure Returns - [Share Buyback]"
+        },
+        {
+          "title": "Next Day Disclosure Return",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1229/2026122900804.pdf",
+          "type": "Next Day Disclosure Returns - [Share Buyback]"
+        },
+        {
+          "title": "An announcement has just been published by the issuer in the Chinese section of this website, a corresponding version of which may or may not be published in this section",
+          "date": "2026-12-28",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801468.htm",
+          "type": "Announcements and Notices - [Overseas Regulatory Announcement - Other]"
+        },
+        {
+          "title": "GRANT OF RESTRICTED SHARE UNITS UNDER THE\n2026 H SHARE SCHEME",
+          "date": "2026-12-28",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800914.pdf",
+          "type": "Announcements and Notices - [Share Scheme]"
+        },
+        {
+          "title": "Next Day Disclosure Return",
+          "date": "2026-12-28",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122800777.pdf",
+          "type": "Next Day Disclosure Returns - [Share Buyback]"
+        },
+        {
+          "title": "Next Day Disclosure Return",
+          "date": "2026-12-27",
+          "category": "other",
+          "pdf_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700005.pdf",
+          "type": "Next Day Disclosure Returns - [Share Buyback]"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "09926.HK",
+      "market": "HK",
+      "source": "hkexnews",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 0,
+      "total_basis": "provider_record_count",
+      "announcements": [],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    },
+    {
+      "symbol": "601717",
+      "market": "A",
+      "source": "cninfo",
+      "start_date": "2026-12-27",
+      "end_date": "2027-01-02",
+      "total": 2,
+      "announcements": [
+        {
+          "title": "中创智领（郑州）工业技术集团股份有限公司关于回购A股股份的进展公告",
+          "date": "2027-01-01",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225763053.PDF"
+        },
+        {
+          "title": "中创智领（郑州）工业技术集团股份有限公司关于召开2027年第一次临时股东会的通知",
+          "date": "2026-12-29",
+          "category": "other",
+          "pdf_url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225748691.PDF"
+        }
+      ],
+      "truncated": false,
+      "body_extracted": false,
+      "requested_category": "all"
+    }
+  ]
+}

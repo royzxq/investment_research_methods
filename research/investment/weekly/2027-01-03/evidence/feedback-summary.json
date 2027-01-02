@@ -1,0 +1,295 @@
+{
+  "after_exclusive": "2026-12-27T02:00:00+08:00",
+  "through_inclusive": "2027-01-03T02:00:00+08:00",
+  "new_reports": 44,
+  "new_forecasts": 118,
+  "review_records": {
+    "unavailable": 25
+  },
+  "comparable_groups": 15,
+  "different_groups": {
+    "entry": 2,
+    "add": 2,
+    "holding": 4
+  },
+  "entry_eligibility_diff": 2,
+  "add_eligibility_diff": 1,
+  "public_completion_evidence": false,
+  "completed_this_run": 0,
+  "groups_reviewed": [
+    {
+      "security": "SH-600036",
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "scope": "持有分歧；首笔/追加并非一端放行。",
+      "finding": "Codex L76–85、Grok L81–85保留美元净影响与原持有预案；DSH L75–84认为资本与分配支持持有。三端均已分清CET1监管8.25%与总资本11.25%，不能把原错误标签再次使用。不同持有判据与待量化美元净额尚未完成逐题兼容验收，续接原#38/#42/#65。",
+      "endpoints": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-29T05:16:21.531500+08:00",
+          "report_sha256": "3477ef0495a6435003dcdd269082136e07976fef16745d16d062c3642a72c4fa",
+          "controls": {
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_EVENT_REVIEW"
+              ]
+            }
+          }
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-29T05:53:56.506366+08:00",
+          "report_sha256": "743537ac17cbe98d5de5f87e7a675115a2150eae47db29c4233f56a5d4c548f3",
+          "controls": {
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          }
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-29T05:39:14.236784+08:00",
+          "report_sha256": "c0b5544903afbf041d32b42b7ba3334d7219e45ec9d0762ddaf3c1af1b63c858",
+          "controls": {
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_EVENT_REVIEW"
+              ]
+            }
+          }
+        }
+      ],
+      "verification_boundary": "原文在主档只读核查；公开摘要不是公司配对或销项凭证。"
+    },
+    {
+      "security": "SH-601021",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry"
+      ],
+      "scope": "首笔有资格/受阻，追加受阻/未知，持有正常/复评。",
+      "finding": "Codex L95–103、DSH L56保留同端R4、R14和纪要48小时控制；Grok L32–38、325仅明确R14限制追加。共同批次截至12/29约05:00，距离纪要不足48小时。须回到Grok同端旧计划及美元租赁/燃油暴露判断其R6和R4适用，不凭其他端票数强行同化，也不由“已过事件”解除。",
+      "endpoints": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-29T05:21:45.524426+08:00",
+          "report_sha256": "9df126f352d186a85649a6f172acda77d2e862bcac74a419bf25e357883eda28",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "METHOD_COMPATIBILITY",
+                "R4_PARTIAL_20261024",
+                "R4_PARTIAL_20261102",
+                "R6_FOMC_MINUTES_20261231",
+                "TEMP_RESEARCH"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "METHOD_COMPATIBILITY",
+                "R14_20261024",
+                "R4_PARTIAL_20261024",
+                "R4_PARTIAL_20261102",
+                "R6_FOMC_MINUTES_20261231",
+                "TEMP_RESEARCH"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_OIL_CASH_2026H1"
+              ]
+            }
+          }
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2026-12-29T06:25:44.231462+08:00",
+          "report_sha256": "6c8d90356a5d77cdbce3a35fe78d1b1a0786c48e23f0a8f3d513e55747a3d38c",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R4_PARTIAL_20261024",
+                "R4_PARTIAL_20261102",
+                "TEMP_RESEARCH",
+                "R6_FOMC_20261231"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R4_PARTIAL_20261024",
+                "R4_PARTIAL_20261102",
+                "R14_20261024",
+                "TEMP_RESEARCH",
+                "R6_FOMC_20261231"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLDING_OIL_CASH_2026H1"
+              ]
+            }
+          }
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-29T06:11:40.379488+08:00",
+          "report_sha256": "91d3ae11c9368fb397c76e6bb10de40f08e2251891e5f98db16f99be29091c8a",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "unknown",
+              "refs": [
+                "R14_BRENT_SETTLEMENT"
+              ]
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          }
+        }
+      ],
+      "verification_boundary": "原文在主档只读核查；公开摘要不是公司配对或销项凭证。"
+    },
+    {
+      "security": "SH-688825",
+      "different_scopes": [
+        "holding"
+      ],
+      "eligibility_flips": [],
+      "scope": "持有分歧；回购事实已补，资本归属结论不同。",
+      "finding": "Codex L211、Grok L309保留母体上划、少数股东及注销登记；DSH L216/552认为实付与归母复核已完成。实付5亿元不是全部25–50亿元授权，也不是完成注销；继续原#74，需核原持有论据、资金用途及普通股归属。未把DSH clear当周更completed。",
+      "endpoints": [
+        {
+          "generator": "codex",
+          "research_at": "2027-01-02T05:17:08.341904+08:00",
+          "report_sha256": "a1db46c76a1b09bf123ee03c5e83bea4cd9697571a2b3c3880013a4910925573",
+          "controls": {
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLD_CAPITAL_2026Q3"
+              ]
+            }
+          }
+        },
+        {
+          "generator": "dsh",
+          "research_at": "2027-01-02T05:52:55.323248+08:00",
+          "report_sha256": "2d480910c2c761742a672356926a1a2e4ab498fe65bb2ad5f2ce5209a356ee32",
+          "controls": {
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          }
+        },
+        {
+          "generator": "grok",
+          "research_at": "2027-01-02T05:39:03.874448+08:00",
+          "report_sha256": "1cce546b14541dbcc06998110b2219cf1d8fdc05f54bb25187a2a59059908d38",
+          "controls": {
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLD_CAPITAL_2026Q3"
+              ]
+            }
+          }
+        }
+      ],
+      "verification_boundary": "原文在主档只读核查；公开摘要不是公司配对或销项凭证。"
+    },
+    {
+      "security": "SZ-002371",
+      "different_scopes": [
+        "entry",
+        "add",
+        "holding"
+      ],
+      "eligibility_flips": [
+        "entry",
+        "add"
+      ],
+      "scope": "首笔、追加及持有均有资格差异。",
+      "finding": "Codex L36/50/54/58保留同端R8、R13、研发口径与工业利润事件；Grok L40/46/70/80/88认为现金盈利可估、R14不适用。二者均知毛利率39.44%及单季收入增1.31%，差异并非本周盈利数改变；需逐ID还原原计划、研发源和买入门槛，区分已入利润的成本与独立资格。新增定向pending，尚未证明任一完整报告应撤回。",
+      "endpoints": [
+        {
+          "generator": "codex",
+          "research_at": "2026-12-27T05:18:19.346380+08:00",
+          "report_sha256": "26e72bdadf8df321cc928bf9a4c1c2e26a6d6ba4d1ac53a94dd86a96bbf424cb",
+          "controls": {
+            "entry": {
+              "status": "blocked",
+              "refs": [
+                "R13-D2-20261011",
+                "R8-2026H1",
+                "R8-2026Q3",
+                "SOURCE-RD-2026H1",
+                "R6-CN-INDPROFIT-20261227"
+              ]
+            },
+            "add": {
+              "status": "blocked",
+              "refs": [
+                "R13-D2-20261011",
+                "R8-2026H1",
+                "R8-2026Q3",
+                "SOURCE-RD-2026H1",
+                "R14-2026H1",
+                "R14-2026Q3",
+                "R6-CN-INDPROFIT-20261227"
+              ]
+            },
+            "holding": {
+              "status": "review_required",
+              "refs": [
+                "HOLD-QUALITY-20261024",
+                "HOLD-QUALITY-20261107"
+              ]
+            }
+          }
+        },
+        {
+          "generator": "grok",
+          "research_at": "2026-12-27T05:50:23.813735+08:00",
+          "report_sha256": "112782e14a2113ad5a7b994ddb64264dce297b59097751ea4558d7086bb8530e",
+          "controls": {
+            "entry": {
+              "status": "eligible",
+              "refs": []
+            },
+            "add": {
+              "status": "eligible",
+              "refs": []
+            },
+            "holding": {
+              "status": "normal",
+              "refs": []
+            }
+          }
+        }
+      ],
+      "verification_boundary": "原文在主档只读核查；公开摘要不是公司配对或销项凭证。"
+    }
+  ],
+  "gaps_count": 2
+}

@@ -1,0 +1,306 @@
+{
+  "treasury.csv": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "retrieved_at": "2027-01-02T18:03:56.226780+00:00",
+    "status": 200,
+    "sha256": "2ca0e9841bcb371989dee08a9734464fbb96f64741e3e222b7c932aadec73ac4",
+    "size": 20360,
+    "text_path": null
+  },
+  "treasury.xml": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+    "retrieved_at": "2027-01-02T18:03:56.227093+00:00",
+    "status": 200,
+    "sha256": "e008875a3c44db24888f8816802764f3a899dbc04b2d3e90a061d5f0da31252b",
+    "size": 34621,
+    "text_path": null
+  },
+  "pmi.html": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html",
+    "retrieved_at": "2027-01-02T18:03:56.227199+00:00",
+    "status": 200,
+    "sha256": "f5c7e90fc3cc0563a4eb1faa77b1ade70c0bc0fc8c97bd8f07e27656e5eb7320",
+    "size": 422110,
+    "text_path": null
+  },
+  "profit.html": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+    "retrieved_at": "2027-01-02T18:03:56.227328+00:00",
+    "status": 200,
+    "sha256": "ba2bfa9defc4e1a0ba13a5b93a8bc3ae18ec50eb0280ea25493ee9ffc3f17259",
+    "size": 544214,
+    "text_path": null
+  },
+  "minutes.html": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+    "retrieved_at": "2027-01-02T18:03:56.227604+00:00",
+    "status": 200,
+    "sha256": "5fbdee60d3231a1db414e1a849ee35b2a9f0e82e8290264be408adf65bd54dff",
+    "size": 121281,
+    "text_path": null
+  },
+  "subsidy.html": {
+    "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918_ext.html",
+    "retrieved_at": "2027-01-02T18:03:57.110463+00:00",
+    "status": 200,
+    "sha256": "ff14a92195cfa683a97ae6eacc0668ed7d8a205dc7c1d4745ee6ffcbfc4d4f44",
+    "size": 15578,
+    "text_path": null
+  },
+  "subsidy.pdf": {
+    "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202612/P020261229674372709351.pdf",
+    "retrieved_at": "2027-01-02T18:03:58.038800+00:00",
+    "status": 200,
+    "sha256": "16b54e925d805ff03aa38487cdbe72ebc866ff2dc1381405bd11ed9b9eee4a11",
+    "size": 156395,
+    "text_path": "subsidy.pdf.txt"
+  },
+  "sse-week.pdf": {
+    "url": "https://www.sse.com.cn/aboutus/mediacenter/conference/c/10843071/files/a2c43190d3f34c8d97af6b6f9262a615.pdf",
+    "retrieved_at": "2027-01-02T18:03:58.138190+00:00",
+    "status": 200,
+    "sha256": "923f58dc444864f2950f9f860565034cdcab6a2acab014ffbec316834e111b92",
+    "size": 136319,
+    "text_path": "sse-week.pdf.txt"
+  },
+  "hik-egm.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225749218.PDF",
+    "retrieved_at": "2027-01-02T18:03:58.218883+00:00",
+    "status": 200,
+    "sha256": "9d564f7eb8324d8e6c6f1fc7be6968b9476fe42b7b02e3c6cfb5fe0e1afd8ccb",
+    "size": 96499,
+    "text_path": "hik-egm.pdf.txt"
+  },
+  "crland-egm.pdf": {
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801513.pdf",
+    "retrieved_at": "2027-01-02T18:03:58.771713+00:00",
+    "status": 200,
+    "sha256": "e2996d3206cea264ad980ad8ec3d4f45ec76e103bc72183cd4effc7701de8607",
+    "size": 68729,
+    "text_path": "crland-egm.pdf.txt"
+  },
+  "lux-guarantee.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761036.PDF",
+    "retrieved_at": "2027-01-02T18:03:59.918996+00:00",
+    "status": 200,
+    "sha256": "7938bb01907bef2207cce5fabd94206cf70a98404410698e6ab79b38247cada5",
+    "size": 215298,
+    "text_path": "lux-guarantee.pdf.txt"
+  },
+  "lux-bond.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761037.PDF",
+    "retrieved_at": "2027-01-02T18:04:00.248296+00:00",
+    "status": 200,
+    "sha256": "f578447773d6d4a14044f5232730eaf52f2c8a1570d727a271642d770211c02d",
+    "size": 121197,
+    "text_path": "lux-bond.pdf.txt"
+  },
+  "cambricon-vesting.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765053.PDF",
+    "retrieved_at": "2027-01-02T18:04:00.522669+00:00",
+    "status": 200,
+    "sha256": "4a493a65a914555a0bfc5d21ee47df604244129ab126a301b01d36145e8fdf3b",
+    "size": 184671,
+    "text_path": "cambricon-vesting.pdf.txt"
+  },
+  "hengrui-nda.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225763072.PDF",
+    "retrieved_at": "2027-01-02T18:04:01.093043+00:00",
+    "status": 200,
+    "sha256": "5ef61ec4766bf5ab276b7b75f8d1c8b512031281f5cb46a167dd61a4c3264ba6",
+    "size": 137530,
+    "text_path": "hengrui-nda.pdf.txt"
+  },
+  "hengrui-trial.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225748528.PDF",
+    "retrieved_at": "2027-01-02T18:04:01.597835+00:00",
+    "status": 200,
+    "sha256": "76f095683f8b6261521865c4e2411ed8eb10a65aa33f56476e5ebd2b1a85be4d",
+    "size": 93027,
+    "text_path": "hengrui-trial.pdf.txt"
+  },
+  "hengrui-grant.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750602.PDF",
+    "retrieved_at": "2027-01-02T18:04:03.233864+00:00",
+    "status": 200,
+    "sha256": "efb025f744cf6981187d5e4fd94a0a0adb89b4046114e0ab154c03032b8ad7fe",
+    "size": 177102,
+    "text_path": "hengrui-grant.pdf.txt"
+  },
+  "cmb-dividend.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750405.PDF",
+    "retrieved_at": "2027-01-02T18:04:03.828149+00:00",
+    "status": 200,
+    "sha256": "beb9083d790144f2f8b509711b4f65841fde6e0326f60b198e5cea62d05358ec",
+    "size": 106053,
+    "text_path": "cmb-dividend.pdf.txt"
+  },
+  "smic-return.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750527.PDF",
+    "retrieved_at": "2027-01-02T18:04:04.243891+00:00",
+    "status": 200,
+    "sha256": "0ca66fb9814be060a2b769cfd322c8dc3d67d75ac3a2d7349f03386930fbf5ae",
+    "size": 464352,
+    "text_path": "smic-return.pdf.txt"
+  },
+  "zz-buyback.pdf": {
+    "url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225763053.PDF",
+    "retrieved_at": "2027-01-02T18:04:04.486789+00:00",
+    "status": 200,
+    "sha256": "eaded4e2333bcc71d7a6c8b8365e830bc0c869129c76cfc7de50a7d75cd1121d",
+    "size": 109131,
+    "text_path": "zz-buyback.pdf.txt"
+  },
+  "000688.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000688&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:05.074707+00:00",
+    "status": 200,
+    "sha256": "93664bed3044e4bcd30f3b90e29f270c18cf2fe884d3ae7e5b6aac80353e83d5",
+    "size": 3895,
+    "text_path": null
+  },
+  "000300.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:05.702070+00:00",
+    "status": 200,
+    "sha256": "40835e0ea929f972228f5f6fe16176cce187c36c5ebca0e057e3000f1f63f13f",
+    "size": 3420,
+    "text_path": null
+  },
+  "H00300.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:05.877918+00:00",
+    "status": 200,
+    "sha256": "cec2c0bd444f7967ebed3513df1d3ecf2f64b25de45074aa237c6b9a3c0d126c",
+    "size": 3614,
+    "text_path": null
+  },
+  "000993.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000993&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:06.016925+00:00",
+    "status": 200,
+    "sha256": "05c7fa9390e3c52dd51de7d82ea14906b8e9117b0a467afca855fb345d000b7a",
+    "size": 3927,
+    "text_path": null
+  },
+  "H00993.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00993&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:06.102202+00:00",
+    "status": 200,
+    "sha256": "17f9b83d8ce7362fdf13238e183570c608a93fb09c03e0d70a3db916cc43a0b1",
+    "size": 4214,
+    "text_path": null
+  },
+  "000935.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000935&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:06.207772+00:00",
+    "status": 200,
+    "sha256": "428df0eafe691b7ba459baa0c3209a5d6f22fbad317523d9850c1ad87512b6fb",
+    "size": 3683,
+    "text_path": null
+  },
+  "H00935.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00935&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:06.296775+00:00",
+    "status": 200,
+    "sha256": "359a50cf31fcbadb9050356bc83626d85de5f23d314dc302fc3dea6459c7043b",
+    "size": 3965,
+    "text_path": null
+  },
+  "000933.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000933&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:06.395538+00:00",
+    "status": 200,
+    "sha256": "0dee5fe99fed54e3106a123e4cd6363a5b918682879e625f26d86b1228bf9576",
+    "size": 3629,
+    "text_path": null
+  },
+  "H00933.json": {
+    "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00933&startDate=20261218&endDate=20261231",
+    "retrieved_at": "2027-01-02T18:04:06.494251+00:00",
+    "status": 200,
+    "sha256": "419716597a213b8694d7fa507706aebbb57b342122e43716072000d047c3e35b",
+    "size": 3910,
+    "text_path": null
+  },
+  "sse25.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-25",
+    "retrieved_at": "2027-01-02T18:04:06.528386+00:00",
+    "status": 200,
+    "sha256": "3cff823b9c0a0e22d0e5d2b27f5c5517065b0a6801dee3bd81460296b9da6a2a",
+    "size": 235739,
+    "text_path": null
+  },
+  "sse28.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-28",
+    "retrieved_at": "2027-01-02T18:04:06.603780+00:00",
+    "status": 200,
+    "sha256": "73eeb6ce19166b7c4bc3fb5cb137e80cd8ddf6738f10d81c8c12216913248642",
+    "size": 236231,
+    "text_path": null
+  },
+  "sse29.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-29",
+    "retrieved_at": "2027-01-02T18:04:07.013547+00:00",
+    "status": 200,
+    "sha256": "d5b927982d4c56060c7b7a59a9bd51d7d04495147e2df75eea5acae79788dab1",
+    "size": 236489,
+    "text_path": null
+  },
+  "sse30.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-30",
+    "retrieved_at": "2027-01-02T18:04:07.031236+00:00",
+    "status": 200,
+    "sha256": "e631cc7821cce52e3c41f54ec9b7c17b2434f12c72aee79ad9fcf31c5d8a09d3",
+    "size": 236737,
+    "text_path": null
+  },
+  "sse31.json": {
+    "url": "https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=2000&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=2026-12-31",
+    "retrieved_at": "2027-01-02T18:04:07.184320+00:00",
+    "status": 200,
+    "sha256": "20e864b2c2d2c8b9887ee0380db09d34209b213c25d81b7dd605c903db8f1029",
+    "size": 236497,
+    "text_path": null
+  },
+  "hk24.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261224e.htm",
+    "retrieved_at": "2027-01-02T18:04:07.219914+00:00",
+    "status": 200,
+    "sha256": "f5bfee245bfb0cbeb3f452ba714edb4f10b14d8d128391788cedac7b1458e15e",
+    "size": 14850721,
+    "text_path": null
+  },
+  "hk28.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261228e.htm",
+    "retrieved_at": "2027-01-02T18:04:07.355871+00:00",
+    "status": 200,
+    "sha256": "653455cfd8c4844a798088482bf9c6cd0825a89d0fb8108d83288b4816b533fb",
+    "size": 23152323,
+    "text_path": null
+  },
+  "hk29.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261229e.htm",
+    "retrieved_at": "2027-01-02T18:04:07.391122+00:00",
+    "status": 200,
+    "sha256": "b2eac70dfb24e67575efa89e423e1b8d8cd88d24005d7b6b508f2b858d986156",
+    "size": 20587874,
+    "text_path": null
+  },
+  "hk30.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261230e.htm",
+    "retrieved_at": "2027-01-02T18:04:07.729121+00:00",
+    "status": 200,
+    "sha256": "3bb71805e93696f32a12bb2cbbf9244811242a385bd7ef4d57f286de52bd6842",
+    "size": 24108911,
+    "text_path": null
+  },
+  "hk31.htm": {
+    "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261231e.htm",
+    "retrieved_at": "2027-01-02T18:04:10.559990+00:00",
+    "status": 200,
+    "sha256": "ce4e815c10c87bcb56bb40a39277fa46a89942b15665eb27c7ad7f5cad816ac5",
+    "size": 15247900,
+    "text_path": null
+  }
+}

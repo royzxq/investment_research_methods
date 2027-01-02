@@ -1,0 +1,127 @@
+{
+  "period": "20260930",
+  "unique_income_securities": 5607,
+  "rows": {
+    "300308.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 695.4705772208999,
+      "parent_profit_yi_cny": 222.3793900675,
+      "parent_profit_margin_pct": 31.975384344241842,
+      "ocf_to_parent_profit": 0.36012528823193346,
+      "liabilities_assets_pct": 23.46001404769052,
+      "original_report_verified_this_run": false
+    },
+    "300502.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 318.4989574123,
+      "parent_profit_yi_cny": 113.7233053473,
+      "parent_profit_margin_pct": 35.70602122884945,
+      "ocf_to_parent_profit": 0.12877124334170334,
+      "liabilities_assets_pct": 36.903493026286085,
+      "original_report_verified_this_run": false
+    },
+    "300394.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261029",
+      "revenue_yi_cny": 47.51099905,
+      "parent_profit_yi_cny": 20.8345957146,
+      "parent_profit_margin_pct": 43.8521524093272,
+      "ocf_to_parent_profit": 0.7016461186216331,
+      "liabilities_assets_pct": 20.115394453485276,
+      "original_report_verified_this_run": false
+    },
+    "000988.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 126.54005810860001,
+      "parent_profit_yi_cny": 16.6601064968,
+      "parent_profit_margin_pct": 13.16587549098631,
+      "ocf_to_parent_profit": -0.7732083603351675,
+      "liabilities_assets_pct": 51.066295101445256,
+      "original_report_verified_this_run": false
+    },
+    "688256.SH": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261024",
+      "revenue_yi_cny": 95.2640191425,
+      "parent_profit_yi_cny": 37.145227598000005,
+      "parent_profit_margin_pct": 38.99187535058392,
+      "ocf_to_parent_profit": 0.06128291094715397,
+      "liabilities_assets_pct": 32.35746634665295,
+      "original_report_verified_this_run": false
+    },
+    "002371.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 314.6709237945,
+      "parent_profit_yi_cny": 53.9195380741,
+      "parent_profit_margin_pct": 17.135214599399358,
+      "ocf_to_parent_profit": 1.0368855564223638,
+      "liabilities_assets_pct": 50.41436387464875,
+      "original_report_verified_this_run": false
+    },
+    "688981.SH": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261113",
+      "revenue_yi_cny": 606.1805,
+      "parent_profit_yi_cny": 73.14195,
+      "parent_profit_margin_pct": 12.066034786668327,
+      "ocf_to_parent_profit": 3.913690296744891,
+      "liabilities_assets_pct": 34.45546037984052,
+      "original_report_verified_this_run": false
+    },
+    "600276.SH": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261028",
+      "revenue_yi_cny": 244.08762724189998,
+      "parent_profit_yi_cny": 69.2340421625,
+      "parent_profit_margin_pct": 28.36442098471729,
+      "ocf_to_parent_profit": 1.1329181258838072,
+      "liabilities_assets_pct": 12.229241954945868,
+      "original_report_verified_this_run": false
+    },
+    "300760.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 270.97306672,
+      "parent_profit_yi_cny": 71.84177442,
+      "parent_profit_margin_pct": 26.5125148006813,
+      "ocf_to_parent_profit": 1.1549318327652742,
+      "liabilities_assets_pct": 25.672929834905972,
+      "original_report_verified_this_run": false
+    },
+    "000333.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 3690.87029,
+      "parent_profit_yi_cny": 413.93371,
+      "parent_profit_margin_pct": 11.215070633110761,
+      "ocf_to_parent_profit": 0.9708651175087915,
+      "liabilities_assets_pct": 62.422438385942094,
+      "original_report_verified_this_run": false
+    },
+    "688169.SH": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261031",
+      "revenue_yi_cny": 156.98845304,
+      "parent_profit_yi_cny": 14.65623291,
+      "parent_profit_margin_pct": 9.335866827266367,
+      "ocf_to_parent_profit": -0.20583216495841017,
+      "liabilities_assets_pct": 36.42880889093978,
+      "original_report_verified_this_run": false
+    },
+    "002475.SZ": {
+      "period": "2026Q1-Q3",
+      "ann_date": "20261030",
+      "revenue_yi_cny": 2850.1177424268,
+      "parent_profit_yi_cny": 130.5698291944,
+      "parent_profit_margin_pct": 4.5812082515308035,
+      "ocf_to_parent_profit": -0.4927924764816927,
+      "liabilities_assets_pct": 65.64393882950476,
+      "original_report_verified_this_run": false
+    }
+  },
+  "limits": "Quarterly snapshot, not growth, not full-report verification. Q4 API empty does not prove zero. Industry membership as-of retrieval is not historical membership."
+}

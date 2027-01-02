@@ -1,0 +1,952 @@
+{
+  "as_of": "2027-01-03",
+  "status": "proposed_pending_deployment",
+  "triggered_is_not_completed": true,
+  "reviews": [
+    {
+      "company": "HK-01810",
+      "company_name": "小米集团",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-28",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-28五个美债交易日严格>5%的新窗口；美元资金、零部件结算与无降息情景资本化假设；保留原税前分母纠错，不能用股价跌幅充当损失。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-02513",
+      "company_name": "智谱",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-28",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-28五个美债交易日严格>5%的新窗口；美元融资、算力采购许可/付款、资本投入与股权激励；尚无本窗公司配对，目录零条不证明经营无变化。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-600036",
+      "company_name": "招商银行",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-28",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-28五个美债交易日严格>5%的新窗口；美元融资重定价、债券损益/OCI、信用及CET1的税后净影响；9月资本及中期派息不足以证明本窗无影响。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-01810",
+      "company_name": "小米集团",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-29五个美债交易日严格>5%的新窗口；美元资金、零部件结算与无降息情景资本化假设；保留原税前分母纠错，不能用股价跌幅充当损失。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-02513",
+      "company_name": "智谱",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-29五个美债交易日严格>5%的新窗口；美元融资、算力采购许可/付款、资本投入与股权激励；尚无本窗公司配对，目录零条不证明经营无变化。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-600036",
+      "company_name": "招商银行",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-29五个美债交易日严格>5%的新窗口；美元融资重定价、债券损益/OCI、信用及CET1的税后净影响；9月资本及中期派息不足以证明本窗无影响。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-01810",
+      "company_name": "小米集团",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-30",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-30五个美债交易日严格>5%的新窗口；美元资金、零部件结算与无降息情景资本化假设；保留原税前分母纠错，不能用股价跌幅充当损失。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-02513",
+      "company_name": "智谱",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-30",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-30五个美债交易日严格>5%的新窗口；美元融资、算力采购许可/付款、资本投入与股权激励；尚无本窗公司配对，目录零条不证明经营无变化。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-600036",
+      "company_name": "招商银行",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-30",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-30五个美债交易日严格>5%的新窗口；美元融资重定价、债券损益/OCI、信用及CET1的税后净影响；9月资本及中期派息不足以证明本窗无影响。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-01810",
+      "company_name": "小米集团",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-31",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-31五个美债交易日严格>5%的新窗口；美元资金、零部件结算与无降息情景资本化假设；保留原税前分母纠错，不能用股价跌幅充当损失。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-02513",
+      "company_name": "智谱",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-31",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-31五个美债交易日严格>5%的新窗口；美元融资、算力采购许可/付款、资本投入与股权激励；尚无本窗公司配对，目录零条不证明经营无变化。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-600036",
+      "company_name": "招商银行",
+      "trigger_id": "UST10Y/rolling-five-gt5",
+      "trigger_date": "2026-12-31",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "独立核验截至2026-12-31五个美债交易日严格>5%的新窗口；美元融资重定价、债券损益/OCI、信用及CET1的税后净影响；9月资本及中期派息不足以证明本窗无影响。 不合并12/7、12/8或其余新窗口。",
+      "evidence_ids": [
+        "M3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SZ-000333",
+      "company_name": "美的集团",
+      "trigger_id": "R6/2027-consumption-subsidy-scope",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "原六类家电中央支持未在2027新清单延续；核国内终端销量、渠道库存、厂商补贴与新安全/清洁产品覆盖。不能把集团出口或全部品类收入统一下调。",
+      "evidence_ids": [
+        "M4"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-688169",
+      "company_name": "石头科技",
+      "trigger_id": "R6/2027-consumption-subsidy-scope",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "清洁机器人15%且每件最高500元，核合资格产品价格、国内销售占比、促销替代及回款；不能把补贴额全计公司利润。",
+      "evidence_ids": [
+        "M4"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-01810",
+      "company_name": "小米集团",
+      "trigger_id": "R6/2027-consumption-subsidy-scope",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "原手机数码支持与新新能源车购新支持分别核；按业务收入、用户补贴归属、单价及利润贡献净额，不以一个业务利好抵销另一业务损失。",
+      "evidence_ids": [
+        "M4"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-00992",
+      "company_name": "联想集团",
+      "trigger_id": "R6/2027-consumption-subsidy-scope",
+      "trigger_date": "2026-12-29",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "2027中央清单不再列2026六类家电中的电脑；核中国消费PC占比、地方接续、订单和售价，海外/企业PC不机械外推。",
+      "evidence_ids": [
+        "M4"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-600276",
+      "company_name": "恒瑞医药",
+      "trigger_id": "R6/HRS8427-NDA",
+      "trigger_date": "2027-01-01",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "HRS-8427复杂尿路感染NDA受理，核579人III期、适应症/地区、注册概率、定价及剩余研发投入；受理不是获批，累计研发1.318亿元不是全部未来成本。与原HRS-1596交割到账问题分立，A/H币种与普通股权利分开。",
+      "evidence_ids": [
+        "C4"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "HK-01276",
+      "company_name": "恒瑞医药",
+      "trigger_id": "R6/HRS8427-NDA",
+      "trigger_date": "2027-01-01",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "HRS-8427复杂尿路感染NDA受理，核579人III期、适应症/地区、注册概率、定价及剩余研发投入；受理不是获批，累计研发1.318亿元不是全部未来成本。与原HRS-1596交割到账问题分立，A/H币种与普通股权利分开。",
+      "evidence_ids": [
+        "C4"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SZ-002475",
+      "company_name": "立讯精密",
+      "trigger_id": "R6/guarantee-debt-authorization",
+      "trigger_date": "2026-12-31",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "担保拟额度200亿元与11月实际7.07亿元区分；债务融资余额上限拟250→360亿元且需股东会，不是已借360亿元。核子公司债务比例、到期、母体追索与资金用途，原利润已经吸收利息的部分不重复扣。",
+      "evidence_ids": [
+        "C2"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-688256",
+      "company_name": "寒武纪",
+      "trigger_id": "R6/RSU-vesting-capital",
+      "trigger_date": "2027-01-01",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "270.9355万股符合归属条件但尚待登记，授予价49.40元；核股数、归属收款、税费和已摊销等待期费用，不把全部股权激励再计一次成本；不由历史考核阈值推断2027收入。",
+      "evidence_ids": [
+        "C3"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-600036",
+      "company_name": "招商银行",
+      "trigger_id": "R6/FOMC-minutes-outcome",
+      "trigger_date": "2026-12-31",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "12/31 03:00北京时间纪要已公布；还原12/29本端48小时预案及原控制，核利率路径相对决议/SEP的增量，并量化美元融资、资产/租赁和经营现金传导。不是新的加息决议，过去时间本身不解除R4/R14或其他独立限制。",
+      "evidence_ids": [
+        "M3",
+        "F1"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SH-601021",
+      "company_name": "春秋航空",
+      "trigger_id": "R6/FOMC-minutes-outcome",
+      "trigger_date": "2026-12-31",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "12/31 03:00北京时间纪要已公布；还原12/29本端48小时预案及原控制，核利率路径相对决议/SEP的增量，并量化美元融资、资产/租赁和经营现金传导。不是新的加息决议，过去时间本身不解除R4/R14或其他独立限制。",
+      "evidence_ids": [
+        "M3",
+        "F1"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    },
+    {
+      "company": "SZ-002371",
+      "company_name": "北方华创",
+      "trigger_id": "CONTROL_REVIEW/20261227",
+      "trigger_date": "2026-12-27",
+      "identified_at": "2027-01-03",
+      "status": "pending",
+      "completion": null,
+      "evidence_cutoff": "2027-01-03",
+      "methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "required_completion_methods": {
+        "canonical": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+          "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+          "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+        },
+        "compact": {
+          "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+          "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+          "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+        }
+      },
+      "current_followup": "同批Codex与Grok在entry/add/holding存在资格分歧；核原R8/R13/研发源/利润事件和本端旧计划，确认共同财报事实、R14实际暴露、已入利润的成本及其余有效限制。不是多数票裁决，也不预认任一方错误。",
+      "evidence_ids": [
+        "F1"
+      ],
+      "last_checked_at": "2027-01-03T02:00:00+08:00",
+      "publication_adoption": "proposed_pending_deployment",
+      "next_check": "完成对应公司的原文取证、同端控制及新旧方法逐题核验后再验收；此处不安排批次。"
+    }
+  ]
+}

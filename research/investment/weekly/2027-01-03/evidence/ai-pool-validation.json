@@ -1,0 +1,22 @@
+{
+  "as_of": "2027-01-03",
+  "cutoff": "2027-01-03T02:00:00+08:00",
+  "active_count": 65,
+  "matched": 10,
+  "proposed_change": false,
+  "list_source": "research/investment/tracking/ai-business/investment-2026-12-20-ai-watchlist.json",
+  "securities": [
+    "SH-688256",
+    "HK-02513",
+    "SH-688041",
+    "SH-688825",
+    "SZ-000988",
+    "SZ-002475",
+    "SH-688099",
+    "SH-688018",
+    "SH-688981",
+    "SZ-002371"
+  ],
+  "validation_source": "本机已运行名单/活跃池校验；完整私有池保留output，不公开。",
+  "no_new_list_adoption": true
+}

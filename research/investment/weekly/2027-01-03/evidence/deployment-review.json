@@ -1,0 +1,186 @@
+{
+  "as_of": "2027-01-03",
+  "cutoff": "2027-01-03T02:00:00+08:00",
+  "publication_base": "384961c5a5c2d0d69bbc693aa30f3a55c0eac174",
+  "published_method_identity": "stock-strategy-split-v5-common-v15-dcf-v4-ai-v1-pipeline-v1-holding-v1",
+  "published_methods": {
+    "canonical": {
+      "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework.md",
+      "sha256": "9fed13c972cb2de53331b410ccefcb27ba8e2397a61ad0369e58a1e25b5438a6",
+      "method_sha256": "e4ad7e2771f60cc031d2b7d28ddf809caa9c09eb1adf1a4d19b6b4394b4b3910"
+    },
+    "compact": {
+      "path": "research/investment/weekly/2027-01-03/evidence/investment-2027-01-03-handoff-methods/investment_framework_compact.md",
+      "sha256": "e047f4a1bc82989ede540d6210d3428e81529669856f436d228342a5d7143882",
+      "method_sha256": "8ffa64e1ecbf18c60a84acd24f57dc66f3c6b69d55a59698231ba5bc245b8fa7"
+    }
+  },
+  "published_snapshot_files": [
+    "ai_business_supplement.md",
+    "dividend_framework.md",
+    "dividend_framework_compact.md",
+    "dividend_report_template.md",
+    "drug_pipeline_supplement.md",
+    "investment_framework.md",
+    "investment_framework_compact.md",
+    "stock_research_common.md"
+  ],
+  "local_active_handoff": {
+    "id": "investment-2027-01-02-handoff-r2",
+    "sha256": "7d0ca853795d274b0d0b6a6fe652059b3b7c15530ec490b8f9fc9ca6d77c9e3e",
+    "methods": {
+      "canonical": "596c464ac06ed5364bf0ca55ee8a6d11bafc90c05c65de172871278d84a292be",
+      "compact": "cf10a260f467e38571db3c6bfd029715daa2942fc57b7c94fc370695ec55961d"
+    },
+    "adoption_basis": "2027-01-02 用户在本次会话明确选择“本地采纳 v5，完成实际切换”。仅本地生效，不推送或合并代码。"
+  },
+  "deployment_pending": true,
+  "publication_selection": null,
+  "reason": "method_mismatch",
+  "deployed": [
+    "R22及11/06明确采纳记录和后续合并历史",
+    "维护入口及investment_maintenance.py基础接续",
+    "12/27观测PR94已合并"
+  ],
+  "missing_from_main": [
+    "1/2本机已采纳的成长与商业化专项、九文件冻结及对应共享风险正文",
+    "本机新版跨工作区联合诊断/逐题验收入口与接续记录"
+  ],
+  "archive_comparison": {
+    "archive_only_handoffs": [
+      "investment-2026-12-13-handoff-r2",
+      "investment-2026-12-13-handoff-r3",
+      "investment-2026-12-19-handoff-r2",
+      "investment-2027-01-02-handoff-r2"
+    ],
+    "checkout_only_pending": [
+      {
+        "company": "HK-00700",
+        "trigger_id": "R6/Tencent-Q3-cash",
+        "trigger_date": "2026-11-18",
+        "identified_at": "2026-11-22",
+        "evidence_cutoff": "2026-11-22",
+        "last_pending_id": "investment-2026-12-19-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-09988",
+        "trigger_id": "R6/Alibaba-SepQ-cash",
+        "trigger_date": "2026-11-19",
+        "identified_at": "2026-11-22",
+        "evidence_cutoff": "2026-11-22",
+        "last_pending_id": "investment-2026-12-19-handoff",
+        "needs_recheck": false
+      },
+      {
+        "company": "HK-01810",
+        "trigger_id": "R6/Xiaomi-Q3-post-event",
+        "trigger_date": "2026-11-24",
+        "identified_at": "2026-11-29",
+        "evidence_cutoff": "2026-11-29",
+        "last_pending_id": "investment-2026-12-19-handoff",
+        "needs_recheck": false
+      }
+    ],
+    "additional_pending": [],
+    "statement_corrections": [
+      {
+        "company": "HK-01952",
+        "status": "invalidated",
+        "scope": "119、190、628 行的人民币单币种及无融资传导依据，接续 #14",
+        "source": {
+          "sha256": "69bcedbcdce1d006cf7b19f8e3c4b28646afbef33aa00adb8dc7694f6bb9c670",
+          "scope_index": {
+            "path": "research/investment/weekly/2026-12-19/evidence/investment-2026-12-19-archive.json",
+            "sha256": "3bd3b6c662319d848f8743f693ed19ac35c159baf57b2336eeac987b34b37c1a",
+            "as_of": "2026-12-19"
+          }
+        }
+      },
+      {
+        "company": "SH-688981",
+        "status": "invalidated",
+        "scope": "错误股份和资本公积单位，单年与全期冲击等同及由此证明原计划独立的推论",
+        "source": {
+          "sha256": "9da73d59504575a0536029439ff08003a263b803b2b52bac9e517f3864c0b3af",
+          "scope_index": {
+            "path": "research/investment/weekly/2026-12-19/evidence/investment-2026-12-19-archive.json",
+            "sha256": "3bd3b6c662319d848f8743f693ed19ac35c159baf57b2336eeac987b34b37c1a",
+            "as_of": "2026-12-19"
+          }
+        }
+      },
+      {
+        "company": "HK-01810",
+        "status": "invalidated",
+        "scope": "税前分母推导的 1.58 与 23.6 倍",
+        "source": {
+          "sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+          "scope_index": {
+            "path": "research/investment/weekly/2026-12-19/evidence/investment-2026-12-19-archive.json",
+            "sha256": "3bd3b6c662319d848f8743f693ed19ac35c159baf57b2336eeac987b34b37c1a",
+            "as_of": "2026-12-19"
+          }
+        }
+      },
+      {
+        "company": "SH-600036",
+        "status": "invalidated",
+        "scope": "11.25% 属于核心一级资本监管最低要求的标签",
+        "source": {
+          "sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+          "scope_index": {
+            "path": "research/investment/weekly/2026-12-19/evidence/investment-2026-12-19-archive.json",
+            "sha256": "3bd3b6c662319d848f8743f693ed19ac35c159baf57b2336eeac987b34b37c1a",
+            "as_of": "2026-12-19"
+          }
+        }
+      },
+      {
+        "company": "HK-02020",
+        "scope": "12/18 Grok 第44行，回看不能证明完成R6事前核查。仅禁用这项依据。",
+        "status": "invalidated",
+        "source": {
+          "path": "research/investment/weekly/2026-12-20/evidence/investment-2026-12-20-window-audit.json",
+          "sha256": "837794f72f681f01980cabe70cc7e34972bc14aa9ba93b5956fafdb9f68a72c4",
+          "as_of": "2026-12-20"
+        },
+        "original_report_sha256": "27756fe8ff6dc8aa3140ccd4929aa290c13f255895453acf389126df8454753f"
+      }
+    ],
+    "additional_withdrawals": []
+  },
+  "reconcile_summary": {
+    "pending": 75,
+    "securities": 35,
+    "findings": {
+      "no_verified_pair": 5,
+      "dated_reassessment_required": 62,
+      "method_review_required": 6,
+      "check_substantive_coverage": 2
+    },
+    "origin_checks": {
+      "exact_control": 35,
+      "check_mapping": 12
+    },
+    "verified_deliveries": 174,
+    "unverified_pairs": 12,
+    "requires_method_review_for_local": 75,
+    "status_counts": {
+      "due": 67,
+      "awaiting_review": 8
+    },
+    "oldest_trigger_date": "2026-09-24"
+  },
+  "local_backlog": {
+    "pending": 75,
+    "securities": 35,
+    "due": 67,
+    "awaiting_review": 8,
+    "eligible_companies_readonly": 30,
+    "oldest_trigger_date": "2026-09-24"
+  },
+  "state_adoption": "pending_deployment; proposed记录不替代1/2本机adopted，不注册跨方法等价，不改写主项目。",
+  "R22_basis": "11/06 handoff-r3的明确用户采纳仅作为历史凭证；该旧handoff已被后续撤回/替代，不作为当前选择。R22正文仍存在于当前main及本机方法。",
+  "approval_boundary": "按本次任务主项目只读。不运行review_outcomes --apply；无公司批次、交易或冷却重置。"
+}

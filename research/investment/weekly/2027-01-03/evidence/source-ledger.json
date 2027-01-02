@@ -1,0 +1,275 @@
+{
+  "as_of": "2027-01-03",
+  "evidence_cutoff": "2027-01-03T02:00:00+08:00",
+  "sources": [
+    {
+      "id": "M1",
+      "disclosed_at": "2026-12-31 09:30 +08:00",
+      "data_period": "2026-12",
+      "original": {
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html",
+        "retrieved_at": "2027-01-02T18:03:56.227199+00:00",
+        "status": 200,
+        "sha256": "f5c7e90fc3cc0563a4eb1faa77b1ade70c0bc0fc8c97bd8f07e27656e5eb7320",
+        "size": 422110,
+        "text_path": null
+      },
+      "finding": "制造业49.5、生产51.2、新订单49.3，产出改善不等于需求普遍修复。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "M2",
+      "disclosed_at": "2026-12-27 09:30 +08:00",
+      "data_period": "2026-01—11",
+      "original": {
+        "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+        "retrieved_at": "2027-01-02T18:03:56.227328+00:00",
+        "status": 200,
+        "sha256": "ba2bfa9defc4e1a0ba13a5b93a8bc3ae18ec50eb0280ea25493ee9ffc3f17259",
+        "size": 544214,
+        "text_path": null
+      },
+      "finding": "规模以上工业利润累计+14.8%，11月+4.9%；应收30.86万亿元、存货7.71万亿元，回款与库存仍需公司核验。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "M3",
+      "disclosed_at": "12/30 14:00 EST（纪要）；CMT日终表分钟未单独核定",
+      "data_period": "12/8—9会议；12月CMT",
+      "original": {
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+        "retrieved_at": "2027-01-02T18:03:56.227604+00:00",
+        "status": 200,
+        "sha256": "5fbdee60d3231a1db414e1a849ee35b2a9f0e82e8290264be408adf65bd54dff",
+        "size": 121281,
+        "text_path": null
+      },
+      "finding": "纪要12/31 03:00北京公开；CMT CSV/XML逐日一致，12/31十年/三十年5.21%/5.59%；四个新滚动五日窗口逐一保存。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "M4",
+      "disclosed_at": "2026-12-29（成文12/28）",
+      "data_period": "2027政策",
+      "original": {
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918_ext.html",
+        "retrieved_at": "2027-01-02T18:03:57.110463+00:00",
+        "status": 200,
+        "sha256": "ff14a92195cfa683a97ae6eacc0668ed7d8a205dc7c1d4745ee6ffcbfc4d4f44",
+        "size": 15578,
+        "text_path": null
+      },
+      "finding": "2027中央清单聚焦新能源替代、安全适老、清洁机器人；机器人15%最高500元，新购新能源6%最高1.3万元。旧一般六类家电/手机支持未在此清单列出，地方接续另核。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "I1",
+      "disclosed_at": "2026-12-31",
+      "data_period": "12/28—31",
+      "original": {
+        "url": "https://www.sse.com.cn/aboutus/mediacenter/conference/c/10843071/files/a2c43190d3f34c8d97af6b6f9262a615.pdf",
+        "retrieved_at": "2027-01-02T18:03:58.138190+00:00",
+        "status": 200,
+        "sha256": "923f58dc444864f2950f9f860565034cdcab6a2acab014ffbec316834e111b92",
+        "size": 136319,
+        "text_path": "sse-week.pdf.txt"
+      },
+      "finding": "沪指周+1.50%、科创50+0.31%。沪市ETF成交含非股票品种，不当股票净流入。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C1",
+      "disclosed_at": "2026-12-29（会议12/28）",
+      "data_period": "2026-12-28",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225749218.PDF",
+        "retrieved_at": "2027-01-02T18:03:58.218883+00:00",
+        "status": 200,
+        "sha256": "9d564f7eb8324d8e6c6f1fc7be6968b9476fe42b7b02e3c6cfb5fe0e1afd8ccb",
+        "size": 96499,
+        "text_path": "hik-egm.pdf.txt"
+      },
+      "finding": "股东会通过终止机器人分拆上市，99.9831%赞成；没有证明母体新增融资或现金分配。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C2",
+      "disclosed_at": "2026-12-31（董事会12/30）",
+      "data_period": "拟授权",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-31/1225761036.PDF",
+        "retrieved_at": "2027-01-02T18:03:59.918996+00:00",
+        "status": 200,
+        "sha256": "7938bb01907bef2207cce5fabd94206cf70a98404410698e6ab79b38247cada5",
+        "size": 215298,
+        "text_path": "lux-guarantee.pdf.txt"
+      },
+      "finding": "担保拟上限200亿元、11月实际7.07亿元；债务余额授权拟250→360亿元，尚需股东会。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C3",
+      "disclosed_at": "2027-01-01",
+      "data_period": "拟归属",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225765053.PDF",
+        "retrieved_at": "2027-01-02T18:04:00.522669+00:00",
+        "status": 200,
+        "sha256": "4a493a65a914555a0bfc5d21ee47df604244129ab126a301b01d36145e8fdf3b",
+        "size": 184671,
+        "text_path": "cambricon-vesting.pdf.txt"
+      },
+      "finding": "640人270.9355万股，授予价49.40元，登记尚未完成；等待期费用已按准则摊销。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C4",
+      "disclosed_at": "2027-01-01（公告署12/31）",
+      "data_period": "NDA受理",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225763072.PDF",
+        "retrieved_at": "2027-01-02T18:04:01.093043+00:00",
+        "status": 200,
+        "sha256": "5ef61ec4766bf5ab276b7b75f8d1c8b512031281f5cb46a167dd61a4c3264ba6",
+        "size": 137530,
+        "text_path": "hengrui-nda.pdf.txt"
+      },
+      "finding": "HRS-8427复杂尿路感染NDA受理；III期579人达主要终点，研发累计1.318亿元，仍有审批与商业化不确定性。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C5",
+      "disclosed_at": "2026-12-29（署12/28）",
+      "data_period": "临床许可及H股授予",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225748528.PDF",
+        "retrieved_at": "2027-01-02T18:04:01.597835+00:00",
+        "status": 200,
+        "sha256": "76f095683f8b6261521865c4e2411ed8eb10a65aa33f56476e5ebd2b1a85be4d",
+        "size": 93027,
+        "text_path": "hengrui-trial.pdf.txt"
+      },
+      "finding": "HRS-3095及HRS-5041相关试验许可；另有38.58万H股RSU授出，均非已实现产品现金或已发行全部新股。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C6",
+      "disclosed_at": "2026-12-29 A股公开目录；H股12/28转发已可知",
+      "data_period": "2026中期分配",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750405.PDF",
+        "retrieved_at": "2027-01-02T18:04:03.828149+00:00",
+        "status": 200,
+        "sha256": "beb9083d790144f2f8b509711b4f65841fde6e0326f60b198e5cea62d05358ec",
+        "size": 106053,
+        "text_path": "cmb-dividend.pdf.txt"
+      },
+      "finding": "A股每股1.043元含税，2027/1/4登记、1/5除息及发放。不能提前记实付或与留存末值重复。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C7",
+      "disclosed_at": "2026-12-28",
+      "data_period": "授权股本",
+      "original": {
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801513.pdf",
+        "retrieved_at": "2027-01-02T18:03:58.771713+00:00",
+        "status": 200,
+        "sha256": "e2996d3206cea264ad980ad8ec3d4f45ec76e103bc72183cd4effc7701de8607",
+        "size": 68729,
+        "text_path": "crland-egm.pdf.txt"
+      },
+      "finding": "法定股本由80亿至100亿股，新增20亿未发行；已发行71.30939579亿股未因表决立即增加。供股净款及除权日须另核。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C8",
+      "disclosed_at": "2027-01-01",
+      "data_period": "截至2026-12-31",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2027-01-01/1225763053.PDF",
+        "retrieved_at": "2027-01-02T18:04:04.486789+00:00",
+        "status": 200,
+        "sha256": "eaded4e2333bcc71d7a6c8b8365e830bc0c869129c76cfc7de50a7d75cd1121d",
+        "size": 109131,
+        "text_path": "zz-buyback.pdf.txt"
+      },
+      "finding": "累计1644.3584万股、2.3897087412亿元；12月99万股、1596.044万元。注销与激励混合用途，不等同全部注销。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    },
+    {
+      "id": "C9",
+      "disclosed_at": "2026-12-29目录；港交所提交12/28",
+      "data_period": "股本变动申报",
+      "original": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225750527.PDF",
+        "retrieved_at": "2027-01-02T18:04:04.243891+00:00",
+        "status": 200,
+        "sha256": "0ca66fb9814be060a2b769cfd322c8dc3d67d75ac3a2d7349f03386930fbf5ae",
+        "size": 464352,
+        "text_path": "smic-return.pdf.txt"
+      },
+      "finding": "逐项股本申报用于核普通股与库存，不能替代经营净利润或解除旧资本单位纠错。",
+      "read_scope": "已读HTML正文或PDF对应表/页；详见sources.md"
+    }
+  ],
+  "additional_urls": [
+    {
+      "id": "M1b",
+      "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261231_1966219.html",
+      "disclosed_at": "2026-12-31 09:30+08:00",
+      "data_period": "2026-12",
+      "read": true
+    },
+    {
+      "id": "M4prior",
+      "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202512/t20251230_1402852_ext.html",
+      "disclosed_at": "2025-12-30",
+      "data_period": "2026政策",
+      "read": true
+    },
+    {
+      "id": "M5",
+      "url": "https://www.info.gov.hk/gia/general/202612/28/P2026122800307p.htm",
+      "disclosed_at": "2026-12-28",
+      "data_period": "2026-11外贸",
+      "read": true
+    },
+    {
+      "id": "M6",
+      "url": "https://www.bls.gov/news.release/empsit.htm",
+      "disclosed_at": "2026-12-04",
+      "data_period": "11月及下次发布时间",
+      "read": true
+    },
+    {
+      "id": "M7",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/fbrcb/202612/t20261227_1966161.html",
+      "disclosed_at": "2026-12-28",
+      "data_period": "2027发布日程",
+      "read": true
+    },
+    {
+      "id": "Y1",
+      "url": "https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc",
+      "disclosed_at": "2026-12-31日终",
+      "data_period": "2026-12-31",
+      "read": true
+    }
+  ],
+  "api_limits": [
+    "季度默认20261231查询income_vip空表，后显式20260930成功；不推断Q4零利润",
+    "yc_cb查询权限错误；10年国债改以中债原页1.5641%核实，未改写原API错误",
+    "HSTECH、02800行情空；12/31完整两融缺SZSE/BSE",
+    "159915篮子接口错误；半年报全表不是Q3或实时权重",
+    "公告目录不是全文完成证据；AI名单只读保留，02513本次目录成功零条不是已核所有经营信息"
+  ],
+  "untested": [
+    "同主力Brent完整结算及移仓",
+    "黄金/美元同基准连续日序列",
+    "全池同日C0股息利差",
+    "全持仓盘口、冲击成本及账户容量",
+    "全公司当期净融资/资本影响和新价格",
+    "所有股权行动对港股价格复权的完整核验"
+  ]
+}

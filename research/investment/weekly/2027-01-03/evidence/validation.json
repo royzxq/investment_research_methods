@@ -1,0 +1,84 @@
+{
+  "as_of": "2027-01-03",
+  "validated_at": "2027-01-03T02:24:55.278025+08:00",
+  "publication_base": "384961c5a5c2d0d69bbc693aa30f3a55c0eac174",
+  "structure": {
+    "stock_framework_governance": "passed",
+    "method_body_changed": false,
+    "state_block_changed": false,
+    "scope": "来源和结构，不证明方法有效或语义完全等价"
+  },
+  "continuity": {
+    "read_only": true,
+    "passed": true,
+    "id": "investment-2027-01-03-handoff",
+    "checked_pending": 75,
+    "checked_withdrawn_sources": 7,
+    "checked_withdrawn_handoffs": 0
+  },
+  "independent_sources": {
+    "proposed_handoff_sources": "passed",
+    "all_nested_references_verified": 60,
+    "unique_method_dependency_closures": 8,
+    "detached_archive_selection_reason": "archive_required",
+    "private_archive_absent": true,
+    "not_zero_queue": true,
+    "mirror_contains": "origin/main files plus only 2027-01-02 locator and 2027-01-03 package",
+    "no_primary_company_pairs_copied": true
+  },
+  "offline": {
+    "publication_baseline": {
+      "interpreter": "/Users/xinquanzhou/miniconda3/bin/python3 (3.11)",
+      "tests_run": 118,
+      "passed": 117,
+      "skipped": 1,
+      "skipped_reason": "test_drawdown_priority_is_frozen_for_queue_only requires adjacent AI priority rules",
+      "modules": [
+        "investment_maintenance",
+        "investment_framework_governance",
+        "stock_framework_bundle",
+        "weekly_etf_shares",
+        "investment_weekly_feedback"
+      ]
+    },
+    "primary_readonly": {
+      "maintenance_tests_run": 62,
+      "maintenance_passed": 62,
+      "review_reconcile_tests_run": 14,
+      "review_reconcile_passed": 14
+    },
+    "total_run": 194,
+    "total_passed": 193,
+    "total_skipped": 1,
+    "initial_environment_failures": "系统Python首次3个tests命名空间导入错误、ETF依赖缺失；首次命名空间包装未加入裸fixture目录。最终使用已部署conda依赖，tests目录加入sys.path并绑定tests包到本仓，未改实现/测试。",
+    "network_claim": false
+  },
+  "real_api": {
+    "tushare": "行情/ETF份额与NAV/三季报截面成功，失败和空表原样保存",
+    "original_pages": "NBS/NDRC/Fed/Treasury/ChinaBond/CSI/HKEX/SSE及指定公司公告实际读取",
+    "not_verified": [
+      "公司逐题完成",
+      "交易/账户",
+      "全量公告或临床试验注册",
+      "R22前瞻回报",
+      "完整同主力Brent连续结算"
+    ]
+  },
+  "selection": {
+    "publication": "method_mismatch",
+    "local_selected": "investment-2027-01-02-handoff-r2",
+    "local_sha256": "7d0ca853795d274b0d0b6a6fe652059b3b7c15530ec490b8f9fc9ca6d77c9e3e",
+    "detached": "archive_required",
+    "proposed_not_activated": true
+  },
+  "github_preflight": {
+    "authenticated": true,
+    "viewer_permission": "ADMIN",
+    "origin_main_refreshed": true,
+    "matching_open_pr": null
+  },
+  "publication_scope": "研究、证据、八文件公开基线冻结、proposed状态候选、1/2本机归档定位；无新实现、公司报告或私有完成凭证",
+  "publication": "推送结果以Git提交及自动化运行回执为准，本文件不预宣称推送成功",
+  "pr": null,
+  "pr_reason": "没有canonical/compact或方法正文修改，不创建空PR"
+}

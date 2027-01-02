@@ -1,0 +1,44 @@
+{
+  "schema": "investment-archive/v1",
+  "as_of": "2027-01-02",
+  "entries": [
+    {
+      "id": "investment-2027-01-02-handoff-r2",
+      "revision": 2,
+      "sha256": "7d0ca853795d274b0d0b6a6fe652059b3b7c15530ec490b8f9fc9ca6d77c9e3e",
+      "methods": {
+        "canonical": "596c464ac06ed5364bf0ca55ee8a6d11bafc90c05c65de172871278d84a292be",
+        "compact": "cf10a260f467e38571db3c6bfd029715daa2942fc57b7c94fc370695ec55961d"
+      },
+      "verify_locally": [],
+      "invalidated_statements": [
+        {
+          "company": "HK-01952",
+          "source_sha256": "69bcedbcdce1d006cf7b19f8e3c4b28646afbef33aa00adb8dc7694f6bb9c670",
+          "scope": "119、190、628 行的人民币单币种及无融资传导依据，接续 #14"
+        },
+        {
+          "company": "SH-688981",
+          "source_sha256": "9da73d59504575a0536029439ff08003a263b803b2b52bac9e517f3864c0b3af",
+          "scope": "错误股份和资本公积单位，单年与全期冲击等同及由此证明原计划独立的推论"
+        },
+        {
+          "company": "HK-01810",
+          "source_sha256": "3a4eaf005654d3227cfb8ee6aba4f22082a9ca8805eb0ad4331ca90d8954d2b4",
+          "scope": "税前分母推导的 1.58 与 23.6 倍"
+        },
+        {
+          "company": "SH-600036",
+          "source_sha256": "35cea64024b5f75c8dcff1f8c64234b527ad01eb58fb0b98679309662455e025",
+          "scope": "11.25% 属于核心一级资本监管最低要求的标签"
+        },
+        {
+          "company": "HK-02020",
+          "source_sha256": "837794f72f681f01980cabe70cc7e34972bc14aa9ba93b5956fafdb9f68a72c4",
+          "scope": "12/18 Grok 第44行，回看不能证明完成R6事前核查。仅禁用这项依据。"
+        }
+      ],
+      "note": "本机明确采纳的九文件方法，仅定位归档。未发布正文和本机完成凭证；缺此档案不得退回旧首版。"
+    }
+  ]
+}
